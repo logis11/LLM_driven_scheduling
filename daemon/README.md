@@ -21,7 +21,7 @@ tools/
 
 ```
 pip install -r tools/requirements.txt
-make lint      # exit 1 on any violation; also resolves every `sources` id against docs/references.md and every `evidence` id against docs/daemon/prior-from-reasons-evidence.md
+make lint      # exit 1 on any violation; also resolves every `sources` id against docs/references.md
 make test      # the driver-table tooling tests and the daemon's contract tests
 ```
 

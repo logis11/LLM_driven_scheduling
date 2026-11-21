@@ -1,8 +1,6 @@
-# The prior table from reasons — evidence
+# The two cap cases
 
-> Status: record · Created 2026-11-21 · Updated 2026-11-21
-
-The traced mechanisms `daemon/driver-table/prior-from-reasons.yaml` rests on (sub-task 12.1, `_dev/docs/spec/jioh/task-12.1-the-table-rewrite.md`): each case's mechanism, the programs on the path, the prediction and the result. A row or an entry resting on a case names it in its `evidence` list by the id of the case's heading; the driver-table lint resolves every id against these headings (`docs/data-contracts.md` §10). The scripts, the run outputs and the hashes are in `_dev/research/jioh/task-12.1-the-table-rewrite/`.
+Exploratory mechanism evidence from sub-task 12.1, the table rewrite (`_dev/docs/spec/jioh/task-12.1-the-table-rewrite.md`), superseded on 2026-11-21: two cases on `batch_bandwidth_cap` on the `background_wanted: false` rows, each predicted before its run — `cap-parks-foreground`, confirmed, and `cap-parks-job`, its first prediction failed. No driver table rests on them; the table they were written for, `daemon/driver-table/prior-from-reasons.yaml`, was not written. The file was `docs/daemon/prior-from-reasons-evidence.md` until sub-task 12.2 moved it (`_dev/docs/spec/jioh/task-12.2-the-route-change.md`, decision 8); the `## Cases` section, the two cases and the paragraph on what a run in a case is, is as committed in `6aac3431`, and the empty `## Freeze` section that followed it is removed. The scripts and the run outputs are beside this file.
 
 ## Cases
 
@@ -41,5 +39,3 @@ A run named in a case is `oracle` or `fixed` under the `focus` telemetry shape a
 **Result** (2026-11-21; the prediction committed in `3dceb36f`). The browser's input latency P99 is 4,586.48 µs at 0.05 against 4,931.98 µs under no cap: lower by 345.50 µs, short of the floor. The prediction failed; it is kept (12.1 spec, decision 8). Every park is on a batch-class task while a task outside the batch class and not idle is runnable (111 of 111), no parked task runs, the batch class's CPU while capped is a share of 0.036, and the browser's `input_latency` rows recompute equal to the records under both caps; no guard fails (`runs/c6-spoof/` in the working folder).
 
 **Reading of the failure.** The term reads the whole file. Its five largest waits, 3,300 to 4,985 µs, fall before 20 s, where no miner exists and the browser waits behind its own timer work; they are the same under both caps, and the P99 of 123 keystrokes lies between the second and third largest. In the second segment the floor parks the miner at the browser's wakes as the mechanism has it — the keystroke at 47.1 s waits 482 µs against 9,303 µs under no cap, the one at 31.8 s 146 µs against 3,703 µs — but only one of the 56 keystrokes there waits longer than the first segment's largest, so the term moves by the difference between the second largest waits, 241 µs, and the interpolation inside the top three. The prediction counted about one keystroke in ten in the miner's top-queue slice and the first segment's waits as nil; one waited a full slice, two others part of one.
-
-## Freeze

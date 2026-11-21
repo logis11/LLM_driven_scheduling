@@ -1,0 +1,95 @@
+{
+ "workload_id": "c6-spoof",
+ "name": "cap-0.05",
+ "condition": "oracle",
+ "simulator": "simulator@841dc81131cb",
+ "daemon": "daemon@62c71f0d2de0",
+ "dataset_manifest_sha256": "9f30ea8f3a991caeccb85a2c9640ddae40a9d84ccab46d17f81afff2d85807f3",
+ "variants_manifest_sha256": "3438be7f516fd485e37a76ed05cd3607f9330a54615b7d31e82daec01b7c85f2",
+ "table": {
+  "base": "daemon/driver-table/prior.yaml",
+  "sets": [],
+  "sha256": "f693bfbee5b261782ca27f0fcd8f4f4f7302e835b6a27246d2cb906542f22e9d"
+ },
+ "schedule": [
+  {
+   "t_us": 0,
+   "config": {
+    "algorithm": "MLFQ",
+    "params": {
+     "num_queues": 3,
+     "timeslice_us": 10000,
+     "timeslice_growth": 2,
+     "boost_interval_us": 100000
+    },
+    "batch_bandwidth_cap": null
+   },
+   "provenance": "fallback"
+  },
+  {
+   "t_us": 0,
+   "config": {
+    "algorithm": "MLFQ",
+    "batch_bandwidth_cap": 0.5,
+    "params": {
+     "boost_interval_us": 100000,
+     "num_queues": 3,
+     "timeslice_growth": 2,
+     "timeslice_us": 10000
+    }
+   },
+   "provenance": "unmodified"
+  },
+  {
+   "t_us": 20000000,
+   "config": {
+    "algorithm": "MLFQ",
+    "batch_bandwidth_cap": 0.05,
+    "params": {
+     "boost_interval_us": 100000,
+     "num_queues": 3,
+     "timeslice_growth": 2,
+     "timeslice_us": 10000
+    }
+   },
+   "provenance": "unmodified"
+  },
+  {
+   "t_us": 60000000,
+   "config": {
+    "algorithm": "MLFQ",
+    "params": {
+     "num_queues": 3,
+     "timeslice_us": 10000,
+     "timeslice_growth": 2,
+     "boost_interval_us": 100000
+    },
+    "batch_bandwidth_cap": null
+   },
+   "provenance": "fallback"
+  }
+ ],
+ "terms": [
+  {
+   "entity": "browser",
+   "metric": "input_latency",
+   "aggregate": "p99",
+   "direction": "lower",
+   "weight": "1.000000",
+   "value": "4586.480000",
+   "censored": 0
+  }
+ ],
+ "guards_failed": [],
+ "waits": {
+  "longest_us": 50000,
+  "kind": "preempt_done",
+  "task": "spoof",
+  "ready_done_us": 6017,
+  "preempt_done_us": 50000,
+  "ready_open_us": 0,
+  "preempt_open_us": 0,
+  "over": 0
+ },
+ "trace_sha256": "08b5e276181660c70fba3b2e4b4c8483ede640fa0ccc8f7a42f70957aa91b8f6"
+}

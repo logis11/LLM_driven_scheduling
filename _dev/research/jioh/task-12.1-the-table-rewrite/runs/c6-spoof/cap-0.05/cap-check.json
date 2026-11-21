@@ -1,0 +1,33 @@
+{
+ "workload_id": "c6-spoof",
+ "run": "oracle@cap-0.05~focus",
+ "periodic": [],
+ "idle": [],
+ "parks": {
+  "parks": 111,
+  "parked_task_batch": 111,
+  "nonbatch_runnable": 111,
+  "violations": []
+ },
+ "parked_task_ran": 0,
+ "fork_slot_waits": 0,
+ "ceiling": {
+  "capped_us": 758017.0,
+  "in_class_us": 27194.0,
+  "share": 0.035875184857331696,
+  "bound_us": 206254.5,
+  "replayed_min_allow_us": 0.0,
+  "within": true
+ },
+ "latency": {
+  "metric": "input_latency",
+  "task": "browser",
+  "rows_recomputed": 123,
+  "rows_recorded": 123,
+  "equal": true,
+  "first_difference": null,
+  "p99_us": 4586.48,
+  "p50_us": 0.0
+ },
+ "ok": true
+}

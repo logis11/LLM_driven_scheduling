@@ -1,0 +1,33 @@
+{
+ "workload_id": "c7-video-edit@venue-x0.8",
+ "run": "oracle@cap-0.05~focus",
+ "periodic": [],
+ "idle": [],
+ "parks": {
+  "parks": 1480,
+  "parked_task_batch": 1480,
+  "nonbatch_runnable": 1480,
+  "violations": []
+ },
+ "parked_task_ran": 0,
+ "fork_slot_waits": 0,
+ "ceiling": {
+  "capped_us": 4143829.0,
+  "in_class_us": 162621.0,
+  "share": 0.03924413869394707,
+  "bound_us": 217191.45,
+  "replayed_min_allow_us": 0.0,
+  "within": true
+ },
+ "latency": {
+  "metric": "app_latency",
+  "task": "editor",
+  "rows_recomputed": 9523,
+  "rows_recorded": 9523,
+  "equal": true,
+  "first_difference": null,
+  "p99_us": 8057984.78,
+  "p50_us": 3708242.0
+ },
+ "ok": true
+}

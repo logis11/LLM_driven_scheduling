@@ -1,0 +1,83 @@
+{
+ "workload_id": "c7-video-edit@venue-x0.8",
+ "name": "cap-none",
+ "condition": "oracle",
+ "simulator": "simulator@841dc81131cb",
+ "daemon": "daemon@62c71f0d2de0",
+ "dataset_manifest_sha256": "9f30ea8f3a991caeccb85a2c9640ddae40a9d84ccab46d17f81afff2d85807f3",
+ "variants_manifest_sha256": "3438be7f516fd485e37a76ed05cd3607f9330a54615b7d31e82daec01b7c85f2",
+ "table": {
+  "base": "daemon/driver-table/prior.yaml",
+  "sets": [
+   "video-edit/false.batch_bandwidth_cap=null"
+  ],
+  "sha256": "10ac618972765b518f541e15dc66d78f8a276090dc30279dc4c0fbb7222c0ff8"
+ },
+ "schedule": [
+  {
+   "t_us": 0,
+   "config": {
+    "algorithm": "MLFQ",
+    "params": {
+     "num_queues": 3,
+     "timeslice_us": 10000,
+     "timeslice_growth": 2,
+     "boost_interval_us": 100000
+    },
+    "batch_bandwidth_cap": null
+   },
+   "provenance": "fallback"
+  },
+  {
+   "t_us": 0,
+   "config": {
+    "algorithm": "MLFQ",
+    "batch_bandwidth_cap": null,
+    "params": {
+     "boost_interval_us": 100000,
+     "num_queues": 3,
+     "timeslice_growth": 2,
+     "timeslice_us": 10000
+    }
+   },
+   "provenance": "unmodified"
+  },
+  {
+   "t_us": 26385000,
+   "config": {
+    "algorithm": "MLFQ",
+    "params": {
+     "num_queues": 3,
+     "timeslice_us": 10000,
+     "timeslice_growth": 2,
+     "boost_interval_us": 100000
+    },
+    "batch_bandwidth_cap": null
+   },
+   "provenance": "fallback"
+  }
+ ],
+ "terms": [
+  {
+   "entity": "editor",
+   "metric": "app_latency",
+   "aggregate": "p99",
+   "direction": "lower",
+   "weight": "1.000000",
+   "value": "2237465.280000",
+   "censored": 1
+  }
+ ],
+ "guards_failed": [],
+ "waits": {
+  "longest_us": 50000,
+  "kind": "preempt_done",
+  "task": "editor",
+  "ready_done_us": 26951,
+  "preempt_done_us": 50000,
+  "ready_open_us": 0,
+  "preempt_open_us": 0,
+  "over": 0
+ },
+ "trace_sha256": "d4f7ebef1b4ab880504e674839c58e71c1e72526511ff0e78224c70b9d0dc329"
+}

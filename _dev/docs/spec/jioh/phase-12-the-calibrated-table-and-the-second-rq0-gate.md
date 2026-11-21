@@ -1,6 +1,6 @@
 # Phase 12 — The calibrated table and the second RQ0 gate
 
-인지오's Phase 12 in `_dev/TODO.md`, re-scoped on 2026-11-21 in place of the same day's spec (`_dev/docs/spec/jioh/phase-12-the-table-rewrite-and-the-second-rq0-run.md`, superseded): the first RQ0 verdict final as run, the calibrated driver table tuned on a tuning set disjoint from the files the gate judges by a procedure committed before any tuning run, and the RQ0 gate re-asked on that table under a criterion pinned before tuning.
+인지오's Phase 12 in `_dev/TODO.md`, re-scoped on 2026-11-21: the first RQ0 verdict final as run, the calibrated driver table tuned on a tuning set disjoint from the files the gate judges by a procedure committed before any tuning run, and the RQ0 gate re-asked on that table under a criterion pinned before tuning.
 
 ## Scope
 
@@ -62,7 +62,7 @@ The second RQ0 gate run is the full matrix the first RQ0 run was, run once. Befo
 
 ### 12. Structure of the phase
 
-12.1 is closed as superseded; the same day's Phase 12 spec and 12.1's spec stay, each marked superseded at its top. Seven sub-tasks:
+Sub-tasks are numbered from 12.2; 12.1's spec stays, marked superseded at its top. Seven sub-tasks:
 
 - **12.2 — the route change.** Decision 3's entry and memo; decision 4.
 - **12.3 — the second RQ0 gate spec.** Decisions 9 and 10; its final pin after 12.6's responses.

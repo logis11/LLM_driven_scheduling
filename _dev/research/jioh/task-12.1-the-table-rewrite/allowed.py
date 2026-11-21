@@ -4,7 +4,7 @@
     python3 allowed.py            # writes allowed-files.json beside this script and prints the summary
 
 Held out: the nine judging files the configuration search did not run, their variant files and `c2-p2a-idle`
-(Phase 12 spec, decision 3). Allowed: every other core-set file and variant — the ten judging files the search ran,
+(the Phase 12 spec of `308922a7`, decision 3). Allowed: every other core-set file and variant — the ten judging files the search ran,
 their variants, and the core files outside the judging set. A file's rows are the (mode, background_wanted) of its
 ground-truth segments."""
 import json

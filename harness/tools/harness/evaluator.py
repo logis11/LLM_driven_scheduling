@@ -36,7 +36,7 @@ import jsonschema
 import yaml
 
 from . import aggregates as agg
-from . import grader, guards, manifests, scorer, scoring
+from . import drivertable, grader, guards, manifests, scorer, scoring
 from .outputs import iter_csv, read_csv
 
 HARNESS = pathlib.Path(__file__).resolve().parents[2]
@@ -89,9 +89,25 @@ def _schema_errors(spec):
     return out
 
 
-def _pin_errors(spec, root):
+def at_first_pin(spec) -> bool:
+    """Whether the spec is at its first pin: its driver table pinned by its path alone, before the table exists
+    (the second RQ0 gate spec, 12.3 decision 2). The lint accepts such a spec and says so; the runner and the
+    evaluator refuse it."""
+    pin = ((spec or {}).get("pins") or {}).get("driver_table")
+    return isinstance(pin, dict) and "sha256" not in pin
+
+
+def _pin_errors(spec, root, first_pin_ok=False):
+    """Each pin against its file's bytes. A driver table pinned by its path alone is the spec at its first pin:
+    skipped where `first_pin_ok` (the lint), an error otherwise (the evaluator)."""
     errors = []
     pins = spec.get("pins") or {}
+    if at_first_pin(spec):
+        if not first_pin_ok:
+            errors.append(f"pins/driver_table: {pins['driver_table'].get('path')!r} is pinned by its path alone — "
+                          f"the spec is at its first pin, and nothing reads it before its final pin records the "
+                          f"table's SHA-256")
+        pins = {k: v for k, v in pins.items() if k != "driver_table"}
     named = [(name, pins.get(name)) for name in PINS]
     named += [(f"variants/{name}", pin) for name, pin in sorted((pins.get("variants") or {}).items())]
     named += [(f"generated/{name}", pin) for name, pin in sorted((pins.get("generated") or {}).items())]
@@ -132,6 +148,56 @@ def _variants(spec):
 
 # --------------------------------------------------------------------- lint
 
+def line_axis(line):
+    """The axis a reporting line may be shed on (12.3 decision 5): a variant line's `axis`, `trace_replay` for the
+    trace replay, `boot_default` for the boot-default sweep; None for a line that is never shed."""
+    return {"variant_set": line.get("axis"), "trace_replay": "trace_replay",
+            "sensitivity": "boot_default"}.get(line["type"])
+
+
+def _line_runs(line):
+    """What a sheddable line alone runs: its variant files, or the boot defaults of its sweep."""
+    if line["type"] == "sensitivity":
+        return list(line.get("boot_defaults") or [])
+    return list((line.get("files") or {}).values())
+
+
+def _shed_errors(spec, variants):
+    """12.3 decision 5: a line marked `not_run` lies on an axis of `shed_order`; its runs are removed whole — its
+    variant files out of `files.variants`, its boot defaults out of `boot_defaults.alternatives`; an axis is shed
+    with every line on it, and only after every axis before it in the order."""
+    order = list(spec.get("shed_order") or [])
+    lines = spec["reporting_lines"]
+    errors = []
+    by_axis = {}
+    for i, line in enumerate(lines):
+        if line["type"] in LINES and line_axis(line) is not None:
+            by_axis.setdefault(line_axis(line), []).append((i, line))
+    for axis in order:
+        if axis not in by_axis:
+            errors.append(f"shed_order: {axis!r} names no reporting line")
+    alternatives = list(spec["boot_defaults"]["alternatives"])
+    for i, line in enumerate(lines):
+        if not line.get("not_run"):
+            continue
+        axis = line_axis(line) if line["type"] in LINES else None
+        if axis not in order:
+            errors.append(f"reporting_lines/{i}: marked not run, but its axis {axis!r} is not in shed_order")
+            continue
+        listed = alternatives if line["type"] == "sensitivity" else variants
+        still = [x for x in _line_runs(line) if x in listed]
+        if still:
+            errors.append(f"reporting_lines/{i}: marked not run, but its runs are still listed: {still}")
+    shed = [a for a in order if a in by_axis and any(l.get("not_run") for _, l in by_axis[a])]
+    for axis in shed:
+        part = [i for i, l in by_axis[axis] if not l.get("not_run")]
+        if part:
+            errors.append(f"shed_order: axis {axis!r} shed in part — reporting_lines {part} still run")
+    if shed != [a for a in order if a in by_axis][:len(shed)]:
+        errors.append(f"shed_order: the axes shed, {shed}, are not the first in the order {order}")
+    return errors
+
+
 def lint_spec(spec_path, schema_path, build_dir, root):
     """Error strings; empty means the spec is legal. `build_dir` holds the
     compiled `<id>.workload.json` files, `root` resolves the pins' paths."""
@@ -149,7 +215,7 @@ def lint_spec(spec_path, schema_path, build_dir, root):
     try:
         spec, paths, _axes = manifests.expand(spec, root)          # 9.21 decision 6: the selections as ids
     except ValueError as err:
-        return [str(err)] + _pin_errors(spec, root)
+        return [str(err)] + _pin_errors(spec, root, first_pin_ok=True)
     judging, reporting = _listed(spec)
     variants = _variants(spec)
     conditions = spec["conditions"]
@@ -161,9 +227,12 @@ def lint_spec(spec_path, schema_path, build_dir, root):
         for key in ("reference", "compared"):
             if crit.get(key) not in conditions:
                 errors.append(f"criterion {key} {crit.get(key)!r} is not one of the experiment's conditions")
+    errors += _shed_errors(spec, variants)
     for i, line in enumerate(spec["reporting_lines"]):
         if line["type"] not in LINES:
             errors.append(f"reporting_lines/{i}: type {line['type']!r} is not registered ({', '.join(LINES)})")
+        elif line.get("not_run"):
+            continue                                   # 12.3 decision 5: its runs removed, checked by _shed_errors
         elif line["type"] == "sensitivity":
             for stem in line["boot_defaults"]:
                 if stem not in spec["boot_defaults"]["alternatives"]:
@@ -187,8 +256,10 @@ def lint_spec(spec_path, schema_path, build_dir, root):
         elif line["type"] == "longest_wait":
             if int(line["reopen_us"]) > int(line["threshold_us"]):
                 errors.append(f"reporting_lines/{i}: reopen_us lies past threshold_us")
+            shed = {s for l in spec["reporting_lines"] if l["type"] == "sensitivity" and l.get("not_run")
+                    for s in l.get("boot_defaults") or []}         # 12.3 decision 5: a point shed with the sweep
             for stem in line.get("reopen_excluded_boot_defaults") or []:
-                if stem not in spec["boot_defaults"]["alternatives"]:
+                if stem not in spec["boot_defaults"]["alternatives"] and stem not in shed:
                     errors.append(f"reporting_lines/{i}: reopen_excluded_boot_defaults: boot default {stem!r} "
                                   f"is not an alternative")
         elif line["type"] == "cap_band":
@@ -241,7 +312,7 @@ def lint_spec(spec_path, schema_path, build_dir, root):
                       f"{sorted(with_miss)}; the list is derived, never authoritative")
 
     # the pinned scoring spec's terms
-    errors.extend(_pin_errors(spec, root))
+    errors.extend(_pin_errors(spec, root, first_pin_ok=True))
     scoring_path = pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"]
     if scoring_path.is_file():
         try:
@@ -252,6 +323,44 @@ def lint_spec(spec_path, schema_path, build_dir, root):
         for wid in judging:
             if not ((terms.get(wid) or {}).get("terms")):
                 errors.append(f"judging file {wid!r} has no scoring terms in the pinned scoring spec")
+        errors += _label_pair_errors(spec, judging, reporting, paths, build_dir, terms, root)
+    return errors
+
+
+def _label_pair_errors(spec, judging, reporting, paths, build_dir, terms, root):
+    """12.3 decision 11: the criterion's `label_pairs` names every judging file and no other, each with another
+    listed core-set file across its label-varying pair — a C2 pair of the pinned guard spec, or two cells of one
+    mode with the attribute flipped (a C1 base and its C7 counterpart) — the two first differing on the judging
+    file's scored segment, so the two rows the pair exercises are the rows its term reads."""
+    pairs = spec["criterion"].get("label_pairs") or {}
+    if not pairs:
+        return []
+    guard_path = pathlib.Path(root) / spec["pins"]["guard_spec"]["path"]
+    c2 = ({frozenset((p["a"], p["b"])) for p in (yaml.safe_load(guard_path.read_text()) or {}).get("pairs") or []}
+          if guard_path.is_file() else set())
+    errors = []
+    if sorted(pairs) != sorted(judging):
+        errors.append(f"criterion label_pairs names {sorted(pairs)}, not the judging files {sorted(judging)}")
+    for wid, other in pairs.items():
+        if other == wid or other not in judging + reporting:
+            errors.append(f"criterion label_pairs: {wid}'s file across its pair, {other!r}, is not another listed "
+                          f"core-set file")
+            continue
+        a, b = (manifests.workload_path(w, paths, build_dir) for w in (wid, other))
+        if not (a.is_file() and b.is_file()):
+            continue                                    # reported with the build's files
+        try:
+            own, across = pair_rows(a, b)
+        except (OSError, ValueError, KeyError) as exc:
+            errors.append(f"criterion label_pairs: {wid} and {other}: {exc}")
+            continue
+        if frozenset((wid, other)) not in c2 and not (own[0] == across[0] and own[1] != across[1]):
+            errors.append(f"criterion label_pairs: {wid} and {other} are neither a C2 pair of the pinned guard spec "
+                          f"nor two cells of one mode with the attribute flipped")
+        seg = scored_segment(grader.read_ground_truth(a), (terms.get(wid) or {}).get("terms") or [])
+        if seg is None or (seg.mode, bool(seg.background_wanted)) != own:
+            errors.append(f"criterion label_pairs: {wid} and {other} first differ on a segment that is not "
+                          f"{wid}'s scored segment")
     return errors
 
 
@@ -295,8 +404,14 @@ def _tables(spec, root):
 class _Set:
     """The experiment's run set as the four files describe it."""
 
-    def __init__(self, spec, agg_rows, score_rows, guard_rows, grade_rows, scoring_spec, alternatives=None):
+    def __init__(self, spec, agg_rows, score_rows, guard_rows, grade_rows, scoring_spec, alternatives=None,
+                 pair_rows=()):
         self.spec = spec
+        # 12.3 decision 11: the label-varying pairs read off the pinned table's bytes; a judging file (and its
+        # variants) whose two rows compose one default configuration counts as not meeting g under that table
+        self.label_pairs = bool(spec["criterion"].get("label_pairs"))
+        self.pair_rows = list(pair_rows)
+        self.identical = {r["workload_id"] for r in self.pair_rows if r["identical"]}
         # 10.1: the cap band's alternative tables, stem -> the label their runs carry; a row whose table is none of
         # these is the primary's, whatever the primary's role is called
         self.alternatives = dict(alternatives or {})
@@ -464,14 +579,16 @@ def _gap_rows(rs: _Set, g: Fraction, file_rows=None, boots=None, unavailable=(),
             gap = 1 - mean / ref_score if ref_score else Fraction(0)
             n_terms, n_nh, n_ow = int(ref_row["n_terms"]), int(ref_row["n_no_headroom"]), int(ref_row["n_oracle_worse"])
             all_nh = n_terms > 0 and n_nh == n_terms
+            identical = table is None and wid.partition("@")[0] in rs.identical
             rows.append({"workload_id": wid, "judging": wid in rs.judging, "boot_default": boot,
                          "reference_score": fmt(ref_score),
                          "compared_scores": [{"seed": s, "score": fmt(v)} for s, v in scores.items()],
                          "compared_mean": fmt(mean), "gap": fmt(gap),
-                         "meets_g": bool(gap >= g and not all_nh),
+                         "meets_g": bool(gap >= g and not all_nh and not identical),
                          "all_no_headroom": all_nh, "n_no_headroom": n_nh, "n_oracle_worse": n_ow, "n_terms": n_terms,
                          "random_beats_oracle": bool(mean > ref_score),
-                         "available": (wid, boot) not in unavailable})
+                         "available": (wid, boot) not in unavailable,
+                         **({"rows_identical": identical} if rs.label_pairs else {})})
     return rows
 
 
@@ -489,7 +606,10 @@ def k_of_n_gap(rs: _Set, crit, guard_report):
     condition's seed-mean score over the reference's, with a failed non-exempt
     guard on a run the criterion reads making the verdict invalid. A failed
     non-exempt guard on a run any listed file's gap reads — judging, reporting or
-    variant — marks that gap unavailable (10.3 decision 1)."""
+    variant — marks that gap unavailable (10.3 decision 1). Where the criterion
+    names `label_pairs`, a judging file whose two rows compose byte-identical
+    default configurations on the pinned table counts as not meeting g (12.3
+    decision 11)."""
     k, g = int(crit["k"]), Fraction(str(crit["g"]))
     failing_rows = [r for r in guard_report if r["result"] == "fail" and not r["exempt"]]
     failing = {_identity(r): r for r in failing_rows}
@@ -508,7 +628,8 @@ def k_of_n_gap(rs: _Set, crit, guard_report):
     gaps = _gap_rows(rs, g, unavailable=unavailable)
     primary = _count(gaps, "", k)
     verdict = "invalid" if invalid_runs else primary["verdict"]
-    detail = {"met": primary["met"], "judging": primary["judging"], "k": k, "invalid_runs": invalid_runs}
+    detail = {"met": primary["met"], "judging": primary["judging"], "k": k, "invalid_runs": invalid_runs,
+              **({"label_pairs": rs.pair_rows} if rs.label_pairs else {})}
     shown = {"type": "k_of_n_gap", "k": k, "g": fmt(g), "reference": crit["reference"],
              "compared": crit["compared"], "seed_statistic": crit["seed_statistic"]}
     return verdict, detail, gaps, shown, {"g": g, "k": k, "unavailable": unavailable, "failing": failing,
@@ -626,7 +747,97 @@ def line_layer1_headline(rs, params, ctx):
 def line_random_beats_oracle(rs, params, ctx):
     rows = [{"workload_id": r["workload_id"], "flagged": r["random_beats_oracle"], "gap": r["gap"]}
             for r in ctx["gaps"] if r["judging"] and r["boot_default"] == ""]
-    return {"type": "random_beats_oracle", "rows": rows}
+    return {"type": "random_beats_oracle", **({"reason": params["reason"]} if params.get("reason") else {}),
+            "rows": rows}
+
+
+def _compiled(spec, root, wid):
+    """A core-set file's compiled bytes as the pinned dataset manifest pins them: `dataset/build/<artifact key>`
+    beside the manifest, its SHA-256 the manifest's; a file the manifest does not hold, or whose bytes differ, is a
+    refusal."""
+    manifest_path = pathlib.Path(root) / spec["pins"]["dataset"]["path"]
+    artifacts = (manifests.load(manifest_path).get("artifacts") or {})
+    key = next((k for k in artifacts if manifests.workload_id(k) == wid), None)
+    if key is None:
+        raise GateError(f"{wid}: not an artifact of the pinned dataset manifest {manifest_path.name}")
+    path = manifest_path.parent / "build" / key
+    if _sha256(path) != artifacts[key]:
+        raise GateError(f"{wid}: {path} differs from the pinned dataset manifest's SHA-256")
+    return path
+
+
+def pair_rows(a_path, b_path):
+    """The two rows a label-varying pair exercises: each file's labels on the first segment whose mode or attributes
+    differ between them (the C2 pair guard's differing segment), as (mode, background_wanted), the first file's
+    first."""
+    def segments(path):
+        return json.loads(pathlib.Path(path).read_text()).get("ground_truth") or []
+    for sa, sb in zip(segments(a_path), segments(b_path)):
+        if (sa.get("mode"), sa.get("attributes") or {}) != (sb.get("mode"), sb.get("attributes") or {}):
+            return ((sa["mode"], bool((sa.get("attributes") or {}).get("background_wanted"))),
+                    (sb["mode"], bool((sb.get("attributes") or {}).get("background_wanted"))))
+    raise ValueError(f"{pathlib.Path(a_path).name} and {pathlib.Path(b_path).name} differ in no segment")
+
+
+def label_pair_rows(spec, root):
+    """12.3 decision 11, read off the pinned driver table's bytes, no score read: one row per judging file the
+    criterion's `label_pairs` names — the file across its label-varying pair, the two rows the pair exercises, and
+    whether the two compose byte-identical default configurations, the file then counting as not meeting g."""
+    pairs = spec["criterion"].get("label_pairs") or {}
+    if not pairs:
+        return []
+    table = drivertable.read_driver_table(pathlib.Path(root) / spec["pins"]["driver_table"]["path"])
+    out = []
+    for wid, other in pairs.items():
+        try:
+            own, across = pair_rows(_compiled(spec, root, wid), _compiled(spec, root, other))
+        except ValueError as exc:
+            raise GateError(f"criterion label_pairs: {exc}") from None
+        for row in (own, across):
+            if row not in table.rows:
+                raise GateError(f"criterion label_pairs: {wid}: the row {row} is not a row of the pinned driver table")
+        out.append({"workload_id": wid, "across": other,
+                    "rows": [{"mode": m, "background_wanted": w} for m, w in (own, across)],
+                    "identical": drivertable.compose_row(table.rows[own]) == drivertable.compose_row(table.rows[across])})
+    return out
+
+
+def scored_segment(segments, terms):
+    """The segment a judging file's scored terms read: the one holding every windowed term's window, or the file's
+    one segment when no term carries a window; None when neither picks one."""
+    windows = {(int(w["start_us"]), int(w["end_us"])) for w in (t.get("window") for t in terms) if w}
+    if not windows:
+        return segments[0] if len(segments) == 1 else None
+    holding = [s for s in segments if all(s.t_start <= a and b <= s.t_end for a, b in windows)]
+    return holding[0] if len(holding) == 1 else None
+
+
+def line_table_structure(rs, params, ctx):
+    """12.3 decision 13: read off the pinned driver table's bytes, no score read — the table's number of distinct
+    default configurations, and per judging file the row its scored segment maps to and how many of the table's
+    rows compose the same default configuration as that row."""
+    spec, root = rs.spec, ctx["root"]
+    table = drivertable.read_driver_table(pathlib.Path(root) / spec["pins"]["driver_table"]["path"])
+    terms = scoring.load_spec(ctx["scoring_spec_path"])["files"]
+    rows = []
+    for wid in rs.judging:
+        seg = scored_segment(grader.read_ground_truth(_compiled(spec, root, wid)),
+                             (terms.get(wid) or {}).get("terms") or [])
+        if seg is None or (seg.mode, bool(seg.background_wanted)) not in table.rows:
+            raise GateError(f"{wid}: no single scored segment mapping to a row of the pinned driver table")
+        rows.append({"workload_id": wid, "mode": seg.mode, "background_wanted": bool(seg.background_wanted),
+                     "same_configuration_rows": drivertable.same_configuration_rows(table, seg.mode,
+                                                                                    seg.background_wanted)})
+    return {"type": "table_structure", "reason": params.get("reason", ""),
+            "table": spec["pins"]["driver_table"]["path"], "rows_total": len(table.rows),
+            "distinct_configurations": drivertable.distinct_configurations(table), "rows": rows}
+
+
+def not_run_line(line):
+    """12.3 decision 5: a line shed for cost, as the report prints it — what it is and the cost evidence beside it."""
+    return {"type": line["type"], "not_run": True, "cost_evidence": line["not_run"]["cost_evidence"],
+            **{k: line[k] for k in ("name", "axis", "value", "boot_defaults") if k in line},
+            **({"files": dict(line["files"])} if "files" in line else {})}
 
 
 def line_note(rs, params, ctx):
@@ -844,7 +1055,7 @@ def line_cap_band(rs, params, ctx):
 LINES = {"sensitivity": line_sensitivity, "g_band": line_g_band, "seed_standard_error": line_seed_standard_error,
          "floor_band": line_floor_band, "headroom_count": line_headroom_count, "cap_band": line_cap_band,
          "exclusion_accuracy": line_exclusion_accuracy, "layer1_headline": line_layer1_headline,
-         "random_beats_oracle": line_random_beats_oracle, "note": line_note,
+         "random_beats_oracle": line_random_beats_oracle, "note": line_note, "table_structure": line_table_structure,
          "variant_set": line_variant_set, "trace_replay": line_trace_replay, "bounding_pair": line_bounding_pair,
          "input_wake_count": line_input_wake_count, "longest_wait": line_longest_wait, "flip_cost": line_flip_cost}
 
@@ -880,7 +1091,8 @@ def evaluate(spec_path, aggregates_path, scores_path, guards_path, grades_path, 
     tables = _tables(spec, root)                                # 10.1: the primary and the cap band's tables
     rs = _Set(expanded, agg_rows, score_rows, guard_rows, grade_rows,
               scoring.load_spec(pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"]),
-              alternatives={stem: t["label"] for stem, t in tables.items() if stem != "primary"})
+              alternatives={stem: t["label"] for stem, t in tables.items() if stem != "primary"},
+              pair_rows=label_pair_rows(spec, root))                      # 12.3 decision 11
     rs.check_complete()
 
     guard_report = []
@@ -892,7 +1104,7 @@ def evaluate(spec_path, aggregates_path, scores_path, guards_path, grades_path, 
     verdict, detail, gaps, shown, ctx = CRITERIA[crit["type"]](rs, crit, guard_report)
     ctx.update({"gaps": gaps, "scoring_spec_path": pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"],
                 "axes": axes,                                    # {selected file: (manifest name, its axes)}
-                "tables": tables})
+                "tables": tables, "root": root})
 
     scores_out = [{**{c: r[c] for c in agg.IDENTITY}, "score": r["score"], "weight_sum": r["weight_sum"],
                    "n_terms": int(r["n_terms"]), "n_no_headroom": int(r["n_no_headroom"]),
@@ -901,7 +1113,8 @@ def evaluate(spec_path, aggregates_path, scores_path, guards_path, grades_path, 
     provenance = rs.provenance
     prov_out = [provenance[k] for k in sorted(provenance) if all(a in provenance[k] for a in PROVENANCE_AGGREGATES)]
 
-    lines = [LINES[line["type"]](rs, line, ctx) for line in spec["reporting_lines"]]
+    lines = [not_run_line(line) if line.get("not_run") else LINES[line["type"]](rs, line, ctx)
+             for line in spec["reporting_lines"]]
     return {"experiment": spec["experiment"], "spec_sha256": _sha256(spec_path), "pins": spec["pins"],
             "conditions": list(spec["conditions"]), "telemetry": list(spec["telemetry"]),
             "seed_count": int(spec["seed_count"]),
@@ -979,8 +1192,15 @@ def render(report) -> str:
         for r in d["invalid_runs"]:
             out.append(f"- `{r['guard']}` on {_ident(r)}")
         out.append("")
-    out += ["## Criterion", "", _table(["field", "value"], [[k, v] for k, v in c.items()]), "",
-            "## Pins", "",
+    out += ["## Criterion", "", _table(["field", "value"], [[k, v] for k, v in c.items()]), ""]
+    if "label_pairs" in d:
+        out += ["Label-varying pairs on the pinned driver table: a judging file whose two rows compose one default "
+                "configuration counts as not meeting g.", "",
+                _table(["judging file", "across its pair", "its row", "the other row", "one configuration"],
+                       [[p["workload_id"], p["across"]]
+                        + [f"({r['mode']}, {str(r['background_wanted']).lower()})" for r in p["rows"]]
+                        + [p["identical"]] for p in d["label_pairs"]]), ""]
+    out += ["## Pins", "",
             _table(["pin", "path", "sha256", "version"], _pin_rows(report["pins"])), "",
             *(["## Statements", ""] + [f"**{s['id']}** — {s['text'].strip()}\n" for s in report["statements"]]
               if report["statements"] else []),
@@ -989,15 +1209,26 @@ def render(report) -> str:
                     "meets g", "no headroom", "oracle worse", "random beats oracle", "available"],
                    [[r["workload_id"], r["judging"], r["boot_default"] or "(primary)", r["reference_score"],
                      ", ".join(f"{s['seed']}: {s['score']}" for s in r["compared_scores"]),
-                     r["compared_mean"], r["gap"], r["meets_g"], f"{r['n_no_headroom']}/{r['n_terms']}"
+                     r["compared_mean"], r["gap"],
+                     f"{r['meets_g']} (rows identical)" if r.get("rows_identical") else r["meets_g"],
+                     f"{r['n_no_headroom']}/{r['n_terms']}"
                      + (" (all)" if r["all_no_headroom"] else ""), r["n_oracle_worse"], r["random_beats_oracle"],
                      r["available"]]
                     for r in report["gaps"]]), ""]
     for line in report["lines"]:
         t = line["type"]
-        out.append(f"## Line: {t}")
+        out.append(f"## Line: {t}" + (f" — {line['name']}" if line.get("not_run") and "name" in line else ""))
         out.append("")
-        if t == "sensitivity":
+        if line.get("not_run"):
+            out.append(f"Not run, shed for cost: {' '.join(line['cost_evidence'].split())}")
+        elif t == "table_structure":
+            out.append(f"`{line['table']}`: {line['distinct_configurations']} distinct default configurations over "
+                       f"{line['rows_total']} rows." + (f" {line['reason'].strip()}" if line["reason"] else ""))
+            out.append("")
+            out.append(_table(["workload", "mode", "background wanted", "rows composing the same configuration"],
+                              [[r["workload_id"], r["mode"], r["background_wanted"], r["same_configuration_rows"]]
+                               for r in line["rows"]]))
+        elif t == "sensitivity":
             out.append(_table(["boot default", "met", "judging", "verdict", "available", "reason"],
                               [[r["boot_default"] or "(primary)", r["met"], r["judging"], r["verdict"],
                                 r["available"], r["reason"]] for r in line["rows"]]))
@@ -1052,6 +1283,9 @@ def render(report) -> str:
                                       [[c["seed"] or "(one)", c["truth"], c["predicted"], c["count"]]
                                        for c in r["confusion"]]))
         elif t == "random_beats_oracle":
+            if line.get("reason"):
+                out.append(line["reason"].strip())
+                out.append("")
             out.append(_table(["workload", "flagged", "gap"],
                               [[r["workload_id"], r["flagged"], r["gap"]] for r in line["rows"]]))
         elif t == "note":
@@ -1136,4 +1370,5 @@ def render(report) -> str:
 
 
 __all__ = ["CONDITIONS", "CRITERIA", "EXPERIMENTS", "GateError", "LINES", "REPORT_SCHEMA", "SPEC_SCHEMA",
-           "evaluate", "lint_spec", "load_spec", "render", "table_label", "validate_report", "write_report"]
+           "at_first_pin", "evaluate", "label_pair_rows", "line_axis", "lint_spec", "load_spec", "not_run_line",
+           "pair_rows", "render", "scored_segment", "table_label", "validate_report", "write_report"]

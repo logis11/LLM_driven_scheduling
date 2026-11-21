@@ -1,0 +1,9 @@
+fix-object     reference identical, rerun identical, header simulator@841dc81131cb
+fix-tree       reference identical, rerun identical, header simulator@841dc81131cb
+mock-chain     hand      same-µs order, records equal (36 rows), rerun identical, header simulator@841dc81131cb
+mock-guards    hand      identical, records equal (29 rows), rerun identical, header simulator@841dc81131cb
+mock-media     hand      same-µs order, records equal (36 rows), rerun identical, header simulator@841dc81131cb
+mock-office    hand      identical, records equal (18 rows), rerun identical, header simulator@841dc81131cb
+mock-p1a       hand      identical, records equal (23 rows), rerun identical, header simulator@841dc81131cb
+mock-switch    hand      identical, records equal (34 rows), rerun identical, header simulator@841dc81131cb
+mock-wakes     hand      identical, records equal (18 rows), rerun identical, header simulator@841dc81131cb

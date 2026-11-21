@@ -43,6 +43,19 @@ class DriverTable:
         return None if row is None else row["default"]
 
 
+def distinct_configurations(table: DriverTable) -> int:
+    """The number of distinct default configurations the table's rows compose (12.3 decision 13)."""
+    return len({compose_row(r) for r in table.rows.values()})
+
+
+def same_configuration_rows(table: DriverTable, mode, wanted) -> int:
+    """How many of the table's rows compose the same default configuration as the row (mode, wanted), the row
+    itself counted (12.3 decision 13): a uniform draw over the rows is that row's configuration that many times in
+    the table's row count."""
+    target = compose_row(table.rows[(mode, bool(wanted))])
+    return sum(1 for r in table.rows.values() if compose_row(r) == target)
+
+
 def read_driver_table(path) -> DriverTable:
     doc = yaml.safe_load(pathlib.Path(path).read_text())
     if not isinstance(doc, dict) or not isinstance(doc.get("rows"), list):

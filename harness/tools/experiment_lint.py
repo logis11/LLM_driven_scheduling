@@ -11,6 +11,9 @@ An executed spec — one whose run record is committed beside it, `<experiment>/
 same way but for its pins: they name the tree its run read, so a pin the working tree no longer matches is printed
 as a note, not an error (the harness changelog, 2026-11-20).
 
+A spec at its first pin — its driver table pinned by its path alone, before the table exists (12.3 decision 2) — is
+linted as every spec but for that pin, and the lint says it is at its first pin; the runner refuses to run it.
+
 A search spec (a top-level `search` key; `harness/tools/harness/search.py`) is linted by the search's own lint —
 its schema, the files against the compiled build and the scoring terms, the grid, the pins — and, once its report
 is committed beside it (`<search>/report.json`), its pins are read as an executed spec's are."""
@@ -21,7 +24,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from harness import search  # noqa: E402
-from harness.evaluator import EXPERIMENTS, SPEC_SCHEMA, lint_spec, load_spec  # noqa: E402
+from harness.evaluator import EXPERIMENTS, SPEC_SCHEMA, at_first_pin, lint_spec, load_spec  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -82,7 +85,10 @@ def main():
             print(f"{spec_path.name}: experiment {spec.get('experiment')}, {len(spec.get('conditions') or [])} "
                   f"conditions, {len(files.get('judging') or [])} judging + {len(files.get('reporting') or [])} "
                   f"reporting files, criterion {(spec.get('criterion') or {}).get('type')}"
-                  + (f"; executed, its run recorded in {record.parent.name}/{record.name}" if record else ""))
+                  + (f"; executed, its run recorded in {record.parent.name}/{record.name}" if record else "")
+                  + (f"; at its first pin — the driver table pinned by its path alone, "
+                     f"{spec['pins']['driver_table'].get('path')}; the runner refuses it"
+                     if at_first_pin(spec) else ""))
         except Exception:                              # the lint already reported it
             pass
         notes = [e for e in errors if record and e.startswith("pins/")]

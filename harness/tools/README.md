@@ -16,7 +16,7 @@ All of the harness's code: the `harness` Python package, one command-line tool p
 | `integration_gate.py` | the machine configuration's simulator and daemon → the integration gate's four parts (unit tests and mutants, fixture replay, daemon against the mock daemon on the RQ0 gate spec's run list, a short run) and their results; `--status` reads them against the gate spec's version pins (10.2) | 0 every part passed, else 1 |
 | `search.py` | a search spec and a machine configuration → the boot default's and the row's points run and checked against the corrected runs, then every point of the grid on every file the spec names, the reading and the route; `report.json` and `report.md` under `runs/<search>/`, and with `--out-dir` in that directory too (the committed copy beside the spec); `--checks-only`, `--read-only` (11.4) | 1 a refused spec, a failed run or a check that did not reproduce its run, else 0 |
 
-And three lints plus one checker that is not part of the harness:
+And three lints, the diff check, and one checker that is not part of the harness:
 
 | command | checks |
 |---|---|
@@ -24,6 +24,7 @@ And three lints plus one checker that is not part of the harness:
 | `scoring_lint.py` | the scoring spec against its schema, the compiled coreset, and the dataset's recipes |
 | `guards_lint.py` | the guard spec against its schema, the code's guard registry, and the C2 pair recipe |
 | `experiment_lint.py` | every per-experiment spec against its schema, the build, the pinned scoring spec's terms, the registries, and its pins — on an executed spec, one whose run record is committed beside it, a pin the working tree no longer matches is a note, not an error; a search spec (a top-level `search` key) by the search's own lint, its pins read as an executed spec's once its report is committed beside it |
+| `pin_diff.py` | a spec at its final pin against its first pin, the commit that added it (12.3): every difference one of the final pin's four items — the driver table's SHA-256, a program's version string, a guard exemption appended with its reason, a reporting line shed for cost — or outside them, the comments compared as text; and the C2 pair guard's exemptions against the pairs whose rows compose one configuration on the pinned table. Exit 1 on anything outside the list |
 | `check_mlfq_levels.py` | the `x_mlfq_level` trace lines the readers skip, against each switch window; a diagnostic for the simulator, not a harness stage |
 
 `--help` on any command prints its flags. `make lint`, `make test-quick`, `make test`, `make test-full`, and `make smoke` in the parent directory run the lints, the suite without its slow tests, the suite as CI runs it, the whole suite, and the smoke; `make gate` and `make gate-status` run the integration gate on `runner.yaml` and read its results.

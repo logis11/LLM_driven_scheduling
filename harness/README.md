@@ -30,7 +30,7 @@ If you are new, read `docs/background-guide.md`, then `docs/harness/harness-and-
 | `guards/` | the guard spec, frozen, and the schema of the guards file: the checks a run must pass before its numbers are read | [guards/README.md](guards/README.md) |
 | `grades/` | the schema of the grades file: Layer-1 recognition accuracy, pooled | [grades/README.md](grades/README.md) |
 | `boot-defaults/` | the boot-default configurations the runner hands the daemon: the primary and the sweep | [boot-defaults/README.md](boot-defaults/README.md) |
-| `experiments/` | the per-experiment specs and the search spec, with their schemas, spec and report each; `rq0-gate.yaml` is the RQ0 gate spec and `rq0-config-search.yaml` the configuration search's search spec, each with its committed report in the folder of its name | [experiments/README.md](experiments/README.md) |
+| `experiments/` | the per-experiment specs and the search spec, with their schemas, spec and report each; `rq0-gate.yaml` is the RQ0 gate spec and `rq0-config-search.yaml` the configuration search's search spec, each with its committed report in the folder of its name; `rq0-second-gate.yaml` is the second RQ0 gate spec, at its first pin | [experiments/README.md](experiments/README.md) |
 | `tools/` | the code: the `harness` package, the command-line tools, the tests, the mocks | [tools/README.md](tools/README.md) |
 
 Beside the folders: `CHANGELOG.md`, the harness tree's own changelog, where the scoring spec and the guard spec were frozen on 2026-09-12 and every later change to a committed data file or a program is recorded; `Makefile`, the seven targets below; `runner.example.yaml`, the machine configuration that drives the mocks.

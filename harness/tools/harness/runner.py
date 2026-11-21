@@ -155,8 +155,17 @@ class RunSpec:
         return (self.workload_id, self.condition, self.table, self.seed, self.boot_default, self.telemetry)
 
 
+def first_pin_refusal(spec):
+    """12.3 decision 2: a spec at its first pin — its driver table pinned by its path alone — is not run."""
+    if evaluator.at_first_pin(spec):
+        raise RunError(f"the spec is at its first pin: its driver table "
+                       f"{spec['pins']['driver_table'].get('path')!r} is pinned by its path alone, and no run reads "
+                       f"it before the final pin records the table's SHA-256")
+
+
 def expand(spec_path, machine: Machine, root) -> List[RunSpec]:
     spec = evaluator.load_spec(spec_path)
+    first_pin_refusal(spec)
     root = pathlib.Path(root)
     spec, paths, _axes = manifests.expand(spec, root)             # 9.21 decision 6: the selections as ids
     table_doc = yaml.safe_load((root / spec["pins"]["driver_table"]["path"]).read_text())
@@ -718,6 +727,7 @@ def run_experiment(spec_path, machine: Machine, root,
     workers (`run_all`); `progress(done, total, run, outcome)` is called as each one finishes."""
     root = pathlib.Path(root)
     spec = evaluator.load_spec(spec_path)
+    first_pin_refusal(spec)                                      # 12.3 decision 2: before any run or directory
     refused = program_pin_errors(spec, machine)                  # 10.2: before any run, and before any directory
     if refused:
         raise RunError("the spec's program pins do not match the machine configuration: " + "; ".join(refused))
@@ -912,6 +922,6 @@ def write_smoke_spec(path, machine: Machine, root, files=None, experiment="smoke
 
 
 __all__ = ["Failure", "Invocation", "Machine", "Program", "Result", "RunContext", "RunError", "RunSpec",
-           "cache_key", "expand", "gunzip_file", "gzip_file", "harness_version", "invoke", "is_heavy",
+           "cache_key", "expand", "first_pin_refusal", "gunzip_file", "gzip_file", "harness_version", "invoke", "is_heavy",
            "load_machine", "packed_output", "packed_rerun_sha256", "process_run", "write_seed_copy",
            "program_pin_errors", "result_key", "run_all", "run_experiment", "write_smoke_spec"]

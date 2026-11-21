@@ -39,7 +39,17 @@
     "verdict_detail": {
       "type": "object", "additionalProperties": false, "required": ["met", "judging", "k", "invalid_runs"],
       "properties": {"met": {"type": "integer"}, "judging": {"type": "integer"}, "k": {"type": "integer"},
-                     "invalid_runs": {"type": "array", "items": {"$ref": "#/$defs/run_ref"}}}},
+                     "invalid_runs": {"type": "array", "items": {"$ref": "#/$defs/run_ref"}},
+                     "label_pairs": {"type": "array", "description": "12.3 decision 11, where the criterion names label_pairs: per judging file, the file across its label-varying pair, the two rows the pair exercises (the judging file's first), and whether they compose byte-identical default configurations on the pinned driver table",
+                                     "items": {"type": "object", "additionalProperties": false,
+                                               "required": ["workload_id", "across", "rows", "identical"],
+                                               "properties": {"workload_id": {"type": "string"}, "across": {"type": "string"},
+                                                              "rows": {"type": "array", "minItems": 2, "maxItems": 2,
+                                                                       "items": {"type": "object", "additionalProperties": false,
+                                                                                 "required": ["mode", "background_wanted"],
+                                                                                 "properties": {"mode": {"type": "string"},
+                                                                                                "background_wanted": {"type": "boolean"}}}},
+                                                              "identical": {"type": "boolean"}}}}}},
     "gaps": {
       "type": "array",
       "items": {"type": "object", "additionalProperties": false,
@@ -59,7 +69,8 @@
                   "n_oracle_worse": {"type": "integer", "description": "the reference's no-headroom terms whose oracle is worse than fixed past the floor (11.1)"},
                   "n_terms": {"type": "integer"},
                   "random_beats_oracle": {"type": "boolean"},
-                  "available": {"type": "boolean", "description": "no non-exempt guard failed on the runs this gap reads"}}}},
+                  "available": {"type": "boolean", "description": "no non-exempt guard failed on the runs this gap reads"},
+                  "rows_identical": {"type": "boolean", "description": "12.3 decision 11, where the criterion names label_pairs: the file's two rows compose one default configuration on the pinned driver table, so it does not meet g"}}}},
     "scores": {
       "type": "array",
       "items": {"type": "object", "additionalProperties": false,

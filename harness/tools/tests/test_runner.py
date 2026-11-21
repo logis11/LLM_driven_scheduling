@@ -247,12 +247,14 @@ def test_smoke_cli_generates_runs_and_discards_the_spec(tmp_path):
     doc = yaml.safe_load(EXAMPLE.read_text())
     doc["runs_dir"] = str(tmp_path / "runs"); doc["cache_dir"] = str(tmp_path / "cache")
     machine_path.write_text(yaml.safe_dump(doc))
+    specs = lambda: sorted(p.name for p in (REPO / "harness" / "experiments").glob("*.yaml"))   # noqa: E731
+    before = specs()
     proc = subprocess.run([sys.executable, str(TOOLS / "smoke.py"), "--machine", str(machine_path),
                            "--workloads", SMALL[0]], capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr                  # the smoke's code is not the verdict's
     assert "verdict:" in proc.stdout
-    # the generated spec is gone; only pre-registered experiments remain (the RQ0 gate spec since 8.8)
-    assert [p.name for p in (REPO / "harness" / "experiments").glob("*.yaml")] == ["rq0-gate.yaml"]
+    # the generated spec is gone; only the pre-registered specs remain, as they were before the smoke
+    assert specs() == before and "rq0-gate.yaml" in before
     assert not list(tmp_path.glob("*.yaml")) or all(p.name == "machine.yaml" for p in tmp_path.glob("*.yaml"))
 
 

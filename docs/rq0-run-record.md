@@ -241,3 +241,20 @@ A point's name gives its configuration: `mlfq-s<top slice, µs>-b<boost interval
 - **The limits.** MLFQ's queue count and slice growth were moved one at a time, at the boot slice and boost interval under each cap, not crossed. The search ran at the primary boot default alone; no variant file was searched. The search is read-only: nothing it found is written into a table.
 
 The report and the files beside it: `harness/experiments/rq0-config-search/` — `report.json` and `report.md`, `points.csv` (every term of every point, the file the report is read from again), `runs.sha256.csv` (every run's trace hash and records hash, 4,700 lines). The run's operational record and the scripts that read the results: `_dev/research/jioh/task-11.4-the-configuration-search/`.
+
+### 2026-11-21 — the route change (sub-task 12.2)
+
+The form of the route the configuration search named is changed (`_dev/docs/spec/jioh/phase-12-the-calibrated-table-and-the-second-rq0-gate.md`, decisions 2 and 3; `_dev/docs/spec/jioh/task-12.2-the-route-change.md`).
+
+**The first verdict stands as run, final**: fail, 5 of 19 judging files against K = 10 (the 2026-11-21 re-measurement above).
+
+**The route.** The table is rewritten as the calibrated table (`docs/data-contracts.md` §10), tuned once, per row, on a new generated tuning set that covers all 32 driver-table cells and is disjoint from the core set and its variants, by a tuning procedure committed before any tuning run. The RQ0 gate is re-asked on it. The second RQ0 gate spec is a file of its own beside `harness/experiments/rq0-gate.yaml`, pinned before any tuning run, and carries the first gate's 19 judging files and its criterion: K = 10 of 19, g = 0.5, N = 100 seeds, and `random` as one uniform draw over the 32 driver-table rows.
+
+**What it is changed against.**
+- The first RQ0 gate spec's statement `failure-procedure`, its clause (3): "spread the prior table missed means the table is rewritten". The clause is followed; the table is rewritten. The form of the rewrite, a table tuned on a tuning set, is one the statement does not name.
+- Phase 12's first spec, committed in `308922a7` and removed on 2026-11-21: the prior table rewritten from reasons, with the nine judging files the configuration search did not run held out. That form is replaced by the calibrated table on a disjoint tuning set. Its sub-task, 12.1, is superseded; its driver table format change, the data contracts' §14 entry of 2026-11-21, is withdrawn, never in force (`fad870ba`); its two cases on the cap are kept as exploratory mechanism evidence in its working folder (`_dev/research/jioh/task-12.1-the-table-rewrite/cap-cases.md`).
+- `docs/data-contracts.md` §10, where the prior table "runs the RQ0 gate and serves as the baseline of RQ5's fragility check": the second RQ0 gate's oracle runs on the calibrated table.
+
+**The ground.** Phase 12's first spec stated (`308922a7`, decision 3) that all 19 judging files' results under the prior table were seen before the rewrite; the tuning set is disjoint from the core set and its variants, and the tuning procedure is committed before any tuning run.
+
+**The configuration search read as RQ5's check of the prior table.** The configuration search's entry above stands as written. Beside it, the search is read as the third of the three checks `docs/research-proposal.md`'s RQ5 names — "how far each row sits from the best configuration a search can find for that situation" — on the prior table, for the rows the search's ten files exercise, under the limits that entry states: the primary boot default alone, no variant file searched, MLFQ's queue count and slice growth moved one at a time. Its reading is that entry's table, the row's quantity beside the best point's. It is not the first two of RQ5's checks — whether different rows of the table yield different configurations, and whether those configurations yield different metrics — and it is not a check of the calibrated table. RQ5's measured checks are outside Phase 12.

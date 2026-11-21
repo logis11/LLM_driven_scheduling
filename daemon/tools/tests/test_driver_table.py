@@ -186,6 +186,58 @@ def test_committed_prior_table_is_clean():
             assert r["batch_bandwidth_cap"] == 0.05
 
 
+# ----------------------------------------------------------------- evidence
+# A row or an entry resting on a traced mechanism names its cases in the
+# evidence document, as `sources` names references (12.1 spec, decisions 12-13).
+
+EVIDENCE_DOC = "# Evidence\n\n## Cases\n\n### `cap-reaches-editor`\n\nThe mechanism.\n"
+
+
+@pytest.fixture
+def evidence_doc(tmp_path):
+    path = tmp_path / "evidence.md"
+    path.write_text(EVIDENCE_DOC)
+    return path
+
+
+def test_evidence_resolving_to_a_case_is_clean(table_file, prior, evidence_doc):
+    row(prior, "dev", False)["evidence"] = ["cap-reaches-editor"]
+    row(prior, "dev", False)["entries"]["MLFQ"]["evidence"] = ["cap-reaches-editor"]
+    assert lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc) == []
+
+
+def test_unknown_evidence_id_is_an_error(table_file, prior, evidence_doc):
+    row(prior, "dev", False)["evidence"] = ["cap-reaches-editor", "nope-case"]
+    errs = lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc)
+    assert any("(dev, background_wanted=false): evidence: 'nope-case' is not a heading" in e for e in errs), errs
+    row(prior, "dev", False)["evidence"] = ["cap-reaches-editor"]
+    row(prior, "dev", False)["entries"]["MLFQ"]["evidence"] = ["nope-case"]
+    errs = lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc)
+    assert any("entry MLFQ: evidence: 'nope-case' is not a heading" in e for e in errs), errs
+
+
+def test_evidence_is_optional_and_never_stands_for_sources(table_file, prior, evidence_doc):
+    assert lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc) == []
+    r = row(prior, "dev", False)
+    r["evidence"] = ["cap-reaches-editor"]
+    r.pop("sources")
+    errs = lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc)
+    assert any("(dev, background_wanted=false)" in e and "sources required" in e for e in errs), errs
+
+
+def test_empty_or_malformed_evidence_is_a_schema_error(table_file, prior, evidence_doc):
+    row(prior, "dev", False)["evidence"] = []
+    assert any("evidence" in e for e in lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc))
+    row(prior, "dev", False)["evidence"] = ["Not An Id"]
+    assert any("evidence" in e for e in lint_table(table_file(prior), SCHEMA, evidence_path=evidence_doc))
+
+
+def test_the_committed_evidence_document_is_where_the_lint_looks():
+    from drivertable.lint import EVIDENCE
+    assert EVIDENCE == REPO / "docs" / "daemon" / "prior-from-reasons-evidence.md"
+    assert EVIDENCE.exists()
+
+
 def test_a_variant_of_table_skips_the_pair_check_and_needs_its_base_beside_it(table_file, prior):
     """10.1: a table derived for a reporting line — the cap band's — declares its base; the byte-identical pair it
     composes is what the line measures, and the base must sit beside it."""

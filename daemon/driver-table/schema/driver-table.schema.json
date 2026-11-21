@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "driver-table.schema.json",
   "title": "Driver table",
-  "description": "One row per (mode, background_wanted); a per-row batch_bandwidth_cap and default; one to four entries, one per algorithm, each an algorithm's params with its provenance. `sources` lists the docs/references.md ids a row's or an entry's judgement rests on. Cross-checks the schema cannot express (32-row key space, default present, role entry counts, LOTTERY batch_share <= cap, byte-identical wanted pairs, sources resolving against references.md and required on the prior table) live in tools/drivertable/lint.py.",
+  "description": "One row per (mode, background_wanted); a per-row batch_bandwidth_cap and default; one to four entries, one per algorithm, each an algorithm's params with its provenance. `sources` lists the docs/references.md ids a row's or an entry's judgement rests on; `evidence`, optional, the case ids of the evidence document (docs/daemon/prior-from-reasons-evidence.md) where it rests on a traced mechanism. Cross-checks the schema cannot express (32-row key space, default present, role entry counts, LOTTERY batch_share <= cap, byte-identical wanted pairs, sources resolving against references.md and required on the prior table, evidence resolving against the evidence document) live in tools/drivertable/lint.py.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -148,6 +148,16 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9-]*$"
                   }
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "description": "the case ids, each a heading of the evidence document (docs/daemon/prior-from-reasons-evidence.md), of the traced mechanisms a row's or an entry's judgement rests on"
                 }
               }
             },
@@ -192,6 +202,16 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9-]*$"
                   }
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "description": "the case ids, each a heading of the evidence document (docs/daemon/prior-from-reasons-evidence.md), of the traced mechanisms a row's or an entry's judgement rests on"
                 }
               }
             },
@@ -242,6 +262,16 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9-]*$"
                   }
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "description": "the case ids, each a heading of the evidence document (docs/daemon/prior-from-reasons-evidence.md), of the traced mechanisms a row's or an entry's judgement rests on"
                 }
               }
             },
@@ -278,6 +308,16 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9-]*$"
                   }
+                },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "description": "the case ids, each a heading of the evidence document (docs/daemon/prior-from-reasons-evidence.md), of the traced mechanisms a row's or an entry's judgement rests on"
                 }
               }
             }
@@ -291,6 +331,16 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]*$"
           }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "description": "the case ids, each a heading of the evidence document (docs/daemon/prior-from-reasons-evidence.md), of the traced mechanisms a row's or an entry's judgement rests on"
         }
       }
     }

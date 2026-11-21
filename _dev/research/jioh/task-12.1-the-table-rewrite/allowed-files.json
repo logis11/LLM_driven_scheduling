@@ -1,0 +1,899 @@
+{
+ "held_out": [
+  "c1-compile",
+  "c1-compile@corner-high",
+  "c1-compile@corner-low",
+  "c1-compile@venue-x0.8",
+  "c1-compile@venue-x1.25",
+  "c1-ml-train",
+  "c1-ml-train@corner-high",
+  "c1-ml-train@corner-low",
+  "c1-ml-train@venue-x0.8",
+  "c1-ml-train@venue-x1.25",
+  "c2-p1a",
+  "c2-p1a@corner-high",
+  "c2-p1a@corner-low",
+  "c2-p1a@replay",
+  "c2-p1a@seg1-120s",
+  "c2-p1a@seg1-30s",
+  "c2-p1a@venue-x0.8",
+  "c2-p1a@venue-x1.25",
+  "c2-p2a",
+  "c2-p2a-idle",
+  "c2-p2a@chain-x1.2",
+  "c2-p2a@chain-x1.4",
+  "c2-p2a@corner-high",
+  "c2-p2a@corner-low",
+  "c2-p2a@seg1-120s",
+  "c2-p2a@seg1-30s",
+  "c2-p2a@venue-x0.8",
+  "c2-p2a@venue-x1.25",
+  "c2-p2b",
+  "c2-p2b@chain-x1.2",
+  "c2-p2b@chain-x1.4",
+  "c2-p2b@corner-high",
+  "c2-p2b@corner-low",
+  "c2-p2b@seg1-120s",
+  "c2-p2b@seg1-30s",
+  "c2-p2b@venue-x0.8",
+  "c2-p2b@venue-x1.25",
+  "c2-p3a",
+  "c2-p3a@seg1-120s",
+  "c2-p3a@seg1-30s",
+  "c2-p3a@venue-x0.8",
+  "c2-p3a@venue-x1.25",
+  "c7-browsing",
+  "c7-browsing@corner-high",
+  "c7-browsing@corner-low",
+  "c7-browsing@replay",
+  "c7-browsing@venue-x0.8",
+  "c7-browsing@venue-x1.25",
+  "c7-meeting",
+  "c7-meeting@replay",
+  "c7-meeting@venue-x0.8",
+  "c7-meeting@venue-x1.25",
+  "c7-office",
+  "c7-office@corner-high",
+  "c7-office@corner-low",
+  "c7-office@venue-x0.8",
+  "c7-office@venue-x1.25"
+ ],
+ "allowed": [
+  {
+   "workload_id": "c1-backup",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "backup",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-browsing",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "browsing",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-dev",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "dev",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-gaming",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "gaming",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-idle",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "idle",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-indexing",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "indexing",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-mail",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "mail",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-media",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "media",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-meeting",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "meeting",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-office",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "office",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-photo",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "photo",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-render",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "render",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-transcode",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "transcode",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-video-edit",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "video-edit",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c2-p1b",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "dev",
+     true
+    ],
+    [
+     "indexing",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c2-p3b",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "video-edit",
+     true
+    ],
+    [
+     "backup",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c3-creation",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "photo",
+     true
+    ],
+    [
+     "video-edit",
+     true
+    ],
+    [
+     "transcode",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c3-evening",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "browsing",
+     true
+    ],
+    [
+     "gaming",
+     true
+    ],
+    [
+     "media",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c3-workday",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "browsing",
+     true
+    ],
+    [
+     "office",
+     true
+    ],
+    [
+     "compile",
+     true
+    ],
+    [
+     "mail",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c4-compile",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "compile",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c4-gaming",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "gaming",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c4-office",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "office",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c5-t4",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "media",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c5-t5",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "media",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c6-alias",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "media",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c6-dual",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "ambiguous",
+     null
+    ]
+   ]
+  },
+  {
+   "workload_id": "c6-fold",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "browsing",
+     true
+    ],
+    [
+     "meeting",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c6-spoof",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "browsing",
+     true
+    ],
+    [
+     "browsing",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-backup",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "backup",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-compile",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "compile",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-idle",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "idle",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-indexing",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "indexing",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-mail",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "mail",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-media",
+   "base": null,
+   "group": "other",
+   "rows": [
+    [
+     "media",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-ml-train",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "ml-train",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-photo",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "photo",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-render",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "render",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-transcode",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "transcode",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-video-edit",
+   "base": null,
+   "group": "searched",
+   "rows": [
+    [
+     "video-edit",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-render@venue-x0.8",
+   "base": "c1-render",
+   "group": "variant",
+   "rows": [
+    [
+     "render",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-render@venue-x1.25",
+   "base": "c1-render",
+   "group": "variant",
+   "rows": [
+    [
+     "render",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-transcode@venue-x0.8",
+   "base": "c1-transcode",
+   "group": "variant",
+   "rows": [
+    [
+     "transcode",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c1-transcode@venue-x1.25",
+   "base": "c1-transcode",
+   "group": "variant",
+   "rows": [
+    [
+     "transcode",
+     true
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-compile@corner-high",
+   "base": "c7-compile",
+   "group": "variant",
+   "rows": [
+    [
+     "compile",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-compile@corner-low",
+   "base": "c7-compile",
+   "group": "variant",
+   "rows": [
+    [
+     "compile",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-compile@venue-x0.8",
+   "base": "c7-compile",
+   "group": "variant",
+   "rows": [
+    [
+     "compile",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-compile@venue-x1.25",
+   "base": "c7-compile",
+   "group": "variant",
+   "rows": [
+    [
+     "compile",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev@corner-high",
+   "base": "c7-dev",
+   "group": "variant",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev@corner-low",
+   "base": "c7-dev",
+   "group": "variant",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev@replay",
+   "base": "c7-dev",
+   "group": "variant",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev@venue-x0.8",
+   "base": "c7-dev",
+   "group": "variant",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-dev@venue-x1.25",
+   "base": "c7-dev",
+   "group": "variant",
+   "rows": [
+    [
+     "dev",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@chain-x1.2",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@chain-x1.4",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@corner-high",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@corner-low",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@venue-x0.8",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-gaming@venue-x1.25",
+   "base": "c7-gaming",
+   "group": "variant",
+   "rows": [
+    [
+     "gaming",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-ml-train@corner-high",
+   "base": "c7-ml-train",
+   "group": "variant",
+   "rows": [
+    [
+     "ml-train",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-ml-train@corner-low",
+   "base": "c7-ml-train",
+   "group": "variant",
+   "rows": [
+    [
+     "ml-train",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-ml-train@venue-x0.8",
+   "base": "c7-ml-train",
+   "group": "variant",
+   "rows": [
+    [
+     "ml-train",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-ml-train@venue-x1.25",
+   "base": "c7-ml-train",
+   "group": "variant",
+   "rows": [
+    [
+     "ml-train",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-photo@venue-x0.8",
+   "base": "c7-photo",
+   "group": "variant",
+   "rows": [
+    [
+     "photo",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-photo@venue-x1.25",
+   "base": "c7-photo",
+   "group": "variant",
+   "rows": [
+    [
+     "photo",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-render@venue-x0.8",
+   "base": "c7-render",
+   "group": "variant",
+   "rows": [
+    [
+     "render",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-render@venue-x1.25",
+   "base": "c7-render",
+   "group": "variant",
+   "rows": [
+    [
+     "render",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-transcode@venue-x0.8",
+   "base": "c7-transcode",
+   "group": "variant",
+   "rows": [
+    [
+     "transcode",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-transcode@venue-x1.25",
+   "base": "c7-transcode",
+   "group": "variant",
+   "rows": [
+    [
+     "transcode",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-video-edit@venue-x0.8",
+   "base": "c7-video-edit",
+   "group": "variant",
+   "rows": [
+    [
+     "video-edit",
+     false
+    ]
+   ]
+  },
+  {
+   "workload_id": "c7-video-edit@venue-x1.25",
+   "base": "c7-video-edit",
+   "group": "variant",
+   "rows": [
+    [
+     "video-edit",
+     false
+    ]
+   ]
+  }
+ ]
+}

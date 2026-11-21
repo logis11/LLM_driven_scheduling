@@ -1,5 +1,7 @@
 # 12.1 — The table rewrite
 
+> Superseded on 2026-11-21 by `_dev/docs/spec/jioh/phase-12-the-calibrated-table-and-the-second-rq0-gate.md`.
+
 Sub-task 12.1 of 인지오's Phase 12 (`_dev/docs/spec/jioh/phase-12-the-table-rewrite-and-the-second-rq0-run.md`, decisions 1, 2, 3, 8 and 9), decided on 2026-11-21: the prior driver table rewritten from reasons — which knobs a rule may set, what a rule rests on and how it is confirmed, the limit on retries, the value a knob takes where no rule stands, the check on the composed rows, the file, the driver table format's change and the restated definition, the agreement, the pair review, and the freeze.
 
 ## Scope

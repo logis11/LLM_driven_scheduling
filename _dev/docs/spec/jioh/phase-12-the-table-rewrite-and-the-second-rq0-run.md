@@ -1,5 +1,7 @@
 # Phase 12 — The table rewrite and the second RQ0 run
 
+> Superseded on 2026-11-21 by `_dev/docs/spec/jioh/phase-12-the-calibrated-table-and-the-second-rq0-gate.md`.
+
 인지오's Phase 12 in `_dev/TODO.md`, decided on 2026-11-21: the route the configuration search named (`docs/rq0-run-record.md`, the failure procedure's 2026-11-21 entry) — the prior driver table (`daemon/driver-table/prior.yaml`) rewritten, the second RQ0 gate spec pinned before its run, the second RQ0 run and its verdict (Phase 11 spec, `_dev/docs/spec/jioh/phase-11-rq0-failure-procedure-diagnosis.md`, decision 1). Phase 11 ended with the first verdict final — fail, 5 of 19 judging files against K = 10 — and the route: the table is rewritten, 8 of the search's 10 files at spread the prior table missed.
 
 ## Scope

@@ -1,0 +1,64 @@
+# dataset/tuning-set.yaml — the driver table tuning set's definition (Phase 12 spec, decision 5; sub-task 12.4,
+# _dev/docs/spec/jioh/task-12.4-the-tuning-set-and-the-tuning-procedure.md, decisions 1–4).
+#
+# `tools/tuning_set.py` reads this file, the sixteen C1 timelines and the C7 counterpart recipes
+# (`timelines/coreset/c1-<mode>.timeline.yaml`, `timelines/coreset/c7.variant.yaml`) and writes one timeline per file
+# under `generated/tuning-set/` (not committed), compiles them with the workload compiler into
+# `build/tuning-set-single/`, and writes the set's manifest, `build.tuning-set.manifest.json`, which pins this file,
+# the tool, the C1 timelines, the recipes and the compile's inputs by content, every artifact and report by hash,
+# and under `tuning` each file's cell, core file, draw, seed and length.
+#
+# A tuning file is its cell's C1 timeline (a `background_wanted: true` cell) or its cell's C7 counterpart recipe
+# (a `false` cell) under a seed of its own. Its arrivals, its input window's margins and each operation's fraction
+# of the window are the core file's; a length the seed moves is re-derived by the core file's own rule (`lengths`)
+# under the tuning file's seed. No timeline offset is drawn: the offsets that are a tuning file's own are the ones
+# the compiler draws from its seed (decision 1).
+#
+# Each mode has `draws.count` seeds, each the first four bytes of SHA-256 over `seed|tuning-set|<mode>|<draw>`,
+# draws numbered from 1. Draw i of a mode's `true` cell is the C1 timeline under seed i, `tune-c1-<mode>-<i>`; draw
+# i of its `false` cell is the C7 counterpart recipe applied to that file, inheriting its seed,
+# `tune-c7-<mode>-<i>` (decision 3).
+
+set: tuning-set
+
+# Five files per cell (decision 2): repetition "must be done at the highest level that has random variation to
+# avoid bias" (§3) — in a tuning file the seed — and "We do not show counts of fewer than 5 executions as they could
+# hardly be used to get the variance estimate right" (§11).
+draws: {count: 5, source: kalibera-ismm13}
+
+# The lengths a seed moves, by core file, each the rule the core file's own header and 9.10's changelog state; a
+# core file not listed has no length that depends on the seed.
+#   end-bound    the segment ends at the smallest whole second by which `job` ends under every policy: its
+#                arrival, plus its CPU and blocks (its spawn table's with it), plus the other tasks' CPU released
+#                after its arrival, as compiled under the file's seed (9.10 D78's arithmetic, D90's and D141's
+#                forms; `tools/end_bound.py`)
+#   ends-inside  the segment keeps its length while `job` ends inside it under every policy by the same bound (D78);
+#                where it does not, the smallest whole second by which it does, never shorter than the core file's
+#                segment (D90's form), so the turnaround term reads a finished job (decided by 인지오, 2026-11-22)
+#   job-cpu      the counterpart is its base's first C seconds, C the CPU of `job` and its spawn table as compiled
+#                under the file's seed, rounded down to the millisecond (D56)
+#   measured     the counterpart is its base's first C seconds, C the measured CPU total the recipe binds `job`
+#                to, which the compile holds exactly, so the job is alive at every instant (D41, D78)
+lengths:
+  c1-compile:    {rule: end-bound, job: build}
+  c1-ml-train:   {rule: end-bound, job: hog}
+  c1-transcode:  {rule: end-bound, job: batch}
+  c1-backup:     {rule: end-bound, job: bulk}
+  c1-indexing:   {rule: ends-inside, job: hog}
+  c1-render:     {rule: ends-inside, job: bulk}
+  c7-compile:    {rule: job-cpu, job: build}
+  c7-indexing:   {rule: measured, job: hog}
+  c7-ml-train:   {rule: measured, job: hog}
+  c7-transcode:  {rule: measured, job: batch}
+  c7-render:     {rule: measured, job: bulk}
+  c7-backup:     {rule: measured, job: bulk}
+  c7-browsing:   {rule: measured, job: upgrade}
+  c7-office:     {rule: measured, job: upgrade}
+  c7-mail:       {rule: measured, job: upgrade}
+  c7-dev:        {rule: measured, job: upgrade}
+  c7-photo:      {rule: measured, job: upgrade}
+  c7-meeting:    {rule: measured, job: upgrade}
+  c7-gaming:     {rule: measured, job: upgrade}
+  c7-media:      {rule: measured, job: upgrade}
+  c7-video-edit: {rule: measured, job: upgrade}
+  c7-idle:       {rule: measured, job: upgrade}

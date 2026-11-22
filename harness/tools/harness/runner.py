@@ -438,7 +438,8 @@ def process_run(run: RunSpec, ctx: RunContext) -> dict:
     recognizing run, the graded queries and the flip aggregates — or those served from the results cache
     under `result_key`, the records files placed in the run directory as if built. Returns a dict with
     `aggregates`, `messages`, `grade_rows`, `executed`, `cached`, `results_cached`, `results_entry` (the
-    results-cache entry holding them) and `seconds`, or
+    results-cache entry holding them), `daemon_entry` and `simulator_entry` (the two execution-cache entries) and
+    `seconds`, or
     `failure` with the reason when an invocation or a reader failed (the run's outputs then removed).
     Beside them `peak_rss` (bytes: the largest resident set of this process and the programs it started,
     sampled, or a program's own peak where larger) and `bytes` (the run directory and the cache entries the
@@ -486,7 +487,8 @@ def process_run(run: RunSpec, ctx: RunContext) -> dict:
                 _store_results(entry, run_dir, kept)
                 from_cache = False
         return {**kept, "executed": int(not d.cached) + int(not s.cached), "cached": int(d.cached) + int(s.cached),
-                "results_cached": from_cache, "results_entry": str(entry), "seconds": round(time.time() - t0, 1),
+                "results_cached": from_cache, "results_entry": str(entry), "daemon_entry": str(d.entry),
+                "simulator_entry": str(s.entry), "seconds": round(time.time() - t0, 1),
                 "peak_rss": sampler.peak, "bytes": _bytes_on_disk([run_dir, d.entry, s.entry, entry])}
     except (RunError, ValueError, OSError) as exc:
         for name in RUN_FILES + RESULT_FILES:

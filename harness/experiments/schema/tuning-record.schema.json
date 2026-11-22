@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tuning-record.schema.json",
+ "title": "Tuning record",
+ "description": "What the tuning tool (tools/tune.py) reads from a tuning run's points file (sub-task 12.4, decisions 22–25): the procedure and its SHA-256, the points file's and the table's SHA-256, per row the picked point, its mean quantity and the five draws' quantities with their spread, the best point, the tied points, the entries' points and bases, the points out of the pick and why, the boot default out of the pick on a file, the longest wait on each file under the picked point marked against the reopen condition; the identical pairs and their cases; the changes made after the commit; the procedure's statements. A quantity is a decimal string, or `inf` above every finite one (decision 7).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["tuning", "procedure", "procedure_sha256", "points_sha256", "table", "table_sha256", "read", "pins",
+              "points", "files", "boot_default", "floors", "reopen_us", "rows", "identical_pairs", "changes",
+              "statements"],
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "quantity": {"type": "string", "pattern": "^(inf|-?[0-9]+\\.[0-9]+)$"},
+  "out": {"type": "object", "additionalProperties": false, "required": ["point", "failed"],
+          "properties": {"point": {"type": "string"}, "failed": {"type": "array", "items": {"type": "string"}}}}
+ },
+ "properties": {
+  "tuning": {"type": "string"},
+  "procedure": {"type": "string"},
+  "procedure_sha256": {"$ref": "#/$defs/sha256"},
+  "points_sha256": {"$ref": "#/$defs/sha256"},
+  "table": {"type": "string"},
+  "table_sha256": {"$ref": "#/$defs/sha256"},
+  "read": {"type": "string"},
+  "pins": {"type": "object"},
+  "points": {"type": "integer"},
+  "files": {"type": "integer"},
+  "boot_default": {"type": "string"},
+  "floors": {"type": "object"},
+  "reopen_us": {"type": "integer"},
+  "rows": {
+   "type": "array", "minItems": 32, "maxItems": 32,
+   "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["mode", "background_wanted", "files", "scored", "point", "moved", "longest_waits"],
+    "properties": {
+     "mode": {"type": "string"},
+     "background_wanted": {"type": "boolean"},
+     "files": {"type": "array", "items": {"type": "string"}},
+     "scored": {"type": "boolean"},
+     "point": {"type": "string"},
+     "moved": {"type": "boolean"},
+     "quantity": {"$ref": "#/$defs/quantity"},
+     "draws": {"type": "array", "items": {"$ref": "#/$defs/quantity"}},
+     "spread": {"$ref": "#/$defs/quantity"},
+     "best": {"type": "string"},
+     "best_quantity": {"$ref": "#/$defs/quantity"},
+     "tied": {"type": "array", "items": {"type": "string"}},
+     "read": {"type": "integer"},
+     "out": {"type": "array", "items": {"$ref": "#/$defs/out"}},
+     "boot_out": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+     "entries": {"type": "object", "additionalProperties": {
+      "type": "object", "additionalProperties": false, "required": ["point", "basis"],
+      "properties": {"point": {"type": "string"}, "basis": {"enum": ["schema-default", "tuned"]},
+                     "tied": {"type": "integer"}, "read": {"type": "integer"}, "failed": {"type": "integer"}}}},
+     "longest_waits": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["workload_id", "longest_us", "over_reopen"],
+      "properties": {"workload_id": {"type": "string"}, "longest_us": {"type": "integer"},
+                     "over_reopen": {"type": "boolean"}}}}
+    }
+   }
+  },
+  "identical_pairs": {"type": "object", "additionalProperties": {
+   "enum": ["no-scored-term", "no-gain-past-the-floor", "the-same-tuned-point"]}},
+  "changes": {"type": "object"},
+  "statements": {"type": "array"}
+ }
+}

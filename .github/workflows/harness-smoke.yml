@@ -19,5 +19,6 @@ jobs:
       - run: make -C dataset dataset
       - run: make -C dataset variants    # the RQ0 gate spec lists the variant files (9.14)
       - run: make -C dataset generated   # the generated layer's sets; `check` reads every manifest (9.19)
+      - run: make -C dataset tuning-set  # the driver table tuning set; `check` reads its manifest (12.4)
       - run: make -C dataset check       # the build the harness reads is the blessed one (9.18)
       - run: make -C harness smoke

@@ -3,7 +3,10 @@
 Everything JSON Schema can say lives in driver-table.schema.json; this module
 adds the cross-checks it cannot: the 32-row key space, default ∈ entries,
 role-specific entry counts, LOTTERY's batch_share ≤ cap, the byte-identical
-wanted-pair check, and `sources`: every id resolves to a heading in
+wanted-pair check — which a calibrated table's pair passes only when both rows
+carry the identical-pair statement with the same case, the statement allowed on
+a calibrated table alone and on no row whose pair is not identical (12.4
+decisions 18 and 19) — and `sources`: every id resolves to a heading in
 docs/references.md, and the prior table carries a non-empty list on every row
 and every `basis: theory` entry (a judgement rests on a reference).
 """
@@ -89,6 +92,8 @@ def lint_table(path, schema_path, references_path=REFERENCES):
         if cap is not None and not CAP_RANGE[0] <= cap <= CAP_RANGE[1]:
             errors.append(f"{path.name}: row {k}: batch_bandwidth_cap {cap} outside "
                           f"[{CAP_RANGE[0]}, {CAP_RANGE[1]}]")
+        if "identical_pair" in row and role != "calibrated":
+            errors.append(f"{path.name}: row {k}: identical_pair is allowed on a calibrated table only")
         if role == "prior" and len(entries) != 1:
             errors.append(f"{path.name}: prior table: row {k} must carry exactly one entry "
                           f"(has {len(entries)})")
@@ -133,9 +138,23 @@ def lint_table(path, schema_path, references_path=REFERENCES):
         if a is None or b is None:
             continue
         if a["default"] in a["entries"] and b["default"] in b["entries"]:
-            if compose(a, a["default"]) == compose(b, b["default"]):
-                errors.append(f"{path.name}: {mode}: wanted=true and wanted=false default "
-                              f"configurations are byte-identical")
+            identical = compose(a, a["default"]) == compose(b, b["default"])
+            stated = a.get("identical_pair"), b.get("identical_pair")
+            if identical:
+                if role == "calibrated" and stated[0] is not None and stated[0] == stated[1]:
+                    continue
+                if role == "calibrated" and stated != (None, None):
+                    errors.append(f"{path.name}: {mode}: wanted=true and wanted=false default "
+                                  f"configurations are byte-identical and the two rows' identical_pair "
+                                  f"differ ({stated[0]!r}, {stated[1]!r})")
+                else:
+                    errors.append(f"{path.name}: {mode}: wanted=true and wanted=false default "
+                                  f"configurations are byte-identical")
+            else:
+                for r in (a, b):
+                    if "identical_pair" in r:
+                        errors.append(f"{path.name}: row {_key(r)}: identical_pair, but its pair's default "
+                                      f"configurations are not byte-identical")
     return errors
 
 

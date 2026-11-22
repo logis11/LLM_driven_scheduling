@@ -1,0 +1,5047 @@
+{
+  "artifacts": {
+    "tuning-set-single/tune-c1-backup-1.workload.json": "479f3fe5c72029b63a0909a53a3e18ce48e60633572562bf4f0208963cb7fd86",
+    "tuning-set-single/tune-c1-backup-2.workload.json": "576551f292b47d1ca973e765aa3f0b425dcdb43b9c3be995e929c58e66173762",
+    "tuning-set-single/tune-c1-backup-3.workload.json": "01b9d26f566c47602fc59f2c4a2baf49ce26fc8f9bea7b968730850d25b2da2e",
+    "tuning-set-single/tune-c1-backup-4.workload.json": "2f17f2a330583c1c078c96b94893af593ffba05ea1c2df128998614c402545be",
+    "tuning-set-single/tune-c1-backup-5.workload.json": "082ae7181fc6a8daa68034253a497e6644eb5540b434410929c7f26c07a7e637",
+    "tuning-set-single/tune-c1-browsing-1.workload.json": "70d59a479b12b2229261f2c19d4848707c58b34ae3adb41d2da594fef54e3e3f",
+    "tuning-set-single/tune-c1-browsing-2.workload.json": "74e4075099085b8298f6bbd6e8728335baf4b9c1af14d864f5158a652050472a",
+    "tuning-set-single/tune-c1-browsing-3.workload.json": "254aa3c325a604f8f99e839e09ba4e71b9520a25a803fdb17689f42795e4c6b5",
+    "tuning-set-single/tune-c1-browsing-4.workload.json": "bdca13f1911549a14b404abe6abfaeb5bc0346aae5f13002cd57eeceeeee2225",
+    "tuning-set-single/tune-c1-browsing-5.workload.json": "643d6468275c64db0cb92c16cb5491a63c26eeec4f27a3f6dfaeb4919bd206da",
+    "tuning-set-single/tune-c1-compile-1.workload.json": "3b3536b3263fec4d968ecfaa9444fad9a78327b9cc3b1f78a948af14052261e4",
+    "tuning-set-single/tune-c1-compile-2.workload.json": "51f5ce5e79ff7a7b9e7c56787f96db5fed6852d02afbac372eb22efe59d3dac2",
+    "tuning-set-single/tune-c1-compile-3.workload.json": "75d393e4fea37a7c628fdd47872b5eef5fd4b8c9d3a2bdbc8c5b9fa61b0d63f1",
+    "tuning-set-single/tune-c1-compile-4.workload.json": "f2c60fd7c33b51020af559885fd860103b6c86787ae74654e9c6893a466c6ab5",
+    "tuning-set-single/tune-c1-compile-5.workload.json": "1063c0d433cee69c751c9e0f150f7a7ad2ce9115a7e30d5fed99e78a8b18cb8b",
+    "tuning-set-single/tune-c1-dev-1.workload.json": "d37de943fe98d357ef42afb0a3f57a1226b69ef4bf3e75570842b168c77f136b",
+    "tuning-set-single/tune-c1-dev-2.workload.json": "ef93abb44f3600ef10b186df46122426e780fadddca84d3feaf2d79551c866e0",
+    "tuning-set-single/tune-c1-dev-3.workload.json": "d538c7468f09e2be5d05d35c8d9844c0df9deb494ebb5accf4d166c005f22dea",
+    "tuning-set-single/tune-c1-dev-4.workload.json": "649ff79d139f894b21def32fafccb0c03fee5482d45484bb56274af093b936b3",
+    "tuning-set-single/tune-c1-dev-5.workload.json": "556a44435acbd524ec25759524a70cf5b2ed77d1be5385cad5a9126d111ab0ea",
+    "tuning-set-single/tune-c1-gaming-1.workload.json": "8a24a11bafc261171016f5de1a103b24837d7cd6cdc29479ba3d5020ea63b0f9",
+    "tuning-set-single/tune-c1-gaming-2.workload.json": "4bcba9560e18d3b62f4c2ce4052a9a9edb42645336296897e56129d0d3540eee",
+    "tuning-set-single/tune-c1-gaming-3.workload.json": "476366ab460422b1a36435a36edcea29ca52e4dc42f982cbc23accc7b4a8cbfd",
+    "tuning-set-single/tune-c1-gaming-4.workload.json": "d69456aceb7bc7f08d0e310546ce4413c49f7fe05e8b42492592b7eb2ffa13d8",
+    "tuning-set-single/tune-c1-gaming-5.workload.json": "24569d168cfaf5612cc9df46b52af347b7a76efe57df23384054372cf678c05c",
+    "tuning-set-single/tune-c1-idle-1.workload.json": "98062f1d8446af581a5fdc0c1c7d5982503fd8a3a4e6cc602eb7b64f7a3d6c2c",
+    "tuning-set-single/tune-c1-idle-2.workload.json": "883e1cd5d9564eec20281aa77a0b25d62739de00b726fb3d491ea3b1418a5fd6",
+    "tuning-set-single/tune-c1-idle-3.workload.json": "b50855f7c1eec5a63c054ebc839a8971d619b2d1452d1ae5e30ed588e9409f85",
+    "tuning-set-single/tune-c1-idle-4.workload.json": "c67cd8f753dc956da629fa0a4d7c5b3de93e992f07546427390f7e2c11811827",
+    "tuning-set-single/tune-c1-idle-5.workload.json": "3df0898932555559eb7a7969a0fe46d36fba87b8271f02ae86c4ed8bfd2150ed",
+    "tuning-set-single/tune-c1-indexing-1.workload.json": "d448aa64b07ca5af6669834a9082e37992eb708f0765c2c0c9cc7820feb12076",
+    "tuning-set-single/tune-c1-indexing-2.workload.json": "004229829ede264ed9f1908b7d6d7e54b2a7f32aec3a7470628e604aaab7d20e",
+    "tuning-set-single/tune-c1-indexing-3.workload.json": "e2beca99ea36553a8c1cc9cae41900e16ce91b4409be7558ec19b496a04d6ee0",
+    "tuning-set-single/tune-c1-indexing-4.workload.json": "e732145b0f8a417f39812d8f57ac88fd1395f2c41c6519326e433423df5d6864",
+    "tuning-set-single/tune-c1-indexing-5.workload.json": "90935fc2b3decafb8eab00a96074a9c8a5681dcaecf8852bcfafb2f9e1909eff",
+    "tuning-set-single/tune-c1-mail-1.workload.json": "95fe6d3f8864170b3837069bb5090906b40d0c498b5ca691abb242ab44fafc96",
+    "tuning-set-single/tune-c1-mail-2.workload.json": "fc7d03d9dd952ad10b87fe4ca000632cbd4655d5ab3bcd629db373cfb9b022c3",
+    "tuning-set-single/tune-c1-mail-3.workload.json": "7a9858a5f87c849b9be56242c992c4e353ce08fbc2799926c81a71d51363e2fa",
+    "tuning-set-single/tune-c1-mail-4.workload.json": "4ab7c5cbc3456b8a448b7fcbca17492d262c63aa6147a0a92ff37427cdeb3a4e",
+    "tuning-set-single/tune-c1-mail-5.workload.json": "51b84bc508ddf2f8c3de595cc909765810ddd2a8580725dc26190af3111b11c7",
+    "tuning-set-single/tune-c1-media-1.workload.json": "39d61c53c2e74b1c100d798c5a1a4426e01fa3a849754e44ba5e89b01ea04a81",
+    "tuning-set-single/tune-c1-media-2.workload.json": "6c40f771f792929f48447bd933816532a45457b4f26353d7c2e6dbdbdf5833af",
+    "tuning-set-single/tune-c1-media-3.workload.json": "4bab8d33675bd2dccfc2ca351c4ddd424c4d52a0b195c95110f5d11baf7bcff9",
+    "tuning-set-single/tune-c1-media-4.workload.json": "17bb0672447c59b4a431170661628ae1af65e9e853a5b61a231817f037089fc3",
+    "tuning-set-single/tune-c1-media-5.workload.json": "5adbf3b90ace3fd10b37ca31eb170007ad8492721bd7cfb52c255c1bb09604a8",
+    "tuning-set-single/tune-c1-meeting-1.workload.json": "df89d02c98045fd64a452c8a848a06f0be0b0502ea4934d225a9a83add0e3b6e",
+    "tuning-set-single/tune-c1-meeting-2.workload.json": "54b776e8f133ab75a51334ad19d848560ed60620039c745842f7d5889e235cda",
+    "tuning-set-single/tune-c1-meeting-3.workload.json": "afb351435a798f295fe871ed821645aca1e900fbb3b44cd60040831b9671ace9",
+    "tuning-set-single/tune-c1-meeting-4.workload.json": "e793149a499b8f6789040f8964064416fcd2f978cc18c9f4f6f7121485cc3791",
+    "tuning-set-single/tune-c1-meeting-5.workload.json": "39f50679ee2696856027b1776bd6ea713bb335e588ada671f1d4eb5c4936f009",
+    "tuning-set-single/tune-c1-ml-train-1.workload.json": "f7607eb8353a08e21048b8b7e601f46f367e5ea356df429a7297f9f5e58fca13",
+    "tuning-set-single/tune-c1-ml-train-2.workload.json": "2c3556d963d27ae650d94fd3f43fe2cf9a52a6d9f887fd162f5e149d2df2083c",
+    "tuning-set-single/tune-c1-ml-train-3.workload.json": "51bccb82aabb6423df6b81903245582a5536dd073637858d05301803fa7bba37",
+    "tuning-set-single/tune-c1-ml-train-4.workload.json": "f27146e3354210654f12154ce8d17589e356b69a1acaeead191af0fcda79e5eb",
+    "tuning-set-single/tune-c1-ml-train-5.workload.json": "07d500aeba66f9a26d4f5d22d919b779393bb8c3c6fba56b8495b5ba18f11ddc",
+    "tuning-set-single/tune-c1-office-1.workload.json": "d919c337eec4796d65bb94b2440eacaaf8d56772343c11cc4a2d415441ffae23",
+    "tuning-set-single/tune-c1-office-2.workload.json": "6d23f79a6dbfab80512748b886efc53103b0d941ccad79dfe41ce2a77435f33c",
+    "tuning-set-single/tune-c1-office-3.workload.json": "3c89fc3153ac4111e870ff2db60ef4f10d0e028f0cecbbffddc14ae39480146d",
+    "tuning-set-single/tune-c1-office-4.workload.json": "46655edd86d0328c86104aa5006232a5c0a0578f38e644a90373703d3eed3244",
+    "tuning-set-single/tune-c1-office-5.workload.json": "714d606e37e6a85fed7b7b37f7d983503102b6cd05eb214f94be55b5327364bd",
+    "tuning-set-single/tune-c1-photo-1.workload.json": "20406f92035a612c922c559d048564df3a42fc6a6375e9f19e1bc95e97126aa5",
+    "tuning-set-single/tune-c1-photo-2.workload.json": "bf50475f6ca1970c058faddf48ba87f2c0bec8359187dab554c90a6c9ad17586",
+    "tuning-set-single/tune-c1-photo-3.workload.json": "ec6c2497746f26e04a8f0d7fdb2d7145a1403cb715e9d90c8140e1d8f9e877e7",
+    "tuning-set-single/tune-c1-photo-4.workload.json": "0696e091d7ba05457331cbe0f13b455f5d8bf1c29a1a55a5d3437769a0316e33",
+    "tuning-set-single/tune-c1-photo-5.workload.json": "09450a127887dc8dee6ecd56ea6011b85e8d1260a6a8319266b13e343fea58b7",
+    "tuning-set-single/tune-c1-render-1.workload.json": "f850636a705e7239b006bd1aea5c97261016bf8e1c615f7a0226c6e299973223",
+    "tuning-set-single/tune-c1-render-2.workload.json": "7a3ebf69a74e4606ca79541b5092ce4f90a2d9ee4cbc0db8df698d9301923eb6",
+    "tuning-set-single/tune-c1-render-3.workload.json": "48d8d4a8f4eb4296b24da990fe39dc390a5a9990120d00a2ffa07dbab73540dc",
+    "tuning-set-single/tune-c1-render-4.workload.json": "1c6a8e3ba79ae02406384fdaebf0cf1d26db8d84cca3037dafe0623a63e9600a",
+    "tuning-set-single/tune-c1-render-5.workload.json": "15e220488232dcd4aba6fabbe8dff30fd40e5f6bc9efb9740e475ad53e8e9b04",
+    "tuning-set-single/tune-c1-transcode-1.workload.json": "9556b9cbd6116352d99c8626eca098bff31fee56439c991f02a337692df1e272",
+    "tuning-set-single/tune-c1-transcode-2.workload.json": "5ef2d4de6c768504cb0a613d9cecd31357a73d37ff5f25e3e85a4d7d0953e62c",
+    "tuning-set-single/tune-c1-transcode-3.workload.json": "a09c19340cb0badd32bfce70629befc7b178bf38efd41ef9f74217566cd2a0fe",
+    "tuning-set-single/tune-c1-transcode-4.workload.json": "d10dc541f640bd2b902ed8bac2dbe8715af5df99a68680c31d2057f53a656b54",
+    "tuning-set-single/tune-c1-transcode-5.workload.json": "c5b9c688bd91e5ffbcb52b1290b22dbcfe753b5ea5fa685d7b327e275bb62799",
+    "tuning-set-single/tune-c1-video-edit-1.workload.json": "5dab749cff186fb5e8c31ece0ffa6b0997df8a3556f304cf51dc8f69130ebb94",
+    "tuning-set-single/tune-c1-video-edit-2.workload.json": "e666a7c72a978d8776ca137eeaf800097fcd8ce566cebbcbd6308f19047f07bb",
+    "tuning-set-single/tune-c1-video-edit-3.workload.json": "43bbf884c83aa84d67fd12f78db62cb43fecc4c44a3a609334ad3138b37bba8a",
+    "tuning-set-single/tune-c1-video-edit-4.workload.json": "d2c6f748b9560d1bda182e522605cedf31e93c84cd89804285c287c11f0237fa",
+    "tuning-set-single/tune-c1-video-edit-5.workload.json": "a0e95dfa4fe452b6289164883bbcb8a7a87e0f21f1ce6a658f23b216e14eb0df",
+    "tuning-set-single/tune-c7-backup-1.workload.json": "f9981af961d3640eca4244b9c0b66f6b235e2360bbb9c63d5e95dabbcbfa6f50",
+    "tuning-set-single/tune-c7-backup-2.workload.json": "b7f44a2e4258e3bd627ac8f9649c073fc313519bb5de29f31dd5b3ad01d21af3",
+    "tuning-set-single/tune-c7-backup-3.workload.json": "26a14aec66b77460674182906c05ae21502b907ddc35e583c65e7a6679d2f53a",
+    "tuning-set-single/tune-c7-backup-4.workload.json": "d06fbfc3e8bb6891c3b10f33e83fe36c633b12a7ce83d2982104ea1d12539007",
+    "tuning-set-single/tune-c7-backup-5.workload.json": "ba012e6f51cd0216a26e1250daa14790fb444945aa84da4cd0c2c6f546979065",
+    "tuning-set-single/tune-c7-browsing-1.workload.json": "fd6b4a6af7542ca125f2fe61f79af9c3ad5be3c2203de1a147103b4a8843563c",
+    "tuning-set-single/tune-c7-browsing-2.workload.json": "736894c15622bdcabe8b1f9e0304925ad4a058c30745c0fa33e11071f6faca13",
+    "tuning-set-single/tune-c7-browsing-3.workload.json": "f836cd52422b907c9eeeb05f0935115e22f6a669d47a6489c6bfdb238dd2a90e",
+    "tuning-set-single/tune-c7-browsing-4.workload.json": "ea87ee6c32f7662f170b8b0e32a556586821c60cd1751e15e1877aab59bb6d70",
+    "tuning-set-single/tune-c7-browsing-5.workload.json": "9e1a50c628dd8bb3175c39ab955c78755abc277516da1865fc73836cedb5c496",
+    "tuning-set-single/tune-c7-compile-1.workload.json": "7a5ec7ab230157bb051ec8bd7a51ad221c1183ec0a8016116df76e330b6886c5",
+    "tuning-set-single/tune-c7-compile-2.workload.json": "68d75df6686cdbbd9ce7b1893771f89e61e2a910a6039c6e71ff59b0c9f92694",
+    "tuning-set-single/tune-c7-compile-3.workload.json": "bfb2f383c7382c8c4b077e24e606497fcfa86584410b09b4234f6ef4722aeaed",
+    "tuning-set-single/tune-c7-compile-4.workload.json": "552501db5ed33199e05b7c0063b37bc76b96383454bc28e2c80bdd2e47f13041",
+    "tuning-set-single/tune-c7-compile-5.workload.json": "afb1e27ab31afa46d07130eb0b65a0d7d377aebe48abee2cf6ab49c20d57a5d9",
+    "tuning-set-single/tune-c7-dev-1.workload.json": "56586760aa43619aa58ec065415279e7093a05aad22f9b15ad0a1f94d8c76a9c",
+    "tuning-set-single/tune-c7-dev-2.workload.json": "69b7a1835aa26e26c17751dc833d6c06751d6292a8001829ce434d1add410452",
+    "tuning-set-single/tune-c7-dev-3.workload.json": "dedf5d297e2cbc9af4517448e866b58cab29e1aab612690229f9a4139910497a",
+    "tuning-set-single/tune-c7-dev-4.workload.json": "2d7944ee8a365393a6f08152ee64d42e2b31331e4c76ee31aab1373dc60e1ee3",
+    "tuning-set-single/tune-c7-dev-5.workload.json": "28220538806adb756e44f50cd5f14f0bd7298f7ae0c316afcbff28a3037956fe",
+    "tuning-set-single/tune-c7-gaming-1.workload.json": "8d7b6c57cd11678131258ca762c6d2e101430f1ba25189e4f128f719abc45a48",
+    "tuning-set-single/tune-c7-gaming-2.workload.json": "a231ee6530f05f198a474a44da55684e3b4869b57b4ff6c6fe68300ea3ee22ba",
+    "tuning-set-single/tune-c7-gaming-3.workload.json": "e2e6782a15a5991dace4c34254984e1f49518b39856b0fd5b55c8c6fabd7d7a3",
+    "tuning-set-single/tune-c7-gaming-4.workload.json": "f28cea6e9d623c9fb795058d2e95f052344577ac4b8215100c809aac20ddd442",
+    "tuning-set-single/tune-c7-gaming-5.workload.json": "07c4ee12d15c786cef8a78c26e33ff793b5de6a282f55fa02b56e12fd040c149",
+    "tuning-set-single/tune-c7-idle-1.workload.json": "809634874aefd6b4090501cd0cbcd7c3686dd30446d3bd7dd70c900492d02d53",
+    "tuning-set-single/tune-c7-idle-2.workload.json": "7abba17395a091dd09958c28d1e5d6e6431bcb493c90fb9b3b306c1d2232998b",
+    "tuning-set-single/tune-c7-idle-3.workload.json": "ae290cffd200bf9a10b28ca9647a8881f6708a28b36f9df1b20e1f20177b2507",
+    "tuning-set-single/tune-c7-idle-4.workload.json": "cfa0222b111e8c835e94b884082bc8de9dfcaa842ec58870943ea251f7c70225",
+    "tuning-set-single/tune-c7-idle-5.workload.json": "a638d627ba0c2e31b5e7aa9c2d5612bcc53852e445a27d52493dbeb24375ca7f",
+    "tuning-set-single/tune-c7-indexing-1.workload.json": "161d71201eacf104475bf624a0f17f5bbb97b985647e97e58447f22abadc745e",
+    "tuning-set-single/tune-c7-indexing-2.workload.json": "b3eadfddc7111641d9310df85ebd539aaff3872fb83bb09f67fd0d7cde92f1de",
+    "tuning-set-single/tune-c7-indexing-3.workload.json": "13c8744b68652cf0bf692395bba0aa54c5f9be7b3a43105533f6ce413b43febf",
+    "tuning-set-single/tune-c7-indexing-4.workload.json": "aa3fbb2bf3e629b48ae1482f91f025bc6b377697ec88fbc34e4a980701128211",
+    "tuning-set-single/tune-c7-indexing-5.workload.json": "36b42b3bdc5050ed49509dd9fb9fbbe4e98ace7406c6b6bbefd40bd285ac30ed",
+    "tuning-set-single/tune-c7-mail-1.workload.json": "d9183f20fd788cf8b5d7b31af8088c26b17601733fb1d77537af064c5653080f",
+    "tuning-set-single/tune-c7-mail-2.workload.json": "2f277394adf8b7ace5d53129ee7a14627749af7eb9bd2880ba764c8fcef94082",
+    "tuning-set-single/tune-c7-mail-3.workload.json": "c93a0f6c51bd3155c0b6d7e3c56571bf81e3d04d314dda83a146e7f8b8caf72b",
+    "tuning-set-single/tune-c7-mail-4.workload.json": "fd2994eaf4ad5de576a5adf5b681a4eb8338599ce3fc2cf19f4013da5c59011c",
+    "tuning-set-single/tune-c7-mail-5.workload.json": "d2968401c7913c281503eac2a9c1e82bbda48b130e34c43cb2687c82825d0d8e",
+    "tuning-set-single/tune-c7-media-1.workload.json": "e357b796cfe5ccde6b9c098144817d2f2c1e10530ed673c1afe4a0481aedca79",
+    "tuning-set-single/tune-c7-media-2.workload.json": "dbdec8ecfbe4317c29a1ff1eead35a6efda76095ecf3e9e087c02a38147a351d",
+    "tuning-set-single/tune-c7-media-3.workload.json": "7300cb17db16ba0d082aa14ccfae8d1b1254d77582466503e34916a0345f91ae",
+    "tuning-set-single/tune-c7-media-4.workload.json": "a22213924c13cf461dc9f574fca0da45f10cabcf7dd90dc1e397f0862a813027",
+    "tuning-set-single/tune-c7-media-5.workload.json": "d01f2e672019783891c0509d4a8dd36166972259afd1ec989817503aba302c42",
+    "tuning-set-single/tune-c7-meeting-1.workload.json": "1854dfaeb621395a8bd32d6f1fffa67027e007e312ed4e570a4f3206d450a904",
+    "tuning-set-single/tune-c7-meeting-2.workload.json": "39aa589ba17f45d8c9d393477acb838f0b920f1620c80644929de2fc6eaf5cf1",
+    "tuning-set-single/tune-c7-meeting-3.workload.json": "c758bac5dfefff0e4d6ab9a4ed2f9ab3346b2e7a49fb73e4da02776dc853ee64",
+    "tuning-set-single/tune-c7-meeting-4.workload.json": "052ec338acf190864bce7cdf7334b0d79028aee5e28ca43680b935195a676426",
+    "tuning-set-single/tune-c7-meeting-5.workload.json": "57aa5e33990c562d427978327190f3b001e8e3c53036a1de1a25cc75865957f9",
+    "tuning-set-single/tune-c7-ml-train-1.workload.json": "b29720939a10d86a6c6d32c2c049140fbc794a3f0d4f2c069013976f4c670ca5",
+    "tuning-set-single/tune-c7-ml-train-2.workload.json": "008bca23a468b7922b84e24837fc35de8c92f540d2ff5ab51274d3b90a0e8694",
+    "tuning-set-single/tune-c7-ml-train-3.workload.json": "c6c3681ca57e4af123db5a31ac0ef9900ced7f683df83505101762ec9e35520a",
+    "tuning-set-single/tune-c7-ml-train-4.workload.json": "b4f00419b23e92ce903563b38354405ef3280016f8d636e48aaf76a89c0f9ab6",
+    "tuning-set-single/tune-c7-ml-train-5.workload.json": "9bedae7c8a49d3caa97fc9933fc0b7ec9c99b076600d180f783ae033771bf92a",
+    "tuning-set-single/tune-c7-office-1.workload.json": "44a136670258fbb29ba59753c4ee7194020b1076391638e28a1d07c9a78b7271",
+    "tuning-set-single/tune-c7-office-2.workload.json": "f39a76b965b498af0ec0ef96410e973ba517e7b554d0b9daac288315d428b6de",
+    "tuning-set-single/tune-c7-office-3.workload.json": "2ce1734b814f0d19308d141769e1b5c8e2ea84050e5eed9fe42694a0f9589988",
+    "tuning-set-single/tune-c7-office-4.workload.json": "c9b485715bb86afd5d30439fa8830776c50f63499f23a5c36186a1e193cd136f",
+    "tuning-set-single/tune-c7-office-5.workload.json": "3aee9342902e054f6b549e9d740645aec40ab909aa43254aa987b7b2f0b8b5c9",
+    "tuning-set-single/tune-c7-photo-1.workload.json": "3bf52e8c13ccf61a129d6f61e0107cf36bbde00ceeea4dee9b23e53bf7e71812",
+    "tuning-set-single/tune-c7-photo-2.workload.json": "d4187a1d774f717621d98c31cb7de06218e4861c5682b6cf7a76938a27152cf3",
+    "tuning-set-single/tune-c7-photo-3.workload.json": "da7dfa1031dd84d44ce3756724d512bcb0c997541d82a78c62ec1b5fdfe108c6",
+    "tuning-set-single/tune-c7-photo-4.workload.json": "a18463c7cabaf03fb2121525bcd57cc923fdeb4adeb8e896f10e8ada438647ff",
+    "tuning-set-single/tune-c7-photo-5.workload.json": "f57b1bac215ed796b80cf8d552d7c3a4359d3eb6b6d9c87dd2b5bc24a6b3c8cb",
+    "tuning-set-single/tune-c7-render-1.workload.json": "58395e5a0107f3dfd5662c21baff882284d3907de6ac74c7d46ee16a06e56fdf",
+    "tuning-set-single/tune-c7-render-2.workload.json": "233a0c959c8bdbe8b35460c549954f8b8364be0d35bf192c0c12f5fe7805874c",
+    "tuning-set-single/tune-c7-render-3.workload.json": "302c0032be28354db0920557593d815e66c4afd26441ee54bcb9bf66a69a084b",
+    "tuning-set-single/tune-c7-render-4.workload.json": "559435624f0d2ca4320710ae9eb68fc06cb5c880b338e0bda07d41bc38bc4189",
+    "tuning-set-single/tune-c7-render-5.workload.json": "49fae7c4ed7cfeec7beecb1d2dd2f801329b51b8e4000d70438503542bd27b33",
+    "tuning-set-single/tune-c7-transcode-1.workload.json": "60beb5fb213b650973e9666ae8189894047def6f8b495e74068b0e472ca5f4f8",
+    "tuning-set-single/tune-c7-transcode-2.workload.json": "f5403157590e25bf5dbf226c806635d2318f78bf0921ace3c4e178ff8401d81b",
+    "tuning-set-single/tune-c7-transcode-3.workload.json": "03a159599c0db6b06de7813be850f5176061a3969b2dec43df0dad4d3bfa0426",
+    "tuning-set-single/tune-c7-transcode-4.workload.json": "4025ac6e6e324e31c6c1b19508777fa2aa0402e08d3659f082947ecd7a569b87",
+    "tuning-set-single/tune-c7-transcode-5.workload.json": "7caa93b962672d40a4af6f1b03e4e9a95289f2b3e2337ed9ebec538a8e5c0787",
+    "tuning-set-single/tune-c7-video-edit-1.workload.json": "ff5206e176b0649014000ecd9a42b5ee88dc275257a5ae06673b0421703b9102",
+    "tuning-set-single/tune-c7-video-edit-2.workload.json": "c9a9fcb14fbfefb32e074f8273aae970e00a5b5d6ad46dc63fd22debf4e88deb",
+    "tuning-set-single/tune-c7-video-edit-3.workload.json": "754ecf78f234428b7c175e093e6be7476a5232bc1c5cdd9a9b3214247cff0570",
+    "tuning-set-single/tune-c7-video-edit-4.workload.json": "b8d63c44a2147aa3588be96d891c602183afca7eaf4e91ee75467b077761f569",
+    "tuning-set-single/tune-c7-video-edit-5.workload.json": "f23383a78f81efa6cea712addd3674b2d762062ea241e7b3ce9d46da5ded1a05"
+  },
+  "demand": {
+    "tuning-set-single/tune-c1-backup-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 276000000,
+          "t_start_us": 0,
+          "utilization": 0.9911
+        }
+      ],
+      "utilization": 0.9911
+    },
+    "tuning-set-single/tune-c1-backup-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 280000000,
+          "t_start_us": 0,
+          "utilization": 0.9889
+        }
+      ],
+      "utilization": 0.9889
+    },
+    "tuning-set-single/tune-c1-backup-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 271000000,
+          "t_start_us": 0,
+          "utilization": 0.9908
+        }
+      ],
+      "utilization": 0.9908
+    },
+    "tuning-set-single/tune-c1-backup-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 279000000,
+          "t_start_us": 0,
+          "utilization": 0.9907
+        }
+      ],
+      "utilization": 0.9907
+    },
+    "tuning-set-single/tune-c1-backup-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 266000000,
+          "t_start_us": 0,
+          "utilization": 0.9908
+        }
+      ],
+      "utilization": 0.9908
+    },
+    "tuning-set-single/tune-c1-browsing-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0111
+        }
+      ],
+      "utilization": 0.0111
+    },
+    "tuning-set-single/tune-c1-browsing-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0102
+        }
+      ],
+      "utilization": 0.0102
+    },
+    "tuning-set-single/tune-c1-browsing-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0098
+        }
+      ],
+      "utilization": 0.0098
+    },
+    "tuning-set-single/tune-c1-browsing-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0097
+        }
+      ],
+      "utilization": 0.0097
+    },
+    "tuning-set-single/tune-c1-browsing-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0089
+        }
+      ],
+      "utilization": 0.0089
+    },
+    "tuning-set-single/tune-c1-compile-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1840000000,
+          "t_start_us": 0,
+          "utilization": 0.9988
+        }
+      ],
+      "utilization": 0.9988
+    },
+    "tuning-set-single/tune-c1-compile-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1956000000,
+          "t_start_us": 0,
+          "utilization": 0.9987
+        }
+      ],
+      "utilization": 0.9987
+    },
+    "tuning-set-single/tune-c1-compile-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1723000000,
+          "t_start_us": 0,
+          "utilization": 0.9986
+        }
+      ],
+      "utilization": 0.9986
+    },
+    "tuning-set-single/tune-c1-compile-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1835000000,
+          "t_start_us": 0,
+          "utilization": 0.9988
+        }
+      ],
+      "utilization": 0.9988
+    },
+    "tuning-set-single/tune-c1-compile-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1820000000,
+          "t_start_us": 0,
+          "utilization": 0.9988
+        }
+      ],
+      "utilization": 0.9988
+    },
+    "tuning-set-single/tune-c1-dev-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.3422
+        }
+      ],
+      "utilization": 0.3422
+    },
+    "tuning-set-single/tune-c1-dev-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.3412
+        }
+      ],
+      "utilization": 0.3412
+    },
+    "tuning-set-single/tune-c1-dev-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0295
+        }
+      ],
+      "utilization": 0.0295
+    },
+    "tuning-set-single/tune-c1-dev-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.3911
+        }
+      ],
+      "utilization": 0.3911
+    },
+    "tuning-set-single/tune-c1-dev-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.3287
+        }
+      ],
+      "utilization": 0.3287
+    },
+    "tuning-set-single/tune-c1-gaming-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.9151
+        }
+      ],
+      "utilization": 0.9151
+    },
+    "tuning-set-single/tune-c1-gaming-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.9151
+        }
+      ],
+      "utilization": 0.9151
+    },
+    "tuning-set-single/tune-c1-gaming-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.915
+        }
+      ],
+      "utilization": 0.915
+    },
+    "tuning-set-single/tune-c1-gaming-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.9152
+        }
+      ],
+      "utilization": 0.9152
+    },
+    "tuning-set-single/tune-c1-gaming-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.9151
+        }
+      ],
+      "utilization": 0.9151
+    },
+    "tuning-set-single/tune-c1-idle-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0002
+        }
+      ],
+      "utilization": 0.0002
+    },
+    "tuning-set-single/tune-c1-idle-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0002
+        }
+      ],
+      "utilization": 0.0002
+    },
+    "tuning-set-single/tune-c1-idle-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0001
+        }
+      ],
+      "utilization": 0.0001
+    },
+    "tuning-set-single/tune-c1-idle-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0008
+        }
+      ],
+      "utilization": 0.0008
+    },
+    "tuning-set-single/tune-c1-idle-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0005
+        }
+      ],
+      "utilization": 0.0005
+    },
+    "tuning-set-single/tune-c1-indexing-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 78000000,
+          "t_start_us": 0,
+          "utilization": 0.8561
+        }
+      ],
+      "utilization": 0.8561
+    },
+    "tuning-set-single/tune-c1-indexing-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.8465
+        }
+      ],
+      "utilization": 0.8465
+    },
+    "tuning-set-single/tune-c1-indexing-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.6706
+        }
+      ],
+      "utilization": 0.6706
+    },
+    "tuning-set-single/tune-c1-indexing-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.6719
+        }
+      ],
+      "utilization": 0.6719
+    },
+    "tuning-set-single/tune-c1-indexing-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 67000000,
+          "t_start_us": 0,
+          "utilization": 0.8571
+        }
+      ],
+      "utilization": 0.8571
+    },
+    "tuning-set-single/tune-c1-mail-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0426
+        }
+      ],
+      "utilization": 0.0426
+    },
+    "tuning-set-single/tune-c1-mail-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0499
+        }
+      ],
+      "utilization": 0.0499
+    },
+    "tuning-set-single/tune-c1-mail-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0482
+        }
+      ],
+      "utilization": 0.0482
+    },
+    "tuning-set-single/tune-c1-mail-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0473
+        }
+      ],
+      "utilization": 0.0473
+    },
+    "tuning-set-single/tune-c1-mail-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0377
+        }
+      ],
+      "utilization": 0.0377
+    },
+    "tuning-set-single/tune-c1-media-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.1285
+        }
+      ],
+      "utilization": 0.1285
+    },
+    "tuning-set-single/tune-c1-media-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.129
+        }
+      ],
+      "utilization": 0.129
+    },
+    "tuning-set-single/tune-c1-media-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.1292
+        }
+      ],
+      "utilization": 0.1292
+    },
+    "tuning-set-single/tune-c1-media-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.1295
+        }
+      ],
+      "utilization": 0.1295
+    },
+    "tuning-set-single/tune-c1-media-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.1291
+        }
+      ],
+      "utilization": 0.1291
+    },
+    "tuning-set-single/tune-c1-meeting-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.2369
+        }
+      ],
+      "utilization": 0.2369
+    },
+    "tuning-set-single/tune-c1-meeting-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.2396
+        }
+      ],
+      "utilization": 0.2396
+    },
+    "tuning-set-single/tune-c1-meeting-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.2396
+        }
+      ],
+      "utilization": 0.2396
+    },
+    "tuning-set-single/tune-c1-meeting-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.2374
+        }
+      ],
+      "utilization": 0.2374
+    },
+    "tuning-set-single/tune-c1-meeting-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.2431
+        }
+      ],
+      "utilization": 0.2431
+    },
+    "tuning-set-single/tune-c1-ml-train-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1894000000,
+          "t_start_us": 0,
+          "utilization": 0.9989
+        }
+      ],
+      "utilization": 0.9989
+    },
+    "tuning-set-single/tune-c1-ml-train-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1731000000,
+          "t_start_us": 0,
+          "utilization": 0.9987
+        }
+      ],
+      "utilization": 0.9987
+    },
+    "tuning-set-single/tune-c1-ml-train-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1653000000,
+          "t_start_us": 0,
+          "utilization": 0.9985
+        }
+      ],
+      "utilization": 0.9985
+    },
+    "tuning-set-single/tune-c1-ml-train-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2056000000,
+          "t_start_us": 0,
+          "utilization": 0.9989
+        }
+      ],
+      "utilization": 0.9989
+    },
+    "tuning-set-single/tune-c1-ml-train-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2252000000,
+          "t_start_us": 0,
+          "utilization": 0.999
+        }
+      ],
+      "utilization": 0.999
+    },
+    "tuning-set-single/tune-c1-office-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0115
+        }
+      ],
+      "utilization": 0.0115
+    },
+    "tuning-set-single/tune-c1-office-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.018
+        }
+      ],
+      "utilization": 0.018
+    },
+    "tuning-set-single/tune-c1-office-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0221
+        }
+      ],
+      "utilization": 0.0221
+    },
+    "tuning-set-single/tune-c1-office-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0049
+        }
+      ],
+      "utilization": 0.0049
+    },
+    "tuning-set-single/tune-c1-office-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0205
+        }
+      ],
+      "utilization": 0.0205
+    },
+    "tuning-set-single/tune-c1-photo-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0433
+        }
+      ],
+      "utilization": 0.0433
+    },
+    "tuning-set-single/tune-c1-photo-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0435
+        }
+      ],
+      "utilization": 0.0435
+    },
+    "tuning-set-single/tune-c1-photo-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0658
+        }
+      ],
+      "utilization": 0.0658
+    },
+    "tuning-set-single/tune-c1-photo-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0434
+        }
+      ],
+      "utilization": 0.0434
+    },
+    "tuning-set-single/tune-c1-photo-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.0244
+        }
+      ],
+      "utilization": 0.0244
+    },
+    "tuning-set-single/tune-c1-render-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.7631
+        }
+      ],
+      "utilization": 0.7631
+    },
+    "tuning-set-single/tune-c1-render-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.765
+        }
+      ],
+      "utilization": 0.765
+    },
+    "tuning-set-single/tune-c1-render-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.7478
+        }
+      ],
+      "utilization": 0.7478
+    },
+    "tuning-set-single/tune-c1-render-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.7377
+        }
+      ],
+      "utilization": 0.7377
+    },
+    "tuning-set-single/tune-c1-render-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.7474
+        }
+      ],
+      "utilization": 0.7474
+    },
+    "tuning-set-single/tune-c1-transcode-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 4734000000,
+          "t_start_us": 0,
+          "utilization": 0.9995
+        }
+      ],
+      "utilization": 0.9995
+    },
+    "tuning-set-single/tune-c1-transcode-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 4753000000,
+          "t_start_us": 0,
+          "utilization": 0.9994
+        }
+      ],
+      "utilization": 0.9994
+    },
+    "tuning-set-single/tune-c1-transcode-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 4727000000,
+          "t_start_us": 0,
+          "utilization": 0.9994
+        }
+      ],
+      "utilization": 0.9994
+    },
+    "tuning-set-single/tune-c1-transcode-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 4729000000,
+          "t_start_us": 0,
+          "utilization": 0.9994
+        }
+      ],
+      "utilization": 0.9994
+    },
+    "tuning-set-single/tune-c1-transcode-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 4764000000,
+          "t_start_us": 0,
+          "utilization": 0.9994
+        }
+      ],
+      "utilization": 0.9994
+    },
+    "tuning-set-single/tune-c1-video-edit-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.423
+        }
+      ],
+      "utilization": 0.423
+    },
+    "tuning-set-single/tune-c1-video-edit-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.4726
+        }
+      ],
+      "utilization": 0.4726
+    },
+    "tuning-set-single/tune-c1-video-edit-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.494
+        }
+      ],
+      "utilization": 0.494
+    },
+    "tuning-set-single/tune-c1-video-edit-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.4795
+        }
+      ],
+      "utilization": 0.4795
+    },
+    "tuning-set-single/tune-c1-video-edit-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 60000000,
+          "t_start_us": 0,
+          "utilization": 0.4469
+        }
+      ],
+      "utilization": 0.4469
+    },
+    "tuning-set-single/tune-c7-backup-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 165668000,
+          "t_start_us": 0,
+          "utilization": 1.4051
+        }
+      ],
+      "utilization": 1.4051
+    },
+    "tuning-set-single/tune-c7-backup-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 165668000,
+          "t_start_us": 0,
+          "utilization": 1.3981
+        }
+      ],
+      "utilization": 1.3981
+    },
+    "tuning-set-single/tune-c7-backup-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 165668000,
+          "t_start_us": 0,
+          "utilization": 1.388
+        }
+      ],
+      "utilization": 1.388
+    },
+    "tuning-set-single/tune-c7-backup-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 165668000,
+          "t_start_us": 0,
+          "utilization": 1.4115
+        }
+      ],
+      "utilization": 1.4115
+    },
+    "tuning-set-single/tune-c7-backup-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 165668000,
+          "t_start_us": 0,
+          "utilization": 1.3741
+        }
+      ],
+      "utilization": 1.3741
+    },
+    "tuning-set-single/tune-c7-browsing-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0181
+        }
+      ],
+      "utilization": 1.0181
+    },
+    "tuning-set-single/tune-c7-browsing-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0194
+        }
+      ],
+      "utilization": 1.0194
+    },
+    "tuning-set-single/tune-c7-browsing-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0183
+        }
+      ],
+      "utilization": 1.0183
+    },
+    "tuning-set-single/tune-c7-browsing-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0177
+        }
+      ],
+      "utilization": 1.0177
+    },
+    "tuning-set-single/tune-c7-browsing-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0116
+        }
+      ],
+      "utilization": 1.0116
+    },
+    "tuning-set-single/tune-c7-compile-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 215824000,
+          "t_start_us": 0,
+          "utilization": 1.2788
+        }
+      ],
+      "utilization": 1.2788
+    },
+    "tuning-set-single/tune-c7-compile-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 226327000,
+          "t_start_us": 0,
+          "utilization": 1.3207
+        }
+      ],
+      "utilization": 1.3207
+    },
+    "tuning-set-single/tune-c7-compile-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 219052000,
+          "t_start_us": 0,
+          "utilization": 1.1784
+        }
+      ],
+      "utilization": 1.1784
+    },
+    "tuning-set-single/tune-c7-compile-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 218474000,
+          "t_start_us": 0,
+          "utilization": 1.2521
+        }
+      ],
+      "utilization": 1.2521
+    },
+    "tuning-set-single/tune-c7-compile-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 222818000,
+          "t_start_us": 0,
+          "utilization": 1.3104
+        }
+      ],
+      "utilization": 1.3104
+    },
+    "tuning-set-single/tune-c7-dev-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2549
+        }
+      ],
+      "utilization": 1.2549
+    },
+    "tuning-set-single/tune-c7-dev-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2536
+        }
+      ],
+      "utilization": 1.2536
+    },
+    "tuning-set-single/tune-c7-dev-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0507
+        }
+      ],
+      "utilization": 1.0507
+    },
+    "tuning-set-single/tune-c7-dev-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.3781
+        }
+      ],
+      "utilization": 1.3781
+    },
+    "tuning-set-single/tune-c7-dev-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.3982
+        }
+      ],
+      "utilization": 1.3982
+    },
+    "tuning-set-single/tune-c7-gaming-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.9151
+        }
+      ],
+      "utilization": 1.9151
+    },
+    "tuning-set-single/tune-c7-gaming-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.9148
+        }
+      ],
+      "utilization": 1.9148
+    },
+    "tuning-set-single/tune-c7-gaming-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.915
+        }
+      ],
+      "utilization": 1.915
+    },
+    "tuning-set-single/tune-c7-gaming-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.9157
+        }
+      ],
+      "utilization": 1.9157
+    },
+    "tuning-set-single/tune-c7-gaming-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.9146
+        }
+      ],
+      "utilization": 1.9146
+    },
+    "tuning-set-single/tune-c7-idle-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0
+        }
+      ],
+      "utilization": 1.0
+    },
+    "tuning-set-single/tune-c7-idle-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0
+        }
+      ],
+      "utilization": 1.0
+    },
+    "tuning-set-single/tune-c7-idle-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0001
+        }
+      ],
+      "utilization": 1.0001
+    },
+    "tuning-set-single/tune-c7-idle-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0
+        }
+      ],
+      "utilization": 1.0
+    },
+    "tuning-set-single/tune-c7-idle-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0007
+        }
+      ],
+      "utilization": 1.0007
+    },
+    "tuning-set-single/tune-c7-indexing-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 39435000,
+          "t_start_us": 0,
+          "utilization": 1.2351
+        }
+      ],
+      "utilization": 1.2351
+    },
+    "tuning-set-single/tune-c7-indexing-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 39435000,
+          "t_start_us": 0,
+          "utilization": 1.2323
+        }
+      ],
+      "utilization": 1.2323
+    },
+    "tuning-set-single/tune-c7-indexing-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 39435000,
+          "t_start_us": 0,
+          "utilization": 1.013
+        }
+      ],
+      "utilization": 1.013
+    },
+    "tuning-set-single/tune-c7-indexing-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 39435000,
+          "t_start_us": 0,
+          "utilization": 1.0158
+        }
+      ],
+      "utilization": 1.0158
+    },
+    "tuning-set-single/tune-c7-indexing-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 39435000,
+          "t_start_us": 0,
+          "utilization": 1.2892
+        }
+      ],
+      "utilization": 1.2892
+    },
+    "tuning-set-single/tune-c7-mail-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.089
+        }
+      ],
+      "utilization": 1.089
+    },
+    "tuning-set-single/tune-c7-mail-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0776
+        }
+      ],
+      "utilization": 1.0776
+    },
+    "tuning-set-single/tune-c7-mail-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1029
+        }
+      ],
+      "utilization": 1.1029
+    },
+    "tuning-set-single/tune-c7-mail-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0977
+        }
+      ],
+      "utilization": 1.0977
+    },
+    "tuning-set-single/tune-c7-mail-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0811
+        }
+      ],
+      "utilization": 1.0811
+    },
+    "tuning-set-single/tune-c7-media-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1287
+        }
+      ],
+      "utilization": 1.1287
+    },
+    "tuning-set-single/tune-c7-media-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1283
+        }
+      ],
+      "utilization": 1.1283
+    },
+    "tuning-set-single/tune-c7-media-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1295
+        }
+      ],
+      "utilization": 1.1295
+    },
+    "tuning-set-single/tune-c7-media-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1296
+        }
+      ],
+      "utilization": 1.1296
+    },
+    "tuning-set-single/tune-c7-media-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1288
+        }
+      ],
+      "utilization": 1.1288
+    },
+    "tuning-set-single/tune-c7-meeting-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2382
+        }
+      ],
+      "utilization": 1.2382
+    },
+    "tuning-set-single/tune-c7-meeting-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2426
+        }
+      ],
+      "utilization": 1.2426
+    },
+    "tuning-set-single/tune-c7-meeting-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2406
+        }
+      ],
+      "utilization": 1.2406
+    },
+    "tuning-set-single/tune-c7-meeting-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2297
+        }
+      ],
+      "utilization": 1.2297
+    },
+    "tuning-set-single/tune-c7-meeting-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.2485
+        }
+      ],
+      "utilization": 1.2485
+    },
+    "tuning-set-single/tune-c7-ml-train-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1389885000,
+          "t_start_us": 0,
+          "utilization": 1.2394
+        }
+      ],
+      "utilization": 1.2394
+    },
+    "tuning-set-single/tune-c7-ml-train-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1389885000,
+          "t_start_us": 0,
+          "utilization": 1.1837
+        }
+      ],
+      "utilization": 1.1837
+    },
+    "tuning-set-single/tune-c7-ml-train-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1389885000,
+          "t_start_us": 0,
+          "utilization": 1.1364
+        }
+      ],
+      "utilization": 1.1364
+    },
+    "tuning-set-single/tune-c7-ml-train-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1389885000,
+          "t_start_us": 0,
+          "utilization": 1.2789
+        }
+      ],
+      "utilization": 1.2789
+    },
+    "tuning-set-single/tune-c7-ml-train-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 1389885000,
+          "t_start_us": 0,
+          "utilization": 1.2915
+        }
+      ],
+      "utilization": 1.2915
+    },
+    "tuning-set-single/tune-c7-office-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.015
+        }
+      ],
+      "utilization": 1.015
+    },
+    "tuning-set-single/tune-c7-office-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0156
+        }
+      ],
+      "utilization": 1.0156
+    },
+    "tuning-set-single/tune-c7-office-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.025
+        }
+      ],
+      "utilization": 1.025
+    },
+    "tuning-set-single/tune-c7-office-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0058
+        }
+      ],
+      "utilization": 1.0058
+    },
+    "tuning-set-single/tune-c7-office-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.031
+        }
+      ],
+      "utilization": 1.031
+    },
+    "tuning-set-single/tune-c7-photo-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.095
+        }
+      ],
+      "utilization": 1.095
+    },
+    "tuning-set-single/tune-c7-photo-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0944
+        }
+      ],
+      "utilization": 1.0944
+    },
+    "tuning-set-single/tune-c7-photo-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.1448
+        }
+      ],
+      "utilization": 1.1448
+    },
+    "tuning-set-single/tune-c7-photo-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0951
+        }
+      ],
+      "utilization": 1.0951
+    },
+    "tuning-set-single/tune-c7-photo-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.0523
+        }
+      ],
+      "utilization": 1.0523
+    },
+    "tuning-set-single/tune-c7-render-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 16545000,
+          "t_start_us": 0,
+          "utilization": 1.6838
+        }
+      ],
+      "utilization": 1.6838
+    },
+    "tuning-set-single/tune-c7-render-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 16545000,
+          "t_start_us": 0,
+          "utilization": 1.6922
+        }
+      ],
+      "utilization": 1.6922
+    },
+    "tuning-set-single/tune-c7-render-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 16545000,
+          "t_start_us": 0,
+          "utilization": 1.6319
+        }
+      ],
+      "utilization": 1.6319
+    },
+    "tuning-set-single/tune-c7-render-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 16545000,
+          "t_start_us": 0,
+          "utilization": 1.5809
+        }
+      ],
+      "utilization": 1.5809
+    },
+    "tuning-set-single/tune-c7-render-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 16545000,
+          "t_start_us": 0,
+          "utilization": 1.6227
+        }
+      ],
+      "utilization": 1.6227
+    },
+    "tuning-set-single/tune-c7-transcode-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2970871000,
+          "t_start_us": 0,
+          "utilization": 1.3712
+        }
+      ],
+      "utilization": 1.3712
+    },
+    "tuning-set-single/tune-c7-transcode-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2970871000,
+          "t_start_us": 0,
+          "utilization": 1.3748
+        }
+      ],
+      "utilization": 1.3748
+    },
+    "tuning-set-single/tune-c7-transcode-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2970871000,
+          "t_start_us": 0,
+          "utilization": 1.3718
+        }
+      ],
+      "utilization": 1.3718
+    },
+    "tuning-set-single/tune-c7-transcode-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2970871000,
+          "t_start_us": 0,
+          "utilization": 1.37
+        }
+      ],
+      "utilization": 1.37
+    },
+    "tuning-set-single/tune-c7-transcode-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 2970871000,
+          "t_start_us": 0,
+          "utilization": 1.3767
+        }
+      ],
+      "utilization": 1.3767
+    },
+    "tuning-set-single/tune-c7-video-edit-1.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.4722
+        }
+      ],
+      "utilization": 1.4722
+    },
+    "tuning-set-single/tune-c7-video-edit-2.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.615
+        }
+      ],
+      "utilization": 1.615
+    },
+    "tuning-set-single/tune-c7-video-edit-3.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.6339
+        }
+      ],
+      "utilization": 1.6339
+    },
+    "tuning-set-single/tune-c7-video-edit-4.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.6094
+        }
+      ],
+      "utilization": 1.6094
+    },
+    "tuning-set-single/tune-c7-video-edit-5.workload.json": {
+      "demand_class": "calibration",
+      "segments": [
+        {
+          "index": 0,
+          "t_end_us": 26385000,
+          "t_start_us": 0,
+          "utilization": 1.5579
+        }
+      ],
+      "utilization": 1.5579
+    }
+  },
+  "inputs": {
+    "dataset/archetypes.yaml": "34efc7de60f70112f4e6c10da3c2b5216b3fa9282805d91fb046c4e36e3ebef0",
+    "dataset/launch/launch-audio-player.json.gz": "61a2aa4f2fe4d64b51f0b6677bcb6b2cae320879837327bc2403e706c74223f5",
+    "dataset/launch/launch-chat-client.json.gz": "3614bde6d824c9feacfbd0f239a5e61c363baea692cc9202244d99dd23be9025",
+    "dataset/launch/launch-game-client.json.gz": "3fd3311e021453c308d119e0cff048f748226f0b9ea56fdd5d76a03baf84dbbb",
+    "dataset/launch/launch-mail-client.json.gz": "746a441ab1fcc26edf27d6187846b505ed99347167f62f83fc4af8304123a43e",
+    "dataset/launch/launch-office-writer.json.gz": "0219c1fc93de1e4fb7ce0d6ea97ecdad40c9e6aaf421caf85cad4f9537ce754b",
+    "dataset/launch/launch-renderer-hidden.json.gz": "1b77ffb6e4d4777deda2886ed0951d0e09a98033818c30bbfabb48e4a09bb2b3",
+    "dataset/launch/launch-video-call.json.gz": "152e0c96f13e0b0bebb1019738e60d8a3a002c9f048b7450f8ee1d3ce6bae8b4",
+    "dataset/launch/launch-video-editor.json.gz": "9b6374bf3e9b9ba5612e8a3d4ca50287da980ea2724a776d63190daeb1aba075",
+    "dataset/launch/launch-video-player.json.gz": "aa52a2ece4a0715e43a6897726fe173aec234b7a25589879daff4104e8a18ee1",
+    "dataset/launch/launch-web-browser.json.gz": "bedad79fe26556bb49a6dc7960ac394310cfa705e79fa5cf14ce22e589a4af24",
+    "dataset/replay/replay-code-editor.json.gz": "2384b772b85761644b1266f4c65196a2fcf290aa14af497fa227f21d01ebc5be",
+    "dataset/replay/replay-cpu-batch-python3.json.gz": "9dbe1e282b555af662e4456405513dc47e52aa5c5bfa5630f7764dcd8d291ec6",
+    "dataset/replay/replay-package-upgrade.json.gz": "3496e4263bd0ccc63118d2ffa3ca54232fbbd0214dfbac351793074249d83939",
+    "dataset/replay/replay-renderer-hidden.json.gz": "480bd5efbb7919007beb3f345895046b9ca6b3914c571376508d150e5fb6b43d",
+    "dataset/replay/replay-video-call.json.gz": "fbf0b9e9833b0b77cbed4abc9348c6d2abe2cc53731ba9057cdb7653fe21cfaa",
+    "dataset/replay/replay-web-browser.json.gz": "de2e7a30b3e5435b0884181bf9345058f9e3a8e1eaa661021e4aa4d0eb83f215",
+    "dataset/schema/workload.schema.json": "5dd660b391aa15e881a7b61dc05ba2549c676907f757a40760c7b0a7ddb5f75f",
+    "dataset/stimulus/swell-ie-c1.jsonl": "ebdf895722978516da3e5a51aa6b44251e45de80c0a42c8bb90b90783729c260",
+    "dataset/stimulus/swell-outlook-c23.jsonl": "491d6ead5277617b6cc8057bdc597ca27a11fcb60b47e40d645575cb8053dac2",
+    "dataset/stimulus/swell-word-c1.jsonl": "1175db0cd291df40f49950e8a8b377243c0148bf2fddaf9daf8e2fddc68062ff",
+    "dataset/timelines/coreset/c1-backup.timeline.yaml": "af09d83c5f148ec92a5d5d40fac00ceb85139684ae218b4bdb5755bdfdaa7892",
+    "dataset/timelines/coreset/c1-browsing.timeline.yaml": "946573bb8ff9589dce4d77ca5ed7397536a1cb3dc932c2be4bed06407ad03f1b",
+    "dataset/timelines/coreset/c1-compile.timeline.yaml": "e4a1fef0ef3bbbd4556a0d2ea03984d9558b87db5fce12bfb8ab368c6efb6050",
+    "dataset/timelines/coreset/c1-dev.timeline.yaml": "4015cc5eb9c9d470cdd734d02016175bedf18ae58e09f37d3369328ce8c99df2",
+    "dataset/timelines/coreset/c1-gaming.timeline.yaml": "e73ddeb57e64f1a3a5ae6d382c49c52053bee065e76cdf40c0c521f841fab5c4",
+    "dataset/timelines/coreset/c1-idle.timeline.yaml": "d00bf8d2be0ffb03113f8e8194c68696b1e448e2dfb686a17a098fee223f4c6a",
+    "dataset/timelines/coreset/c1-indexing.timeline.yaml": "8201acac0afcf989b645787cb2da277a689dbb4e2b74420c60cc71c6607c693a",
+    "dataset/timelines/coreset/c1-mail.timeline.yaml": "d5e98b0e8c02c6de90c51cabd6716d68f1b7e251a7446b2f38c6dd70d391fce8",
+    "dataset/timelines/coreset/c1-media.timeline.yaml": "91a1e38d1ce2363c146a67cc7f24a1d3f22a5c80912339b2b78650714b29bd7e",
+    "dataset/timelines/coreset/c1-meeting.timeline.yaml": "c242d484e52d1b3226dcbd8543273c0f48e6eb5531e3d05da31ccc4749a423ab",
+    "dataset/timelines/coreset/c1-ml-train.timeline.yaml": "bdaf8a2d4bff7cc4481c69ec285443a2d6bb2c914b65e7762d02df5bd918ae79",
+    "dataset/timelines/coreset/c1-office.timeline.yaml": "cf08b300e053ec4e22763240401ca73b0a9fec3b5c0caf9a4dc002012edc4035",
+    "dataset/timelines/coreset/c1-photo.timeline.yaml": "39b0dc7f17c08e56650916fa700e8ea3c27096e3ac9309dbd0c32b8f392bc46e",
+    "dataset/timelines/coreset/c1-render.timeline.yaml": "0de810f374de1f23ef1f0bc6f8fc897f2c68409fddd38174a83887cae0578cba",
+    "dataset/timelines/coreset/c1-transcode.timeline.yaml": "748f17e317aacab23c14a30d07851d94d7ac881087030522dc79d82e42ea5dc1",
+    "dataset/timelines/coreset/c1-video-edit.timeline.yaml": "9f636e0769e24ed79906e83345419c5f6ffef725df6840d262e109e16cf58a81",
+    "dataset/timelines/coreset/c7.variant.yaml": "3e77fcadca44866003355f376d7089556ed2a60f283146b591e4382a5d1f7d10",
+    "dataset/tools/compile.py": "2ca5ab71b3bf66651b67e11283fe7498382a58da966e974342d27060ce803481",
+    "dataset/tools/end_bound.py": "b1799e95fb608b51542403e37c101edad987622fa4e6f4c177bd67f24c75bbfb",
+    "dataset/tools/tuning_set.py": "9fb053eebe93eaa36c2b73230544ec05afc95aa04c6ffe1e5137f363ee24e397",
+    "dataset/tools/wlc/__init__.py": "887fd71d43e1822a2b0db0fe81c7e915634bde1df58a268d0c7eb7f817e8d13f",
+    "dataset/tools/wlc/compiler.py": "4947e6d10bac2d1217dbdf7f5773458480928338beade8d4abe2bb2676f49415",
+    "dataset/tools/wlc/deriver.py": "b8e3991397afc31a9007f682b38d3d61e4c3248e62a401337bc1368c9e1d1546",
+    "dataset/tools/wlc/estimate.py": "746294053801a55facba2e91dc9bdbe4040d618a2d72ce128a7691f7e38f5e5f",
+    "dataset/tools/wlc/grid.py": "31b2b9e0d1dd9b21858ce1d41006916941b892ad4243f382101f29344bdd7e43",
+    "dataset/tools/wlc/library.py": "9ada360cbe79c1dfcf3c36c5856a60e8ce68bc8af753f7b925138e4e22e0a66b",
+    "dataset/tools/wlc/linter.py": "5d84757f3832bdd289e6ce476065fc2c101f959aaf28bdd1915ecd5cb9cd097d",
+    "dataset/tools/wlc/sampling.py": "93d9b773490a2d5c6162d0654963d21a9d802da2c2b4d059f16ca95fcb59dc0d",
+    "dataset/tools/wlc/timeline.py": "95d2a2c862b3b680f95f16ccfc78d6a08a1d1d693cdbfda6f3132988a276b57e",
+    "dataset/tools/wlc/units.py": "2c32e9ee9ed08615769a15fdb7406c4b5a2eb6588dcc9acc09c30b6fb9ab2778",
+    "dataset/tools/wlc/variants.py": "3cea5000fac6b5330b1a0c48373ca3e8d2ee1aa7d53794e824a6ae79239ce692",
+    "dataset/tuning-set.yaml": "770f9ac07be9edc1ce6e01eff6c42cd8963d939c83ac5b3de720c062306201b3"
+  },
+  "reports": {
+    "tuning-set-single/tune-c1-backup-1.report.json": "7da2266bded4f066c16683c5936ef0c98031f77e5ea5b06eb48253df27ade38c",
+    "tuning-set-single/tune-c1-backup-2.report.json": "b8b6049c935cd0b736646ae5578bc49718fb7d2317d050bb8f882f859ee00293",
+    "tuning-set-single/tune-c1-backup-3.report.json": "bc59bfe2533400291fcf36e6ca12c4da7334d86ed606de476aaf87090081e252",
+    "tuning-set-single/tune-c1-backup-4.report.json": "acbbdbbff2b4950274317b70ba914714bb5ef15a423ee074e92a90176229acd9",
+    "tuning-set-single/tune-c1-backup-5.report.json": "81cd94ebc7c9d5ba5325cbd5bd57b6acdd5feaa1e26522befdcf2a7a06c0cfd3",
+    "tuning-set-single/tune-c1-browsing-1.report.json": "d7c1dfe7ecbefbf11f16994062c1c4f0d3d71a11962dae2a8ab2c0005ace9be8",
+    "tuning-set-single/tune-c1-browsing-2.report.json": "e4e13493b10049a413701b3017529a1d8de2ea81c5c597b48eab3d202e64dac6",
+    "tuning-set-single/tune-c1-browsing-3.report.json": "718991207a0a68bc3b168a1e8bba3f0e8b2343a4c764e921dcc54f1e7a772b77",
+    "tuning-set-single/tune-c1-browsing-4.report.json": "69010f31fd6b4e96eed862f9cd17119c53b353931910b06bde6e9b908ee5b274",
+    "tuning-set-single/tune-c1-browsing-5.report.json": "d6108cb929b7ccdb2fa6f8abc401fbd422ba2a69560cdf1acb532ebb7cd43525",
+    "tuning-set-single/tune-c1-compile-1.report.json": "1fe00dd250d2f279b86bf4a28d614b046a403c3f4887424a468aac146002978b",
+    "tuning-set-single/tune-c1-compile-2.report.json": "af46bf1d38fb3c8ac326aabdcb5df0e13721b77338b32ef2aef7a7bc94d7dbe7",
+    "tuning-set-single/tune-c1-compile-3.report.json": "dd9b5cee0b557b616d2ff90bdada4b40e3edfce9de2b57a75e09136d6458906d",
+    "tuning-set-single/tune-c1-compile-4.report.json": "a24fb1cc4ef730786a890eeef5942cb73a0ded30cecd502c98a0ebea66f78612",
+    "tuning-set-single/tune-c1-compile-5.report.json": "faf8aeb6b8892505191e83ba93186ac4ce5c8f524387eb3879568b346178829e",
+    "tuning-set-single/tune-c1-dev-1.report.json": "0bcc84f80c6f9a5b7d40ecf4cfdd81882948d1e496b0e3efd8f9eecc31e52e8e",
+    "tuning-set-single/tune-c1-dev-2.report.json": "ae26a20f586c9a28e21878e4a813a1ac8a9ab5ca7f06fd3bd2e449336204f7b3",
+    "tuning-set-single/tune-c1-dev-3.report.json": "e207f2ea5f301d6d5b19ff4657184c6979aa841b6b93dd5f847d55aa534696dd",
+    "tuning-set-single/tune-c1-dev-4.report.json": "f4e2c180c2bf78bbfd48720e201ed103f5577a25a033d8c2a8228cbc1c9ef8d5",
+    "tuning-set-single/tune-c1-dev-5.report.json": "c9832df75a7dee3507ae414cbc28ba76de8b577744352364d139d47c608e006e",
+    "tuning-set-single/tune-c1-gaming-1.report.json": "cb051e62e2f94352284b05d38a0ec7e217665cffa4cc80dc7e3bc4fac2c4fe69",
+    "tuning-set-single/tune-c1-gaming-2.report.json": "7862c0195379c40de0574e12b2d3a3a22c4c93b9378f4e47c1eeec3f7e47c2c0",
+    "tuning-set-single/tune-c1-gaming-3.report.json": "a2092b4b7e3b7606ff5b4c1e3d022232ecbd4375f817f7baf19c06f2d8fa0949",
+    "tuning-set-single/tune-c1-gaming-4.report.json": "64dd67fe0cf1e89f9e72cf51f0fe08b1043c3a86644c8bcc08939cb47f4d143d",
+    "tuning-set-single/tune-c1-gaming-5.report.json": "fca580cffc4ba267623d67070262edfd22590fdc9d8096b403bba4fe19f73552",
+    "tuning-set-single/tune-c1-idle-1.report.json": "8791235aa2acfaafc7e504146024127c80fd204aa9ec2f25b34d8e9f1fe46113",
+    "tuning-set-single/tune-c1-idle-2.report.json": "a450d4c18115901faa75f0197fb4acef5e4c0649f85c5c89151babf74c448aa8",
+    "tuning-set-single/tune-c1-idle-3.report.json": "c474cea1a2ac8d00728aa71bf5f1eae560c7c0bd192f5e0b00f6505199b1bdb4",
+    "tuning-set-single/tune-c1-idle-4.report.json": "6a2d4f3cbbc2bd0d336992381e1592b208592932f56b4211282c9f8707dc45ba",
+    "tuning-set-single/tune-c1-idle-5.report.json": "b624f58e4e08ef1e137b7bfb7431c7187cbed0128d55a4f26cc86f04dc659a4d",
+    "tuning-set-single/tune-c1-indexing-1.report.json": "4d683dc771f66fbcafb210d55417a5e1d2962befa3262bb7df40abf156b775a6",
+    "tuning-set-single/tune-c1-indexing-2.report.json": "e29b8b4cf8454920d0a7e49f1bd4a66a80456447e889e61aa03ccd56e52176cb",
+    "tuning-set-single/tune-c1-indexing-3.report.json": "b9bfa35aa3148feac35b447eb9348724efe56e7f23ce381b5510199328975c36",
+    "tuning-set-single/tune-c1-indexing-4.report.json": "80795f58044e25a70b36b9dd81b5678224b84627f83e4f5f4b95140cd77b325f",
+    "tuning-set-single/tune-c1-indexing-5.report.json": "fa185fc71e44648afc9756b3d6cd3f8d165f07189e2fdbcabc24de96fc4eb906",
+    "tuning-set-single/tune-c1-mail-1.report.json": "6ea569cbb6d122d42e11b90a4bc4eb97bef09188810c1faa3915326a0ddd8918",
+    "tuning-set-single/tune-c1-mail-2.report.json": "c094785039b3771e5bcb069a63fa5bf339f5dae5ffd12d288636805284eadfdc",
+    "tuning-set-single/tune-c1-mail-3.report.json": "41564cc9adcfacb3f4e8daf9b2373d978e0771909af482e84b93990b321cdc81",
+    "tuning-set-single/tune-c1-mail-4.report.json": "ab404e2053b8aff08c5d78da550a4ce59ba47e21a3e43e644f0b7b4ce2a9e0eb",
+    "tuning-set-single/tune-c1-mail-5.report.json": "93b567ba1dc0c3f38695cbe1bebf2d5bf7dd2855a2ecb3c4f3131c9bdf4d2f16",
+    "tuning-set-single/tune-c1-media-1.report.json": "fc9616083007585553caef4303a8908a84020ea6e1d0fe3056608774e6fd4a7c",
+    "tuning-set-single/tune-c1-media-2.report.json": "cdf47ce89a6430ce13d2f07ec82d538b68876e4ee5e3f15894002fc3cd988afc",
+    "tuning-set-single/tune-c1-media-3.report.json": "0aee825e7895792f03e1b2b0c5147cc5ca647ecd77454089f5e17d95de16412a",
+    "tuning-set-single/tune-c1-media-4.report.json": "1d4613d9b744ca1efe56cb40970c878d6bf99c5b7af2a61b7537b082bc46c53e",
+    "tuning-set-single/tune-c1-media-5.report.json": "15fe417abbbd2c63b2de416cdfdb0b443af1599a470b3a8f14783a136babcc79",
+    "tuning-set-single/tune-c1-meeting-1.report.json": "4517401fe6efe9a0b0a212cf41f49f3f84947a6cc466a4ead5933c7fe20d7136",
+    "tuning-set-single/tune-c1-meeting-2.report.json": "9e6d053cd5dbd58a77d93bf34493814d4fd242537beb63a618200223f298b5a6",
+    "tuning-set-single/tune-c1-meeting-3.report.json": "80ae214bd11245d628657a303cb1b3d5368ee985a1dfd87ae6afc61efdf0c025",
+    "tuning-set-single/tune-c1-meeting-4.report.json": "b10859c389fbc11bdd6626e01c57c3023431ea8256e7f30c28d14a2ac94cd38a",
+    "tuning-set-single/tune-c1-meeting-5.report.json": "9a85e1fd8153d09321fbcbc00185fb0acd649b16edddd43e96e333f3cd56f820",
+    "tuning-set-single/tune-c1-ml-train-1.report.json": "214e8c2208746390c877cbe3010d95122ce891733d9882bdcc7d0a8d38793ef1",
+    "tuning-set-single/tune-c1-ml-train-2.report.json": "b67c113800863913e52b567e544a9b5db2d374cc039a19409ceedee3e3efac44",
+    "tuning-set-single/tune-c1-ml-train-3.report.json": "d3122de748ec8c279759a0b3e934484b5d8ae63afafd1cfd8d801808781890e0",
+    "tuning-set-single/tune-c1-ml-train-4.report.json": "714331c275559cddfc7ec0720db15bf7338373b8eea8a50049edd0e686c9328e",
+    "tuning-set-single/tune-c1-ml-train-5.report.json": "2854e0efb1e1a077c2e35b54d3507d57323126c008c3cfd0ba87e677d25c37eb",
+    "tuning-set-single/tune-c1-office-1.report.json": "c8779ee09de1e9ceb420a245c34944adb7f491cfb4ee4a83f1d0812d10b316f5",
+    "tuning-set-single/tune-c1-office-2.report.json": "6d76f05e13d97da8ae756303e13aef63753b6f08446f9e17726cddfd153c0f5e",
+    "tuning-set-single/tune-c1-office-3.report.json": "5b1081699311bc01da4b380ae24cd23377074819b2020ef86f73976f63cbf2d6",
+    "tuning-set-single/tune-c1-office-4.report.json": "e6a6732fec80a1b45f94d0fe1e18cde36bebd2f0f54a2212d58f05278b39539c",
+    "tuning-set-single/tune-c1-office-5.report.json": "e7e110eb03cc927411508c145903077bbd12b3299b59499ff04e6abe268e74af",
+    "tuning-set-single/tune-c1-photo-1.report.json": "7e6a65a5e48929a436ab38904c38d6af2022d16753d003a6cbf0e57eb9e9c5b6",
+    "tuning-set-single/tune-c1-photo-2.report.json": "c2c3aa039081875bd232a22ea36858fcbfbe8d7dae44f2679bded8000635bf4d",
+    "tuning-set-single/tune-c1-photo-3.report.json": "21e8697f2c44c806e98712e1585525296dd2fb613ec5ecd8123a09a94559242b",
+    "tuning-set-single/tune-c1-photo-4.report.json": "ac2e3b4fe715d70078356f4d8e27ed08419579e9842ba137b3c5058b96a1f558",
+    "tuning-set-single/tune-c1-photo-5.report.json": "d072e5eed208042ca14c68076f6d21fac0ddbad1b46dd6612c1685442a8bf7d1",
+    "tuning-set-single/tune-c1-render-1.report.json": "4b59c1b2882d895875a26aba112c183f7ca970d2bc23bac78ed6b54a6f331704",
+    "tuning-set-single/tune-c1-render-2.report.json": "e4714a98f395568c46530b4801a2af22d392b88037d7da95c07b426ebadabca6",
+    "tuning-set-single/tune-c1-render-3.report.json": "22afc800bf144bbe514bc56fe58253b06891939f267718d3bfe82da75476b567",
+    "tuning-set-single/tune-c1-render-4.report.json": "996c28ca1880582c13829a16730fe7893f25ac003bc995ade63e60a3f7b0cfe4",
+    "tuning-set-single/tune-c1-render-5.report.json": "5214f911bf1fa0603a719093017bdf6243663d5ff66c09890b29e3b7ecb94206",
+    "tuning-set-single/tune-c1-transcode-1.report.json": "96f1dfbd380e386f07ad4456c5dac4f7be2c02292961ffd0c38fc0aab4c03a4d",
+    "tuning-set-single/tune-c1-transcode-2.report.json": "2548e2c93e7939f6874344a2febdc4e5fbc69890117e3f932b4023d7a6428f5e",
+    "tuning-set-single/tune-c1-transcode-3.report.json": "80eb9dc004acc29bc5e860ca290696c3fc924b7c05831cfd039d86e7926e4b39",
+    "tuning-set-single/tune-c1-transcode-4.report.json": "e95124dce13b732986e683d212371e9698da532c695a55376a58283765af6f60",
+    "tuning-set-single/tune-c1-transcode-5.report.json": "d9873a5298ce46b762013b2eeac3c56554a3252d50795d7f4e8367f893c15a9b",
+    "tuning-set-single/tune-c1-video-edit-1.report.json": "0f38df1438868a1b55316b5f959e08cce7dcfd50d684abf2f845510003da3830",
+    "tuning-set-single/tune-c1-video-edit-2.report.json": "f1740f94a81cf4f01df70d15e912283927de94fcc684fe2df7cb9c58fe30826c",
+    "tuning-set-single/tune-c1-video-edit-3.report.json": "996566258f4a2e58dc025f6d32210c28bbd896cba812ed417fbfef96f555caa5",
+    "tuning-set-single/tune-c1-video-edit-4.report.json": "7850070efcd54b0a228c099c6ede5fec1f815b3d0eac83e13eb3ffa8cde52392",
+    "tuning-set-single/tune-c1-video-edit-5.report.json": "b79a01677ebbd0fecece3e6b9841bc113e550a43ca947de38e316edbdf31ecd9",
+    "tuning-set-single/tune-c7-backup-1.report.json": "9ba7dbb392d4e49a9fecd926ea548d63570803ab164bf53ba51f2b553ca21954",
+    "tuning-set-single/tune-c7-backup-2.report.json": "9c3110767ff651097934c8c5c3aa0352c919c77e32bb446b2b840097d306ed7f",
+    "tuning-set-single/tune-c7-backup-3.report.json": "d19057be10b4cf56c2c15c2d0ee6edb863f6a44d3587be5312b373c3c96c93a1",
+    "tuning-set-single/tune-c7-backup-4.report.json": "8b1f075d57c6722632b9f862c7bedc1aca25fc178b27a6d1abaae2686e9ff438",
+    "tuning-set-single/tune-c7-backup-5.report.json": "cabef9616cdd59727ad438600b27a760b1285eab6469154f6cdb416d1a826dd3",
+    "tuning-set-single/tune-c7-browsing-1.report.json": "8360c8a77979305f15bb0dab2681e217ec3ec8285bb89f66c4770f65b6bc1329",
+    "tuning-set-single/tune-c7-browsing-2.report.json": "848d05895a701d243f43c58e7b9a54a1353f5ee9692609779bc7b07cd19d7fea",
+    "tuning-set-single/tune-c7-browsing-3.report.json": "f395cdf64358617f62b653507f2d76d5d0f24bce3b1219c864da99a29885a7e0",
+    "tuning-set-single/tune-c7-browsing-4.report.json": "618ef475308bd9c021c79c00eb999f287b78c8efb5489b2e00e50e969de90625",
+    "tuning-set-single/tune-c7-browsing-5.report.json": "2d6f0652d58efdd4fafa93731981559eca01e3244fd10163dccf8e6d62e05856",
+    "tuning-set-single/tune-c7-compile-1.report.json": "add425a8b7220afd924f8b78e1c67cd6480f779c0ca869140eee2c65c76486d5",
+    "tuning-set-single/tune-c7-compile-2.report.json": "c157aa6f9bd0b3992b7c9225da0fbf10c147efe9db5186524fdaa9d025b8334f",
+    "tuning-set-single/tune-c7-compile-3.report.json": "1ebc3fabda4bc787927c291affb301b36b089c46f710b95a29500d3047dc4bf6",
+    "tuning-set-single/tune-c7-compile-4.report.json": "b8b6b11d4e0cef5d635986a3b604a5bdef14516433e1b724c188318daaf7677b",
+    "tuning-set-single/tune-c7-compile-5.report.json": "4bc2e532e2e8d56696a21519223275149823297e1a32a73edf2d4d63db6b9a1d",
+    "tuning-set-single/tune-c7-dev-1.report.json": "8e2813f94116e766de759d7ba39b027f972c80d7d5452668eaddaeb6f2343943",
+    "tuning-set-single/tune-c7-dev-2.report.json": "8c27a2a4f9328ed84b76224d20b37bf3be74014c2a5b0dfaab8e70c21c521e40",
+    "tuning-set-single/tune-c7-dev-3.report.json": "c0b55eb1217816678c218deb58810d325e600dbed54ef6b8c2ac2c0189b59596",
+    "tuning-set-single/tune-c7-dev-4.report.json": "c968b39190531c84e3206b688a1c8296d764516f37fbea0855f62c9d821f987e",
+    "tuning-set-single/tune-c7-dev-5.report.json": "953d20497774e4bb005b6f516e13d90be4c6b71ad44075073b0644c709f6878f",
+    "tuning-set-single/tune-c7-gaming-1.report.json": "20b9c3be12c22926642826e789c6b05dae653666a3c96d14c600941c07a162ef",
+    "tuning-set-single/tune-c7-gaming-2.report.json": "3926107497c113ac749a08ea4c392e584f4258537abbd4bf519bc23e7b42341d",
+    "tuning-set-single/tune-c7-gaming-3.report.json": "d49540a4553cfbedb17dcd22aa151bc4b438e456e2f76f5fa191a37fc5703461",
+    "tuning-set-single/tune-c7-gaming-4.report.json": "498a3ec0eed2ff44f91ddf0489d59d8d6f3e85a8b9b0bcd4fc4ddb66ab89a315",
+    "tuning-set-single/tune-c7-gaming-5.report.json": "2b34c2530f92827d1d8e359b09bc192d7adc63074b65a3f2f0a8d206fe32ed66",
+    "tuning-set-single/tune-c7-idle-1.report.json": "a0a2e835294f676e2d46b3126d8ae41ce9b61406cb9e0389b2f3c9012b1d026e",
+    "tuning-set-single/tune-c7-idle-2.report.json": "98ea79990d6a320b5a0f5ff5566546528acae69326583d2ec275e49d77a26963",
+    "tuning-set-single/tune-c7-idle-3.report.json": "6a17b3bf7ade2f573c75aba777beadb1e22fc6184f9b6791c1d372909d3554fb",
+    "tuning-set-single/tune-c7-idle-4.report.json": "ea427e11917f716a8ec2aa5ca340694b2aff1133edbc13613416c192b65e7637",
+    "tuning-set-single/tune-c7-idle-5.report.json": "0eaef6509130092b804c9da751baa42c0d70a01c11eb4162d1f350b59971d0aa",
+    "tuning-set-single/tune-c7-indexing-1.report.json": "0be58db6864a16f8acd7ecf677399657b6bd998bd10380267d53976a425d69ee",
+    "tuning-set-single/tune-c7-indexing-2.report.json": "0ce47968356b70faaf97f42698601366dd47a3fecea9db4e9ce7170377dbe2b0",
+    "tuning-set-single/tune-c7-indexing-3.report.json": "58904b38b3ba5b864685299a1e11458a1ef8ce93540b6a1d8ef9263673b1b484",
+    "tuning-set-single/tune-c7-indexing-4.report.json": "c76fbaca8b8d6cd28d8e35ecf6c1cc97d7305ab2280d214d15c326a8323855f3",
+    "tuning-set-single/tune-c7-indexing-5.report.json": "d5e979508019861e0eb88d0a09a07bb8e51c391526e82f457d5529fa169c26e0",
+    "tuning-set-single/tune-c7-mail-1.report.json": "47d8fc40dbe3a2418426a028e3f51390b4cc8e5943e3e692905a2023a51519f3",
+    "tuning-set-single/tune-c7-mail-2.report.json": "d95dc857b904b1dd46e60f8b87ffa3662808b2b9d98eb36d7212a9b90226229e",
+    "tuning-set-single/tune-c7-mail-3.report.json": "a33ab30738cbd9268de698e40c29fe2f005048b4832b275c2ab74db7ef5d7341",
+    "tuning-set-single/tune-c7-mail-4.report.json": "ceaa80e3d15192be270e5be912bdde92b4b2dca2ff427f95ec713a9b28f11aea",
+    "tuning-set-single/tune-c7-mail-5.report.json": "b2f836ced2c905269d9fc5e30693daae35bb960271a42c7aa13dbdd7d7975596",
+    "tuning-set-single/tune-c7-media-1.report.json": "fac6fee4226f9a7c42fa8dd7c41d43231f8de494fbb27dcf89a2c0146507467c",
+    "tuning-set-single/tune-c7-media-2.report.json": "d1ca74137f1e240f3b049eaa233c088bb144963693bba6467d686dc4ec6f5391",
+    "tuning-set-single/tune-c7-media-3.report.json": "c09ce246d30f06c0afcbcab8d4a0cafb03c2e289ce7e8e9083f32deec8b007c5",
+    "tuning-set-single/tune-c7-media-4.report.json": "f5f69e6c7a565450b5836ccc5a0b053f11488dd7a680c9c248fe7fd48143b35f",
+    "tuning-set-single/tune-c7-media-5.report.json": "ba53fb3fa4f1cfccd186e59c5dc4768e91959809b75c3297b48fcac8423c9049",
+    "tuning-set-single/tune-c7-meeting-1.report.json": "70edf98191e4665f0a7b4cb882bde2670f5daead9bb914f049ec08fd3abf92f8",
+    "tuning-set-single/tune-c7-meeting-2.report.json": "b2969f17494ead26e3505cb7a24b8cd6c53dc5bedb2ada15e985a59715135c76",
+    "tuning-set-single/tune-c7-meeting-3.report.json": "823bf8356b3e9e3b027a42906a8cbf3b4c4e28ae998379b31816e59d170377b0",
+    "tuning-set-single/tune-c7-meeting-4.report.json": "24271a89cd61bd26187c173ad726b3ef4aa0d92a5be41a7614567f606ef01ba5",
+    "tuning-set-single/tune-c7-meeting-5.report.json": "6bfdbea48b1425bb6c9b13db4eac7bbe9528561a2727555b9caa6d6cb853a916",
+    "tuning-set-single/tune-c7-ml-train-1.report.json": "b06b6f901b09a13c750ef4eeee2942628823233076d9cae6ce072b45406a1233",
+    "tuning-set-single/tune-c7-ml-train-2.report.json": "9a1c6db8462b8f30e75959f24c624ba8deb28b00c36d3e5f854e456f206a97c5",
+    "tuning-set-single/tune-c7-ml-train-3.report.json": "2c83cfbb22372a622de8a6c0ed45e6f89117eafe527abd3121c93820792b9d68",
+    "tuning-set-single/tune-c7-ml-train-4.report.json": "a36460c0c725fc4c3bec8602053d64dafe92a3b017ad9f52ffb02cc5524dde28",
+    "tuning-set-single/tune-c7-ml-train-5.report.json": "c6cd641d9a0304f93862d2f98bb1221ad9bdd4bf8ab53aaa0df30ecb6809f3d7",
+    "tuning-set-single/tune-c7-office-1.report.json": "07884eb9d30c13b632323e09515a2fae97f6f76d43677013cbdd529a3620febf",
+    "tuning-set-single/tune-c7-office-2.report.json": "fc33bce3f27f1a6a2efcb390b2c090b7794e490b7ea9c02f08ae05a869d848e6",
+    "tuning-set-single/tune-c7-office-3.report.json": "6e56ad0b8182004e8336340fc52fc4e2ff969f9a807f0c39d031b54f82fe3693",
+    "tuning-set-single/tune-c7-office-4.report.json": "7e105fe6aa5118afc87bcb52b17fb3b209125a9265dc49625f88d6f1ae88c7b6",
+    "tuning-set-single/tune-c7-office-5.report.json": "2cb84aa02b3a855a0748b7178a15221b45cbd16c2ed548af2940d77c08144126",
+    "tuning-set-single/tune-c7-photo-1.report.json": "7fb2b0f7e3cb9bc6ebec99a3101eb7d377f066e011cbc84208b31133a012894b",
+    "tuning-set-single/tune-c7-photo-2.report.json": "a11da402ab99882131c296bce6908404e10acc729949cbe87bee26293a553ccd",
+    "tuning-set-single/tune-c7-photo-3.report.json": "edb0e533d7dabb9a813a87ba1f5d048b13eb25d7c1e42de2ece7a00a3d924934",
+    "tuning-set-single/tune-c7-photo-4.report.json": "d4eeb9780ccb0ca72ce0043e2e86fc3e61af152c9f79ba0911ef8a6c0f707287",
+    "tuning-set-single/tune-c7-photo-5.report.json": "2977a9417a2ad00cb2ad56ccce53be711b9bd0379d2c6c0fe7031226bd89e56b",
+    "tuning-set-single/tune-c7-render-1.report.json": "faef31731c671f991f0fbc08bd79515e56dfc8f4945dcc525ec48513d482f650",
+    "tuning-set-single/tune-c7-render-2.report.json": "8565ea730f5988a036aeb08138565ecb6224fb64b380a1797296aa9697bbca24",
+    "tuning-set-single/tune-c7-render-3.report.json": "188f918b5fc658a680ce6ff998678a7305db7aaa68470f18acb70bdc19161e61",
+    "tuning-set-single/tune-c7-render-4.report.json": "6b4cc1bd17488795ffcfd6d4e560fd4315c6f4c6463afcd540d0eb6047e9211f",
+    "tuning-set-single/tune-c7-render-5.report.json": "d78f0ea4f81c17abc1a7ae114ac19624ff13301ba61c8c08e949a5cd7212fa5f",
+    "tuning-set-single/tune-c7-transcode-1.report.json": "c91168a9a5b9c6b6c9b5ad51d9d08c035d3220dd8dbec861db68119c87ec4636",
+    "tuning-set-single/tune-c7-transcode-2.report.json": "2e1a3fb7533aea40c7831280e263ad14fe126a930716925b4d5776b8c935ef28",
+    "tuning-set-single/tune-c7-transcode-3.report.json": "b1164aa3c053a53a7cc0f6b64663f5b8d354b4f4370a16c510d2e70db9efa7ff",
+    "tuning-set-single/tune-c7-transcode-4.report.json": "1f0a3be57b195a9511a4cf20067254c6ec5d6df136afa4ec059af9d1e2242348",
+    "tuning-set-single/tune-c7-transcode-5.report.json": "d864a9d88c66999dc38ceb7cbc534126c5e7e66bcfb4c5005cdf7e0f80a6826d",
+    "tuning-set-single/tune-c7-video-edit-1.report.json": "574404bd51423a786b4fc899c30ae19289b1d077c0f6922d1115232d3aa89bed",
+    "tuning-set-single/tune-c7-video-edit-2.report.json": "395cdfc8693c6efd33fa148846af5576ebc23a901d0b71150f0691ed09216adf",
+    "tuning-set-single/tune-c7-video-edit-3.report.json": "f364849f60f0c8b2783938129b93572b62277b6146f6c69e10637c9bd8e98a18",
+    "tuning-set-single/tune-c7-video-edit-4.report.json": "489a78d0fd3d39fd877cb2863f76d37986acf1dedb769f6d86df838ddfd8f43d",
+    "tuning-set-single/tune-c7-video-edit-5.report.json": "67df9c6d932051a0b26aa2cc87227451ab2a9ff1497f2507f8dd99da8f4f2a56"
+  },
+  "tuning": {
+    "tuning-set-single/tune-c1-backup-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "backup"
+      },
+      "core": "c1-backup",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 231123,
+        "bound_us": 275772705,
+        "core_us": 277000000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 276000000,
+        "one_second_less_bound_us": 275358267,
+        "others_after_us": 107873582,
+        "rule": "end-bound"
+      },
+      "seed": 1659598658
+    },
+    "tuning-set-single/tune-c1-backup-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "backup"
+      },
+      "core": "c1-backup",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 410453,
+        "bound_us": 279295381,
+        "core_us": 277000000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 280000000,
+        "one_second_less_bound_us": 279182873,
+        "others_after_us": 111216928,
+        "rule": "end-bound"
+      },
+      "seed": 3525898357
+    },
+    "tuning-set-single/tune-c1-backup-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "backup"
+      },
+      "core": "c1-backup",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 186611,
+        "bound_us": 270695314,
+        "core_us": 277000000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 271000000,
+        "one_second_less_bound_us": 270155080,
+        "others_after_us": 102840703,
+        "rule": "end-bound"
+      },
+      "seed": 3727894864
+    },
+    "tuning-set-single/tune-c1-backup-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "backup"
+      },
+      "core": "c1-backup",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 255126,
+        "bound_us": 278659858,
+        "core_us": 277000000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 279000000,
+        "one_second_less_bound_us": 278389998,
+        "others_after_us": 110736732,
+        "rule": "end-bound"
+      },
+      "seed": 3068876917
+    },
+    "tuning-set-single/tune-c1-backup-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "backup"
+      },
+      "core": "c1-backup",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 141134,
+        "bound_us": 265691252,
+        "core_us": 277000000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 266000000,
+        "one_second_less_bound_us": 265305096,
+        "others_after_us": 97882118,
+        "rule": "end-bound"
+      },
+      "seed": 1526495493
+    },
+    "tuning-set-single/tune-c1-browsing-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "browsing"
+      },
+      "core": "c1-browsing",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3938657472
+    },
+    "tuning-set-single/tune-c1-browsing-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "browsing"
+      },
+      "core": "c1-browsing",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 771183417
+    },
+    "tuning-set-single/tune-c1-browsing-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "browsing"
+      },
+      "core": "c1-browsing",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 171387976
+    },
+    "tuning-set-single/tune-c1-browsing-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "browsing"
+      },
+      "core": "c1-browsing",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3721143426
+    },
+    "tuning-set-single/tune-c1-browsing-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "browsing"
+      },
+      "core": "c1-browsing",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 1854980009
+    },
+    "tuning-set-single/tune-c1-compile-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "compile"
+      },
+      "core": "c1-compile",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 0,
+        "bound_us": 1839846939,
+        "core_us": 1594000000,
+        "cpu_us": 1329060362,
+        "job": "build",
+        "length_us": 1840000000,
+        "one_second_less_bound_us": 1839583636,
+        "others_after_us": 508786577,
+        "rule": "end-bound"
+      },
+      "seed": 3187048365
+    },
+    "tuning-set-single/tune-c1-compile-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "compile"
+      },
+      "core": "c1-compile",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 0,
+        "bound_us": 1955483431,
+        "core_us": 1594000000,
+        "cpu_us": 1364840880,
+        "job": "build",
+        "length_us": 1956000000,
+        "one_second_less_bound_us": 1955463384,
+        "others_after_us": 588642551,
+        "rule": "end-bound"
+      },
+      "seed": 2023483
+    },
+    "tuning-set-single/tune-c1-compile-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "compile"
+      },
+      "core": "c1-compile",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 0,
+        "bound_us": 1722555654,
+        "core_us": 1594000000,
+        "cpu_us": 1316488711,
+        "job": "build",
+        "length_us": 1723000000,
+        "one_second_less_bound_us": 1722544418,
+        "others_after_us": 404066943,
+        "rule": "end-bound"
+      },
+      "seed": 472523671
+    },
+    "tuning-set-single/tune-c1-compile-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "compile"
+      },
+      "core": "c1-compile",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 0,
+        "bound_us": 1834763993,
+        "core_us": 1594000000,
+        "cpu_us": 1327369630,
+        "job": "build",
+        "length_us": 1835000000,
+        "one_second_less_bound_us": 1834615952,
+        "others_after_us": 505394363,
+        "rule": "end-bound"
+      },
+      "seed": 2662719666
+    },
+    "tuning-set-single/tune-c1-compile-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "compile"
+      },
+      "core": "c1-compile",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 0,
+        "bound_us": 1819703657,
+        "core_us": 1594000000,
+        "cpu_us": 1300443767,
+        "job": "build",
+        "length_us": 1820000000,
+        "one_second_less_bound_us": 1819690768,
+        "others_after_us": 517259890,
+        "rule": "end-bound"
+      },
+      "seed": 3541892279
+    },
+    "tuning-set-single/tune-c1-dev-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "dev"
+      },
+      "core": "c1-dev",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 771698976
+    },
+    "tuning-set-single/tune-c1-dev-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "dev"
+      },
+      "core": "c1-dev",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 1600996622
+    },
+    "tuning-set-single/tune-c1-dev-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "dev"
+      },
+      "core": "c1-dev",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3701709565
+    },
+    "tuning-set-single/tune-c1-dev-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "dev"
+      },
+      "core": "c1-dev",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3416038672
+    },
+    "tuning-set-single/tune-c1-dev-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "dev"
+      },
+      "core": "c1-dev",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2101549241
+    },
+    "tuning-set-single/tune-c1-gaming-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "gaming"
+      },
+      "core": "c1-gaming",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2606121709
+    },
+    "tuning-set-single/tune-c1-gaming-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "gaming"
+      },
+      "core": "c1-gaming",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 64398766
+    },
+    "tuning-set-single/tune-c1-gaming-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "gaming"
+      },
+      "core": "c1-gaming",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 214690554
+    },
+    "tuning-set-single/tune-c1-gaming-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "gaming"
+      },
+      "core": "c1-gaming",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2420915270
+    },
+    "tuning-set-single/tune-c1-gaming-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "gaming"
+      },
+      "core": "c1-gaming",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2815967298
+    },
+    "tuning-set-single/tune-c1-idle-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "idle"
+      },
+      "core": "c1-idle",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 111628637
+    },
+    "tuning-set-single/tune-c1-idle-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "idle"
+      },
+      "core": "c1-idle",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2503086950
+    },
+    "tuning-set-single/tune-c1-idle-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "idle"
+      },
+      "core": "c1-idle",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3245586759
+    },
+    "tuning-set-single/tune-c1-idle-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "idle"
+      },
+      "core": "c1-idle",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2537531416
+    },
+    "tuning-set-single/tune-c1-idle-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "idle"
+      },
+      "core": "c1-idle",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3283533629
+    },
+    "tuning-set-single/tune-c1-indexing-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "indexing"
+      },
+      "core": "c1-indexing",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 9070484,
+        "bound_us": 77829634,
+        "core_us": 60000000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 78000000,
+        "one_second_less_bound_us": 77731630,
+        "others_after_us": 27324150,
+        "rule": "ends-inside"
+      },
+      "seed": 31000962
+    },
+    "tuning-set-single/tune-c1-indexing-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "indexing"
+      },
+      "core": "c1-indexing",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 3133278,
+        "bound_us": 55891073,
+        "core_us": 60000000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 60000000,
+        "others_after_us": 11322795,
+        "rule": "ends-inside"
+      },
+      "seed": 1467611447
+    },
+    "tuning-set-single/tune-c1-indexing-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "indexing"
+      },
+      "core": "c1-indexing",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 7192942,
+        "bound_us": 49401637,
+        "core_us": 60000000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 60000000,
+        "others_after_us": 773695,
+        "rule": "ends-inside"
+      },
+      "seed": 3501645261
+    },
+    "tuning-set-single/tune-c1-indexing-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "indexing"
+      },
+      "core": "c1-indexing",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 4831125,
+        "bound_us": 47106646,
+        "core_us": 60000000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 60000000,
+        "others_after_us": 840521,
+        "rule": "ends-inside"
+      },
+      "seed": 3403203686
+    },
+    "tuning-set-single/tune-c1-indexing-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "indexing"
+      },
+      "core": "c1-indexing",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 7081399,
+        "bound_us": 66482024,
+        "core_us": 60000000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 67000000,
+        "one_second_less_bound_us": 66466911,
+        "others_after_us": 17965625,
+        "rule": "ends-inside"
+      },
+      "seed": 1952969840
+    },
+    "tuning-set-single/tune-c1-mail-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "mail"
+      },
+      "core": "c1-mail",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 4073348040
+    },
+    "tuning-set-single/tune-c1-mail-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "mail"
+      },
+      "core": "c1-mail",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 642321436
+    },
+    "tuning-set-single/tune-c1-mail-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "mail"
+      },
+      "core": "c1-mail",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 122088285
+    },
+    "tuning-set-single/tune-c1-mail-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "mail"
+      },
+      "core": "c1-mail",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 1908056555
+    },
+    "tuning-set-single/tune-c1-mail-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "mail"
+      },
+      "core": "c1-mail",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 375156325
+    },
+    "tuning-set-single/tune-c1-media-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "media"
+      },
+      "core": "c1-media",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 154664480
+    },
+    "tuning-set-single/tune-c1-media-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "media"
+      },
+      "core": "c1-media",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 807787373
+    },
+    "tuning-set-single/tune-c1-media-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "media"
+      },
+      "core": "c1-media",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 81131481
+    },
+    "tuning-set-single/tune-c1-media-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "media"
+      },
+      "core": "c1-media",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2201794725
+    },
+    "tuning-set-single/tune-c1-media-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "media"
+      },
+      "core": "c1-media",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3597549757
+    },
+    "tuning-set-single/tune-c1-meeting-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "meeting"
+      },
+      "core": "c1-meeting",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3428663312
+    },
+    "tuning-set-single/tune-c1-meeting-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "meeting"
+      },
+      "core": "c1-meeting",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3607321876
+    },
+    "tuning-set-single/tune-c1-meeting-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "meeting"
+      },
+      "core": "c1-meeting",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2910580048
+    },
+    "tuning-set-single/tune-c1-meeting-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "meeting"
+      },
+      "core": "c1-meeting",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2395089498
+    },
+    "tuning-set-single/tune-c1-meeting-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "meeting"
+      },
+      "core": "c1-meeting",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 140371553
+    },
+    "tuning-set-single/tune-c1-ml-train-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "ml-train"
+      },
+      "core": "c1-ml-train",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 7704,
+        "bound_us": 1893829548,
+        "core_us": 1612000000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1894000000,
+        "one_second_less_bound_us": 1893433218,
+        "others_after_us": 501936844,
+        "rule": "end-bound"
+      },
+      "seed": 434597054
+    },
+    "tuning-set-single/tune-c1-ml-train-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "ml-train"
+      },
+      "core": "c1-ml-train",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 19052,
+        "bound_us": 1730795064,
+        "core_us": 1612000000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1731000000,
+        "one_second_less_bound_us": 1730783491,
+        "others_after_us": 338891012,
+        "rule": "end-bound"
+      },
+      "seed": 8745373
+    },
+    "tuning-set-single/tune-c1-ml-train-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "ml-train"
+      },
+      "core": "c1-ml-train",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 8633,
+        "bound_us": 1652473272,
+        "core_us": 1612000000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1653000000,
+        "one_second_less_bound_us": 1652037643,
+        "others_after_us": 260579639,
+        "rule": "end-bound"
+      },
+      "seed": 3918751814
+    },
+    "tuning-set-single/tune-c1-ml-train-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "ml-train"
+      },
+      "core": "c1-ml-train",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 7657,
+        "bound_us": 2055673790,
+        "core_us": 1612000000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 2056000000,
+        "one_second_less_bound_us": 2055372130,
+        "others_after_us": 663781133,
+        "rule": "end-bound"
+      },
+      "seed": 1511777455
+    },
+    "tuning-set-single/tune-c1-ml-train-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "ml-train"
+      },
+      "core": "c1-ml-train",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 28827,
+        "bound_us": 2251727831,
+        "core_us": 1612000000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 2252000000,
+        "one_second_less_bound_us": 2251061647,
+        "others_after_us": 859814004,
+        "rule": "end-bound"
+      },
+      "seed": 476569515
+    },
+    "tuning-set-single/tune-c1-office-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "office"
+      },
+      "core": "c1-office",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 661504738
+    },
+    "tuning-set-single/tune-c1-office-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "office"
+      },
+      "core": "c1-office",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 940829307
+    },
+    "tuning-set-single/tune-c1-office-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "office"
+      },
+      "core": "c1-office",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3864044881
+    },
+    "tuning-set-single/tune-c1-office-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "office"
+      },
+      "core": "c1-office",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2913272091
+    },
+    "tuning-set-single/tune-c1-office-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "office"
+      },
+      "core": "c1-office",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 1677328407
+    },
+    "tuning-set-single/tune-c1-photo-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "photo"
+      },
+      "core": "c1-photo",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3886283135
+    },
+    "tuning-set-single/tune-c1-photo-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "photo"
+      },
+      "core": "c1-photo",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 450917580
+    },
+    "tuning-set-single/tune-c1-photo-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "photo"
+      },
+      "core": "c1-photo",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3196200107
+    },
+    "tuning-set-single/tune-c1-photo-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "photo"
+      },
+      "core": "c1-photo",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2954526777
+    },
+    "tuning-set-single/tune-c1-photo-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "photo"
+      },
+      "core": "c1-photo",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 346984688
+    },
+    "tuning-set-single/tune-c1-render-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "render"
+      },
+      "core": "c1-render",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 36084,
+        "bound_us": 47823202,
+        "core_us": 60000000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 60000000,
+        "others_after_us": 29242118,
+        "rule": "ends-inside"
+      },
+      "seed": 1586168662
+    },
+    "tuning-set-single/tune-c1-render-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "render"
+      },
+      "core": "c1-render",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 25467,
+        "bound_us": 47926920,
+        "core_us": 60000000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 60000000,
+        "others_after_us": 29356453,
+        "rule": "ends-inside"
+      },
+      "seed": 921449927
+    },
+    "tuning-set-single/tune-c1-render-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "render"
+      },
+      "core": "c1-render",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 12533,
+        "bound_us": 46877294,
+        "core_us": 60000000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 60000000,
+        "others_after_us": 28319761,
+        "rule": "ends-inside"
+      },
+      "seed": 1972353766
+    },
+    "tuning-set-single/tune-c1-render-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "render"
+      },
+      "core": "c1-render",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 82550,
+        "bound_us": 46346990,
+        "core_us": 60000000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 60000000,
+        "others_after_us": 27719440,
+        "rule": "ends-inside"
+      },
+      "seed": 2922610435
+    },
+    "tuning-set-single/tune-c1-render-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "render"
+      },
+      "core": "c1-render",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 23645,
+        "bound_us": 46864970,
+        "core_us": 60000000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 60000000,
+        "others_after_us": 28296325,
+        "rule": "ends-inside"
+      },
+      "seed": 2829133010
+    },
+    "tuning-set-single/tune-c1-transcode-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "transcode"
+      },
+      "core": "c1-transcode",
+      "draw": 1,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 460868,
+        "bound_us": 4733925641,
+        "core_us": 4762000000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 4734000000,
+        "one_second_less_bound_us": 4733392712,
+        "others_after_us": 1760593773,
+        "rule": "end-bound"
+      },
+      "seed": 2008952735
+    },
+    "tuning-set-single/tune-c1-transcode-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "transcode"
+      },
+      "core": "c1-transcode",
+      "draw": 2,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 691603,
+        "bound_us": 4752996650,
+        "core_us": 4762000000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 4753000000,
+        "one_second_less_bound_us": 4752831330,
+        "others_after_us": 1779434047,
+        "rule": "end-bound"
+      },
+      "seed": 7663550
+    },
+    "tuning-set-single/tune-c1-transcode-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "transcode"
+      },
+      "core": "c1-transcode",
+      "draw": 3,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 603421,
+        "bound_us": 4726709472,
+        "core_us": 4762000000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 4727000000,
+        "one_second_less_bound_us": 4726712378,
+        "others_after_us": 1753235051,
+        "rule": "end-bound"
+      },
+      "seed": 2763782562
+    },
+    "tuning-set-single/tune-c1-transcode-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "transcode"
+      },
+      "core": "c1-transcode",
+      "draw": 4,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 653866,
+        "bound_us": 4728772731,
+        "core_us": 4762000000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 4729000000,
+        "one_second_less_bound_us": 4728421665,
+        "others_after_us": 1755247865,
+        "rule": "end-bound"
+      },
+      "seed": 1454764227
+    },
+    "tuning-set-single/tune-c1-transcode-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "transcode"
+      },
+      "core": "c1-transcode",
+      "draw": 5,
+      "length": {
+        "a_us": 2000000,
+        "blocks_us": 646805,
+        "bound_us": 4763931354,
+        "core_us": 4762000000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 4764000000,
+        "one_second_less_bound_us": 4763471967,
+        "others_after_us": 1790413549,
+        "rule": "end-bound"
+      },
+      "seed": 2557345395
+    },
+    "tuning-set-single/tune-c1-video-edit-1.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "video-edit"
+      },
+      "core": "c1-video-edit",
+      "draw": 1,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 1307680505
+    },
+    "tuning-set-single/tune-c1-video-edit-2.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "video-edit"
+      },
+      "core": "c1-video-edit",
+      "draw": 2,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 287234704
+    },
+    "tuning-set-single/tune-c1-video-edit-3.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "video-edit"
+      },
+      "core": "c1-video-edit",
+      "draw": 3,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 606813402
+    },
+    "tuning-set-single/tune-c1-video-edit-4.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "video-edit"
+      },
+      "core": "c1-video-edit",
+      "draw": 4,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 2259662550
+    },
+    "tuning-set-single/tune-c1-video-edit-5.workload.json": {
+      "cell": {
+        "background_wanted": true,
+        "mode": "video-edit"
+      },
+      "core": "c1-video-edit",
+      "draw": 5,
+      "length": {
+        "length_us": 60000000
+      },
+      "seed": 3786194750
+    },
+    "tuning-set-single/tune-c7-backup-1.workload.json": {
+      "base": "tune-c1-backup-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "backup"
+      },
+      "core": "c7-backup",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 231123,
+        "core_us": 165668000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 165668000,
+        "rule": "measured"
+      },
+      "seed": 1659598658
+    },
+    "tuning-set-single/tune-c7-backup-2.workload.json": {
+      "base": "tune-c1-backup-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "backup"
+      },
+      "core": "c7-backup",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 410453,
+        "core_us": 165668000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 165668000,
+        "rule": "measured"
+      },
+      "seed": 3525898357
+    },
+    "tuning-set-single/tune-c7-backup-3.workload.json": {
+      "base": "tune-c1-backup-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "backup"
+      },
+      "core": "c7-backup",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 186611,
+        "core_us": 165668000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 165668000,
+        "rule": "measured"
+      },
+      "seed": 3727894864
+    },
+    "tuning-set-single/tune-c7-backup-4.workload.json": {
+      "base": "tune-c1-backup-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "backup"
+      },
+      "core": "c7-backup",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 255126,
+        "core_us": 165668000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 165668000,
+        "rule": "measured"
+      },
+      "seed": 3068876917
+    },
+    "tuning-set-single/tune-c7-backup-5.workload.json": {
+      "base": "tune-c1-backup-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "backup"
+      },
+      "core": "c7-backup",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 141134,
+        "core_us": 165668000,
+        "cpu_us": 165668000,
+        "job": "bulk",
+        "length_us": 165668000,
+        "rule": "measured"
+      },
+      "seed": 1526495493
+    },
+    "tuning-set-single/tune-c7-browsing-1.workload.json": {
+      "base": "tune-c1-browsing-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "browsing"
+      },
+      "core": "c7-browsing",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 100049,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3938657472
+    },
+    "tuning-set-single/tune-c7-browsing-2.workload.json": {
+      "base": "tune-c1-browsing-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "browsing"
+      },
+      "core": "c7-browsing",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 161880,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 771183417
+    },
+    "tuning-set-single/tune-c7-browsing-3.workload.json": {
+      "base": "tune-c1-browsing-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "browsing"
+      },
+      "core": "c7-browsing",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 161079,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 171387976
+    },
+    "tuning-set-single/tune-c7-browsing-4.workload.json": {
+      "base": "tune-c1-browsing-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "browsing"
+      },
+      "core": "c7-browsing",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 120730,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3721143426
+    },
+    "tuning-set-single/tune-c7-browsing-5.workload.json": {
+      "base": "tune-c1-browsing-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "browsing"
+      },
+      "core": "c7-browsing",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 153419,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 1854980009
+    },
+    "tuning-set-single/tune-c7-compile-1.workload.json": {
+      "base": "tune-c1-compile-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "compile"
+      },
+      "core": "c7-compile",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 114777,
+        "core_us": 225458000,
+        "cpu_us": 215824762,
+        "job": "build",
+        "length_us": 215824000,
+        "rule": "job-cpu"
+      },
+      "seed": 3187048365
+    },
+    "tuning-set-single/tune-c7-compile-2.workload.json": {
+      "base": "tune-c1-compile-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "compile"
+      },
+      "core": "c7-compile",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 130080,
+        "core_us": 225458000,
+        "cpu_us": 226327535,
+        "job": "build",
+        "length_us": 226327000,
+        "rule": "job-cpu"
+      },
+      "seed": 2023483
+    },
+    "tuning-set-single/tune-c7-compile-3.workload.json": {
+      "base": "tune-c1-compile-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "compile"
+      },
+      "core": "c7-compile",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 104122,
+        "core_us": 225458000,
+        "cpu_us": 219052803,
+        "job": "build",
+        "length_us": 219052000,
+        "rule": "job-cpu"
+      },
+      "seed": 472523671
+    },
+    "tuning-set-single/tune-c7-compile-4.workload.json": {
+      "base": "tune-c1-compile-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "compile"
+      },
+      "core": "c7-compile",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 64356,
+        "core_us": 225458000,
+        "cpu_us": 218474817,
+        "job": "build",
+        "length_us": 218474000,
+        "rule": "job-cpu"
+      },
+      "seed": 2662719666
+    },
+    "tuning-set-single/tune-c7-compile-5.workload.json": {
+      "base": "tune-c1-compile-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "compile"
+      },
+      "core": "c7-compile",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 399,
+        "core_us": 225458000,
+        "cpu_us": 222818452,
+        "job": "build",
+        "length_us": 222818000,
+        "rule": "job-cpu"
+      },
+      "seed": 3541892279
+    },
+    "tuning-set-single/tune-c7-dev-1.workload.json": {
+      "base": "tune-c1-dev-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "dev"
+      },
+      "core": "c7-dev",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 141345,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 771698976
+    },
+    "tuning-set-single/tune-c7-dev-2.workload.json": {
+      "base": "tune-c1-dev-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "dev"
+      },
+      "core": "c7-dev",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 116872,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 1600996622
+    },
+    "tuning-set-single/tune-c7-dev-3.workload.json": {
+      "base": "tune-c1-dev-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "dev"
+      },
+      "core": "c7-dev",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 139659,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3701709565
+    },
+    "tuning-set-single/tune-c7-dev-4.workload.json": {
+      "base": "tune-c1-dev-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "dev"
+      },
+      "core": "c7-dev",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 132865,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3416038672
+    },
+    "tuning-set-single/tune-c7-dev-5.workload.json": {
+      "base": "tune-c1-dev-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "dev"
+      },
+      "core": "c7-dev",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 125733,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2101549241
+    },
+    "tuning-set-single/tune-c7-gaming-1.workload.json": {
+      "base": "tune-c1-gaming-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "gaming"
+      },
+      "core": "c7-gaming",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 145981,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2606121709
+    },
+    "tuning-set-single/tune-c7-gaming-2.workload.json": {
+      "base": "tune-c1-gaming-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "gaming"
+      },
+      "core": "c7-gaming",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 103850,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 64398766
+    },
+    "tuning-set-single/tune-c7-gaming-3.workload.json": {
+      "base": "tune-c1-gaming-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "gaming"
+      },
+      "core": "c7-gaming",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 118128,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 214690554
+    },
+    "tuning-set-single/tune-c7-gaming-4.workload.json": {
+      "base": "tune-c1-gaming-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "gaming"
+      },
+      "core": "c7-gaming",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 116931,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2420915270
+    },
+    "tuning-set-single/tune-c7-gaming-5.workload.json": {
+      "base": "tune-c1-gaming-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "gaming"
+      },
+      "core": "c7-gaming",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 113320,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2815967298
+    },
+    "tuning-set-single/tune-c7-idle-1.workload.json": {
+      "base": "tune-c1-idle-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "idle"
+      },
+      "core": "c7-idle",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 116363,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 111628637
+    },
+    "tuning-set-single/tune-c7-idle-2.workload.json": {
+      "base": "tune-c1-idle-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "idle"
+      },
+      "core": "c7-idle",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 133911,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2503086950
+    },
+    "tuning-set-single/tune-c7-idle-3.workload.json": {
+      "base": "tune-c1-idle-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "idle"
+      },
+      "core": "c7-idle",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 104376,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3245586759
+    },
+    "tuning-set-single/tune-c7-idle-4.workload.json": {
+      "base": "tune-c1-idle-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "idle"
+      },
+      "core": "c7-idle",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 130219,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2537531416
+    },
+    "tuning-set-single/tune-c7-idle-5.workload.json": {
+      "base": "tune-c1-idle-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "idle"
+      },
+      "core": "c7-idle",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 192801,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3283533629
+    },
+    "tuning-set-single/tune-c7-indexing-1.workload.json": {
+      "base": "tune-c1-indexing-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "indexing"
+      },
+      "core": "c7-indexing",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 9070484,
+        "core_us": 39435000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 39435000,
+        "rule": "measured"
+      },
+      "seed": 31000962
+    },
+    "tuning-set-single/tune-c7-indexing-2.workload.json": {
+      "base": "tune-c1-indexing-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "indexing"
+      },
+      "core": "c7-indexing",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 3133278,
+        "core_us": 39435000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 39435000,
+        "rule": "measured"
+      },
+      "seed": 1467611447
+    },
+    "tuning-set-single/tune-c7-indexing-3.workload.json": {
+      "base": "tune-c1-indexing-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "indexing"
+      },
+      "core": "c7-indexing",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 7192942,
+        "core_us": 39435000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 39435000,
+        "rule": "measured"
+      },
+      "seed": 3501645261
+    },
+    "tuning-set-single/tune-c7-indexing-4.workload.json": {
+      "base": "tune-c1-indexing-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "indexing"
+      },
+      "core": "c7-indexing",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 4831125,
+        "core_us": 39435000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 39435000,
+        "rule": "measured"
+      },
+      "seed": 3403203686
+    },
+    "tuning-set-single/tune-c7-indexing-5.workload.json": {
+      "base": "tune-c1-indexing-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "indexing"
+      },
+      "core": "c7-indexing",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 7081399,
+        "core_us": 39435000,
+        "cpu_us": 39435000,
+        "job": "hog",
+        "length_us": 39435000,
+        "rule": "measured"
+      },
+      "seed": 1952969840
+    },
+    "tuning-set-single/tune-c7-mail-1.workload.json": {
+      "base": "tune-c1-mail-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "mail"
+      },
+      "core": "c7-mail",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 112458,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 4073348040
+    },
+    "tuning-set-single/tune-c7-mail-2.workload.json": {
+      "base": "tune-c1-mail-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "mail"
+      },
+      "core": "c7-mail",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 138651,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 642321436
+    },
+    "tuning-set-single/tune-c7-mail-3.workload.json": {
+      "base": "tune-c1-mail-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "mail"
+      },
+      "core": "c7-mail",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 185362,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 122088285
+    },
+    "tuning-set-single/tune-c7-mail-4.workload.json": {
+      "base": "tune-c1-mail-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "mail"
+      },
+      "core": "c7-mail",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 98693,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 1908056555
+    },
+    "tuning-set-single/tune-c7-mail-5.workload.json": {
+      "base": "tune-c1-mail-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "mail"
+      },
+      "core": "c7-mail",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 122785,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 375156325
+    },
+    "tuning-set-single/tune-c7-media-1.workload.json": {
+      "base": "tune-c1-media-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "media"
+      },
+      "core": "c7-media",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 118941,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 154664480
+    },
+    "tuning-set-single/tune-c7-media-2.workload.json": {
+      "base": "tune-c1-media-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "media"
+      },
+      "core": "c7-media",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 109797,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 807787373
+    },
+    "tuning-set-single/tune-c7-media-3.workload.json": {
+      "base": "tune-c1-media-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "media"
+      },
+      "core": "c7-media",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 84632,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 81131481
+    },
+    "tuning-set-single/tune-c7-media-4.workload.json": {
+      "base": "tune-c1-media-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "media"
+      },
+      "core": "c7-media",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 128864,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2201794725
+    },
+    "tuning-set-single/tune-c7-media-5.workload.json": {
+      "base": "tune-c1-media-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "media"
+      },
+      "core": "c7-media",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 177872,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3597549757
+    },
+    "tuning-set-single/tune-c7-meeting-1.workload.json": {
+      "base": "tune-c1-meeting-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "meeting"
+      },
+      "core": "c7-meeting",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 113793,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3428663312
+    },
+    "tuning-set-single/tune-c7-meeting-2.workload.json": {
+      "base": "tune-c1-meeting-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "meeting"
+      },
+      "core": "c7-meeting",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 141410,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3607321876
+    },
+    "tuning-set-single/tune-c7-meeting-3.workload.json": {
+      "base": "tune-c1-meeting-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "meeting"
+      },
+      "core": "c7-meeting",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 109749,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2910580048
+    },
+    "tuning-set-single/tune-c7-meeting-4.workload.json": {
+      "base": "tune-c1-meeting-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "meeting"
+      },
+      "core": "c7-meeting",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 90898,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2395089498
+    },
+    "tuning-set-single/tune-c7-meeting-5.workload.json": {
+      "base": "tune-c1-meeting-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "meeting"
+      },
+      "core": "c7-meeting",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 92904,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 140371553
+    },
+    "tuning-set-single/tune-c7-ml-train-1.workload.json": {
+      "base": "tune-c1-ml-train-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "ml-train"
+      },
+      "core": "c7-ml-train",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 7704,
+        "core_us": 1389885000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1389885000,
+        "rule": "measured"
+      },
+      "seed": 434597054
+    },
+    "tuning-set-single/tune-c7-ml-train-2.workload.json": {
+      "base": "tune-c1-ml-train-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "ml-train"
+      },
+      "core": "c7-ml-train",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 19052,
+        "core_us": 1389885000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1389885000,
+        "rule": "measured"
+      },
+      "seed": 8745373
+    },
+    "tuning-set-single/tune-c7-ml-train-3.workload.json": {
+      "base": "tune-c1-ml-train-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "ml-train"
+      },
+      "core": "c7-ml-train",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 8633,
+        "core_us": 1389885000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1389885000,
+        "rule": "measured"
+      },
+      "seed": 3918751814
+    },
+    "tuning-set-single/tune-c7-ml-train-4.workload.json": {
+      "base": "tune-c1-ml-train-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "ml-train"
+      },
+      "core": "c7-ml-train",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 7657,
+        "core_us": 1389885000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1389885000,
+        "rule": "measured"
+      },
+      "seed": 1511777455
+    },
+    "tuning-set-single/tune-c7-ml-train-5.workload.json": {
+      "base": "tune-c1-ml-train-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "ml-train"
+      },
+      "core": "c7-ml-train",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 28827,
+        "core_us": 1389885000,
+        "cpu_us": 1389885000,
+        "job": "hog",
+        "length_us": 1389885000,
+        "rule": "measured"
+      },
+      "seed": 476569515
+    },
+    "tuning-set-single/tune-c7-office-1.workload.json": {
+      "base": "tune-c1-office-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "office"
+      },
+      "core": "c7-office",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 155863,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 661504738
+    },
+    "tuning-set-single/tune-c7-office-2.workload.json": {
+      "base": "tune-c1-office-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "office"
+      },
+      "core": "c7-office",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 131968,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 940829307
+    },
+    "tuning-set-single/tune-c7-office-3.workload.json": {
+      "base": "tune-c1-office-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "office"
+      },
+      "core": "c7-office",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 165692,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3864044881
+    },
+    "tuning-set-single/tune-c7-office-4.workload.json": {
+      "base": "tune-c1-office-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "office"
+      },
+      "core": "c7-office",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 111771,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2913272091
+    },
+    "tuning-set-single/tune-c7-office-5.workload.json": {
+      "base": "tune-c1-office-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "office"
+      },
+      "core": "c7-office",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 90989,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 1677328407
+    },
+    "tuning-set-single/tune-c7-photo-1.workload.json": {
+      "base": "tune-c1-photo-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "photo"
+      },
+      "core": "c7-photo",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 122400,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3886283135
+    },
+    "tuning-set-single/tune-c7-photo-2.workload.json": {
+      "base": "tune-c1-photo-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "photo"
+      },
+      "core": "c7-photo",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 170148,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 450917580
+    },
+    "tuning-set-single/tune-c7-photo-3.workload.json": {
+      "base": "tune-c1-photo-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "photo"
+      },
+      "core": "c7-photo",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 109289,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3196200107
+    },
+    "tuning-set-single/tune-c7-photo-4.workload.json": {
+      "base": "tune-c1-photo-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "photo"
+      },
+      "core": "c7-photo",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 112555,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2954526777
+    },
+    "tuning-set-single/tune-c7-photo-5.workload.json": {
+      "base": "tune-c1-photo-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "photo"
+      },
+      "core": "c7-photo",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 130817,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 346984688
+    },
+    "tuning-set-single/tune-c7-render-1.workload.json": {
+      "base": "tune-c1-render-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "render"
+      },
+      "core": "c7-render",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 36084,
+        "core_us": 16545000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 16545000,
+        "rule": "measured"
+      },
+      "seed": 1586168662
+    },
+    "tuning-set-single/tune-c7-render-2.workload.json": {
+      "base": "tune-c1-render-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "render"
+      },
+      "core": "c7-render",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 25467,
+        "core_us": 16545000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 16545000,
+        "rule": "measured"
+      },
+      "seed": 921449927
+    },
+    "tuning-set-single/tune-c7-render-3.workload.json": {
+      "base": "tune-c1-render-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "render"
+      },
+      "core": "c7-render",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 12533,
+        "core_us": 16545000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 16545000,
+        "rule": "measured"
+      },
+      "seed": 1972353766
+    },
+    "tuning-set-single/tune-c7-render-4.workload.json": {
+      "base": "tune-c1-render-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "render"
+      },
+      "core": "c7-render",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 82550,
+        "core_us": 16545000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 16545000,
+        "rule": "measured"
+      },
+      "seed": 2922610435
+    },
+    "tuning-set-single/tune-c7-render-5.workload.json": {
+      "base": "tune-c1-render-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "render"
+      },
+      "core": "c7-render",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 23645,
+        "core_us": 16545000,
+        "cpu_us": 16545000,
+        "job": "bulk",
+        "length_us": 16545000,
+        "rule": "measured"
+      },
+      "seed": 2829133010
+    },
+    "tuning-set-single/tune-c7-transcode-1.workload.json": {
+      "base": "tune-c1-transcode-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "transcode"
+      },
+      "core": "c7-transcode",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 460868,
+        "core_us": 2970871000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 2970871000,
+        "rule": "measured"
+      },
+      "seed": 2008952735
+    },
+    "tuning-set-single/tune-c7-transcode-2.workload.json": {
+      "base": "tune-c1-transcode-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "transcode"
+      },
+      "core": "c7-transcode",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 691603,
+        "core_us": 2970871000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 2970871000,
+        "rule": "measured"
+      },
+      "seed": 7663550
+    },
+    "tuning-set-single/tune-c7-transcode-3.workload.json": {
+      "base": "tune-c1-transcode-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "transcode"
+      },
+      "core": "c7-transcode",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 603421,
+        "core_us": 2970871000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 2970871000,
+        "rule": "measured"
+      },
+      "seed": 2763782562
+    },
+    "tuning-set-single/tune-c7-transcode-4.workload.json": {
+      "base": "tune-c1-transcode-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "transcode"
+      },
+      "core": "c7-transcode",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 653866,
+        "core_us": 2970871000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 2970871000,
+        "rule": "measured"
+      },
+      "seed": 1454764227
+    },
+    "tuning-set-single/tune-c7-transcode-5.workload.json": {
+      "base": "tune-c1-transcode-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "transcode"
+      },
+      "core": "c7-transcode",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 646805,
+        "core_us": 2970871000,
+        "cpu_us": 2970871000,
+        "job": "batch",
+        "length_us": 2970871000,
+        "rule": "measured"
+      },
+      "seed": 2557345395
+    },
+    "tuning-set-single/tune-c7-video-edit-1.workload.json": {
+      "base": "tune-c1-video-edit-1",
+      "cell": {
+        "background_wanted": false,
+        "mode": "video-edit"
+      },
+      "core": "c7-video-edit",
+      "draw": 1,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 155045,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 1307680505
+    },
+    "tuning-set-single/tune-c7-video-edit-2.workload.json": {
+      "base": "tune-c1-video-edit-2",
+      "cell": {
+        "background_wanted": false,
+        "mode": "video-edit"
+      },
+      "core": "c7-video-edit",
+      "draw": 2,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 111593,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 287234704
+    },
+    "tuning-set-single/tune-c7-video-edit-3.workload.json": {
+      "base": "tune-c1-video-edit-3",
+      "cell": {
+        "background_wanted": false,
+        "mode": "video-edit"
+      },
+      "core": "c7-video-edit",
+      "draw": 3,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 133291,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 606813402
+    },
+    "tuning-set-single/tune-c7-video-edit-4.workload.json": {
+      "base": "tune-c1-video-edit-4",
+      "cell": {
+        "background_wanted": false,
+        "mode": "video-edit"
+      },
+      "core": "c7-video-edit",
+      "draw": 4,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 119318,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 2259662550
+    },
+    "tuning-set-single/tune-c7-video-edit-5.workload.json": {
+      "base": "tune-c1-video-edit-5",
+      "cell": {
+        "background_wanted": false,
+        "mode": "video-edit"
+      },
+      "core": "c7-video-edit",
+      "draw": 5,
+      "length": {
+        "a_us": 0,
+        "blocks_us": 118743,
+        "core_us": 26385000,
+        "cpu_us": 26385000,
+        "job": "upgrade",
+        "length_us": 26385000,
+        "rule": "measured"
+      },
+      "seed": 3786194750
+    }
+  }
+}

@@ -268,3 +268,16 @@ sources:
       the limit a 60 % fraction of a 10 s window. Grounds the flap-stress set's
       30 s interval (`grids.yaml`) as the sustain-before-acting duration of a
       shipped system daemon. Existence of the value only.
+
+  # ---- ground of the driver table tuning set's draw count (12.4 decision 2) ----
+
+  kalibera-ismm13:
+    type: scholarly
+    notes: >-
+      Kalibera and Jones's rule for repeated benchmark executions: repetition
+      "must be done at the highest level that has random variation to avoid
+      bias" (§3), and "We do not show counts of fewer than 5 executions as they
+      could hardly be used to get the variance estimate right" (§11). Grounds
+      `draws.count` in dataset/tuning-set.yaml: five files per driver-table
+      cell, each under a seed of its own, the seed the highest level of random
+      variation in a tuning file.

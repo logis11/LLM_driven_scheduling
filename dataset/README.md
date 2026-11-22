@@ -9,6 +9,7 @@ archetypes.yaml        # behavior library (v0.2) — 29 entries, one per program
 sources.yaml           # machine registry of citation sources (subset of docs/references.md)
 meas-releases.yaml     # the release map: every meas-ci campaign the data cites -> the GitHub release(s) holding its raw records, each asset's sha256 (make lint checks it)
 grids.yaml             # the generated layer's grid definition: the sets, their forms, lengths, intervals (with sources), splits, the distractor programs and the ladder's name tables
+tuning-set.yaml        # the driver table tuning set's definition (12.4): five draws per cell (kalibera-ismm13), the keyed seeds, the length rule of each core file whose length a seed moves
 variants.yaml          # the RQ0 gate spec's sensitivity variants: each set's transform, its parameters and the files it rebuilds
 schema/
   workload.schema.json # canonical format, machine form — the simulator's loader contract
@@ -23,12 +24,15 @@ generated/             # the generated layer's timelines, one per cell — NOT c
   flap-stress/         #   24: the flap-stress set, the hold-time tuning material
   distractor-grid/     #   272: the C4 distractor grid — the user stays in A while another mode's task set (240) or a program outside every mode (32) arrives
   familiarity-ladder/  #   66: the C5 familiarity ladder — each mode's task set with its names substituted at tiers 4 and 5, render's and backup's jobs also at tier 3 (melt-7, duplicity)
+  tuning-set/          #   160: the driver table tuning set — each cell's C1 timeline (`true`) or C7 recipe (`false`) under five seeds of its own; written by tools/tuning_set.py
 build/                 # compiled artifacts — NOT committed; verified via the manifests
   coreset-single/      # the core set's 51 workloads, compiled single-lane (the RQ0 experiments run on these), the 78 sensitivity variants (<base>@<set>) beside them, each core artifact's compile report
   transition-grid-single/, return-grid-single/, flap-stress-single/, distractor-grid-single/, familiarity-ladder-single/   # the generated sets, compiled the same way
+  tuning-set-single/   # the driver table tuning set, compiled the same way
 build.manifest.json    # lockfile: hashes of the last blessed build — its inputs (library, schema, compiler sources, streams), its artifacts and their compile reports — + the static demand per file and per ground-truth segment (utilization, demand_class): offered demand, not the lane's load (Rules of the tree)
 build.variants.manifest.json   # the variants' lockfile: each variant's hash, its base's hash, its transform and its utilization — the second bless's (2026-11-21); the RQ0 gate spec pins the first bless's (2026-10-31), the tree its run read, a pin the experiment lint reads as a note since the spec has been run
 build.<set>.manifest.json   # one per generated set: the same sections, its inputs also the definition, the generator and the C1 timelines, plus `grid` — each file's coordinates and split, its placements and its segments' labels
+build.tuning-set.manifest.json   # the tuning set's: the same sections, its inputs also its definition, its tool, the C1 timelines and the C7 recipes, plus `tuning` — each file's cell, core file, draw, seed and its length's derivation
 coverage-grid.json     # driver-table cell (mode × background_wanted) × tier coverage grid over all core segments, all 32 cells instanced (CI-enforced); plus one table per generated set, from its manifest's segment labels
 meas/                  # measurement-campaign records; the compile and the lint read none of them:
   names/               #   the Phase 2 and Phase 7 name-verification runs over the pre-rebuild names (names/: run 1; names/run-2/: the dkms run), kept as history; no tool reads them
@@ -167,9 +171,10 @@ Needs Python 3.12 — the version every CI run and every blessed build uses — 
 make dataset    # derive variants + grid, compile every timeline under timelines/ (each artifact with its compile report beside it), refresh the manifest
 make variants   # the RQ0 gate spec's sensitivity variants -> build/ + build.variants.manifest.json (needs `dataset`)
 make generated  # the generated layer: grids.yaml + the C1 timelines -> generated/<set>/ (not committed) -> build/<set>-single/ + build.<set>.manifest.json, one per set
+make tuning-set # the driver table tuning set: tuning-set.yaml + the C1 timelines + the C7 recipes -> generated/tuning-set/ (not committed) -> build/tuning-set-single/ + build.tuning-set.manifest.json
 make lint       # the checks before a compile: repo + timeline lints, the bound values' sources, the grid definition, the release map, and zero `meas-pending` among them (no writes; seconds)
 make test       # invariant test suite (pytest, tools/tests/); the tests that read the set take the blessed build when the hashes match
-make check      # the gate, after `dataset variants generated`: derive --check, every manifest, derived timeline and the coverage grid equal to its committed bytes, build/ equal to the manifests' union
+make check      # the gate, after `dataset variants generated tuning-set`: derive --check, every manifest, derived timeline and the coverage grid equal to its committed bytes, build/ equal to the manifests' union
 ```
 
 The compile, the variants and the generated sets run one timeline (one set-and-file) per worker process, as many as the CPU has (`--jobs N` to change); the canonical lints run inside the compile on every artifact, validated by `jsonschema-rs`. CI (`.github/workflows/dataset.yml`) runs `lint` / `dataset` / `variants` / `generated` / `test` / `check` on every PR and push to `main`, and by hand (`workflow_dispatch`) on any branch — one Linux run that compiles every set once and compares what it wrote with the committed manifests. **The generated layer is built in every run** (9.21 decision 8), in the dataset workflow and in both harness workflows. On the standard Linux runner (4 vCPU; `gh-hosted-runners` in `docs/references.md`) the latest measured run, dataset run 38722675475 (2026-10-15), took 17 min 04 s, the generated step 7 min 23 s of it for 1,562 artifacts; `build/` holds 6.8 GB, `coreset-single/`'s 1.6 GB among it — the core set's 51 artifacts (678 MB) with their compile reports, and the 78 sensitivity variants. The two ceilings are the runner's 14 GB of storage (`gh-hosted-runners`) and the 6 h a job may run before it is terminated (`gh-actions-limits`). The strategy is revisited when a set is added — the naturalistic set on the backlog would be the occasion — or when the generated step's time or the build's size against the runner's storage moves the whole run past what a push can wait for; an on-demand build or a pinned subset would then be weighed, each at the cost of an exception to `check`'s rule that `build/` equals the union of every manifest. If you edit any timeline, variant file, `archetypes.yaml`, a stream or the compiler, run `make dataset variants generated` and commit every manifest, derived timeline and the coverage grid with it; if you edit `grids.yaml`, the generator or a C1 timeline, `make generated` and the generated manifests, one per set — otherwise `check` fails. `compile.py --check`, `variants.py --check` and `generate.py --check` remain for an independent in-memory verification; they are not in the gate.
@@ -181,6 +186,7 @@ tools/compile.py       # CLI: timelines -> canonical + compile reports + manifes
 tools/derive.py        # CLI: variant recipes -> derived timelines + coverage grid (+ --check; --require-coverage fails on an empty cell)
 tools/variants.py      # CLI: the sensitivity variants + their manifest (+ --check)
 tools/generate.py      # CLI: grids.yaml + the C1 timelines -> the generated sets' timelines, artifacts, reports and manifests (+ --check)
+tools/tuning_set.py    # CLI: tuning-set.yaml + the C1 timelines + the C7 recipes -> the tuning set's timelines, artifacts, reports and manifest, each length its core file's rule under the file's seed (+ --check)
 tools/gen/             # the generator: cells.py (the definition, the 240 pairs, keyed seeds and splits), compose.py (a C1 task set into a segment, D44), coverage.py (the generated sets' coverage tables, from their manifests)
 tools/check_build.py   # CLI: every manifest, derived timeline and the coverage grid equals its committed bytes; build/ equals the manifests' union — every file pinned, every pin present
 tools/lint.py          # CLI: all lints before a compile — repo, timelines, bound values' sources, grid definition, release map (+ --freeze rejects `meas-pending`; `make lint` passes it)

@@ -5,8 +5,9 @@ Usage: check_build.py [--repo ROOT]
 
 Two checks over every manifest — `dataset/build.manifest.json` (the core set:
 artifacts and reports), `dataset/build.variants.manifest.json` (the variant
-artifacts) and one `dataset/build.<set>.manifest.json` per generated set that
-`dataset/grids.yaml` names (artifacts and reports). Each manifest on disk equals
+artifacts), one `dataset/build.<set>.manifest.json` per generated set that
+`dataset/grids.yaml` names (artifacts and reports), and the driver table tuning
+set's `dataset/build.tuning-set.manifest.json` (artifacts and reports; 12.4). Each manifest on disk equals
 its committed bytes (`git show HEAD:<path>`): the build steps rewrote them, so
 equality says the rebuild reproduces the committed sets. So does every other
 file the build steps rewrite — each derived timeline its variant spec names and
@@ -26,12 +27,13 @@ import sys
 
 import yaml
 
-FIXED_MANIFESTS = ("dataset/build.manifest.json", "dataset/build.variants.manifest.json")
-BUILD_STEPS = "`make dataset variants generated`"
+FIXED_MANIFESTS = ("dataset/build.manifest.json", "dataset/build.variants.manifest.json",
+                   "dataset/build.tuning-set.manifest.json")
+BUILD_STEPS = "`make dataset variants generated tuning-set`"
 
 
 def manifests(root):
-    """The manifest paths, repo-relative: the two fixed ones and one per generated set in grids.yaml."""
+    """The manifest paths, repo-relative: the three fixed ones and one per generated set in grids.yaml."""
     out = list(FIXED_MANIFESTS)
     grids = pathlib.Path(root) / "dataset" / "grids.yaml"
     if grids.is_file():

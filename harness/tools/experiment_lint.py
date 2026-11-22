@@ -16,14 +16,19 @@ linted as every spec but for that pin, and the lint says it is at its first pin;
 
 A search spec (a top-level `search` key; `harness/tools/harness/search.py`) is linted by the search's own lint —
 its schema, the files against the compiled build and the scoring terms, the grid, the pins — and, once its report
-is committed beside it (`<search>/report.json`), its pins are read as an executed spec's are."""
+is committed beside it (`<search>/report.json`), its pins are read as an executed spec's are.
+
+A tuning procedure (a top-level `tuning` key; `harness/tools/harness/tuning.py`) is linted by the tuning's own lint —
+its schema, the pins, the second RQ0 gate spec at its pinned commit, the grid, the tuning set's files against their
+manifest — and, once its record is committed beside it (`<tuning>/record.json`), its pins are read as an executed
+spec's are."""
 import argparse
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from harness import search  # noqa: E402
+from harness import search, tuning  # noqa: E402
 from harness.evaluator import EXPERIMENTS, SPEC_SCHEMA, at_first_pin, lint_spec, load_spec  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -35,6 +40,8 @@ def run_record(spec_path, spec):
     spec = spec or {}
     if search.is_search_spec(spec):
         path = pathlib.Path(spec_path).parent / str(spec.get("search")) / "report.json"
+    elif tuning.is_tuning_procedure(spec):
+        path = pathlib.Path(spec_path).parent / str(spec.get("tuning")) / "record.json"
     else:
         path = pathlib.Path(spec_path).parent / str(spec.get("experiment")) / "runs.sha256.csv"
     return path if path.is_file() else None
@@ -46,6 +53,15 @@ def lint_search(spec_path, spec, build, root):
     print(f"{pathlib.Path(spec_path).name}: search {spec.get('search')}, {len(spec.get('files') or [])} files, "
           f"{(spec.get('grid') or {}).get('points')} points"
           + (f"; executed, its report in {record.parent.name}/{record.name}" if record else ""))
+    return errors, record
+
+
+def lint_tuning(spec_path, proc, root):
+    errors = tuning.lint_with_set(proc, root)
+    record = run_record(spec_path, proc)
+    print(f"{pathlib.Path(spec_path).name}: tuning procedure {proc.get('tuning')}, "
+          f"{(proc.get('grid') or {}).get('points')} points"
+          + (f"; executed, its record in {record.parent.name}/{record.name}" if record else ""))
     return errors, record
 
 
@@ -66,14 +82,15 @@ def main():
             doc = load_spec(spec_path)
         except Exception:                              # the experiment lint reports an unreadable file
             doc = None
-        if search.is_search_spec(doc):
-            errors, record = lint_search(spec_path, doc, args.build, args.root)
+        if search.is_search_spec(doc) or tuning.is_tuning_procedure(doc):
+            errors, record = (lint_search(spec_path, doc, args.build, args.root) if search.is_search_spec(doc)
+                              else lint_tuning(spec_path, doc, args.root))
             notes = [e for e in errors if record and e.startswith("pins/")]
             errors = [e for e in errors if e not in notes]
             for e in errors:
                 print(f"  {e}")
             for n in notes:
-                print(f"  note: {n} — the pin names the tree the search read")
+                print(f"  note: {n} — the pin names the tree the {'search' if 'search' in doc else 'tuning'} read")
             total += len(errors)
             continue
         errors = lint_spec(spec_path, args.schema, args.build, args.root)

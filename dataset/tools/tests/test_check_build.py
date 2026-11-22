@@ -1,5 +1,5 @@
-"""`check_build.py` (9.18 spec, decision 6; 9.19 decision 9): build/ equals the union of every manifest — the core
-set's, the variants' and one per generated set the grid definition names."""
+"""`check_build.py` (9.18 spec, decision 6; 9.19 decision 9; 12.4): build/ equals the union of every manifest — the
+core set's, the variants', the tuning set's and one per generated set the grid definition names."""
 
 import hashlib
 import importlib
@@ -25,6 +25,8 @@ def make_repo(tmp_path):
         "reports": {"coreset-single/a.report.json": sha(b"RA\n")}, "demand": {}}))
     (dataset / "build.variants.manifest.json").write_text(json.dumps({
         "inputs": {}, "artifacts": {"coreset-single/a@venue-x0.8.workload.json": {"sha256": sha(b"V\n"), "set": "venue-x0.8"}}}))
+    (dataset / "build.tuning-set.manifest.json").write_text(json.dumps({
+        "inputs": {}, "artifacts": {}, "reports": {}, "demand": {}, "tuning": {}}))
     return tmp_path
 
 
@@ -36,7 +38,7 @@ def test_a_missing_build_fails(tmp_path):
     root = make_repo(tmp_path)
     import shutil
     shutil.rmtree(root / "dataset" / "build")
-    assert check_build.check(root) == ["dataset/build: missing (run `make dataset variants generated` first)"]
+    assert check_build.check(root) == ["dataset/build: missing (run `make dataset variants generated tuning-set` first)"]
 
 
 def test_a_missing_pinned_file_an_unpinned_file_and_a_drifted_file_are_each_named(tmp_path):

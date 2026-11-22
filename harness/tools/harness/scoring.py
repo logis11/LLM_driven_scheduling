@@ -371,6 +371,24 @@ def with_generated(spec, manifest, only=None):
     return out
 
 
+def with_tuning(spec, core_of):
+    """A copy of the scoring spec with an entry per tuning file (12.4 decision 5): each takes its core file's scored
+    terms and weights verbatim — `core_of` maps each tuning file id to its core file's id, from the tuning set's
+    manifest. A core file with no entry gives its tuning files none (the idle cells); a core term with a window is
+    an error, a window being its core file's segment; a tuning file that already has an entry is an error."""
+    out = dict(spec, files=dict(spec["files"]))
+    for wid, core in sorted(core_of.items()):
+        if wid in out["files"]:
+            raise ValueError(f"{wid}: a tuning file is scored by its core file's terms and cannot also have an entry")
+        entry = spec["files"].get(core)
+        if entry is None:
+            continue
+        if any(t.get("window") for t in entry["terms"]):
+            raise ValueError(f"{wid}: its core file {core} has a windowed term; a tuning file takes its terms verbatim")
+        out["files"][wid] = {"terms": [dict(t) for t in entry["terms"]]}
+    return out
+
+
 def lint_generated(spec, manifest_path):
     """The rule's entries for one generated manifest against the set's compiled files (9.21 decision 1): every
     derived term passes `lint_terms`. Error strings, empty when legal; a missing build is an error that names the

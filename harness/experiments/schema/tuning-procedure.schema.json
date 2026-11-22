@@ -1,0 +1,450 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tuning-procedure.schema.json",
+ "title": "Tuning procedure",
+ "description": "The calibrated table's tuning procedure, committed before any tuning run (sub-task 12.4, decisions 1–26): how a point is run, the boot default, the grid as blocks whose axes are crossed, how a point is read, the pick, the identical-pair statement, the table's path and sentences, the record, the changes made after the commit, statements echoed into the record, and the pins of the files the procedure reads and of the two programs (optional in the schema, as the runner's program pins are: a procedure over the mocks carries the mocks'; the committed procedure carries the second RQ0 gate spec's). The tuning tool (tools/tune.py) reads the whole file; its lint checks what the schema cannot: the pins against the files' bytes and the second RQ0 gate spec at its pinned commit, the grid's count, every point a legal configuration and no point twice, the boot default and each algorithm's schema default at each cap among the points, every algorithm at every cap; its plan checks the tuning set's files against their manifest.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "tuning",
+  "point",
+  "boot_default",
+  "grid",
+  "reading",
+  "pick",
+  "identical_pair",
+  "table",
+  "record",
+  "changes",
+  "pins"
+ ],
+ "$defs": {
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "pin": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "sha256"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "sha256": {
+     "$ref": "#/$defs/sha256"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "version": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version"
+   ],
+   "properties": {
+    "version": {
+     "type": "string",
+     "pattern": "^[a-z-]+@[0-9a-z]+$"
+    }
+   }
+  },
+  "axis_value": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "sentence": {
+   "type": "string",
+   "minLength": 1
+  },
+  "change": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "date",
+    "what",
+    "changelog"
+   ],
+   "properties": {
+    "date": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "what": {
+     "type": "string",
+     "minLength": 1
+    },
+    "changelog": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  }
+ },
+ "properties": {
+  "tuning": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "point": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "condition",
+    "telemetry"
+   ],
+   "properties": {
+    "condition": {
+     "const": "oracle"
+    },
+    "telemetry": {
+     "enum": [
+      "focus",
+      "names"
+     ]
+    }
+   }
+  },
+  "boot_default": {
+   "type": "string",
+   "minLength": 1
+  },
+  "grid": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "points",
+    "blocks"
+   ],
+   "properties": {
+    "points": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "algorithm"
+      ],
+      "properties": {
+       "algorithm": {
+        "enum": [
+         "MLFQ",
+         "EDF",
+         "LOTTERY",
+         "FIFO"
+        ]
+       },
+       "cross": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "$ref": "#/$defs/axis_value"
+         }
+        }
+       },
+       "with": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "additionalProperties": {
+          "$ref": "#/$defs/axis_value"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "reading": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "floors",
+    "zero_fixed"
+   ],
+   "properties": {
+    "floors": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "latency_us",
+      "fraction"
+     ],
+     "properties": {
+      "latency_us": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "fraction": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     }
+    },
+    "zero_fixed": {
+     "const": "limit"
+    }
+   }
+  },
+  "pick": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "out_of_pick",
+    "defect_guards"
+   ],
+   "properties": {
+    "out_of_pick": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "guards",
+      "longest_wait_us"
+     ],
+     "properties": {
+      "guards": {
+       "type": "boolean"
+      },
+      "longest_wait_us": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    },
+    "defect_guards": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "identical_pair": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "field",
+    "sentence",
+    "cases"
+   ],
+   "properties": {
+    "field": {
+     "type": "string",
+     "pattern": "^[a-z][a-z_]*$"
+    },
+    "sentence": {
+     "type": "string",
+     "pattern": "\\{case\\}"
+    },
+    "cases": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "no-scored-term",
+      "no-gain-past-the-floor",
+      "the-same-tuned-point"
+     ],
+     "properties": {
+      "no-scored-term": {
+       "$ref": "#/$defs/sentence"
+      },
+      "no-gain-past-the-floor": {
+       "$ref": "#/$defs/sentence"
+      },
+      "the-same-tuned-point": {
+       "$ref": "#/$defs/sentence"
+      }
+     }
+    }
+   }
+  },
+  "table": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "justification"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "justification": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "row_moved",
+      "row_boot",
+      "row_no_terms",
+      "row_boot_out",
+      "entry_default",
+      "entry_tuned",
+      "entry_failed"
+     ],
+     "properties": {
+      "row_moved": {
+       "$ref": "#/$defs/sentence"
+      },
+      "row_boot": {
+       "$ref": "#/$defs/sentence"
+      },
+      "row_no_terms": {
+       "$ref": "#/$defs/sentence"
+      },
+      "row_boot_out": {
+       "$ref": "#/$defs/sentence"
+      },
+      "entry_default": {
+       "$ref": "#/$defs/sentence"
+      },
+      "entry_tuned": {
+       "$ref": "#/$defs/sentence"
+      },
+      "entry_failed": {
+       "$ref": "#/$defs/sentence"
+      }
+     }
+    }
+   }
+  },
+  "record": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "reopen_us",
+    "delete_traces",
+    "delete_records"
+   ],
+   "properties": {
+    "reopen_us": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "delete_traces": {
+     "type": "boolean"
+    },
+    "delete_records": {
+     "type": "boolean"
+    }
+   }
+  },
+  "changes": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "defects",
+    "deviations"
+   ],
+   "properties": {
+    "defects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/change"
+     }
+    },
+    "deviations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/change"
+     }
+    }
+   }
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "pins": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tuning_set",
+    "scoring_spec",
+    "guard_spec",
+    "boot_default",
+    "second_gate_spec"
+   ],
+   "properties": {
+    "tuning_set": {
+     "$ref": "#/$defs/pin"
+    },
+    "scoring_spec": {
+     "$ref": "#/$defs/pin"
+    },
+    "guard_spec": {
+     "$ref": "#/$defs/pin"
+    },
+    "boot_default": {
+     "$ref": "#/$defs/pin"
+    },
+    "second_gate_spec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "path",
+      "commit",
+      "sha256"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "minLength": 1
+      },
+      "commit": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{7,40}$"
+      },
+      "sha256": {
+       "$ref": "#/$defs/sha256"
+      }
+     }
+    },
+    "simulator": {
+     "$ref": "#/$defs/version"
+    },
+    "daemon": {
+     "$ref": "#/$defs/version"
+    }
+   }
+  }
+ }
+}

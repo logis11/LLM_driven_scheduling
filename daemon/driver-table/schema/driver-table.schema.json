@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "driver-table.schema.json",
   "title": "Driver table",
-  "description": "One row per (mode, background_wanted); a per-row batch_bandwidth_cap and default; one to four entries, one per algorithm, each an algorithm's params with its provenance. `sources` lists the docs/references.md ids a row's or an entry's judgement rests on. Cross-checks the schema cannot express (32-row key space, default present, role entry counts, LOTTERY batch_share <= cap, byte-identical wanted pairs, sources resolving against references.md and required on the prior table) live in tools/drivertable/lint.py.",
+  "description": "One row per (mode, background_wanted); a per-row batch_bandwidth_cap and default; one to four entries, one per algorithm, each an algorithm's params with its provenance. `sources` lists the docs/references.md ids a row's or an entry's judgement rests on. Cross-checks the schema cannot express (32-row key space, default present, role entry counts, LOTTERY batch_share <= cap, byte-identical wanted pairs and the identical-pair statement that alone lets one pass on a calibrated table, sources resolving against references.md and required on the prior table) live in tools/drivertable/lint.py.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -83,6 +83,14 @@
         "justification": {
           "type": "string",
           "minLength": 1
+        },
+        "identical_pair": {
+          "enum": [
+            "no-scored-term",
+            "no-gain-past-the-floor",
+            "the-same-tuned-point"
+          ],
+          "description": "on a calibrated table only (12.4 decisions 18 and 19): the statement that the attribute showed no effect on the row's mode on the tuning set, and which of three cases it is — no-scored-term (neither row's tuning files carry a term), no-gain-past-the-floor (on neither row does any point beat the boot default by the floor), the-same-tuned-point (both rows moved, to the same configuration); the lint passes a byte-identical wanted pair only when both rows carry it with the same case"
         },
         "entries": {
           "type": "object",

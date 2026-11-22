@@ -196,3 +196,60 @@ def test_a_variant_of_table_skips_the_pair_check_and_needs_its_base_beside_it(ta
     assert errors_of(table_file, variant) == []
     variant["variant_of"] = "missing.yaml"
     assert any("variant_of 'missing.yaml' is not a file beside it" in e for e in errors_of(table_file, variant))
+
+
+# ------------------------------------------------------------------ the identical-pair statement
+# 12.4 decisions 18 and 19: a calibrated table's byte-identical pair passes only when both rows carry the
+# statement with the same case; the statement on a prior table, or on a row whose pair is not identical, fails.
+
+def _identical(table, mode):
+    row(table, mode, False)["batch_bandwidth_cap"] = row(table, mode, True)["batch_bandwidth_cap"]
+    for alg, entry in row(table, mode, True)["entries"].items():
+        row(table, mode, False)["entries"][alg] = clone(entry)
+
+
+def test_a_calibrated_identical_pair_passes_with_the_same_case_on_both_rows(table_file, calibrated):
+    _identical(calibrated, "idle")
+    row(calibrated, "idle", True)["identical_pair"] = "no-scored-term"
+    row(calibrated, "idle", False)["identical_pair"] = "no-scored-term"
+    assert errors_of(table_file, calibrated) == []
+
+
+def test_a_calibrated_identical_pair_fails_without_the_statement_or_with_two_cases(table_file, calibrated):
+    _identical(calibrated, "photo")
+    errors = errors_of(table_file, calibrated)
+    assert any("photo: wanted=true and wanted=false default configurations are byte-identical" in e
+               for e in errors), errors
+    row(calibrated, "photo", True)["identical_pair"] = "no-gain-past-the-floor"
+    errors = errors_of(table_file, calibrated)
+    assert any("photo:" in e and "identical_pair differ ('no-gain-past-the-floor', None)" in e
+               for e in errors), errors
+    row(calibrated, "photo", False)["identical_pair"] = "the-same-tuned-point"
+    errors = errors_of(table_file, calibrated)
+    assert any("identical_pair differ ('no-gain-past-the-floor', 'the-same-tuned-point')" in e
+               for e in errors), errors
+
+
+def test_the_statement_fails_on_a_row_whose_pair_is_not_identical(table_file, calibrated):
+    row(calibrated, "mail", True)["identical_pair"] = "no-gain-past-the-floor"
+    errors = errors_of(table_file, calibrated)
+    assert any("row (mail, background_wanted=true): identical_pair, but its pair's default configurations are "
+               "not byte-identical" in e for e in errors), errors
+
+
+def test_the_statement_is_allowed_on_a_calibrated_table_only(table_file, prior):
+    _identical(prior, "idle")
+    row(prior, "idle", True)["identical_pair"] = "no-scored-term"
+    row(prior, "idle", False)["identical_pair"] = "no-scored-term"
+    errors = errors_of(table_file, prior)
+    assert any("row (idle, background_wanted=true): identical_pair is allowed on a calibrated table only" in e
+               for e in errors), errors
+    assert any("idle: wanted=true and wanted=false default configurations are byte-identical" in e
+               for e in errors), errors
+
+
+def test_the_statement_names_one_of_the_three_cases(table_file, calibrated):
+    _identical(calibrated, "idle")
+    row(calibrated, "idle", True)["identical_pair"] = "no-effect"
+    errors = errors_of(table_file, calibrated)
+    assert any("identical_pair 'no-effect' not one of" in e for e in errors), errors

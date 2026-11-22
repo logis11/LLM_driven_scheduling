@@ -329,7 +329,8 @@ def test_the_identical_pairs_three_cases():
     assert tuning.identical_case(plan, rows[t], rows[f]) == "the-same-tuned-point"
     rows = _rows(plan, {t: {"edf-s2000-cnone": 8000}, f: {"fifo-cnone": 8000}})
     assert tuning.identical_case(plan, rows[t], rows[f]) is None
-    # both rows at the boot default though a point beats it on a term: none of the three
+    # both rows at the boot default though another point beats it on a term: the best does not, so the case as
+    # restated before the tuning run (12.5 spec, decision 4) — the stop it reached as first stated is gone
     two = _toy_plan(scored=(("mail", True), ("mail", False)), terms=(P99, dict(P99, entity="other")))
     pts = {cell: _points(two, cell, {}) for cell in (("mail", True), ("mail", False))}
     for cell in pts:
@@ -338,9 +339,23 @@ def test_the_identical_pairs_three_cases():
                 o["values"] = o["values"] * 2
             pts[cell][w]["edf-s2000-cnone"]["values"] = [Fraction(8000), Fraction(14000)]
     a, b = (tuning.read_row(two, c, pts[c]) for c in (("mail", True), ("mail", False)))
-    assert a["point"] == b["point"] == BOOT_ID and a["any_beats_boot"]
+    assert a["point"] == b["point"] == BOOT_ID and not a["best_beats_boot"] and not b["best_beats_boot"]
+    assert any(tuning.beats(pts[("mail", True)][w]["edf-s2000-cnone"]["values"], pts[("mail", True)][w][BOOT_ID]
+                            ["values"], two.terms(w), FLOORS) for w in two.cells[("mail", True)])
+    assert tuning.identical_case(two, a, b) == "no-gain-past-the-floor"
+    # a row whose best beats the boot default moves, so it never sits at the boot default with that flag
+    moved = _rows(plan, {t: {"edf-s2000-cnone": 8000}})[t]
+    assert moved["moved"] and moved["best_beats_boot"]
+
+
+def test_a_pair_of_one_scored_row_and_one_without_a_term_is_refused():
+    """The three cases cover a pair whose rows are both scored or both not; the tuning set's every mode is one or the
+    other (`test_the_committed_procedure_lints_clean_on_its_tuning_set`), and a mixed pair stops the tool."""
+    plan = _toy_plan(scored=(("mail", True),))
+    rows = _rows(plan)
+    assert rows[("mail", True)]["point"] == rows[("mail", False)]["point"] == BOOT_ID
     with pytest.raises(tuning.TuningError, match="none of decision 18's three cases"):
-        tuning.identical_case(two, a, b)
+        tuning.identical_case(plan, rows[("mail", True)], rows[("mail", False)])
 
 
 def test_the_table_carries_the_statement_on_both_rows_and_the_daemons_lint_accepts_it(tmp_path):
@@ -435,6 +450,30 @@ def test_the_tool_end_to_end_on_the_mocks(tmp_path):
     mail = next(r for r in record["rows"] if r["mode"] == "mail" and r["background_wanted"])
     assert mail["read"] == 14 and len(mail["longest_waits"]) == 1 and mail["spread"] == "0.000000"
     assert tuning.render(record).startswith("# calibrated-table-tuning — the tuning record")
+    # 12.5 decision 5: the per-run trace hash list, one line per run, each the trace hash its outcome kept
+    import csv
+    import gzip
+    with open(exp / "runs.sha256.csv", newline="") as f:
+        hashes = list(csv.DictReader(f))
+    assert len(hashes) == 32 + 26 and list(hashes[0]) == list(tuning.HASH_COLUMNS)
+    kept = json.loads((exp / hashes[0]["workload_id"] / f"oracle@{hashes[0]['point']}~focus" / "outcome.json")
+                      .read_text())
+    assert hashes[0]["trace_sha256"] == kept["trace_sha256"] and hashes[0]["condition"] == "oracle"
+    # the committed copies: gzipped, each hash over the uncompressed bytes, the same gzip bytes written twice, and the
+    # table re-read from them to the same bytes
+    out = tmp_path / "committed"
+    shas = tuning.write_committed(record, exp, out)
+    assert sorted(shas) == ["points.csv.gz", "record.json.gz", "record.md", "runs.sha256.csv", "waits.csv.gz"]
+    assert shas["points.csv.gz"] == tuning._sha256(exp / "points.csv") == record["points_sha256"]
+    assert shas["waits.csv.gz"] == tuning._sha256(exp / "waits.csv") == record["waits_sha256"]
+    assert json.loads(gzip.decompress((out / "record.json.gz").read_bytes())) == json.loads(
+        json.dumps(record, default=str))
+    first = (out / "points.csv.gz").read_bytes()
+    tuning.write_committed(record, exp, out)
+    assert (out / "points.csv.gz").read_bytes() == first
+    committed, data3 = tuning.read(proc_path, out, REPO)
+    assert data3 == data and committed["points_sha256"] == record["points_sha256"]
+    assert committed["waits_sha256"] == record["waits_sha256"]
 
 
 def test_a_workload_outside_the_manifest_is_refused():

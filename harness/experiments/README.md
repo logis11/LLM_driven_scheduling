@@ -63,6 +63,7 @@ python3 tools/run.py --spec experiments/rq0-gate.yaml --machine runner.yaml   # 
 python3 tools/search.py --spec experiments/rq0-config-search.yaml --machine runner.yaml [--checks-only | --read-only]   # the checks, every point, the reading, the route, the report
 python3 tools/pin_diff.py --spec experiments/rq0-second-gate.yaml [--first-pin REV]   # the final pin against the first-pin commit
 python3 tools/tune.py --procedure experiments/calibrated-table-tuning.yaml --machine runner.yaml [--smoke | --read-only | --lint]   # the boot-default smoke, the tuning run, the record and the calibrated table
+python3 tools/tune.py --procedure experiments/calibrated-table-tuning.yaml --read-only --points-dir experiments/calibrated-table-tuning   # the table re-read from the committed copies, held against its bytes
 ```
 
 `evaluate` exits 0 on pass, 2 on fail or invalid, and 1 on a refusal: a pin mismatch or an incomplete run set writes nothing. Changing a frozen file means a new pin here and an entry in `../CHANGELOG.md` first.

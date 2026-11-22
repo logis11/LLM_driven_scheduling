@@ -90,7 +90,7 @@
             "no-gain-past-the-floor",
             "the-same-tuned-point"
           ],
-          "description": "on a calibrated table only (12.4 decisions 18 and 19): the statement that the attribute showed no effect on the row's mode on the tuning set, and which of three cases it is — no-scored-term (neither row's tuning files carry a term), no-gain-past-the-floor (on neither row does any point beat the boot default by the floor), the-same-tuned-point (both rows moved, to the same configuration); the lint passes a byte-identical wanted pair only when both rows carry it with the same case"
+          "description": "on a calibrated table only (12.4 decisions 18 and 19): the statement that the attribute showed no effect on the row's mode on the tuning set, and which of three cases it is — no-scored-term (neither row's tuning files carry a term), no-gain-past-the-floor (on neither row does the best point beat the boot default by the floor), the-same-tuned-point (both rows moved, to the same configuration); the lint passes a byte-identical wanted pair only when both rows carry it with the same case"
         },
         "entries": {
           "type": "object",

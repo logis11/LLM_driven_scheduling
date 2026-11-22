@@ -1,7 +1,7 @@
 # calibrated table의 identical-pair 문장 — field 하나와 lint 규칙 하나, 동의 부탁
 
 > Status: memo · Created 2026-11-22 · Updated 2026-11-22
-> 열림 — 두 분의 동의를 부탁해요. 변경은 `docs/data-contracts.md` §14의 2026-11-22 entry에 proposed로 적었어요.
+> 열림 — 두 분의 동의를 부탁해요. 변경은 `docs/data-contracts.md` §14의 2026-11-22 entry에 proposed로 적었어요. `no-gain-past-the-floor`의 뜻은 아래 정정(2026-11-22)으로 고쳤어요.
 > From 인지오 to 인경민, 박이안.
 
 ## TL;DR
@@ -45,3 +45,10 @@
 
 - 동의하시는지, 아니면 반대하시는지 알려 주세요. 반대하시면 fallback이 괜찮은지도 알려 주세요.
 - 두 분 모두 동의하시면 §14의 entry를 in force로 바꿀게요.
+
+## 정정 (2026-11-22)
+
+- **`no-gain-past-the-floor`의 뜻.** "두 row 어느 쪽에서도 boot default를 floor 이상 이기는 point가 없어요"를 "두 row 어느 쪽에서도 best point가 boot default를 floor 이상 이기지 않아요"로 고쳐요. tuning run 전에 고쳤어요(sub-task 12.5의 spec, `_dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md`, decision 4).
+- **달라지는 것.** 처음 문장으로는 두 row가 모두 boot default에 머무는데 한 row에서 best가 아닌 point 하나가 어떤 term에서 boot default를 floor 이상 이기면, 세 case 어디에도 들지 않아서 tuning tool이 table을 쓰지 않고 멈춰요. 고친 문장으로는 세 case가 이 tuning set의 identical pair를 모두 덮어요.
+- **그대로인 것.** case id 셋, field, lint 규칙, 다른 두 case의 뜻, fallback은 바뀌지 않아요. `docs/data-contracts.md`의 §10과 §14 entry도 같은 날 같은 문장으로 고쳤어요.
+- **부탁.** 이미 동의해 주셨다면 고친 문장에 대해서도 한 번 더 확인해 주세요.

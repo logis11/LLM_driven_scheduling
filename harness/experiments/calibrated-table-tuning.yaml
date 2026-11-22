@@ -9,7 +9,8 @@
 # and that evidence, and listed under `changes` (decision 22). The tuning set, the grid, the objective and the pick
 # rules never change once a quantity has been read.
 #
-# Committed 2026-11-22 by 인지오.
+# Committed 2026-11-22 by 인지오; its two deviations, under `changes`, committed the same day before any tuning run
+# (sub-task 12.5, _dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md, decisions 3–5 and 7).
 
 tuning: calibrated-table-tuning
 
@@ -163,16 +164,20 @@ pick:
 
 # Decisions 18 and 19: a mode whose two rows compose byte-identical default configurations keeps the tuned values;
 # each of the two rows carries `field` with the case, and its justification the case's sentence. Each row is picked
-# alone: no rule reads the other row of its mode. A pair identical in none of the three cases stops the tool. The
-# form of this statement is the one part of the table's output open at the commit (decision 20): if 인경민 or
-# 박이안 objects to the field, the fallback is the sentence alone in the row's justification, and a change to the
-# fallback is not a deviation.
+# alone: no rule reads the other row of its mode. `no-gain-past-the-floor` as restated before any tuning run (the
+# first deviation under `changes`): on neither row does the best point beat the boot default by the floor. Two scored
+# rows of one configuration are both moved or both at the boot default, a row stays at the boot default exactly when
+# its best point does not beat it by the floor, and a mode's two cells are both scored or both not (the idle mode's
+# two alone carry no term): the three cases cover every identical pair on this tuning set. A pair of one scored row
+# and one without a term stops the tool. The form of this statement is the one part of the table's output open at the
+# commit (decision 20): if 인경민 or 박이안 objects to the field, the fallback is the sentence alone in the row's
+# justification, and a change to the fallback is not a deviation.
 identical_pair:
   field: identical_pair
   sentence: "The attribute showed no effect on this mode on the tuning set: {case}."
   cases:
     no-scored-term: "no scored term — neither row's tuning files carry a term"
-    no-gain-past-the-floor: "no gain past the floor — on neither row does any point beat the boot default by the floor"
+    no-gain-past-the-floor: "no gain past the floor — on neither row does the best point beat the boot default by the floor"
     the-same-tuned-point: "the same tuned point — both rows moved, to the same configuration"
 
 # Decision 23: the calibrated table is the tool's output, byte for byte — every value, every `basis`, the
@@ -205,16 +210,58 @@ table:
 # the run goes. The run's records and aggregates are deleted with them, once its guards, its waits and its term values
 # are read, and each finished run's outcome is kept in its run directory (`outcome.json`), which a restart reads in
 # place of the run: a change to how the run is executed, decided by 인지오 on the smoke's cost (decision 21) — with
-# the records kept the 122,850 runs would hold about 365 GB, 125 GB free on 2026-11-22.
+# the records kept the 122,850 runs would hold about 365 GB, 125 GB free on 2026-11-22. Committed beside this file
+# (`calibrated-table-tuning/`; the second deviation under `changes`): the record, the points file and the waits file
+# gzipped — `record.json.gz`, `points.csv.gz`, `waits.csv.gz` — each hash stated over its uncompressed bytes, the
+# record's rendering `record.md`, and the per-run trace hash list `runs.sha256.csv`; the table is re-read from them.
 record:
   reopen_us: 15000000
   delete_traces: true
   delete_records: true
 
-# Decision 22: every program-defect redo and every deviation, each with its harness changelog entry.
+# Decision 22: every program-defect redo and every deviation, each with its harness changelog entry; a deviation with
+# its cause and the evidence it was made on, which reads no point's quantity.
 changes:
   defects: []
-  deviations: []
+  deviations:
+    - date: "2026-11-22"
+      what: >-
+        The case no-gain-past-the-floor restated, before any tuning run: on neither row does the best point beat the
+        boot default by the floor, in place of on neither row does any point beat the boot default by the floor — its
+        sentence under `identical_pair`, the tool's rule (tools/harness/tuning.py, identical_case) and its test. With
+        no-scored-term and the-same-tuned-point the three cases cover every identical pair on this tuning set, and
+        the stop at the reading for a pair identical in none of them cannot be reached (sub-task 12.5, decisions 3
+        and 4).
+      cause: >-
+        That stop was the one stop at the reading this tuning set could reach that no rule covered: a mode whose two
+        rows both stay at the boot default, the best point beating it by the floor on neither, while on one of them
+        some other point beats it by the floor on a term, composed one configuration in none of the three cases as
+        first stated, and the tool stopped, writing no table. The tool's other stops have a rule or cannot occur: a failed determinism
+        or utilisation_sanity guard is a program defect (decision 22); a row with every point out of the pick cannot
+        occur, the boot default having passed the smoke on all 160 files; a point improving a term whose value under
+        fixed is 0, and so a quantity above every finite one, cannot occur, every scored term being lower-is-better.
+      evidence: >-
+        A reading of the tool's code, which reads no quantity: the stops of read_row, pick_among, file_quantity and
+        identical_case in tools/harness/tuning.py; the smoke's guards and waits
+        (experiments/calibrated-table-tuning/smoke.json, no guard failed and no wait over the bound); the directions
+        of the 190 terms the 160 tuning files carry, every one lower, and the scored cells, every mode's two but the
+        idle mode's, read from the plan.
+      changelog: "harness/CHANGELOG.md, 2026-11-22 — the tuning procedure's two deviations before the tuning run"
+    - date: "2026-11-22"
+      what: >-
+        The tuning run's record committed beside this file, in experiments/calibrated-table-tuning/: the record, the
+        points file and the waits file gzipped, each hash stated over its uncompressed bytes, the record's rendering,
+        and a per-run trace hash list, runs.sha256.csv; the tool gathers the hashes, writes the copies with --out-dir
+        and re-reads the table from them (tools/tune.py --read-only --points-dir) (sub-task 12.5, decision 5).
+      cause: >-
+        Each run's trace, records and aggregates are deleted as the run goes (decision 24; the `record` note), so the
+        committed copies are what the table is re-read from (decision 23) and the hash list what a regeneration of
+        the runs is held against, as the configuration search's and the first RQ0 gate's records are.
+      evidence: >-
+        The configuration search's and the first RQ0 gate's committed run records,
+        experiments/rq0-config-search/runs.sha256.csv and experiments/rq0-gate/runs.sha256.csv; the `record` note
+        above. No point's quantity read.
+      changelog: "harness/CHANGELOG.md, 2026-11-22 — the tuning procedure's two deviations before the tuning run"
 
 statements:
   - id: limits

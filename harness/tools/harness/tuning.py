@@ -13,16 +13,19 @@ A point is one configuration applied where the oracle applies its row: the oracl
 every row is the point's configuration (`point_table`), run by the runner's own `process_run` — the configuration
 search's run (`search.work`), with its trace, records and aggregates deleted as the run goes and its outcome kept
 in its run directory, which a restart reads in place of the run. `tune` runs the boot default's point on every
-file, then every point on every file of each cell that carries a scored term, writes the points file, and reads it:
-per row the objective (the configuration search's quantity, its mean over the cell's files), the two passes of the
-pick, the entries' basis and sentences, the identical pairs, the table, and the record. `smoke` runs the boot
-default's point alone on every file and reads its guards, its waits and its cost, no term opened. `read` rebuilds
-the record and the table from the points file alone, so re-reading reproduces the table's bytes.
+file, then every point on every file of each cell that carries a scored term, writes the points file, the waits
+and the per-run trace hash list (`runs.sha256.csv`), and reads them: per row the objective (the configuration
+search's quantity, its mean over the cell's files), the two passes of the pick, the entries' basis and sentences, the
+identical pairs, the table, and the record. `smoke` runs the boot default's point alone on every file and reads its
+guards, its waits and its cost, no term opened. `read` rebuilds the record and the table from the points file and
+the waits alone — the runs directory's or the committed copies, gzipped, that `write_committed` writes beside the
+procedure (sub-task 12.5) — so re-reading reproduces the table's bytes.
 
 Every judgement applied here is data in the procedure, never a constant in code.
 """
 
 import csv
+import gzip
 import hashlib
 import json
 import os
@@ -55,6 +58,8 @@ POINT_COLUMNS = ("workload_id", "point", "order", "algorithm", "batch_bandwidth_
 SMOKE_COLUMNS = ("workload_id", "mode", "background_wanted", "seconds", "peak_rss_mb", "bytes", "kept_bytes",
                  "trace_bytes", "guards_failed", "longest_wait_us", "wait_kind", "wait_task", "over")
 WAIT_COLUMNS = ("workload_id", "point") + search.WAIT_COLUMNS[2:]
+HASH_COLUMNS = ("workload_id", "condition", "point", "telemetry", "trace_sha256")
+HASHES = "runs.sha256.csv"
 INF = "inf"
 
 
@@ -667,13 +672,17 @@ def out_reasons(outcome, proc) -> List[str]:
 
 
 def write_outputs(plan_: Plan, outcomes: Dict[tuple, dict], exp_dir):
-    """The points file the reading reads, the guards and the waits."""
+    """The points file the reading reads, the guards, the waits, and the per-run trace hash list (12.5 spec,
+    decision 5)."""
     exp_dir = pathlib.Path(exp_dir)
     order = {p.id: p.order for p in plan_.points}
     keys = sorted(outcomes, key=lambda k: (k[0], order[k[1]]))
     write_csv((g for k in keys for g in outcomes[k]["guards"]), guards.COLUMNS, exp_dir / "guards.csv")
     write_csv(({"workload_id": k[0], "point": k[1], **outcomes[k]["waits"]} for k in keys), WAIT_COLUMNS,
               exp_dir / "waits.csv")
+    point = plan_.proc["point"]
+    write_csv(({"workload_id": k[0], "condition": point["condition"], "point": k[1], "telemetry": point["telemetry"],
+                "trace_sha256": outcomes[k]["trace_sha256"]} for k in keys), HASH_COLUMNS, exp_dir / HASHES)
     rows = []
     for wid, pid in keys:
         o, p = outcomes[(wid, pid)], plan_.by_id[pid]
@@ -687,10 +696,36 @@ def write_outputs(plan_: Plan, outcomes: Dict[tuple, dict], exp_dir):
     write_csv(rows, POINT_COLUMNS, exp_dir / "points.csv")
 
 
+def output_file(directory, name) -> pathlib.Path:
+    """`name` in `directory` — the runs directory's plain file, or the committed copy, `name` gzipped."""
+    directory = pathlib.Path(directory)
+    plain = directory / name
+    return plain if plain.is_file() or not (directory / f"{name}.gz").is_file() else directory / f"{name}.gz"
+
+
+def _open_text(path):
+    path = pathlib.Path(path)
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", newline="", encoding="utf-8")
+    return open(path, newline="", encoding="utf-8")
+
+
+def content_sha256(path) -> str:
+    """The SHA-256 of a file's bytes, uncompressed — a gzipped file read through gzip."""
+    path = pathlib.Path(path)
+    if path.suffix != ".gz":
+        return _sha256(path)
+    h = hashlib.sha256()
+    with gzip.open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def read_points(path) -> Dict[str, Dict[str, dict]]:
     """The points file back as {workload: {point: {values, out}}}."""
     out: Dict[str, Dict[str, dict]] = {}
-    with open(path, newline="", encoding="utf-8") as f:
+    with _open_text(path) as f:
         for r in csv.DictReader(f):
             p = out.setdefault(r["workload_id"], {}).setdefault(
                 r["point"], {"values": [], "censored": [], "out": [x for x in r["out"].split("; ") if x]})
@@ -701,10 +736,39 @@ def read_points(path) -> Dict[str, Dict[str, dict]]:
 
 def read_waits(path) -> Dict[Tuple[str, str], int]:
     out = {}
-    with open(path, newline="", encoding="utf-8") as f:
+    with _open_text(path) as f:
         for r in csv.DictReader(f):
             out[(r["workload_id"], r["point"])] = int(r["longest_us"])
     return out
+
+
+def _gzip_bytes(data: bytes) -> bytes:
+    """`data` gzipped with no name and no time in the header, so the same bytes give the same file."""
+    import io
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0) as f:
+        f.write(data)
+    return buf.getvalue()
+
+
+def write_committed(record, exp_dir, out_dir) -> Dict[str, str]:
+    """The tuning run's committed copies beside the procedure (12.5 spec, decision 5): the record, the points file and
+    the waits file gzipped, the record's rendering, and the per-run trace hash list. Returns {file: the SHA-256 of
+    its bytes uncompressed}."""
+    exp_dir, out_dir = pathlib.Path(exp_dir), pathlib.Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(record, indent=1, ensure_ascii=False, default=str) + "\n"
+    files = {"record.json": text.encode("utf-8"), "points.csv": (exp_dir / "points.csv").read_bytes(),
+             "waits.csv": (exp_dir / "waits.csv").read_bytes()}
+    hashes = {}
+    for name, data in files.items():
+        (out_dir / f"{name}.gz").write_bytes(_gzip_bytes(data))
+        hashes[f"{name}.gz"] = hashlib.sha256(data).hexdigest()
+    (out_dir / "record.md").write_text(render(record), encoding="utf-8")
+    shutil.copyfile(exp_dir / HASHES, out_dir / HASHES)
+    for name in ("record.md", HASHES):
+        hashes[name] = _sha256(out_dir / name)
+    return hashes
 
 
 # ------------------------------------------------------------------ the reading
@@ -874,25 +938,29 @@ def read_row(plan_: Plan, cell, points: Dict[str, Dict[str, dict]]) -> dict:
         else:
             entries[algorithm] = {"point": second.point,
                                   "basis": "schema-default" if second.point == sd else "tuned", "pick": second}
-    beat_boot = any(beats(values[p][w], fixed[w], terms_of(w), floors) for p in read for w in files)
+    best_beats_boot = not (plan_.boot in q and plan_.boot in first.tied)
     row.update({"scored": True, "moved": moved, "point": first.point, "pick": first, "entries": entries,
-                "out": out, "boot_out": boot_out, "any_beats_boot": beat_boot,
+                "out": out, "boot_out": boot_out, "best_beats_boot": best_beats_boot,
                 "per_file": per_file.get(first.point, {})})
     return row
 
 
 def identical_case(plan_: Plan, a: dict, b: dict) -> Optional[str]:
     """Decision 18's case for a mode whose two rows compose byte-identical default configurations, or None when the
-    pair is not identical; a pair identical in none of the three cases is refused."""
+    pair is not identical. `no-gain-past-the-floor` as restated before the tuning run (12.5 spec, decisions 3 and
+    4): on neither row does the best point beat the boot default by the floor. Two scored rows of one configuration
+    are both moved or both at the boot default, and a scored row stays at the boot default exactly when its best
+    point does not beat it by the floor, so the three cases cover every pair whose two rows are both scored or both
+    not; a pair of one scored row and one without a term is refused."""
     if search.config_key(plan_.by_id[a["point"]].config) != search.config_key(plan_.by_id[b["point"]].config):
         return None
     if not a["scored"] and not b["scored"]:
         return "no-scored-term"
-    if a["scored"] and b["scored"] and a["moved"] and b["moved"]:
-        return "the-same-tuned-point"
-    if a["scored"] and b["scored"] and not a["moved"] and not b["moved"] \
-            and not a["any_beats_boot"] and not b["any_beats_boot"]:
-        return "no-gain-past-the-floor"
+    if a["scored"] and b["scored"]:
+        if a["moved"] and b["moved"]:
+            return "the-same-tuned-point"
+        if not a["best_beats_boot"] and not b["best_beats_boot"]:
+            return "no-gain-past-the-floor"
     raise TuningError(f"mode {a['mode']}: the two rows compose one configuration in none of decision 18's three cases")
 
 
@@ -1002,14 +1070,16 @@ def record_rows(plan_: Plan, rows: Dict[tuple, dict], waits: Dict[tuple, int]) -
 
 def read(proc_path, exp_dir, root) -> Tuple[dict, bytes]:
     """The record and the table from the tuning run's points file and waits (`write_outputs`) — re-readable
-    without a run (decision 23)."""
+    without a run (decision 23), from the runs directory or from the committed copies, gzipped (`write_committed`);
+    each file's hash is over its uncompressed bytes."""
     proc_path, exp_dir = pathlib.Path(proc_path), pathlib.Path(exp_dir)
     proc = load_procedure(proc_path)
     plan_ = plan(proc, root, verify_bytes=False)
-    points = read_points(exp_dir / "points.csv")
+    points_file, waits_file = output_file(exp_dir, "points.csv"), output_file(exp_dir, "waits.csv")
+    points = read_points(points_file)
     rows = {cell: read_row(plan_, cell, points) for cell in plan_.cells}
-    waits = read_waits(exp_dir / "waits.csv")
-    proc_sha, points_sha = _sha256(proc_path), _sha256(exp_dir / "points.csv")
+    waits = read_waits(waits_file)
+    proc_sha, points_sha = _sha256(proc_path), content_sha256(points_file)
     data = table_bytes(plan_, rows, proc_sha, points_sha)
     cases = {m: identical_case(plan_, rows[(m, True)], rows[(m, False)]) for m in _config_schema().MODES}
     try:
@@ -1017,7 +1087,7 @@ def read(proc_path, exp_dir, root) -> Tuple[dict, bytes]:
     except ValueError:
         shown = proc_path
     record = {"tuning": proc["tuning"], "procedure": str(shown), "procedure_sha256": proc_sha,
-              "points_sha256": points_sha, "table": proc["table"]["path"],
+              "points_sha256": points_sha, "waits_sha256": content_sha256(waits_file), "table": proc["table"]["path"],
               "table_sha256": hashlib.sha256(data).hexdigest(), "read": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
               "pins": proc["pins"], "points": len(plan_.points), "files": len(plan_.workloads),
               "boot_default": plan_.boot, "floors": proc["reading"]["floors"],
@@ -1053,7 +1123,8 @@ def render(record) -> str:
     """The tuning record as Markdown; every number is the JSON's."""
     lines = [f"# {record['tuning']} — the tuning record", "",
              f"Procedure `{record['procedure']}`, SHA-256 `{record['procedure_sha256']}`; points file SHA-256 "
-             f"`{record['points_sha256']}`; read {record['read']}. {record['points']} points on {record['files']} "
+             f"`{record['points_sha256']}`, waits file SHA-256 `{record['waits_sha256']}`, both over the "
+             f"uncompressed bytes; read {record['read']}. {record['points']} points on {record['files']} "
              f"tuning files; fixed the boot default's point `{record['boot_default']}`; floors "
              f"{record['floors']['latency_us']} µs and {record['floors']['fraction']}. The table "
              f"`{record['table']}`, SHA-256 `{record['table_sha256']}`.", "",
@@ -1120,7 +1191,7 @@ def render_smoke(report) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-__all__ = ["Plan", "Q", "Result", "TuningError", "beats", "file_quantity", "identical_case", "is_tuning_procedure",
-           "lint_procedure", "lint_with_set",
-           "load_procedure", "moves", "pick_among", "plan", "point_table", "read", "read_row", "render",
-           "render_smoke", "schema_default_config", "smoke", "table_bytes", "table_rows", "tune"]
+__all__ = ["Plan", "Q", "Result", "TuningError", "beats", "content_sha256", "file_quantity", "identical_case",
+           "is_tuning_procedure", "lint_procedure", "lint_with_set",
+           "load_procedure", "moves", "output_file", "pick_among", "plan", "point_table", "read", "read_row", "render",
+           "render_smoke", "schema_default_config", "smoke", "table_bytes", "table_rows", "tune", "write_committed"]

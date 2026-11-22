@@ -5,20 +5,26 @@ tuning record (sub-task 12.4; the run is sub-task 12.5).
     tune.py --procedure experiments/calibrated-table-tuning.yaml --machine MACHINE.yaml [--workers N]
             [--heavy-workers N] [--quiet] [--root REPO] [--smoke | --read-only | --lint] [--out-dir DIR]
             [--write-table]
+    tune.py --procedure experiments/calibrated-table-tuning.yaml --read-only --points-dir DIR [--table PATH]
 
 `--lint` checks the procedure and its tuning set and runs nothing. `--smoke` runs the boot default's point on
 every tuning file and reads guards and cost alone, no term opened (decision 21); it writes `smoke/` under the
 procedure's runs directory and, with `--out-dir`, `smoke.json` and `smoke.md` there. Without either the tuning run:
 the boot default's point on every file, every point on every file of a scored cell, then the points file, the
-record (`record.json`, `record.md`) and the table (`calibrated.yaml`) under the runs directory; `--read-only`
-reads them again from the points file and the waits, running nothing. `--out-dir` also writes the record and its
-rendering there (the committed copy beside the procedure); `--write-table` writes the table at the procedure's
-table path. Each run's trace, records and aggregates are deleted as it finishes and its outcome kept in its run
-directory (`outcome.json`); a call met again reads a finished run's outcome in place of running it. One line per
-finished run goes to stderr unless `--quiet`. Exit 1 when the procedure is refused, a run
+waits, the per-run trace hash list (`runs.sha256.csv`), the record (`record.json`, `record.md`) and the table
+(`calibrated.yaml`) under the runs directory; `--read-only` reads them again from the points file and the waits,
+running nothing. `--out-dir` also writes there the committed copies beside the procedure (12.5 spec, decision 5):
+`record.json.gz`, `points.csv.gz` and `waits.csv.gz`, each hash printed over its uncompressed bytes, `record.md`
+and `runs.sha256.csv`; `--write-table` writes the table at the procedure's table path. `--read-only --points-dir
+DIR` re-reads the table from the points file and the waits in DIR — the committed copies, gzipped, or a runs
+directory — writes nothing, and holds the bytes against the table at `--table` (the procedure's table path by
+default): exit 1 unless they are the same. Each run's trace, records and aggregates are deleted as it finishes and
+its outcome kept in its run directory (`outcome.json`); a call met again reads a finished run's outcome in place of
+running it. One line per finished run goes to stderr unless `--quiet`. Exit 1 when the procedure is refused, a run
 failed or the reading stopped; otherwise 0."""
 import argparse
 import dataclasses
+import hashlib
 import json
 import pathlib
 import sys
@@ -27,7 +33,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from harness.runner import RunError, load_machine  # noqa: E402
 from harness.tuning import (TuningError, load_procedure, plan, read, render, render_smoke, smoke,  # noqa: E402
-                            tune, write_record)
+                            tune, write_committed, write_record)
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -54,8 +60,13 @@ def main():
     mode.add_argument("--lint", action="store_true")
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--write-table", action="store_true")
+    ap.add_argument("--points-dir", default=None)
+    ap.add_argument("--table", default=None)
     args = ap.parse_args()
     root = pathlib.Path(args.root)
+    if args.points_dir and not args.read_only:
+        print("error: --points-dir is read with --read-only alone", file=sys.stderr)
+        return 1
     try:
         proc = load_procedure(args.procedure)
         if args.lint:
@@ -63,6 +74,17 @@ def main():
             print(f"{args.procedure}: lint clean — {len(p.points)} points, {len(p.workloads)} tuning files in "
                   f"{len(p.cells)} cells, the boot default {p.boot}")
             return 0
+        if args.points_dir:
+            record, table = read(args.procedure, args.points_dir, root)
+            against = pathlib.Path(args.table) if args.table else root / proc["table"]["path"]
+            sha = hashlib.sha256(table).hexdigest()
+            if not against.is_file():
+                print(f"the re-read table, SHA-256 {sha}; no table at {against}", file=sys.stderr)
+                return 1
+            same = against.read_bytes() == table
+            print(f"the re-read table from {args.points_dir}, SHA-256 {sha}: "
+                  f"{'the same bytes as' if same else 'not the bytes of'} {against}")
+            return 0 if same else 1
         if not args.machine:
             print("error: --machine is required except with --lint", file=sys.stderr)
             return 1
@@ -102,10 +124,13 @@ def main():
     except (TuningError, RunError, OSError, ValueError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    for d in [exp_dir] + ([pathlib.Path(args.out_dir)] if args.out_dir else []):
-        d.mkdir(parents=True, exist_ok=True)
-        write_record(record, d / "record.json")
-        (d / "record.md").write_text(render(record), encoding="utf-8")
+    exp_dir.mkdir(parents=True, exist_ok=True)
+    write_record(record, exp_dir / "record.json")
+    (exp_dir / "record.md").write_text(render(record), encoding="utf-8")
+    if args.out_dir:
+        for name, sha in write_committed(record, exp_dir, args.out_dir).items():
+            print(f"{pathlib.Path(args.out_dir) / name}: SHA-256 {sha}"
+                  f"{' over the uncompressed bytes' if name.endswith('.gz') else ''}")
     (exp_dir / "calibrated.yaml").write_bytes(table)
     if args.write_table:
         (root / proc["table"]["path"]).write_bytes(table)

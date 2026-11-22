@@ -5,6 +5,7 @@ machine; it runs unattended:
 
     nohup python3 _dev/research/jioh/task-12.5-the-tuning-run/tuning_run.py start > /dev/null 2>&1 &
     nohup python3 _dev/research/jioh/task-12.5-the-tuning-run/tuning_run.py restart --cause "…" > /dev/null 2>&1 &
+    nohup python3 _dev/research/jioh/task-12.5-the-tuning-run/tuning_run.py redo --defect "…" > /dev/null 2>&1 &
     python3 _dev/research/jioh/task-12.5-the-tuning-run/tuning_run.py status
 
 `start` refuses unless the branch is `main` with nothing uncommitted, no start is on record, and the disk holds
@@ -13,12 +14,15 @@ the tuning tool, the procedure and its schemas, the tuning set's manifest, the b
 configuration and the two programs' versions — then runs the tool under `caffeinate`, the record's copies to
 `harness/experiments/calibrated-table-tuning/` and the table at the procedure's path. `restart` (decision 2: a
 machine cause — a killed process, a full disk, a restart of the machine) refuses unless every one of those hashes
-equals the start's and none of their paths holds a change since the launch commit; the tool then reads every
-finished run's kept outcome and runs the rest. Docs and `_dev/` work on `main` go on meanwhile.
+equals the last launch's and none of their paths holds a change since its commit; the tool then reads every
+finished run's kept outcome and runs the rest. `redo` (decision 2: anything else, a program defect, fixed, its pin
+moved by a harness changelog entry naming it) launches again from a clean main, naming the defect; the tool reads a
+kept outcome only under an equal stamp, so every run the fixed program changes runs again. Docs and `_dev/` work on
+`main` go on meanwhile.
 
 The tool's progress lines go to `runs/calibrated-table-tuning.log`; its standard output, which names the table's
 SHA-256, to `runs/calibrated-table-tuning.stdout`. Every start, restart and stop is a line in `run/` beside this
-file: `starts.jsonl` (time, kind, cause, commit, hashes, versions, workers, free space) and `stops.jsonl` (time,
+file: `starts.jsonl` (time, kind, cause or defect, commit, hashes, versions, workers, free space) and `stops.jsonl` (time,
 exit code, finished runs). `status` prints the last progress line and the record. Nothing here reads a quantity."""
 import argparse
 import hashlib
@@ -118,8 +122,9 @@ def launch(kind, cause, args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("what", choices=("start", "restart", "status"))
+    ap.add_argument("what", choices=("start", "restart", "redo", "status"))
     ap.add_argument("--cause", default=None)
+    ap.add_argument("--defect", default=None)
     ap.add_argument("--min-free-gb", type=float, default=10.0)
     args = ap.parse_args()
     starts = lines("starts.jsonl")
@@ -139,16 +144,24 @@ def main():
             print("refused: the run launches from a clean main (decision 1)", file=sys.stderr)
             return 1
         return launch("start", None, args)
+    if args.what == "redo":
+        if not starts or not args.defect:
+            print("refused: a redo follows a start and names its defect (decision 2)", file=sys.stderr)
+            return 1
+        if git("rev-parse", "--abbrev-ref", "HEAD") != "main" or git("status", "--porcelain"):
+            print("refused: the run launches from a clean main (decision 1)", file=sys.stderr)
+            return 1
+        return launch("redo", args.defect, args)
     if not starts:
         print("refused: no start on record", file=sys.stderr)
         return 1
     if not args.cause:
         print("refused: a restart names its machine cause (decision 2)", file=sys.stderr)
         return 1
-    first = starts[0]
+    last = starts[-1]
     now_h = hashes()
-    moved = [k for k, v in first["hashes"].items() if now_h.get(k) != v]
-    changed = git("diff", "--name-only", first["commit"], "--", *HELD) + git("status", "--porcelain", "--", *HELD)
+    moved = [k for k, v in last["hashes"].items() if now_h.get(k) != v]
+    changed = git("diff", "--name-only", last["commit"], "--", *HELD) + git("status", "--porcelain", "--", *HELD)
     if moved or changed:
         print(f"refused: what the restart stamp covers changed since the launch — {moved} {changed}", file=sys.stderr)
         return 1

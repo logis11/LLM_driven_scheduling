@@ -17,7 +17,11 @@
 # Each mode has `draws.count` seeds, each the first four bytes of SHA-256 over `seed|tuning-set|<mode>|<draw>`,
 # draws numbered from 1. Draw i of a mode's `true` cell is the C1 timeline under seed i, `tune-c1-<mode>-<i>`; draw
 # i of its `false` cell is the C7 counterpart recipe applied to that file, inheriting its seed,
-# `tune-c7-<mode>-<i>` (decision 3).
+# `tune-c7-<mode>-<i>` (decision 3). A draw whose two files leave an entity of their core files' input-latency
+# terms (`harness/scoring/scoring-spec.yaml`) without a keystroke is drawn again under the next keyed seed, the
+# SHA-256 over `seed|tuning-set|<mode>|<draw>|<k>` for k = 1, 2, …, both cells under it, until both files give every
+# such entity at least one keystroke; the seeds passed over are in the manifest's records (sub-task 12.5, the
+# keyed redraw, decided by 인지오 on 2026-11-22).
 
 set: tuning-set
 

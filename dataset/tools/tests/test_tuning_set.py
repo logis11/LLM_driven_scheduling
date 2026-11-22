@@ -35,6 +35,26 @@ def test_each_seed_is_the_keyed_hash_of_the_mode_and_the_draw_and_none_is_a_core
     assert not set(seeds) & set(ts.core_seeds(REPO))
 
 
+def test_a_redraw_is_the_keyed_hash_with_its_index_and_draw_0_is_the_draws_own():
+    import hashlib
+    assert ts.seed_of("indexing", 3, 0) == ts.seed_of("indexing", 3)
+    assert ts.seed_of("indexing", 3, 2) == int.from_bytes(
+        hashlib.sha256(b"seed|tuning-set|indexing|3|2").digest()[:4], "big")
+    assert len({ts.seed_of("indexing", 3, k) for k in range(ts.MAX_REDRAWS + 1)}) == ts.MAX_REDRAWS + 1
+
+
+def test_the_keystroke_scored_entities_are_the_scoring_specs_input_latency_terms():
+    wanted = ts.keystroke_entities(REPO)
+    assert wanted["c1-indexing"] == wanted["c7-indexing"] == ["editor"]
+    assert wanted["c7-browsing"] == ["browser"] and "c1-render" not in wanted and "c1-idle" not in wanted
+    canonical = {"events": [{"op": "wake", "channel": "input:editor", "target": "editor", "t": 1},
+                            {"op": "wake", "channel": "timer:editor", "target": "editor", "t": 2}]}
+    assert ts.keystrokes(canonical, "editor") == 1 and ts.keystrokes(canonical, "browser") == 0
+    compiled = [("single", dict(canonical, meta={"id": "tune-c1-x-1"}), {})]
+    assert ts._no_keystroke(compiled, "c1-indexing", wanted) == []
+    assert ts._no_keystroke(compiled, "c7-browsing", wanted) == ["tune-c1-x-1: browser"]
+
+
 def test_the_definition_is_clean_and_names_its_source():
     registry = yaml.safe_load((REPO / "dataset" / "sources.yaml").read_text())["sources"]
     defn = ts.load_definition(REPO)
@@ -84,14 +104,39 @@ def test_the_manifest_holds_five_files_a_cell_with_their_records():
         cells.setdefault((r["cell"]["mode"], r["cell"]["background_wanted"]), []).append(r["draw"])
         kind = "c1" if r["cell"]["background_wanted"] else "c7"
         assert rel == f"tuning-set-single/tune-{kind}-{r['cell']['mode']}-{r['draw']}.workload.json"
-        assert r["core"] == f"{kind}-{r['cell']['mode']}" and r["seed"] == ts.seed_of(r["cell"]["mode"], r["draw"])
+        redraw = (r.get("redraw") or {}).get("index", 0)
+        assert r["core"] == f"{kind}-{r['cell']['mode']}" and r["seed"] == ts.seed_of(r["cell"]["mode"], r["draw"],
+                                                                                    redraw)
         if kind == "c7":
             assert r["base"] == f"tune-c1-{r['cell']['mode']}-{r['draw']}"
     assert len(cells) == 32 and all(sorted(v) == [1, 2, 3, 4, 5] for v in cells.values())
     for rel in m["artifacts"]:
         assert ts.compile_tool.report_path(rel) in m["reports"]
     assert set(m["inputs"]) >= {"dataset/tuning-set.yaml", "dataset/tools/tuning_set.py", "dataset/tools/end_bound.py",
-                                "dataset/timelines/coreset/c7.variant.yaml", "dataset/archetypes.yaml"}
+                                "dataset/timelines/coreset/c7.variant.yaml", "dataset/archetypes.yaml",
+                                "harness/scoring/scoring-spec.yaml"}
+
+
+@built
+def test_every_keystroke_scored_entity_has_a_keystroke_and_each_redraw_its_reason():
+    """12.5's defect fix: every file gives each entity of its core file's input-latency terms a keystroke; a
+    redrawn draw's two files carry the same record of the seeds passed over, each with the entities it left
+    without one, and every draw not redrawn keeps its own seed."""
+    m = _manifest()
+    wanted = ts.keystroke_entities(REPO)
+    build = REPO / "dataset" / "build"
+    redrawn = {}
+    for rel, r in m["tuning"].items():
+        canonical = json.loads((build / rel).read_text())
+        for entity in wanted.get(r["core"], []):
+            assert ts.keystrokes(canonical, entity) > 0, (rel, entity)
+        if "redraw" in r:
+            key = (r["cell"]["mode"], r["draw"])
+            assert redrawn.setdefault(key, r["redraw"]) == r["redraw"]
+            assert r["redraw"]["index"] == len(r["redraw"]["passed_over"]) >= 1
+            for k, passed in enumerate(r["redraw"]["passed_over"]):
+                assert passed["redraw"] == k and passed["seed"] == ts.seed_of(*key, k) and passed["no_keystroke"]
+    assert all(sum(1 for r in m["tuning"].values() if (r["cell"]["mode"], r["draw"]) == key) == 2 for key in redrawn)
 
 
 @built

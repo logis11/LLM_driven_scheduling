@@ -10,7 +10,8 @@
 # rules never change once a quantity has been read.
 #
 # Committed 2026-11-22 by 인지오; its two deviations, under `changes`, committed the same day before any tuning run
-# (sub-task 12.5, _dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md, decisions 3–5 and 7).
+# (sub-task 12.5, _dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md, decisions 3–5 and 7); a program
+# defect, the tuning set's keyed redraw, fixed the same day after the launch, under `changes.defects` (decision 2).
 
 tuning: calibrated-table-tuning
 
@@ -222,7 +223,21 @@ record:
 # Decision 22: every program-defect redo and every deviation, each with its harness changelog entry; a deviation with
 # its cause and the evidence it was made on, which reads no point's quantity.
 changes:
-  defects: []
+  defects:
+    - date: "2026-11-22"
+      what: >-
+        The tuning set's builder (dataset/tools/tuning_set.py) built six files that give the entity of their core
+        file's input-latency term no keystroke — tune-c1-indexing-3 and -4, tune-c7-indexing-3 and -4,
+        tune-c7-browsing-3 and -5: a file's replayed keystrokes are a slice of a recorded stream at an offset its
+        seed draws, and those seeds' slices fell inside the stream's idle stretches. The tuning run, launched at
+        92743f02, stopped four minutes in on the first of them under the boot default, its term without an aggregate
+        (editor input_latency p99). Fixed by the keyed redraw (decided by 인지오): a draw whose two files leave such
+        an entity without a keystroke is drawn again under the SHA-256 over seed|tuning-set|<mode>|<draw>|<k>,
+        k = 1, 2, …, both cells under it, until both files give it at least one, the seeds passed over recorded in
+        the manifest. Indexing draws 3 and 4 and browsing draws 3 and 5 each took their first redraw: eight files
+        rebuilt, the other 152 byte-identical. The pin tuning_set moved; every run on a rebuilt file runs again, and
+        every other run's kept outcome is read under its unchanged stamp (sub-task 12.5, decision 2).
+      changelog: "harness/CHANGELOG.md, 2026-11-22 — the tuning set's keyed redraw, a program defect fixed"
   deviations:
     - date: "2026-11-22"
       what: >-
@@ -284,7 +299,7 @@ statements:
 # pins it before any tuning run. The two program versions the second RQ0 gate spec pins; the runner refuses a
 # machine configuration naming others.
 pins:
-  tuning_set:       {path: dataset/build.tuning-set.manifest.json, sha256: eaa56bed698c1d3f5aa68725778f3e28cd9e1ca37ff9b847096a93a2e0fb62f6}
+  tuning_set:       {path: dataset/build.tuning-set.manifest.json, sha256: 7a82e5b89e9641adc1bf0fe5658afe6192b0d039bd78f40605896f9fa8731fa8}
   scoring_spec:     {path: harness/scoring/scoring-spec.yaml, sha256: 4f3e34c180b26f932b1583ba16e3e928e31dd56806f3032fb1cbb214d159bb68}
   guard_spec:       {path: harness/guards/guard-spec.yaml, version: "1.4", sha256: 7d79201d5f6c61e5eb05f8d7d9155afb3be4660f6924f24b4775a4f274382372}
   boot_default:     {path: harness/boot-defaults/ostep.json, sha256: 82136e22967c575ae00dd9acaea9e509538a69f927f95c394d444ee17abbf771}

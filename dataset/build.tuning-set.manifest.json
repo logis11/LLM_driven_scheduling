@@ -7,9 +7,9 @@
     "tuning-set-single/tune-c1-backup-5.workload.json": "082ae7181fc6a8daa68034253a497e6644eb5540b434410929c7f26c07a7e637",
     "tuning-set-single/tune-c1-browsing-1.workload.json": "70d59a479b12b2229261f2c19d4848707c58b34ae3adb41d2da594fef54e3e3f",
     "tuning-set-single/tune-c1-browsing-2.workload.json": "74e4075099085b8298f6bbd6e8728335baf4b9c1af14d864f5158a652050472a",
-    "tuning-set-single/tune-c1-browsing-3.workload.json": "254aa3c325a604f8f99e839e09ba4e71b9520a25a803fdb17689f42795e4c6b5",
+    "tuning-set-single/tune-c1-browsing-3.workload.json": "5a716cf4b56a94d8656c81392d3a3ddad5de9a34fda1854841b5187805fa62af",
     "tuning-set-single/tune-c1-browsing-4.workload.json": "bdca13f1911549a14b404abe6abfaeb5bc0346aae5f13002cd57eeceeeee2225",
-    "tuning-set-single/tune-c1-browsing-5.workload.json": "643d6468275c64db0cb92c16cb5491a63c26eeec4f27a3f6dfaeb4919bd206da",
+    "tuning-set-single/tune-c1-browsing-5.workload.json": "3f69ede2587d26bf20d5d9995cc30427b60c3761d76f783cbbe69a60df8a6043",
     "tuning-set-single/tune-c1-compile-1.workload.json": "3b3536b3263fec4d968ecfaa9444fad9a78327b9cc3b1f78a948af14052261e4",
     "tuning-set-single/tune-c1-compile-2.workload.json": "51f5ce5e79ff7a7b9e7c56787f96db5fed6852d02afbac372eb22efe59d3dac2",
     "tuning-set-single/tune-c1-compile-3.workload.json": "75d393e4fea37a7c628fdd47872b5eef5fd4b8c9d3a2bdbc8c5b9fa61b0d63f1",
@@ -32,8 +32,8 @@
     "tuning-set-single/tune-c1-idle-5.workload.json": "3df0898932555559eb7a7969a0fe46d36fba87b8271f02ae86c4ed8bfd2150ed",
     "tuning-set-single/tune-c1-indexing-1.workload.json": "d448aa64b07ca5af6669834a9082e37992eb708f0765c2c0c9cc7820feb12076",
     "tuning-set-single/tune-c1-indexing-2.workload.json": "004229829ede264ed9f1908b7d6d7e54b2a7f32aec3a7470628e604aaab7d20e",
-    "tuning-set-single/tune-c1-indexing-3.workload.json": "e2beca99ea36553a8c1cc9cae41900e16ce91b4409be7558ec19b496a04d6ee0",
-    "tuning-set-single/tune-c1-indexing-4.workload.json": "e732145b0f8a417f39812d8f57ac88fd1395f2c41c6519326e433423df5d6864",
+    "tuning-set-single/tune-c1-indexing-3.workload.json": "eb557150837428f7d5f477431c1605504d41849136c8b8a1edc84528f4f06785",
+    "tuning-set-single/tune-c1-indexing-4.workload.json": "99dc4bcfb174c775ffea261cf7b4174b54fdab6bc5503058182bdfbb60bf3f6c",
     "tuning-set-single/tune-c1-indexing-5.workload.json": "90935fc2b3decafb8eab00a96074a9c8a5681dcaecf8852bcfafb2f9e1909eff",
     "tuning-set-single/tune-c1-mail-1.workload.json": "95fe6d3f8864170b3837069bb5090906b40d0c498b5ca691abb242ab44fafc96",
     "tuning-set-single/tune-c1-mail-2.workload.json": "fc7d03d9dd952ad10b87fe4ca000632cbd4655d5ab3bcd629db373cfb9b022c3",
@@ -87,9 +87,9 @@
     "tuning-set-single/tune-c7-backup-5.workload.json": "ba012e6f51cd0216a26e1250daa14790fb444945aa84da4cd0c2c6f546979065",
     "tuning-set-single/tune-c7-browsing-1.workload.json": "fd6b4a6af7542ca125f2fe61f79af9c3ad5be3c2203de1a147103b4a8843563c",
     "tuning-set-single/tune-c7-browsing-2.workload.json": "736894c15622bdcabe8b1f9e0304925ad4a058c30745c0fa33e11071f6faca13",
-    "tuning-set-single/tune-c7-browsing-3.workload.json": "f836cd52422b907c9eeeb05f0935115e22f6a669d47a6489c6bfdb238dd2a90e",
+    "tuning-set-single/tune-c7-browsing-3.workload.json": "d3ba3dfd4f1cfe9232c94ea55453ffe47d2d54a0a5b1fcedbb420d914b8c8905",
     "tuning-set-single/tune-c7-browsing-4.workload.json": "ea87ee6c32f7662f170b8b0e32a556586821c60cd1751e15e1877aab59bb6d70",
-    "tuning-set-single/tune-c7-browsing-5.workload.json": "9e1a50c628dd8bb3175c39ab955c78755abc277516da1865fc73836cedb5c496",
+    "tuning-set-single/tune-c7-browsing-5.workload.json": "6005a8a27af162dce2af75c1ebc38f49a82469dd72e8e6e64a60ce170182a930",
     "tuning-set-single/tune-c7-compile-1.workload.json": "7a5ec7ab230157bb051ec8bd7a51ad221c1183ec0a8016116df76e330b6886c5",
     "tuning-set-single/tune-c7-compile-2.workload.json": "68d75df6686cdbbd9ce7b1893771f89e61e2a910a6039c6e71ff59b0c9f92694",
     "tuning-set-single/tune-c7-compile-3.workload.json": "bfb2f383c7382c8c4b077e24e606497fcfa86584410b09b4234f6ef4722aeaed",
@@ -112,8 +112,8 @@
     "tuning-set-single/tune-c7-idle-5.workload.json": "a638d627ba0c2e31b5e7aa9c2d5612bcc53852e445a27d52493dbeb24375ca7f",
     "tuning-set-single/tune-c7-indexing-1.workload.json": "161d71201eacf104475bf624a0f17f5bbb97b985647e97e58447f22abadc745e",
     "tuning-set-single/tune-c7-indexing-2.workload.json": "b3eadfddc7111641d9310df85ebd539aaff3872fb83bb09f67fd0d7cde92f1de",
-    "tuning-set-single/tune-c7-indexing-3.workload.json": "13c8744b68652cf0bf692395bba0aa54c5f9be7b3a43105533f6ce413b43febf",
-    "tuning-set-single/tune-c7-indexing-4.workload.json": "aa3fbb2bf3e629b48ae1482f91f025bc6b377697ec88fbc34e4a980701128211",
+    "tuning-set-single/tune-c7-indexing-3.workload.json": "f873f128422848362acb818d1ae3a4c029cea951b959de0ecc59977fb8bf599f",
+    "tuning-set-single/tune-c7-indexing-4.workload.json": "d3c9226caf17e52cea34ed1c8dd91f489644f1078ba73d3d3b55512875174320",
     "tuning-set-single/tune-c7-indexing-5.workload.json": "36b42b3bdc5050ed49509dd9fb9fbbe4e98ace7406c6b6bbefd40bd285ac30ed",
     "tuning-set-single/tune-c7-mail-1.workload.json": "d9183f20fd788cf8b5d7b31af8088c26b17601733fb1d77537af064c5653080f",
     "tuning-set-single/tune-c7-mail-2.workload.json": "2f277394adf8b7ace5d53129ee7a14627749af7eb9bd2880ba764c8fcef94082",
@@ -253,10 +253,10 @@
           "index": 0,
           "t_end_us": 60000000,
           "t_start_us": 0,
-          "utilization": 0.0098
+          "utilization": 0.0101
         }
       ],
-      "utilization": 0.0098
+      "utilization": 0.0101
     },
     "tuning-set-single/tune-c1-browsing-4.workload.json": {
       "demand_class": "calibration",
@@ -277,10 +277,10 @@
           "index": 0,
           "t_end_us": 60000000,
           "t_start_us": 0,
-          "utilization": 0.0089
+          "utilization": 0.0122
         }
       ],
-      "utilization": 0.0089
+      "utilization": 0.0122
     },
     "tuning-set-single/tune-c1-compile-1.workload.json": {
       "demand_class": "calibration",
@@ -551,12 +551,12 @@
       "segments": [
         {
           "index": 0,
-          "t_end_us": 60000000,
+          "t_end_us": 67000000,
           "t_start_us": 0,
-          "utilization": 0.6706
+          "utilization": 0.9101
         }
       ],
-      "utilization": 0.6706
+      "utilization": 0.9101
     },
     "tuning-set-single/tune-c1-indexing-4.workload.json": {
       "demand_class": "calibration",
@@ -565,10 +565,10 @@
           "index": 0,
           "t_end_us": 60000000,
           "t_start_us": 0,
-          "utilization": 0.6719
+          "utilization": 0.7377
         }
       ],
-      "utilization": 0.6719
+      "utilization": 0.7377
     },
     "tuning-set-single/tune-c1-indexing-5.workload.json": {
       "demand_class": "calibration",
@@ -1213,10 +1213,10 @@
           "index": 0,
           "t_end_us": 26385000,
           "t_start_us": 0,
-          "utilization": 1.0183
+          "utilization": 1.0196
         }
       ],
-      "utilization": 1.0183
+      "utilization": 1.0196
     },
     "tuning-set-single/tune-c7-browsing-4.workload.json": {
       "demand_class": "calibration",
@@ -1237,10 +1237,10 @@
           "index": 0,
           "t_end_us": 26385000,
           "t_start_us": 0,
-          "utilization": 1.0116
+          "utilization": 1.0183
         }
       ],
-      "utilization": 1.0116
+      "utilization": 1.0183
     },
     "tuning-set-single/tune-c7-compile-1.workload.json": {
       "demand_class": "calibration",
@@ -1513,10 +1513,10 @@
           "index": 0,
           "t_end_us": 39435000,
           "t_start_us": 0,
-          "utilization": 1.013
+          "utilization": 1.2313
         }
       ],
-      "utilization": 1.013
+      "utilization": 1.2313
     },
     "tuning-set-single/tune-c7-indexing-4.workload.json": {
       "demand_class": "calibration",
@@ -1525,10 +1525,10 @@
           "index": 0,
           "t_end_us": 39435000,
           "t_start_us": 0,
-          "utilization": 1.0158
+          "utilization": 1.1046
         }
       ],
-      "utilization": 1.0158
+      "utilization": 1.1046
     },
     "tuning-set-single/tune-c7-indexing-5.workload.json": {
       "demand_class": "calibration",
@@ -2124,7 +2124,7 @@
     "dataset/timelines/coreset/c7.variant.yaml": "3e77fcadca44866003355f376d7089556ed2a60f283146b591e4382a5d1f7d10",
     "dataset/tools/compile.py": "2ca5ab71b3bf66651b67e11283fe7498382a58da966e974342d27060ce803481",
     "dataset/tools/end_bound.py": "b1799e95fb608b51542403e37c101edad987622fa4e6f4c177bd67f24c75bbfb",
-    "dataset/tools/tuning_set.py": "9fb053eebe93eaa36c2b73230544ec05afc95aa04c6ffe1e5137f363ee24e397",
+    "dataset/tools/tuning_set.py": "00dce36545ab668669a3211afd376e337e4f076a432eef5c9e33f83fe5f7f70d",
     "dataset/tools/wlc/__init__.py": "887fd71d43e1822a2b0db0fe81c7e915634bde1df58a268d0c7eb7f817e8d13f",
     "dataset/tools/wlc/compiler.py": "4947e6d10bac2d1217dbdf7f5773458480928338beade8d4abe2bb2676f49415",
     "dataset/tools/wlc/deriver.py": "b8e3991397afc31a9007f682b38d3d61e4c3248e62a401337bc1368c9e1d1546",
@@ -2136,7 +2136,8 @@
     "dataset/tools/wlc/timeline.py": "95d2a2c862b3b680f95f16ccfc78d6a08a1d1d693cdbfda6f3132988a276b57e",
     "dataset/tools/wlc/units.py": "2c32e9ee9ed08615769a15fdb7406c4b5a2eb6588dcc9acc09c30b6fb9ab2778",
     "dataset/tools/wlc/variants.py": "3cea5000fac6b5330b1a0c48373ca3e8d2ee1aa7d53794e824a6ae79239ce692",
-    "dataset/tuning-set.yaml": "770f9ac07be9edc1ce6e01eff6c42cd8963d939c83ac5b3de720c062306201b3"
+    "dataset/tuning-set.yaml": "aacc807c323b87df83058a0bdd19ca1aba61f41ae617e3a7248a69abe6cb35de",
+    "harness/scoring/scoring-spec.yaml": "4f3e34c180b26f932b1583ba16e3e928e31dd56806f3032fb1cbb214d159bb68"
   },
   "reports": {
     "tuning-set-single/tune-c1-backup-1.report.json": "7da2266bded4f066c16683c5936ef0c98031f77e5ea5b06eb48253df27ade38c",
@@ -2146,9 +2147,9 @@
     "tuning-set-single/tune-c1-backup-5.report.json": "81cd94ebc7c9d5ba5325cbd5bd57b6acdd5feaa1e26522befdcf2a7a06c0cfd3",
     "tuning-set-single/tune-c1-browsing-1.report.json": "d7c1dfe7ecbefbf11f16994062c1c4f0d3d71a11962dae2a8ab2c0005ace9be8",
     "tuning-set-single/tune-c1-browsing-2.report.json": "e4e13493b10049a413701b3017529a1d8de2ea81c5c597b48eab3d202e64dac6",
-    "tuning-set-single/tune-c1-browsing-3.report.json": "718991207a0a68bc3b168a1e8bba3f0e8b2343a4c764e921dcc54f1e7a772b77",
+    "tuning-set-single/tune-c1-browsing-3.report.json": "2e8f68544e7d126e966045e6a4ca9dc951f9b7b20924b1be119592ee0fd8a8a5",
     "tuning-set-single/tune-c1-browsing-4.report.json": "69010f31fd6b4e96eed862f9cd17119c53b353931910b06bde6e9b908ee5b274",
-    "tuning-set-single/tune-c1-browsing-5.report.json": "d6108cb929b7ccdb2fa6f8abc401fbd422ba2a69560cdf1acb532ebb7cd43525",
+    "tuning-set-single/tune-c1-browsing-5.report.json": "cc7ed58870cc9e17ce0e3a3bdb30737c319af77b65e42868e71127f576380b52",
     "tuning-set-single/tune-c1-compile-1.report.json": "1fe00dd250d2f279b86bf4a28d614b046a403c3f4887424a468aac146002978b",
     "tuning-set-single/tune-c1-compile-2.report.json": "af46bf1d38fb3c8ac326aabdcb5df0e13721b77338b32ef2aef7a7bc94d7dbe7",
     "tuning-set-single/tune-c1-compile-3.report.json": "dd9b5cee0b557b616d2ff90bdada4b40e3edfce9de2b57a75e09136d6458906d",
@@ -2171,8 +2172,8 @@
     "tuning-set-single/tune-c1-idle-5.report.json": "b624f58e4e08ef1e137b7bfb7431c7187cbed0128d55a4f26cc86f04dc659a4d",
     "tuning-set-single/tune-c1-indexing-1.report.json": "4d683dc771f66fbcafb210d55417a5e1d2962befa3262bb7df40abf156b775a6",
     "tuning-set-single/tune-c1-indexing-2.report.json": "e29b8b4cf8454920d0a7e49f1bd4a66a80456447e889e61aa03ccd56e52176cb",
-    "tuning-set-single/tune-c1-indexing-3.report.json": "b9bfa35aa3148feac35b447eb9348724efe56e7f23ce381b5510199328975c36",
-    "tuning-set-single/tune-c1-indexing-4.report.json": "80795f58044e25a70b36b9dd81b5678224b84627f83e4f5f4b95140cd77b325f",
+    "tuning-set-single/tune-c1-indexing-3.report.json": "6d065f45922c1518b81016fd2afef60c4fbc8874b789c2dbd5ec77cc0f6e5ef0",
+    "tuning-set-single/tune-c1-indexing-4.report.json": "4b281f401d839c035e9fcc83fcf2cb33289d94642e353064fe63708441db5a96",
     "tuning-set-single/tune-c1-indexing-5.report.json": "fa185fc71e44648afc9756b3d6cd3f8d165f07189e2fdbcabc24de96fc4eb906",
     "tuning-set-single/tune-c1-mail-1.report.json": "6ea569cbb6d122d42e11b90a4bc4eb97bef09188810c1faa3915326a0ddd8918",
     "tuning-set-single/tune-c1-mail-2.report.json": "c094785039b3771e5bcb069a63fa5bf339f5dae5ffd12d288636805284eadfdc",
@@ -2226,9 +2227,9 @@
     "tuning-set-single/tune-c7-backup-5.report.json": "cabef9616cdd59727ad438600b27a760b1285eab6469154f6cdb416d1a826dd3",
     "tuning-set-single/tune-c7-browsing-1.report.json": "8360c8a77979305f15bb0dab2681e217ec3ec8285bb89f66c4770f65b6bc1329",
     "tuning-set-single/tune-c7-browsing-2.report.json": "848d05895a701d243f43c58e7b9a54a1353f5ee9692609779bc7b07cd19d7fea",
-    "tuning-set-single/tune-c7-browsing-3.report.json": "f395cdf64358617f62b653507f2d76d5d0f24bce3b1219c864da99a29885a7e0",
+    "tuning-set-single/tune-c7-browsing-3.report.json": "51b16db540194cc5cfb95e4cfdd86769f5aefe07438df3735134d650619b7b06",
     "tuning-set-single/tune-c7-browsing-4.report.json": "618ef475308bd9c021c79c00eb999f287b78c8efb5489b2e00e50e969de90625",
-    "tuning-set-single/tune-c7-browsing-5.report.json": "2d6f0652d58efdd4fafa93731981559eca01e3244fd10163dccf8e6d62e05856",
+    "tuning-set-single/tune-c7-browsing-5.report.json": "efcca17bfc9e12da01dffa69d58d9b106ab3bb7e171942806adeb40dc3a28d22",
     "tuning-set-single/tune-c7-compile-1.report.json": "add425a8b7220afd924f8b78e1c67cd6480f779c0ca869140eee2c65c76486d5",
     "tuning-set-single/tune-c7-compile-2.report.json": "c157aa6f9bd0b3992b7c9225da0fbf10c147efe9db5186524fdaa9d025b8334f",
     "tuning-set-single/tune-c7-compile-3.report.json": "1ebc3fabda4bc787927c291affb301b36b089c46f710b95a29500d3047dc4bf6",
@@ -2251,8 +2252,8 @@
     "tuning-set-single/tune-c7-idle-5.report.json": "0eaef6509130092b804c9da751baa42c0d70a01c11eb4162d1f350b59971d0aa",
     "tuning-set-single/tune-c7-indexing-1.report.json": "0be58db6864a16f8acd7ecf677399657b6bd998bd10380267d53976a425d69ee",
     "tuning-set-single/tune-c7-indexing-2.report.json": "0ce47968356b70faaf97f42698601366dd47a3fecea9db4e9ce7170377dbe2b0",
-    "tuning-set-single/tune-c7-indexing-3.report.json": "58904b38b3ba5b864685299a1e11458a1ef8ce93540b6a1d8ef9263673b1b484",
-    "tuning-set-single/tune-c7-indexing-4.report.json": "c76fbaca8b8d6cd28d8e35ecf6c1cc97d7305ab2280d214d15c326a8323855f3",
+    "tuning-set-single/tune-c7-indexing-3.report.json": "f38ca3588a3bbdbc1d556362edd0c3326885daf50781b126856d84e1dc191a68",
+    "tuning-set-single/tune-c7-indexing-4.report.json": "7db65e809e83277e96700a20c0800a05db7e08ee7b942385b99b9d55022a91da",
     "tuning-set-single/tune-c7-indexing-5.report.json": "d5e979508019861e0eb88d0a09a07bb8e51c391526e82f457d5529fa169c26e0",
     "tuning-set-single/tune-c7-mail-1.report.json": "47d8fc40dbe3a2418426a028e3f51390b4cc8e5943e3e692905a2023a51519f3",
     "tuning-set-single/tune-c7-mail-2.report.json": "d95dc857b904b1dd46e60f8b87ffa3662808b2b9d98eb36d7212a9b90226229e",
@@ -2440,7 +2441,19 @@
       "length": {
         "length_us": 60000000
       },
-      "seed": 171387976
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c7-browsing-3: browser"
+            ],
+            "redraw": 0,
+            "seed": 171387976
+          }
+        ]
+      },
+      "seed": 2976462934
     },
     "tuning-set-single/tune-c1-browsing-4.workload.json": {
       "cell": {
@@ -2464,7 +2477,19 @@
       "length": {
         "length_us": 60000000
       },
-      "seed": 1854980009
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c7-browsing-5: browser"
+            ],
+            "redraw": 0,
+            "seed": 1854980009
+          }
+        ]
+      },
+      "seed": 2723978139
     },
     "tuning-set-single/tune-c1-compile-1.workload.json": {
       "cell": {
@@ -2801,16 +2826,30 @@
       "draw": 3,
       "length": {
         "a_us": 2000000,
-        "blocks_us": 7192942,
-        "bound_us": 49401637,
+        "blocks_us": 3964812,
+        "bound_us": 66898789,
         "core_us": 60000000,
         "cpu_us": 39435000,
         "job": "hog",
-        "length_us": 60000000,
-        "others_after_us": 773695,
+        "length_us": 67000000,
+        "one_second_less_bound_us": 66672117,
+        "others_after_us": 21498977,
         "rule": "ends-inside"
       },
-      "seed": 3501645261
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c1-indexing-3: editor",
+              "tune-c7-indexing-3: editor"
+            ],
+            "redraw": 0,
+            "seed": 3501645261
+          }
+        ]
+      },
+      "seed": 3001244984
     },
     "tuning-set-single/tune-c1-indexing-4.workload.json": {
       "cell": {
@@ -2821,16 +2860,29 @@
       "draw": 4,
       "length": {
         "a_us": 2000000,
-        "blocks_us": 4831125,
-        "bound_us": 47106646,
+        "blocks_us": 7977842,
+        "bound_us": 54225073,
         "core_us": 60000000,
         "cpu_us": 39435000,
         "job": "hog",
         "length_us": 60000000,
-        "others_after_us": 840521,
+        "others_after_us": 4812231,
         "rule": "ends-inside"
       },
-      "seed": 3403203686
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c1-indexing-4: editor",
+              "tune-c7-indexing-4: editor"
+            ],
+            "redraw": 0,
+            "seed": 3403203686
+          }
+        ]
+      },
+      "seed": 2041386058
     },
     "tuning-set-single/tune-c1-indexing-5.workload.json": {
       "cell": {
@@ -3666,14 +3718,26 @@
       "draw": 3,
       "length": {
         "a_us": 0,
-        "blocks_us": 161079,
+        "blocks_us": 114300,
         "core_us": 26385000,
         "cpu_us": 26385000,
         "job": "upgrade",
         "length_us": 26385000,
         "rule": "measured"
       },
-      "seed": 171387976
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c7-browsing-3: browser"
+            ],
+            "redraw": 0,
+            "seed": 171387976
+          }
+        ]
+      },
+      "seed": 2976462934
     },
     "tuning-set-single/tune-c7-browsing-4.workload.json": {
       "base": "tune-c1-browsing-4",
@@ -3704,14 +3768,26 @@
       "draw": 5,
       "length": {
         "a_us": 0,
-        "blocks_us": 153419,
+        "blocks_us": 115131,
         "core_us": 26385000,
         "cpu_us": 26385000,
         "job": "upgrade",
         "length_us": 26385000,
         "rule": "measured"
       },
-      "seed": 1854980009
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c7-browsing-5: browser"
+            ],
+            "redraw": 0,
+            "seed": 1854980009
+          }
+        ]
+      },
+      "seed": 2723978139
     },
     "tuning-set-single/tune-c7-compile-1.workload.json": {
       "base": "tune-c1-compile-1",
@@ -4141,14 +4217,27 @@
       "draw": 3,
       "length": {
         "a_us": 0,
-        "blocks_us": 7192942,
+        "blocks_us": 3964812,
         "core_us": 39435000,
         "cpu_us": 39435000,
         "job": "hog",
         "length_us": 39435000,
         "rule": "measured"
       },
-      "seed": 3501645261
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c1-indexing-3: editor",
+              "tune-c7-indexing-3: editor"
+            ],
+            "redraw": 0,
+            "seed": 3501645261
+          }
+        ]
+      },
+      "seed": 3001244984
     },
     "tuning-set-single/tune-c7-indexing-4.workload.json": {
       "base": "tune-c1-indexing-4",
@@ -4160,14 +4249,27 @@
       "draw": 4,
       "length": {
         "a_us": 0,
-        "blocks_us": 4831125,
+        "blocks_us": 7977842,
         "core_us": 39435000,
         "cpu_us": 39435000,
         "job": "hog",
         "length_us": 39435000,
         "rule": "measured"
       },
-      "seed": 3403203686
+      "redraw": {
+        "index": 1,
+        "passed_over": [
+          {
+            "no_keystroke": [
+              "tune-c1-indexing-4: editor",
+              "tune-c7-indexing-4: editor"
+            ],
+            "redraw": 0,
+            "seed": 3403203686
+          }
+        ]
+      },
+      "seed": 2041386058
     },
     "tuning-set-single/tune-c7-indexing-5.workload.json": {
       "base": "tune-c1-indexing-5",

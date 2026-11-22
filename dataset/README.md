@@ -9,7 +9,7 @@ archetypes.yaml        # behavior library (v0.2) — 29 entries, one per program
 sources.yaml           # machine registry of citation sources (subset of docs/references.md)
 meas-releases.yaml     # the release map: every meas-ci campaign the data cites -> the GitHub release(s) holding its raw records, each asset's sha256 (make lint checks it)
 grids.yaml             # the generated layer's grid definition: the sets, their forms, lengths, intervals (with sources), splits, the distractor programs and the ladder's name tables
-tuning-set.yaml        # the driver table tuning set's definition (12.4): five draws per cell (kalibera-ismm13), the keyed seeds, the length rule of each core file whose length a seed moves
+tuning-set.yaml        # the driver table tuning set's definition (12.4): five draws per cell (kalibera-ismm13), the keyed seeds and their keyed redraw where a draw leaves an input-latency term's entity without a keystroke (12.5), the length rule of each core file whose length a seed moves
 variants.yaml          # the RQ0 gate spec's sensitivity variants: each set's transform, its parameters and the files it rebuilds
 schema/
   workload.schema.json # canonical format, machine form — the simulator's loader contract
@@ -32,7 +32,7 @@ build/                 # compiled artifacts — NOT committed; verified via the 
 build.manifest.json    # lockfile: hashes of the last blessed build — its inputs (library, schema, compiler sources, streams), its artifacts and their compile reports — + the static demand per file and per ground-truth segment (utilization, demand_class): offered demand, not the lane's load (Rules of the tree)
 build.variants.manifest.json   # the variants' lockfile: each variant's hash, its base's hash, its transform and its utilization — the second bless's (2026-11-21); the RQ0 gate spec pins the first bless's (2026-10-31), the tree its run read, a pin the experiment lint reads as a note since the spec has been run
 build.<set>.manifest.json   # one per generated set: the same sections, its inputs also the definition, the generator and the C1 timelines, plus `grid` — each file's coordinates and split, its placements and its segments' labels
-build.tuning-set.manifest.json   # the tuning set's: the same sections, its inputs also its definition, its tool, the C1 timelines and the C7 recipes, plus `tuning` — each file's cell, core file, draw, seed and its length's derivation
+build.tuning-set.manifest.json   # the tuning set's: the same sections, its inputs also its definition, its tool, the C1 timelines, the C7 recipes and the scoring spec, plus `tuning` — each file's cell, core file, draw, seed, any redraw with the seeds it passed over, and its length's derivation
 coverage-grid.json     # driver-table cell (mode × background_wanted) × tier coverage grid over all core segments, all 32 cells instanced (CI-enforced); plus one table per generated set, from its manifest's segment labels
 meas/                  # measurement-campaign records; the compile and the lint read none of them:
   names/               #   the Phase 2 and Phase 7 name-verification runs over the pre-rebuild names (names/: run 1; names/run-2/: the dkms run), kept as history; no tool reads them

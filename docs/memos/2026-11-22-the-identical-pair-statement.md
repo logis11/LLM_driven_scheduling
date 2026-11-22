@@ -1,7 +1,7 @@
 # calibrated table의 identical-pair 문장 — field 하나와 lint 규칙 하나, 동의 부탁
 
 > Status: memo · Created 2026-11-22 · Updated 2026-11-22
-> 열림 — 두 분의 동의를 부탁해요. 변경은 `docs/data-contracts.md` §14의 2026-11-22 entry에 proposed로 적었어요. `no-gain-past-the-floor`의 뜻은 아래 정정(2026-11-22)으로 고쳤어요.
+> 닫힘 — 인경민과 박이안 두 분 모두 2026-11-22에 인지오에게 구두로 동의했어요. 아래 정정(2026-11-22)으로 고친 `no-gain-past-the-floor`의 뜻에 대한 동의예요. `docs/data-contracts.md` §14의 2026-11-22 entry는 in force예요.
 > From 인지오 to 인경민, 박이안.
 
 ## TL;DR

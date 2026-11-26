@@ -1,0 +1,13 @@
+{
+ "started": "2026-11-26T19:47:45+0900",
+ "commit": "8bd24bd2881ad0fdf4896448933a496280fb9827",
+ "dirty": false,
+ "simulator": "simulator@841dc81131cb",
+ "daemon": "daemon@62c71f0d2de0",
+ "workers": 4,
+ "heavy_workers": 1,
+ "heavy_mb": 50,
+ "table_sha256": "c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320",
+ "free_kb": 174271840,
+ "free_gb": 178.5
+}

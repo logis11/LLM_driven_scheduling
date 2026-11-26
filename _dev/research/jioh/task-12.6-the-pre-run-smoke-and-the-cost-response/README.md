@@ -17,3 +17,5 @@ Working folder for `_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost
 - `coverage.py` — decision 15: the 12 non-boot default configurations held for the whole file on each of the 19 judging files, 228 runs, guards and waits alone; `coverage/`.
 - `band.py` — every wait at or over a floor by `wait_check.py`'s four readings, with its start and end; checked against `wait_check.waits`.
 - The machine configuration `runs/second-gate-smoke.machine.yaml` (not committed): `simulator@841dc81131cb`, `daemon@62c71f0d2de0`, 4 light workers and 1 heavy, `heavy_mb` 50, its own cache `runs/second-gate-smoke.cache`.
+- `read_smoke.py` — decisions 6–8, 16 and 19: the first part read for guards and cost alone — every run finished, the failed guards marked by whether a run the criterion reads holds them, every wait over 30 s with decision 7's placement, the 15 s to 30 s band on the judging files' runs, the run times, memory and bytes; `smoke-reading.json`, `smoke-reading.md`.
+- `project.py` — decision 20: 10.4's upper projection carried, scaled to the 13,668 runs; `projection.json`.

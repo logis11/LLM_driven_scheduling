@@ -325,7 +325,10 @@ statements:
       The judging files, K, g, N and the random reading are the first gate's. The
       table is the calibrated table, tuned once on a tuning set disjoint from the core
       set and its variants, by a tuning procedure committed before any tuning run
-      (Phase 12 spec, decisions 5, 6 and 10). The computation differs from the first
+      (Phase 12 spec, decisions 5, 6 and 10). After the tuning run, the pick's
+      exclusion was widened from the cell's files to every tuning file, on the tuning
+      record's guard and wait readings, and the table re-read from the committed
+      points by the same tool (statement `deviations`). The computation differs from the first
       run's by three corrections, and on the corrected programs the prior table reads
       4 of 19, a post hoc figure and not a verdict (statement
       `programs-and-corrections`). The second verdict is always reported with the
@@ -388,7 +391,27 @@ statements:
       calibrated table, by a harness changelog entry stating the change, its cause
       and that evidence; the diff check reports it as outside the list. The judging
       files, K, g, N and the random reading never deviate. Every deviation is listed
-      in this statement, which the report prints. Deviations: none.
+      in this statement, which the report prints. Deviations: (1) 2026-11-26, the
+      calibrated table re-read under the widened exclusion (sub-task 12.6,
+      _dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md,
+      decisions 1-5 and 13). The change: the tuning procedure's out-of-pick rule
+      widened from any of the cell's five tuning files to any of the 150 scored
+      tuning files (harness/experiments/calibrated-table-tuning.yaml,
+      pick.out_of_pick.scope and changes.after_freeze), the whole table re-read from
+      the committed points file and waits by the same tool, and frozen again, SHA-256
+      c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320 in place of
+      the first freeze's 2ae0be7d2bfe8248c0184d29a2c34be1b7b639c2727a5da447d35d20f3dbc166;
+      this statement and statement `the-second-asking` gain its sentences. Its cause:
+      random puts every row's default configuration on every judging file
+      (statement `random-reading`), and 10 of the first freeze's 14 distinct default
+      configurations, on 12 rows, failed a guard or held a wait over 30 s on tuning
+      files of another cell, the cells of c1-compile, c7-compile, c1-ml-train,
+      c7-ml-train, c1-transcode and c7-transcode. Its evidence: the guard and wait
+      readings of the tuning run's committed points file and waits
+      (harness/experiments/calibrated-table-tuning/), read before the smoke; no
+      quantity and no judging-file guard read. Harness changelog, 2026-11-26 — the
+      second RQ0 gate spec's deviation, the table re-read under the widened
+      exclusion.
   - id: cost-response
     text: >
       The cost response may remove a reporting line's runs whole, never part of one,

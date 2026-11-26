@@ -64,7 +64,7 @@ Reading order: background-guide → daemon-guide → data-contracts.
 
 - [daemon/daemon-guide.md](daemon/daemon-guide.md) — what the daemon must do, what's decided, what's the builder's to decide
 - [daemon/prior-table-pair-review.md](daemon/prior-table-pair-review.md) — the pre-execution check on the prior driver table: thirty-five written judgements (16 same-mode pairs, 3 C2 row-pairs, 16 C7 pairs) naming the knob, the scored term it moves, and the direction; its findings
-- [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) — the check before the calibrated driver table's freeze: the same thirty-five pairs on the tuned rows — the values that differ, the scored terms they can reach by the executor's rules, the direction against the weights — the judging files' label pairs on the table's bytes, and its findings (12.5)
+- [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) — the check before the calibrated driver table's freeze: the same thirty-five pairs on the tuned rows — the values that differ, the scored terms they can reach by the executor's rules, the direction against the weights — the judging files' label pairs on the table's bytes, and its findings (12.5); a dated section judging again every pair with a row the re-read under the widened exclusion changed, before the second freeze (12.6)
 
 ## Workload (`workload/`)
 
@@ -137,7 +137,7 @@ Point-in-time notes. A memo's text is never rewritten: a later fact is appended 
 | [simulator/interpretation-contract.md](simulator/interpretation-contract.md) | how a canonical workload becomes scheduled tasks | normative |
 | [daemon/daemon-guide.md](daemon/daemon-guide.md) | what the daemon must do; what's the builder's to decide | normative |
 | [daemon/prior-table-pair-review.md](daemon/prior-table-pair-review.md) | pair review of the prior driver table: knob, scored term, direction per pair; findings | record |
-| [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) | pair review of the calibrated driver table before its freeze: the differing values, the terms they reach, direction per pair; the judging files' label pairs; findings | record |
+| [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) | pair review of the calibrated driver table before its freeze, and of the re-read table before its second freeze: the differing values, the terms they reach, direction per pair; the judging files' label pairs; findings | record |
 | [workload/building-plan.md](workload/building-plan.md) | how the dataset is built | normative |
 | [workload/archetype-plan.md](workload/archetype-plan.md) | how one kind of program is specified and grounded, and the library's 29-entry inventory | normative |
 | [workload/measurement-overview.md](workload/measurement-overview.md) | how the measured archetypes' values are obtained, when their repeats stop, and what they claim | draft |

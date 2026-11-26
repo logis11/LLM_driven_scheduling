@@ -771,6 +771,17 @@ def write_committed(record, exp_dir, out_dir) -> Dict[str, str]:
     return hashes
 
 
+def write_reread(record, out_dir) -> Dict[str, str]:
+    """A re-read's record beside the committed copies it was read from (sub-task 12.6, decision 9): `record.json.gz`
+    and `record.md`; the points file, the waits and the hash list stay as the tuning run wrote them. Returns {file:
+    the SHA-256 of its bytes, uncompressed}."""
+    out_dir = pathlib.Path(out_dir)
+    data = (json.dumps(record, indent=1, ensure_ascii=False, default=str) + "\n").encode("utf-8")
+    (out_dir / "record.json.gz").write_bytes(_gzip_bytes(data))
+    (out_dir / "record.md").write_text(render(record), encoding="utf-8")
+    return {"record.json.gz": hashlib.sha256(data).hexdigest(), "record.md": _sha256(out_dir / "record.md")}
+
+
 # ------------------------------------------------------------------ the reading
 
 def floors_of(proc):
@@ -867,6 +878,22 @@ def pick_among(candidates: List[str], q: Dict[str, Q], values: Dict[str, Dict[st
                 quantity={p: q[p] for p in candidates})
 
 
+SCOPES = ("cell", "every-scored-file")
+
+
+def out_of_pick_files(plan_: Plan, cell) -> List[str]:
+    """The files whose guards and waits take a point out of `cell`'s pick (decision 15): the cell's own five, or —
+    under `out_of_pick.scope: every-scored-file`, the exclusion widened after the freeze (sub-task 12.6, decision
+    2) — every file of every scored cell, the cell's own first, the others in the plan's order."""
+    scope = plan_.proc["pick"]["out_of_pick"].get("scope", "cell")
+    if scope not in SCOPES:
+        raise TuningError(f"pick/out_of_pick/scope: {scope!r} is not one of {SCOPES}")
+    own = list(plan_.cells[cell])
+    if scope == "cell":
+        return own
+    return own + [w for c, fs in plan_.cells.items() if c != cell and plan_.scored(c) for w in fs]
+
+
 def read_row(plan_: Plan, cell, points: Dict[str, Dict[str, dict]]) -> dict:
     """One row's pick from its cell's files' points (decisions 6, 7, 11–17)."""
     proc, floors = plan_.proc, floors_of(plan_.proc)
@@ -877,18 +904,22 @@ def read_row(plan_: Plan, cell, points: Dict[str, Dict[str, dict]]) -> dict:
     if not plan_.scored(cell):
         row.update({"scored": False, "moved": False, "point": plan_.boot, "entries": {}, "out": []})
         return row
-    missing = [f"{w}/{p.id}" for w in files for p in plan_.points if p.id not in points.get(w, {})]
+    guarded = out_of_pick_files(plan_, cell)
+    missing = [f"{w}/{p.id}" for w in guarded for p in plan_.points if p.id not in points.get(w, {})]
     if missing:
         raise TuningError(f"{len(missing)} point(s) absent from the points file, the first {missing[0]}")
-    defect = [f"{w}/{pid}: {r}" for w in files for pid, o in points[w].items() for r in o["out"]
+    defect = [f"{w}/{pid}: {r}" for w in guarded for pid, o in points[w].items() for r in o["out"]
               if r.split(":", 1)[0] in proc["pick"]["defect_guards"]]
     if defect:
         raise TuningError("a program defect (decision 17): " + "; ".join(defect[:5]))
-    boot_out = {w: points[w][plan_.boot]["out"] for w in files if points[w][plan_.boot]["out"]}
+    boot_out = {w: points[w][plan_.boot]["out"] for w in guarded if points[w][plan_.boot]["out"]}
     fixed = {w: points[w][plan_.boot]["values"] for w in files}
+    others = [w for w in guarded if w not in files]
     out, q, per_file, values = [], {}, {}, {}
     for p in plan_.points:
         reasons, quants = [], []
+        for w in others:
+            reasons += [f"{w}: {r}" for r in points[w][p.id]["out"]]
         for w in files:
             o = points[w][p.id]
             if o["out"]:

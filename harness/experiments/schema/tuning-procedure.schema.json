@@ -261,6 +261,13 @@
       "longest_wait_us": {
        "type": "integer",
        "minimum": 1
+      },
+      "scope": {
+       "description": "Whose files' guards and waits take a point out of a row's pick: `cell`, the row's own five files (the default, decision 15 as committed), or `every-scored-file`, every file of every scored cell (the exclusion widened after the freeze, sub-task 12.6, decision 2).",
+       "enum": [
+        "cell",
+        "every-scored-file"
+       ]
       }
      }
     },
@@ -399,6 +406,13 @@
      }
     },
     "deviations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/deviation"
+     }
+    },
+    "after_freeze": {
+     "description": "Changes made after the calibrated table's freeze, separate from the deviations (sub-task 12.6, decision 9): a table change a guard failure forces (the Phase 12 spec, decision 11), each with its cause, its evidence \u2014 guard and wait readings, never a score \u2014 and its harness changelog entry.",
      "type": "array",
      "items": {
       "$ref": "#/$defs/deviation"

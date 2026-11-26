@@ -12,6 +12,10 @@
 # Committed 2026-11-22 by 인지오; its two deviations, under `changes`, committed the same day before any tuning run
 # (sub-task 12.5, _dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md, decisions 3–5 and 7); a program
 # defect, the tuning set's keyed redraw, fixed the same day after the launch, under `changes.defects` (decision 2).
+# After the table's freeze (a1faefc6), the out-of-pick rule widened from the cell's files to every scored tuning file,
+# a table change a guard failure forces (the Phase 12 spec, decision 11; sub-task 12.6,
+# _dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md, decisions 1–5 and 9), under
+# `changes.after_freeze`; the table re-read from the committed copies by the same tool.
 
 tuning: calibrated-table-tuning
 
@@ -153,10 +157,13 @@ pick:
   # tuning set and naming the failure.
   # Decision 15: a point whose run fails a guard of the pinned guard spec, or holds a wait over 30 s by any of the
   # four readings of simulator/tools/wait_check.py, on any of the cell's five files is out of the pick for that
-  # row, listed with the file and what it failed.
+  # row, listed with the file and what it failed. `scope`, after the freeze (`changes.after_freeze`): such a run on
+  # any of the 150 scored tuning files takes the point out of every row's pick. The objective's rule for a term whose
+  # value under fixed is 0 stays per cell; the 10 idle files ran the boot default alone and carry no evidence.
   out_of_pick:
     guards: true
     longest_wait_us: 30000000
+    scope: every-scored-file
   # Decision 17: the boot default is treated as any other point. Where its run fails a guard, its term values still
   # serve as the reference the quantity divides by, it is out of the pick, and the row moves to the best surviving
   # point; the record names the file and the failure. A failure of these guards on any run is a program defect
@@ -277,6 +284,35 @@ changes:
         experiments/rq0-config-search/runs.sha256.csv and experiments/rq0-gate/runs.sha256.csv; the `record` note
         above. No point's quantity read.
       changelog: "harness/CHANGELOG.md, 2026-11-22 — the tuning procedure's two deviations before the tuning run"
+  # A table change a guard failure forces, made after the freeze on the guard evidence alone (the Phase 12 spec,
+  # decision 11; sub-task 12.6, decisions 1–9): separate from the deviations, which precede the freeze.
+  after_freeze:
+    - date: "2026-11-26"
+      what: >-
+        The out-of-pick rule (decision 15) widened from any of the cell's five files to any of the 150 scored tuning
+        files (`pick.out_of_pick.scope: every-scored-file`): a point whose run fails a guard of the pinned guard spec,
+        or holds a wait over 30 s by any of the four readings of simulator/tools/wait_check.py, on any scored tuning
+        file is out of every row's pick. The objective, the floor, the ties, the fewest-values-moved rule and the
+        entries' rules are unchanged; the whole table, all 32 rows, their defaults and their entries, is re-read from
+        the committed copies by the same tool (tools/tune.py --read-only --points-dir experiments/calibrated-table-tuning
+        --write-table) and frozen again. The first freeze's bytes, SHA-256
+        2ae0be7d2bfe8248c0184d29a2c34be1b7b639c2727a5da447d35d20f3dbc166, stay in git at a1faefc6, and the tool
+        reproduces them from this file as it stood there. 754 of the 820 points survive: 474 of MLFQ's 534, all 48 of
+        EDF's, all 232 of LOTTERY's, none of FIFO's 6 (sub-task 12.6, decisions 2, 3 and 9).
+      cause: >-
+        The random condition draws one of the 32 rows at every telemetry set change (the second RQ0 gate spec,
+        statement random-reading), so the gate run puts every row's default configuration on every judging file, and
+        a wait over 30 s on a run the criterion reads makes the verdict invalid (statements sensitivity-lines and
+        invalid-verdict). 10 of the 14 distinct default configurations of the frozen table, on 12 of its 32 rows,
+        fail a guard or hold a wait over 30 s on tuning files of a cell other than their own: the cells of
+        c1-compile, c7-compile, c1-ml-train, c7-ml-train, c1-transcode and c7-transcode, all judging files.
+      evidence: >-
+        The tuning run's committed points file and waits (experiments/calibrated-table-tuning/points.csv.gz, SHA-256
+        1c9a6990ad1d8dbabd7a38aad07515523674547c6b70bc8c1f4469532ccbd3bb, and waits.csv.gz, SHA-256
+        cad344d2cc8732f06d8bd8ffa2ad5d00e6a8a6e823b8427bddc581f0008209db, over their uncompressed bytes): their
+        guard and wait readings, the points file's `out` column, read on 2026-11-26 before the smoke. No quantity
+        read, no judging file's guard read; the rule fixed before any of its results was computed.
+      changelog: "harness/CHANGELOG.md, 2026-11-26 — the calibrated table re-read under the widened exclusion and frozen again"
 
 statements:
   - id: limits

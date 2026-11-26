@@ -18,7 +18,9 @@ running nothing. `--out-dir` also writes there the committed copies beside the p
 and `runs.sha256.csv`; `--write-table` writes the table at the procedure's table path. `--read-only --points-dir
 DIR` re-reads the table from the points file and the waits in DIR — the committed copies, gzipped, or a runs
 directory — writes nothing, and holds the bytes against the table at `--table` (the procedure's table path by
-default): exit 1 unless they are the same. Each run's trace, records and aggregates are deleted as it finishes and
+default): exit 1 unless they are the same. With `--write-table` it writes the re-read table there instead — a table
+change made after the freeze (sub-task 12.6, decision 9) — and with `--out-dir` the re-read's record beside it,
+`record.json.gz` and `record.md`, the points file and the waits left as they are. Each run's trace, records and aggregates are deleted as it finishes and
 its outcome kept in its run directory (`outcome.json`); a call met again reads a finished run's outcome in place of
 running it. One line per finished run goes to stderr unless `--quiet`. Exit 1 when the procedure is refused, a run
 failed or the reading stopped; otherwise 0."""
@@ -33,7 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from harness.runner import RunError, load_machine  # noqa: E402
 from harness.tuning import (TuningError, load_procedure, plan, read, render, render_smoke, smoke,  # noqa: E402
-                            tune, write_committed, write_record)
+                            tune, write_committed, write_record, write_reread)
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 
@@ -67,6 +69,10 @@ def main():
     if args.points_dir and not args.read_only:
         print("error: --points-dir is read with --read-only alone", file=sys.stderr)
         return 1
+    if args.out_dir and args.points_dir and not args.write_table:
+        print("error: --out-dir with --points-dir writes the re-read's record beside its table, with --write-table",
+              file=sys.stderr)
+        return 1
     try:
         proc = load_procedure(args.procedure)
         if args.lint:
@@ -78,6 +84,14 @@ def main():
             record, table = read(args.procedure, args.points_dir, root)
             against = pathlib.Path(args.table) if args.table else root / proc["table"]["path"]
             sha = hashlib.sha256(table).hexdigest()
+            if args.write_table:
+                against.write_bytes(table)
+                print(f"the re-read table from {args.points_dir}, SHA-256 {sha}: written at {against}")
+                if args.out_dir:
+                    for name, digest in write_reread(record, args.out_dir).items():
+                        print(f"{pathlib.Path(args.out_dir) / name}: SHA-256 {digest}"
+                              f"{' over the uncompressed bytes' if name.endswith('.gz') else ''}")
+                return 0
             if not against.is_file():
                 print(f"the re-read table, SHA-256 {sha}; no table at {against}", file=sys.stderr)
                 return 1

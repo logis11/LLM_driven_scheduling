@@ -1,5 +1,5 @@
 # The calibrated driver table — the tuning tool's output, byte for byte (harness/tools/tune.py; the
-# tuning procedure calibrated-table-tuning, SHA-256 e98d3c5ac7bf6ddf437e305285a1e4abf345dec9e6bf76a61ee9f21cd36445eb; its points file, SHA-256
+# tuning procedure calibrated-table-tuning, SHA-256 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236; its points file, SHA-256
 # 1c9a6990ad1d8dbabd7a38aad07515523674547c6b70bc8c1f4469532ccbd3bb). Contract: docs/data-contracts.md §10. Nothing here is edited by hand.
 role: calibrated
 rows:
@@ -29,6 +29,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: browsing
   background_wanted: false
   batch_bandwidth_cap: 0.05
@@ -60,6 +89,19 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.05 (tune-c1-compile-1: wait_check:
+        build.j55.cc1 waited 1309428203 µs (preempt_done); tune-c1-compile-2: wait_check: build.j162.cc1 waited 1153851748
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j76.cc1 waited 1655115750 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j10.cc1 waited 1328669613 µs (preempt_done); tune-c1-compile-5: wait_check: build.j73.as waited
+        1266979945 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1388.as waited 96563328 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1327.cc1 waited 157851835 µs (preempt_done); tune-c7-compile-4: wait_check: build.j1357.cc1 waited
+        113907326 µs (preempt_done); tune-c7-compile-5: wait_check: build.j1399.cc1 waited 110013516 µs (preempt_open); tune-c1-transcode-1:
+        wait_check: video-editor waited 181923388 µs (preempt_done); tune-c1-transcode-2: wait_check: video-editor waited
+        197718506 µs (preempt_done); tune-c1-transcode-3: wait_check: video-editor waited 197743441 µs (preempt_done); tune-c1-transcode-4:
+        wait_check: video-editor waited 133424606 µs (preempt_done); tune-c1-transcode-5: wait_check: video-editor waited
+        173666455 µs (preempt_done); tune-c7-transcode-2: wait_check: video-editor waited 63473930 µs (preempt_done); tune-c7-transcode-3:
+        wait_check: video-editor waited 92543444 µs (preempt_done); tune-c7-transcode-4: wait_check: video-editor waited 112950862
+        µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited 173666455 µs (preempt_done)).'
 - mode: office
   background_wanted: true
   batch_bandwidth_cap: null
@@ -86,6 +128,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: office
   background_wanted: false
   batch_bandwidth_cap: 0.05
@@ -115,6 +186,19 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.05 (tune-c1-compile-1: wait_check:
+        build.j55.cc1 waited 1309428203 µs (preempt_done); tune-c1-compile-2: wait_check: build.j162.cc1 waited 1153851748
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j76.cc1 waited 1655115750 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j10.cc1 waited 1328669613 µs (preempt_done); tune-c1-compile-5: wait_check: build.j73.as waited
+        1266979945 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1388.as waited 96563328 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1327.cc1 waited 157851835 µs (preempt_done); tune-c7-compile-4: wait_check: build.j1357.cc1 waited
+        113907326 µs (preempt_done); tune-c7-compile-5: wait_check: build.j1399.cc1 waited 110013516 µs (preempt_open); tune-c1-transcode-1:
+        wait_check: video-editor waited 181923388 µs (preempt_done); tune-c1-transcode-2: wait_check: video-editor waited
+        197718506 µs (preempt_done); tune-c1-transcode-3: wait_check: video-editor waited 197743441 µs (preempt_done); tune-c1-transcode-4:
+        wait_check: video-editor waited 133424606 µs (preempt_done); tune-c1-transcode-5: wait_check: video-editor waited
+        173666455 µs (preempt_done); tune-c7-transcode-2: wait_check: video-editor waited 63473930 µs (preempt_done); tune-c7-transcode-3:
+        wait_check: video-editor waited 92543444 µs (preempt_done); tune-c7-transcode-4: wait_check: video-editor waited 112950862
+        µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited 173666455 µs (preempt_done)).'
 - mode: mail
   background_wanted: true
   batch_bandwidth_cap: null
@@ -141,40 +225,211 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: mail
   background_wanted: false
-  batch_bandwidth_cap: 0.725
-  default: FIFO
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-c0.725, mean quantity 0.317514 over the boot
-    default; the best point fifo-c0.725 at 0.317514, 2 point(s) tied with it to the floor.'
+  batch_bandwidth_cap: null
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.9-cnone, mean quantity 0.066327
+    over the boot default; the best point lottery-s100000-w0.9-cnone at 0.066327, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 200000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 50000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s50000-b200000-q3-x2-cnone,
+        mean quantity 0.065282; the best mlfq-s50000-b200000-q3-x2-cnone at 0.065282, 1 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.046955; the best edf-s100000-cnone at 0.046955, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.9
+        timeslice_us: 100000
+      basis: tuned
+      justification: The row's picked point, lottery-s100000-w0.9-cnone.
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
+- mode: dev
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
   entries:
     MLFQ:
       params:
         boost_interval_us: 100000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 100000
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
+- mode: dev
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.01-cnone, mean quantity 0.465817
+    over the boot default; the best point lottery-s100000-w0.01-cnone at 0.465817, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 50000
       basis: tuned
-      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b100000-q3-x2-c0.725,
-        mean quantity 0.083331; the best mlfq-s100000-b100000-q3-x2-c0.725 at 0.083331, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s50000-b10000000-q3-x2-cnone,
+        mean quantity 0.379169; the best mlfq-s50000-b10000000-q3-x2-cnone at 0.379169, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.725, mean quantity
-        -0.219197; the best edf-s100000-c0.725 at -0.219197, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.393880; the best edf-s100000-cnone at 0.393880, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
         batch_share: 0.01
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.01-c0.725,
-        mean quantity -0.128148; the best lottery-s100000-w0.01-c0.725 at -0.128148, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s100000-w0.01-cnone.
     FIFO:
       params: {}
-      basis: tuned
-      justification: The row's picked point, fifo-c0.725.
-- mode: dev
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
+- mode: photo
   background_wanted: true
   batch_bandwidth_cap: null
   default: MLFQ
@@ -200,94 +455,95 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
-- mode: dev
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
+- mode: photo
   background_wanted: false
-  batch_bandwidth_cap: 0.95
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s10000-b10000-q3-x2-c0.95, mean quantity 0.713074
-    over the boot default; the best point mlfq-s10000-b10000-q3-x2-c0.95 at 0.713074, 1 point(s) tied with it to the floor.'
+  batch_bandwidth_cap: null
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s50000-w0.9-cnone, mean quantity 0.369030
+    over the boot default; the best point lottery-s50000-w0.9-cnone at 0.369030, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 10000000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 10000
+        timeslice_us: 100000
       basis: tuned
-      justification: The row's picked point, mlfq-s10000-b10000-q3-x2-c0.95.
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s100000-b10000000-q3-x2-cnone,
+        mean quantity 0.368546; the best mlfq-s100000-b10000000-q3-x2-cnone at 0.368546, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
-        0.367976; the best edf-s100000-c0.95 at 0.367976, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.295897; the best edf-s100000-cnone at 0.295897, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
-        batch_share: 0.2325
-        timeslice_us: 100000
-      basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
-        mean quantity 0.378225; the best lottery-s100000-w0.2325-c0.95 at 0.378225, 1 point(s) tied with it to the floor.'
-    FIFO:
-      params: {}
-      basis: schema-default
-- mode: photo
-  background_wanted: true
-  batch_bandwidth_cap: null
-  default: MLFQ
-  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
-    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
-  entries:
-    MLFQ:
-      params:
-        boost_interval_us: 100000
-        num_queues: 3
-        timeslice_growth: 2
-        timeslice_us: 10000
-      basis: schema-default
-    EDF:
-      params:
-        residual_timeslice_us: 10000
-      basis: schema-default
-    LOTTERY:
-      params:
-        batch_share: 0.15
-        timeslice_us: 10000
-      basis: schema-default
-    FIFO:
-      params: {}
-      basis: schema-default
-- mode: photo
-  background_wanted: false
-  batch_bandwidth_cap: 0.95
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s50000-b50000-q3-x2-c0.95, mean quantity 0.370677
-    over the boot default; the best point mlfq-s50000-b50000-q3-x2-c0.95 at 0.370677, 1 point(s) tied with it to the floor.'
-  entries:
-    MLFQ:
-      params:
-        boost_interval_us: 50000
-        num_queues: 3
-        timeslice_growth: 2
+        batch_share: 0.9
         timeslice_us: 50000
       basis: tuned
-      justification: The row's picked point, mlfq-s50000-b50000-q3-x2-c0.95.
-    EDF:
-      params:
-        residual_timeslice_us: 100000
-      basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
-        0.113860; the best edf-s100000-c0.95 at 0.113860, 1 point(s) tied with it to the floor.'
-    LOTTERY:
-      params:
-        batch_share: 0.455
-        timeslice_us: 100000
-      basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.455-c0.95,
-        mean quantity 0.141541; the best lottery-s100000-w0.455-c0.95 at 0.141541, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s50000-w0.9-cnone.
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: meeting
   background_wanted: true
   batch_bandwidth_cap: null
@@ -314,6 +570,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: meeting
   background_wanted: false
   batch_bandwidth_cap: null
@@ -328,7 +613,7 @@ rows:
         timeslice_growth: 2
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
         mean quantity 0.301058; the best mlfq-s100000-b1000000-q3-x2-cnone at 0.301058, 1 point(s) tied with it to the floor.'
     EDF:
       params:
@@ -345,6 +630,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: gaming
   background_wanted: true
   batch_bandwidth_cap: null
@@ -371,6 +685,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: gaming
   background_wanted: false
   batch_bandwidth_cap: null
@@ -385,7 +728,7 @@ rows:
         timeslice_growth: 2
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
         mean quantity 0.411295; the best mlfq-s100000-b1000000-q3-x2-cnone at 0.411295, 1 point(s) tied with it to the floor.'
     EDF:
       params:
@@ -402,6 +745,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: media
   background_wanted: true
   batch_bandwidth_cap: null
@@ -431,6 +803,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: media
   background_wanted: false
   batch_bandwidth_cap: null
@@ -462,14 +863,42 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
-      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c7-media-1: music miss_rate
-        worsened by 0.819209 over a fixed value of 0; tune-c7-media-1: video miss_rate worsened by 0.859494 over a fixed value
-        of 0; tune-c7-media-2: music miss_rate worsened by 0.832707 over a fixed value of 0; tune-c7-media-2: video miss_rate
-        worsened by 0.862200 over a fixed value of 0; tune-c7-media-3: music miss_rate worsened by 0.865275 over a fixed value
-        of 0; tune-c7-media-3: video miss_rate worsened by 0.889172 over a fixed value of 0; tune-c7-media-4: music miss_rate
-        worsened by 0.814532 over a fixed value of 0; tune-c7-media-4: video miss_rate worsened by 0.850900 over a fixed value
-        of 0; tune-c7-media-5: music miss_rate worsened by 0.793774 over a fixed value of 0; tune-c7-media-5: video miss_rate
-        worsened by 0.820915 over a fixed value of 0).'
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done);
+        tune-c7-media-1: music miss_rate worsened by 0.819209 over a fixed value of 0; tune-c7-media-1: video miss_rate worsened
+        by 0.859494 over a fixed value of 0; tune-c7-media-2: music miss_rate worsened by 0.832707 over a fixed value of 0;
+        tune-c7-media-2: video miss_rate worsened by 0.862200 over a fixed value of 0; tune-c7-media-3: music miss_rate worsened
+        by 0.865275 over a fixed value of 0; tune-c7-media-3: video miss_rate worsened by 0.889172 over a fixed value of 0;
+        tune-c7-media-4: music miss_rate worsened by 0.814532 over a fixed value of 0; tune-c7-media-4: video miss_rate worsened
+        by 0.850900 over a fixed value of 0; tune-c7-media-5: music miss_rate worsened by 0.793774 over a fixed value of 0;
+        tune-c7-media-5: video miss_rate worsened by 0.820915 over a fixed value of 0).'
 - mode: video-edit
   background_wanted: true
   batch_bandwidth_cap: null
@@ -496,53 +925,113 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: video-edit
   background_wanted: false
-  batch_bandwidth_cap: 0.95
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s10000-b10000-q3-x2-c0.95, mean quantity 0.728976
-    over the boot default; the best point mlfq-s10000-b10000-q3-x2-c0.95 at 0.728976, 1 point(s) tied with it to the floor.'
+  batch_bandwidth_cap: null
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.9-cnone, mean quantity 0.640118
+    over the boot default; the best point lottery-s100000-w0.9-cnone at 0.640118, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 10000000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 10000
+        timeslice_us: 50000
       basis: tuned
-      justification: The row's picked point, mlfq-s10000-b10000-q3-x2-c0.95.
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s50000-b10000000-q3-x2-cnone,
+        mean quantity 0.493877; the best mlfq-s50000-b10000000-q3-x2-cnone at 0.493877, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
-        0.374703; the best edf-s100000-c0.95 at 0.374703, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.493258; the best edf-s100000-cnone at 0.493258, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
-        batch_share: 0.2325
+        batch_share: 0.9
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
-        mean quantity 0.395554; the best lottery-s100000-w0.2325-c0.95 at 0.395554, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s100000-w0.9-cnone.
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: compile
   background_wanted: true
   batch_bandwidth_cap: null
-  default: FIFO
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-cnone, mean quantity 0.408273 over the boot default;
-    the best point fifo-cnone at 0.408273, 1 point(s) tied with it to the floor.'
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.9-cnone, mean quantity 0.407951
+    over the boot default; the best point lottery-s100000-w0.9-cnone at 0.407951, 1 point(s) tied with it to the floor. The
+    attribute showed no effect on this mode on the tuning set: the same tuned point — both rows moved, to the same configuration.'
+  identical_pair: the-same-tuned-point
   entries:
     MLFQ:
       params:
-        boost_interval_us: 100000
+        boost_interval_us: 200000
         num_queues: 3
         timeslice_growth: 2
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b100000-q3-x2-cnone,
-        mean quantity 0.408170; the best mlfq-s100000-b100000-q3-x2-cnone at 0.408170, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s100000-b200000-q3-x2-cnone,
+        mean quantity 0.400677; the best mlfq-s100000-b200000-q3-x2-cnone at 0.400677, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
@@ -554,27 +1043,57 @@ rows:
         batch_share: 0.9
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.9-cnone,
-        mean quantity 0.407951; the best lottery-s100000-w0.9-cnone at 0.407951, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s100000-w0.9-cnone.
     FIFO:
       params: {}
-      basis: tuned
-      justification: The row's picked point, fifo-cnone.
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: compile
   background_wanted: false
   batch_bandwidth_cap: null
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-cnone, mean quantity 0.983209
-    over the boot default; the best point mlfq-s20000-b20000-q3-x2-cnone at 0.983209, 3 point(s) tied with it to the floor.'
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.9-cnone, mean quantity 0.972067
+    over the boot default; the best point lottery-s100000-w0.9-cnone at 0.972067, 1 point(s) tied with it to the floor. The
+    attribute showed no effect on this mode on the tuning set: the same tuned point — both rows moved, to the same configuration.'
+  identical_pair: the-same-tuned-point
   entries:
     MLFQ:
       params:
-        boost_interval_us: 20000
+        boost_interval_us: 10000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 20000
+        timeslice_us: 5000
       basis: tuned
-      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-cnone.
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s5000-b10000-q3-x2-cnone,
+        mean quantity 0.925221; the best mlfq-s5000-b10000-q3-x2-cnone at 0.925221, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
@@ -586,154 +1105,246 @@ rows:
         batch_share: 0.9
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.9-cnone,
-        mean quantity 0.972067; the best lottery-s100000-w0.9-cnone at 0.972067, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s100000-w0.9-cnone.
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: ml-train
   background_wanted: true
-  batch_bandwidth_cap: 0.725
+  batch_bandwidth_cap: 0.275
   default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.725, mean quantity 0.619187
-    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.725 at 0.619187, 1 point(s) tied with it to the floor.'
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s100000-b5000000-q3-x2-c0.275, mean quantity
+    0.439623 over the boot default; the best point mlfq-s100000-b5000000-q3-x2-c0.275 at 0.439623, 1 point(s) tied with it
+    to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 5000000
         num_queues: 3
         timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: The row's picked point, mlfq-s100000-b5000000-q3-x2-c0.275.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.275, mean quantity
+        0.421427; the best edf-s100000-c0.275 at 0.421427, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.275
         timeslice_us: 20000
       basis: tuned
-      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.725.
+      justification: 'The picked point among LOTTERY''s 32 surviving points at the row''s cap: lottery-s20000-w0.275-c0.275,
+        mean quantity 0.426302; the best lottery-s20000-w0.275-c0.275 at 0.426302, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.275 (tune-c1-compile-1: wait_check:
+        build.j316.cc1 waited 1622572658 µs (preempt_done); tune-c1-compile-2: wait_check: build.j185.cc1 waited 1826511042
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j51.cc1 waited 1663546266 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j138.cc1 waited 1729754688 µs (preempt_done); tune-c1-compile-5: wait_check: build.j48.cc1 waited
+        1769995072 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1359.cc1 waited 124649537 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1333.cc1 waited 157746463 µs (preempt_done); tune-c7-compile-5: wait_check: build.j1391.as waited
+        107713425 µs (preempt_open); tune-c1-transcode-1: wait_check: video-editor waited 105719827 µs (preempt_done); tune-c1-transcode-3:
+        wait_check: video-editor waited 197743441 µs (preempt_done); tune-c1-transcode-4: wait_check: video-editor waited
+        133424606 µs (preempt_done); tune-c1-transcode-5: wait_check: video-editor waited 103822278 µs (preempt_done); tune-c7-transcode-1:
+        wait_check: video-editor waited 105719827 µs (preempt_done); tune-c7-transcode-3: wait_check: video-editor waited
+        86987733 µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited 173666455 µs (preempt_done)).'
+- mode: ml-train
+  background_wanted: false
+  batch_bandwidth_cap: 0.725
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s100000-b5000000-q3-x2-c0.725, mean quantity
+    0.764829 over the boot default; the best point mlfq-s100000-b5000000-q3-x2-c0.725 at 0.764829, 1 point(s) tied with it
+    to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 5000000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: The row's picked point, mlfq-s100000-b5000000-q3-x2-c0.725.
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
       justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.725, mean quantity
-        0.423255; the best edf-s100000-c0.725 at 0.423255, 1 point(s) tied with it to the floor.'
+        0.741528; the best edf-s100000-c0.725 at 0.741528, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
-        batch_share: 0.2325
-        timeslice_us: 10000
+        batch_share: 0.15
+        timeslice_us: 50000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s10000-w0.2325-c0.725,
-        mean quantity 0.426559; the best lottery-s10000-w0.2325-c0.725 at 0.426559, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s50000-w0.15-c0.725,
+        mean quantity 0.750264; the best lottery-s50000-w0.15-c0.725 at 0.750264, 1 point(s) tied with it to the floor.'
     FIFO:
       params: {}
       basis: schema-default
-      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.725 (tune-c1-ml-train-3: wait_check:
-        editor waited 84372227 µs (preempt_done); tune-c1-ml-train-5: wait_check: editor waited 322985632 µs (preempt_done)).'
-- mode: ml-train
-  background_wanted: false
-  batch_bandwidth_cap: 0.05
-  default: FIFO
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-c0.05, mean quantity 0.938876 over the boot default;
-    the best point fifo-c0.05 at 0.938876, 2 point(s) tied with it to the floor.'
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.725 (tune-c1-compile-1: wait_check:
+        build.j93.cc1 waited 1766412002 µs (preempt_done); tune-c1-compile-2: wait_check: build.j72.cc1 waited 1884150381
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j20.cc1 waited 1675099525 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j45.cc1 waited 1774086503 µs (preempt_done); tune-c1-compile-5: wait_check: build.j99.cc1 waited
+        1738226304 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1365.cc1 waited 121739948 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1365.as waited 116220713 µs (preempt_done); tune-c7-compile-3: wait_check: build.j1446.as waited
+        57205324 µs (preempt_open); tune-c7-compile-4: wait_check: build.j1361.cc1 waited 110872004 µs (preempt_done); tune-c7-compile-5:
+        wait_check: build.j1407.cc1 waited 102829815 µs (preempt_open); tune-c1-ml-train-3: wait_check: editor waited 84372227
+        µs (preempt_done); tune-c1-ml-train-5: wait_check: editor waited 322985632 µs (preempt_done); tune-c1-transcode-1:
+        wait_check: video-editor waited 34945673 µs (preempt_done); tune-c1-transcode-2: wait_check: video-editor waited 197718506
+        µs (preempt_done); tune-c1-transcode-3: wait_check: video-editor waited 197743441 µs (preempt_done); tune-c1-transcode-5:
+        wait_check: video-editor waited 173666455 µs (preempt_done); tune-c7-transcode-1: wait_check: video-editor waited
+        105719827 µs (preempt_done); tune-c7-transcode-4: wait_check: video-editor waited 208322166 µs (preempt_done)).'
+- mode: render
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s50000-w0.6775-cnone, mean quantity 0.055173
+    over the boot default; the best point lottery-s50000-w0.6775-cnone at 0.055173, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 10000000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 10000
+        timeslice_us: 50000
       basis: tuned
-      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s10000-b10000-q3-x2-c0.05,
-        mean quantity 0.938872; the best mlfq-s10000-b10000-q3-x2-c0.05 at 0.938872, 3 point(s) tied with it to the floor.'
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s50000-b10000000-q3-x2-cnone,
+        mean quantity 0.052483; the best mlfq-s50000-b10000000-q3-x2-cnone at 0.052483, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.05, mean quantity
-        0.745029; the best edf-s100000-c0.05 at 0.745029, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.054074; the best edf-s100000-cnone at 0.054074, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
-        batch_share: 0.01
+        batch_share: 0.6775
         timeslice_us: 50000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s50000-w0.01-c0.05,
-        mean quantity 0.757219; the best lottery-s50000-w0.01-c0.05 at 0.757219, 2 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s50000-w0.6775-cnone.
     FIFO:
       params: {}
-      basis: tuned
-      justification: The row's picked point, fifo-c0.05.
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: render
-  background_wanted: true
+  background_wanted: false
   batch_bandwidth_cap: 0.95
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.95, mean quantity 0.055240
-    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.95 at 0.055240, 1 point(s) tied with it to the floor.'
+  default: LOTTERY
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point lottery-s100000-w0.9-c0.95, mean quantity 0.516861
+    over the boot default; the best point lottery-s100000-w0.9-c0.95 at 0.516861, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 10000000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 20000
+        timeslice_us: 100000
       basis: tuned
-      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.95.
+      justification: 'The picked point among MLFQ''s 79 surviving points at the row''s cap: mlfq-s100000-b10000000-q3-x2-c0.95,
+        mean quantity 0.428061; the best mlfq-s100000-b10000000-q3-x2-c0.95 at 0.428061, 1 point(s) tied with it to the floor.'
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
       justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
-        0.054075; the best edf-s100000-c0.95 at 0.054075, 1 point(s) tied with it to the floor.'
+        0.141742; the best edf-s100000-c0.95 at 0.141742, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
-        batch_share: 0.2325
+        batch_share: 0.9
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
-        mean quantity 0.054871; the best lottery-s100000-w0.2325-c0.95 at 0.054871, 1 point(s) tied with it to the floor.'
+      justification: The row's picked point, lottery-s100000-w0.9-c0.95.
     FIFO:
       params: {}
       basis: schema-default
-- mode: render
-  background_wanted: false
-  batch_bandwidth_cap: 0.275
-  default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-c0.275, mean quantity 0.767321
-    over the boot default; the best point mlfq-s20000-b20000-q3-x2-c0.275 at 0.767321, 2 point(s) tied with it to the floor.'
-  entries:
-    MLFQ:
-      params:
-        boost_interval_us: 20000
-        num_queues: 3
-        timeslice_growth: 2
-        timeslice_us: 20000
-      basis: tuned
-      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-c0.275.
-    EDF:
-      params:
-        residual_timeslice_us: 500
-      basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s500-c0.275, mean quantity -0.216066;
-        the best edf-s500-c0.275 at -0.216066, 1 point(s) tied with it to the floor.'
-    LOTTERY:
-      params:
-        batch_share: 0.2325
-        timeslice_us: 5000
-      basis: tuned
-      justification: 'The picked point among LOTTERY''s 32 surviving points at the row''s cap: lottery-s5000-w0.2325-c0.275,
-        mean quantity -0.179052; the best lottery-s5000-w0.2325-c0.275 at -0.179052, 1 point(s) tied with it to the floor.'
-    FIFO:
-      params: {}
-      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.95 (tune-c1-compile-1: wait_check:
+        build.j5.cc1 waited 1807436920 µs (preempt_done); tune-c1-compile-2: wait_check: build.j139.cc1 waited 1853980951
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j28.cc1 waited 1671698152 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j51.cc1 waited 1776366092 µs (preempt_done); tune-c1-compile-5: wait_check: build.j115.cc1 waited
+        1723554414 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1358.cc1 waited 125431033 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1396.as waited 122616866 µs (preempt_done); tune-c7-compile-3: wait_check: editor waited 53937774
+        µs (preempt_open); tune-c7-compile-4: wait_check: build.j1384.cc1 waited 93234168 µs (preempt_done); tune-c7-compile-5:
+        wait_check: build.j1414.cc1 waited 96926716 µs (preempt_open); tune-c1-ml-train-5: wait_check: editor waited 322985632
+        µs (preempt_done); tune-c1-transcode-1: wait_check: video-editor waited 105719827 µs (preempt_done); tune-c1-transcode-2:
+        wait_check: video-editor waited 156387204 µs (preempt_done); tune-c7-transcode-1: wait_check: video-editor waited
+        95577858 µs (preempt_done); tune-c7-transcode-2: wait_check: video-editor waited 197718506 µs (preempt_done); tune-c7-transcode-4:
+        wait_check: video-editor waited 133424606 µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited
+        173666455 µs (preempt_done)).'
 - mode: transcode
   background_wanted: true
   batch_bandwidth_cap: 0.275
   default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-c0.275, mean quantity 0.551832
-    over the boot default; the best point mlfq-s20000-b20000-q3-x2-c0.275 at 0.551832, 1 point(s) tied with it to the floor.'
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s50000-b200000-q3-x2-c0.275, mean quantity 0.470469
+    over the boot default; the best point mlfq-s50000-b200000-q3-x2-c0.275 at 0.470469, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 20000
+        boost_interval_us: 200000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 20000
+        timeslice_us: 50000
       basis: tuned
-      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-c0.275.
+      justification: The row's picked point, mlfq-s50000-b200000-q3-x2-c0.275.
     EDF:
       params:
         residual_timeslice_us: 100000
@@ -750,45 +1361,59 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
-      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.275 (tune-c1-transcode-1: wait_check:
-        video-editor waited 105719827 µs (preempt_done); tune-c1-transcode-3: wait_check: video-editor waited 197743441 µs
-        (preempt_done); tune-c1-transcode-4: wait_check: video-editor waited 133424606 µs (preempt_done); tune-c1-transcode-5:
-        wait_check: video-editor waited 103822278 µs (preempt_done)).'
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.275 (tune-c1-compile-1: wait_check:
+        build.j316.cc1 waited 1622572658 µs (preempt_done); tune-c1-compile-2: wait_check: build.j185.cc1 waited 1826511042
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j51.cc1 waited 1663546266 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j138.cc1 waited 1729754688 µs (preempt_done); tune-c1-compile-5: wait_check: build.j48.cc1 waited
+        1769995072 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1359.cc1 waited 124649537 µs (preempt_open); tune-c7-compile-2:
+        wait_check: build.j1333.cc1 waited 157746463 µs (preempt_done); tune-c7-compile-5: wait_check: build.j1391.as waited
+        107713425 µs (preempt_open); tune-c7-transcode-1: wait_check: video-editor waited 105719827 µs (preempt_done); tune-c7-transcode-3:
+        wait_check: video-editor waited 86987733 µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited 173666455
+        µs (preempt_done); tune-c1-transcode-1: wait_check: video-editor waited 105719827 µs (preempt_done); tune-c1-transcode-3:
+        wait_check: video-editor waited 197743441 µs (preempt_done); tune-c1-transcode-4: wait_check: video-editor waited
+        133424606 µs (preempt_done); tune-c1-transcode-5: wait_check: video-editor waited 103822278 µs (preempt_done)).'
 - mode: transcode
   background_wanted: false
-  batch_bandwidth_cap: 0.05
+  batch_bandwidth_cap: 0.5
   default: MLFQ
-  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.05, mean quantity 0.985220
-    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.05 at 0.985220, 1 point(s) tied with it to the floor.'
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s50000-b200000-q3-x2-c0.5, mean quantity 0.871602
+    over the boot default; the best point mlfq-s50000-b200000-q3-x2-c0.5 at 0.871602, 1 point(s) tied with it to the floor.'
   entries:
     MLFQ:
       params:
-        boost_interval_us: 10000
+        boost_interval_us: 200000
         num_queues: 3
         timeslice_growth: 2
-        timeslice_us: 20000
+        timeslice_us: 50000
       basis: tuned
-      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.05.
+      justification: The row's picked point, mlfq-s50000-b200000-q3-x2-c0.5.
     EDF:
       params:
         residual_timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.05, mean quantity
-        0.469706; the best edf-s100000-c0.05 at 0.469706, 1 point(s) tied with it to the floor.'
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.5, mean quantity
+        0.469538; the best edf-s100000-c0.5 at 0.469538, 1 point(s) tied with it to the floor.'
     LOTTERY:
       params:
         batch_share: 0.01
         timeslice_us: 100000
       basis: tuned
-      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s100000-w0.01-c0.05,
-        mean quantity 0.527086; the best lottery-s100000-w0.01-c0.05 at 0.527086, 2 point(s) tied with it to the floor.'
+      justification: 'The picked point among LOTTERY''s 40 surviving points at the row''s cap: lottery-s100000-w0.01-c0.5,
+        mean quantity 0.547156; the best lottery-s100000-w0.01-c0.5 at 0.547156, 1 point(s) tied with it to the floor.'
     FIFO:
       params: {}
       basis: schema-default
-      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.05 (tune-c7-transcode-2: wait_check:
-        video-editor waited 63473930 µs (preempt_done); tune-c7-transcode-3: wait_check: video-editor waited 92543444 µs (preempt_done);
-        tune-c7-transcode-4: wait_check: video-editor waited 112950862 µs (preempt_done); tune-c7-transcode-5: wait_check:
-        video-editor waited 173666455 µs (preempt_done)).'
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.5 (tune-c1-compile-1: wait_check:
+        build.j82.cc1 waited 1771437408 µs (preempt_done); tune-c1-compile-2: wait_check: build.j158.cc1 waited 1654120451
+        µs (preempt_done); tune-c1-compile-3: wait_check: build.j143.cc1 waited 1618460878 µs (preempt_done); tune-c1-compile-4:
+        wait_check: build.j115.cc1 waited 1741101533 µs (preempt_done); tune-c1-compile-5: wait_check: build.j184.cc1 waited
+        1685120306 µs (preempt_done); tune-c7-compile-1: wait_check: build.j1357.cc1 waited 124864940 µs (preempt_done); tune-c7-compile-2:
+        wait_check: build.j1333.cc1 waited 157496765 µs (preempt_done); tune-c7-compile-3: wait_check: build.j1447.cc1 waited
+        64566814 µs (preempt_open); tune-c7-compile-4: wait_check: build.j1366.cc1 waited 107622321 µs (preempt_done); tune-c7-compile-5:
+        wait_check: build.j1396.as waited 112361896 µs (preempt_open); tune-c1-transcode-4: wait_check: video-editor waited
+        70847732 µs (preempt_done); tune-c1-transcode-5: wait_check: video-editor waited 91636917 µs (preempt_done); tune-c7-transcode-2:
+        wait_check: video-editor waited 197718506 µs (preempt_done); tune-c7-transcode-4: wait_check: video-editor waited
+        112950862 µs (preempt_done); tune-c7-transcode-5: wait_check: video-editor waited 59774154 µs (preempt_done)).'
 - mode: indexing
   background_wanted: true
   batch_bandwidth_cap: null
@@ -818,6 +1443,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: indexing
   background_wanted: false
   batch_bandwidth_cap: null
@@ -847,6 +1501,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: backup
   background_wanted: true
   batch_bandwidth_cap: null
@@ -876,6 +1559,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: backup
   background_wanted: false
   batch_bandwidth_cap: null
@@ -905,6 +1617,35 @@ rows:
     FIFO:
       params: {}
       basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c1-ml-train-1: starvation_floor:
+        editor: max ready_wait 730594868 exceeds 30000000; tune-c1-ml-train-1: wait_check: editor waited 730594868 µs (ready_done);
+        tune-c1-ml-train-2: starvation_floor: editor: max ready_wait 412883387 exceeds 30000000; tune-c1-ml-train-2: wait_check:
+        editor waited 412883387 µs (ready_done); tune-c1-ml-train-3: starvation_floor: editor: max ready_wait 729423206 exceeds
+        30000000; tune-c1-ml-train-3: wait_check: editor waited 729423206 µs (ready_done); tune-c1-ml-train-4: starvation_floor:
+        editor: max ready_wait 372890036 exceeds 30000000; tune-c1-ml-train-4: wait_check: editor waited 372890036 µs (ready_done);
+        tune-c1-ml-train-5: starvation_floor: editor: max ready_wait 322968329 exceeds 30000000; tune-c1-ml-train-5: wait_check:
+        editor waited 322968329 µs (ready_done); tune-c7-ml-train-1: starvation_floor: editor: max ready_wait 730613210 exceeds
+        30000000; tune-c7-ml-train-1: wait_check: editor waited 730613210 µs (ready_done); tune-c7-ml-train-2: starvation_floor:
+        editor: max ready_wait 412884615 exceeds 30000000; tune-c7-ml-train-2: wait_check: editor waited 412884615 µs (ready_done);
+        tune-c7-ml-train-3: starvation_floor: editor: max ready_wait 729445829 exceeds 30000000; tune-c7-ml-train-3: wait_check:
+        editor waited 729445829 µs (ready_done); tune-c7-ml-train-4: starvation_floor: editor: max ready_wait 372885339 exceeds
+        30000000; tune-c7-ml-train-4: wait_check: editor waited 372885339 µs (ready_done); tune-c7-ml-train-5: starvation_floor:
+        editor: max ready_wait 322982129 exceeds 30000000; tune-c7-ml-train-5: wait_check: editor waited 322982129 µs (ready_done);
+        tune-c1-transcode-1: starvation_floor: video-editor: max ready_wait 181792336 exceeds 30000000; tune-c1-transcode-1:
+        wait_check: video-editor waited 181792336 µs (ready_done); tune-c1-transcode-2: starvation_floor: video-editor: max
+        ready_wait 212928971 exceeds 30000000; tune-c1-transcode-2: wait_check: video-editor waited 212928971 µs (ready_done);
+        tune-c1-transcode-3: starvation_floor: video-editor: max ready_wait 197741235 exceeds 30000000; tune-c1-transcode-3:
+        wait_check: video-editor waited 197741235 µs (ready_done); tune-c1-transcode-4: starvation_floor: video-editor: max
+        ready_wait 208316665 exceeds 30000000; tune-c1-transcode-4: wait_check: video-editor waited 208316665 µs (ready_done);
+        tune-c1-transcode-5: starvation_floor: video-editor: max ready_wait 173664327 exceeds 30000000; tune-c1-transcode-5:
+        wait_check: video-editor waited 173664327 µs (ready_done); tune-c7-transcode-1: starvation_floor: video-editor: max
+        ready_wait 181844738 exceeds 30000000; tune-c7-transcode-1: wait_check: video-editor waited 181844738 µs (ready_done);
+        tune-c7-transcode-2: starvation_floor: video-editor: max ready_wait 212183497 exceeds 30000000; tune-c7-transcode-2:
+        wait_check: video-editor waited 212183497 µs (ready_done); tune-c7-transcode-3: starvation_floor: video-editor: max
+        ready_wait 155249728 exceeds 30000000; tune-c7-transcode-3: wait_check: video-editor waited 155249728 µs (ready_done);
+        tune-c7-transcode-4: starvation_floor: video-editor: max ready_wait 208318723 exceeds 30000000; tune-c7-transcode-4:
+        wait_check: video-editor waited 208318723 µs (ready_done); tune-c7-transcode-5: starvation_floor: video-editor: max
+        ready_wait 173665388 exceeds 30000000; tune-c7-transcode-5: wait_check: video-editor waited 173665388 µs (ready_done)).'
 - mode: idle
   background_wanted: true
   batch_bandwidth_cap: null

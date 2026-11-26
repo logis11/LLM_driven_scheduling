@@ -202,6 +202,7 @@ def test_a_files_quantity_is_the_searchs_and_a_fixed_zero_is_read_as_its_limit()
 def _toy_plan(scored=(("mail", True),), n=5, terms=(P99,)):
     proc = copy.deepcopy(_procedure())
     proc["grid"] = copy.deepcopy(TOY_GRID)
+    proc["pick"]["out_of_pick"]["scope"] = "cell"     # the pick's rules over one cell; the widened scope below
     points = search.expand_grid(proc["grid"])
     by_key = {p.key: p for p in points}
     cells = {(m, w): [f"tune-{'c1' if w else 'c7'}-{m}-{i}" for i in range(1, n + 1)]
@@ -309,6 +310,47 @@ def test_the_objective_is_the_mean_over_the_cells_files_and_the_tie_reads_every_
     assert r["pick"].quantity[a].value == Fraction(3, 20)      # (0.3 + 0) / 2
     assert r["pick"].quantity[b].value == Fraction(1, 10)      # (0.2 + 0, 500 µs under the floor) / 2
     assert r["pick"].best == a and b not in r["pick"].tied     # a beats b by 1,000 µs on the first file
+
+
+def _scoped(plan, scope):
+    plan.proc["pick"]["out_of_pick"]["scope"] = scope
+    return plan
+
+
+def _widened(plan):
+    return _scoped(plan, "every-scored-file")
+
+
+def test_the_widened_scope_takes_a_point_failing_on_another_scored_cells_file_out_of_every_rows_pick():
+    """12.6 spec, decision 2: under `every-scored-file` a guard or wait failure on any scored tuning file takes the
+    point out of the row's pick, listed with that file; an unscored cell's files carry no evidence."""
+    mail, dev = ("mail", True), ("dev", True)
+    best = "edf-s2000-cnone"
+    pts = {**_points(_toy_plan(scored=(mail, dev)), mail, {best: 8000}),
+           **_points(_toy_plan(scored=(mail, dev)), dev, {}, {best: ["wait_check: steam waited 31000000 µs (run)"]})}
+    narrow = tuning.read_row(_scoped(_toy_plan(scored=(mail, dev)), "cell"), mail, pts)
+    assert narrow["point"] == best                              # the cell's own files alone: the point is picked
+    wide = tuning.read_row(_widened(_toy_plan(scored=(mail, dev))), mail, pts)
+    assert wide["point"] == BOOT_ID and best not in wide["pick"].quantity
+    assert {"point": best, "failed": ["tune-c1-dev-1: wait_check: steam waited 31000000 µs (run)"]} in wide["out"]
+    # the same failure on a file of a cell without a scored term reads nothing
+    idle = {**_points(_toy_plan(), mail, {best: 8000}),
+            **_points(_toy_plan(scored=(dev,)), dev, {}, {best: ["wait_check: x"]})}
+    assert tuning.read_row(_widened(_toy_plan()), mail, idle)["point"] == best
+
+
+def test_the_widened_scope_refuses_a_points_file_missing_another_scored_cells_point():
+    mail, dev = ("mail", True), ("dev", True)
+    plan = _widened(_toy_plan(scored=(mail, dev)))
+    with pytest.raises(tuning.TuningError, match="absent from the points file"):
+        tuning.read_row(plan, mail, _points(plan, mail, {}))
+
+
+def test_an_unknown_scope_is_refused():
+    plan = _toy_plan()
+    plan.proc["pick"]["out_of_pick"]["scope"] = "the-judging-files"
+    with pytest.raises(tuning.TuningError, match="scope"):
+        tuning.read_row(plan, ("mail", True), _points(plan, ("mail", True), {}))
 
 
 # ------------------------------------------------------------------ the identical pair and the table

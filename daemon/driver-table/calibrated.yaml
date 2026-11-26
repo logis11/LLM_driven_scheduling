@@ -1,0 +1,961 @@
+# The calibrated driver table — the tuning tool's output, byte for byte (harness/tools/tune.py; the
+# tuning procedure calibrated-table-tuning, SHA-256 e98d3c5ac7bf6ddf437e305285a1e4abf345dec9e6bf76a61ee9f21cd36445eb; its points file, SHA-256
+# 1c9a6990ad1d8dbabd7a38aad07515523674547c6b70bc8c1f4469532ccbd3bb). Contract: docs/data-contracts.md §10. Nothing here is edited by hand.
+role: calibrated
+rows:
+- mode: browsing
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: browsing
+  background_wanted: false
+  batch_bandwidth_cap: 0.05
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b1000000-q3-x2-c0.05, mean quantity 0.548997
+    over the boot default; the best point mlfq-s20000-b1000000-q3-x2-c0.05 at 0.548997, 4 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 1000000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b1000000-q3-x2-c0.05.
+    EDF:
+      params:
+        residual_timeslice_us: 2000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s2000-c0.05, mean quantity 0.254201;
+        the best edf-s2000-c0.05 at 0.254201, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.05
+        timeslice_us: 1000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s1000-w0.05-c0.05,
+        mean quantity 0.226893; the best lottery-s1000-w0.05-c0.05 at 0.226893, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: office
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: office
+  background_wanted: false
+  batch_bandwidth_cap: 0.05
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s10000-b500000-q3-x2-c0.05, mean quantity 0.432028
+    over the boot default; the best point mlfq-s10000-b500000-q3-x2-c0.05 at 0.432028, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 500000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: tuned
+      justification: The row's picked point, mlfq-s10000-b500000-q3-x2-c0.05.
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 20000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s20000-w0.01-c0.05,
+        mean quantity 0.088993; the best lottery-s20000-w0.01-c0.05 at 0.088993, 2 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: mail
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: mail
+  background_wanted: false
+  batch_bandwidth_cap: 0.725
+  default: FIFO
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-c0.725, mean quantity 0.317514 over the boot
+    default; the best point fifo-c0.725 at 0.317514, 2 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b100000-q3-x2-c0.725,
+        mean quantity 0.083331; the best mlfq-s100000-b100000-q3-x2-c0.725 at 0.083331, 1 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.725, mean quantity
+        -0.219197; the best edf-s100000-c0.725 at -0.219197, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.01-c0.725,
+        mean quantity -0.128148; the best lottery-s100000-w0.01-c0.725 at -0.128148, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: tuned
+      justification: The row's picked point, fifo-c0.725.
+- mode: dev
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: dev
+  background_wanted: false
+  batch_bandwidth_cap: 0.95
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s10000-b10000-q3-x2-c0.95, mean quantity 0.713074
+    over the boot default; the best point mlfq-s10000-b10000-q3-x2-c0.95 at 0.713074, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: tuned
+      justification: The row's picked point, mlfq-s10000-b10000-q3-x2-c0.95.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
+        0.367976; the best edf-s100000-c0.95 at 0.367976, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.2325
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
+        mean quantity 0.378225; the best lottery-s100000-w0.2325-c0.95 at 0.378225, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: photo
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: photo
+  background_wanted: false
+  batch_bandwidth_cap: 0.95
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s50000-b50000-q3-x2-c0.95, mean quantity 0.370677
+    over the boot default; the best point mlfq-s50000-b50000-q3-x2-c0.95 at 0.370677, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 50000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 50000
+      basis: tuned
+      justification: The row's picked point, mlfq-s50000-b50000-q3-x2-c0.95.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
+        0.113860; the best edf-s100000-c0.95 at 0.113860, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.455
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.455-c0.95,
+        mean quantity 0.141541; the best lottery-s100000-w0.455-c0.95 at 0.141541, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: meeting
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: meeting
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: EDF
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point edf-s500-cnone, mean quantity 0.733618 over the boot
+    default; the best point edf-s500-cnone at 0.733618, 86 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 1000000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
+        mean quantity 0.301058; the best mlfq-s100000-b1000000-q3-x2-cnone at 0.301058, 1 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 500
+      basis: tuned
+      justification: The row's picked point, edf-s500-cnone.
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 500
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s500-w0.01-cnone, mean
+        quantity 0.684504; the best lottery-s500-w0.01-cnone at 0.684504, 2 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: gaming
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: gaming
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: EDF
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point edf-s500-cnone, mean quantity 1.000000 over the boot
+    default; the best point edf-s500-cnone at 1.000000, 49 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 1000000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b1000000-q3-x2-cnone,
+        mean quantity 0.411295; the best mlfq-s100000-b1000000-q3-x2-cnone at 0.411295, 1 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 500
+      basis: tuned
+      justification: The row's picked point, edf-s500-cnone.
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 500
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s500-w0.01-cnone, mean
+        quantity 0.977006; the best lottery-s500-w0.01-cnone at 0.977006, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: media
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: media
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 500
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 18 surviving points at the row''s cap: lottery-s500-w0.01-cnone, mean
+        quantity 0.000000; the best lottery-s500-w0.01-cnone at 0.000000, 18 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-cnone (tune-c7-media-1: music miss_rate
+        worsened by 0.819209 over a fixed value of 0; tune-c7-media-1: video miss_rate worsened by 0.859494 over a fixed value
+        of 0; tune-c7-media-2: music miss_rate worsened by 0.832707 over a fixed value of 0; tune-c7-media-2: video miss_rate
+        worsened by 0.862200 over a fixed value of 0; tune-c7-media-3: music miss_rate worsened by 0.865275 over a fixed value
+        of 0; tune-c7-media-3: video miss_rate worsened by 0.889172 over a fixed value of 0; tune-c7-media-4: music miss_rate
+        worsened by 0.814532 over a fixed value of 0; tune-c7-media-4: video miss_rate worsened by 0.850900 over a fixed value
+        of 0; tune-c7-media-5: music miss_rate worsened by 0.793774 over a fixed value of 0; tune-c7-media-5: video miss_rate
+        worsened by 0.820915 over a fixed value of 0).'
+- mode: video-edit
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: video-edit
+  background_wanted: false
+  batch_bandwidth_cap: 0.95
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s10000-b10000-q3-x2-c0.95, mean quantity 0.728976
+    over the boot default; the best point mlfq-s10000-b10000-q3-x2-c0.95 at 0.728976, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: tuned
+      justification: The row's picked point, mlfq-s10000-b10000-q3-x2-c0.95.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
+        0.374703; the best edf-s100000-c0.95 at 0.374703, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.2325
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
+        mean quantity 0.395554; the best lottery-s100000-w0.2325-c0.95 at 0.395554, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: compile
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: FIFO
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-cnone, mean quantity 0.408273 over the boot default;
+    the best point fifo-cnone at 0.408273, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s100000-b100000-q3-x2-cnone,
+        mean quantity 0.408170; the best mlfq-s100000-b100000-q3-x2-cnone at 0.408170, 1 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.317160; the best edf-s100000-cnone at 0.317160, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.9
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.9-cnone,
+        mean quantity 0.407951; the best lottery-s100000-w0.9-cnone at 0.407951, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: tuned
+      justification: The row's picked point, fifo-cnone.
+- mode: compile
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-cnone, mean quantity 0.983209
+    over the boot default; the best point mlfq-s20000-b20000-q3-x2-cnone at 0.983209, 3 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 20000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-cnone.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-cnone, mean quantity
+        0.652485; the best edf-s100000-cnone at 0.652485, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.9
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.9-cnone,
+        mean quantity 0.972067; the best lottery-s100000-w0.9-cnone at 0.972067, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: ml-train
+  background_wanted: true
+  batch_bandwidth_cap: 0.725
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.725, mean quantity 0.619187
+    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.725 at 0.619187, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.725.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.725, mean quantity
+        0.423255; the best edf-s100000-c0.725 at 0.423255, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.2325
+        timeslice_us: 10000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s10000-w0.2325-c0.725,
+        mean quantity 0.426559; the best lottery-s10000-w0.2325-c0.725 at 0.426559, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.725 (tune-c1-ml-train-3: wait_check:
+        editor waited 84372227 µs (preempt_done); tune-c1-ml-train-5: wait_check: editor waited 322985632 µs (preempt_done)).'
+- mode: ml-train
+  background_wanted: false
+  batch_bandwidth_cap: 0.05
+  default: FIFO
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point fifo-c0.05, mean quantity 0.938876 over the boot default;
+    the best point fifo-c0.05 at 0.938876, 2 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: tuned
+      justification: 'The picked point among MLFQ''s 89 surviving points at the row''s cap: mlfq-s10000-b10000-q3-x2-c0.05,
+        mean quantity 0.938872; the best mlfq-s10000-b10000-q3-x2-c0.05 at 0.938872, 3 point(s) tied with it to the floor.'
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.05, mean quantity
+        0.745029; the best edf-s100000-c0.05 at 0.745029, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 50000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s50000-w0.01-c0.05,
+        mean quantity 0.757219; the best lottery-s50000-w0.01-c0.05 at 0.757219, 2 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: tuned
+      justification: The row's picked point, fifo-c0.05.
+- mode: render
+  background_wanted: true
+  batch_bandwidth_cap: 0.95
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.95, mean quantity 0.055240
+    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.95 at 0.055240, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.95.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.95, mean quantity
+        0.054075; the best edf-s100000-c0.95 at 0.054075, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.2325
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 48 surviving points at the row''s cap: lottery-s100000-w0.2325-c0.95,
+        mean quantity 0.054871; the best lottery-s100000-w0.2325-c0.95 at 0.054871, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: render
+  background_wanted: false
+  batch_bandwidth_cap: 0.275
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-c0.275, mean quantity 0.767321
+    over the boot default; the best point mlfq-s20000-b20000-q3-x2-c0.275 at 0.767321, 2 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 20000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-c0.275.
+    EDF:
+      params:
+        residual_timeslice_us: 500
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s500-c0.275, mean quantity -0.216066;
+        the best edf-s500-c0.275 at -0.216066, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.2325
+        timeslice_us: 5000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 32 surviving points at the row''s cap: lottery-s5000-w0.2325-c0.275,
+        mean quantity -0.179052; the best lottery-s5000-w0.2325-c0.275 at -0.179052, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: transcode
+  background_wanted: true
+  batch_bandwidth_cap: 0.275
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b20000-q3-x2-c0.275, mean quantity 0.551832
+    over the boot default; the best point mlfq-s20000-b20000-q3-x2-c0.275 at 0.551832, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 20000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b20000-q3-x2-c0.275.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.275, mean quantity
+        0.260128; the best edf-s100000-c0.275 at 0.260128, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 1000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 32 surviving points at the row''s cap: lottery-s1000-w0.01-c0.275,
+        mean quantity 0.142464; the best lottery-s1000-w0.01-c0.275 at 0.142464, 1 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.275 (tune-c1-transcode-1: wait_check:
+        video-editor waited 105719827 µs (preempt_done); tune-c1-transcode-3: wait_check: video-editor waited 197743441 µs
+        (preempt_done); tune-c1-transcode-4: wait_check: video-editor waited 133424606 µs (preempt_done); tune-c1-transcode-5:
+        wait_check: video-editor waited 103822278 µs (preempt_done)).'
+- mode: transcode
+  background_wanted: false
+  batch_bandwidth_cap: 0.05
+  default: MLFQ
+  justification: 'Tuned on the cell''s 5 tuning files: the picked point mlfq-s20000-b10000-q3-x2-c0.05, mean quantity 0.985220
+    over the boot default; the best point mlfq-s20000-b10000-q3-x2-c0.05 at 0.985220, 1 point(s) tied with it to the floor.'
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 10000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 20000
+      basis: tuned
+      justification: The row's picked point, mlfq-s20000-b10000-q3-x2-c0.05.
+    EDF:
+      params:
+        residual_timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among EDF''s 8 surviving points at the row''s cap: edf-s100000-c0.05, mean quantity
+        0.469706; the best edf-s100000-c0.05 at 0.469706, 1 point(s) tied with it to the floor.'
+    LOTTERY:
+      params:
+        batch_share: 0.01
+        timeslice_us: 100000
+      basis: tuned
+      justification: 'The picked point among LOTTERY''s 16 surviving points at the row''s cap: lottery-s100000-w0.01-c0.05,
+        mean quantity 0.527086; the best lottery-s100000-w0.01-c0.05 at 0.527086, 2 point(s) tied with it to the floor.'
+    FIFO:
+      params: {}
+      basis: schema-default
+      justification: 'Every point of FIFO at this cap failed on the tuning set: fifo-c0.05 (tune-c7-transcode-2: wait_check:
+        video-editor waited 63473930 µs (preempt_done); tune-c7-transcode-3: wait_check: video-editor waited 92543444 µs (preempt_done);
+        tune-c7-transcode-4: wait_check: video-editor waited 112950862 µs (preempt_done); tune-c7-transcode-5: wait_check:
+        video-editor waited 173666455 µs (preempt_done)).'
+- mode: indexing
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: indexing
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: backup
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: backup
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'On the cell''s 5 tuning files no point was picked over the boot default: the best point mlfq-s500-b10000-q3-x2-cnone
+    at mean quantity 0.000000, the boot default tied with it to the floor. The row is the boot default whole. The attribute
+    showed no effect on this mode on the tuning set: no gain past the floor — on neither row does the best point beat the
+    boot default by the floor.'
+  identical_pair: no-gain-past-the-floor
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: idle
+  background_wanted: true
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'The cell''s 5 tuning files carry no scored term. The row is the boot default whole. The attribute showed
+    no effect on this mode on the tuning set: no scored term — neither row''s tuning files carry a term.'
+  identical_pair: no-scored-term
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default
+- mode: idle
+  background_wanted: false
+  batch_bandwidth_cap: null
+  default: MLFQ
+  justification: 'The cell''s 5 tuning files carry no scored term. The row is the boot default whole. The attribute showed
+    no effect on this mode on the tuning set: no scored term — neither row''s tuning files carry a term.'
+  identical_pair: no-scored-term
+  entries:
+    MLFQ:
+      params:
+        boost_interval_us: 100000
+        num_queues: 3
+        timeslice_growth: 2
+        timeslice_us: 10000
+      basis: schema-default
+    EDF:
+      params:
+        residual_timeslice_us: 10000
+      basis: schema-default
+    LOTTERY:
+      params:
+        batch_share: 0.15
+        timeslice_us: 10000
+      basis: schema-default
+    FIFO:
+      params: {}
+      basis: schema-default

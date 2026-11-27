@@ -2,6 +2,15 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-27 — the second RQ0 gate spec at its final pin (jioh)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-12.3-the-second-rq0-gate-spec.md`, decisions 3, 4 and 18; the spec's statement `first-and-final-pin`). **The final pin of `experiments/rq0-second-gate.yaml`**: SHA-256 `4e68ba0f3fab2d327b168f0aee250c03130a1f2b2b4512f3fff34347da0658cf`, in place of `f9b158380d0dc378b5b96c6529b2e4a4519e64d755ddf1d4e1cbdf69e4f09868` (the first pin's `72ba5a70…` with the deviation of 2026-11-26).
+
+- **What it touches**, of the four items the final pin may: (1) the calibrated table's SHA-256, `pins.driver_table.sha256: c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320`, the second freeze's (the entry of 2026-11-26). Nothing else: (2) no program version moved, `simulator@841dc81131cb` and `daemon@62c71f0d2de0`; (3) no guard exemption — the pre-run smoke forced none, and none of the three C2 pairs composes one configuration on the pinned table's bytes (`pindiff.c2_pair_exemptions`), so the conditional C2 pair exemption enters for no pair; (4) no reporting line shed (the cost response's entry below).
+- **The diff check** (`tools/pin_diff.py --spec experiments/rq0-second-gate.yaml`) against the first-pin commit `99b4a259`: `pins/driver_table` under item 1; C2 pairs composing one configuration, none; one difference outside the list, `statements` — the deviation of 2026-11-26, listed in the spec's statement `deviations` with its entry below. Its exit code is 1 for that deviation.
+- **The bytes the smoke ran**: the pre-run smoke's spec copy (`runs/second-gate-smoke.spec.yaml`) is byte-identical to the spec at this pin; its daemon check and its 1,026 runs ran these bytes on the harness source of `8bd24bd2`, under which nothing of `tools/`, `simulator/` or `daemon/` has changed since.
+- The experiment lint passes the spec at its final pin. `tools/tests/test_second_gate.py`: the test of the committed spec now asserts the final pin — not at its first pin, the pinned SHA-256 the table's bytes' — in place of the first pin's path alone; a test file alone, nothing the run executes. 28 pass.
+
 ## 2026-11-27 — the cost response for the second RQ0 gate run (jioh)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md`, decisions 14–22). **The cost is carried with no reporting line shed**; the second RQ0 gate spec, the calibrated table (SHA-256 `c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320`) and N = 100 unchanged. The readings: `_dev/research/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response/`.

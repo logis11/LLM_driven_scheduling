@@ -77,10 +77,12 @@ def test_the_runner_refuses_a_spec_at_its_first_pin_before_reading_its_table(tmp
 
 
 @pytest.mark.skipif(not CORESET.is_dir(), reason="the compiled core set is not built")
-def test_the_committed_second_spec_lints_clean_at_its_first_pin():
+def test_the_committed_second_spec_lints_clean_at_its_final_pin():
     spec = load_spec(SECOND)
-    assert at_first_pin(spec)
-    assert spec["pins"]["driver_table"] == {"path": "daemon/driver-table/calibrated.yaml"}
+    assert not at_first_pin(spec)
+    table = spec["pins"]["driver_table"]
+    assert table["path"] == "daemon/driver-table/calibrated.yaml"
+    assert table["sha256"] == hashlib.sha256((REPO / table["path"]).read_bytes()).hexdigest()
     assert lint_spec(SECOND, SPEC_SCHEMA, CORESET, REPO) == []
 
 

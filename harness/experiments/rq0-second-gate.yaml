@@ -828,7 +828,7 @@ pins:
   scoring_spec: {path: harness/scoring/scoring-spec.yaml, sha256: 4f3e34c180b26f932b1583ba16e3e928e31dd56806f3032fb1cbb214d159bb68}
   guard_spec:   {path: harness/guards/guard-spec.yaml, version: "1.4", sha256: 7d79201d5f6c61e5eb05f8d7d9155afb3be4660f6924f24b4775a4f274382372}
   # the calibrated table: its path alone at the first pin, its SHA-256 recorded at the final pin
-  driver_table: {path: daemon/driver-table/calibrated.yaml}
+  driver_table: {path: daemon/driver-table/calibrated.yaml, sha256: c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320}
   dataset:      {path: dataset/build.manifest.json, sha256: 9f30ea8f3a991caeccb85a2c9640ddae40a9d84ccab46d17f81afff2d85807f3}
   variants:
     all: {path: dataset/build.variants.manifest.json, sha256: 3438be7f516fd485e37a76ed05cd3607f9330a54615b7d31e82daec01b7c85f2}

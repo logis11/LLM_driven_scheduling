@@ -1,0 +1,43 @@
+{
+ "what": "the deliberate stop (decision 5) and a detached resume, on the short run of resume_check.py; and the refusals",
+ "starts": [
+  {
+   "started": "2026-11-27T18:36:29+0900",
+   "kind": "start"
+  },
+  {
+   "started": "2026-11-27T18:37:20+0900",
+   "kind": "resume"
+  }
+ ],
+ "stops": [
+  {
+   "stopped": "2026-11-27T18:37:19+0900",
+   "cause": "stopped deliberately: exercise: the machine goes off",
+   "runs_finished": 6
+  },
+  {
+   "stopped": "2026-11-27T18:40:35+0900",
+   "cause": "finished: every run and the end stages; the verdict line and the exit code sealed",
+   "runs_finished": 28
+  }
+ ],
+ "readings": [
+  {
+   "started": "2026-11-27T18:40:35+0900",
+   "ended": "2026-11-27T18:40:42+0900",
+   "exit": 1,
+   "outcome": "not clear"
+  }
+ ],
+ "runner_left_after_the_stop": false,
+ "sleep_hold_left_after_the_stop": false,
+ "refused": [
+  "open on a not-clear reading",
+  "resume of a finished run",
+  "start over a start on record",
+  "resume with the simulator tree changed in the first start's record",
+  "start with runs/second-gate-smoke on disk",
+  "start under the free-space floor"
+ ]
+}

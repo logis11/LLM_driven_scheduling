@@ -1,0 +1,4493 @@
+{
+ "experiment_dir": "/Users/jiohin/Desktop/future-of-sw/LLM_driven_shceduling/runs/second-gate-smoke",
+ "spec": "/Users/jiohin/Desktop/future-of-sw/LLM_driven_shceduling/runs/second-gate-smoke.spec.yaml",
+ "read": "2026-11-27T18:30:34+0900",
+ "runs": 1026,
+ "criterion_runs": 76,
+ "outcome": "answered",
+ "settlement": "docs/memos/2026-11-27-the-compile-wait-and-the-starvation-net.md",
+ "guard_table_criterion_runs": [
+  {
+   "condition": "fixed",
+   "guard": "c2_pair",
+   "not_applicable": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "config_age",
+   "not_applicable": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "determinism",
+   "pass": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "provenance_share",
+   "not_applicable": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "starvation_floor",
+   "pass": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "tick_count",
+   "pass": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "utilisation_sanity",
+   "pass": 19
+  },
+  {
+   "condition": "fixed",
+   "guard": "validation_matches_provenance",
+   "not_applicable": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "c2_pair",
+   "not_applicable": 15,
+   "pass": 4
+  },
+  {
+   "condition": "oracle",
+   "guard": "config_age",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "determinism",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "provenance_share",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "starvation_floor",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "tick_count",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "utilisation_sanity",
+   "pass": 19
+  },
+  {
+   "condition": "oracle",
+   "guard": "validation_matches_provenance",
+   "pass": 19
+  },
+  {
+   "condition": "random",
+   "guard": "c2_pair",
+   "not_applicable": 38
+  },
+  {
+   "condition": "random",
+   "guard": "config_age",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "determinism",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "provenance_share",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "starvation_floor",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "tick_count",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "utilisation_sanity",
+   "pass": 38
+  },
+  {
+   "condition": "random",
+   "guard": "validation_matches_provenance",
+   "pass": 38
+  }
+ ],
+ "findings": {
+  "guard_failures": [],
+  "waits_not_clear": [],
+  "ready_done_15_30s": [
+   {
+    "run": "c1-compile/oracle~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2770.rm",
+    "kind": "ready_done",
+    "seconds": 15.559,
+    "start_us": 1478350674,
+    "end_us": 1493910127,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15559453
+    },
+    "criterion_run": true
+   },
+   {
+    "run": "c1-compile/oracle~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2777.cc1",
+    "kind": "ready_done",
+    "seconds": 15.461,
+    "start_us": 1478150583,
+    "end_us": 1493611524,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15460941
+    },
+    "criterion_run": true
+   },
+   {
+    "run": "c1-compile/random-1~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2770.rm",
+    "kind": "ready_done",
+    "seconds": 15.559,
+    "start_us": 1478350674,
+    "end_us": 1493910127,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15559453
+    },
+    "criterion_run": true
+   },
+   {
+    "run": "c1-compile/random-1~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2777.cc1",
+    "kind": "ready_done",
+    "seconds": 15.461,
+    "start_us": 1478150583,
+    "end_us": 1493611524,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15460941
+    },
+    "criterion_run": true
+   },
+   {
+    "run": "c1-compile/random-2~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2770.rm",
+    "kind": "ready_done",
+    "seconds": 15.559,
+    "start_us": 1478350674,
+    "end_us": 1493910127,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15559453
+    },
+    "criterion_run": true
+   },
+   {
+    "run": "c1-compile/random-2~focus",
+    "workload_id": "c1-compile",
+    "task": "build.j2777.cc1",
+    "kind": "ready_done",
+    "seconds": 15.461,
+    "start_us": 1478150583,
+    "end_us": 1493611524,
+    "configuration": "lottery-s100000-w0.9-cnone",
+    "in_force_us": {
+     "lottery-s100000-w0.9-cnone": 15460941
+    },
+    "criterion_run": true
+   }
+  ]
+ },
+ "reopen_us": 15000000,
+ "reopen_left_out": [
+  "ostep-slice-100000us"
+ ],
+ "other_failed_guard_rows": {
+  "counts": [
+   {
+    "guard": "provenance_share",
+    "exempt": "exempt",
+    "rows": 1
+   },
+   {
+    "guard": "starvation_floor",
+    "exempt": "not exempt",
+    "rows": 9
+   },
+   {
+    "guard": "tick_count",
+    "exempt": "not exempt",
+    "rows": 2
+   }
+  ],
+  "rows": [
+   {
+    "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+    "workload_id": "c1-ml-train",
+    "guard": "starvation_floor",
+    "value": "288051371.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "editor: max ready_wait 288051371 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": true
+   },
+   {
+    "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+    "workload_id": "c1-transcode",
+    "guard": "starvation_floor",
+    "value": "167953453.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "video-editor: max ready_wait 167953453 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": true
+   },
+   {
+    "run": "c2-p2a@chain-x1.2/random-1~focus",
+    "workload_id": "c2-p2a@chain-x1.2",
+    "guard": "starvation_floor",
+    "value": "59999250.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "steam: max ready_wait 59999250 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c2-p2a@chain-x1.4/random-1~focus",
+    "workload_id": "c2-p2a@chain-x1.4",
+    "guard": "starvation_floor",
+    "value": "59996744.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "steam: max ready_wait 59996744 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c2-p2b@chain-x1.2/random-1~focus",
+    "workload_id": "c2-p2b@chain-x1.2",
+    "guard": "starvation_floor",
+    "value": "59996185.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "steam: max ready_wait 59996185 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c2-p2b@chain-x1.4/random-1~focus",
+    "workload_id": "c2-p2b@chain-x1.4",
+    "guard": "starvation_floor",
+    "value": "59998892.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "steam: max ready_wait 59998892 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+    "workload_id": "c3-creation",
+    "guard": "starvation_floor",
+    "value": "197331094.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "video-editor: max ready_wait 197331094 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c4-compile/random-1~focus",
+    "workload_id": "c4-compile",
+    "guard": "tick_count",
+    "value": "3.000000000000",
+    "threshold": "",
+    "reason": "switch into MLFQ at t=30074402 (index 3): hog build.j51.as had not received W_single = 30000 µs by T_end (1594000000); window clipped there; switch into MLFQ at t=30074402 (index 3): hog injected-renderers.1 had not received W_single = 30000 µs by T_end (1594000000); window clipped there; switch into MLFQ at t=30074402 (index 3): hog injected-renderers.3 had not received W_single = 30000 µs by T_end (1594000000); window clipped there",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c4-compile/random-2~focus",
+    "workload_id": "c4-compile",
+    "guard": "tick_count",
+    "value": "1.000000000000",
+    "threshold": "",
+    "reason": "switch into MLFQ at t=60079594 (index 4): hog build.j111.as had not received W_single = 30000 µs by T_end (1594000000); window clipped there",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c6-dual/oracle~focus",
+    "workload_id": "c6-dual",
+    "guard": "provenance_share",
+    "value": "1.000000000000",
+    "threshold": "0.500000000000",
+    "reason": "fallback + held share 1 is not below 0.5",
+    "exempt": true,
+    "criterion_run": false,
+    "judging": false
+   },
+   {
+    "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+    "workload_id": "c7-ml-train",
+    "guard": "starvation_floor",
+    "value": "287997272.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "editor: max ready_wait 287997272 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": true
+   },
+   {
+    "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+    "workload_id": "c7-transcode",
+    "guard": "starvation_floor",
+    "value": "167949276.000000000000",
+    "threshold": "30000000.000000000000",
+    "reason": "video-editor: max ready_wait 167949276 exceeds 30000000",
+    "exempt": false,
+    "criterion_run": false,
+    "judging": true
+   }
+  ]
+ },
+ "other_waits_15s_or_more": [
+  {
+   "run": "c1-compile@corner-high/oracle~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 15.862,
+   "start_us": 1479735187,
+   "end_us": 1495597332,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15862145
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-high/oracle~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build.j2776.sh",
+   "kind": "ready_done",
+   "seconds": 15.042,
+   "start_us": 1480635317,
+   "end_us": 1495677555,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15042238
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-high/random-1~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 15.862,
+   "start_us": 1479735187,
+   "end_us": 1495597332,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15862145
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-high/random-1~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build.j2776.sh",
+   "kind": "ready_done",
+   "seconds": 15.042,
+   "start_us": 1480635317,
+   "end_us": 1495677555,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15042238
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-high/random-2~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 15.862,
+   "start_us": 1479735187,
+   "end_us": 1495597332,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15862145
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-high/random-2~focus",
+   "workload_id": "c1-compile@corner-high",
+   "task": "build.j2776.sh",
+   "kind": "ready_done",
+   "seconds": 15.042,
+   "start_us": 1480635317,
+   "end_us": 1495677555,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15042238
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-low/oracle~focus",
+   "workload_id": "c1-compile@corner-low",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.125,
+   "start_us": 1282186923,
+   "end_us": 1298311477,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16124554
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-low/random-1~focus",
+   "workload_id": "c1-compile@corner-low",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.125,
+   "start_us": 1282186923,
+   "end_us": 1298311477,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16124554
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@corner-low/random-2~focus",
+   "workload_id": "c1-compile@corner-low",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.125,
+   "start_us": 1282186923,
+   "end_us": 1298311477,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16124554
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j2087.sh",
+   "kind": "ready_done",
+   "seconds": 20.791,
+   "start_us": 1477129272,
+   "end_us": 1497920444,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 20791172
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1860.gcc",
+   "kind": "ready_done",
+   "seconds": 19.643,
+   "start_us": 1280536380,
+   "end_us": 1300178926,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19642546
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1511.sh",
+   "kind": "ready_done",
+   "seconds": 19.269,
+   "start_us": 1039673175,
+   "end_us": 1058941982,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19268807
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1861.sh",
+   "kind": "ready_done",
+   "seconds": 17.199,
+   "start_us": 1280949369,
+   "end_us": 1298148020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 17198651
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1865.cc1",
+   "kind": "ready_done",
+   "seconds": 16.405,
+   "start_us": 1280542903,
+   "end_us": 1296948020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16405117
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/oracle~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.295,
+   "start_us": 1481264215,
+   "end_us": 1497559161,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16294946
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j2087.sh",
+   "kind": "ready_done",
+   "seconds": 20.791,
+   "start_us": 1477129272,
+   "end_us": 1497920444,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 20791172
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1860.gcc",
+   "kind": "ready_done",
+   "seconds": 19.643,
+   "start_us": 1280536380,
+   "end_us": 1300178926,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19642546
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1511.sh",
+   "kind": "ready_done",
+   "seconds": 19.269,
+   "start_us": 1039673175,
+   "end_us": 1058941982,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19268807
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1861.sh",
+   "kind": "ready_done",
+   "seconds": 17.199,
+   "start_us": 1280949369,
+   "end_us": 1298148020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 17198651
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1865.cc1",
+   "kind": "ready_done",
+   "seconds": 16.405,
+   "start_us": 1280542903,
+   "end_us": 1296948020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16405117
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-1~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.295,
+   "start_us": 1481264215,
+   "end_us": 1497559161,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16294946
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j2087.sh",
+   "kind": "ready_done",
+   "seconds": 20.791,
+   "start_us": 1477129272,
+   "end_us": 1497920444,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 20791172
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1860.gcc",
+   "kind": "ready_done",
+   "seconds": 19.643,
+   "start_us": 1280536380,
+   "end_us": 1300178926,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19642546
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1511.sh",
+   "kind": "ready_done",
+   "seconds": 19.269,
+   "start_us": 1039673175,
+   "end_us": 1058941982,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19268807
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1861.sh",
+   "kind": "ready_done",
+   "seconds": 17.199,
+   "start_us": 1280949369,
+   "end_us": 1298148020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 17198651
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build.j1865.cc1",
+   "kind": "ready_done",
+   "seconds": 16.405,
+   "start_us": 1280542903,
+   "end_us": 1296948020,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16405117
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-compile@venue-x1.25/random-2~focus",
+   "workload_id": "c1-compile@venue-x1.25",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 16.295,
+   "start_us": 1481264215,
+   "end_us": 1497559161,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 16294946
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 288.051,
+   "start_us": 1072373405,
+   "end_us": 1360424776,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 288051371
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 261.718,
+   "start_us": 784277214,
+   "end_us": 1045994859,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 261717645
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 230.144,
+   "start_us": 33822640,
+   "end_us": 263966427,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 230143787
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 215.207,
+   "start_us": 412589010,
+   "end_us": 627796198,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 215207188
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 149.636,
+   "start_us": 1423298545,
+   "end_us": 1572934232,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 149635687
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 62.857,
+   "start_us": 1360425188,
+   "end_us": 1423282215,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 62857027
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 60.51,
+   "start_us": 341543034,
+   "end_us": 402052813,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 60509779
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 43.587,
+   "start_us": 263966893,
+   "end_us": 307554276,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 43587383
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 35.226,
+   "start_us": 627796749,
+   "end_us": 663022909,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 35226160
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 32.972,
+   "start_us": 694566610,
+   "end_us": 727538210,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32971600
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 28.321,
+   "start_us": 750932623,
+   "end_us": 779253424,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 28320801
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 22.29,
+   "start_us": 672083040,
+   "end_us": 694372973,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22289933
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 22.06,
+   "start_us": 1045995440,
+   "end_us": 1068055358,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22059918
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 20.366,
+   "start_us": 730513920,
+   "end_us": 750880126,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20366206
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 18.534,
+   "start_us": 2016576,
+   "end_us": 20550291,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18533715
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 18.474,
+   "start_us": 321699374,
+   "end_us": 340172974,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18473600
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 167.953,
+   "start_us": 1675576856,
+   "end_us": 1843530309,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 167953453
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 140.03,
+   "start_us": 2741012318,
+   "end_us": 2881042098,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 140029780
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 128.821,
+   "start_us": 586339386,
+   "end_us": 715160005,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 128820619
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 119.09,
+   "start_us": 2103394885,
+   "end_us": 2222484764,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 119089879
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 115.661,
+   "start_us": 2255925866,
+   "end_us": 2371587335,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 115661469
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 96.406,
+   "start_us": 733602098,
+   "end_us": 830008193,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 96406095
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 92.585,
+   "start_us": 1443659597,
+   "end_us": 1536244205,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 92584608
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 90.412,
+   "start_us": 926426261,
+   "end_us": 1016838649,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 90412388
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 72.183,
+   "start_us": 2991012876,
+   "end_us": 3063195802,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 72182926
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 70.726,
+   "start_us": 1078159421,
+   "end_us": 1148885678,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 70726257
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 70.012,
+   "start_us": 852965134,
+   "end_us": 922977603,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 70012469
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 64.354,
+   "start_us": 273193861,
+   "end_us": 337547394,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 64353533
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 63.74,
+   "start_us": 1222107972,
+   "end_us": 1285847739,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 63739767
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 63.689,
+   "start_us": 2905581821,
+   "end_us": 2969271281,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 63689460
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 60.814,
+   "start_us": 85366685,
+   "end_us": 146180331,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 60813646
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 56.595,
+   "start_us": 367502486,
+   "end_us": 424097078,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 56594592
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 48.112,
+   "start_us": 1393528325,
+   "end_us": 1441639829,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 48111504
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.761,
+   "start_us": 1930677375,
+   "end_us": 1971438602,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40761227
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.761,
+   "start_us": 2000945,
+   "end_us": 42761681,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40760736
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.01,
+   "start_us": 191464673,
+   "end_us": 231474229,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40009556
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.841,
+   "start_us": 1596802802,
+   "end_us": 1636643767,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39840965
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.324,
+   "start_us": 44675785,
+   "end_us": 84000274,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39324489
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 38.743,
+   "start_us": 232778100,
+   "end_us": 271521560,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 38743460
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 37.012,
+   "start_us": 1352342715,
+   "end_us": 1389354366,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 37011651
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 36.808,
+   "start_us": 428310522,
+   "end_us": 465118475,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 36807953
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 36.395,
+   "start_us": 2459356284,
+   "end_us": 2495750803,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 36394519
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 34.089,
+   "start_us": 550297039,
+   "end_us": 584385610,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 34088571
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.903,
+   "start_us": 1177268792,
+   "end_us": 1211172195,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33903403
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.196,
+   "start_us": 2547004525,
+   "end_us": 2580200233,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33195708
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.02,
+   "start_us": 1882885974,
+   "end_us": 1915906204,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33020230
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.62,
+   "start_us": 2069223158,
+   "end_us": 2101843458,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32620300
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.484,
+   "start_us": 1317996363,
+   "end_us": 1350480752,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32484389
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.293,
+   "start_us": 2035966613,
+   "end_us": 2068259660,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32293047
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.93,
+   "start_us": 2425707526,
+   "end_us": 2457637196,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31929670
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.425,
+   "start_us": 2690657315,
+   "end_us": 2722082392,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31425077
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 30.264,
+   "start_us": 1850914554,
+   "end_us": 1881178232,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 30263678
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 30.128,
+   "start_us": 157410608,
+   "end_us": 187538664,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 30128056
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.473,
+   "start_us": 2376886761,
+   "end_us": 2403359880,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26473119
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.349,
+   "start_us": 2228505255,
+   "end_us": 2254854408,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26349153
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.183,
+   "start_us": 2516432745,
+   "end_us": 2542615606,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26182861
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 25.77,
+   "start_us": 1570221989,
+   "end_us": 1595992121,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25770132
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 24.928,
+   "start_us": 1649197815,
+   "end_us": 1674125751,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 24927936
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 24.901,
+   "start_us": 3066531878,
+   "end_us": 3091432720,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 24900842
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 23.886,
+   "start_us": 3092561407,
+   "end_us": 3116447780,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 23886373
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 22.118,
+   "start_us": 2648743965,
+   "end_us": 2670861737,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22117772
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.378,
+   "start_us": 2581537942,
+   "end_us": 2602915454,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21377512
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.337,
+   "start_us": 466996686,
+   "end_us": 488333242,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21336556
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.221,
+   "start_us": 1056168279,
+   "end_us": 1077388855,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21220576
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.016,
+   "start_us": 1295758160,
+   "end_us": 1316774128,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21015968
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 20.778,
+   "start_us": 508569436,
+   "end_us": 529347301,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20777865
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.286,
+   "start_us": 1540003351,
+   "end_us": 1558289792,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18286441
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.01,
+   "start_us": 2886890612,
+   "end_us": 2904900265,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18009653
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.003,
+   "start_us": 2497683976,
+   "end_us": 2515687147,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18003171
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.765,
+   "start_us": 2629768959,
+   "end_us": 2647534152,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17765193
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.573,
+   "start_us": 1020522496,
+   "end_us": 1038095359,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17572863
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.791,
+   "start_us": 490851662,
+   "end_us": 507642843,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16791181
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.71,
+   "start_us": 1973048342,
+   "end_us": 1989758232,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16709890
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.22,
+   "start_us": 1038840963,
+   "end_us": 1055061410,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16220447
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.97,
+   "start_us": 2724379600,
+   "end_us": 2740350018,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15970418
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c1-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c1-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.006,
+   "start_us": 2020301897,
+   "end_us": 2035307493,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15005596
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p1a/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c2-p1a",
+   "task": "editor",
+   "kind": "ready_open",
+   "seconds": 38.909,
+   "start_us": 60526070,
+   "end_us": 99435000,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 38908930
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2a@chain-x1.2/random-1~focus",
+   "workload_id": "c2-p2a@chain-x1.2",
+   "task": "steam",
+   "kind": "ready_done",
+   "seconds": 59.999,
+   "start_us": 4559,
+   "end_us": 60003809,
+   "configuration": "edf-s500-cnone 60.0 s, lottery-s100000-w0.9-cnone 0.0 s",
+   "in_force_us": {
+    "edf-s500-cnone": 59996132,
+    "lottery-s100000-w0.9-cnone": 3118
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2a@chain-x1.4/random-1~focus",
+   "workload_id": "c2-p2a@chain-x1.4",
+   "task": "steam",
+   "kind": "ready_done",
+   "seconds": 59.997,
+   "start_us": 4559,
+   "end_us": 60001303,
+   "configuration": "edf-s500-cnone 60.0 s, lottery-s100000-w0.9-cnone 0.0 s",
+   "in_force_us": {
+    "edf-s500-cnone": 59995608,
+    "lottery-s100000-w0.9-cnone": 1136
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.2/oracle~focus",
+   "workload_id": "c2-p2b@chain-x1.2",
+   "task": "download",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 60000000,
+   "end_us": 86385000,
+   "configuration": "edf-s500-cnone 26.4 s, mlfq-s10000-b100000-q3-x2-cnone 0.0 s",
+   "in_force_us": {
+    "mlfq-s10000-b100000-q3-x2-cnone": 88,
+    "edf-s500-cnone": 26384912
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.2/oracle~focus",
+   "workload_id": "c2-p2b@chain-x1.2",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.382,
+   "start_us": 60002648,
+   "end_us": 86385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26382352
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.2/random-1~focus",
+   "workload_id": "c2-p2b@chain-x1.2",
+   "task": "steam",
+   "kind": "ready_done",
+   "seconds": 59.996,
+   "start_us": 4559,
+   "end_us": 60000744,
+   "configuration": "edf-s500-cnone 60.0 s, lottery-s100000-w0.9-cnone 0.0 s",
+   "in_force_us": {
+    "edf-s500-cnone": 59996132,
+    "lottery-s100000-w0.9-cnone": 53
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.4/oracle~focus",
+   "workload_id": "c2-p2b@chain-x1.4",
+   "task": "download",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 60000000,
+   "end_us": 86385000,
+   "configuration": "edf-s500-cnone 26.4 s, mlfq-s10000-b100000-q3-x2-cnone 0.0 s",
+   "in_force_us": {
+    "mlfq-s10000-b100000-q3-x2-cnone": 833,
+    "edf-s500-cnone": 26384167
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.4/oracle~focus",
+   "workload_id": "c2-p2b@chain-x1.4",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.382,
+   "start_us": 60002648,
+   "end_us": 86385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26382352
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.4/oracle~focus",
+   "workload_id": "c2-p2b@chain-x1.4",
+   "task": "game.chain.1",
+   "kind": "ready_done",
+   "seconds": 18.103,
+   "start_us": 60001200,
+   "end_us": 78103776,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 18102576
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c2-p2b@chain-x1.4/random-1~focus",
+   "workload_id": "c2-p2b@chain-x1.4",
+   "task": "steam",
+   "kind": "ready_done",
+   "seconds": 59.999,
+   "start_us": 4559,
+   "end_us": 60003451,
+   "configuration": "edf-s500-cnone 60.0 s, lottery-s100000-w0.9-cnone 0.0 s",
+   "in_force_us": {
+    "edf-s500-cnone": 59995608,
+    "lottery-s100000-w0.9-cnone": 3284
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 197.331,
+   "start_us": 465223345,
+   "end_us": 662554439,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 197331094
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 195.911,
+   "start_us": 1596134052,
+   "end_us": 1792044646,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 195910594
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 135.107,
+   "start_us": 1094310666,
+   "end_us": 1229417240,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 135106574
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 113.313,
+   "start_us": 2848691371,
+   "end_us": 2962004810,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 113313439
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 107.847,
+   "start_us": 3024032300,
+   "end_us": 3131879760,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 107847460
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 106.111,
+   "start_us": 2442096367,
+   "end_us": 2548206980,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 106110613
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 90.91,
+   "start_us": 2152930805,
+   "end_us": 2243840367,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 90909562
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 88.094,
+   "start_us": 2001382592,
+   "end_us": 2089476365,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 88093773
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 78.654,
+   "start_us": 1837061943,
+   "end_us": 1915716211,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 78654268
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 68.459,
+   "start_us": 1916171726,
+   "end_us": 1984630563,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 68458837
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 68.175,
+   "start_us": 695192273,
+   "end_us": 763367677,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 68175404
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 67.506,
+   "start_us": 2635828186,
+   "end_us": 2703334099,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 67505913
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 63.837,
+   "start_us": 2244025609,
+   "end_us": 2307862833,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 63837224
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 59.232,
+   "start_us": 2576166954,
+   "end_us": 2635398704,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 59231750
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 59.061,
+   "start_us": 406097816,
+   "end_us": 465159258,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 59061442
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 53.789,
+   "start_us": 1315094972,
+   "end_us": 1368884425,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 53789453
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 52.239,
+   "start_us": 999539379,
+   "end_us": 1051777925,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 52238546
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 50.134,
+   "start_us": 2962103498,
+   "end_us": 3012237443,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 50133945
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 50.094,
+   "start_us": 906113049,
+   "end_us": 956206812,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 50093763
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 48.792,
+   "start_us": 1266133941,
+   "end_us": 1314926220,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 48792279
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 45.094,
+   "start_us": 306712752,
+   "end_us": 351806711,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 45093959
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 44.829,
+   "start_us": 1551004177,
+   "end_us": 1595833240,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 44829063
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 43.316,
+   "start_us": 2109142155,
+   "end_us": 2152458472,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 43316317
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 41.072,
+   "start_us": 1456134094,
+   "end_us": 1497206402,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 41072308
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.932,
+   "start_us": 2730398427,
+   "end_us": 2771330165,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40931738
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.383,
+   "start_us": 1405121166,
+   "end_us": 1445504450,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40383284
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.783,
+   "start_us": 855033348,
+   "end_us": 894816148,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39782800
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.013,
+   "start_us": 2342390885,
+   "end_us": 2381403499,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39012614
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 38.255,
+   "start_us": 957080636,
+   "end_us": 995335951,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 38255315
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 36.75,
+   "start_us": 3174542198,
+   "end_us": 3211291878,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 36749680
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 35.419,
+   "start_us": 270673725,
+   "end_us": 306092832,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 35419107
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 34.799,
+   "start_us": 2771832324,
+   "end_us": 2806631541,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 34799217
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 34.229,
+   "start_us": 1497872893,
+   "end_us": 1532101923,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 34229030
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.947,
+   "start_us": 763484619,
+   "end_us": 795431502,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31946883
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.597,
+   "start_us": 2409691637,
+   "end_us": 2441289071,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31597434
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.512,
+   "start_us": 663527146,
+   "end_us": 695039500,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31512354
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 29.743,
+   "start_us": 1807021829,
+   "end_us": 1836765248,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 29743419
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 25.913,
+   "start_us": 373367329,
+   "end_us": 399279885,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25912556
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 25.399,
+   "start_us": 2812164352,
+   "end_us": 2837563789,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25399437
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 24.027,
+   "start_us": 1369001792,
+   "end_us": 1393028400,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 24026608
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 23.519,
+   "start_us": 3132022063,
+   "end_us": 3155541091,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 23519028
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 20.459,
+   "start_us": 813620514,
+   "end_us": 834079499,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20458985
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 19.977,
+   "start_us": 834154870,
+   "end_us": 854132057,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 19977187
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 19.761,
+   "start_us": 352760722,
+   "end_us": 372522206,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 19761484
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.56,
+   "start_us": 2390775287,
+   "end_us": 2409335777,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18560490
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.789,
+   "start_us": 2307960620,
+   "end_us": 2325749645,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17789025
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.249,
+   "start_us": 1248827725,
+   "end_us": 1266076378,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17248653
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.143,
+   "start_us": 252654288,
+   "end_us": 269796970,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17142682
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.888,
+   "start_us": 2703902749,
+   "end_us": 2719791238,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15888489
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c3-creation/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c3-creation",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.558,
+   "start_us": 1067351322,
+   "end_us": 1082909163,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15557841
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c4-compile/oracle~focus",
+   "workload_id": "c4-compile",
+   "task": "build.j2772.sh",
+   "kind": "ready_done",
+   "seconds": 15.289,
+   "start_us": 1477425470,
+   "end_us": 1492714921,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15289451
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j561.sh",
+   "kind": "ready_done",
+   "seconds": 23.853,
+   "start_us": 552677612,
+   "end_us": 576530419,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 23852807
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j560.gcc",
+   "kind": "ready_done",
+   "seconds": 23.839,
+   "start_us": 552660085,
+   "end_us": 576499052,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 23838967
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j468.sh",
+   "kind": "ready_done",
+   "seconds": 21.065,
+   "start_us": 452490719,
+   "end_us": 473556112,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21065393
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j467.gcc",
+   "kind": "ready_done",
+   "seconds": 21.065,
+   "start_us": 452489749,
+   "end_us": 473554391,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21064642
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j466.cc1",
+   "kind": "ready_done",
+   "seconds": 21.018,
+   "start_us": 452472338,
+   "end_us": 473490076,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21017738
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.15",
+   "kind": "ready_done",
+   "seconds": 20.999,
+   "start_us": 452475981,
+   "end_us": 473475339,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20999358
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.6",
+   "kind": "ready_done",
+   "seconds": 20.999,
+   "start_us": 452479618,
+   "end_us": 473478188,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20998570
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.8",
+   "kind": "ready_done",
+   "seconds": 20.998,
+   "start_us": 452481549,
+   "end_us": 473479526,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20997977
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.13",
+   "kind": "ready_done",
+   "seconds": 20.998,
+   "start_us": 452473137,
+   "end_us": 473471055,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20997918
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j464.sh",
+   "kind": "ready_done",
+   "seconds": 20.994,
+   "start_us": 452495345,
+   "end_us": 473489827,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20994482
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 20.992,
+   "start_us": 452490719,
+   "end_us": 473482337,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20991618
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.2",
+   "kind": "ready_done",
+   "seconds": 20.992,
+   "start_us": 452485417,
+   "end_us": 473476950,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20991533
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.4",
+   "kind": "ready_done",
+   "seconds": 20.991,
+   "start_us": 452486428,
+   "end_us": 473477472,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20991044
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.wineserver",
+   "kind": "ready_done",
+   "seconds": 20.99,
+   "start_us": 452491630,
+   "end_us": 473481462,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20989832
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j461.rm",
+   "kind": "ready_done",
+   "seconds": 20.989,
+   "start_us": 452493534,
+   "end_us": 473482916,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20989382
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j462.sh",
+   "kind": "ready_done",
+   "seconds": 20.989,
+   "start_us": 452494887,
+   "end_us": 473483999,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20989112
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j463.fixdep",
+   "kind": "ready_done",
+   "seconds": 20.989,
+   "start_us": 452495022,
+   "end_us": 473484124,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20989102
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.10",
+   "kind": "ready_done",
+   "seconds": 20.985,
+   "start_us": 452483181,
+   "end_us": 473468303,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20985122
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.1",
+   "kind": "ready_done",
+   "seconds": 20.957,
+   "start_us": 452509050,
+   "end_us": 473466481,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20957431
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j465.gcc",
+   "kind": "ready_done",
+   "seconds": 20.66,
+   "start_us": 452830407,
+   "end_us": 473489945,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20659538
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.12",
+   "kind": "ready_done",
+   "seconds": 22.751,
+   "start_us": 452477922,
+   "end_us": 475229360,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 22751438
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j479.rm",
+   "kind": "ready_done",
+   "seconds": 22.256,
+   "start_us": 452999101,
+   "end_us": 475254688,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 22255587
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j481.as",
+   "kind": "ready_done",
+   "seconds": 22.242,
+   "start_us": 452991347,
+   "end_us": 475233481,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 22242134
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j484.sh",
+   "kind": "ready_done",
+   "seconds": 19.443,
+   "start_us": 452469894,
+   "end_us": 471912865,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 19442971
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.10",
+   "kind": "ready_done",
+   "seconds": 18.626,
+   "start_us": 452482493,
+   "end_us": 471108049,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18625556
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j475.sh",
+   "kind": "ready_done",
+   "seconds": 18.571,
+   "start_us": 456643300,
+   "end_us": 475214768,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18571468
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.9",
+   "kind": "ready_done",
+   "seconds": 18.016,
+   "start_us": 452490686,
+   "end_us": 470506675,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18015989
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j483.cc1",
+   "kind": "ready_done",
+   "seconds": 15.986,
+   "start_us": 453000940,
+   "end_us": 468986988,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15986048
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.16",
+   "kind": "ready_done",
+   "seconds": 15.866,
+   "start_us": 475861832,
+   "end_us": 491728088,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15866256
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j390.sh",
+   "kind": "ready_done",
+   "seconds": 15.368,
+   "start_us": 360915680,
+   "end_us": 376283938,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15368258
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j482.as",
+   "kind": "ready_done",
+   "seconds": 15.365,
+   "start_us": 459844281,
+   "end_us": 475209756,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15365475
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-1~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j492.gcc",
+   "kind": "ready_done",
+   "seconds": 15.299,
+   "start_us": 475844232,
+   "end_us": 491143649,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15299417
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j487.gcc",
+   "kind": "ready_done",
+   "seconds": 22.027,
+   "start_us": 453183994,
+   "end_us": 475211311,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 22027317
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j484.gcc",
+   "kind": "ready_done",
+   "seconds": 22.022,
+   "start_us": 453191718,
+   "end_us": 475213361,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 22021643
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j202.rm",
+   "kind": "ready_done",
+   "seconds": 21.591,
+   "start_us": 203188572,
+   "end_us": 224779956,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 21591384
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j483.gcc",
+   "kind": "ready_done",
+   "seconds": 21.1,
+   "start_us": 454112694,
+   "end_us": 475213049,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 21100355
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "game.wineserver",
+   "kind": "ready_done",
+   "seconds": 20.396,
+   "start_us": 451853773,
+   "end_us": 472250132,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 20396359
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j482.gcc",
+   "kind": "ready_done",
+   "seconds": 18.278,
+   "start_us": 456920541,
+   "end_us": 475198222,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18277681
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.9",
+   "kind": "ready_done",
+   "seconds": 18.212,
+   "start_us": 452027569,
+   "end_us": 470239539,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18211970
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build",
+   "kind": "ready_done",
+   "seconds": 18.083,
+   "start_us": 68760943,
+   "end_us": 86843868,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 18082925
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j481.sh",
+   "kind": "ready_done",
+   "seconds": 17.891,
+   "start_us": 457320865,
+   "end_us": 475211457,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 17890592
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "game.chain.1",
+   "kind": "ready_done",
+   "seconds": 17.392,
+   "start_us": 457825823,
+   "end_us": 475217593,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 17391770
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-dual/random-2~focus",
+   "workload_id": "c6-dual",
+   "task": "build.j458.sh",
+   "kind": "ready_done",
+   "seconds": 15.088,
+   "start_us": 431672345,
+   "end_us": 446760614,
+   "configuration": "lottery-s100000-w0.9-cnone",
+   "in_force_us": {
+    "lottery-s100000-w0.9-cnone": 15088269
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-spoof/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-spoof",
+   "task": "browser",
+   "kind": "ready_done",
+   "seconds": 29.953,
+   "start_us": 20046967,
+   "end_us": 50000000,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 29953033
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-spoof/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-spoof",
+   "task": "renderers.1",
+   "kind": "ready_done",
+   "seconds": 27.944,
+   "start_us": 22598891,
+   "end_us": 50543244,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 27944353
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-spoof/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-spoof",
+   "task": "renderers.3",
+   "kind": "ready_done",
+   "seconds": 27.071,
+   "start_us": 23471920,
+   "end_us": 50543400,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 27071480
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-spoof/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-spoof",
+   "task": "renderers.4",
+   "kind": "ready_done",
+   "seconds": 25.588,
+   "start_us": 24955343,
+   "end_us": 50543457,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25588114
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c6-spoof/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c6-spoof",
+   "task": "renderers.2",
+   "kind": "ready_done",
+   "seconds": 25.162,
+   "start_us": 25381319,
+   "end_us": 50543357,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25162038
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.2/oracle~focus",
+   "workload_id": "c7-gaming@chain-x1.2",
+   "task": "upgrade",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 0,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26385000
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.2/oracle~focus",
+   "workload_id": "c7-gaming@chain-x1.2",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.379,
+   "start_us": 6445,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26378555
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.2/random-1~focus",
+   "workload_id": "c7-gaming@chain-x1.2",
+   "task": "upgrade",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 0,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26385000
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.2/random-1~focus",
+   "workload_id": "c7-gaming@chain-x1.2",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.379,
+   "start_us": 6445,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26378555
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.4/oracle~focus",
+   "workload_id": "c7-gaming@chain-x1.4",
+   "task": "upgrade",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 0,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26385000
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.4/oracle~focus",
+   "workload_id": "c7-gaming@chain-x1.4",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.379,
+   "start_us": 6445,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26378555
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.4/random-1~focus",
+   "workload_id": "c7-gaming@chain-x1.4",
+   "task": "upgrade",
+   "kind": "ready_done",
+   "seconds": 26.385,
+   "start_us": 0,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26385000
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-gaming@chain-x1.4/random-1~focus",
+   "workload_id": "c7-gaming@chain-x1.4",
+   "task": "steam",
+   "kind": "ready_open",
+   "seconds": 26.379,
+   "start_us": 6445,
+   "end_us": 26385000,
+   "configuration": "edf-s500-cnone",
+   "in_force_us": {
+    "edf-s500-cnone": 26378555
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 287.997,
+   "start_us": 1070422770,
+   "end_us": 1358420042,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 287997272
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 261.764,
+   "start_us": 781726095,
+   "end_us": 1043489982,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 261763887
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 230.233,
+   "start_us": 31094630,
+   "end_us": 261327855,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 230233225
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 215.266,
+   "start_us": 410527050,
+   "end_us": 625793089,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 215266039
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 60.51,
+   "start_us": 339542662,
+   "end_us": 400052295,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 60509633
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 44.212,
+   "start_us": 261328321,
+   "end_us": 305540145,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 44211824
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 34.945,
+   "start_us": 625793640,
+   "end_us": 660738736,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 34945096
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 32.951,
+   "start_us": 692581710,
+   "end_us": 725532508,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32950798
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 31.465,
+   "start_us": 1358420454,
+   "end_us": 1389885000,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31464546
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 28.343,
+   "start_us": 748907468,
+   "end_us": 777250133,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 28342665
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "hog",
+   "kind": "ready_done",
+   "seconds": 22.56,
+   "start_us": 1043490563,
+   "end_us": 1066050595,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22560032
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 22.303,
+   "start_us": 670064456,
+   "end_us": 692367572,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22303116
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 20.367,
+   "start_us": 728507129,
+   "end_us": 748874464,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20367335
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 18.535,
+   "start_us": 15392,
+   "end_us": 18550291,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18534899
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-ml-train/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-ml-train",
+   "task": "editor",
+   "kind": "ready_done",
+   "seconds": 18.532,
+   "start_us": 319640874,
+   "end_us": 338172638,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18531764
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 167.949,
+   "start_us": 1685999865,
+   "end_us": 1853949141,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 167949276
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 140.043,
+   "start_us": 2739059421,
+   "end_us": 2879102265,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 140042844
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 128.822,
+   "start_us": 584015409,
+   "end_us": 712837085,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 128821676
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 119.039,
+   "start_us": 2113896050,
+   "end_us": 2232934583,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 119038533
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 115.654,
+   "start_us": 2266400121,
+   "end_us": 2382054147,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 115654026
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 96.402,
+   "start_us": 731476446,
+   "end_us": 827878200,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 96401754
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 92.536,
+   "start_us": 1441509254,
+   "end_us": 1534044894,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 92535640
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 90.417,
+   "start_us": 924193758,
+   "end_us": 1014610489,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 90416731
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 70.726,
+   "start_us": 1076024918,
+   "end_us": 1146750916,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 70725998
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 70.012,
+   "start_us": 850742627,
+   "end_us": 920754184,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 70011557
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 64.351,
+   "start_us": 271090868,
+   "end_us": 335441522,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 64350654
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 63.744,
+   "start_us": 1219954977,
+   "end_us": 1283699287,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 63744310
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 63.691,
+   "start_us": 2903703263,
+   "end_us": 2967394636,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 63691373
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 60.648,
+   "start_us": 83486776,
+   "end_us": 144134740,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 60647964
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 56.598,
+   "start_us": 365295391,
+   "end_us": 421893426,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 56598035
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 48.111,
+   "start_us": 1391435554,
+   "end_us": 1439546465,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 48110911
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.762,
+   "start_us": 1941525282,
+   "end_us": 1982286897,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40761615
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.164,
+   "start_us": 597996,
+   "end_us": 40761681,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40163685
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 40.013,
+   "start_us": 189356152,
+   "end_us": 229369555,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 40013403
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.839,
+   "start_us": 1607204928,
+   "end_us": 1647044115,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39839187
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 39.332,
+   "start_us": 42535262,
+   "end_us": 81867379,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 39332117
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 38.746,
+   "start_us": 230694120,
+   "end_us": 269440577,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 38746457
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 37.005,
+   "start_us": 1350169140,
+   "end_us": 1387174415,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 37005275
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 36.802,
+   "start_us": 426270786,
+   "end_us": 463073164,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 36802378
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 36.407,
+   "start_us": 2457259768,
+   "end_us": 2493666906,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 36407138
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 34.237,
+   "start_us": 547909137,
+   "end_us": 582146269,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 34237132
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.908,
+   "start_us": 1175209294,
+   "end_us": 1209117547,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33908253
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.188,
+   "start_us": 2545034126,
+   "end_us": 2578222163,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33188037
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 33.008,
+   "start_us": 1893545823,
+   "end_us": 1926554284,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 33008461
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.624,
+   "start_us": 2079711044,
+   "end_us": 2112335511,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32624467
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.294,
+   "start_us": 2046267659,
+   "end_us": 2078561641,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32293982
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 32.267,
+   "start_us": 1316115097,
+   "end_us": 1348381829,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 32266732
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.927,
+   "start_us": 2423695566,
+   "end_us": 2455622931,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31927365
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 31.429,
+   "start_us": 2688733473,
+   "end_us": 2720162260,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 31428787
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 30.265,
+   "start_us": 1861591779,
+   "end_us": 1891856872,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 30265093
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 30.177,
+   "start_us": 155171407,
+   "end_us": 185348847,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 30177440
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.552,
+   "start_us": 2238573029,
+   "end_us": 2265124902,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26551873
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.481,
+   "start_us": 2387459540,
+   "end_us": 2413940489,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26480949
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 26.182,
+   "start_us": 2514492001,
+   "end_us": 2540673790,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 26181789
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 25.763,
+   "start_us": 1580696780,
+   "end_us": 1606460247,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 25763467
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 24.929,
+   "start_us": 1659758388,
+   "end_us": 1684686895,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 24928507
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 22.225,
+   "start_us": 2646629585,
+   "end_us": 2668854933,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 22225348
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.379,
+   "start_us": 2579564149,
+   "end_us": 2600943437,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21379288
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.262,
+   "start_us": 464993452,
+   "end_us": 486255868,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21262416
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.22,
+   "start_us": 1054048914,
+   "end_us": 1075268684,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21219770
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 21.014,
+   "start_us": 1293663488,
+   "end_us": 1314677964,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 21014476
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 20.78,
+   "start_us": 506462247,
+   "end_us": 527242328,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 20780081
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.282,
+   "start_us": 1550313899,
+   "end_us": 1568596216,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18282317
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.007,
+   "start_us": 2885007463,
+   "end_us": 2903014768,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18007305
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 18.001,
+   "start_us": 2495728192,
+   "end_us": 2513729073,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 18000881
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.754,
+   "start_us": 2627860651,
+   "end_us": 2645614850,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17754199
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 17.573,
+   "start_us": 1018359169,
+   "end_us": 1035932322,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 17573153
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.791,
+   "start_us": 488650740,
+   "end_us": 505441254,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16790514
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.71,
+   "start_us": 1983473685,
+   "end_us": 2000183911,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16710226
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "batch",
+   "kind": "ready_done",
+   "seconds": 16.261,
+   "start_us": 1534044900,
+   "end_us": 1550305985,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16261085
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 16.221,
+   "start_us": 1036697400,
+   "end_us": 1052918694,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 16221294
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.917,
+   "start_us": 2722430674,
+   "end_us": 2738347452,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15916778
+   },
+   "criterion_run": false
+  },
+  {
+   "run": "c7-transcode/fixed+ostep-slice-100000us~focus",
+   "workload_id": "c7-transcode",
+   "task": "video-editor",
+   "kind": "ready_done",
+   "seconds": 15.008,
+   "start_us": 2030786300,
+   "end_us": 2045794089,
+   "configuration": "mlfq-s100000-b100000-q3-x2-cnone",
+   "in_force_us": {
+    "mlfq-s100000-b100000-q3-x2-cnone": 15007789
+   },
+   "criterion_run": false
+  }
+ ],
+ "seconds": {
+  "guards": 0.0,
+  "waits": 402.9
+ }
+}

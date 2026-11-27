@@ -1,0 +1,16 @@
+# The second RQ0 gate run's machine configuration (12.7): the programs the second RQ0 gate spec pins
+# (simulator@841dc81131cb, daemon@62c71f0d2de0), the worker configuration the 12.6 smoke measured (4 light, 1 heavy,
+# heavy_mb 50; 12.6 spec, decision 18), a cache of its own, absent at the start (12.7 spec, decision 1)
+daemon:
+  command: [python3, daemon/daemon.py]
+  version: daemon@62c71f0d2de0
+simulator:
+  command: [simulator/src/sim]
+  version: simulator@841dc81131cb
+build_dir: dataset/build/coreset-single
+boot_defaults_dir: harness/boot-defaults
+runs_dir: runs
+cache_dir: runs/rq0-second-gate.cache
+workers: 4
+heavy_workers: 1
+heavy_mb: 50

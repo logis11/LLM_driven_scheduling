@@ -27,7 +27,7 @@ The run is started from the tunnel, detached from every terminal, the tunnel and
 
 ### 3. Beside the run: one watching conversation and docs-only work
 
-From the start to the end of the end stages the machine carries, beside the run, one conversation for watching, in which prose under `docs/` and `_dev/` is edited and committed. Nothing that executes the harness, its suite, the simulator, the daemon or the dataset build; no other project's heavy work. The other sessions on the machine are closed before the start. The memory pressure and the swap in use are recorded at the start, and the run's record states what ran beside the run.
+From the start to the end of the end stages the machine carries, beside the run, one conversation for watching, in which prose under `docs/` and `_dev/` is edited and committed. Nothing that executes the harness, its suite, the simulator, the daemon or the dataset build; no other project's heavy work. Other projects' Claude sessions may stay open. The memory pressure and the swap in use are recorded at the start, and the run's record states what ran beside the run.
 
 ### 4. A resume compares the trees the run executes
 

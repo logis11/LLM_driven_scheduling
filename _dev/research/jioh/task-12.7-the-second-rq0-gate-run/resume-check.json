@@ -1,0 +1,79 @@
+{
+ "files": [
+  "c1-office",
+  "c1-photo",
+  "c7-mail",
+  "c2-p2b",
+  "c1-gaming",
+  "c7-compile",
+  "c1-compile"
+ ],
+ "experiment": "smoke",
+ "runs": 28,
+ "kill_after": 10,
+ "finished_at_the_kill": 10,
+ "stop_recorded_at_the_kill": false,
+ "stray_tmp_entries_after_the_kill": [
+  ".tmp-eabaf927cc5cc3fb15b6e3b41feea3012ea5d64f187f55f7852984acf279984f-93934"
+ ],
+ "resume": {
+  "progress_lines": 28,
+  "records_from_the_results_cache": 10,
+  "records_built": 18
+ },
+ "stops_recorded": [
+  "no stop was recorded: the launcher did not end by itself; cause unknown, recorded at the resume",
+  "finished: every run and the end stages; the verdict line and the exit code sealed"
+ ],
+ "sealed_at_the_end": {
+  "whole": true,
+  "resumed": true
+ },
+ "detached": {
+  "own_process_group": true,
+  "sleep_hold_while_running": true,
+  "sleep_hold_after_the_kill": []
+ },
+ "blind_reading_outcome": "not clear",
+ "seconds": {
+  "whole": 131.7,
+  "to_the_kill": 59.6,
+  "resume": 116.8
+ },
+ "experiment_files": {
+  "aggregates.csv": {
+   "identical": true,
+   "sha256": "c62c2162f946fc5d758255b6b874d5326e72043de06deedc97de6beb886d7e56",
+   "bytes": 254844293
+  },
+  "scores.csv": {
+   "identical": true,
+   "sha256": "d87e8b78d22f8432a8abf23893a3fee407601241557b282faa6b0b29e3aa79b2",
+   "bytes": 7812
+  },
+  "guards.csv": {
+   "identical": true,
+   "sha256": "354f955273763ecb53268947d001a69cca54cf5ac74a0c380d2b43bbc80cb93c",
+   "bytes": 18002
+  },
+  "grades.csv": {
+   "identical": true,
+   "sha256": "fa6b6a2df6f6ae14265ced1b88b943c36e64981235cd8c9851f070698bc25eb8",
+   "bytes": 17442
+  },
+  "report.json": {
+   "identical": true,
+   "sha256": "d8c572004dcee6298d6392ee3c9970332d45df1803c81537d2d03881384fb19e",
+   "bytes": 109877
+  },
+  "report.md": {
+   "identical": true,
+   "sha256": "bb4637f1c6078cbe727325e7ac65cc543db48bc2ed705106cf182b9b16af9270",
+   "bytes": 10542
+  }
+ },
+ "run_directories": 28,
+ "run_files_compared": 168,
+ "differing": [],
+ "identical": true
+}

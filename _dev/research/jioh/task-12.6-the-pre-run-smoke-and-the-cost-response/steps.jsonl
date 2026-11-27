@@ -1,1 +1,6 @@
 {"step": "daemon-check", "started": "2026-11-26T19:47:45+0900"}
+{"step": "daemon-check", "ended": "2026-11-26T20:20:47+0900", "exit": 0}
+{"step": "part-1", "started": "2026-11-26T20:20:47+0900"}
+{"step": "part-1", "ended": "2026-11-26T23:26:23+0900"}
+{"step": "part-2", "started": "2026-11-26T23:26:23+0900"}
+{"step": "part-2", "ended": "2026-11-26T23:45:14+0900", "exit": 0}

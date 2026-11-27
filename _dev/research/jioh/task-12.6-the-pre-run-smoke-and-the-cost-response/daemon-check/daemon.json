@@ -1,0 +1,37 @@
+{
+ "part": "daemon",
+ "passed": true,
+ "started": "2026-11-26T19:47:46+09:00",
+ "finished": "2026-11-26T20:20:47+09:00",
+ "daemon": {
+  "version": "daemon@62c71f0d2de0",
+  "command": [
+   "python3",
+   "daemon/daemon.py"
+  ]
+ },
+ "figures": {
+  "spec": "runs/second-gate-smoke.spec.yaml",
+  "spec_sha256": "4e68ba0f3fab2d327b168f0aee250c03130a1f2b2b4512f3fff34347da0658cf",
+  "run_list": 13668,
+  "compared": 13668,
+  "identical": 13668,
+  "differing": [],
+  "differing_count": 0,
+  "run_list_sha256": "c822839b5decfdfb55f8830ab6485faddb2f0ab288fe0daf259f587e96664d83",
+  "mock": {
+   "command": [
+    "python3",
+    "harness/tools/tests/mocks/mock_daemon.py"
+   ],
+   "version": "mock-daemon@0",
+   "sources": {
+    "mock_daemon.py": "4ed7f68085c12ef675f1c3228d09a1c9d03af4283e2f88daed22d6f14a8308cc",
+    "daemon.py": "ee6498622a269f5220b79e1dffab2b672aab1a5429a9521e3036ed4e978aa918"
+   }
+  },
+  "workers": 6,
+  "heavy_at_once": 2,
+  "wall_seconds": 1980.7
+ }
+}

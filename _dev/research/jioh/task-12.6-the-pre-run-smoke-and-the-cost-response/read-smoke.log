@@ -1,0 +1,8 @@
+# The smoke's first part, read for guards and cost alone
+
+- every run finished: True — 1026 progress lines of 1026, 1026 rows in `run-times.csv`, 0 failed, 0 errors
+- traces read through the wait check: 1026
+- failed guards: 12 — on a run the criterion reads, not exempt: 0
+- waits over 30 s: 133 — on a run the criterion reads: 0
+- waits in the 15 s to 30 s band on a judging file's runs: 63
+

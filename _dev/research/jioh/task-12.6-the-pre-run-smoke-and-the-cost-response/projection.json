@@ -1,0 +1,97 @@
+{
+ "smoke": "runs/second-gate-smoke",
+ "stages": "runs/second-gate-smoke",
+ "smoke_runs": 1026,
+ "full_runs": 13668,
+ "machine": {
+  "workers": 4,
+  "heavy_workers": 1,
+  "heavy_mb": 50
+ },
+ "budget_hours": 80.0,
+ "free_gb_at_start": 178.5,
+ "experiment_files": {
+  "smoke_aggregate_rows": 40429952,
+  "full_aggregate_rows": 517748155,
+  "aggregates_bytes": 52167795819,
+  "other_bytes": 114555478
+ },
+ "upper": {
+  "wall_hours": 36.7,
+  "pools_hours": {
+   "light": 7.79,
+   "heavy": 35.09
+  },
+  "end_stages_hours": 1.61,
+  "runs_gb": 147.7,
+  "experiment_files_gb": 52.3,
+  "disk_gb": 200.0
+ },
+ "mean": {
+  "wall_hours": 28.36,
+  "pools_hours": {
+   "light": 5.42,
+   "heavy": 26.75
+  },
+  "end_stages_hours": 1.61,
+  "runs_gb": 121.5,
+  "experiment_files_gb": 52.3,
+  "disk_gb": 173.8
+ },
+ "carried": false,
+ "over": [
+  "disk"
+ ],
+ "largest_files_upper_run_hours": [
+  {
+   "workload_id": "c6-dual",
+   "hours": 25.69,
+   "runs": 112
+  },
+  {
+   "workload_id": "c4-compile",
+   "hours": 4.3,
+   "runs": 112
+  },
+  {
+   "workload_id": "c3-workday",
+   "hours": 3.08,
+   "runs": 112
+  },
+  {
+   "workload_id": "c1-compile",
+   "hours": 2.5,
+   "runs": 112
+  },
+  {
+   "workload_id": "c1-transcode",
+   "hours": 1.84,
+   "runs": 112
+  },
+  {
+   "workload_id": "c1-compile@corner-low",
+   "hours": 1.73,
+   "runs": 102
+  },
+  {
+   "workload_id": "c1-compile@venue-x1.25",
+   "hours": 1.61,
+   "runs": 102
+  },
+  {
+   "workload_id": "c7-transcode",
+   "hours": 1.59,
+   "runs": 112
+  },
+  {
+   "workload_id": "c1-transcode@venue-x0.8",
+   "hours": 1.56,
+   "runs": 102
+  },
+  {
+   "workload_id": "c1-transcode@venue-x1.25",
+   "hours": 1.52,
+   "runs": 102
+  }
+ ]
+}

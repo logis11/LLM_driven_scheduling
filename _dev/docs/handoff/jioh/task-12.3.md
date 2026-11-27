@@ -12,12 +12,22 @@ Spec `_dev/docs/spec/jioh/task-12.3-the-second-rq0-gate-spec.md` (decisions 1–
 
 ## Next — the final pin, after 12.6
 
-1. Add `sha256` to `pins.driver_table`, the frozen calibrated table's (12.5).
+1. Add `sha256` to `pins.driver_table`: the second freeze's (12.6), `c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320` — not 12.5's `2ae0be7d…`.
 2. A program's version string only where a defect fix moved it (`pins.simulator`, `pins.daemon`).
 3. Guard exemptions guard evidence forces, each with its reason, appended after the c6-dual exemption; the C2 pair exemptions (statement `c2-pair-exemption`) on the `oracle` runs of each pair whose two rows compose one configuration on the frozen table, read off its bytes alone.
 4. The lines 12.6's cost response sheds, in `shed_order`, each `not_run: {cost_evidence}`, its variant files or boot defaults removed from the lists.
 5. A second harness changelog entry recording the spec's new SHA-256.
 6. `python3 harness/tools/pin_diff.py --spec harness/experiments/rq0-second-gate.yaml`: exit 0, its C2 pair findings empty; anything outside the list is a deviation, entered in statement `deviations` with its changelog entry (decision 6).
+
+## From 12.6 — 2026-11-27
+
+12.6 is done; the final pin is next. What it hands over, also inlined on 12.3's line in `_dev/TODO.md`:
+
+- Step 2: no program version moved — `simulator@841dc81131cb`, `daemon@62c71f0d2de0`.
+- Step 3: the smoke forced no guard exemption; its `oracle` runs failed no `c2_pair` guard. The C2 pair exemption is still read from the second freeze's bytes at the pin.
+- Step 4: no reporting line shed — no `not_run` entry, the lists unchanged.
+- Step 6: the spec already carries 12.6's deviation (SHA-256 `f9b15838…`; statements `the-second-asking` and `deviations`; the harness changelog's entry of 2026-11-26), so `pin_diff.py` reports `statements` outside the list. That one finding is expected.
+- The smoke ran the spec with only the table's `sha256` added (`runs/second-gate-smoke.spec.yaml`, not committed; 13,668 runs) on the harness source of `8bd24bd2`. Nothing under `harness/tools`, `simulator/` or `daemon/` has changed since; a harness change before the gate run reruns the smoke (12.6 spec, decision 18).
 
 ## Facts worth not rediscovering
 

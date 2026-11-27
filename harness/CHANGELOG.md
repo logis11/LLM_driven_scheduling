@@ -2,6 +2,16 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-27 — the cost response for the second RQ0 gate run (jioh)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md`, decisions 14–22). **The cost is carried with no reporting line shed**; the second RQ0 gate spec, the calibrated table (SHA-256 `c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320`) and N = 100 unchanged. The readings: `_dev/research/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response/`.
+
+- **The smoke**: launched 2026-11-26 19:47:45 +0900 at `8bd24bd2` on `simulator@841dc81131cb` and `daemon@62c71f0d2de0`, 4 light workers and 1 heavy, a cold cache; ended 23:45:14, no restart. The daemon check (decision 17): 13,668 of 13,668 runs identical between `daemon/daemon.py` and the mock daemon. The first part (decision 14): the second RQ0 gate spec's run list at seed count 2, 1,026 runs, every one finished; no failed guard and no wait over 30 s on a run the criterion reads but `c6-dual`'s exempt `provenance_share`. The second part (decision 15): the table's 12 non-boot default configurations held for the whole file on the 19 judging files, 228 runs, no wait over 30 s, every guard but `c2_pair` passing — that guard cannot pass on a run of a table whose every row is one configuration. The table does not change (decisions 6–8).
+- **The scores stay unopened** (decision 16): the smoke's `scores.csv`, `grades.csv`, `report.json`, `report.md` and the sealed folder holding the runner's stdout and exit code deleted on 인지오's word once the projection had taken their sizes, none of them opened.
+- **The projection** (decision 20, 10.4's upper projection scaled to 13,668 runs, counted cold): 36.7 h wall against 80 h; 200.0 GB disk against the 178.5 GB free at the smoke's start, 21.5 GB over.
+- **The room on the disk** (decision 21): the first tier before the smoke, everything under `runs/` but the first gate's folder; the second, the first gate's `runs/rq0-gate/aggregates.csv` (73.4 GB), its readings committed in `experiments/rq0-gate/`, each on 인지오's word. The budget then 251.9 GB; the third tier not reached.
+- **Shedding** (decision 22): none; no line enters as `not_run` at the final pin (sub-task 12.3).
+
 ## 2026-11-26 — the second RQ0 gate spec's deviation, the table re-read under the widened exclusion (jioh)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md`, decision 13; the second RQ0 gate spec's statement `deviations`). **A deviation of `experiments/rq0-second-gate.yaml`**, SHA-256 `f9b158380d0dc378b5b96c6529b2e4a4519e64d755ddf1d4e1cbdf69e4f09868` in place of the first pin's `72ba5a70f056cd57805257b5cdc07dbf8e8424bfdfc2e8a8cccd445709411e82`, made before the gate run starts. Still at its first pin: its driver table pinned by its path alone; the final pin follows the smoke's responses (sub-task 12.3).

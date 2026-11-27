@@ -11,6 +11,7 @@ Decided by 인지오 (`_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-c
 - **The projection** (decision 20, 10.4's upper projection scaled to 13,668 runs, counted cold): 36.7 h wall against 80 h; 200.0 GB disk against the 178.5 GB free at the smoke's start, 21.5 GB over.
 - **The room on the disk** (decision 21): the first tier before the smoke, everything under `runs/` but the first gate's folder; the second, the first gate's `runs/rq0-gate/aggregates.csv` (73.4 GB), its readings committed in `experiments/rq0-gate/`, each on 인지오's word. The budget then 251.9 GB; the third tier not reached.
 - **Shedding** (decision 22): none; no line enters as `not_run` at the final pin (sub-task 12.3).
+- **The 15 s reopen condition** (decision 19): 66 waits in the 15 s to 30 s band on the judging files' runs, each `ready_done` — 9 on `c1-compile`, build processes waiting 15.5–16.9 s under the compile rows' LOTTERY configurations, 6 of them on runs the criterion reads; 57 on the `fixed` runs under the boot default `ostep-slice-100000us`, the point settled on 2026-11-15. The executor-net question taken to 인경민 with the list on 2026-11-27; his answer: no net, the gate run proceeds (`docs/memos/2026-11-27-the-compile-wait-and-the-starvation-net.md`). The pinned spec's text does not change.
 
 ## 2026-11-26 — the second RQ0 gate spec's deviation, the table re-read under the widened exclusion (jioh)
 

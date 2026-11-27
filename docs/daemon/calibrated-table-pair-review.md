@@ -1,6 +1,6 @@
 # Calibrated table — pair review
 
-> Status: record · Created 2026-11-26 · Updated 2026-11-26
+> Status: record · Created 2026-11-26 · Updated 2026-11-27
 
 The check before the freeze of `daemon/driver-table/calibrated.yaml`, SHA-256 `2ae0be7d2bfe8248c0184d29a2c34be1b7b639c2727a5da447d35d20f3dbc166`, the tuning tool's output (`harness/CHANGELOG.md`, 2026-11-26). For every pair of rows the experiment holds against each other, one written judgement on the rows' default configurations: the values that differ between them, the scored term of each exercising core file those values can reach by the executor's rules, and whether the difference runs the way the scoring weights in `harness/scoring/scoring-spec.yaml` say. That is the prior table's pair review's sentence test (`prior-table-pair-review.md`) re-aimed at tuned rows: the row whose files weight a background job's term gives that job no less than the other row does, and the row whose files score the foreground alone gives the foreground no less. A pair that fails it is a finding, and the row stands as tuned. Each judgement is a prediction about the core files, none of which has run on this table. A row's three other entries are not reviewed.
 
@@ -215,3 +215,47 @@ Read off the re-read table's bytes by the second RQ0 gate spec's own reader, as 
 8. **`compile`'s two rows compose one configuration**, `the-same-tuned-point`, and carry `identical_pair`; the lint passes it on a calibrated table (`docs/data-contracts.md` §10 and §14). Its two files are judging files, so two of the 19 cannot meet g. On `c7-compile` the 0.9 share runs toward the DKMS jobs, against the file's only term. The first review's finding 3 (`compile/true` FIFO) no longer holds: no row's default is FIFO, every FIFO point being out of the pick.
 9. **Where the rules do not settle a moved value.** `dev/false`'s 100 ms tenure against the boot default's bottom-queue turns; the 100 ms slice and 5 s boost on `ml-train/true` as `c2-p1a`'s keystrokes meet them; the 0.6775 share on `c2-p3a`, where the file weights Kdenlive above the export. Their direction rests on the tuning set alone. The first review's finding 4 stands for `office/false`'s 500 ms boost; its photo, mail, render and transcode items are judged above.
 10. **A wait over 15 s on a picked row.** The first review's finding 5 no longer holds: `ml-train/true`'s picked point now holds at most 0.52 s on its five files. `compile`'s picked point holds waits over the second RQ0 gate spec's 15 s reopen condition on three of its ten files — 18.3 s on `tune-c1-compile-4`, 16.0 s on `tune-c1-compile-1`, 17.0 s on `tune-c7-compile-5` — each a build job's process (`gcc`, `sh`) ready and waiting (the waits file, kind `ready_done`), under the procedure's 30 s out-of-pick bound.
+
+## 2026-11-27 — finding 7's six pairs, read on the tuning set
+
+Finding 7 judges six same-mode pairs by the rules and leaves each row "as tuned". This section reads what the tuning set's scores say of those pairs. The table is unchanged, SHA-256 `c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320`; no row is judged again and no core file is read. The source is the committed points file alone (`harness/experiments/calibrated-table-tuning/points.csv.gz`), read by `_dev/research/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response/pair_directions.py` through the tuning tool's own quantity and tie (`harness/tools/harness/tuning.py`, `read_row`, `beats`); its output is `pair-directions.md` beside it.
+
+A row's quantity is the procedure's: over the cell's five tuning files, the mean of the weighted improvement of each term over the boot default, as a fraction of the boot default's value, a change under the floor read as 0. A term's reading below is that fraction for the term alone. "Beaten" is the procedure's tie rule: the cell's best point beats the point by the floor on some term of some file.
+
+### Each row's picked point beside the other row's, on the row's own files
+
+| row | points tied with the best, of 754 | picked point: quantity | the other row's point here: quantity | terms (weight): picked / the other row's |
+|---|---|---|---|---|
+| `ml-train/true` | 1 | cap 0.275: 0.440 | cap 0.725: 0.389, beaten | editor p99 (1.0): 0.663 / 0.584; training run turnaround (0.5): −0.007 / −0.001 |
+| `ml-train/false` | 1 | cap 0.725: 0.765 | cap 0.275: 0.754, beaten | editor p99 (1.0): 0.765 / 0.754 |
+| `transcode/true` | 1 | cap 0.275: 0.470 | cap 0.5: 0.448, beaten | video-editor p99 (1.0): 0.754 / 0.686; encode turnaround (0.5): −0.096 / −0.029 |
+| `transcode/false` | 1 | cap 0.5: 0.872 | cap 0.275: 0.727, beaten | video-editor p99 (1.0): 0.872 / 0.727 |
+| `render/true` | 1 | LOTTERY 50 ms, share 0.6775: 0.055 | LOTTERY 100 ms, share 0.9, cap 0.95: −0.045, beaten | editor p99 (1.0): 0.000 / −0.155; export turnaround (0.5): 0.166 / 0.175 |
+| `render/false` | 1 | LOTTERY 100 ms, share 0.9, cap 0.95: 0.517 | LOTTERY 50 ms, share 0.6775: 0.305, beaten | editor p99 (1.0): 0.517 / 0.305 |
+| `mail/true` | 754 | boot default: 0.000 | LOTTERY 100 ms, share 0.9: 0.000, tied | mailer p99 (1.0): 0.000 / 0.000 |
+| `mail/false` | 1 | LOTTERY 100 ms, share 0.9: 0.066 | boot default: 0.000, beaten | mailer p99 (1.0): 0.066 / 0.000 |
+| `photo/true` | 754 | boot default: 0.000 | LOTTERY 50 ms, share 0.9: 0.000, tied | photo-editor p99 (1.0): 0.000 / 0.000 |
+| `photo/false` | 1 | LOTTERY 50 ms, share 0.9: 0.369 | boot default: 0.000, beaten | photo-editor p99 (1.0): 0.369 / 0.000 |
+| `video-edit/true` | 754 | boot default: 0.000 | LOTTERY 100 ms, share 0.9: 0.000, tied | editor p99 (1.0): 0.000 / 0.000 |
+| `video-edit/false` | 1 | LOTTERY 100 ms, share 0.9: 0.640 | boot default: 0.000, beaten | editor p99 (1.0): 0.640 / 0.000 |
+
+### The picked configuration at each cap of the grid, on the row's own files
+
+The row's other values held, the quantity at each cap; the picked cap in bold.
+
+| row | 0.05 | 0.275 | 0.5 | 0.725 | 0.95 | none |
+|---|---|---|---|---|---|---|
+| `ml-train/true` | 0.424 | **0.440** | 0.402 | 0.389 | 0.387 | 0.420 |
+| `ml-train/false` | 0.753 | 0.754 | 0.742 | **0.765** | 0.737 | 0.715 |
+| `transcode/true` | 0.466 | **0.470** | 0.448 | −7.196 | −5.093 | −5.092 |
+| `transcode/false` | 0.855 | 0.727 | **0.872** | −1.823 | −1.264 | −1.192 |
+
+On `ml-train/true` the training run's turnaround reads between −0.007 and 0.000 across the six caps; on `transcode/true` the encode's between −0.127 (cap 0.05) and 0.037 (cap 0.725 and above).
+
+### Findings of the reading
+
+11. **No pair's direction is a tie between its two rows' points.** On each of the nine moved rows the picked point is the only point tied with the best, and the other row's point is beaten on that row's files. The three rows at the boot default — `mail/true`, `photo/true`, `video-edit/true` — are the opposite case: all 754 points tie at a quantity of 0, so nothing on those cells' files separates any configuration from another, and the pair's difference is the `false` row's alone.
+12. **On ml-train and transcode the `true` row's lower cap is the foreground term's.** The `true` cell's files weight the editor's p99 at 1.0 and the job's turnaround at 0.5. At the picked cap the editor's term reads 0.663 and 0.754; the job's turnaround reads −0.007 and −0.096, and across the grid's caps it moves far less than the editor's term does. The wanted job is held lower because the score on its own files is higher that way.
+13. **On ml-train and transcode the `false` row's cap has no monotone reading.** The `false` cell's files score the editor alone. Across the caps the quantity rises and falls — 0.753, 0.754, 0.742, 0.765, 0.737 on `ml-train/false`; 0.855, 0.727, 0.872 on `transcode/false` before the collapse at 0.725 — and the picked cap leads the next by 0.011 and 0.017. Five files a cell and no test of the difference: whether a margin of that size would hold on other draws is not shown.
+14. **On mail, photo, video-edit and render the `false` row's LOTTERY share improves the foreground's term on the tuning set.** A share of 0.9 reads 0.066, 0.369 and 0.640 on the foreground's p99 over the boot default, and on `render/false` 0.517 against 0.305 for the `true` row's smaller share. Finding 7 reads these rows, by rules 2 and 7, as giving the batch-class job the contested lane over the foreground. The tuning set's score runs the other way; the cause is not read here, and the judgement by the rules is contradicted on the tuning set, not explained.
+15. **What the pairs' difference reads as.** On these six pairs the difference between a mode's two rows is not the wanted job favoured: where the job is wanted its files still weight the foreground twice the job, and the job's turnaround barely answers to the cap; where it is unwanted the picked value rests on a narrow margin (finding 13) or on an effect the rules do not predict (finding 14). The sentence test's premise — the row whose files weight a background job's term gives that job no less — is not what the scoring weights yield on these cells. Each row stands as tuned.

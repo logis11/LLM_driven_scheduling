@@ -7,6 +7,7 @@ Working folder for `_dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost
 - `survivors.py PROCEDURE` — the grid's points surviving the out-of-pick rule over every scored tuning file.
 - `compare_tables.py --before TABLE --after TABLE` — per row, what changed between two calibrated tables and why.
 - `run_lengths.py FILE_ID ...` — each task's CPU runs between possible voluntary blocks, read off the compiled core files (a lower bound on its real runs); `run-lengths.md`, its output on the files the pair review's appended section reads.
+- `pair_directions.py [MODE ...]` — after the smoke (2026-11-27): each same-mode pair's two picked points read on both of its cells' tuning files — mean quantity, whether the cell's best beats it by the floor, each term's reading, the picked configuration at every cap; `pair-directions.md`, `pair-directions.json`, on the six pairs the pair review's finding 7 names. The committed points file alone; no core file read.
 - `deletions.md` — decision 21's first tier, deleted before the smoke on 인지오's word; its second tier and the smoke's score-bearing outputs after it.
 
 ## The smoke

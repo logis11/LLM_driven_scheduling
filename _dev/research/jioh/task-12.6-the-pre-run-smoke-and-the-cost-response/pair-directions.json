@@ -1,0 +1,949 @@
+{
+ "ml-train": {
+  "true": {
+   "files": [
+    "tune-c1-ml-train-1",
+    "tune-c1-ml-train-2",
+    "tune-c1-ml-train-3",
+    "tune-c1-ml-train-4",
+    "tune-c1-ml-train-5"
+   ],
+   "best": "mlfq-s100000-b5000000-q3-x2-c0.275",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s100000-b5000000-q3-x2-c0.275",
+    "quantity": 0.43962319493540947,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.6626982107022134,
+     "hog turnaround 0.500000": -0.006526836598198245
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s100000-b5000000-q3-x2-c0.725",
+    "quantity": 0.38892915862917843,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "editor p99 1.000000": 0.5837346250512154,
+     "hog turnaround 0.500000": -0.0006817742148955272
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.05",
+     "quantity": 0.4238710718633018,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.6393336179018732,
+      "hog turnaround 0.500000": -0.007054020213840892
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.275",
+     "quantity": 0.43962319493540947,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.6626982107022134,
+      "hog turnaround 0.500000": -0.006526836598198245
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.5",
+     "quantity": 0.40238922747707956,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.6048474774092313,
+      "hog turnaround 0.500000": -0.002527272387223965
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.725",
+     "quantity": 0.38892915862917843,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.5837346250512154,
+      "hog turnaround 0.500000": -0.0006817742148955272
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.95",
+     "quantity": 0.38686256180750184,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.5803827567749124,
+      "hog turnaround 0.500000": -0.00017782812731921278
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s100000-b5000000-q3-x2-cnone",
+     "quantity": 0.42043800875754533,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.632678411103975,
+      "hog turnaround 0.500000": -0.004042795935314104
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-ml-train-1",
+    "tune-c7-ml-train-2",
+    "tune-c7-ml-train-3",
+    "tune-c7-ml-train-4",
+    "tune-c7-ml-train-5"
+   ],
+   "best": "mlfq-s100000-b5000000-q3-x2-c0.725",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s100000-b5000000-q3-x2-c0.725",
+    "quantity": 0.7648293402085004,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.7648293402085004
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s100000-b5000000-q3-x2-c0.275",
+    "quantity": 0.7543790060328072,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "editor p99 1.000000": 0.7543790060328072
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.05",
+     "quantity": 0.7529558383971152,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.7529558383971152
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.275",
+     "quantity": 0.7543790060328072,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.7543790060328072
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.5",
+     "quantity": 0.7420335070879062,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.7420335070879062
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.725",
+     "quantity": 0.7648293402085004,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.7648293402085004
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s100000-b5000000-q3-x2-c0.95",
+     "quantity": 0.7374590095289391,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.7374590095289391
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s100000-b5000000-q3-x2-cnone",
+     "quantity": 0.7150090910351926,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.7150090910351926
+     }
+    }
+   ]
+  }
+ },
+ "transcode": {
+  "true": {
+   "files": [
+    "tune-c1-transcode-1",
+    "tune-c1-transcode-2",
+    "tune-c1-transcode-3",
+    "tune-c1-transcode-4",
+    "tune-c1-transcode-5"
+   ],
+   "best": "mlfq-s50000-b200000-q3-x2-c0.275",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s50000-b200000-q3-x2-c0.275",
+    "quantity": 0.4704691097847519,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "video-editor p99 1.000000": 0.7537826946842534,
+     "batch turnaround 0.500000": -0.09615806001425085
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s50000-b200000-q3-x2-c0.5",
+    "quantity": 0.44759837771072647,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "video-editor p99 1.000000": 0.6857712765530164,
+     "batch turnaround 0.500000": -0.028747419973853494
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.05",
+     "quantity": 0.46584278131705187,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": 0.7622162582083293,
+      "batch turnaround 0.500000": -0.12690417246550306
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.275",
+     "quantity": 0.4704691097847519,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "video-editor p99 1.000000": 0.7537826946842534,
+      "batch turnaround 0.500000": -0.09615806001425085
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.5",
+     "quantity": 0.44759837771072647,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": 0.6857712765530164,
+      "batch turnaround 0.500000": -0.028747419973853494
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.725",
+     "quantity": -7.196319582385865,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -10.812774626770105,
+      "batch turnaround 0.500000": 0.036590506382617655
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.95",
+     "quantity": -5.093077261958885,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -7.6579433334085785,
+      "batch turnaround 0.500000": 0.03665488094050407
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s50000-b200000-q3-x2-cnone",
+     "quantity": -5.092458674588269,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -7.657017820064929,
+      "batch turnaround 0.500000": 0.0366596163650501
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-transcode-1",
+    "tune-c7-transcode-2",
+    "tune-c7-transcode-3",
+    "tune-c7-transcode-4",
+    "tune-c7-transcode-5"
+   ],
+   "best": "mlfq-s50000-b200000-q3-x2-c0.5",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s50000-b200000-q3-x2-c0.5",
+    "quantity": 0.8716020744094564,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "video-editor p99 1.000000": 0.8716020744094564
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s50000-b200000-q3-x2-c0.275",
+    "quantity": 0.7268898797449435,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "video-editor p99 1.000000": 0.7268898797449435
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.05",
+     "quantity": 0.8545063333117299,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": 0.8545063333117299
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.275",
+     "quantity": 0.7268898797449435,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": 0.7268898797449435
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.5",
+     "quantity": 0.8716020744094564,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "video-editor p99 1.000000": 0.8716020744094564
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.725",
+     "quantity": -1.8227697441568504,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -1.8227697441568504
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s50000-b200000-q3-x2-c0.95",
+     "quantity": -1.2640876674717125,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -1.2640876674717125
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s50000-b200000-q3-x2-cnone",
+     "quantity": -1.1920503069461383,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "video-editor p99 1.000000": -1.1920503069461383
+     }
+    }
+   ]
+  }
+ },
+ "render": {
+  "true": {
+   "files": [
+    "tune-c1-render-1",
+    "tune-c1-render-2",
+    "tune-c1-render-3",
+    "tune-c1-render-4",
+    "tune-c1-render-5"
+   ],
+   "best": "lottery-s50000-w0.6775-cnone",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "lottery-s50000-w0.6775-cnone",
+    "quantity": 0.05517302974329385,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.0,
+     "bulk turnaround 0.500000": 0.16551908922988154
+    }
+   },
+   "the_other_rows_point": {
+    "point": "lottery-s100000-w0.9-c0.95",
+    "quantity": -0.04477563193401212,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "editor p99 1.000000": -0.154828155237446,
+     "bulk turnaround 0.500000": 0.17532941467285562
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.725,
+     "point": "lottery-s50000-w0.6775-c0.725",
+     "quantity": 0.036328046297944096,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.0,
+      "bulk turnaround 0.500000": 0.10898413889383228
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "lottery-s50000-w0.6775-c0.95",
+     "quantity": 0.0547899893860691,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.0,
+      "bulk turnaround 0.500000": 0.16436996815820729
+     }
+    },
+    {
+     "cap": null,
+     "point": "lottery-s50000-w0.6775-cnone",
+     "quantity": 0.05517302974329385,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0,
+      "bulk turnaround 0.500000": 0.16551908922988154
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-render-1",
+    "tune-c7-render-2",
+    "tune-c7-render-3",
+    "tune-c7-render-4",
+    "tune-c7-render-5"
+   ],
+   "best": "lottery-s100000-w0.9-c0.95",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "lottery-s100000-w0.9-c0.95",
+    "quantity": 0.5168610855864121,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.5168610855864121
+    }
+   },
+   "the_other_rows_point": {
+    "point": "lottery-s50000-w0.6775-cnone",
+    "quantity": 0.30452450006873283,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "editor p99 1.000000": 0.30452450006873283
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.95,
+     "point": "lottery-s100000-w0.9-c0.95",
+     "quantity": 0.5168610855864121,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.5168610855864121
+     }
+    },
+    {
+     "cap": null,
+     "point": "lottery-s100000-w0.9-cnone",
+     "quantity": 0.46840889942213126,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.46840889942213126
+     }
+    }
+   ]
+  }
+ },
+ "mail": {
+  "true": {
+   "files": [
+    "tune-c1-mail-1",
+    "tune-c1-mail-2",
+    "tune-c1-mail-3",
+    "tune-c1-mail-4",
+    "tune-c1-mail-5"
+   ],
+   "best": "mlfq-s500-b10000-q3-x2-cnone",
+   "tied": 754,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "mailer p99 1.000000": 0.0
+    }
+   },
+   "the_other_rows_point": {
+    "point": "lottery-s100000-w0.9-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "mailer p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.05",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.275",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.5",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.725",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.95",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s10000-b100000-q3-x2-cnone",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.0
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-mail-1",
+    "tune-c7-mail-2",
+    "tune-c7-mail-3",
+    "tune-c7-mail-4",
+    "tune-c7-mail-5"
+   ],
+   "best": "lottery-s100000-w0.9-cnone",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "lottery-s100000-w0.9-cnone",
+    "quantity": 0.06632730854343032,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "mailer p99 1.000000": 0.06632730854343032
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "mailer p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.95,
+     "point": "lottery-s100000-w0.9-c0.95",
+     "quantity": 0.06202996482238802,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "mailer p99 1.000000": 0.06202996482238802
+     }
+    },
+    {
+     "cap": null,
+     "point": "lottery-s100000-w0.9-cnone",
+     "quantity": 0.06632730854343032,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "mailer p99 1.000000": 0.06632730854343032
+     }
+    }
+   ]
+  }
+ },
+ "photo": {
+  "true": {
+   "files": [
+    "tune-c1-photo-1",
+    "tune-c1-photo-2",
+    "tune-c1-photo-3",
+    "tune-c1-photo-4",
+    "tune-c1-photo-5"
+   ],
+   "best": "mlfq-s500-b10000-q3-x2-cnone",
+   "tied": 754,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "photo-editor p99 1.000000": 0.0
+    }
+   },
+   "the_other_rows_point": {
+    "point": "lottery-s50000-w0.9-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "photo-editor p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.05",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.275",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.5",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.725",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.95",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s10000-b100000-q3-x2-cnone",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.0
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-photo-1",
+    "tune-c7-photo-2",
+    "tune-c7-photo-3",
+    "tune-c7-photo-4",
+    "tune-c7-photo-5"
+   ],
+   "best": "lottery-s50000-w0.9-cnone",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "lottery-s50000-w0.9-cnone",
+    "quantity": 0.36902966019783734,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "photo-editor p99 1.000000": 0.36902966019783734
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "photo-editor p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.95,
+     "point": "lottery-s50000-w0.9-c0.95",
+     "quantity": 0.07951459006269171,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "photo-editor p99 1.000000": 0.07951459006269171
+     }
+    },
+    {
+     "cap": null,
+     "point": "lottery-s50000-w0.9-cnone",
+     "quantity": 0.36902966019783734,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "photo-editor p99 1.000000": 0.36902966019783734
+     }
+    }
+   ]
+  }
+ },
+ "video-edit": {
+  "true": {
+   "files": [
+    "tune-c1-video-edit-1",
+    "tune-c1-video-edit-2",
+    "tune-c1-video-edit-3",
+    "tune-c1-video-edit-4",
+    "tune-c1-video-edit-5"
+   ],
+   "best": "mlfq-s500-b10000-q3-x2-cnone",
+   "tied": 754,
+   "read": 754,
+   "picked": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.0
+    }
+   },
+   "the_other_rows_point": {
+    "point": "lottery-s100000-w0.9-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.05,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.05",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.275,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.275",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.5,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.5",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.725,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.725",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": 0.95,
+     "point": "mlfq-s10000-b100000-q3-x2-c0.95",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    },
+    {
+     "cap": null,
+     "point": "mlfq-s10000-b100000-q3-x2-cnone",
+     "quantity": 0.0,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.0
+     }
+    }
+   ]
+  },
+  "false": {
+   "files": [
+    "tune-c7-video-edit-1",
+    "tune-c7-video-edit-2",
+    "tune-c7-video-edit-3",
+    "tune-c7-video-edit-4",
+    "tune-c7-video-edit-5"
+   ],
+   "best": "lottery-s100000-w0.9-cnone",
+   "tied": 1,
+   "read": 754,
+   "picked": {
+    "point": "lottery-s100000-w0.9-cnone",
+    "quantity": 0.6401184904754852,
+    "infinite": false,
+    "tied_with_best": true,
+    "terms": {
+     "editor p99 1.000000": 0.6401184904754852
+    }
+   },
+   "the_other_rows_point": {
+    "point": "mlfq-s10000-b100000-q3-x2-cnone",
+    "quantity": 0.0,
+    "infinite": false,
+    "tied_with_best": false,
+    "terms": {
+     "editor p99 1.000000": 0.0
+    }
+   },
+   "cap_sweep": [
+    {
+     "cap": 0.95,
+     "point": "lottery-s100000-w0.9-c0.95",
+     "quantity": 0.39552745263800143,
+     "infinite": false,
+     "tied_with_best": false,
+     "terms": {
+      "editor p99 1.000000": 0.39552745263800143
+     }
+    },
+    {
+     "cap": null,
+     "point": "lottery-s100000-w0.9-cnone",
+     "quantity": 0.6401184904754852,
+     "infinite": false,
+     "tied_with_best": true,
+     "terms": {
+      "editor p99 1.000000": 0.6401184904754852
+     }
+    }
+   ]
+  }
+ }
+}

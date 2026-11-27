@@ -13,3 +13,7 @@ Decision 21's first tier, on 인지오's word of 2026-11-26: everything under `r
 | `runs/.cache/` | 1.2 GB | the runner's default execution cache (`harness/runner.yaml`), the earlier runs' program outputs |
 
 The second tier (the first gate's `aggregates.csv`, 73.4 GB) and the third (its run directories, about 26 GB) wait on the upper disk projection and on 인지오's word.
+
+## The second tier — 2026-11-27
+
+The upper disk projection (`projection.json`) is 200.0 GB against 178.5 GB free at the smoke's start, 21.5 GB over. Decision 21's second tier, on 인지오's word of 2026-11-27: the first gate's `runs/rq0-gate/aggregates.csv`, 73,370,157,147 bytes, last written 2026-11-18 04:11. Its readings are committed in `harness/experiments/rq0-gate/` — `report.json.gz`, `report.md`, `runs.sha256.csv` and `post-hoc/`. Free on the data volume 161.1 GB before, 234.5 GB after, with the smoke's outputs still on the disk; the budget becomes 251.9 GB, the free space at the smoke's start with the file's bytes added, and the upper projection is within it. The third tier is not reached.

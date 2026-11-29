@@ -1,0 +1,54 @@
+# The audit's tuning-set runs (sub-task 13.2, _dev/docs/spec/jioh/task-13.2-the-audit.md, decision 7): the tuning
+# run's own runs re-run with their traces kept, for the trace diagnostics on the 160 tuning files — the share of the
+# foreground's scored latency spent behind its own work, and the share of its CPU received in the batch class.
+#
+# `tools/rerun.py` reads this file (`tools/harness/reruns.py`). On every tuning file it runs the boot default's
+# point and, where the file's cell's row in the calibrated table composes another point, that point: each a run of
+# the tuning run (sub-task 12.5) — the oracle condition under a table whose every row is the point — run by the
+# tuning procedure's own run function on the procedure's pinned programs (simulator@841dc81131cb,
+# daemon@62c71f0d2de0) and tuning set, with nothing deleted. Each trace is held against the SHA-256 the tuning run
+# recorded for it in its trace hash list. 240 runs: 160 under the boot default, 80 under the 16 rows that moved.
+#
+# The traces are kept until the audit is done and deleted on 인지오's word (decision 7).
+
+reruns: audit-tuning-reruns
+
+pins:
+  procedure: {path: harness/experiments/calibrated-table-tuning.yaml, sha256: 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236}
+  hashes:    {path: harness/experiments/calibrated-table-tuning/runs.sha256.csv, sha256: dd0a06e98b581d172d08726691f379e95bbd891a6eec2973c30f0000551c1c3b}
+  table:     {path: daemon/driver-table/calibrated.yaml, sha256: c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320}
+
+# Each cell's point: the configuration its row in the pinned table composes; the lint holds each against the row.
+cells:
+  browsing/true:    mlfq-s10000-b100000-q3-x2-cnone
+  browsing/false:   mlfq-s20000-b1000000-q3-x2-c0.05
+  office/true:      mlfq-s10000-b100000-q3-x2-cnone
+  office/false:     mlfq-s10000-b500000-q3-x2-c0.05
+  mail/true:        mlfq-s10000-b100000-q3-x2-cnone
+  mail/false:       lottery-s100000-w0.9-cnone
+  dev/true:         mlfq-s10000-b100000-q3-x2-cnone
+  dev/false:        lottery-s100000-w0.01-cnone
+  photo/true:       mlfq-s10000-b100000-q3-x2-cnone
+  photo/false:      lottery-s50000-w0.9-cnone
+  meeting/true:     mlfq-s10000-b100000-q3-x2-cnone
+  meeting/false:    edf-s500-cnone
+  gaming/true:      mlfq-s10000-b100000-q3-x2-cnone
+  gaming/false:     edf-s500-cnone
+  media/true:       mlfq-s10000-b100000-q3-x2-cnone
+  media/false:      mlfq-s10000-b100000-q3-x2-cnone
+  video-edit/true:  mlfq-s10000-b100000-q3-x2-cnone
+  video-edit/false: lottery-s100000-w0.9-cnone
+  compile/true:     lottery-s100000-w0.9-cnone
+  compile/false:    lottery-s100000-w0.9-cnone
+  ml-train/true:    mlfq-s100000-b5000000-q3-x2-c0.275
+  ml-train/false:   mlfq-s100000-b5000000-q3-x2-c0.725
+  render/true:      lottery-s50000-w0.6775-cnone
+  render/false:     lottery-s100000-w0.9-c0.95
+  transcode/true:   mlfq-s50000-b200000-q3-x2-c0.275
+  transcode/false:  mlfq-s50000-b200000-q3-x2-c0.5
+  indexing/true:    mlfq-s10000-b100000-q3-x2-cnone
+  indexing/false:   mlfq-s10000-b100000-q3-x2-cnone
+  backup/true:      mlfq-s10000-b100000-q3-x2-cnone
+  backup/false:     mlfq-s10000-b100000-q3-x2-cnone
+  idle/true:        mlfq-s10000-b100000-q3-x2-cnone
+  idle/false:       mlfq-s10000-b100000-q3-x2-cnone

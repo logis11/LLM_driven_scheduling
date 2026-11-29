@@ -28,7 +28,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from harness import search, tuning  # noqa: E402
+from harness import reruns, search, tuning  # noqa: E402
 from harness.evaluator import EXPERIMENTS, SPEC_SCHEMA, at_first_pin, lint_spec, load_spec  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -82,6 +82,13 @@ def main():
             doc = load_spec(spec_path)
         except Exception:                              # the experiment lint reports an unreadable file
             doc = None
+        if reruns.is_reruns_spec(doc):
+            errors = reruns.lint(doc, args.root)
+            print(f"{spec_path.name}: reruns {doc.get('reruns')}, {len(doc.get('cells') or {})} cells")
+            for e in errors:
+                print(f"  {e}")
+            total += len(errors)
+            continue
         if search.is_search_spec(doc) or tuning.is_tuning_procedure(doc):
             errors, record = (lint_search(spec_path, doc, args.build, args.root) if search.is_search_spec(doc)
                               else lint_tuning(spec_path, doc, args.root))

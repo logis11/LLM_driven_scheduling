@@ -2,6 +2,15 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-29 — the audit's tuning-set reruns: a reruns spec and its tool (jioh)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-13.2-the-audit.md`, decision 7: the 160 tuning files run under `oracle`, the boot default and each configuration the calibrated table picks, by a spec committed before the runs, the traces kept until the audit is done; the form, the tuning run's own runs reproduced, decided in 13.2's session). **A new spec kind and its tool**, for the trace diagnostics' runs on the driver table tuning set; nothing the tuning procedure, the second RQ0 gate spec or any gate run executes changes.
+
+- **`experiments/audit-tuning-reruns.yaml`**, schema `experiments/schema/reruns-spec.schema.json`: the tuning procedure (SHA-256 `5502651b…`), the tuning run's trace hash list `calibrated-table-tuning/runs.sha256.csv` (`dd0a06e9…`) and the calibrated table (`c99e1f67…`) pinned by path and SHA-256; per cell the point its row composes. 240 runs: the boot default's point on each of the 160 files, and the row's point on the 80 files of the 16 rows that moved.
+- **`tools/rerun.py`** over `tools/harness/reruns.py`: the runs by the tuning procedure's own run function (`tuning.work`) on its pinned programs and tuning set, nothing deleted, each trace held against the hash the tuning run recorded; `runs/audit-tuning-reruns/reruns.csv`. Exit 2 on a trace that differs.
+- **The experiment lint** reads a reruns spec (a top-level `reruns` key) by its own lint: the schema, the pins' bytes, each cell's point against the pinned table's row and the procedure's grid. `tools/tests/test_reruns.py` (5).
+- **Checked before the commit**: `tune-c7-mail-1` under the boot default's point and under `mail/false`'s `lottery-s100000-w0.9-cnone`, both traces byte-identical to the tuning run's.
+
 ## 2026-11-27 — the second RQ0 gate spec at its final pin (jioh)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-12.3-the-second-rq0-gate-spec.md`, decisions 3, 4 and 18; the spec's statement `first-and-final-pin`). **The final pin of `experiments/rq0-second-gate.yaml`**: SHA-256 `4e68ba0f3fab2d327b168f0aee250c03130a1f2b2b4512f3fff34347da0658cf`, in place of `f9b158380d0dc378b5b96c6529b2e4a4519e64d755ddf1d4e1cbdf69e4f09868` (the first pin's `72ba5a70…` with the deviation of 2026-11-26).

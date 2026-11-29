@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reruns spec",
+  "description": "Re-runs of the tuning run's own runs with their traces kept (harness/tools/harness/reruns.py; sub-task 13.2, decision 7).",
+  "type": "object",
+  "required": ["reruns", "pins", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "reruns": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "pins": {
+      "type": "object",
+      "required": ["procedure", "hashes", "table"],
+      "additionalProperties": false,
+      "properties": {
+        "procedure": {"$ref": "#/$defs/pin"},
+        "hashes": {"$ref": "#/$defs/pin"},
+        "table": {"$ref": "#/$defs/pin"}
+      }
+    },
+    "cells": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z-]+/(true|false)$"},
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

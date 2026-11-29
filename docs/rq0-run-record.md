@@ -2,7 +2,7 @@
 
 > Status: record · Created 2026-11-18 · Updated 2026-11-29
 
-The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end.
+The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening.
 
 ## The outcome
 
@@ -366,3 +366,20 @@ The verdict count beside the primary's 9 of 19:
 - The hash manifest: `harness/experiments/rq0-second-gate/runs.sha256.csv` — every run's trace hash and records hash, 13,668 lines.
 - The run's operational record: `_dev/research/jioh/task-12.7-the-second-rq0-gate-run/` — the launcher, the blind reading, the resume exercise; under `run/`, the start and the stop, the log, the run and stage times, the verdict line and the exit code, the blind reading's output, the opening.
 - The run's outputs stay on disk, `runs/rq0-second-gate` and `runs/rq0-second-gate.cache`; their removal is a later decision.
+
+### 2026-11-29 — the merged foregrounds (a finding after the opening)
+
+A finding on what the second gate measured on 13 of its 19 judging files, read after the opening on the tuning run's points file and the run's traces (`_dev/research/jioh/task-12.7-the-second-rq0-gate-run/findings-8-14/`). The verdict stands as run: the statement `invalid-verdict` reads a non-exempt guard failure on a run the criterion reads, and this is none.
+
+**The files.** On 13 judging files the weight-1.0 term is an application the dataset carries as one task, every process of its tree and all its threads merged into one event stream (the 9.5 interactive-typing slice's decision D14): VS Code's `input_latency` on `c1-compile`, `c7-compile`, `c1-ml-train`, `c7-ml-train`, `c2-p1a` and `c7-dev` (`code-editor`: the main, renderer, GPU and five utility processes); Kdenlive's `app_latency` on `c1-render`, `c1-transcode`, `c2-p3a`, `c7-render`, `c7-transcode` and `c7-video-edit` (`video-editor`); GIMP's on `c7-photo` (`image-editor`). Five of the nine files that met g are among them: `c7-dev`, `c7-ml-train`, `c1-transcode`, `c7-transcode`, `c7-video-edit`.
+
+**What the merge carries.**
+- VS Code's keystroke run is the tree's CPU from one keystroke to the next, less the idle rate (D13, the window rule), measured with a TypeScript project open and the language server re-checking the file after each keystroke, median 77.1 ms (D25); the archetype's program serves the next keystroke after that run ends. VS Code's documentation places extensions in the extension host, isolated from the renderer process the user interacts with (`vscode-extension-host`, `vscode-process-sandbox`), and language servers in separate processes (`vscode-language-server-guide`, `tsserver`); it does not state whether a keystroke's echo waits for the language server.
+- Kdenlive's preview-render operation: `kdenlive_render` holds 94.7 % of the operation's CPU, in a tree of 28 processes (`_dev/research/jioh/task-9.5-interactive-typing/campaign/results-windows.md`, `results-same-machine.md`).
+- GIMP's unsharp-mask operation: one `gimp` thread does the filter's work, the thread that serves the pointer events in the driven phase (the same campaign files), with the tree pinned to one CPU (D21). The manual states that "Not all features" use multi-threading (`gimp-manual-preferences`) and that plug-ins are separate programs (`gimp-manual-plugins`); the merge adds the `script-fu` plug-in, near no CPU.
+
+**What it does in the runs.**
+- The foreground is batch class for 76 % to 99 % of its CPU on `c1-compile`, `c7-compile`, `c7-mail`, `c7-photo`, `c7-video-edit` and `c7-render`, under the boot default and under the rows' configurations: behind on its own wakes, it runs for seconds without a voluntary block (rule B1).
+- A share of its scored latency is spent behind its own work, which no configuration reorders: under `oracle` 43 % on `c7-compile`, 80 % on `c7-dev`, 47 % on `c7-ml-train`, 62 % on `c2-p1a`, 88 % on `c7-video-edit`, 49 % on `c7-render`, 45 % on `c7-photo`, 37 % on `c7-transcode`.
+- The calibrated table's pair review, findings 8 and 14 (`docs/daemon/calibrated-table-pair-review.md`), read the batch class as the background job and a LOTTERY share as the background's; on these files a share of 0.9 with a 100 ms tenure runs toward the batch-class foreground. `compile`'s two rows, one configuration, rest on that.
+- Rule B1's memo (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §4) holds the editor's wake protected because the editor blocks after each burst and the scored wait is `ready_wait` with cause `wake`; on these files the editor does not block between its wakes, and since 2026-10-30 the term is `input_latency`, which counts the queue (`docs/harness/metrics.md` §6.12).

@@ -782,6 +782,16 @@ Status legend: `verified` (coordinates confirmed against primary sources, date g
 - role: the TypeScript language server, as its wiki states it: `tsserver` "is a node executable that encapsulates the TypeScript compiler and language services, and exposes them through a JSON protocol"; it "listens on `stdin` and writes messages back to `stdout`", its requests asynchronous.
 - status: verified (2026-11-29)
 
+### `gimp-manual-preferences`
+- cite: The GIMP Documentation Team. *GNU Image Manipulation Program User Manual* (2.10), "Preferences Dialog", §1.2 System Resources, docs.gimp.org/2.10/en/gimp-pimping.html (accessed 2026-11-29; SHA-256 `45028fe9aca96e464e65e4a3cab46ba96aab5f7e795546da250cd3e57e5e2afd`).
+- role: GIMP 2.10's threads, as its manual states them under "Number of threads to use": "Multi-threading allows making use of multiple cores for processing. Not all features make use of that for the moment"; "multi-threading happens through GEGL processing, but also in GIMP core itself, for instance to separate painting from display". It does not say which thread runs a filter.
+- status: verified (2026-11-29)
+
+### `gimp-manual-plugins`
+- cite: The GIMP Documentation Team. *GNU Image Manipulation Program User Manual* (2.10), "Plugins", §1, docs.gimp.org/2.10/en/gimp-scripting.html (accessed 2026-11-29; SHA-256 `e26581513807d988a229980825f64396c7a05b3d9450ca5693b096fcd1917b07`).
+- role: GIMP 2.10's plug-ins, as its manual states them: "GIMP plugins are external programs that run under the control of the main GIMP application"; "plugins are separate programs, they communicate with GIMP in a special way".
+- status: verified (2026-11-29)
+
 ## Grounding — talk, conference abstract or news report (footnotes)
 
 ### `lavd-ossna24`

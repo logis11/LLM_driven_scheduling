@@ -1,6 +1,6 @@
 # 5권 · Generated layer: 열여섯 task set으로 만든 1,562개 파일
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-11-29
 
 **왜 손으로 쓴 core set 옆에 생성한 층이 있고, 그 파일들은 어떤 규칙으로 만들어지며 어떻게 점수를 받나.**
 
@@ -1112,7 +1112,7 @@ batch 작업이 있는 A와 2 s 가운데가 만나는 경우입니다(테스트
 5. **Freeze.** 고른 N과 K를 RQ4 experiment spec에 미리 등록한다.
 6. **Report as a sweep.** 결과를 N(과 K)의 범위에 걸쳐 보고한다.
 
-계획의 "When" 표는 이 단계들이 언제 도는지를 적습니다. step 3은 9.19의 spec 세션에서 했고(아래 9.2), "the need measured with no rule"은 Phase 12의 두 번째 RQ0 run 뒤에, 그 run이 쓰는 table과 program으로, `oracle`과 `random`만으로(LLM 없이) 하며(Phase 11 spec decision 10), 나머지 단계는 RQ4 experiment spec 세션에서 합니다. `_dev/TODO.md`의 backlog에 이 두 덩어리가 각각 한 줄씩 있습니다.
+계획의 "When" 표는 이 단계들이 언제 도는지를 적습니다. step 3은 9.19의 spec 세션에서 했고(아래 9.2), "the need measured with no rule"은 세 번째 RQ0 gate run 뒤에, 고친 foreground model 위에서 그 run이 쓰는 table과 program으로, `oracle`과 `random`만으로(LLM 없이) 하며(Phase 11 spec decision 10, Phase 13 spec decision 7), 나머지 단계는 RQ4 experiment spec 세션에서 합니다. `_dev/TODO.md`의 backlog에 이 두 덩어리가 각각 한 줄씩 있습니다.
 
 계획 파일 안에서 단계 번호가 어긋났습니다. "When" 표는 "need measured with no rule"을 **step 0**이라 부르고 나중 단계를 "1, 2, 4, 5, 6"이라고 적지만, 아래의 "Steps" 목록은 같은 측정을 **1.** 로 번호 매깁니다. 인지오가 2026-10-16에 "Steps" 목록의 번호, 곧 **step 1**로 정했습니다(9.15 작업 목록 W-0481). 그래서 문서들은 이 측정을 step 1로 부릅니다. daemon guide §9.3은 "the hold-time plan's no-rule measurement (its step 1)", `docs/harness/metrics.md` §8의 flip count and cost 행은 "read by the hold-time plan's no-rule measurement, its step 1"이라고 적고, research proposal과 research-claims의 RQ4 문장도 같은 번호를 씁니다. `_dev/TODO.md`의 backlog 두 줄도 "step 1"과 "steps 2, 4, 5, 6"으로 고쳤습니다. 계획 파일의 "When" 표(`0`과 `1, 2, 4, 5, 6`)는 개발 이력이라 손대지 않았으므로, 그 표의 번호만 남은 어긋남입니다. 이 권은 "규칙 없이 필요성을 재는 측정(계획의 step 1)"이라고 부릅니다.
 
@@ -1210,7 +1210,7 @@ flap-stress의 split은 return grid와 다릅니다. 쌍을 나누지 않고, **
 
 | 쓰임 | 언제 | 무엇이 준비되어 있나 |
 |---|---|---|
-| 규칙 없이 필요성 재기(계획의 step 1) | Phase 12의 두 번째 RQ0 run 뒤, 그 run이 쓰는 table과 program으로 | flap-stress set(9.19), C4 파일(저작된 `c4-*`), 그리고 9.21이 만든 `flip_cost` 보고 줄 |
+| 규칙 없이 필요성 재기(계획의 step 1) | 세 번째 RQ0 gate run 뒤, 고친 foreground model 위에서 그 run이 쓰는 table과 program으로 | flap-stress set(9.19), C4 파일(저작된 `c4-*`), 그리고 9.21이 만든 `flip_cost` 보고 줄 |
 | N, K를 tuning 반에서 고르기 | RQ4 experiment spec 세션 | flap-stress의 `split: tuning`, return grid의 `split: tuning` |
 | 고른 값을 measurement 반에서 재고 sweep으로 보고 | RQ4 run | `split: measurement` 쪽 |
 
@@ -2061,7 +2061,7 @@ README의 문장: "If you edit any timeline, variant file, `archetypes.yaml`, a 
 
 | 무엇 | 언제 | 기록 |
 |---|---|---|
-| 규칙 없이 flap의 필요성 재기(계획의 step 1; flap-stress set과 저작된 C4 파일 `c4-*`, `oracle`과 `random`) | Phase 12의 두 번째 RQ0 run 뒤, 그 run이 쓰는 table과 program으로 | hold-time 계획; Phase 11 spec decision 10; backlog |
+| 규칙 없이 flap의 필요성 재기(계획의 step 1; flap-stress set과 저작된 C4 파일 `c4-*`, `oracle`과 `random`) | 세 번째 RQ0 gate run 뒤, 고친 foreground model 위에서 그 run이 쓰는 table과 program으로 | hold-time 계획; Phase 11 spec decision 10; Phase 13 spec decision 7; backlog |
 | generated 파일을 쓰는 첫 run | RQ1·RQ4 run | — |
 
 다섯 generated manifest의 hash와 CI run의 재현 확인(`_dev/TODO.md` 9.16 줄)은 2026-10-17에 9.16에서 끝났습니다(12.8).

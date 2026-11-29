@@ -1,5 +1,5 @@
 # Data Contracts — every format in the project, with examples
-> Status: normative · Created 2026-08-28 · Updated 2026-11-26
+> Status: normative · Created 2026-08-28 · Updated 2026-11-29
 
 Everything the three of us build talks to everything else through data — a file one side writes and another side reads. Each such format is a **contract**: as long as both sides honor it, we can work independently and integration stays boring. This document lists every contract in the project, shows what each one looks like with examples — real where the dataset's files hold them (§2–§4), illustrative elsewhere — and explains every example in plain sentences. Same audience as `background-guide.md`: general CS knowledge is enough, no OS background needed.
 
@@ -64,7 +64,7 @@ The dotted lines are the deliberate cheat paths, and they are the experiment's c
 | 6 | Config schedule | JSON | daemon → simulator | **frozen** |
 | 7 | Recognition log | JSON | daemon → harness | **frozen** (envelope; the `proposal` slot follows contract 5) |
 | 8 | Trace | JSONL, `*.trace.jsonl(.gz)` | simulator → harness | **frozen** |
-| 9 | Driver table | YAML, `daemon/driver-table/{prior,calibrated}.yaml`, schema `daemon/driver-table/schema/driver-table.schema.json` | 인지오 → daemon (config mapper) | **frozen** (format; the prior table written, the calibrated table not yet tuned) |
+| 9 | Driver table | YAML, `daemon/driver-table/{prior,calibrated}.yaml`, schema `daemon/driver-table/schema/driver-table.schema.json` | 인지오 → daemon (config mapper) | **frozen** (format; the prior table written, it ran the first RQ0 gate; the calibrated table tuned and frozen 2026-11-26, `c99e1f67…`, it ran the second RQ0 gate) |
 | 10 | Invocation | a command line — named flags, absolute paths, an exit code | runner → daemon, runner → simulator | **frozen** (2026-09-11) |
 
 ---

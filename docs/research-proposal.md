@@ -1,5 +1,5 @@
 # A Semantic Recognition Layer for Operating Systems
-> Status: draft — for team review · Created 2026-08-15 · Updated 2026-11-21
+> Status: draft — for team review · Created 2026-08-15 · Updated 2026-11-29
 
 **Removing hardcoded semantic knowledge from the OS, validated on CPU scheduling**
 
@@ -456,7 +456,7 @@ All three keep `reasoning`, `situation`, and `system`. The read scope is applied
 | B | Understanding of which algorithm class fits a situation | General CS knowledge |
 | C | Ability to calibrate constants for a system it has never seen | System-specific knowledge it does not have |
 
-**Two tables.** The **prior table** is written from scheduling theory before any measurement and is used only for the pre-registered headroom gate (RQ0). The **calibrated table** is tuned per row on the disjoint driver table tuning set (workload building plan §4) and produces every reported result; its default per row is the algorithm whose tuned entry scored best there.
+**Two tables.** The **prior table** is written from scheduling theory before any measurement and ran the first pre-registered headroom gate (RQ0); the second ran on the calibrated table. The **calibrated table** is tuned per row on the disjoint driver table tuning set (workload building plan §4) and produces every reported result; its default per row is the algorithm whose tuned entry scored best there.
 
 **Reading the outcome — and the tie built into it.** Because the calibrated default is, by construction, the best-scoring algorithm for the row, `llm_algo` cannot beat `llm_vocab` on it when the situation reading is correct: naming the default reproduces `llm_vocab`, naming anything else gets a tuned-but-worse entry. The only way `llm_algo` gains is when the reading was wrong and the named algorithm suits the true situation better than the misread row's default. The delegation rung is therefore scored three ways, none of which asks for a gain that the design forbids:
 

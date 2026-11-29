@@ -1,6 +1,6 @@
 # 4권 · 51개의 coreset: 파일마다 어떤 질문에 답하나
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-11-29
 
 **core set의 파일 하나하나는 무슨 상황을 적고, 어떤 label을 달고, 어떤 질문에 답하나.**
 
@@ -1858,7 +1858,7 @@ scoring spec의 C7(attribute counterpart 그룹) 항목은 base를 선언하고 
 
 RQ0에서 C7(attribute counterpart 그룹)의 판정 파일은 열하나(browsing, office, dev, photo, meeting, gaming, video-edit, compile, ml-train, render, transcode), 보고 파일은 다섯(mail, media, idle, indexing, backup)입니다. RQ0 gate spec의 statement `prior-table-structure`는 C7 판정 파일 아홉 개에 대해 알려진 성질 하나를 미리 적어 둡니다. prior driver table의 32개 row는 서로 다른 설정 8개만 가지며, MLFQ에 상한 0.05인 row가 열셋(주기형이 아닌 mode의 모든 `false` row)입니다. 그래서 browsing, office, dev, photo, video-edit, compile, ml-train, render, transcode의 counterpart에서는 무작위로 뽑은 row가 13/32, 약 41 %의 확률로 oracle과 같은 설정이 되고, 이 아홉 파일의 gap에는 구조적 천장이 있습니다. statement는 이것이 gate를 보수적으로 만들며, 실패가 이 아홉에 몰리면 실패 절차가 먼저 table을 점검한다고 적습니다.
 
-- **prior driver table** — 측정 전에 scheduling 이론만으로 쓴 driver table입니다. RQ0 gate에만 쓰입니다(`daemon/driver-table/prior.yaml`). 보고되는 결과는 따로 tuning한 calibrated table이 냅니다.
+- **prior driver table** — 측정 전에 scheduling 이론만으로 쓴 driver table입니다. 첫 번째 RQ0 gate를 돌렸습니다(`daemon/driver-table/prior.yaml`). 두 번째 RQ0 gate는 따로 tuning한 calibrated table로 돌았고, 보고되는 결과도 calibrated table이 냅니다.
 
 ---
 

@@ -1,7 +1,7 @@
 # 두 번째 RQ0 gate의 결과 — FAIL, 19개 중 9개
 
 > Status: memo · Created 2026-11-29 · Updated 2026-11-29
-> 열림 — 그다음에 무엇을 할지는 팀이 정해요(두 번째 RQ0 gate spec의 statement `failure-procedure`). run의 기록은 `docs/rq0-run-record.md`의 2026-11-29 section, report는 `harness/experiments/rq0-second-gate/`에 있어요.
+> 닫힘 — 실제 experiment는 시작하지 않고, dataset의 foreground model을 고친 뒤 RQ0 gate를 다시 물어요(아래 "닫힘"). 두 분께 지금 부탁하는 것은 없어요. run의 기록은 `docs/rq0-run-record.md`의 2026-11-29 section, report는 `harness/experiments/rq0-second-gate/`에 있어요.
 > From 인지오 to 인경민, 박이안.
 
 ## 결과
@@ -58,3 +58,9 @@ report를 연 뒤에 run의 trace와 tuning run의 points 파일을 읽다가 �
 - B1 memo(2026-09-09)는 "editor는 burst 뒤에 block하고, 채점은 `ready_wait`"라는 전제로 editor가 보호된다고 봤어요. 이 파일들에서는 editor가 block하지 않고, 2026-10-30부터 채점은 queue를 세는 `input_latency`예요.
 - 경민님께: B1과 executor에 대해 의견이 있으면 알려 주세요. 이 파일들에서 batch class가 foreground를 담는 것이 simulator의 의도인지가 질문이에요.
 - 이안님께: daemon에 영향은 없어요. calibrated table의 몇 row가 이름이 말하는 이유와 다른 이유로 이기고 있다는 것만 알아 두세요.
+
+## 닫힘 (2026-11-29)
+
+- 열린 질문(gate가 FAIL이어도 실제 experiment를 시작할지)의 답은 "시작하지 않아요"예요. 위 "추가"의 합쳐진 foreground를 dataset의 model 결함으로 보고, Phase 13에서 foreground model을 고친 뒤 RQ0 gate를 세 번째로 물어요(`_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`, decision 7).
+- "인지오가 할 일" 2번의 read-only configuration search는 하지 않아요. 원인이 table이 아니라 dataset의 model에 있다는 것을 trace가 보여 줬기 때문이에요(같은 spec, decision 4). 그 근거는 `docs/rq0-run-record.md`의 route change entry에 적고, 두 분께 memo로 알려 드려요.
+- 두 번째 verdict은 그대로예요. FAIL, 최종, 19개 중 9개예요.

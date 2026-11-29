@@ -1,6 +1,6 @@
 # 8권 · 의사결정 연대기: 2026-08-23부터 지금까지
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-11-29
 
 **이 데이터셋의 모양을 정한 결정들은 언제, 왜, 무엇을 대신해서 내려졌고, 무엇이 아직 열려 있나.**
 
@@ -1890,7 +1890,7 @@ Backlog의 데이터셋 관련 줄은 다섯입니다.
 
 **held-out-rows arm.** "after the main experiments, on the calibrated table: blank a row to the schema defaults, compare `llm_vocab` and `llm_algo` on the files that exercise it." 설계는 Phase 7(2026-09-10)에 고정되었습니다. 전제 조건은 "Needs the calibrated table, whose per-row tuning pool must itself cover all 32 cells … the throwaway pool's definition (7.7 / Phase 8) decides that."
 
-> **열린 자리.** 다섯 backlog 항목은 모두 정할 자리가 정해져 있습니다. naturalistic set은 출처가 생길 때, hold time의 규칙 없는 측정(step 1)은 Phase 12의 두 번째 RQ0 run 뒤에, 나머지 hold time steps와 form-2 return grid는 RQ4 실험 spec session에서, 원치 않는 job의 개수는 RQ1 실험 spec session에서, held-out-rows arm은 calibrated table이 생긴 뒤입니다. 모두 인지오가 정합니다.
+> **열린 자리.** 다섯 backlog 항목은 모두 정할 자리가 정해져 있습니다. naturalistic set은 출처가 생길 때, hold time의 규칙 없는 측정(step 1)은 세 번째 RQ0 gate run 뒤에 고친 foreground model 위에서, 나머지 hold time steps와 form-2 return grid는 RQ4 실험 spec session에서, 원치 않는 job의 개수는 RQ1 실험 spec session에서, held-out-rows arm은 calibrated table이 생긴 뒤입니다. 모두 인지오가 정합니다.
 
 ## 12.6 executor 질문들 — 두 방향
 

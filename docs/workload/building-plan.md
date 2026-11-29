@@ -1,5 +1,5 @@
 # Workload Dataset Building Plan
-> Status: normative · Created 2026-08-25 · Updated 2026-11-21
+> Status: normative · Created 2026-08-25 · Updated 2026-11-29
 
 > Consolidates the dataset methodology decided across Q7 (segments, canonicalization, caches), source-vetting (per-source verdicts and extracted parameters), the scenario catalog (`docs/workload/scenario-catalog.md`: S1–S18, names-only schema, the existence-only source column), the archetype plan (`docs/workload/archetype-plan.md`, the archetype library), docs/references.md + dataset/sources.yaml (citation index and machine registry), and docs/simulator/interpretation-contract.md (simulator-facing semantics). Those documents are normative for their own content; this plan defines how their pieces compose into the dataset and in what order it gets built. Decision record: `_dev/archive/2026-08-26-workload-generation-grill.md`.
 
@@ -225,7 +225,8 @@ Role: ecological validity, and the **query-economics numbers** — novel canonic
                                                        [done: the integration gate passed 2026-11-14, simulator@0d323c84470a, daemon@62c71f0d2de0]
 (6) RQ0 gate                                           the prior driver table, random vs oracle against fixed, on the RQ0 gate spec's 19 judging files (harness/experiments/rq0-gate.yaml)
                                                        [run 2026-11-16 to 2026-11-18: fail, final 2026-11-21, 5 of 19 against K = 10 on the run's programs;
-                                                        the configuration search's route, the table rewritten; the rewrite and the second RQ0 run are Phase 12's]
+                                                        the configuration search; the second RQ0 gate on the calibrated table, run 2026-11-27 to 2026-11-29: fail, final, 9 of 19 against K = 10;
+                                                        the gate asked again on the corrected foreground model in Phase 13]
 (∥) meas-ci workflows                                  independent track from (0) [done: every entry measured or sourced]
 (7) on gate pass: the full condition matrix; the naturalistic set in the backlog (§4)
 ```

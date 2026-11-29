@@ -37,11 +37,11 @@ Every finding of the pair review is read for whether it rests on a behaviour of 
 
 ### 6. The files diagnosed
 
-Every core file — the 51 base files and the 78 sensitivity variants — on their traces from the second gate run under `runs/rq0-second-gate/`, and every one of the 320 tuning files.
+Every core file — the 51 base files and the 78 sensitivity variants — on their traces from the second gate run under `runs/rq0-second-gate/`, and every one of the 160 tuning files.
 
 ### 7. The tuning files' runs
 
-The 320 tuning files are run on the current dataset under `oracle`, the boot default and each configuration the calibrated table picks, by an experiment spec committed before the runs, pinned to the current bless and the simulator's commit. Their traces are kept until the audit is done and deleted on 인지오's word.
+The 160 tuning files are run on the current dataset under `oracle`, the boot default and each configuration the calibrated table picks, by an experiment spec committed before the runs, pinned to the current bless and the simulator's commit. Their traces are kept until the audit is done and deleted on 인지오's word.
 
 ### 8. A new symptom: a value no audited cause accounts for
 

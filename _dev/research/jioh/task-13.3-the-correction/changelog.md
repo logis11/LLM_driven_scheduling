@@ -1,0 +1,156 @@
+# 13.3 — the correction and the bless: decision changelog
+
+Sub-task 13.3 of 인지오's Phase 13 (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`; plan `_dev/docs/plan/jioh/task-13.3-the-correction-and-the-bless.md`). Each modelling decision made while building, numbered; each corrected entry's scope and notes cite these numbers.
+
+## D1 — A thread is matched across repeats by its kind, ties broken by CPU (2026-11-29, 인지오)
+
+A file whose span outruns one pooled repeat continues in another (13.3 spec, decision 10), and each of its thread tasks and processes continues as the same one. Two repeats' threads are matched as follows:
+
+1. A process's kind is its role read from its command line (`main`, `renderer`, `gpu`, `utility` with its sub-type, and a program path where one is named, such as `tsserver`).
+2. Processes of one kind are paired in order of their CPU over the phase, the busiest with the busiest. Equal CPU falls back to creation order (pid).
+3. Inside a paired process, threads of one comm are paired the same way, by their CPU over the phase, with equal CPU falling back to creation order (tid).
+
+Ground: in VS Code's records (`meas-ci-2026-09-25`), process and thread ids differ in every repeat and names repeat inside one repeat. All 16 processes are named `code`. A renderer carries 4 `ThreadPoolForeg` threads, an extension host 3 `V8Worker` threads and 4 `libuv-worker` threads, and there are 4 extension-host processes (`--utility-sub-type=node.mojom.NodeService`) and 2 `tsserver` processes. The 4 extension hosts start together and their pid order races. Over repeats 1, 2, 3, 5, 11, 30 and 40, the busy host (about 26 s of CPU in the driven phase) is the fourth by pid in five repeats and the third in repeats 3 and 30. The snapshots' command lines are cut before the argument that would tell the hosts apart. Matching by creation order alone would pair the busy host with an idle one in those repeats. The kind, the role and comm together, is the identity the library already pools threads by (9.5 D67).
+
+Known effect: threads of one comm with near-equal CPU change rank between repeats (3 of the 8 groups with two or more threads and at least 0.1 s of CPU over those seven repeats, among them an extension host's three `V8Worker` threads at about 2.9 s each). Such threads are paired by rank, and their behaviour is alike. The fold-in applies the rule to all 44 repeats and reports the pairing. A repeat where the rule does not hold comes back to 인지오.
+
+## D2 — Recordings are joined at quiescent points (2026-11-29, 인지오)
+
+A seam is where a thread task's replay passes from one recording to another. Seams fall at an input window's or focus window's start and end, at a span continuing in another repeat (13.3 spec, decision 10), and at an operation's start. Both sides of a seam are cut at a quiescent point, an instant when no thread of the tree is runnable:
+
+- The entering recording starts at the first quiescent point at or after its seed-drawn offset. An operation's recording starts at its own recorded start, the driver's action.
+- The leaving recording runs on past the seam until its busy stretch ends, and stops at the next quiescent point.
+
+No event is added and none is dropped. Each thread's script is a contiguous span of its record on either side of the seam, so every `WAKE` between threads and every outside wake stays paired with the wait it ends.
+
+Ground: VS Code's repeats 1 and 30 (`meas-ci-2026-09-25`). In the idle phase, read from 200 s, a thread of the tree is runnable for 1.3–1.5 % of the time, and the next quiescent point after a random instant is at most 0.7 ms away at p99 (0.13–0.15 s at most). In the driven phase a thread is runnable for 27–28 % of the time. The next quiescent point is 0 ms away at p50, 24–33 ms at p90, 0.54–0.68 s at p99 and 1.2–1.7 s at most. At an input window's end the leaving recording's last stretch is the program finishing its response to the last keystrokes, as it does after real typing stops.
+
+Known effect: for the length of the leaving stretch, the two recordings' work overlaps. Over VS Code's 44 pooled repeats (`dataset/tools/meas/thread_fold_in.py`'s report, 20,000 seeded instants per phase), the wait to the next quiescent point in the driven phase is 0 ms at p50 in every repeat, 0.27–1.07 s at p99 and 0.64–2.16 s at most, over 1.7 s in 8 of the 43 driven repeats (3, 19, 31, 32, 33, 34, 40, 41), the longest repeat 33's. In the idle phase it is 0.27–1.1 ms at p99 and 0.12–0.19 s at most.
+
+## D3 — A WAKE names its channel; the marks ride on it (2026-11-29, 인지오)
+
+A `WAKE` carries the channel it is delivered on. A replayed thread's `WAIT` waits on the channel of the waker the record shows ending it, so only that waker ends it. The three marks the 13.3 spec's open items name follow from it:
+
+- **A chain's end.** The hops of a keystroke's chain `WAKE` on the `input:` channel. The input-serving thread's `WAIT` for the keystroke is on its own `input:` channel. The metrics doc's §6.12 rule, the k-th `ready` line on an input channel serving the k-th keystroke, then gives the service start on that thread, measured from the keystroke's wake event on the delivering thread (13.3 spec, decision 14).
+- **A cycle's start.** The reference thread's `TIMER`. Metrics doc §6.2 already starts job k when tick k is consumed.
+- **A process.** Each task's `arrive` carries the process it belongs to. Telemetry has one entry per process (13.3 spec, decision 5).
+
+Ground: today a `WAKE` is task-addressed. It ends its target's `WAIT` on any channel, and when the target is not blocked it goes to a mailbox that the next `WAIT` takes whatever its channel (`simulator/src/sim.cpp`, `deliver()` and the `WAIT` case). A split thread is woken by several sources in turn. In VS Code's repeat 1, the renderer main thread's sleeps were ended by its compositor thread 25,187 times, by timers 18,253 times, by its IO thread 12,864 times, by the TypeScript server 828 times and by the extension host 564 times (13.2's `model/foreground.md`). The record ends each wait from one source. Under contention a task-addressed `WAKE` could end a wait the record ends from another source, and so move the input-serving thread's service start, the scored value.
+
+Cost: the simulator's `WAKE` and the run-file schema change (인경민's code, under the 13.3 spec's decision 20 sign-off).
+
+## D4 — A hop the record does not show is placed on the entry's recorded path (2026-11-29, 인지오)
+
+A keystroke's chain is followed through the scheduling record's wakeups, and a wakeup is recorded only when a blocked thread is woken. When a hop's receiver was already runnable or running, the message reached it but the record shows no hop. Such a hop is placed on the entry's keystroke path, the path most of its fully visible chains take:
+
+- its `WAKE` (D3, on the `input:` channel) goes at the end of the sender's run;
+- the receiver's `WAIT` for it goes just before the receiver's next run after that point.
+
+The receiver's service of the keystroke then starts when it first gets the CPU after the message.
+
+Ground: VS Code's repeats 1 and 30 (`meas-ci-2026-09-25`; the audit's `chain.py` rule for a chain). In repeat 1, 1,202 of the 1,231 fully visible chains (97.6 %) take the path `main/code` (the X server's receiver) → `renderer/Compositor` → `renderer/code` (the input-serving thread). The chain stops short in three ways:
+
+| where the chain stops | repeat 1 | repeat 30 |
+|---|---|---|
+| before the renderer's main thread: it was already runnable when the Compositor passed the input on | 233 | 316 |
+| before the Compositor: it was already runnable or running when the main process's main thread passed the input on | 97 | 149 |
+| the renderer's main thread was blocked and was woken later from outside the chain | 6 | 3 |
+
+That is 336 and 468 of 1,568 and 1,736 keystrokes. In the first case the renderer's main thread next got the CPU at p50 0.07–0.14 ms after the Compositor's run, at p90 4.4–5.8 ms, at p99 11.7–14.6 ms and at most 13.7–20 ms. These keystrokes arrive while the editor is busy, so they sit toward the latency tail the scored terms read. Leaving them unchained would bias the tail low.
+
+Limits, stated in the entry's notes: where in the sender's run the message was posted is not recorded, and is taken as the run's end. Under contention, a receiver whose sender is late also holds the work it was otherwise woken for behind that `WAIT`. The fold-in reports each replayed entry's path and the share of chains it completes, over all repeats.
+
+## D5 — A waker–wakee pair is a `WAKE` edge only above what timer interrupts alone give (2026-11-29, 인지오)
+
+`perf sched` records as a wake's waker the task running on that CPU when the wakeup fired. A timer interrupt on a busy CPU is therefore recorded as a wake by whichever thread of the tree held the CPU. For each pair of a waker thread and a wakee thread in the tree, the observed wakes are compared with the count timer interrupts alone would give: the wakee's timer wakes times the waker's share of the lane's time. A pair standing clearly above that count, by a stated statistical test, is a `WAKE` edge (D3). The wakes of any other pair are outside timer wakes at their recorded time (13.3 spec, decision 9). The fold-in reports every pair's observed count, expected count and verdict.
+
+Ground: VS Code's repeat 1 (`meas-ci-2026-09-25`).
+
+- Thread 4066, an extension host's `code` thread, is woken by `swapper`, the timer on an idle CPU, in 99.1 % of its idle-phase wakes. In the driven phase it is woken by `swapper` in 73.3 % and by a thread of the tree in 26.7 %, against the tree's 26.9 % share of the lane.
+- The renderer's main thread, the input-serving thread, has 23,155 estimated timer wakes. Its wakes by each waker, observed against expected:
+
+| waker | observed | expected | ratio |
+|---|---|---|---|
+| renderer `Compositor` | 25,187 | 169 | 149 |
+| renderer `Chrome_ChildIOT` | 12,864 | 37 | 350 |
+| two `DedicatedWorker` threads | 952 and 367 | 97 and 10 | 9.8 and 35.5 |
+| GPU process `VizCompositorTh` | 1,599 | 1,477 | 1.1 |
+| TypeScript server main thread | 828 | 1,098 | 0.8 |
+| extension host main thread | 564 | 720 | 0.8 |
+| `ThreadPoolForeg` and `V8Worker` threads | 0.7–1.1 times expected | | |
+
+The renderer's 828 sleeps ended by the TypeScript server, which the audit's open measurement 1 asks about, match the count timer interrupts alone give. Replayed at face value they would make the input-serving thread wait on the language server.
+
+Limits, stated in the entry's notes: a pair kept as an edge still carries its share of interrupt wakes (the Compositor's about 169 of 25,187). The expected count assumes an interrupt lands independently of which thread runs.
+
+Citation: `linux-perf-sched` (`docs/references.md`, verified 2026-11-29). `perf sched timehist -w` prints as the waker the task the sample was taken on, and the tracepoint records only the woken task. `perf sched record` captures `sched_waking`, which fires in the waking context. A wake across CPUs, such as the X server's from the harness's CPUs, keeps its waker, and the misattribution is specific to an interrupt on a busy CPU. `linux-sched-ttwu` grounds D4: a thread not asleep is not woken and no wakeup is recorded.
+
+## D6 — D5's test: a local expectation and a majority rule (2026-11-29, 인지오)
+
+This corrects D5's ground. D5 read the gap between interrupt pairs and real partners off the renderer's main thread alone and called the test's threshold insensitive. Over every pair of seven repeats it is not.
+
+The test of D5 is stated as follows:
+
+- **Expected** is computed per 1 s bin of the phase: the wakee's interrupt wakes in the bin (its `swapper` wakes / (1 − the lane share of the tree's other threads in the bin)) times the waker's lane share in the bin, summed over the bins.
+- **A pair is an edge** when its observed wakes exceed twice the expected, with P(X ≥ observed | Poisson(expected)) < 10⁻⁶. More than half of its wakes are then estimated real, and the pair is judged whole by the majority. Any other pair's wakes are interrupt wakes.
+
+Ground: VS Code's repeats 1, 2, 3, 5, 11, 30 and 40 (`meas-ci-2026-09-25`), idle from 200 s and driven.
+
+- A whole-phase expectation under-counts the frame-clock threads' interrupt wakes: the renderer's `Compositor` and the GPU process's `VizCompositorTh` wake more often on their timers while the editor is busy. The TypeScript server → `Compositor` pair reads 1.68 times expected. In 1 s bins the same pairs read 1.00–1.25, while the real partners keep their margin (`Compositor` → the renderer's main thread 145 times expected).
+- In 20 ms bins the estimate fails: plain interrupt pairs read 0.04–0.30 times expected, because a bin holds too few interrupt wakes.
+- Of 3,175,875 wakes by threads of the tree, in 1 s bins:
+
+| pair class | share of the wakes |
+|---|---|
+| pairs with under 5 expected, wakees that interrupts rarely wake | 55.8 % |
+| pairs at 10 times expected or more | 41.3 % |
+| pairs under 1.5 times expected | 2.45 % |
+| pairs between 1.5 and 10 times expected (17 pairs) | 0.47 % |
+
+- The pairs between 1.5 and 10 times expected read as real messages mixed with interrupts. Among them are `DedicatedWorker` → the renderer's main thread (4.59 times), the renderer's main thread → an extension host (2.63) and the renderer's `Chrome_ChildIOT` → `Compositor` (6.05). No pair on the keystroke path (D4) is among them.
+
+The bin width and the majority rule are the dataset's judgement, with no outside reference. The fold-in reports every pair's observed count, expected count, ratio and verdict over all repeats, and lists the pairs between 1.5 and 3 times expected apart.
+
+## D7 — A replayed thread's outside wakes are on its `event:` channel (2026-11-29, 인지오)
+
+Every wake of a replayed thread that keeps its recorded time — from outside the tree (`swapper`, the X server, a kernel thread, the harness, any other task), through a pair the interrupt test does not keep (D5, D6), from a run before the read's start, or from another thread off a keystroke's chain (D10) — is an exogenous `wake` on the thread's `event:` channel. An `event:` channel holds every wake that finds no waiter, and the next `WAIT`s take them in turn (contract §3). Every recorded run, and every `WAKE` it makes, is replayed in every condition.
+
+Ground: on a `timer:` channel a wake arriving while one is held is dropped, and its (`WAIT`, `RUN`) pair is passed without work (contract §3). A replayed run carries the `WAKE`s the record shows it making (13.3 spec, decision 6). In VS Code's repeat 1 driven phase, 26,117 of the 64,330 runs woken from outside make at least one `WAKE` (18,629 of the 46,057 woken by `swapper`). A dropped run's `WAKE`s would leave their receivers' `WAIT`s unanswered. In the record, an outside wake arrives before the run it woke has ended 628 times, all from the X server.
+
+Known effect: a thread behind its record under contention takes its held wakes in turn and replays every run, where Linux would merge timer expiries that fire while the thread is still running. Each replayed entry's notes state the limit. `app_latency` (metrics doc §6.13) reads a replayed entry's outside wakes by its `event` rule.
+
+## D8 — A keystroke the record shows no X wake for carries no row (2026-11-29, 인지오)
+
+A keystroke whose send is followed by no X server wake of the delivering thread before the next keystroke's send has no wake event in the file, no chain mark and no `input_latency` row. The runs that served it stay in the threads' streams as recorded work. The k-th rule pairs the keystrokes that carry a row with the input-serving thread's `input:` services, in order.
+
+Ground: a wakeup of a task that is not asleep emits no event (`linux-sched-ttwu`). The scored row starts at the X server's recorded wake of the delivering thread (D3). Over VS Code's 44 pooled repeats, 6 of 60,270 keystrokes have no such wake, at most one in a repeat (`dataset/tools/meas/thread_fold_in.py`'s report). In repeat 1's case, keystroke 83, the main process's main thread was already runnable, woken by its `Chrome_IOThread` 1.98 ms after the send, when the X server's wake would have come.
+
+Known effect: the keystrokes left out arrived while the delivering thread was busy, so the rows lost lean toward the latency tail. The fold-in reports their count per repeat.
+
+## D9 — The workload file lists the processes; the projection shows one entry per process (2026-11-29, 인지오)
+
+The canonical file carries a top-level `processes` list. Each entry has an `id`, the `name` the records carry for the process, its `declared_class`, and its pinned `t_arrive` and, where pinned, `t_depart`. Every process of a replayed entry's tree is listed, including one whose threads never run in the replayed repeats. A thread task's `arrive` names its process by `process`, one of these ids. A `focus` interval of a replayed entry names a process, the one the X server delivers input to.
+
+The visible projection has one entry per listed process, with its name, class, pinned times and focus intervals, and one entry per task without a `process`, as before. Thread tasks give no entries. The run file is unchanged: the simulator's loader keeps the events alone.
+
+Ground: 13.3 spec, decision 5 (one telemetry entry per measured process, under the name the records carry; threads are not entries), decision 8 (a process whose threads never run is still an entry) and decision 23 (the focus names one process). A thread task's `name` is its thread's comm. In VS Code's repeat 1, the two zygotes and `gsettings` run no thread in either phase read.
+
+Cost: a fifth top-level key in the workload file (contract 4) and the projection's rule (contract 4b). The schema, the linter, the compiler, the daemon's loader and the harness's mock daemon change in the same diff, under the 13.3 spec's decision 20 sign-off by 인경민 and 박이안.
+
+## D10 — Off a keystroke's chain, a recorded wake between two threads keeps its recorded time (2026-11-29, 인지오)
+
+A recorded wake from one thread of the tree to another is a `WAKE` at the recorded point in the waker's run only where it is a hop of a keystroke's chain (D3, D4). Every other recorded wake between two threads is an exogenous wake at its recorded time on the wakee's `event:` channel, as an outside wake is (D7). The 13.3 spec's decision 6 is amended to this.
+
+Ground: VS Code alone on the lane, the driven phases of repeats 1 and 30 (`meas-ci-2026-09-25`), under the boot default (`alone/alone.py`, plan step 1.7). With every recorded wake a `WAKE`, the replay reproduces each thread's CPU and runs exactly, and the last run ends within 22 µs of the record's after 605 s. A keystroke's latency to the input-serving thread's service is p99 97 ms in repeat 1 and 115 ms in repeat 30, against the record's 4.65 ms and 5.40 ms.
+
+- 39 of repeat 1's 103 threads are never woken from outside the tree in the phase, among them the main process's `Chrome_IOThread` and the GPU and renderer IO threads. A delay that reaches them is held: the main process's main thread, a keystroke's delivering thread, runs 3.1–4.3 ms behind its record at the median in every 100 s window, at most 190 ms. A keystroke waits until that thread reaches it.
+- With the keystroke chains' hops alone as `WAKE`s, that thread's median lag is 0. The keystroke p99 is 48 ms and 61 ms, and the runs' lag p99 falls from 69 ms to 30 ms in repeat 1. The work replayed is unchanged.
+- What remains is the policy. In the top 1 % of keystrokes the lane is never idle between the keystroke and the input-serving thread's line: the renderer's three `ThreadPoolForeg` threads hold 61 % of it and the input-serving thread's own earlier work 19 %. Under a 2 ms slice the keystroke p99 is 31 ms with the chains' hops alone as `WAKE`s and 107 ms with every edge one.
+
+Known effect: off a keystroke's chain a delay no longer propagates from one thread to the next. A starved thread does not delay the threads its messages would wake. Each replayed entry's notes state the limit. The trade-off itself is a replay's known one: a closed model's arrivals depend on completions and an open model's do not, and a replay must judge which part of the time between events stays constant and which varies with the system it runs on (`mesnier-fast07`, for parallel applications' I/O). D10's choice between them rests on the check above.
+
+## D11 — A process the snapshots show with no command line, none of whose threads runs, is not listed (2026-11-29, 인지오)
+
+A process of a replayed tree whose command line the phase's snapshots show empty, and none of whose threads runs in the phase read, is not in the file's `processes` list (D9) and is not a telemetry entry. Decision 8's process whose threads never run is a live one: it has a command line.
+
+Ground: `/proc/<pid>/cmdline` holds nothing for a zombie, a process that has exited and that its parent has not reaped (`linux-proc-pid-cmdline`). VS Code's tree holds `gsettings` in all 44 pooled repeats (`meas-ci-2026-09-25`), with an empty command line, one thread and 0.0 s of CPU in the snapshots, and no run in either phase read. No new process name becomes visible for VS Code, and no familiarity tier is placed (13.3 spec, decision 24).

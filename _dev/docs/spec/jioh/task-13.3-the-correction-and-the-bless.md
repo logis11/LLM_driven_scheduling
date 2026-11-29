@@ -41,7 +41,7 @@ Telemetry has one entry per measured process, under the process's name as the re
 
 ### 6. Replay
 
-Each thread task replays its own recorded stream from one pooled repeat. A wake by another thread of the tree is a `WAKE` from that thread's task at the recorded point in its run. A keystroke keeps the response the campaign measured for that keystroke.
+Each thread task replays its own recorded stream from one pooled repeat. A wake by another thread of the tree on a keystroke's chain is a `WAKE` from that thread's task at the recorded point in its run; every other wake by another thread of the tree keeps its recorded time (amended 2026-11-29, the sub-task's changelog D10). A keystroke keeps the response the campaign measured for that keystroke.
 
 ### 7. Which entries move to replay
 

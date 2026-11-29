@@ -31,5 +31,10 @@
 ## 두 분께
 
 - 이 gate는 이번 FAIL로 끝이에요. re-tuning도, 이 19개 파일에 대한 또 다른 gate도 없어요. 그다음에 무엇을 할지는 팀이 정할 일이에요.
+- 정할 것 하나: gate가 FAIL이어도 실제 experiment를 팀의 결정으로 시작할지예요. 그렇게 하면 experiment의 기록에 다음을 적어요.
+  - gate는 사전 등록대로 FAIL이에요(19개 중 9개, K = 10).
+  - 하나 차이예요. g = 0.33에서는 PASS이고, boot default의 top slice 9개 중 6개에서도 PASS예요.
+  - `c1-compile`과 `c7-compile`은 run 전부터 g를 넘을 수 없었어요(compile의 두 row가 같은 configuration). 그 둘을 빼면 17개 중 9개로 과반이에요. 하지만 spec은 그런 파일도 19개 안에 두고, 못 넘은 것으로 세요. K는 "19개의 과반"인데, 넘을 수 있는 파일의 수가 줄어도 같은 수로 남아요. 이것을 gate 설계의 한계로 적어요.
+  - experiment의 결과는 통과한 gate 위에 서지 않아요. 그 한계를 안고 가요.
 - 경민님: simulator를 바꾸면 version이 바뀌니까 알려 주세요.
 - 이안님: 지금 부탁할 것은 없어요.

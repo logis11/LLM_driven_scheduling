@@ -1,5 +1,5 @@
 # REFERENCES — master citation index
-> Status: normative · Created 2026-08-26 · Updated 2026-11-22
+> Status: normative · Created 2026-08-26 · Updated 2026-11-29
 
 The single index answering "what do we cite, in what form, for what claim." One id namespace across the whole project: these ids are the `source:` tag prefixes in the dataset (via `dataset/sources.yaml`) and the bibkeys in the paper. This file owns every citation string and every citation-constituent field (`url`, `accessed`, `pinned_version`); the yaml registry holds machine/derivation fields only and must be a subset of this index (lint: every yaml id has an entry here; entries here without a yaml counterpart are paper-only references).
 
@@ -761,6 +761,26 @@ Status legend: `verified` (coordinates confirmed against primary sources, date g
 - cite: Artificial Analysis. "Llama 3.1 8B: API Provider Benchmarking." artificialanalysis.ai/models/llama-3-1-instruct-8b/providers (accessed 2026-10-07, 9.12 search record S3-18, that copy not on this machine; re-read live 2026-10-09 and in the Internet Archive capture `20260926065420`, SHA-256 `7b83e81c…` and `73d6327b…`, audit record A2-21).
 - role: a figure the site publishes, stated as its report: per-provider medians of time to first token on a ~10 000-token prompt, "median (P50) measurement over the past 72 hours"; as read 2026-10-07, CoreWeave 0.661 s, Groq 0.840 s, Novita 0.913 s, DeepInfra 1.074 s and 1.143 s (Turbo, FP8) — 0.66–1.14 s. The figures move (Groq 0.922 s in the capture of 2026-09-26, 0.870 s live on 2026-10-09). Hosted APIs measured by the site; not a short-prompt measurement.
 - status: verified (2026-10-07; A2-21)
+
+### `vscode-extension-host`
+- cite: Microsoft. "Extension Host." Visual Studio Code Extension API, Advanced Topics, code.visualstudio.com/api/advanced-topics/extension-host (accessed 2026-11-29; SHA-256 `318141b9ba3eaa291ab731f28b52bfc4cd816112be69accb264fbf70a881fab7`).
+- role: VS Code's extension host, as its documentation states it: "The Extension Host is responsible for running extensions"; "VS Code aims to deliver a stable and high performance editor to users, and misbehaving extensions should not impact the user experience", the extension host preventing extensions from "Slowing down UI operations".
+- status: verified (2026-11-29)
+
+### `vscode-process-sandbox`
+- cite: Microsoft. "Migrating VS Code to Process Sandboxing." Visual Studio Code blog, 2022-11-28, code.visualstudio.com/blogs/2022/11/28/vscode-sandbox (accessed 2026-11-29; SHA-256 `05e34f28c291417b3db7ed125b04ef8539cff896dee200a77f801f6d4139020d`).
+- role: VS Code's process model as its developers describe it on 2022-11-28: the main process, the renderer process ("Windows that the user can interact with"), the shared process, and the extension host — "a process that runs all the installed extensions isolated from the renderer process", "one extension host per opened window", moved to a utility process created from the main process. A dated post: cite with its date.
+- status: verified (2026-11-29)
+
+### `vscode-language-server-guide`
+- cite: Microsoft. "Language Server Extension Guide." Visual Studio Code Extension API, Language Extensions, code.visualstudio.com/api/language-extensions/language-server-extension-guide (accessed 2026-11-29; SHA-256 `5296f5956cae050863832713c14ae263ad9699d6a8b899d871e8d3d7b51901b4`).
+- role: how VS Code runs language analysis, as its documentation states it: a language server is "A language analysis tool running in a separate process"; "As language analysis tools are often heavy on CPU and Memory usage, running them in separate process avoids performance cost."
+- status: verified (2026-11-29)
+
+### `tsserver`
+- cite: Microsoft. "Standalone Server (tsserver)." TypeScript wiki, github.com/microsoft/TypeScript/wiki/Standalone-Server-%28tsserver%29 (page last edited 2023-08-01; accessed 2026-11-29; SHA-256 `9d623e6021611ffc6dbdb498ab40f00c69bd6f8ce26312408e459b665a9b6bd6`).
+- role: the TypeScript language server, as its wiki states it: `tsserver` "is a node executable that encapsulates the TypeScript compiler and language services, and exposes them through a JSON protocol"; it "listens on `stdin` and writes messages back to `stdout`", its requests asynchronous.
+- status: verified (2026-11-29)
 
 ## Grounding — talk, conference abstract or news report (footnotes)
 

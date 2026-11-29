@@ -67,3 +67,36 @@ Finding 8's and finding 14's prediction reads the batch class as the background 
 - **The scored term since 2026-10-30** (`docs/harness/metrics.md` §6.12, added 2026-10-30): a typing task's term is `input_latency`, from the keystroke to the start of its service, counting the queueing `ready_wait` does not see — "a keystroke that queued while the task was behind in its program shows there as a zero wait".
 
 On the compile files the editor falls behind its keystrokes (the tables above): it does not block between them, so under B1 it stays batch class, and the term counts the queue. §4's argument rests on the editor blocking after each burst and on the term being the wake-to-run wait; on these files neither holds.
+
+## VS Code's processes, from its documentation
+
+`docs/references.md`, entries added 2026-11-29: extensions run in the extension host, which keeps them from "Slowing down UI operations" (`vscode-extension-host`); the extension host "runs all the installed extensions isolated from the renderer process", the renderer being the window the user interacts with (`vscode-process-sandbox`, 2022-11-28); a language server is "A language analysis tool running in a separate process", because such tools "are often heavy on CPU and Memory usage" (`vscode-language-server-guide`); `tsserver` is a node executable answering JSON requests over `stdin` and `stdout`, asynchronously (`tsserver`). None of the four states whether a keystroke's echo waits for the language server. In `code-editor`, one task's `RUN` carries the tree's CPU from one keystroke to the next (9.5 D13, D14), so the next keystroke waits for it, the language server's re-check included (D25).
+
+## The scope
+
+`selfwait.py RUN_DIR FOREGROUND METRIC` — of each scored wake's latency in a run's records, the part during which the foreground task itself held the lane: the wake queued behind the task's own earlier work, its merged processes and threads included.
+
+The second gate's judging files whose weight-1.0 term is a merged multi-process or multi-thread application (9.5 D14: one task, every process of the tree, all threads merged into one event stream):
+
+| application | archetype | judging files | met g in the second gate |
+|---|---|---|---|
+| VS Code, the editor's `input_latency` | `code-editor` — main, renderer, GPU, five utility processes | `c1-compile`, `c7-compile`, `c1-ml-train`, `c7-ml-train`, `c2-p1a`, `c7-dev` | `c7-dev`, `c7-ml-train` |
+| Kdenlive, the editor's `app_latency` | `video-editor` — the `kdenlive` threads; its operation's components | `c1-render`, `c1-transcode`, `c2-p3a`, `c7-render`, `c7-transcode`, `c7-video-edit` | `c1-transcode`, `c7-transcode`, `c7-video-edit` |
+| GIMP, `app_latency` | `image-editor` — `gimp`, the `script-fu` plug-in; the operation's largest run 2.43 s at the median | `c7-photo` | — |
+
+13 of the 19 judging files; 5 of the 9 that met g. The other six: the game chain (`c2-p2a`, `c2-p2b`, `c7-gaming`), the call (`c7-meeting`), the browser (`c7-browsing`), `c7-office`.
+
+The share of the foreground's scored latency spent behind its own work, on the second gate's runs:
+
+| file | `fixed` | `oracle` | `oracle`, the slowest tenth of the wakes |
+|---|---|---|---|
+| `c7-compile` | 14 % | 43 % | 25 % |
+| `c7-dev` | 65 % | 80 % | 52 % |
+| `c7-ml-train` | 30 % | 47 % | 47 % |
+| `c2-p1a` | 38 % | 62 % | 53 % |
+| `c7-video-edit` | 70 % | 88 % | 98 % |
+| `c7-render` | 30 % | 49 % | 51 % |
+| `c7-photo` | 69 % | 45 % | 64 % |
+| `c7-transcode` | 36 % | 37 % | 37 % |
+
+Within one task the program's order is fixed, so no configuration reorders that part of the wait; the configuration acts on the rest.

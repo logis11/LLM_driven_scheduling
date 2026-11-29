@@ -434,3 +434,27 @@ def test_release_lint_reports_an_unmapped_campaign_and_a_malformed_entry(tmp_pat
                                            "url": url.format("meas-ci-background-2099-01-01"),
                                            "assets": [{"name": "b.zip", "sha256": "f" * 64}]}]}}))
     assert lint_releases(releases, [data]) == []
+
+
+@pytest.mark.parametrize("channel,expect", [
+    ("event:b", None),
+    ("event:b@a", None),                       # the per-waker form
+    ("input:b", "never awaited by 'b'"),       # b waits on event:b and event:b@a alone
+    ("event:a", "not 'b''s own channel"),
+    ("event:bb", "not 'b''s own channel"),     # sharing the id as a prefix
+    ("timer:b", "schema"),                     # the schema admits input: and event: alone
+])
+def test_a_channel_wake_names_its_target_s_own_awaited_channel(schema, channel, expect):
+    """13.3 changelog D3 (the simulator's stage AG): a WAKE naming a channel names its top-level target's own input:
+    or event: channel, one the target's program waits on."""
+    doc = canonical_of([RUN, {"op": "WAKE", "target": "b", "channel": channel}, {"op": "WAIT", "channel": "input:a"}])
+    doc["events"].append({"t": 0, "op": "arrive", "id": "b", "name": "y", "declared_class": "normal",
+                          "depart": 1_000_000, "program": [{"op": "WAIT", "channel": "event:b"}, RUN,
+                                                           {"op": "WAIT", "channel": "event:b@a"}]})
+    errors = lint_canonical(doc, schema)
+    if expect is None:
+        assert errors == []
+    elif expect == "schema":
+        assert errors
+    else:
+        assert len(errors) == 1 and expect in errors[0], errors

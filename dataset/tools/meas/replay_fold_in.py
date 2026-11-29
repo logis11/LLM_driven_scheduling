@@ -8,11 +8,11 @@ the asset and the landing's path inside it). For each entry, dataset/replay/repl
 pooled repeat — the landing's — over the carried phase, as the kind of stream the entry's compilation takes
 (wlc/compiler.py, "trace replay"):
 
-  wakes   code-editor, web-browser, renderer-hidden: the tree's merged wakes (campaign/analyze.py's rule — a timehist
+  wakes   web-browser, renderer-hidden: the tree's merged wakes (campaign/analyze.py's rule — a timehist
           row is a wake when a wakeup row for its thread precedes it, else a resume folded into the wake before), each
           [t_us from the read's start, run_us, thread, channel], the thread an index into the repeat's component list
           (role/comm, 9.5 D67), the channel 0 where the wake's chain starts at a timer, 1 otherwise (campaign/analyze.py's
-          chain walk; timer wakes by origin, 2026-10-31, decision 6); code's idle phase read from 200 s past its start (9.5 D83); the hidden renderers as
+          chain walk; timer wakes by origin, 2026-10-31, decision 6); the hidden renderers as
           desktop/analyze.py reads them — the renderer processes that are a page's and present for the whole phase,
           the control tab dropped — one stream per renderer, plain comm names;
   cycles  video-call: the play phase's cycles as campaign/pool.py's cycle_windows cuts them (9.5 D75) — a cycle starts
@@ -51,10 +51,6 @@ from meas.desktop.launch_fold_in import CHANNEL_CODE, encode  # noqa: E402
 # 1 378.8 s against c2-p1a's 1 389.885 s, 9.10 D88) and the upgrade's fourth (the first ran 25.56 s against the c7
 # files' 26.385 s, 9.10 D45), each stated in its file's `why`.
 SOURCES = {
-    "code-editor": {"release": "meas-ci-2026-09-25", "asset": "meas-interactive-code-windows-1-22.zip",
-                    "landing": "36076988843/meas-interactive-code-r1-full", "run_id": "36076988843", "repeat": "1",
-                    "subject": "code", "phase": "idle", "kind": "wakes", "read_from_s": 200.0, "program": None,
-                    "source": "meas-ci:interactive:2026-09-25"},
     "web-browser": {"release": "meas-ci-2026-09-20", "asset": "meas-interactive-chrome.zip",
                     "landing": "interactive-chrome-from438/35667380500/meas-interactive-chrome-r1-full",
                     "run_id": "35667380500", "repeat": "1", "subject": "chrome", "phase": "idle", "kind": "wakes",

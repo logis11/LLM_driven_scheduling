@@ -333,3 +333,27 @@ def test_recognition_log_missing_t_set_change_is_refused(tmp_path):
          "validation": "held", "latency_us": 0}]}))
     with pytest.raises(LogError, match="query 0.*t_set_change"):
         read_recognition_log(p)
+
+
+def test_a_replayed_application_is_read_with_its_delivering_and_serving_threads(tmp_path):
+    """13.3 (changelog D3, D9): thread tasks carry `process`, `<instance>:<role>#<rank>`; the thread the keystrokes
+    wake delivers, the one waiting on its own input channel with none serves and its WAITs there read `serve`; a
+    channel named for its waker is a hop (`input:`) or an edge (`event:`)."""
+    wait = lambda ch: {"op": "WAIT", "channel": ch}
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "e.t000", "name": "code", "declared_class": "normal", "process": "e:main#0",
+         "program": [wait("input:e.t000"), {"op": "WAKE", "target": "e.t001", "channel": "input:e.t001@e.t000"},
+                     wait("event:e.t000")]},
+        {"op": "arrive", "t": 0, "id": "e.t001", "name": "Compositor", "declared_class": "normal",
+         "process": "e:renderer#0", "program": [wait("input:e.t001@e.t000"), wait("event:e.t001@e.t002"),
+                                                 wait("event:e.t001")]},
+        {"op": "arrive", "t": 0, "id": "e.t002", "name": "code", "declared_class": "normal", "process": "e:renderer#0",
+         "program": [wait("input:e.t002"), wait("event:e.t002")]},
+        {"op": "wake", "t": 100, "target": "e.t000", "channel": "input:e.t000"}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.apps == {"e": {"deliver": "e.t000", "serve": "e.t002", "threads": ["e.t000", "e.t001", "e.t002"]}}
+    assert list(run.tasks["e.t001"].wait_channels()) == ["hop", "edge", "event"]
+    assert list(run.tasks["e.t002"].wait_channels()) == ["serve", "event"]
+    assert list(run.tasks["e.t000"].wait_channels()) == ["input", "event"] and run.chains == []

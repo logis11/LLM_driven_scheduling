@@ -2,6 +2,15 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-29 — a replayed application's keystrokes run to its input-serving thread (jioh 13.3)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`, decisions 5 and 14; the sub-task's changelog, D3, D7 and D9). Proposed; in force once 인경민 and 박이안 sign off (decision 20). The scoring spec's and the guard spec's bytes are unchanged: a replayed application keeps the entity a timeline names it by, its instance id, and its rows are its own.
+
+- **The run-file reader** (`tools/harness/reader.py`): a task whose `arrive` carries `process` is a replayed application's thread, its application the process id's instance (`<instance>:<role>#<rank>`); `RunFile.apps` names each application's delivering thread (the one its keystrokes wake) and its input-serving thread (the one waiting on its own `input:` channel with no keystroke of its own), whose WAITs there read as channel kind `serve`; a channel named for its waker reads `hop` (`input:<task>@<waker>`) or `edge` (`event:<task>@<waker>`); a replayed thread heads no chain.
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.12): an application's k-th keystroke is served by its input-serving thread's k-th `serve` line, the row under the application's instance id, censored at that thread's end or `T_end`; its threads' own wakes from outside the tree give no `app_latency` row; a guard when the `serve` lines outnumber the keystrokes.
+- **The scoring lint** (`tools/harness/scoring.py`) takes an application's instance id as an entity. **The mock daemon** (`tools/tests/mocks/daemon.py`) shows one entry per listed process, as the daemon does (`docs/data-contracts.md` §4).
+- Tests: `test_primitives.py` and `test_reader.py`, one each.
+
 ## 2026-11-29 — the audit's tuning-set reruns: a reruns spec and its tool (jioh)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-13.2-the-audit.md`, decision 7: the 160 tuning files run under `oracle`, the boot default and each configuration the calibrated table picks, by a spec committed before the runs, the traces kept until the audit is done; the form, the tuning run's own runs reproduced, decided in 13.2's session). **A new spec kind and its tool**, for the trace diagnostics' runs on the driver table tuning set; nothing the tuning procedure, the second RQ0 gate spec or any gate run executes changes.

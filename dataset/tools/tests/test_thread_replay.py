@@ -1,0 +1,118 @@
+"""Per-thread replay compiled (13.3 spec, decisions 4–10; changelog D2–D8): the segments and slices a task draws,
+each run's wait and its WAKEs on the channels D3 and D7 give, a keystroke's chain on `input:` channels with D4's
+placed hops, and the file the linter takes."""
+
+import gzip
+import json
+import types
+
+import pytest
+
+from wlc import compiler, threads
+from wlc.linter import lint_canonical
+
+D, C, S, U = (["main", 0, "code", 0], ["renderer", 0, "Compositor", 0], ["renderer", 0, "code", 0],
+              ["utility", 0, "Worker", 0])
+ID = {"D": "e.t000", "C": "e.t001", "S": "e.t002", "U": "e.t003"}   # the keys' order
+
+
+def _stream():
+    procs = [{"pid": 10, "kind": "main", "rank": 0, "comm": "code"}, {"pid": 20, "kind": "renderer", "rank": 0, "comm": "code"},
+             {"pid": 30, "kind": "zygote", "rank": 0, "comm": "code"},   # the zygote runs no thread (decision 8)
+             {"pid": 40, "kind": "utility", "rank": 0, "comm": "code"}]
+    driven = {"span_us": 2000, "busy": [[100, 400], [1000, 1400]], "procs": procs, "threads": [
+        {"key": D, "runs": [[100, 100, 50, "x", [[40, 1, 0]]], [1000, 1000, 50, "x", []]]},
+        {"key": C, "runs": [[140, 150, 60, 0, [[30, 2, 0]]], [1100, 1100, 50, "swapper", []]]},
+        {"key": S, "runs": [[180, 210, 40, 1, [[30, 3, 0]]], [1200, 1200, 40, "swapper", []]]},
+        {"key": U, "runs": [[240, 260, 20, 2, []]]}],   # woken by the serving thread, off every keystroke's chain
+        "keystrokes": [
+            {"i": 1, "kind": "key", "sent": 90, "wake": 100, "how": "served", "seed": [0, 0], "served": [2, 0],
+             "hops": [[0, 0, 40, 1, 0, 0, "recorded"], [1, 0, 30, 2, 0, 0, "recorded"]]},
+            {"i": 2, "kind": "key", "sent": 990, "wake": 1000, "how": "placed", "seed": [0, 1], "served": [2, 1],
+             "hops": [[0, 1, 50, 1, 1, 0, "placed"], [1, 1, 50, 2, 1, 0, "placed"]]}]}
+    idle = {"span_us": 1000, "busy": [[500, 600]], "procs": procs, "threads": [{"key": D, "runs": [[500, 500, 20, "swapper", []]]}]}
+    return {"repeat": 1, "phases": {"driven": driven, "idle": idle}}
+
+
+@pytest.fixture
+def stream(tmp_path, monkeypatch):
+    (tmp_path / "threads").mkdir()
+    with gzip.open(tmp_path / "threads" / "s.json.gz", "wt") as f:
+        json.dump(_stream(), f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"e": {"assets": [{"name": "s.json.gz", "repeat": 1,
+                                                                 "phases": {"driven": 2000, "idle": 1000}}]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+TIMELINE = types.SimpleNamespace(seed=1, duration_us=3000, input=[{"from": 0, "to": 2000, "task": "e"}])
+TASK = {"id": "e", "name": "code", "archetype": "x", "arrive": 0, "depart": 3000, "count": 1}
+PARAMS = {"threads": {"entry": "e", "deliver": D, "serve": S, "sampling": "per-task", "source": "t"}}
+
+
+def test_a_task_s_lifetime_is_driven_inside_its_input_windows_and_idle_outside():
+    """Each segment with the span its slices are drawn over and the draw's key: an idle segment its own, by its
+    order; a driven one its window's, or for a window that is a slice of a stream window (9.18 spec, decision 1)
+    that window's, so a derived file replays its base's draw over its own span."""
+    assert threads.segments(0, 10, [{"from": 2, "to": 5}, {"from": 7, "to": 20}]) == [
+        (0, 2, "idle", (0, 2, ("idle", 0))), (2, 5, "driven", (2, 5, ("driven", 0))),
+        (5, 7, "idle", (5, 7, ("idle", 1))), (7, 10, "driven", (7, 20, ("driven", 1)))]
+    sliced = [{"from": 2, "to": 4, "slice_of": {"from": 2, "to": 9, "index": 0}}]
+    assert threads.segments(0, 6, sliced)[1] == (2, 4, "driven", (2, 9, ("driven", 0)))
+
+
+def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_input(stream):
+    wakes = []
+    ths, head, report, processes = threads.unroll(TIMELINE, TASK, "e", PARAMS, wakes)
+    assert processes == [{"id": "e:main#0", "name": "code"}, {"id": "e:renderer#0", "name": "code"},
+                         {"id": "e:utility#0", "name": "code"}, {"id": "e:zygote#0", "name": "code"}] and report["focus_process"] == "e:main#0"
+    prog = {t.id: t.program for t in ths}
+    assert head == ID["D"] and report["serve"] == ID["S"] and report["keystrokes_marked"] == 2
+    # the first keystroke: the X wake on input:<deliver>, the recorded hops on the chain's input channels
+    assert prog[ID["D"]][:3] == [{"op": "WAIT", "channel": "input:e.t000"}, {"op": "RUN", "us": 40},
+                                  {"op": "WAKE", "target": ID["C"], "channel": "input:e.t001@e.t000"}]
+    assert prog[ID["C"]][:3] == [{"op": "WAIT", "channel": "input:e.t001@e.t000"}, {"op": "RUN", "us": 30},
+                                  {"op": "WAKE", "target": ID["S"], "channel": "input:e.t002"}]
+    assert prog[ID["S"]][0] == {"op": "WAIT", "channel": "input:e.t002"}
+    # the second: placed hops — a WAKE at the end of the sender's run, a WAIT after the receiver's own
+    assert prog[ID["D"]][4:7] == [{"op": "WAIT", "channel": "input:e.t000"}, {"op": "RUN", "us": 50},
+                                   {"op": "WAKE", "target": ID["C"], "channel": "input:e.t001@e.t000"}]
+    assert prog[ID["C"]][4:8] == [{"op": "WAIT", "channel": "event:e.t001"}, {"op": "WAIT", "channel": "input:e.t001@e.t000"},
+                                   {"op": "RUN", "us": 50}, {"op": "WAKE", "target": ID["S"], "channel": "input:e.t002"}]
+    assert prog[ID["S"]][2:5] == [{"op": "WAIT", "channel": "event:e.t002"}, {"op": "WAIT", "channel": "input:e.t002"},
+                                   {"op": "RUN", "us": 40}]
+    # the outside wakes at their recorded times on event:<self>, the keystrokes' on input:<deliver>; the idle slice
+    # after the window places its run at the window's end plus its offset
+    # a recorded wake off every keystroke's chain keeps its recorded time, as an outside wake does (D10): no WAKE
+    assert prog[ID["U"]] == [{"op": "WAIT", "channel": "event:e.t003"}, {"op": "RUN", "us": 20},
+                             {"op": "WAIT", "channel": "event:e.t003"}]
+    assert not any(i["op"] == "WAKE" and i["target"] == ID["U"] for t in ths for i in t.program)
+    assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (240, ID["U"], "event:e.t003"),
+                             (1000, ID["D"], "input:e.t000"), (1100, ID["C"], "event:e.t001"),
+                             (1200, ID["S"], "event:e.t002"), (2500, ID["D"], "event:e.t000")]
+    assert all(t.program[-1] == {"op": "WAIT", "channel": f"event:{t.id}"} for t in ths)
+
+
+def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
+    wakes = []
+    builds = compiler._thread_tasks(TIMELINE, TASK, "e", {"declared_class": "normal"}, PARAMS, wakes)
+    assert {b.process for b in builds} == {"e:main#0", "e:renderer#0", "e:utility#0"} and sum(b.head for b in builds) == 1
+    events = [compiler._arrive_event(b) for b in builds] + \
+        [{"t": t, "op": "wake", "target": target, "channel": ch} for t, target, ch in wakes]
+    events.sort(key=lambda e: (e["t"], e["op"], e.get("id", e.get("target", ""))))
+    doc = {"meta": {"id": "t", "derived_from": "t.timeline.yaml@abcdef1",
+                    "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
+           "ground_truth": [], "focus": [{"t_start": 0, "t_end": 3000, "process": "e:main#0"}], "events": events,
+           "processes": [{**p, "declared_class": "normal", "t_arrive": 0, "t_depart": 3000}
+                         for p in next(b for b in builds if b.head).processes]}
+    assert lint_canonical(doc, schema) == []
+    # a thread task naming a process the list lacks, a process listed twice, a focus on an unknown process
+    bad = json.loads(json.dumps(doc))
+    bad["processes"] = bad["processes"][:1] + bad["processes"][:1]
+    bad["focus"][0]["process"] = "e:nobody#0"
+    errors = lint_canonical(bad, schema)
+    assert any("listed more than once" in e for e in errors)
+    assert any("'e:renderer#0' is not in the processes list" in e for e in errors)
+    assert any("not a listed process" in e for e in errors)

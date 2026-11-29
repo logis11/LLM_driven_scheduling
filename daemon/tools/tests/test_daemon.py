@@ -75,6 +75,32 @@ def test_the_shape_changes_the_snapshot_but_never_the_query_points():
     assert "focus" not in snapshots(proj, "names")[0]
 
 
+def test_a_replayed_application_is_its_processes_and_not_its_threads():
+    """13.3, changelog D9: the `processes` list gives one entry per process, a
+    process whose threads never run among them, under its recorded name; the
+    thread tasks give none; a focus interval names the process input reaches."""
+    doc = {"meta": {"id": "replay"}, "ground_truth": [],
+           "focus": [{"t_start": 0, "t_end": 10_000_000, "process": "ed:main#0"}],
+           "processes": [{"id": "ed:main#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
+                          "t_depart": 10_000_000},
+                         {"id": "ed:renderer#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
+                          "t_depart": 10_000_000},
+                         {"id": "ed:zygote#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
+                          "t_depart": 10_000_000}],
+           "events": [{"op": "arrive", "t": 0, "id": f"ed.t00{i}", "name": comm, "declared_class": "normal",
+                       "depart": 10_000_000, "process": proc, "program": []}
+                      for i, (comm, proc) in enumerate([("code", "ed:main#0"), ("Compositor", "ed:renderer#0"),
+                                                         ("code", "ed:renderer#0")])]
+                     + [{"op": "arrive", "t": 0, "id": "hog", "name": "python3", "declared_class": "normal",
+                         "depart": 10_000_000, "program": []}]}
+    proj = projection(doc)
+    assert sorted(t["name"] for t in proj["tasks"]) == ["code", "code", "code", "python3"]
+    assert [t.get("focus") for t in proj["tasks"]][0] == [{"t_start": 0, "t_end": 10_000_000}]
+    first = snapshots(proj, "focus")[0]
+    assert first["processes"] == [{"name": "code", "count": 3}, {"name": "python3", "count": 1}]
+    assert first["focus"] == "code"
+
+
 def test_processes_are_sorted_and_counts_are_kept():
     """Rules 1 and 3: the multiset, by name, so two editors of one name are a
     count of two and reruns are byte-identical."""

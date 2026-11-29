@@ -189,11 +189,38 @@ class RunFile:
     input_wakes: Dict[str, List[int]]   # times of the exogenous wake events on an input channel, per target task, ascending
     timer_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on a timer channel
     event_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on an event channel (decision 4)
+    # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
+    # thread whose `serve` lines start their service, "threads": its thread tasks} (metrics doc §6.12)
+    apps: Dict[str, dict] = field(default_factory=dict)
 
 
 def channel_kind(channel) -> str:
-    """A channel's kind: its name before the colon (`input:editor` → `input`)."""
-    return str(channel).split(":", 1)[0]
+    """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's channel named for
+    its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`) or a recorded
+    wake between two threads (`event:<task>@<waker>` → `edge`): neither is a wake event's channel."""
+    kind, _, rest = str(channel).partition(":")
+    if "@" in rest:
+        return {"input": "hop", "event": "edge"}.get(kind, kind)
+    return kind
+
+
+def _replayed_apps(threads, input_wakes, tasks):
+    """13.3: the replayed applications of the file, by instance id — a thread task's `process` is
+    `<instance>:<role>#<rank>` (docs/data-contracts.md §4). An application's delivering thread is the one its
+    keystrokes wake; its input-serving thread waits on its own `input:` channel with no keystroke of its own, and its
+    WAITs there are relabelled `serve`."""
+    apps: Dict[str, dict] = {}
+    for tid, (process, program) in threads.items():
+        app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "threads": []})
+        app["threads"].append(tid)
+        if tid in input_wakes:
+            app["deliver"] = tid
+        elif any(op.get("op") == "WAIT" and op.get("channel") == f"input:{tid}" for op in _walk(program)):
+            if app["serve"] is not None:
+                raise RunFileError(f"replayed application has two input-serving threads: {app['serve']}, {tid}")
+            app["serve"] = tid
+            tasks[tid].waits = ["serve" if w == "input" else w for w in tasks[tid].waits]
+    return apps
 
 
 def _walk(program):
@@ -267,6 +294,7 @@ def read_run_file(path) -> RunFile:
     input_wakes: Dict[str, List[int]] = {}
     timer_wakes: Dict[str, List[int]] = {}
     event_wakes: Dict[str, List[int]] = {}
+    threads: Dict[str, tuple] = {}   # 13.3: a replayed application's thread tasks, (process, program)
     pinned = [0]
     for ev in doc["events"]:
         op = ev.get("op")
@@ -276,6 +304,8 @@ def read_run_file(path) -> RunFile:
                 raise RunFileError(f"duplicate task id {tid!r}")
             tasks[tid] = _task_info(tid, ev["name"], ev["program"],
                                     arrive=int(ev["t"]), depart=ev.get("depart"))
+            if ev.get("process") is not None:
+                threads[tid] = (ev["process"], ev["program"])
             pinned.append(int(ev["t"]))
             if ev.get("depart") is not None:
                 pinned.append(int(ev["depart"]))
@@ -294,9 +324,10 @@ def read_run_file(path) -> RunFile:
             raise RunFileError(f"unknown event op {op!r}")
     for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values()):
         times.sort()
+    apps = _replayed_apps(threads, input_wakes, tasks)
     chains = []
     for tid, info in tasks.items():
-        if info.period_us is None:
+        if info.period_us is None or tid in threads:   # a replayed thread's WAKEs are its record's, not a chain's
             continue
         chain = [tid]
         cur = info
@@ -309,7 +340,7 @@ def read_run_file(path) -> RunFile:
         chains.append(chain)
     return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
                    tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,
-                   event_wakes=event_wakes)
+                   event_wakes=event_wakes, apps=apps)
 
 
 # ---------------------------------------------------------- config schedule

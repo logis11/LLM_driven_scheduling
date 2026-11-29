@@ -1,0 +1,213 @@
+"""The per-thread fold-in (13.3; changelog D1–D6): the record read thread by thread, the threads matched across
+repeats, the interrupt test of the pairs, the keystrokes' chains with the hops the record does not show placed, the
+quiescent points, and the pooled landings."""
+
+import collections
+import gzip
+import json
+import math
+
+import pytest
+
+from meas import thread_fold_in
+from meas.threads import pairs
+from meas.threads.chains import common_path, keystroke_chains, served_paths
+from meas.threads.match import keys
+from meas.threads.quiet import busy_stretches, next_quiescent
+from meas.threads.read import process_kind, read_phase
+
+
+def _gz(path, text):
+    with gzip.open(path, "wt") as f:
+        f.write(text)
+
+
+def _row(t_in, run_ms, comm, tid, pid, state="S", delay_ms=0.0, cpu=3):
+    """A `perf sched timehist` row: printed at the switch-out, t_in + run."""
+    return f"{t_in + run_ms / 1000:15.6f} [{cpu:04d}]  {comm}[{tid}/{pid}]  0.000  {delay_ms:.3f}  {run_ms:.3f}  {state}\n"
+
+
+def _wake(t, waker, wakee):
+    return f"{t:15.6f} [0001]  {waker}  awakened: {wakee}\n"
+
+
+def _landing(D, phase, rows, wakes, procs):
+    _gz(D / f"perf.{phase}.timehist.txt.gz", "".join(rows))
+    _gz(D / f"perf.{phase}.wakeups.txt.gz", "".join(wakes))
+    (D / f"snap.{phase}.before.json").write_text(json.dumps({"procs": procs}))
+
+
+PROCS = [{"pid": 100, "comm": "code", "cmd": "/usr/share/code/code --no-sandbox"},
+         {"pid": 200, "comm": "code", "cmd": "/usr/share/code/code --type=renderer --lang=en-US"}]
+
+
+def test_a_process_kind_is_its_role_its_utility_sub_type_and_the_program_it_runs():
+    assert process_kind("/usr/share/code/code --no-sandbox") == "main"
+    assert process_kind("/usr/share/code/code --type=renderer") == "renderer"
+    assert process_kind("/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService") \
+        == "utility:node.mojom.NodeService"
+    assert process_kind("/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/"
+                        "tsserver.js --serverMode") == "main:tsserver.js"
+
+
+def test_a_keystroke_s_chain_is_read_as_wakes_at_their_recorded_point_in_the_waker_s_run(tmp_path):
+    rows = [_row(0.9999, 0.1, "Runner.Worker", 900, 900),                       # the capture's first row: t0 = 1.0
+            _row(1.1000, 1.0, "code", 100, 100),                                  # main: woken by X, runs 1 ms
+            _row(1.1010, 0.5, "Compositor", 201, 200, state="R"),                 # preempted ...
+            _row(1.1020, 0.5, "Compositor", 201, 200),                            # ... then blocks: one stretch
+            _row(1.1016, 2.0, "code", 200, 200, cpu=2)]
+    wakes = [_wake(1.1000, "Xvfb[50]", "code[100/100]"),
+             _wake(1.1005, "code[100/100]", "Compositor[201/200]"),
+             _wake(1.1013, "Compositor[201/200]", "code[200/200]")]
+    _landing(tmp_path, "driven", rows, wakes, PROCS)
+    ph = read_phase(str(tmp_path), "driven", 0.0)
+    th = ph["threads"]
+    assert set(th) == {100, 200, 201}
+    main, comp, rend = th[100]["stretches"], th[201]["stretches"], th[200]["stretches"]
+    assert main[0]["waker"] == "x" and main[0]["sends"] == [(500, 201, 0)]
+    assert len(comp) == 1 and comp[0]["cpu"] == 1000 and len(comp[0]["segs"]) == 2
+    assert comp[0]["waker"] == 100 and comp[0]["sends"] == [(300, 200, 0)]
+    assert rend[0]["waker"] == 201 and rend[0]["ready"] == pytest.approx(101300, abs=1)
+
+
+def test_a_thread_s_first_run_in_the_read_is_anchored_at_its_run_before_the_read_s_start(tmp_path):
+    rows = [_row(0.9999, 0.1, "Runner.Worker", 900, 900),                       # t0 = 1.0; the read from 1.05
+            _row(1.0100, 10.0, "pool", 300, 100),                                 # before the read: wakes 301 at 1.015
+            _row(1.0600, 1.0, "pool", 301, 100, delay_ms=45.0),
+            _row(1.2000, 1.0, "pool", 300, 100)]
+    wakes = [_wake(1.0050, "swapper[0]", "pool[300/100]"),                       # ended the block before 1.010
+             _wake(1.0150, "pool[300/100]", "pool[301/100]"),
+             _wake(1.2000, "swapper[0]", "pool[300/100]")]
+    _landing(tmp_path, "idle", rows, wakes, PROCS)
+    ph = read_phase(str(tmp_path), "idle", 0.05)
+    s300, s301 = ph["threads"][300]["stretches"], ph["threads"][301]["stretches"]
+    assert len(s300) == 1 and s300[0]["waker"] == "swapper"
+    assert s300[0]["ready"] == pytest.approx(150000, abs=1)          # 1.200 s, not the wakeup of 1.005 s
+    assert s301[0]["waker"] == "unread" and s301[0]["sends"] == []
+    assert ph["odd"]["waker's run before the read"] == 1
+
+
+def test_threads_are_matched_across_repeats_by_kind_with_ties_broken_by_cpu():
+    def phase(cpu_by_tid):
+        return {"procs": {10: {"kind": "renderer"}, 20: {"kind": "renderer"}},
+                "threads": {tid: {"pid": pid, "comm": comm, "stretches": [{"cpu": cpu}]}
+                            for tid, (pid, comm, cpu) in cpu_by_tid.items()}}
+    tkey, prank = keys([phase({10: (10, "code", 5), 11: (10, "pool", 1), 12: (10, "pool", 3),
+                               20: (20, "code", 50)})])
+    assert prank[20] == ("renderer", 0) and prank[10] == ("renderer", 1)
+    assert tkey[20] == ("renderer", 0, "code", 0)
+    assert tkey[12] == ("renderer", 1, "pool", 0) and tkey[11] == ("renderer", 1, "pool", 1)
+
+
+def test_the_poisson_tail_matches_its_sum_and_stays_finite_far_past_the_mean():
+    for k, lam in ((5, 2.0), (50, 10.0), (3, 0.5)):
+        brute = sum(math.exp(-lam + i * math.log(lam) - math.lgamma(i + 1)) for i in range(k, 400))
+        assert pairs.poisson_sf(k, lam) == pytest.approx(brute, rel=1e-9)
+    assert pairs.poisson_sf(5000, 10.0) == 0.0
+    assert pairs.poisson_sf(828, 1098.0) == pytest.approx(1.0)
+
+
+def _interrupt_phase(by_waker):
+    """Thread 1 holds the CPU half of the first second; thread 2 has ten timer wakes and `by_waker` wakes the record
+    gives to thread 1."""
+    t2 = [{"ready": 1000 * i, "t_in": 1000 * i, "t_end": 1000 * i + 1, "cpu": 1, "waker": "swapper"} for i in range(10)]
+    t2 += [{"ready": 20000 + 1000 * i, "t_in": 20000 + 1000 * i, "t_end": 20000 + 1000 * i + 1, "cpu": 1, "waker": 1}
+           for i in range(by_waker)]
+    return {"t0": 0.0, "t1": 1.0,
+            "threads": {1: {"stretches": [{"ready": 0, "t_in": 0, "t_end": 500000, "cpu": 500000, "waker": None}]},
+                        2: {"stretches": t2}}}
+
+
+def test_a_pair_is_an_edge_only_well_above_what_interrupts_alone_give():
+    tkey = {1: "busy", 2: "woken"}
+    obs, exp = pairs.counts(_interrupt_phase(10), tkey)
+    # ten timer wakes on a half-busy lane: twenty interrupts, half of them landing on thread 1
+    assert exp[("busy", "woken")] == pytest.approx(10.0, rel=1e-3) and obs[("busy", "woken")] == 10
+    assert not pairs.verdicts([(_interrupt_phase(10), tkey)])[("busy", "woken")]["edge"]
+    assert pairs.verdicts([(_interrupt_phase(100), tkey)])[("busy", "woken")]["edge"]
+
+
+KD, KC, KS = ("main", 0, "code", 0), ("renderer", 0, "Compositor", 0), ("renderer", 0, "code", 0)
+TKEY = {1: KD, 2: KC, 3: KS}
+
+
+def _st(ready, t_in, cpu, waker, sends=()):
+    return {"ready": ready, "t_in": t_in, "t_end": t_in + cpu, "cpu": cpu, "segs": [(t_in, t_in + cpu)],
+            "waker": waker, "sends": list(sends)}
+
+
+def _chain_phase():
+    return {"threads": {
+        1: {"stretches": [_st(1000, 1000, 100, "x", [(50, 2, 0)]), _st(5000, 5000, 100, "x")]},
+        2: {"stretches": [_st(1050, 1100, 100, 1, [(80, 3, 0)]), _st(5300, 5300, 100, "swapper")]},
+        3: {"stretches": [_st(1180, 1200, 100, 2), _st(7000, 7000, 100, "swapper")]}}}
+
+
+def test_a_keystroke_is_served_where_its_recorded_chain_reaches_the_input_serving_thread():
+    ch = keystroke_chains(_chain_phase(), [900, 4900, 9000], {(KD, KC), (KC, KS)}, TKEY, 1, 3)
+    assert ch[0]["how"] == "served" and ch[0]["served"] == (3, 0)
+    assert [h[6] for h in ch[0]["hops"]] == ["recorded", "recorded"]
+    assert ch[1]["how"] == "unserved"
+    path, share = common_path(served_paths(ch, TKEY))
+    assert path == [KD, KC, KS] and share == 1.0
+
+
+def test_a_hop_the_record_does_not_show_is_placed_on_the_path_at_the_sender_s_end():
+    ch = keystroke_chains(_chain_phase(), [900, 4900, 9000], {(KD, KC), (KC, KS)}, TKEY, 1, 3, path=[KD, KC, KS])
+    c = ch[1]
+    assert c["how"] == "placed" and c["placed"] == [1, 2] and c["served"] == (3, 1)
+    assert c["hops"] == [(1, 1, 100, 2, 1, 0, "placed"), (2, 1, 100, 3, 1, 0, "placed")]
+
+
+def test_a_wake_through_a_pair_the_interrupt_test_drops_does_not_carry_a_chain():
+    ch = keystroke_chains(_chain_phase(), [900, 4900, 9000], {(KD, KC)}, TKEY, 1, 3)
+    assert ch[0]["how"] == "unserved"
+
+
+def test_quiescent_points_are_the_gaps_in_the_tree_s_runnable_time():
+    ph = {"threads": {1: {"stretches": [{"ready": 0, "t_end": 10}, {"ready": 30, "t_end": 40}]},
+                      2: {"stretches": [{"ready": 5, "t_end": 20}]}}}
+    busy = busy_stretches(ph)
+    assert busy == [(0, 20), (30, 40)]
+    assert next_quiescent(busy, 7) == 20 and next_quiescent(busy, 25) == 25 and next_quiescent(busy, 40) == 40
+
+
+def test_the_fold_in_reads_every_pooled_landing_and_leaves_out_the_pool_s_exclusions(tmp_path):
+    rel = tmp_path / "meas-ci-x"
+    for run, rep in (("111", 1), ("111", 2), ("222", 3), ("333", 3)):
+        (rel / "batch" / run / f"meas-interactive-code-r{rep}-full").mkdir(parents=True)
+    spec = {"release": "meas-ci-x", "landing": "meas-interactive-code-r*-full", "exclude": {(3, "333")}, "repeats": 3}
+    got = thread_fold_in.landings(str(tmp_path), spec)
+    assert [(r, run) for r, run, _ in got] == [(1, "111"), (2, "111"), (3, "222")]
+    with pytest.raises(SystemExit):
+        thread_fold_in.landings(str(tmp_path), {**spec, "exclude": set()})
+    assert collections.Counter(r for r, _, _ in got) == {1: 1, 2: 1, 3: 1}
+
+
+def test_a_placed_hop_carries_the_keystroke_on_only_from_its_wait():
+    """D4: a hop placed partway into the receiver's run — it was already running when the sender passed the input
+    on — continues the chain only by a send at or after that point; a send earlier in the run went before the
+    keystroke reached it, so the next hop is placed at the run's end."""
+    seg = lambda a, b: (a, b)
+    ph = {"threads": {
+        1: {"stretches": [_st(1000, 1000, 100, "x")]},                         # the keystroke's seed, no send
+        2: {"stretches": [{"ready": 800, "t_in": 800, "t_end": 1300, "cpu": 250, "segs": [seg(800, 900), seg(1150, 1300)],
+                           "waker": "swapper", "sends": [(20, 3, 0)]}]},       # running at the keystroke; sends early
+        3: {"stretches": [_st(820, 840, 30, 2), _st(2000, 2000, 30, "swapper")]}}}
+    ch = keystroke_chains(ph, [900, 5000], {(KD, KC), (KC, KS)}, TKEY, 1, 3, path=[KD, KC, KS])
+    c = ch[0]
+    assert c["how"] == "placed" and c["served"] == (3, 1)
+    assert c["hops"] == [(1, 0, 100, 2, 0, 100, "placed"), (2, 0, 250, 3, 1, 0, "placed")]
+
+
+def test_a_process_with_no_command_line_and_no_thread_running_is_not_listed():
+    """D11 (`linux-proc-pid-cmdline`): a zombie — no command line in the snapshots, no thread that runs — is not a
+    telemetry entry; a live process whose threads do not run (a zygote) still is (decision 8)."""
+    ph = {"procs": {1: {"comm": "code", "kind": "main", "cmd": "/usr/share/code/code"},
+                    2: {"comm": "code", "kind": "zygote", "cmd": "/usr/share/code/code --type=zygote"},
+                    3: {"comm": "gsettings", "kind": "main", "cmd": ""}},
+          "threads": {1: {"pid": 1, "comm": "code", "stretches": []}}}
+    assert thread_fold_in.unlisted(ph) == {3: "gsettings"}
+    doc = thread_fold_in.phase_doc({**ph, "t0": 0.0, "t1": 1.0}, {1: ("main", 0, "code", 0)},
+                                   {1: ("main", 0), 2: ("zygote", 0), 3: ("main", 1)}, set())
+    assert [p["comm"] for p in doc["procs"]] == ["code", "code"]

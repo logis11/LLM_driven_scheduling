@@ -41,19 +41,29 @@ def projection(doc) -> dict:
     """One entry per canonical task instance, never folded, each with its
     `declared_class` (§4, contract 3b, 2026-10-09) and, when the focus track
     names it, its pinned focus intervals (2026-10-11, 9.17); a spawn table's
-    children folded by name and class under their parent."""
+    children folded by name and class under their parent. A replayed
+    application is one entry per listed process and none for its thread tasks
+    (13.3, changelog D9); a focus interval names a task or a process."""
     focus = defaultdict(list)
     for win in doc.get("focus") or []:
-        focus[win["task"]].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
+        held = ("process", win["process"]) if "process" in win else ("task", win["task"])
+        focus[held].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
     tasks = []
+    for p in doc.get("processes") or []:
+        entry = {"name": p["name"], "declared_class": p["declared_class"], "t_arrive": int(p["t_arrive"])}
+        if p.get("t_depart") is not None:
+            entry["t_depart"] = int(p["t_depart"])
+        if ("process", p["id"]) in focus:
+            entry["focus"] = sorted(focus[("process", p["id"])], key=lambda w: w["t_start"])
+        tasks.append(entry)
     for ev in doc.get("events", []):
-        if ev.get("op") != "arrive":
+        if ev.get("op") != "arrive" or ev.get("process") is not None:
             continue
         task = {"name": ev["name"], "declared_class": ev["declared_class"], "t_arrive": int(ev["t"])}
         if ev.get("depart") is not None:
             task["t_depart"] = int(ev["depart"])
-        if ev["id"] in focus:
-            task["focus"] = sorted(focus[ev["id"]], key=lambda w: w["t_start"])
+        if ("task", ev["id"]) in focus:
+            task["focus"] = sorted(focus[("task", ev["id"])], key=lambda w: w["t_start"])
         if ev.get("spawn_table"):
             counts = Counter((child["name"], child["declared_class"]) for child in ev["spawn_table"])
             task["children"] = [{"name": n, "declared_class": k, "count": c}

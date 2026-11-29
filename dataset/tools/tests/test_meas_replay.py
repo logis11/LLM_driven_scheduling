@@ -57,15 +57,15 @@ def test_a_run_stream_of_two_threads_is_in_sched_out_order_and_a_runnable_siblin
 
 
 def test_the_document_carries_the_landing_and_encodes_byte_stable():
-    spec = rf.SOURCES["code-editor"]
-    doc = rf.document("code-editor", spec, [[[0, 1, 0]]], ["code"], 700_000_000)
-    assert doc["entry"] == "code-editor" and doc["kind"] == "wakes" and doc["program"] is None
-    assert doc["source"] == "meas-ci:interactive:2026-09-25" and doc["release"] == "meas-ci-2026-09-25"
-    assert doc["landing"].endswith("meas-interactive-code-r1-full") and doc["phase"] == "idle"
-    assert doc["read_from_s"] == 200.0
+    spec = rf.SOURCES["renderer-hidden"]
+    doc = rf.document("renderer-hidden", spec, [[[0, 1, 0]]], ["chrome"], 700_000_000)
+    assert doc["entry"] == "renderer-hidden" and doc["kind"] == "wakes" and doc["program"] is None
+    assert doc["source"] == "meas-ci:desktop:2026-10-05b" and doc["release"] == "meas-ci-desktop-2026-10-05b"
+    assert doc["landing"].endswith("meas-desktop-chrome-hidden-r1-full") and doc["phase"] == "steady"
+    assert doc["read_from_s"] == 0.0
     rep = doc["repeats"][0]
-    assert rep["phase_us"] == 700_000_000 and rep["comms"] == ["code"] and rep["streams"] == [[[0, 1, 0]]]
+    assert rep["phase_us"] == 700_000_000 and rep["comms"] == ["chrome"] and rep["streams"] == [[[0, 1, 0]]]
     assert rf.encode(doc) == rf.encode(dict(reversed(list(doc.items()))))
     assert rf.SOURCES["cpu-batch"]["program"] == "python3" and rf.SOURCES["cpu-batch"]["repeat"] == "6"
     assert {s["kind"] for s in rf.SOURCES.values()} == {"wakes", "cycles", "runs"}
-    assert set(rf.SOURCES) == {"code-editor", "web-browser", "renderer-hidden", "video-call", "package-upgrade", "cpu-batch"}
+    assert set(rf.SOURCES) == {"web-browser", "renderer-hidden", "video-call", "package-upgrade", "cpu-batch"}

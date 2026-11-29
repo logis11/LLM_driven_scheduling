@@ -21,9 +21,20 @@ def test_fixtures_lint_clean(fixture_path, library, schema):
                                   mode=mode) == []
 
 
+class _Instances(dict):
+    """instance id -> archetype id; a replayed entry's thread task, `<instance>.t<NN>` (13.3), is its instance's."""
+
+    def __missing__(self, key):
+        head, _, tail = key.rpartition(".")
+        if head in self and tail[:1] == "t" and tail[1:].isdigit():
+            return self[head]
+        raise KeyError(key)
+
+
 def instance_archetypes(timeline):
-    """instance id -> archetype id, as the compiler names instances (`id` or `id.n` for a task group)."""
-    out = {}
+    """instance id -> archetype id, as the compiler names instances (`id` or `id.n` for a task group, `<id>.t<NN>`
+    for a replayed entry's thread task)."""
+    out = _Instances()
     for task in timeline.tasks:
         ids = [task["id"]] if task["count"] == 1 else [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)]
         for iid in ids:
@@ -123,23 +134,31 @@ def test_count_expansion(fixture_path, library):
 
 
 def test_input_wakes_inside_windows(fixture_path, library):
+    """The typed-into editor, replayed by its recorded threads (13.3; changelog D3, D7): its keystrokes are the wakes
+    on the delivering thread's input channel, inside the input windows; every other wake of its threads is the
+    thread's own, at its recorded time on its event channel; and every WAIT of a thread but its last is ended by
+    exactly one wake — an exogenous wake or another thread's WAKE — so no thread is left waiting on its record."""
     timeline, canonical, _ = compiled(fixture_path, library,
                                       "fx-mixed.timeline.yaml")
-    wake_events = [e for e in canonical["events"] if e["op"] == "wake" and e["target"] == "editor"]
-    inputs = [e for e in wake_events if e["channel"] == "input:editor"]
+    threads = {e["id"]: e for e in canonical["events"] if e["op"] == "arrive" and e["id"].startswith("editor.t")}
+    assert threads and all(e.get("process") for e in threads.values())
+    wake_events = [e for e in canonical["events"] if e["op"] == "wake" and e["target"] in threads]
+    inputs = [e for e in wake_events if e["channel"].startswith("input:")]
     assert inputs, "a typed-into interactive task must receive input wakes"
+    assert len({e["target"] for e in inputs}) == 1   # the delivering thread
     windows = [(w["from"], w["to"]) for w in timeline.input]
     for event in inputs:
         assert any(lo <= event["t"] < hi for lo, hi in windows)
-    # every other wake is one of the program's own, on the task's timer or event channel by its origin (9.5 D74; timer
-    # wakes by origin, decision 4)
-    assert {e["channel"] for e in wake_events} <= {"input:editor", "timer:editor", "event:editor"}
-    editor = next(e for e in canonical["events"]
-                  if e["op"] == "arrive" and e["id"] == "editor")
-    waits = [i for i in editor["program"] if i["op"] == "WAIT"]
-    # one WAIT per wake, input or timer, and the one it waits on past its last wake until it departs (9.23 N1)
-    assert len(waits) == len(wake_events) + 1
-    assert editor["program"][-1] == {"op": "WAIT", "channel": wake_events[-1]["channel"]}
+    assert all(e["channel"] in (f"input:{e['target']}", f"event:{e['target']}") for e in wake_events)
+    ending = {tid: sum(1 for e in wake_events if e["target"] == tid) for tid in threads}
+    for t in threads.values():
+        for i in t["program"]:
+            if i["op"] == "WAKE":
+                ending[i["target"]] += 1
+    for tid, t in threads.items():
+        waits = [i for i in t["program"] if i["op"] == "WAIT"]
+        assert len(waits) == ending[tid] + 1, tid   # and the one it waits on until it departs (9.23 N1)
+        assert t["program"][-1] == {"op": "WAIT", "channel": f"event:{tid}"}
 
 
 def test_no_program_runs_out(fixture_path, library):
@@ -187,12 +206,16 @@ def test_lint_catches_a_program_that_runs_out(fixture_path, library, schema):
     """9.23 B4, N1: a segment-bound program without its trailing blocking step runs out before its depart; a finite
     or spawned program without EXIT runs out without one."""
     _, canonical, report = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
-    editor = next(e for e in canonical["events"] if e["op"] == "arrive" and e["id"] == "editor")
+    # one of the replayed editor's thread tasks (13.3): its last run before its closing WAIT, and another WAIT on its
+    # event channel, so the channel stays awaited once the closing WAIT is gone
+    editor = next(e for e in canonical["events"] if e["op"] == "arrive" and e["id"].startswith("editor.t")
+                  and len(e["program"]) > 1 and e["program"][-2]["op"] == "RUN"
+                  and e["program"][:-1].count({"op": "WAIT", "channel": f"event:{e['id']}"}))
     editor["program"].pop()
     child = _with_spawn(canonical)["spawn_table"][0]
     child["program"].pop()
     errors = lint_canonical(canonical, schema, report=report, mode="single")
-    assert "editor: the program ends with RUN, so it runs out before its depart" in errors
+    assert f"{editor['id']}: the program ends with RUN, so it runs out before its depart" in errors
     assert any(e.startswith(f"{child['id']}: the program ends with ") and e.endswith("without EXIT") for e in errors)
     assert len(errors) == 2
 

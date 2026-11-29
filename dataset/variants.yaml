@@ -23,7 +23,7 @@
 #                    on the high — in a copy of the library; the files recompiled with it
 #   trace-replay     the named entries' streams replaced by one pooled repeat's observed
 #                    stream over the carried phase, of the kind the file carries: its
-#                    wakes (`wakes`: code-editor, web-browser, renderer-hidden), its runs
+#                    wakes (`wakes`: web-browser, renderer-hidden), its runs
 #                    and the block after each (`runs`: package-upgrade, cpu-batch's
 #                    python3) or its medium cycles (`cycles`: video-call)
 #                    (dataset/replay/, built by dataset/tools/meas/replay_fold_in.py from
@@ -81,8 +81,7 @@ sets:
   - name: replay
     transform: trace-replay
     files: [c7-dev, c7-browsing, c7-meeting, c2-p1a]
-    streams:
-      code-editor: replay-code-editor
+    streams:   # the entries still compiled from tables alone (13.3 spec, decision 18): code-editor replays its threads
       web-browser: replay-web-browser
       renderer-hidden: replay-renderer-hidden
       video-call: replay-video-call

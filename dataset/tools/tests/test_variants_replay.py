@@ -35,18 +35,29 @@ def test_a_replay_variant_reports_what_each_task_replayed(repo_root, tmp_path, m
     build_dir = repo_root / "dataset" / "build" / "coreset-single"
     if not (build_dir / "c7-dev.workload.json").exists():
         pytest.skip("needs the compiled coreset")
-    grid = [[k * 1_000_000, 100, 0, 0] for k in range(30)]
     runs = [[k * 10_000, 5_000, 5_000] for k in range(6000)]   # 30 s of CPU in 5 ms runs
-    monkeypatch.setitem(compiler._REPLAY, "fx-editor", _doc("code-editor", "wakes", 30_000_000, [grid]))
     monkeypatch.setitem(compiler._REPLAY, "fx-upgrade", _doc("package-upgrade", "runs", 0, [runs], source="meas-ci:background:2026-10-01"))
     spec = load_spec(repo_root / "dataset" / "variants.yaml")
     set_spec = {"name": "replay", "transform": "trace-replay", "files": ["c7-dev"],
-                "streams": {"code-editor": "fx-editor", "package-upgrade": "fx-upgrade"}}
+                "streams": {"package-upgrade": "fx-upgrade"}}
     canonical, report = build_variant(spec, set_spec, "c7-dev", repo_root, build_dir, tmp_path)
     assert canonical["meta"]["id"] == "c7-dev@replay"
     base = json.loads((build_dir / "c7-dev.workload.json").read_text())
     assert canonical["meta"]["derived_from"] == base["meta"]["derived_from"]
-    assert report["replay"]["editor"]["stream"] == "fx-editor" and 0 <= report["replay"]["editor"]["offset_us"] <= 3_615_000
     assert report["replay"]["upgrade"] == {"stream": "fx-upgrade", "offset_us": 0}
-    timer = sorted(e["t"] for e in canonical["events"] if e["op"] == "wake" and e["channel"] == "timer:editor")
-    assert len(timer) in (26, 27) and all(b - a == 1_000_000 for a, b in zip(timer, timer[1:]))   # 26.385 s of the grid
+    # the editor replays its recorded threads, not a trace-replay stream (13.3 spec, decision 18): its report is the
+    # thread replay's, on its head thread
+    editor = [v for k, v in report["replay"].items() if k.startswith("editor.")]
+    assert len(editor) == 1 and editor[0]["entry"] == "code-editor" and "stream" not in editor[0]
+
+
+def test_the_trace_replay_set_does_not_swap_an_entry_that_replays_its_threads(repo_root, tmp_path, monkeypatch):
+    """13.3 spec, decision 18: the trace-replay set swaps only the entries still compiled from tables."""
+    build_dir = repo_root / "dataset" / "build" / "coreset-single"
+    if not (build_dir / "c7-dev.workload.json").exists():
+        pytest.skip("needs the compiled coreset")
+    monkeypatch.setitem(compiler._REPLAY, "fx-editor", _doc("code-editor", "wakes", 30_000_000, [[[0, 100, 0, 0]]]))
+    spec = load_spec(repo_root / "dataset" / "variants.yaml")
+    set_spec = {"name": "replay", "transform": "trace-replay", "files": ["c7-dev"], "streams": {"code-editor": "fx-editor"}}
+    with pytest.raises(ValueError, match="decision 18"):
+        build_variant(spec, set_spec, "c7-dev", repo_root, build_dir, tmp_path)

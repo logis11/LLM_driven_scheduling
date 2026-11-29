@@ -33,6 +33,7 @@ import math
 import pathlib
 
 from . import sampling
+from . import threads as thread_replay
 from .estimate import per_segment
 from .units import parse_us
 
@@ -50,22 +51,30 @@ class _TaskBuild:
         self.depart = None
         self.replay = None   # 9.14 decision 12: what the trace-replay variant did for this task, if anything
         self.demand_us = 0  # exact static CPU demand, accumulated in-context
+        self.process = None  # 13.3 decision 5: the recorded process a thread task belongs to
+        self.head = False    # 13.3: the thread task the focus track names (decision 23's process, its delivering thread)
 
 
 def compile_timeline(timeline, library, mode, rel_path=None):
     """Returns (canonical_dict, demand_report)."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    builds, wakes, heads = [], [], {}
+    builds, wakes, heads, processes = [], [], {}, []
     for task in timeline.tasks:
         instance_ids = ([task["id"]] if task["count"] == 1 else
                         [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)])
         for iid in instance_ids:
             own = _compile_instance(timeline, library, task, iid, mode, wakes)
             builds.extend(own)
+            head = next((b for b in own if b.head), None)
+            if head is not None:   # 13.3 D9: a replayed entry's processes, the focus on the one input reaches
+                processes.extend({**p, "declared_class": head.declared_class, "t_arrive": task["arrive"],
+                                  **({"t_depart": task["depart"]} if task["depart"] is not None else {})}
+                                 for p in head.processes)
+                heads.setdefault(task["id"], ("process", head.focus_process))
             # 9.17: the task's top-level record the focus track names — the task itself, or for a constructor the
             # first member carrying the task's display name (the chain's head)
-            heads.setdefault(task["id"], next((b.id for b in own if b.name == task["name"]), own[0].id))
+            heads.setdefault(task["id"], ("task", next((b.id for b in own if b.name == task["name"]), own[0].id)))
 
     events = [_arrive_event(b) for b in builds]
     events += [{"t": t, "op": "wake", "target": target, "channel": channel}
@@ -82,9 +91,12 @@ def compile_timeline(timeline, library, mode, rel_path=None):
                         "archetypes": f"archetypes.yaml@{library.blob_hex}"},
         },
         "ground_truth": [_ground_truth_segment(s) for s in timeline.segments],
-        "focus": [{"t_start": w["from"], "t_end": w["to"], "task": heads[w["task"]]} for w in timeline.focus],
+        "focus": [{"t_start": w["from"], "t_end": w["to"], heads[w["task"]][0]: heads[w["task"]][1]}
+                  for w in timeline.focus],
         "events": events,
     }
+    if processes:   # 13.3 D9: present only where a replayed entry is, so every other file's bytes stay as they are
+        canonical["processes"] = processes
     duration = timeline.duration_us
     per_task = {b.id: b.demand_us for b in builds}
     report = {
@@ -125,6 +137,8 @@ def _arrive_event(build):
              "program": build.program}
     if build.depart is not None:
         event["depart"] = build.depart
+    if build.process is not None:
+        event["process"] = build.process
     if build.spawn_table is not None:
         event["spawn_table"] = build.spawn_table
         event["fork_cap"] = build.fork_cap
@@ -139,11 +153,16 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
     if constructor == "chain":
         return _chain_constructor(timeline, task, iid, entry, mode)
 
+    params = entry.get("params") or {}
+    if "threads" in params:   # 13.3: a replayed entry is its recorded threads, one task each
+        if "replay" in params:   # 13.3 spec, decision 18: the trace-replay set swaps only the entries still on tables
+            raise ValueError(f"{iid}: {task['archetype']} replays its recorded threads; the trace-replay set does not "
+                             "swap it (13.3 spec, decision 18)")
+        return _thread_tasks(timeline, task, iid, entry, params, wakes)
     build = _TaskBuild(iid, task["name"], entry["declared_class"])
     build.arrive = task["arrive"]
     build.depart = task["depart"]
     seed = timeline.seed
-    params = entry.get("params") or {}
     program = entry["pattern"]["program"]
 
     if constructor == "module-build":
@@ -158,6 +177,21 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
         raise ValueError(f"{iid}: archetype {task['archetype']!r} matches no compile path — it is not the chain or "
                          "module-build constructor, not a measured entry, not a fork loop and not a batch loop")
     return [build]
+
+
+def _thread_tasks(timeline, task, iid, entry, params, wakes):
+    """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py)."""
+    threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
+    builds = []
+    for th in threads:
+        b = _TaskBuild(th.id, th.name, entry["declared_class"])
+        b.arrive, b.depart = task["arrive"], task["depart"]
+        b.program, b.demand_us, b.process = th.program, th.demand_us, th.process
+        b.head = th.id == head
+        if b.head:
+            b.replay, b.processes, b.focus_process = report, processes, report["focus_process"]
+        builds.append(b)
+    return builds
 
 
 def _is_fork_loop(program):

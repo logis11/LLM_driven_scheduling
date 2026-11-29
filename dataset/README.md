@@ -17,7 +17,7 @@ timelines/
   coreset/             # the core set: 23 authored *.timeline.yaml, 28 derived *.timeline.yaml written by tools/derive.py from the *.variant.yaml recipes (committed; check holds them to their bytes)
 stimulus/              # the SWELL-KW input streams whose keystrokes the compiler replays into the input windows of office-writer, code-editor, mail-client and web-browser: swell-word-c1, swell-outlook-c23, swell-ie-c1 (.jsonl), indexed by streams.json
 launch/                # ten launch-<entry>.json.gz: an entry's observed launch phase per pooled repeat, which the compiler replays for a task arriving after 0 s (9.10 D136)
-replay/                # six replay-*.json.gz, one per entry: one pooled repeat's observed stream — wakes (`code-editor`, `web-browser`, `renderer-hidden`), runs and the block after each (`package-upgrade`, `cpu-batch`'s `python3`) or cycles (`video-call`) — which the `replay` variants compile from (written by tools/meas/replay_fold_in.py)
+replay/                # five replay-*.json.gz, one per entry: one pooled repeat's observed stream — wakes (`web-browser`, `renderer-hidden`), runs and the block after each (`package-upgrade`, `cpu-batch`'s `python3`) or cycles (`video-call`) — which the `replay` variants compile from (written by tools/meas/replay_fold_in.py)
 generated/             # the generated layer's timelines, one per cell — NOT committed; written by tools/generate.py from grids.yaml + the C1 timelines
   transition-grid/     #   480: the 2-segment transition grid over the 240 ordered mode pairs, two forms
   return-grid/         #   720: the 3-segment return grid A -> B -> A, the middle 60 s / 10 s / 2 s

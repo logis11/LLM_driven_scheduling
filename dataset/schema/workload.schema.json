@@ -77,12 +77,31 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["t_start", "t_end", "task"],
+        "required": ["t_start", "t_end"],
+        "oneOf": [{"required": ["task"]}, {"required": ["process"]}],
         "additionalProperties": false,
         "properties": {
           "t_start": {"$ref": "#/$defs/time_us"},
           "t_end": {"$ref": "#/$defs/time_us"},
-          "task": {"$ref": "#/$defs/task_id", "description": "A top-level `arrive` event's id."}
+          "task": {"$ref": "#/$defs/task_id", "description": "A top-level `arrive` event's id."},
+          "process": {"type": "string", "minLength": 1,
+                      "description": "A `processes` entry's id: for a replayed application, the process the X server delivers input to (13.3 spec, decision 23; changelog D9)."}
+        }
+      }
+    },
+    "processes": {
+      "description": "The recorded processes of the replayed applications (13.3 spec, decisions 5 and 8; changelog D9): every process of each replayed tree, a process whose threads never run among them, each named as the records carry it. A thread task's `arrive` names its process by `process`. The visible projection shows one entry per process and none for its threads; the simulator does not read this list.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "declared_class", "t_arrive"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1, "description": "The process name as the records carry it."},
+          "declared_class": {"$ref": "#/$defs/declared_class"},
+          "t_arrive": {"$ref": "#/$defs/time_us"},
+          "t_depart": {"$ref": "#/$defs/time_us"}
         }
       }
     },
@@ -129,6 +148,11 @@
         },
         "declared_class": {"$ref": "#/$defs/declared_class"},
         "program": {"$ref": "#/$defs/program"},
+        "process": {
+          "description": "The recorded process this task, one thread of a replayed application, belongs to (13.3 spec, decision 5): a `processes` entry's id (changelog D9).",
+          "type": "string",
+          "minLength": 1
+        },
         "depart": {
           "description": "Pinned exogenous depart time (the user closing the app). Present iff segment-bound.",
           "$ref": "#/$defs/time_us"
@@ -209,11 +233,12 @@
           "properties": {"op": {"const": "WAIT"}, "channel": {"type": "string", "minLength": 1}}
         },
         {
-          "description": "Make the target task runnable (waker–waiter edges).",
+          "description": "Make the target task runnable (waker–waiter edges), carrying the waker's deadline. Without `channel` it ends the target's WAIT on any channel, or waits in the target's mailbox for its next WAIT. With `channel` — the target's own `input:` or `event:` channel, `<kind>:<target>` or `<kind>:<target>@<waker>` (one per waker, so only that waker ends the WAIT), a top-level target — it ends only a WAIT on that channel, or waits in that channel's mailbox (13.3 changelog D3; the simulator's stage AG).",
           "type": "object",
           "required": ["op", "target"],
           "additionalProperties": false,
-          "properties": {"op": {"const": "WAKE"}, "target": {"$ref": "#/$defs/task_id"}}
+          "properties": {"op": {"const": "WAKE"}, "target": {"$ref": "#/$defs/task_id"},
+                         "channel": {"type": "string", "pattern": "^(input|event):.+$"}}
         },
         {
           "description": "Create the next child from the spawn table, blocking on wait-for-slot at fork_cap.",

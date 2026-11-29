@@ -1,0 +1,292 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-background-2026-10-03b/x",
+ "phase": "handbrake-transcode",
+ "measured_cpu": 3,
+ "processes": 1,
+ "threads_with_rows": 23,
+ "process_comms": [
+  "HandBrakeCLI"
+ ],
+ "span_s": 3025.515,
+ "cpu_s": 3023.758,
+ "cpu_off_measured_cpu_ms": 0.933,
+ "saturation": 0.99942,
+ "runnable_threads_time_share": {
+  "0": 0.0002,
+  "1": 0.0579,
+  "2": 0.4531,
+  "3": 0.3389,
+  "4": 0.1194,
+  "5": 0.0267,
+  "6": 0.0036,
+  "7": 0.0003,
+  "8": 0.0,
+  "9": 0.0,
+  "10": 0.0
+ },
+ "runnable_threads_mean_while_any": 2.616,
+ "runnable_threads_max": 10,
+ "cpu_share_by_runnable_threads": {
+  "1": 0.0579,
+  "2": 0.4532,
+  "3": 0.339,
+  "4": 0.1194,
+  "5": 0.0267,
+  "6": 0.0036,
+  "7": 0.0003,
+  "8": 0.0,
+  "9": 0.0,
+  "10": 0.0
+ },
+ "per_thread_runs_pooled": {
+  "runs_ms": {
+   "n": 745982,
+   "p50": 0.011,
+   "p90": 8.671,
+   "p99": 51.196,
+   "max": 101256.003,
+   "sum": 3023757.604
+  },
+  "share_past_slice": {
+   "10ms": 0.6017,
+   "50ms": 0.3303,
+   "100ms": 0.2484
+  }
+ },
+ "merged_stream_from_records": {
+  "program_gaps": 20,
+  "busy_period_cpu_ms": {
+   "n": 21,
+   "p50": 0.052,
+   "p90": 1289.964,
+   "p99": 2005934.521,
+   "max": 2005934.521,
+   "sum": 3023757.604
+  },
+  "share_past_slice": {
+   "10ms": 1.0,
+   "50ms": 0.9999,
+   "100ms": 0.9999
+  }
+ },
+ "threads": {
+  "HandBrakeCLI[28184/28170]": {
+   "cpu_share": 0.3384,
+   "runs_between_blocks_ms": {
+    "n": 16312,
+    "p50": 13.982,
+    "p90": 101.982,
+    "p99": 301.046,
+    "max": 101256.003,
+    "sum": 1023244.676
+   },
+   "share_past_slice": {
+    "10ms": 0.9165,
+    "50ms": 0.7246,
+    "100ms": 0.6225
+   }
+  },
+  "HandBrakeCLI[28190/28170]": {
+   "cpu_share": 0.2049,
+   "runs_between_blocks_ms": {
+    "n": 20356,
+    "p50": 29.51,
+    "p90": 50.125,
+    "p99": 70.482,
+    "max": 78.451,
+    "sum": 619435.23
+   },
+   "share_past_slice": {
+    "10ms": 0.6926,
+    "50ms": 0.0357,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28181/28170]": {
+   "cpu_share": 0.1027,
+   "runs_between_blocks_ms": {
+    "n": 10395,
+    "p50": 0.012,
+    "p90": 111.13,
+    "p99": 283.833,
+    "max": 822.164,
+    "sum": 310616.508
+   },
+   "share_past_slice": {
+    "10ms": 0.893,
+    "50ms": 0.5537,
+    "100ms": 0.2912
+   }
+  },
+  "HandBrakeCLI[28193/28170]": {
+   "cpu_share": 0.0868,
+   "runs_between_blocks_ms": {
+    "n": 20134,
+    "p50": 13.76,
+    "p90": 13.832,
+    "p99": 14.233,
+    "max": 22.579,
+    "sum": 262545.815
+   },
+   "share_past_slice": {
+    "10ms": 0.2748,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28192/28170]": {
+   "cpu_share": 0.0664,
+   "runs_between_blocks_ms": {
+    "n": 41006,
+    "p50": 5.234,
+    "p90": 5.336,
+    "p99": 5.693,
+    "max": 12.289,
+    "sum": 200751.015
+   },
+   "share_past_slice": {
+    "10ms": 0.0001,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28191/28170]": {
+   "cpu_share": 0.0549,
+   "runs_between_blocks_ms": {
+    "n": 20142,
+    "p50": 8.696,
+    "p90": 8.759,
+    "p99": 9.187,
+    "max": 17.063,
+    "sum": 166132.195
+   },
+   "share_past_slice": {
+    "10ms": 0.0007,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28196/28170]": {
+   "cpu_share": 0.0423,
+   "runs_between_blocks_ms": {
+    "n": 3736,
+    "p50": 10.306,
+    "p90": 117.044,
+    "p99": 235.577,
+    "max": 474.423,
+    "sum": 127989.412
+   },
+   "share_past_slice": {
+    "10ms": 0.7463,
+    "50ms": 0.4847,
+    "100ms": 0.1757
+   }
+  },
+  "HandBrakeCLI[28188/28170]": {
+   "cpu_share": 0.0336,
+   "runs_between_blocks_ms": {
+    "n": 26266,
+    "p50": 5.193,
+    "p90": 5.893,
+    "p99": 15.627,
+    "max": 41.714,
+    "sum": 101499.393
+   },
+   "share_past_slice": {
+    "10ms": 0.0289,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28189/28170]": {
+   "cpu_share": 0.0329,
+   "runs_between_blocks_ms": {
+    "n": 29582,
+    "p50": 5.155,
+    "p90": 5.31,
+    "p99": 15.541,
+    "max": 27.531,
+    "sum": 99503.978
+   },
+   "share_past_slice": {
+    "10ms": 0.0301,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28194/28170]": {
+   "cpu_share": 0.0199,
+   "runs_between_blocks_ms": {
+    "n": 20458,
+    "p50": 3.208,
+    "p90": 3.252,
+    "p99": 3.376,
+    "max": 7.332,
+    "sum": 60085.909
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28187/28170]": {
+   "cpu_share": 0.0105,
+   "runs_between_blocks_ms": {
+    "n": 24454,
+    "p50": 1.706,
+    "p90": 1.972,
+    "p99": 3.705,
+    "max": 10.029,
+    "sum": 31629.481
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "HandBrakeCLI[28183/28170]": {
+   "cpu_share": 0.0037,
+   "runs_between_blocks_ms": {
+    "n": 31275,
+    "p50": 0.329,
+    "p90": 0.735,
+    "p99": 1.521,
+    "max": 29.154,
+    "sum": 11094.575
+   },
+   "share_past_slice": {
+    "10ms": 0.0017,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  }
+ },
+ "compiled": {
+  "task": "batch",
+  "name": "HandBrakeCLI",
+  "runs_ms": {
+   "n": 99,
+   "p50": 20781.211,
+   "p90": 70013.859,
+   "p99": 140045.388,
+   "max": 167959.437,
+   "sum": 2970871.0
+  },
+  "sleeps_ms": {
+   "n": 98,
+   "p50": 0.192,
+   "p90": 19.901,
+   "p99": 45.819,
+   "max": 47.788,
+   "sum": 522.206
+  },
+  "share_past_slice": {
+   "10ms": 0.9997,
+   "50ms": 0.9983,
+   "100ms": 0.9967
+  },
+  "workload": "dataset/build/coreset-single/c1-transcode.workload.json"
+ }
+}

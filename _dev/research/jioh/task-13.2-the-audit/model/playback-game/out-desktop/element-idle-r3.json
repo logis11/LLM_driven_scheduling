@@ -1,0 +1,226 @@
+{
+ "run_dir": "meas-desktop-element-r3-full",
+ "app": "element",
+ "repeat": "3",
+ "phase": "idle",
+ "span_s": 600.002,
+ "tree_threads": 79,
+ "cpus_ms": {
+  "3": 637.9
+ },
+ "cpu_share": 0.00106,
+ "segments": 9739,
+ "wakes": 7190,
+ "resumes_merged": 2549,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.00117,
+   "2": 0.00047,
+   "3": 0.00022,
+   "4": 8e-05
+  },
+  "mean_k_when_any": 1.6913,
+  "max_k": 9
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.00106,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 2082,
+  "p50": 0.14,
+  "p99": 9.638,
+  "max": 14.627,
+  "n_ge_10ms": 14,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "renderer/element-desktop": 5.189,
+  "renderer/ThreadPoolForeg": 1.795,
+  "Chrome_IOThread": 1.735,
+  "renderer/DedicatedWorker": 1.329,
+  "utility/Chrome_ChildIOT": 0.766,
+  "ThreadPoolForeg": 0.728,
+  "element-desktop": 0.668,
+  "r2d2-worker-1": 0.559
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "renderer/element-desktop": [
+   4.542,
+   7.329
+  ],
+  "renderer/ThreadPoolForeg": [
+   1.795,
+   1.798
+  ],
+  "Chrome_IOThread": [
+   1.735,
+   1.763
+  ],
+  "renderer/DedicatedWorker": [
+   1.329,
+   1.332
+  ],
+  "utility/Chrome_ChildIOT": [
+   0.766,
+   1.334
+  ],
+  "ThreadPoolForeg": [
+   0.679,
+   0.785
+  ],
+  "element-desktop": [
+   0.668,
+   1.482
+  ],
+  "r2d2-worker-1": [
+   0.559,
+   0.681
+  ]
+ },
+ "thread_cpu_ms": {
+  "renderer/element-desktop": 283.6,
+  "element-desktop": 92.8,
+  "ThreadPoolForeg": 61.2,
+  "utility/Chrome_ChildIOT": 51.4,
+  "Chrome_IOThread": 28.5,
+  "utility/element-desktop": 26.6,
+  "renderer/ThreadPoolForeg": 26.2,
+  "gpu/element-desktop": 16.5,
+  "utility/ThreadPoolForeg": 14.4,
+  "renderer/Chrome_ChildIOT": 13.6
+ },
+ "wake_graph_top": [
+  {
+   "waker": "timer",
+   "wakee": "renderer/element-desktop",
+   "n": 828,
+   "in_tree": false
+  },
+  {
+   "waker": "Chrome_IOThread",
+   "wakee": "ThreadPoolForeg",
+   "n": 510,
+   "in_tree": true
+  },
+  {
+   "waker": "Chrome_IOThread",
+   "wakee": "element-desktop",
+   "n": 422,
+   "in_tree": true
+  },
+  {
+   "waker": "ThreadPoolForeg",
+   "wakee": "ThreadPoolForeg",
+   "n": 400,
+   "in_tree": true
+  },
+  {
+   "waker": "ThreadPoolServi",
+   "wakee": "ThreadPoolForeg",
+   "n": 363,
+   "in_tree": true
+  },
+  {
+   "waker": "utility/Chrome_ChildIOT",
+   "wakee": "Chrome_IOThread",
+   "n": 342,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/element-desktop",
+   "wakee": "Chrome_IOThread",
+   "n": 323,
+   "in_tree": true
+  },
+  {
+   "waker": "ThreadPoolForeg",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 322,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "utility/element-desktop",
+   "n": 321,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/element-desktop",
+   "wakee": "renderer/ThreadPoolForeg",
+   "n": 316,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "ThreadPoolForeg",
+   "n": 237,
+   "in_tree": false
+  },
+  {
+   "waker": "utility/Chrome_ChildIOT",
+   "wakee": "utility/ThreadPoolForeg",
+   "n": 229,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/Chrome_ChildIOT",
+   "wakee": "renderer/element-desktop",
+   "n": 187,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "element-desktop",
+   "n": 169,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "gpu/element-desktop",
+   "n": 160,
+   "in_tree": false
+  },
+  {
+   "waker": "ThreadPoolForeg",
+   "wakee": "Chrome_IOThread",
+   "n": 158,
+   "in_tree": true
+  },
+  {
+   "waker": "element-desktop",
+   "wakee": "element-desktop",
+   "n": 158,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "ThreadPoolServi",
+   "n": 149,
+   "in_tree": false
+  },
+  {
+   "waker": "element-desktop",
+   "wakee": "Chrome_IOThread",
+   "n": 121,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/element-desktop",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 104,
+   "in_tree": true
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.0,
+  "p90": 0.001,
+  "max": 0.0257
+ }
+}

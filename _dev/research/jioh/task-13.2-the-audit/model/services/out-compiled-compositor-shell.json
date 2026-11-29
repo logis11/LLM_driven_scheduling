@@ -1,0 +1,39 @@
+{
+ "archetype": "compositor-shell",
+ "hours": 24.0,
+ "components": {
+  "gnome-shell/gmain[timer]": {
+   "wakes": 21588,
+   "cpu_us": 1074393,
+   "behind_other": 4,
+   "behind_own": 0,
+   "delay_us": 14579,
+   "dropped": 0,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.000185,
+   "delay_per_wake_us": 0.675
+  },
+  "gnome-shell/gnome-shell[timer]": {
+   "wakes": 3040,
+   "cpu_us": 17071941,
+   "behind_other": 0,
+   "behind_own": 34,
+   "delay_us": 158291,
+   "dropped": 1,
+   "runs_ge_slice": 65,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 52.069
+  },
+  "gnome-shell/JS Helper[timer]": {
+   "wakes": 26328,
+   "cpu_us": 332268,
+   "behind_other": 0,
+   "behind_own": 3827,
+   "delay_us": 93540,
+   "dropped": 2173,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 3.553
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "app": "soffice",
+ "repeat": "1",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-soffice-from38/35341238784/meas-interactive-soffice-r1-full",
+ "serving": {
+  "tid": 4635,
+  "pid": 4635,
+  "comm": "soffice.bin",
+  "label": "main"
+ },
+ "inputs": 1568,
+ "idle_rate_ms_per_ms": 0.0005661898557650843,
+ "window_cpu_ms": {
+  "total": 3.391,
+  "total_mean": 5.250983418367347,
+  "net_p50": 3.325
+ },
+ "share_of_window_cpu": {
+  "SERVING": 0.9997,
+  "main:same-process": 0.0003
+ },
+ "serving_latency_ms": {
+  "p50": 2.797,
+  "p90": 3.032,
+  "p99": 3.215
+ },
+ "serving_own_cpu_to_next_service_ms": {
+  "p50": 3.391,
+  "p90": 10.067,
+  "p99": 12.812,
+  "mean": 5.249626275510204
+ },
+ "window_tree_cpu_ms": {
+  "p50": 3.391,
+  "p90": 10.067,
+  "p99": 13.214
+ },
+ "serving_blocks_inside_window": 0.0,
+ "dependency": {},
+ "dependency_every_serving_wake": {
+  "main:same-process": {
+   "busy_at_wake": 6,
+   "scheduled_inside_busy_stretch": 0
+  }
+ },
+ "serving_stretch_cpu_ms": {
+  "n": 24131,
+  "p50": 0.053,
+  "p99": 2.984,
+  "max": 170.827
+ },
+ "state_rows": 0.0
+}

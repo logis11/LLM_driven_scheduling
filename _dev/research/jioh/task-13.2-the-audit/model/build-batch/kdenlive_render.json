@@ -1,0 +1,289 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-background-2026-10-03c/x/meas-background-kdenlive-r1-full",
+ "phase": "kdenlive-export",
+ "measured_cpu": 3,
+ "processes": 4,
+ "threads_with_rows": 14,
+ "process_comms": [
+  "kdenlive_render",
+  "melt-7"
+ ],
+ "span_s": 16.469,
+ "cpu_s": 16.341,
+ "cpu_off_measured_cpu_ms": 0,
+ "saturation": 0.99226,
+ "runnable_threads_time_share": {
+  "0": 0.0029,
+  "1": 0.5143,
+  "2": 0.3212,
+  "3": 0.0866,
+  "4": 0.0592,
+  "5": 0.0136,
+  "6": 0.0022,
+  "7": 0.0001,
+  "8": 0.0
+ },
+ "runnable_threads_mean_while_any": 1.74,
+ "runnable_threads_max": 8,
+ "cpu_share_by_runnable_threads": {
+  "1": 0.5147,
+  "2": 0.3229,
+  "3": 0.087,
+  "4": 0.0595,
+  "5": 0.0137,
+  "6": 0.0022,
+  "7": 0.0001,
+  "8": 0.0
+ },
+ "per_thread_runs_pooled": {
+  "runs_ms": {
+   "n": 8540,
+   "p50": 0.009,
+   "p90": 2.781,
+   "p99": 5.122,
+   "max": 8492.052,
+   "sum": 16341.453
+  },
+  "share_past_slice": {
+   "10ms": 0.6948,
+   "50ms": 0.683,
+   "100ms": 0.6739
+  }
+ },
+ "merged_stream_from_records": {
+  "program_gaps": 109,
+  "busy_period_cpu_ms": {
+   "n": 110,
+   "p50": 0.041,
+   "p90": 0.433,
+   "p99": 119.019,
+   "max": 16147.536,
+   "sum": 16341.453
+  },
+  "share_past_slice": {
+   "10ms": 0.9955,
+   "50ms": 0.9893,
+   "100ms": 0.9832
+  }
+ },
+ "threads": {
+  "melt-7[32588/32582]": {
+   "cpu_share": 0.6866,
+   "runs_between_blocks_ms": {
+    "n": 20,
+    "p50": 1.971,
+    "p90": 3.729,
+    "p99": 8492.052,
+    "max": 8492.052,
+    "sum": 11219.632
+   },
+   "share_past_slice": {
+    "10ms": 0.9958,
+    "50ms": 0.9887,
+    "100ms": 0.9798
+   }
+  },
+  "melt-7[32589/32582]": {
+   "cpu_share": 0.1859,
+   "runs_between_blocks_ms": {
+    "n": 1569,
+    "p50": 2.268,
+    "p90": 4.693,
+    "p99": 5.732,
+    "max": 45.447,
+    "sum": 3037.915
+   },
+   "share_past_slice": {
+    "10ms": 0.0177,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32591/32582]": {
+   "cpu_share": 0.0315,
+   "runs_between_blocks_ms": {
+    "n": 1198,
+    "p50": 0.007,
+    "p90": 2.855,
+    "p99": 3.146,
+    "max": 3.48,
+    "sum": 515.347
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32593/32582]": {
+   "cpu_share": 0.0283,
+   "runs_between_blocks_ms": {
+    "n": 1200,
+    "p50": 0.007,
+    "p90": 2.762,
+    "p99": 3.103,
+    "max": 3.695,
+    "sum": 462.082
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32592/32582]": {
+   "cpu_share": 0.0275,
+   "runs_between_blocks_ms": {
+    "n": 1189,
+    "p50": 0.007,
+    "p90": 2.729,
+    "p99": 3.093,
+    "max": 3.365,
+    "sum": 448.862
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32594/32582]": {
+   "cpu_share": 0.0253,
+   "runs_between_blocks_ms": {
+    "n": 1191,
+    "p50": 0.007,
+    "p90": 2.676,
+    "p99": 3.165,
+    "max": 3.577,
+    "sum": 412.767
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32582/32582]": {
+   "cpu_share": 0.0101,
+   "runs_between_blocks_ms": {
+    "n": 457,
+    "p50": 0.031,
+    "p90": 0.038,
+    "p99": 0.284,
+    "max": 119.019,
+    "sum": 164.313
+   },
+   "share_past_slice": {
+    "10ms": 0.7189,
+    "50ms": 0.42,
+    "100ms": 0.1157
+   }
+  },
+  "kdenlive_render[32577/32577]": {
+   "cpu_share": 0.0035,
+   "runs_between_blocks_ms": {
+    "n": 432,
+    "p50": 0.056,
+    "p90": 0.09,
+    "p99": 0.601,
+    "max": 18.683,
+    "sum": 57.863
+   },
+   "share_past_slice": {
+    "10ms": 0.1501,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "melt-7[32590/32582]": {
+   "cpu_share": 0.0011,
+   "runs_between_blocks_ms": {
+    "n": 1167,
+    "p50": 0.017,
+    "p90": 0.023,
+    "p99": 0.046,
+    "max": 0.131,
+    "sum": 17.445
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "QDBusConnection[32579/32577]": {
+   "cpu_share": 0.0001,
+   "runs_between_blocks_ms": {
+    "n": 40,
+    "p50": 0.036,
+    "p90": 0.049,
+    "p99": 0.37,
+    "max": 0.37,
+    "sum": 1.802
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "QXcbEventQueue[32578/32577]": {
+   "cpu_share": 0.0001,
+   "runs_between_blocks_ms": {
+    "n": 36,
+    "p50": 0.021,
+    "p90": 0.065,
+    "p99": 0.119,
+    "max": 0.119,
+    "sum": 0.97
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  },
+  "kdenlive_render[32580/32580]": {
+   "cpu_share": 0.0001,
+   "runs_between_blocks_ms": {
+    "n": 1,
+    "p50": 0.943,
+    "p90": 0.943,
+    "p99": 0.943,
+    "max": 0.943,
+    "sum": 0.943
+   },
+   "share_past_slice": {
+    "10ms": 0.0,
+    "50ms": 0.0,
+    "100ms": 0.0
+   }
+  }
+ },
+ "compiled": {
+  "task": "bulk",
+  "name": "kdenlive_render",
+  "runs_ms": {
+   "n": 70,
+   "p50": 28.382,
+   "p90": 102.155,
+   "p99": 4091.235,
+   "max": 9861.218,
+   "sum": 16545.0
+  },
+  "sleeps_ms": {
+   "n": 69,
+   "p50": 0.011,
+   "p90": 0.033,
+   "p99": 1.639,
+   "max": 3.262,
+   "sum": 8.047
+  },
+  "share_past_slice": {
+   "10ms": 0.9642,
+   "50ms": 0.8787,
+   "100ms": 0.8466
+  },
+  "workload": "dataset/build/coreset-single/c1-render.workload.json"
+ }
+}

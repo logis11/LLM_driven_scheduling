@@ -1,0 +1,155 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-20/x-foreground/interactive-chrome-from438/35667380500/meas-interactive-chrome-r1-full",
+ "phase": "op",
+ "state_rows": 1.0,
+ "basis": "switch-out state (9.5 D39)",
+ "threads": [
+  {
+   "tid": 3802,
+   "pid": 3802,
+   "proc": "renderer",
+   "comm": "chrome",
+   "main_thread": true,
+   "cpu_s": 12.162,
+   "stretches": 2545,
+   "p50_ms": 0.059,
+   "p99_ms": 129.916,
+   "max_ms": 238.811,
+   "n_ge_100ms": 42,
+   "longest_wall_ms": 298.351
+  },
+  {
+   "tid": 3324,
+   "pid": 3324,
+   "proc": "main",
+   "comm": "chrome",
+   "main_thread": true,
+   "cpu_s": 2.707,
+   "stretches": 11613,
+   "p50_ms": 0.065,
+   "p99_ms": 1.619,
+   "max_ms": 21.992,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 63.856
+  },
+  {
+   "tid": 3806,
+   "pid": 3802,
+   "proc": "renderer",
+   "comm": "ThreadPoolForeg",
+   "main_thread": false,
+   "cpu_s": 2.349,
+   "stretches": 5318,
+   "p50_ms": 0.007,
+   "p99_ms": 8.745,
+   "max_ms": 15.781,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 71.293
+  },
+  {
+   "tid": 3524,
+   "pid": 3506,
+   "proc": "gpu",
+   "comm": "VizCompositorTh",
+   "main_thread": false,
+   "cpu_s": 2.133,
+   "stretches": 5027,
+   "p50_ms": 0.068,
+   "p99_ms": 2.239,
+   "max_ms": 4.481,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 8.76
+  },
+  {
+   "tid": 3808,
+   "pid": 3802,
+   "proc": "renderer",
+   "comm": "ThreadPoolForeg",
+   "main_thread": false,
+   "cpu_s": 1.063,
+   "stretches": 2939,
+   "p50_ms": 0.006,
+   "p99_ms": 7.085,
+   "max_ms": 15.102,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 64.811
+  },
+  {
+   "tid": 6940,
+   "pid": 3802,
+   "proc": "renderer",
+   "comm": "ThreadPoolForeg",
+   "main_thread": false,
+   "cpu_s": 0.998,
+   "stretches": 1915,
+   "p50_ms": 0.007,
+   "p99_ms": 8.046,
+   "max_ms": 11.38,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 45.672
+  }
+ ],
+ "op_windows": 56,
+ "op_stretches": [
+  {
+   "comm": "chrome",
+   "main_thread": true,
+   "proc": "renderer",
+   "n": 2172,
+   "p50_ms": 0.053,
+   "p99_ms": 133.495,
+   "max_ms": 238.811,
+   "n_ge_100ms": 42
+  },
+  {
+   "comm": "ThreadPoolForeg",
+   "main_thread": false,
+   "proc": "renderer",
+   "n": 7254,
+   "p50_ms": 0.007,
+   "p99_ms": 8.769,
+   "max_ms": 15.781,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "chrome",
+   "main_thread": true,
+   "proc": "main",
+   "n": 6961,
+   "p50_ms": 0.071,
+   "p99_ms": 5.207,
+   "max_ms": 21.992,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "VizCompositorTh",
+   "main_thread": false,
+   "proc": "gpu",
+   "n": 4075,
+   "p50_ms": 0.07,
+   "p99_ms": 2.274,
+   "max_ms": 4.481,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "Chrome_IOThread",
+   "main_thread": false,
+   "proc": "main",
+   "n": 15455,
+   "p50_ms": 0.016,
+   "p99_ms": 0.131,
+   "max_ms": 3.664,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "Chrome_ChildIOT",
+   "main_thread": false,
+   "proc": "utility<network.mojom>#3511",
+   "n": 1792,
+   "p50_ms": 0.044,
+   "p99_ms": 1.85,
+   "max_ms": 26.483,
+   "n_ge_100ms": 0
+  }
+ ]
+}

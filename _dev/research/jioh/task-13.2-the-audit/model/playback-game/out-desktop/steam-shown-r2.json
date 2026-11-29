@@ -1,0 +1,226 @@
+{
+ "run_dir": "meas-desktop-steam-r2-full",
+ "app": "steam",
+ "repeat": "2",
+ "phase": "shown",
+ "span_s": 600.002,
+ "tree_threads": 51,
+ "cpus_ms": {
+  "3": 8219.4
+ },
+ "cpu_share": 0.0137,
+ "segments": 206295,
+ "wakes": 179109,
+ "resumes_merged": 27186,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.01805,
+   "2": 0.00265,
+   "3": 0.00044,
+   "4": 7e-05
+  },
+  "mean_k_when_any": 1.1755,
+  "max_k": 7
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.0137,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 122900,
+  "p50": 0.07,
+  "p99": 0.339,
+  "max": 50.276,
+  "n_ge_10ms": 1,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "zygote/steamwebhelper": 40.935,
+  "zygote/ThreadPoolForeg": 1.182,
+  "zygote/VizCompositorTh": 0.973,
+  "MemoryInfra": 0.972,
+  "utility/Chrome_ChildIOT": 0.599,
+  "steam": 0.554,
+  "steamwebhelper": 0.463,
+  "zygote/Compositor": 0.397
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "zygote/steamwebhelper": [
+   33.933,
+   34.87
+  ],
+  "zygote/ThreadPoolForeg": [
+   1.182,
+   1.637
+  ],
+  "zygote/VizCompositorTh": [
+   0.973,
+   1.024
+  ],
+  "MemoryInfra": [
+   0.968,
+   1.164
+  ],
+  "utility/Chrome_ChildIOT": [
+   0.599,
+   0.604
+  ],
+  "steam": [
+   0.554,
+   0.563
+  ],
+  "steamwebhelper": [
+   0.463,
+   0.487
+  ],
+  "zygote/Compositor": [
+   0.397,
+   1.18
+  ]
+ },
+ "thread_cpu_ms": {
+  "steamwebhelper": 2338.8,
+  "steam": 1943.9,
+  "IPC:CSteamEngin": 1296.4,
+  "zygote/Compositor": 641.8,
+  "zygote/VizCompositorTh": 510.7,
+  "zygote/steamwebhelper": 430.0,
+  "CJobMgr::m_Work": 341.7,
+  "zygote/Chrome_ChildIOT": 246.1,
+  "CSystemManager:": 96.3,
+  "CHTTPClientThre": 77.5
+ },
+ "wake_graph_top": [
+  {
+   "waker": "timer",
+   "wakee": "steam",
+   "n": 41362,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "steamwebhelper",
+   "n": 37973,
+   "in_tree": false
+  },
+  {
+   "waker": "IPC:CSteamEngin",
+   "wakee": "CJobMgr::m_Work",
+   "n": 18454,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "IPC:CSteamEngin",
+   "n": 15110,
+   "in_tree": false
+  },
+  {
+   "waker": "CJobMgr::m_Work",
+   "wakee": "IPC:CSteamEngin",
+   "n": 6246,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "CHTTPClientThre",
+   "n": 4772,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CNet Encrypt:0",
+   "n": 4768,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "IPC:CSteamEngin",
+   "n": 4677,
+   "in_tree": false
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/Chrome_ChildIOT",
+   "n": 4112,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Chrome_ChildIOT",
+   "wakee": "zygote/Compositor",
+   "n": 3965,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/VizCompositorTh",
+   "wakee": "zygote/Chrome_ChildIOT",
+   "n": 3908,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/steamwebhelper",
+   "wakee": "zygote/Compositor",
+   "n": 3807,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/ThreadPoolForeg",
+   "n": 3776,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Chrome_ChildIOT",
+   "wakee": "zygote/VizCompositorTh",
+   "n": 3165,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/steamwebhelper",
+   "n": 3059,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "CJobMgr::m_Work",
+   "n": 2581,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CHTTPCacheFileT",
+   "n": 2388,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CSystemManager:",
+   "n": 2275,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "zygote/VizCompositorTh",
+   "n": 2053,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "zygote/Compositor",
+   "n": 2001,
+   "in_tree": false
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.014,
+  "p90": 0.015,
+  "max": 0.0665
+ }
+}

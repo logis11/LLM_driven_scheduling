@@ -1,0 +1,241 @@
+set,workload_id,condition,role,point,entity,metric,window,wakes,p99_ms,self_share,self_share_slowest_tenth,fg_cpu_s,fg_batch_share,fg_periodic,others
+tuning,tune-c1-backup-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,63579,529.3,1.000,1.000,94.97,0.305,False,
+tuning,tune-c1-backup-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,62995,412.2,1.000,1.000,98.62,0.288,False,
+tuning,tune-c1-backup-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,61703,412.7,1.000,1.000,91.63,0.274,False,
+tuning,tune-c1-backup-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,64274,442.2,1.000,1.000,98.16,0.274,False,
+tuning,tune-c1-backup-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,58955,237.1,1.000,1.000,86.83,0.271,False,
+tuning,tune-c1-browsing-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,28,4.7,1.000,1.000,0.63,0.430,False,renderers.2 0.0s b0.00; renderers.3 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c1-browsing-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,27,4.2,1.000,1.000,0.60,0.343,False,renderers.4 0.0s b0.00; renderers.2 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c1-browsing-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,9,0.0,,,0.59,0.567,False,renderers.3 0.0s b0.00; renderers.2 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c1-browsing-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,12,3.1,1.000,1.000,0.53,0.434,False,renderers.2 0.0s b0.00; renderers.3 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c1-browsing-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,63,6.4,1.000,1.000,0.72,0.270,False,renderers.4 0.0s b0.00; renderers.3 0.0s b0.00; renderers.2 0.0s b0.00
+tuning,tune-c1-compile-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,4955,642573.7,0.280,0.138,482.69,0.999,False,build.j2586.cc1 5.0s b1.00; build.j2346.cc1 4.0s b1.00; build.j1447.cc1 4.0s b1.00
+tuning,tune-c1-compile-1,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,4955,3804.5,0.608,0.572,483.38,0.879,False,build.j2586.cc1 5.0s b0.98; build.j2346.cc1 4.0s b0.98; build.j1447.cc1 4.0s b0.97
+tuning,tune-c1-compile-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,5635,816330.3,0.303,0.158,562.00,0.998,False,build.j1087.cc1 5.2s b1.00; build.j729.cc1 5.0s b1.00; build.j769.cc1 4.7s b1.00
+tuning,tune-c1-compile-2,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,5635,3541.6,0.657,0.644,562.60,0.894,False,build.j1087.cc1 5.2s b0.98; build.j729.cc1 5.0s b0.98; build.j769.cc1 4.7s b0.98
+tuning,tune-c1-compile-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,3735,451591.9,0.278,0.160,380.59,0.996,False,build.j2484.cc1 5.2s b1.00; build.j1104.cc1 4.6s b1.00; build.j816.cc1 4.1s b1.00
+tuning,tune-c1-compile-3,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,3735,3875.8,0.597,0.621,380.61,0.877,False,build.j2484.cc1 5.2s b0.98; build.j1104.cc1 4.6s b0.98; build.j816.cc1 4.1s b0.98
+tuning,tune-c1-compile-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,4797,754229.4,0.260,0.135,480.30,0.998,False,build.j2496.cc1 4.2s b1.00; build.j220.cc1 4.1s b1.00; build.j1417.cc1 4.0s b1.00
+tuning,tune-c1-compile-4,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,4797,2306.4,0.591,0.494,480.96,0.871,False,build.j2496.cc1 4.2s b0.98; build.j220.cc1 4.1s b0.98; build.j1417.cc1 4.0s b0.98
+tuning,tune-c1-compile-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,4893,967084.3,0.265,0.152,492.03,0.999,False,build.j2821.cc1 4.1s b1.00; build.j1271.cc1 3.8s b1.00; build.j2062.cc1 3.3s b1.00
+tuning,tune-c1-compile-5,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,4893,2884.0,0.631,0.561,492.66,0.890,False,build.j2821.cc1 4.1s b0.98; build.j1271.cc1 3.8s b0.97; build.j2062.cc1 3.3s b0.97
+tuning,tune-c1-dev-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,176,1055.5,1.000,1.000,20.22,0.918,False,
+tuning,tune-c1-dev-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,199,712.9,1.000,1.000,20.18,0.921,False,
+tuning,tune-c1-dev-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,9,329.1,1.000,1.000,1.71,0.553,False,
+tuning,tune-c1-dev-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,234,924.8,1.000,1.000,23.15,0.923,False,
+tuning,tune-c1-dev-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,177,564.5,1.000,1.000,19.47,0.917,False,
+tuning,tune-c1-gaming-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,game.chain.16 12.0s b0.00; game.chain.4 6.4s b0.00; game.chain.7 5.4s b0.00
+tuning,tune-c1-gaming-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,game.chain.14 7.4s b0.00; game.chain.15 7.2s b0.00; game.chain.2 4.2s b0.00
+tuning,tune-c1-gaming-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,game.chain.6 7.0s b0.00; game.chain.13 6.2s b0.00; game.chain.15 5.6s b0.00
+tuning,tune-c1-gaming-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,game.chain.4 5.3s b0.00; game.chain.14 5.1s b0.00; game.chain.11 4.9s b0.00
+tuning,tune-c1-gaming-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,game.chain.14 5.8s b0.00; game.chain.6 4.9s b0.00; game.chain.11 4.8s b0.00
+tuning,tune-c1-idle-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c1-idle-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c1-idle-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c1-idle-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,shell 0.0s b0.54; init 0.0s b0.00
+tuning,tune-c1-idle-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00; audio-srv 0.0s b0.00
+tuning,tune-c1-indexing-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,262,695.5,1.000,1.000,26.94,0.937,False,
+tuning,tune-c1-indexing-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,99,778.0,1.000,1.000,11.19,0.912,False,
+tuning,tune-c1-indexing-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,206,1604.7,1.000,1.000,21.26,0.923,False,
+tuning,tune-c1-indexing-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,41,140.7,1.000,1.000,4.73,0.775,False,
+tuning,tune-c1-indexing-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,175,464.7,1.000,1.000,17.72,0.896,False,
+tuning,tune-c1-mail-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,input_latency,,49,6.3,1.000,1.000,2.42,0.812,False,
+tuning,tune-c1-mail-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,input_latency,,115,10.7,1.000,1.000,2.86,0.722,False,
+tuning,tune-c1-mail-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,input_latency,,62,4.9,1.000,1.000,2.76,0.812,False,
+tuning,tune-c1-mail-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,input_latency,,153,18.2,1.000,1.000,2.72,0.575,False,
+tuning,tune-c1-mail-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,input_latency,,17,0.0,,,2.12,0.763,False,
+tuning,tune-c1-media-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-media-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-media-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-media-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-media-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-meeting-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-meeting-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-meeting-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-meeting-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-meeting-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,
+tuning,tune-c1-ml-train-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,4693,34129.9,0.328,0.300,481.25,0.983,False,
+tuning,tune-c1-ml-train-1,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.275,editor,input_latency,,4693,6389.9,0.498,0.489,489.22,0.771,False,
+tuning,tune-c1-ml-train-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,3188,33521.2,0.345,0.301,324.82,0.961,False,
+tuning,tune-c1-ml-train-2,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.275,editor,input_latency,,3188,7441.1,0.512,0.509,330.26,0.739,False,
+tuning,tune-c1-ml-train-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,2407,19785.3,0.317,0.300,249.24,0.940,False,
+tuning,tune-c1-ml-train-3,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.275,editor,input_latency,,2407,8434.9,0.506,0.493,254.03,0.651,False,
+tuning,tune-c1-ml-train-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,6373,77187.5,0.358,0.344,638.93,0.990,False,
+tuning,tune-c1-ml-train-4,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.275,editor,input_latency,,6373,10232.1,0.497,0.493,646.96,0.831,False,
+tuning,tune-c1-ml-train-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,8241,94383.0,0.486,0.370,832.74,0.991,False,
+tuning,tune-c1-ml-train-5,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.275,editor,input_latency,,8241,67806.1,0.559,0.553,837.89,0.927,False,
+tuning,tune-c1-office-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,86,10.8,1.000,1.000,0.47,0.055,False,browser 0.2s b0.00; mail 0.0s b0.13; renderers.1 0.0s b0.00
+tuning,tune-c1-office-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,117,8.0,0.994,0.994,0.81,0.241,False,browser 0.2s b0.22; mail 0.0s b0.41; renderers.3 0.0s b0.00
+tuning,tune-c1-office-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,193,8.6,1.000,1.000,1.09,0.171,False,browser 0.2s b0.00; mail 0.1s b0.32; renderers.1 0.0s b0.00
+tuning,tune-c1-office-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,8,0.0,,,0.08,0.000,False,browser 0.2s b0.00; mail 0.0s b0.13; renderers.3 0.0s b0.00
+tuning,tune-c1-office-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,115,110.5,0.999,0.999,0.95,0.409,False,browser 0.2s b0.00; mail 0.1s b0.53; renderers.3 0.0s b0.00
+tuning,tune-c1-photo-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,547,1473.4,1.000,1.000,2.60,0.927,False,
+tuning,tune-c1-photo-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,535,4.1,1.000,1.000,2.61,0.926,False,
+tuning,tune-c1-photo-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,563,2183.8,1.000,1.000,3.95,0.950,False,
+tuning,tune-c1-photo-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,527,2095.0,1.000,1.000,2.61,0.928,False,
+tuning,tune-c1-photo-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,447,607.4,1.000,1.000,1.47,0.904,False,
+tuning,tune-c1-render-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17574,1030.4,0.992,1.000,24.84,0.601,False,
+tuning,tune-c1-render-1,oracle,row,lottery-s50000-w0.6775-cnone,editor,app_latency,,17574,1030.4,0.950,1.000,22.86,0.549,False,
+tuning,tune-c1-render-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,16716,1242.7,0.995,1.000,25.22,0.599,False,
+tuning,tune-c1-render-2,oracle,row,lottery-s50000-w0.6775-cnone,editor,app_latency,,16716,1242.7,0.970,1.000,22.74,0.563,False,
+tuning,tune-c1-render-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17878,1504.9,0.987,1.000,23.98,0.600,False,
+tuning,tune-c1-render-3,oracle,row,lottery-s50000-w0.6775-cnone,editor,app_latency,,17878,1504.9,0.892,0.979,21.46,0.556,False,
+tuning,tune-c1-render-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,16615,1001.5,0.987,1.000,23.54,0.584,False,
+tuning,tune-c1-render-4,oracle,row,lottery-s50000-w0.6775-cnone,editor,app_latency,,16615,1001.5,0.929,1.000,21.32,0.500,False,
+tuning,tune-c1-render-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17169,516.1,0.984,1.000,24.36,0.570,False,
+tuning,tune-c1-render-5,oracle,row,lottery-s50000-w0.6775-cnone,editor,app_latency,,17169,516.1,0.893,0.966,22.15,0.488,False,
+tuning,tune-c1-transcode-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,1001687,405.1,0.514,0.539,1191.05,0.264,False,
+tuning,tune-c1-transcode-1,oracle,row,mlfq-s50000-b200000-q3-x2-c0.275,video-editor,app_latency,,1001687,102.7,0.730,0.732,1441.59,0.052,False,
+tuning,tune-c1-transcode-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,1009741,400.1,0.540,0.564,1206.28,0.260,False,
+tuning,tune-c1-transcode-2,oracle,row,mlfq-s50000-b200000-q3-x2-c0.275,video-editor,app_latency,,1009741,110.0,0.733,0.735,1459.52,0.052,False,
+tuning,tune-c1-transcode-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,998314,414.1,0.480,0.504,1186.58,0.262,False,
+tuning,tune-c1-transcode-3,oracle,row,mlfq-s50000-b200000-q3-x2-c0.275,video-editor,app_latency,,998314,100.2,0.723,0.726,1437.37,0.051,False,
+tuning,tune-c1-transcode-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,1001246,417.5,0.550,0.574,1191.14,0.259,False,
+tuning,tune-c1-transcode-4,oracle,row,mlfq-s50000-b200000-q3-x2-c0.275,video-editor,app_latency,,1001246,104.8,0.736,0.738,1438.73,0.048,False,
+tuning,tune-c1-transcode-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,1015190,395.5,0.368,0.369,1208.37,0.263,False,
+tuning,tune-c1-transcode-5,oracle,row,mlfq-s50000-b200000-q3-x2-c0.275,video-editor,app_latency,,1015190,83.0,0.716,0.719,1464.33,0.051,False,
+tuning,tune-c1-video-edit-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,16769,890.5,1.000,1.000,23.37,0.485,False,
+tuning,tune-c1-video-edit-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17295,1253.8,1.000,1.000,26.16,0.545,False,
+tuning,tune-c1-video-edit-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17448,885.7,1.000,1.000,27.21,0.561,False,
+tuning,tune-c1-video-edit-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,17367,1491.8,1.000,1.000,26.47,0.553,False,
+tuning,tune-c1-video-edit-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,15606,770.5,1.000,1.000,24.70,0.554,False,
+tuning,tune-c7-backup-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,40608,575.6,1.000,1.000,59.78,0.354,False,bulk 165.7s b0.98
+tuning,tune-c7-backup-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,38397,554.3,1.000,1.000,59.44,0.334,False,bulk 165.7s b0.97
+tuning,tune-c7-backup-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,38808,445.7,1.000,1.000,57.89,0.331,False,bulk 165.7s b0.98
+tuning,tune-c7-backup-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,40081,518.0,1.000,1.000,61.08,0.328,False,bulk 165.7s b0.99
+tuning,tune-c7-backup-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,38887,265.1,1.000,1.000,55.55,0.305,False,bulk 165.7s b0.98
+tuning,tune-c7-browsing-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,7,6.3,0.416,0.000,0.43,0.641,False,upgrade 26.4s b0.93; renderers.3 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c7-browsing-1,oracle,row,mlfq-s20000-b1000000-q3-x2-c0.05,browser,input_latency,,7,4.5,1.000,1.000,0.44,0.596,False,upgrade 26.4s b0.92; renderers.3 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c7-browsing-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,27,7.7,0.232,0.249,0.49,0.556,False,upgrade 26.4s b0.89; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-browsing-2,oracle,row,mlfq-s20000-b1000000-q3-x2-c0.05,browser,input_latency,,27,4.2,1.000,1.000,0.49,0.578,False,upgrade 26.4s b0.87; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-browsing-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,9,1.1,0.000,0.000,0.50,0.734,False,upgrade 26.4s b0.90; renderers.2 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c7-browsing-3,oracle,row,mlfq-s20000-b1000000-q3-x2-c0.05,browser,input_latency,,9,0.0,,,0.50,0.713,False,upgrade 26.4s b0.89; renderers.2 0.0s b0.00; renderers.4 0.0s b0.00
+tuning,tune-c7-browsing-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,8,179.8,0.274,0.237,0.40,0.702,False,upgrade 26.4s b0.91; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-browsing-4,oracle,row,mlfq-s20000-b1000000-q3-x2-c0.05,browser,input_latency,,8,3.1,0.950,1.000,0.41,0.534,False,upgrade 26.4s b0.89; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-browsing-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,browser,input_latency,,28,5.8,0.016,0.000,0.47,0.546,False,upgrade 26.4s b0.91; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-browsing-5,oracle,row,mlfq-s20000-b1000000-q3-x2-c0.05,browser,input_latency,,28,0.1,1.000,1.000,0.47,0.540,False,upgrade 26.4s b0.89; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+tuning,tune-c7-compile-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,563,113763.8,0.154,0.145,35.45,0.999,False,build 11.1s b0.88; build.j1513.cc1 1.7s b0.99; build.j1529.cc1 1.7s b0.99
+tuning,tune-c7-compile-1,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,563,3211.5,0.452,0.344,57.26,0.757,False,build 11.1s b0.72; build.j1513.cc1 1.7s b0.94; build.j1529.cc1 1.7s b0.94
+tuning,tune-c7-compile-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,664,100964.8,0.146,0.141,26.89,0.982,False,build 11.2s b0.90; build.j1389.cc1 3.8s b1.00; build.j1519.cc1 2.0s b0.99
+tuning,tune-c7-compile-2,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,664,3656.0,0.629,0.524,69.66,0.922,False,build 11.2s b0.79; build.j1389.cc1 3.8s b0.97; build.j1519.cc1 2.0s b0.95
+tuning,tune-c7-compile-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,348,93071.6,0.162,0.137,32.81,0.994,False,build 11.7s b0.88; build.j1544.cc1 3.7s b1.00; build.j1489.cc1 2.1s b1.00
+tuning,tune-c7-compile-3,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,348,1319.7,0.675,0.635,36.09,0.791,False,build 11.7s b0.73; build.j1544.cc1 3.7s b0.97; build.j1489.cc1 2.1s b0.95
+tuning,tune-c7-compile-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,517,78601.7,0.128,0.126,30.60,0.993,False,build 10.8s b0.90; build.j1533.cc1 3.3s b1.00; build.j1490.cc1 2.4s b1.00
+tuning,tune-c7-compile-4,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,517,2799.6,0.498,0.275,52.11,0.827,False,build 10.8s b0.81; build.j1533.cc1 3.3s b0.97; build.j1490.cc1 2.4s b0.96
+tuning,tune-c7-compile-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,658,96796.7,0.147,0.146,31.44,0.993,False,build 11.2s b0.95; build.j1491.cc1 4.6s b1.00; build.j1480.cc1 1.9s b0.99
+tuning,tune-c7-compile-5,oracle,row,lottery-s100000-w0.9-cnone,editor,input_latency,,658,2556.3,0.572,0.410,66.23,0.874,False,build 11.2s b0.90; build.j1491.cc1 4.6s b0.98; build.j1480.cc1 1.9s b0.95
+tuning,tune-c7-dev-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,64,1391.8,0.507,0.530,6.52,0.956,False,upgrade 26.4s b0.90
+tuning,tune-c7-dev-1,oracle,row,lottery-s100000-w0.01-cnone,editor,input_latency,,64,716.9,0.712,0.941,6.45,0.691,False,upgrade 26.4s b0.78
+tuning,tune-c7-dev-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,72,1110.8,0.538,0.507,6.48,0.941,False,upgrade 26.4s b0.91
+tuning,tune-c7-dev-2,oracle,row,lottery-s100000-w0.01-cnone,editor,input_latency,,72,863.4,0.618,0.673,6.36,0.646,False,upgrade 26.4s b0.78
+tuning,tune-c7-dev-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,9,1346.4,0.454,0.507,1.27,0.752,False,upgrade 26.4s b0.89
+tuning,tune-c7-dev-3,oracle,row,lottery-s100000-w0.01-cnone,editor,input_latency,,9,504.8,0.760,0.802,1.07,0.773,False,upgrade 26.4s b0.76
+tuning,tune-c7-dev-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,114,1136.4,0.626,0.699,9.76,0.970,False,upgrade 26.4s b0.90
+tuning,tune-c7-dev-4,oracle,row,lottery-s100000-w0.01-cnone,editor,input_latency,,114,564.3,0.664,0.775,9.69,0.768,False,upgrade 26.4s b0.76
+tuning,tune-c7-dev-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,92,2208.5,0.630,0.649,10.26,0.971,False,upgrade 26.4s b0.91
+tuning,tune-c7-dev-5,oracle,row,lottery-s100000-w0.01-cnone,editor,input_latency,,92,1040.3,0.683,0.734,10.18,0.778,False,upgrade 26.4s b0.78
+tuning,tune-c7-gaming-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.89; game.chain.16 4.0s b0.99; game.chain.4 2.8s b0.00
+tuning,tune-c7-gaming-1,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97; game.chain.16 5.3s b0.85; game.chain.4 2.8s b0.72
+tuning,tune-c7-gaming-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.92; game.chain.14 3.2s b0.82; game.chain.15 2.7s b0.98
+tuning,tune-c7-gaming-2,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.14 3.2s b0.76; game.chain.15 3.2s b0.75
+tuning,tune-c7-gaming-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.6 2.9s b0.95; game.chain.13 2.6s b0.01
+tuning,tune-c7-gaming-3,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97; game.chain.6 3.1s b0.74; game.chain.13 2.7s b0.71
+tuning,tune-c7-gaming-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.92; game.chain.4 2.3s b0.00; game.chain.14 2.2s b0.00
+tuning,tune-c7-gaming-4,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.4 2.3s b0.66; game.chain.14 2.2s b0.65
+tuning,tune-c7-gaming-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.90; game.chain.14 2.5s b0.00; game.chain.6 2.1s b0.00
+tuning,tune-c7-gaming-5,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97; game.chain.14 2.5s b0.69; game.chain.6 2.1s b0.63
+tuning,tune-c7-idle-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91; shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c7-idle-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.90; shell 0.0s b0.00
+tuning,tune-c7-idle-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91; shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c7-idle-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91; shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c7-idle-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.87; shell 0.0s b0.00; init 0.0s b0.00
+tuning,tune-c7-indexing-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,78,733.2,1.000,1.000,9.13,0.932,False,hog 39.4s b0.83
+tuning,tune-c7-indexing-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,83,778.0,1.000,1.000,9.03,0.922,False,hog 39.4s b0.85
+tuning,tune-c7-indexing-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,75,1744.9,1.000,1.000,9.01,0.920,False,hog 39.4s b0.83
+tuning,tune-c7-indexing-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,36,140.7,1.000,1.000,4.05,0.813,False,hog 39.4s b0.80
+tuning,tune-c7-indexing-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,105,363.7,1.000,1.000,11.22,0.904,False,hog 39.4s b0.83
+tuning,tune-c7-mail-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,app_latency,,7059,1527.7,0.699,0.700,2.13,0.974,False,upgrade 26.4s b0.91
+tuning,tune-c7-mail-1,oracle,row,lottery-s100000-w0.9-cnone,mailer,app_latency,,7059,1828.1,0.781,0.659,2.13,0.932,False,upgrade 26.4s b0.80
+tuning,tune-c7-mail-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,app_latency,,7488,1554.1,0.699,0.702,1.87,0.963,False,upgrade 26.4s b0.91
+tuning,tune-c7-mail-2,oracle,row,lottery-s100000-w0.9-cnone,mailer,app_latency,,7488,1612.4,0.887,0.760,1.86,0.913,False,upgrade 26.4s b0.79
+tuning,tune-c7-mail-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,app_latency,,6078,1767.4,0.700,0.700,2.56,0.920,False,upgrade 26.4s b0.87
+tuning,tune-c7-mail-3,oracle,row,lottery-s100000-w0.9-cnone,mailer,app_latency,,6078,1157.8,0.862,1.000,2.56,0.811,False,upgrade 26.4s b0.75
+tuning,tune-c7-mail-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,app_latency,,5221,1578.2,0.688,0.702,2.38,0.730,False,upgrade 26.4s b0.92
+tuning,tune-c7-mail-4,oracle,row,lottery-s100000-w0.9-cnone,mailer,app_latency,,5221,1374.4,0.653,0.965,2.36,0.579,False,upgrade 26.4s b0.78
+tuning,tune-c7-mail-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,mailer,app_latency,,7780,1567.3,0.698,0.698,1.99,0.951,False,upgrade 26.4s b0.91
+tuning,tune-c7-mail-5,oracle,row,lottery-s100000-w0.9-cnone,mailer,app_latency,,7780,1426.1,0.754,0.800,1.99,0.837,False,upgrade 26.4s b0.79
+tuning,tune-c7-media-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91
+tuning,tune-c7-media-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.92
+tuning,tune-c7-media-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.93
+tuning,tune-c7-media-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.90
+tuning,tune-c7-media-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.88
+tuning,tune-c7-meeting-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.90
+tuning,tune-c7-meeting-1,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97
+tuning,tune-c7-meeting-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91
+tuning,tune-c7-meeting-2,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97
+tuning,tune-c7-meeting-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.91
+tuning,tune-c7-meeting-3,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.97
+tuning,tune-c7-meeting-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.93
+tuning,tune-c7-meeting-4,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.98
+tuning,tune-c7-meeting-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.92
+tuning,tune-c7-meeting-5,oracle,row,edf-s500-cnone,,no latency term,,,,,,,,,upgrade 26.4s b0.98
+tuning,tune-c7-ml-train-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,3083,33729.0,0.306,0.300,314.32,0.977,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-1,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.725,editor,input_latency,,3083,5361.3,0.503,0.499,322.77,0.792,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,2393,33679.8,0.329,0.302,238.43,0.955,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-2,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.725,editor,input_latency,,2393,7537.8,0.491,0.491,247.49,0.805,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,1733,20430.7,0.305,0.300,181.01,0.926,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-3,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.725,editor,input_latency,,1733,7676.7,0.521,0.537,183.53,0.694,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,3652,56747.6,0.344,0.321,368.12,0.987,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-4,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.725,editor,input_latency,,3652,12490.5,0.469,0.459,376.29,0.863,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,input_latency,,3881,92874.6,0.348,0.344,382.22,0.986,False,hog 1389.9s b1.00
+tuning,tune-c7-ml-train-5,oracle,row,mlfq-s100000-b5000000-q3-x2-c0.725,editor,input_latency,,3881,18494.0,0.510,0.502,393.55,0.902,False,hog 1389.9s b1.00
+tuning,tune-c7-office-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,59,10.8,0.420,0.446,0.31,0.056,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+tuning,tune-c7-office-1,oracle,row,mlfq-s10000-b500000-q3-x2-c0.05,writer,input_latency,,59,10.8,0.953,0.953,0.31,0.056,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+tuning,tune-c7-office-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,61,9.5,0.628,0.570,0.30,0.032,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.56
+tuning,tune-c7-office-2,oracle,row,mlfq-s10000-b500000-q3-x2-c0.05,writer,input_latency,,61,9.5,0.991,0.995,0.30,0.020,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.56
+tuning,tune-c7-office-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,71,69.6,0.450,0.479,0.53,0.336,False,upgrade 26.4s b0.88; browser 0.1s b0.00; mail 0.1s b0.37
+tuning,tune-c7-office-3,oracle,row,mlfq-s10000-b500000-q3-x2-c0.05,writer,input_latency,,71,10.7,0.579,0.579,0.53,0.323,False,upgrade 26.4s b0.88; browser 0.1s b0.00; mail 0.1s b0.37
+tuning,tune-c7-office-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,8,3.2,0.000,0.000,0.06,0.000,False,upgrade 26.4s b0.92; browser 0.1s b0.00; mail 0.0s b0.02
+tuning,tune-c7-office-4,oracle,row,mlfq-s10000-b500000-q3-x2-c0.05,writer,input_latency,,8,0.0,,,0.06,0.000,False,upgrade 26.4s b0.92; browser 0.1s b0.00; mail 0.0s b0.02
+tuning,tune-c7-office-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,writer,input_latency,,73,269.2,0.638,0.636,0.72,0.533,False,upgrade 26.4s b0.93; browser 0.1s b0.00; mail 0.0s b0.00
+tuning,tune-c7-office-5,oracle,row,mlfq-s10000-b500000-q3-x2-c0.05,writer,input_latency,,73,241.4,0.553,0.549,0.72,0.533,False,upgrade 26.4s b0.93; browser 0.1s b0.00; mail 0.0s b0.00
+tuning,tune-c7-photo-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,269,2433.5,0.701,0.701,2.51,0.965,False,upgrade 26.4s b0.91
+tuning,tune-c7-photo-1,oracle,row,lottery-s50000-w0.9-cnone,photo-editor,app_latency,,269,1476.1,0.544,0.999,2.51,0.945,False,upgrade 26.4s b0.85
+tuning,tune-c7-photo-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,194,2984.2,0.689,0.691,2.49,0.970,False,upgrade 26.4s b0.87
+tuning,tune-c7-photo-2,oracle,row,lottery-s50000-w0.9-cnone,photo-editor,app_latency,,194,1939.0,0.121,0.315,2.49,0.955,False,upgrade 26.4s b0.80
+tuning,tune-c7-photo-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,229,3803.9,0.700,0.700,3.82,0.986,False,upgrade 26.4s b0.91
+tuning,tune-c7-photo-3,oracle,row,lottery-s50000-w0.9-cnone,photo-editor,app_latency,,229,2285.7,0.535,0.904,3.82,0.972,False,upgrade 26.4s b0.85
+tuning,tune-c7-photo-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,260,3145.5,0.697,0.698,2.51,0.965,False,upgrade 26.4s b0.91
+tuning,tune-c7-photo-4,oracle,row,lottery-s50000-w0.9-cnone,photo-editor,app_latency,,260,2367.2,0.563,0.996,2.51,0.948,False,upgrade 26.4s b0.85
+tuning,tune-c7-photo-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,photo-editor,app_latency,,152,1496.0,0.698,0.700,1.38,0.961,False,upgrade 26.4s b0.90
+tuning,tune-c7-photo-5,oracle,row,lottery-s50000-w0.9-cnone,photo-editor,app_latency,,152,985.0,0.210,0.660,1.38,0.934,False,upgrade 26.4s b0.83
+tuning,tune-c7-render-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,6815,4847.0,0.597,0.620,5.59,0.848,False,bulk 16.5s b0.88
+tuning,tune-c7-render-1,oracle,row,lottery-s100000-w0.9-c0.95,editor,app_latency,,6815,3160.6,0.800,0.877,6.76,0.900,False,bulk 16.5s b0.52
+tuning,tune-c7-render-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,6686,3546.2,0.700,0.700,7.27,0.838,False,bulk 16.5s b0.84
+tuning,tune-c7-render-2,oracle,row,lottery-s100000-w0.9-c0.95,editor,app_latency,,6686,1489.8,0.881,0.767,8.38,0.928,False,bulk 16.5s b0.34
+tuning,tune-c7-render-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,7045,3247.0,0.660,0.700,6.46,0.812,False,bulk 16.5s b0.98
+tuning,tune-c7-render-3,oracle,row,lottery-s100000-w0.9-c0.95,editor,app_latency,,7045,1440.5,0.712,0.706,7.18,0.948,False,bulk 16.5s b0.89
+tuning,tune-c7-render-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,6630,3429.6,0.578,0.700,5.70,0.844,False,bulk 16.5s b0.83
+tuning,tune-c7-render-4,oracle,row,lottery-s100000-w0.9-c0.95,editor,app_latency,,6630,2034.9,0.758,0.364,6.76,0.913,False,bulk 16.5s b0.35
+tuning,tune-c7-render-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,7109,2423.7,0.700,0.700,7.36,0.846,False,bulk 16.5s b0.88
+tuning,tune-c7-render-5,oracle,row,lottery-s100000-w0.9-c0.95,editor,app_latency,,7109,743.5,0.822,0.637,8.33,0.871,False,bulk 16.5s b0.52
+tuning,tune-c7-transcode-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,629765,11914.2,0.299,0.300,694.03,0.282,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-1,oracle,row,mlfq-s50000-b200000-q3-x2-c0.5,video-editor,app_latency,,629765,744.0,0.635,0.674,762.03,0.071,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,632990,14563.1,0.300,0.300,701.15,0.284,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-2,oracle,row,mlfq-s50000-b200000-q3-x2-c0.5,video-editor,app_latency,,632990,1070.9,0.658,0.693,769.35,0.073,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,630615,1952.9,0.530,0.566,700.39,0.282,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-3,oracle,row,mlfq-s50000-b200000-q3-x2-c0.5,video-editor,app_latency,,630615,752.6,0.609,0.656,765.63,0.071,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,628488,15408.8,0.300,0.300,696.45,0.277,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-4,oracle,row,mlfq-s50000-b200000-q3-x2-c0.5,video-editor,app_latency,,628488,993.3,0.666,0.698,759.94,0.067,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,video-editor,app_latency,,636015,2589.2,0.515,0.538,704.94,0.288,False,batch 2970.9s b1.00
+tuning,tune-c7-transcode-5,oracle,row,mlfq-s50000-b200000-q3-x2-c0.5,video-editor,app_latency,,636015,145.4,0.582,0.631,771.27,0.074,False,batch 2970.9s b1.00
+tuning,tune-c7-video-edit-1,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,9699,3505.4,0.693,0.700,10.50,0.853,False,upgrade 26.4s b0.89
+tuning,tune-c7-video-edit-1,oracle,row,lottery-s100000-w0.9-cnone,editor,app_latency,,9699,1383.4,0.805,1.000,10.20,0.932,False,upgrade 26.4s b0.77
+tuning,tune-c7-video-edit-2,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,10273,5355.2,0.694,0.700,11.75,0.814,False,upgrade 26.4s b0.91
+tuning,tune-c7-video-edit-2,oracle,row,lottery-s100000-w0.9-cnone,editor,app_latency,,10273,1848.3,0.892,0.999,12.54,0.928,False,upgrade 26.4s b0.79
+tuning,tune-c7-video-edit-3,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,10650,3536.7,0.698,0.700,12.04,0.857,False,upgrade 26.4s b0.90
+tuning,tune-c7-video-edit-3,oracle,row,lottery-s100000-w0.9-cnone,editor,app_latency,,10650,1062.6,0.879,0.945,13.18,0.920,False,upgrade 26.4s b0.75
+tuning,tune-c7-video-edit-4,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,10134,4549.5,0.699,0.700,12.09,0.830,False,upgrade 26.4s b0.91
+tuning,tune-c7-video-edit-4,oracle,row,lottery-s100000-w0.9-cnone,editor,app_latency,,10134,2400.4,0.919,0.997,12.84,0.913,False,upgrade 26.4s b0.79
+tuning,tune-c7-video-edit-5,oracle,boot-default,mlfq-s10000-b100000-q3-x2-cnone,editor,app_latency,,9041,3644.7,0.695,0.700,11.53,0.800,False,upgrade 26.4s b0.91
+tuning,tune-c7-video-edit-5,oracle,row,lottery-s100000-w0.9-cnone,editor,app_latency,,9041,847.1,0.821,0.795,11.63,0.883,False,upgrade 26.4s b0.78

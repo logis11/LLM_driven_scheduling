@@ -1,0 +1,433 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-27/x-foreground/36281716850/meas-interactive-thunderbird-send-r1-full",
+ "phase": "driven",
+ "serving_tid": 7158,
+ "sleeps_ended_by": {
+  "main:Timer (same process)": {
+   "n": 2054,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.11,
+   "sleep_ms_p90": 552.685
+  },
+  "main:main": {
+   "n": 2053,
+   "sleep_ms_p10": 0.022,
+   "sleep_ms_p50": 2.405,
+   "sleep_ms_p90": 111.552
+  },
+  "main:Compositor (same process)": {
+   "n": 1652,
+   "sleep_ms_p10": 0.075,
+   "sleep_ms_p50": 1.031,
+   "sleep_ms_p90": 170.935
+  },
+  "main:Softwar~cThread (same process)": {
+   "n": 605,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.047,
+   "sleep_ms_p90": 2.442
+  },
+  "main:IPC I/O Parent (same process)": {
+   "n": 25,
+   "sleep_ms_p10": 0.112,
+   "sleep_ms_p50": 0.128,
+   "sleep_ms_p90": 0.243
+  },
+  "main:BgIOThr~Pool #5 (same process)": {
+   "n": 12,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.21,
+   "sleep_ms_p90": 0.998
+  },
+  "main:TaskCon~ller #0 (same process)": {
+   "n": 11,
+   "sleep_ms_p10": 0.017,
+   "sleep_ms_p50": 0.024,
+   "sleep_ms_p90": 0.165
+  },
+  "main:WRScene~ilder#0 (same process)": {
+   "n": 11,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.082,
+   "sleep_ms_p90": 0.433
+  },
+  "main:sqldb:g~lite #2 (same process)": {
+   "n": 11,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.026,
+   "sleep_ms_p90": 2.539
+  },
+  "main:StreamTrans #73 (same process)": {
+   "n": 10,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.056,
+   "sleep_ms_p90": 24.916
+  },
+  "outside:ksoftirqd/0": {
+   "n": 9,
+   "sleep_ms_p10": 0.019,
+   "sleep_ms_p50": 0.022,
+   "sleep_ms_p90": 0.037
+  },
+  "main:sqldb:p~lite #8 (same process)": {
+   "n": 9,
+   "sleep_ms_p10": 0.022,
+   "sleep_ms_p50": 0.076,
+   "sleep_ms_p90": 0.257
+  },
+  "main:StreamTrans #65 (same process)": {
+   "n": 7,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.016,
+   "sleep_ms_p90": 16.537
+  },
+  "main:StreamTrans #69 (same process)": {
+   "n": 7,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.025,
+   "sleep_ms_p90": 14.207
+  },
+  "main:StreamTrans #75 (same process)": {
+   "n": 7,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.017,
+   "sleep_ms_p90": 17.28
+  },
+  "main:StreamTrans #81 (same process)": {
+   "n": 7,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.018,
+   "sleep_ms_p90": 16.86
+  },
+  "main:StreamTrans #84 (same process)": {
+   "n": 7,
+   "sleep_ms_p10": 0.028,
+   "sleep_ms_p50": 2.008,
+   "sleep_ms_p90": 77.188
+  },
+  "timer": {
+   "n": 6,
+   "sleep_ms_p10": 0.089,
+   "sleep_ms_p50": 0.155,
+   "sleep_ms_p90": 2.883
+  },
+  "main:StreamTrans #77 (same process)": {
+   "n": 6,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.019,
+   "sleep_ms_p90": 52.293
+  },
+  "main:StreamTrans #85 (same process)": {
+   "n": 6,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.015,
+   "sleep_ms_p90": 75.774
+  },
+  "main:Indexed~ IO #18 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 93.314
+  },
+  "main:StreamTrans #66 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.007,
+   "sleep_ms_p90": 12.318
+  },
+  "main:Indexed~ IO #20 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.005,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 58.592
+  },
+  "main:StreamTrans #70 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 11.235
+  },
+  "main:Indexed~ IO #21 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 4044.234
+  },
+  "main:StreamTrans #72 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 0.018
+  },
+  "main:StreamTrans #71 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 5.409
+  },
+  "main:Indexed~ IO #22 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 4191.077
+  },
+  "main:StreamTrans #76 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 12.868
+  },
+  "main:Indexed~ IO #23 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 168.714
+  },
+  "main:StreamTrans #78 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 12.907
+  },
+  "main:Indexed~ IO #25 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.007,
+   "sleep_ms_p50": 0.009,
+   "sleep_ms_p90": 354.249
+  },
+  "main:StreamTrans #82 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 13.072
+  },
+  "main:Indexed~ IO #27 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.007,
+   "sleep_ms_p90": 29.08
+  },
+  "main:StreamTrans #86 (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.008,
+   "sleep_ms_p90": 14.075
+  },
+  "main:StreamTrans #79 (same process)": {
+   "n": 4,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 5.996,
+   "sleep_ms_p90": 306.276
+  },
+  "main:TaskCon~ller #1 (same process)": {
+   "n": 3,
+   "sleep_ms_p10": 0.033,
+   "sleep_ms_p50": 0.033,
+   "sleep_ms_p90": 0.035
+  },
+  "main:StreamTrans #67 (same process)": {
+   "n": 3,
+   "sleep_ms_p10": 0.839,
+   "sleep_ms_p50": 4.126,
+   "sleep_ms_p90": 13.427
+  },
+  "main:StreamTrans #74 (same process)": {
+   "n": 3,
+   "sleep_ms_p10": 1.285,
+   "sleep_ms_p50": 6.044,
+   "sleep_ms_p90": 32.111
+  },
+  "main:sqldb:p~ite #11 (same process)": {
+   "n": 3,
+   "sleep_ms_p10": 0.086,
+   "sleep_ms_p50": 0.098,
+   "sleep_ms_p90": 0.335
+  },
+  "main:StreamTrans #68 (same process)": {
+   "n": 2,
+   "sleep_ms_p10": 2.076,
+   "sleep_ms_p50": 10.323,
+   "sleep_ms_p90": 18.571
+  },
+  "outside:jbd2/sda1-8": {
+   "n": 2,
+   "sleep_ms_p10": 0.283,
+   "sleep_ms_p50": 0.352,
+   "sleep_ms_p90": 0.421
+  },
+  "main::7836 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.046,
+   "sleep_ms_p50": 0.046,
+   "sleep_ms_p90": 0.046
+  },
+  "main::7849 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.034,
+   "sleep_ms_p50": 0.034,
+   "sleep_ms_p90": 0.034
+  },
+  "main::7850 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.04,
+   "sleep_ms_p50": 0.04,
+   "sleep_ms_p90": 0.04
+  },
+  "main:Indexed~ IO #19 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 33.115,
+   "sleep_ms_p50": 33.115,
+   "sleep_ms_p90": 33.115
+  },
+  "main::8003 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.043,
+   "sleep_ms_p50": 0.043,
+   "sleep_ms_p90": 0.043
+  },
+  "main::8044 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.034,
+   "sleep_ms_p50": 0.034,
+   "sleep_ms_p90": 0.034
+  },
+  "main::8045 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.041,
+   "sleep_ms_p50": 0.041,
+   "sleep_ms_p90": 0.041
+  },
+  "main::8117 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.047,
+   "sleep_ms_p50": 0.047,
+   "sleep_ms_p90": 0.047
+  },
+  "main::8128 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.029,
+   "sleep_ms_p50": 0.029,
+   "sleep_ms_p90": 0.029
+  },
+  "main::8127 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.038,
+   "sleep_ms_p50": 0.038,
+   "sleep_ms_p90": 0.038
+  },
+  "main::8129 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.044,
+   "sleep_ms_p50": 0.044,
+   "sleep_ms_p90": 0.044
+  },
+  "outside:kworker/u16:2-f": {
+   "n": 1,
+   "sleep_ms_p10": 0.181,
+   "sleep_ms_p50": 0.181,
+   "sleep_ms_p90": 0.181
+  },
+  "main::8155 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.047,
+   "sleep_ms_p50": 0.047,
+   "sleep_ms_p90": 0.047
+  },
+  "main::8158 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.038,
+   "sleep_ms_p50": 0.038,
+   "sleep_ms_p90": 0.038
+  },
+  "main::8159 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.042,
+   "sleep_ms_p50": 0.042,
+   "sleep_ms_p90": 0.042
+  },
+  "main::8220 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.045,
+   "sleep_ms_p50": 0.045,
+   "sleep_ms_p90": 0.045
+  },
+  "main::8248 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.05,
+   "sleep_ms_p50": 0.05,
+   "sleep_ms_p90": 0.05
+  },
+  "main::8249 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.047,
+   "sleep_ms_p50": 0.047,
+   "sleep_ms_p90": 0.047
+  },
+  "main:Indexed~ IO #24 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 1184.775,
+   "sleep_ms_p50": 1184.775,
+   "sleep_ms_p90": 1184.775
+  },
+  "main:StreamTrans #80 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 21.239,
+   "sleep_ms_p50": 21.239,
+   "sleep_ms_p90": 21.239
+  },
+  "main::8339 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.082,
+   "sleep_ms_p50": 0.082,
+   "sleep_ms_p90": 0.082
+  },
+  "main::8342 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.03,
+   "sleep_ms_p50": 0.03,
+   "sleep_ms_p90": 0.03
+  },
+  "main::8343 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.033,
+   "sleep_ms_p50": 0.033,
+   "sleep_ms_p90": 0.033
+  },
+  "main:Indexed~ IO #26 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 7341.199,
+   "sleep_ms_p50": 7341.199,
+   "sleep_ms_p90": 7341.199
+  },
+  "main:StreamTrans #83 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 18.156,
+   "sleep_ms_p50": 18.156,
+   "sleep_ms_p90": 18.156
+  },
+  "outside:kworker/u16:1-k": {
+   "n": 1,
+   "sleep_ms_p10": 0.371,
+   "sleep_ms_p50": 0.371,
+   "sleep_ms_p90": 0.371
+  },
+  "main::8479 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.04,
+   "sleep_ms_p50": 0.04,
+   "sleep_ms_p90": 0.04
+  },
+  "main::8504 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.041,
+   "sleep_ms_p50": 0.041,
+   "sleep_ms_p90": 0.041
+  },
+  "main::8505 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.044,
+   "sleep_ms_p50": 0.044,
+   "sleep_ms_p90": 0.044
+  }
+ }
+}

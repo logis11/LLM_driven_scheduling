@@ -1,0 +1,65 @@
+{
+ "app": "thunderbird-send",
+ "repeat": "1",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-27/x-foreground/36281716850/meas-interactive-thunderbird-send-r1-full",
+ "serving": {
+  "tid": 7158,
+  "pid": 7158,
+  "comm": "thunderbird-bin",
+  "label": "main"
+ },
+ "inputs": 603,
+ "idle_rate_ms_per_ms": null,
+ "window_cpu_ms": {
+  "total": 5.998,
+  "total_mean": 8.350039800995022,
+  "net_p50": null
+ },
+ "share_of_window_cpu": {
+  "main:same-process": 0.495,
+  "SERVING": 0.4801,
+  "WebExtensions": 0.0244,
+  "RDD Process": 0.0005
+ },
+ "serving_latency_ms": {
+  "p50": 2.797,
+  "p90": 3.001,
+  "p99": 3.243
+ },
+ "serving_own_cpu_to_next_service_ms": {
+  "p50": 3.358,
+  "p90": 4.432,
+  "p99": 23.48,
+  "mean": 4.0087396351575455
+ },
+ "window_tree_cpu_ms": {
+  "p50": 5.998,
+  "p90": 8.463,
+  "p99": 94.251
+ },
+ "serving_blocks_inside_window": 1.0,
+ "dependency": {
+  "main:same-process": {
+   "busy_at_input": 5,
+   "served_inside_busy_stretch": 2
+  }
+ },
+ "dependency_every_serving_wake": {
+  "main:same-process": {
+   "busy_at_wake": 4727,
+   "scheduled_inside_busy_stretch": 4222
+  },
+  "RDD Process": {
+   "busy_at_wake": 1,
+   "scheduled_inside_busy_stretch": 0
+  }
+ },
+ "serving_stretch_cpu_ms": {
+  "n": 6640,
+  "p50": 0.083,
+  "p99": 2.208,
+  "max": 18.644999999999996
+ },
+ "state_rows": 1.0
+}

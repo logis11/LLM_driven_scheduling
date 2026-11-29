@@ -1,0 +1,28 @@
+{
+ "archetype": "audio-server",
+ "hours": 24.0,
+ "components": {
+  "wireplumber/gmain[timer]": {
+   "wakes": 527,
+   "cpu_us": 17667,
+   "behind_other": 0,
+   "behind_own": 0,
+   "delay_us": 0,
+   "dropped": 0,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 0.0
+  },
+  "wireplumber/gmain[event]": {
+   "wakes": 280,
+   "cpu_us": 10372,
+   "behind_other": 0,
+   "behind_own": 0,
+   "delay_us": 0,
+   "dropped": 0,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 0.0
+  }
+ }
+}

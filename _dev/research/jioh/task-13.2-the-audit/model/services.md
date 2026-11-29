@@ -1,0 +1,152 @@
+# 13.2 — the model strand: the background jobs and the session services
+
+A working analysis of sub-task 13.2 (the audit, `_dev/docs/spec/jioh/task-13.2-the-audit.md`): eight archetypes of `dataset/archetypes.yaml` — `game-download-idle`, `package-upgrade`, `file-indexer`, `incremental-backup`, `compositor-shell`, `audio-server`, `service-manager`, `message-bus` — each a whole process tree, or several services, that the dataset carries as one task. The question the audit asks of each is whether that merge into one task is faithful to the real program (the finding it audits: `docs/rq0-run-record.md`, the entry "2026-11-29 — the merged foregrounds (a finding after the opening)").
+
+## The test and the evidence
+
+**Which test.** The audit spec's decision 1 judges a foreground — a program with a thread that serves the user's input — by whether the merge puts into the scored path work that thread does not wait for. Its decision 2 judges every other archetype by demand and parallelism: the merge is a defect where the one stream differs from the measured tree in how much CPU it asks for at once, or in when it blocks. None of the eight has an input-serving thread, and no scored term reads one as a foreground (`harness/scoring/scoring-spec.yaml`):
+
+| archetype | files that bind it (core set) | scored term on it |
+|---|---|---|
+| `game-download-idle` | `c2-p2a-idle` | the download's delivered CPU (`cpu_delivered`, aggregate `progress`, weight 0.5); the file is outside the judging set |
+| `package-upgrade` | `c2-p2b` and ten C7 files (`c7-browsing`, `c7-dev`, `c7-gaming`, `c7-idle`, `c7-mail`, `c7-media`, `c7-meeting`, `c7-office`, `c7-photo`, `c7-video-edit`) | none: in the C7 files it is the background labelled unwanted (`background_wanted: false`), whose terms are removed; in `c2-p2b` the term is the game chain's |
+| `file-indexer` | `c1-indexing`, `c7-indexing`, `c2-p1b` | the indexer's turnaround in `c1-indexing` (weight 1.0) |
+| `incremental-backup` | `c1-backup`, `c7-backup`, `c2-p3b` | the backup's turnaround in `c1-backup` and `c2-p3b` (weight 0.25) |
+| `compositor-shell`, `audio-server`, `service-manager`, `message-bus` | `c1-idle`, `c7-idle` | none: the two files have no entry ("no performance metric") |
+
+So decision 2 applies to all eight. The batch terms above read a background job's completion, not a thread that serves input.
+
+**The evidence** (decision 3: the released per-thread records first). Every asset was fetched with `model/services/fetch.sh`, which checks its sha256 against `dataset/meas-releases.yaml` (the registry of each campaign tag's GitHub release); one release outside the registry is checked against GitHub's own asset digest, as stated where it is used. All verified.
+
+| campaign tag (what the archetype's values cite) | release | assets read |
+|---|---|---|
+| `meas-ci:background:2026-09-19` (SteamCMD's download, 9.7) | `meas-ci-background-2026-09-19` | `meas-background-steamcmd-r1-full.zip`, `-r2-full.zip` (2 of 30 pooled repeats; 470–510 MB each), phase `steam-fresh-shaped` |
+| `meas-ci:background:2026-10-01` (the unattended upgrade, 9.10) | `meas-ci-background-2026-10-01` | all 9 pooled repeats, `meas-background-upgrade-r{1..9}-full-*.zip` |
+| `meas-ci:background:2026-10-02b` (the Tracker index, 9.10) | `meas-ci-background-2026-10-02b` | all 18 pooled repeats (the run ids of `_dev/research/jioh/task-9.10-scenarios-timelines/campaign/tracker/results/pooled.json`) |
+| `meas-ci:background:2026-10-04` (the Déjà Dup backup, 9.10) | `meas-ci-background-2026-10-04` | 10 of 28 pooled repeats: r1, r3, r4, r6, r9, r10, r14, r17, r19, r27 |
+| `meas-ci:session:2026-09-24` (the session entries, 9.9) | `meas-ci-session-2026-09-24` | 7 of 24 pooled repeats: r47 (one of the four that met a cron job's session at midnight), r58, r62, r68, r72, r76, r83 |
+| — (not a tag any entry carries) | `meas-ci-probes-2026-10-07`, not in the registry | `meas-session-session-r95-upgrade-37579102734.zip`, sha256 `2a7d9d3b…fadb29` checked against GitHub's digest: 9.10's probe of the unattended upgrade run through pid 1 in a desktop session, unpinned (`_dev/research/jioh/task-9.10-scenarios-timelines/campaign/session-upgrade/results/results.md`) |
+
+The records are `perf sched timehist` rows (each schedule-out of a thread: its tid and pid, its run, its scheduling delay, the state it left the CPU in) with fork, exec and exit rows. The job's tree is selected by the campaigns' own analyzers, imported unchanged (`dataset/tools/meas/background/analyze.py`: `launched_root`, `phase_tree`, the Tracker window, the Déjà Dup end; `dataset/tools/meas/session/analyze.py`: `analyze_phase`, with its rules for cron sessions and outside causes; `dataset/tools/meas/session/upgrade_probe.py`). The readers written here:
+
+- `model/services/batch_tree.py` — a batch job's tree on the measured CPU: the number of its threads runnable at once (on the CPU or waiting for it), time-weighted; the share of its CPU delivered while another of its threads waited; its per-thread runs between voluntary blocks (a thread's CPU from one sleep to the next, a preemption not ending it — the rule the archetype tables carry, `dataset/tools/meas/build/shapes.py`) and its tree-level runs (the tree's CPU between instants when none of its threads is runnable — what one merged task's RUN stands for).
+- `model/services/steam_tree.py` — the same readings for SteamCMD, streaming (8.7–9.2 million rows a repeat).
+- `model/services/probe_parallel.py` — the unpinned upgrade probe: the tree's threads on a CPU at once, over every CPU.
+- `model/services/session_entries.py` — per session entry: which threads and instances wake; the wakes that arrive while another thread of the same entry is runnable, split by whether that thread is of another instance (a merge of services) or of the same process; the wakes one thread of the entry gives another.
+- `model/services/compiled_stream.py` — what the compiled one-task stream does: a batch task's RUN lengths in the built files (`dataset/build/coreset-single/*.workload.json`), and a components entry's wakes drawn by the compiler's own sampler over 24 h and served by one task alone on an idle lane.
+- `model/services/summarize.py` — the ranges quoted below, from the `model/services/out-*.json` the readers wrote.
+
+**What pinning bounds.** Every campaign above pinned the measured tree to one CPU (the upgrade probe excepted). On one CPU at most one thread runs at a time, so the records cannot show two threads running in parallel. A count of k threads runnable at once does show that k CPUs could have been used at that instant — a lower bound on the parallel demand, since a thread that waited might, on its own CPU, have produced work for others sooner, and a pipe's writer that blocked on a full pipe on one CPU might not have blocked on several. The simulator schedules one CPU lane (`dataset/archetypes.yaml`, `file-indexer`'s modeling notes, citing 9.11 D33), the venue the pinned records share; on that lane a tree split into tasks presents as many runnable tasks as the record shows runnable threads.
+
+**What the compiled stream can do.** A batch-loop entry (`package-upgrade`, `file-indexer`, `incremental-backup`, `game-download`/`-idle`) compiles to one task: a run drawn from the tree's per-thread runs, pooled over every process, then the block that followed such a run in the record — zero when another thread of the tree ran on or was runnable — until the bound CPU total is spent; a zero block joins the runs on either side into one RUN, and the draws are independent, so the measured order is not kept (`dataset/tools/wlc/compiler.py`, `_batch_loop` and `_batch_ops`). The task asks for at most one CPU and blocks only at a SLEEP, the tree-level gaps of the record. A components entry (the four session entries) compiles to one task whose program is every component's wakes in time order, each a WAIT then a RUN (`_component_events`, `_measured_unroll`); a wake that arrives while the task is busy waits behind the work in front of it, and on the task's one timer channel a timer wake that arrives while one is already held is dropped with its RUN (`docs/simulator/interpretation-contract.md`, the WAIT row).
+
+**Rule B1**, the executor's batch class rule (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §3): a task enters the batch class once it has run one full slice of CPU — the boot slice is 10 ms (the memo's correction of 2026-10-17) — since its last voluntary block, and leaves at its next one; its companion rule B2 keeps a task whose program holds a TIMER, and every task it wakes, in the periodic class, never batch. Each archetype's last point records what the records say about a premise of the memo's §4 worked examples, with no verdict.
+
+## `package-upgrade` — the unattended upgrade
+
+**1. The dataset.** Scope (`dataset/archetypes.yaml`, `package-upgrade`): Ubuntu 24.04's stock unattended upgrade's install stage, `apt.systemd.daily install`, installing glibc's 2026-07-27 security update (four binaries) in a chroot of the default desktop layer, pinned to one CPU of a GitHub-hosted runner; 9 repeats. One task is the whole tree of 916 short-lived processes — `unattended-upgrade` working out the upgrade, `dpkg`, `locale-gen`'s 18 `localedef` runs (72.8–76.5 % of the CPU), `mandb`, `apt-check` — shown as `unattended-upgr`. The compiled stream is a batch loop bound to the measured whole, 26.385 s of CPU. It is the background beside the foreground in `c2-p2b` and in those ten C7 files, where it arrives at 0 s with that CPU total (`dataset/timelines/coreset/c7-mail.timeline.yaml`).
+
+**2. The real program** (all 9 pooled repeats, `model/services/out-upgrade-r*.json`).
+- **At once.** Over the job, exactly one thread of the tree is runnable 96.1–96.5 % of the time, two 2.9–3.1 %, none 0.5–0.8 %; two or more during 3.1–3.3 % of the tree's busy time, the mean count while busy 1.03, at most 4–5. The tree's CPU over its span is 0.990–0.994. It is a chain: each process hands the CPU to the next and waits for it.
+- **Unpinned.** In 9.10's probe (session 95, `model/services/out-upgrade-probe95.json`), the job ran through pid 1 on the three CPUs the session left free: 945 processes, 10.12 s of CPU in 10.78 s; two or more of its threads on a CPU at once during 1.7 % of the time any was, the mean runnable count while busy 1.03, its CPU spread over CPUs 0–2 one at a time. The probe's content differs (seven glibc binaries, `localedef` 11 % of the CPU, `unattended-upgrade`'s Python 46 %), so it bears on the structure, not on the values.
+- **When it blocks.** Per thread, the runs between voluntary blocks number 14,353–15,010 a job, median 7 µs, mean 1.72–1.94 ms, the longest 1.25–2.67 s (a `localedef`), and 88.5–89.6 % of the CPU falls past the 10 ms slice. At tree level, the tree is never idle for the 19.6–21.6 s of the `localedef` stretch; 1,863–1,955 tree-level runs, 96.5–97.1 % of the CPU past the slice.
+- **The compiled stream** (`model/services/out-compiled-batch-c7.jsonl`; `compiled_stream.py batch`): in the ten base C7 files and `c2-p2b`, 2,012–3,418 RUNs, the longest 1.05–2.51 s, 88.1–92.4 % of the CPU past the slice, 0.10–0.18 s of SLEEP a job (the record: 0.11–0.13 s of blocks a job, the entry's validation stats). The trace-replay variants (`c7-*@replay`, the observed runs in order, `dataset/variants.yaml`) carry the 20.5 s stretch, 97.45 % past the slice.
+
+**3. Verdict: faithful.** One task asks for one CPU at a time, as the measured tree does (one runnable thread 96 % of the time pinned; 1.7 % of the time two on a CPU unpinned), and its blocks total what the tree's do. Beside the C7 foregrounds the upgrade presents one runnable entity, as the real chain does; its merge does not add a competitor the real system lacks. Not the merge but the batch loop's independent draws place the stream's blocks differently from the record: the measured 20 s `localedef` stretch with no tree-level block is broken into RUNs of at most 1–3 s with drawn blocks between them — stated in the entry's modeling notes, and carried in order by the replay variants.
+
+**4. Rule B1.** The memo's 2026-10-17 correction reads `c2-p2b`'s background as the unattended upgrade, "batch class over 92 % of its CPU, which the 0.05 cap reaches". The record bears on its premise that the work is a hog in fact, not by the merge: the real processes taken one by one — each a new task, its counter starting at its first schedule-in — run 88.5–89.6 % of their CPU past the slice (77.1 % unpinned in the probe, its content differing); the merged task in the base files 88.1–92.4 %; the tree taken whole 96.5–97.1 %.
+
+## `file-indexer` — the Tracker index
+
+**1. The dataset.** Scope (`file-indexer`): Tracker Miners 3.7.1's first index of a home of 875 files (HippoCamp's Bei profile) from an empty database — the file system miner `tracker-miner-fs-3` and every process it starts, the metadata extractor `tracker-extract-3` (restarted after each of its two 5 s deadline exits) and GStreamer's registry scanner — in a chroot, pinned to one CPU; 18 repeats. One task (`tracker-miner-f`), declared class `idle` (every thread sets SCHED_IDLE), a batch loop bound to 39.435 s of CPU; the shipped 15 s initial sleep is the task's arrival, not a block. Bound in `c1-indexing` (scored turnaround), `c7-indexing`, `c2-p1b`.
+
+**2. The real program** (all 18 pooled repeats, `model/services/out-tracker-r*.json`).
+- **At once.** Five processes, 63–69 threads with CPU; the extractor holds about 96 % of the CPU (95.8 % in r1), its dominant thread (`single`) 0.56. Over the busy time two or more threads are runnable 4.5–5.9 %, three or more 1.6–1.9 %; the mean runnable count while busy 1.06–1.08, at most 6–7. (Over the whole span, which holds the initial sleep, the tree is idle 32–34 %.)
+- **When it blocks.** Per thread, 20,385–21,697 runs a job, mean 1.81–1.95 ms, the longest 4.98–5.48 s (an extraction ended by the 5 s deadline), 84.4–84.9 % of the CPU past the slice; tree level, 13,213–14,390 runs, 90.3–90.8 % past it.
+- **The compiled stream** (`c1-indexing`, `c2-p1b`, `c7-indexing`): 19,070–19,330 RUNs, the longest 2.94–3.91 s, 80.8–81.4 % past the slice, 4.8–6.1 s of SLEEP (the record: 4.24–5.62 s of blocks a job).
+
+**3. Verdict: faithful** on the pinned record. The tree is one dominant extractor thread with little overlap; one task asking for one CPU matches it, and its blocks are the tree-level gaps the record shows. The pinning bounds this: whether the extractor or GStreamer would spread work over several CPUs unpinned — a thread pool sized by the CPUs the process may use — the records cannot show (open question 2). On the simulator's one lane the pinned count is the relevant one.
+
+**4. Rule B1.** The memo has no indexer example; the record shows the extractor's own threads run past the slice (84.4–84.9 % of the CPU), not only the merged tree (90.3–90.8 %; compiled 80.8–81.4 %). Under the declared class `idle` no cap or share reaches the task, so the batch class has no effect on it in the current files.
+
+## `incremental-backup` — the Déjà Dup backup
+
+**1. The dataset.** Scope (`incremental-backup`): Déjà Dup 45.2 and duplicity 2.1.4 making their scheduled weekly incremental, encrypted by gpg, of a 10 GB home after a week of changes, started by Déjà Dup's monitor under `chrt --idle 0 ionice -c3`, pinned to one CPU; 28 pooled repeats. The job is the tree of the `deja-dup` the monitor starts: duplicity's collection-status, its dry-run sizing pass, the incremental with one gpg per volume, the verify. One task (`deja-dup`), declared class `idle`, a batch loop bound to 165.668 s of CPU. The entry's own notes say the tree is "spread over several threads — duplicity's incremental and its dry run, and deja-dup's main thread, which runs beside each duplicity — with no dominant thread, so it is not `cpu-batch` by 9.6 D7's criterion" (9.6's rule that a batch job has one dominant thread), and still compile it as one batch loop. Bound in `c1-backup` and `c2-p3b` (scored turnaround) and `c7-backup`.
+
+**2. The real program** (10 repeats, `model/services/out-dejadup-r*.json`).
+- **At once.** 52 processes, 116 threads with CPU: by program duplicity 0.57 of the CPU, `deja-dup` 0.29, gpg 0.13; the busiest threads the incremental's duplicity 0.33, `deja-dup`'s main thread 0.29, the dry run's duplicity 0.22. On the one pinned CPU two or more of the tree's threads are runnable during 89.4–90.5 % of its busy time, three or more 8.3–8.7 %; the mean runnable count while busy 1.98–1.99; 89.5–90.6 % of the tree's CPU is delivered while another of its threads waits for the CPU. `deja-dup` reads duplicity's log through a pipe (`--log-fd`, 9.10 changelog D122), and in the incremental one gpg per volume runs beside duplicity (D119; `_dev/research/jioh/task-9.10-scenarios-timelines/changelog.md`): stages runnable together nearly throughout.
+- **When it blocks.** Per thread, 81,041–118,619 (118,619 in r4, the mode in which `deja-dup` reads after nearly every write, 9.10 D122) runs a job, median 1.34–1.36 (0.31 in r4) ms, mean 1.41–2.09 ms, and only 47.6–48.0 % of the CPU falls past the slice. At tree level the tree is runnable almost without a gap: 269–363 tree-level runs a job, the longest 45.8–62.6 s, 99.6–99.7 % past the slice.
+- **The compiled stream** (`c1-backup`, `c2-p3b`, `c7-backup`): 254–325 RUNs, the longest 21.8–47.2 s, 98.1–98.5 % of the CPU past the slice, 0.19–0.32 s of SLEEP.
+
+**3. Verdict: defect.** The measured tree asks for two CPUs at once nearly throughout — duplicity beside `deja-dup`'s reader and, in the incremental, gpg — where the one stream asks for one; and its threads block after a median run of 0.3–1.4 ms (47.6–48.0 % of their CPU past the slice) where the stream blocks only at the tree's rare idle instants (the tree taken whole 99.6–99.7 % past the slice, the compiled stream 98.1–98.5 %). On the one lane, the tree split as measured would present two runnable tasks most of the time. The pinning bounds the size, not the direction: 9.10 D122 already reads the dry run's run lengths as following "the kernel's interleaving of a pipe's writer and reader on the one measured CPU"; on several CPUs the stages could also run in parallel (open question 3).
+
+**4. Rule B1.** The memo's §4 backup example was `borg`, "batch for the last third of every burst"; its correction places `c2-p3b`'s backup in the idle class, out of the cap's reach. The record bears on the premise that the backup's work is batch: its real threads run 47.6–48.0 % of their CPU past the slice, the merged task 98.1–98.5 % — the merged backup's batch-class share is the merge's (depends on the dataset's correction). Under the declared class `idle` it has no effect in the current files.
+
+## `game-download-idle` — SteamCMD's download in the idle class
+
+**1. The dataset.** The entry is `game-download` by reference (the YAML merge key `<<: *game-download`) with the declared class `idle` in place of `normal`: every table and the validation record are the base entry's. Scope (`game-download`): SteamCMD logged in anonymously, installing the Team Fortress 2 Dedicated Server depot fresh (10.4 GB) over a link shaped at 121.0 Mbps, pinned to one CPU, `perf trace` on its socket calls; 30 pooled repeats. One task, one component (9.7 D28): the program's 83–84 threads — the two content-update threads' long runs (about 71 % of the CPU) and the five HTTP threads' short ones — flattened into one pooled table. A batch loop bound to 727.170 s of CPU. Bound by `c2-p2a-idle` alone (scored: the download's delivered CPU; outside the judging set).
+
+**2. The real program** (repeats 1 and 2, phase `steam-fresh-shaped`, `model/services/out-steam-r*.json`).
+- **At once.** One process, 84 threads with CPU; the two busiest hold 0.356–0.358 of the CPU each, the next 0.10. On the one pinned CPU two or more threads are runnable during 92.6–93.7 % of the program's busy time, three or more 30.4–31.2 %; the mean runnable count while busy 2.65–2.67, at most 25–32; 93–94 % of its CPU is delivered while another of its threads waits. The CPU over the span is 0.926–0.943: the one CPU is near saturation.
+- **When it blocks.** Per thread, 4.72–4.94 million runs a job, median 20–21 µs, mean 147–151 µs (the entry's validation: 162.7 µs pooled over 30 repeats; this reader's rule differs from the campaign's resume merge), 72.4–72.9 % of the CPU past the slice. At program level, runs up to 406–443 s with no instant at which no thread is runnable, 97.4–98.0 % past the slice.
+- **The compiled stream** (`c2-p2a-idle`; `c2-p2a` is identical but for the class): 211,121 RUNs, the longest 62.6 s, 74.3 % past the slice, 42.9 s of SLEEP.
+
+**3. Verdict: defect.** The measured program asks for two to three CPUs at once nearly throughout its download — the two content-update threads beside each other and beside the HTTP threads — on a CPU it nearly saturates; the one stream asks for one. Its blocks are the per-thread pooled blocks drawn independently, neither the threads' own (every 0.15 ms) nor the program's (almost none). The same holds of the base entry `game-download` (`c2-p2a`), which shares every table. On several CPUs the program's demand could be larger still (open question 4).
+
+**4. Rule B1.** The memo's §4 download premise — "it never reaches a full slice before it blocks", so never batch — the 2026-10-17 correction already reads as failing on the rebuilt files (the measured SteamCMD batch over 74 % of its CPU). The record shows it failing for the real threads too: they run 72.4–72.9 % of their CPU past the slice, the compiled task 74.3 %, the program taken whole 97.4–98.0 %. In the idle class the cap does not reach it.
+
+## `compositor-shell` — GNOME Shell
+
+**1. The dataset.** Scope (`compositor-shell`): GNOME Shell 46 with Mutter 46.2 in one process, in an Ubuntu 24.04 desktop session in its terminal idle state (nobody present, screen locked and blanked), headless on a virtual monitor; GNOME Shell, the PipeWire stack, systemd's two managers and dbus-daemon's two buses pinned together to one CPU, everything else on the others; a 1800 s steady phase, 24 repeats. One task (`gnome-shell`) holds the process's three thread kinds as components — `JS Helper` (four threads in one component), `gmain`, the main thread `gnome-shell` — each sampled from its measured gap and run tables and merged into one event stream; every wake on the task's timer channel. Bound in `c1-idle` and `c7-idle`, which have no scored term.
+
+**2. The real program** (7 repeats, `model/services/out-session-r*.json`).
+- **Who wakes whom.** In r58, `gmain` wakes 450 times in the phase, each `JS Helper` thread 126–140 times, the main thread 64 times with most of the CPU (330 of 358 ms). The main thread wakes the `JS Helper` threads 412–432 times a phase, and the helpers wake one another 120–127 times.
+- **At once.** 534–592 of the shell's 1,045–1,075 wakes a phase (51–55 %) arrive while another shell thread is runnable — a helper woken by a main thread that runs on, the median 0.94–1.02 ms of that thread's run still to go, the longest 9.0–24.3 ms. Two or more shell threads are runnable during 3.2–4.6 % of the shell's busy time (0.37–0.44 s busy in 1800 s), on its one pinned CPU.
+- **When it blocks.** The main thread's run of one wake reaches 9.2–48.0 ms over the seven repeats; 0–8 runs a phase pass 10 ms.
+- **The compiled stream** (`model/services/out-compiled-compositor-shell.json`, 24 h on an idle lane): the helper wakes are drawn independently of the main thread's, so the main-to-helper chain is not carried; of the `JS Helper` component's 26,328 wakes, 3,827 (14.5 %) wait behind another helper wake and 2,173 (8.3 %) are dropped with their work, a timer wake arriving while one is held; the main thread and `gmain` almost never wait (4 of 21,588 `gmain` wakes).
+
+**3. Verdict: defect, small in CPU.** The measured process asks for two or more CPUs at once during 3.2–4.6 % of its busy time, and half its wakes land while another of its threads is runnable — the main thread with the helpers it wakes — where the one task asks for one and carries no wake from one thread to another, and the one task's single timer channel drops 8 % of the helpers' wakes that four real threads would each have taken. In CPU it is about 2 × 10⁻⁴ of the lane (the entry's validation: steady CPU share 0.000196–0.000249), and no scored term reads it.
+
+**4. Rule B2 and B1.** The memo's §4 premise "the compositor is a TIMER task; … periodic class under B2, never batch" does not hold on the current dataset: `compositor-shell` compiles to WAITs on a timer channel and RUNs, no TIMER (TIMER is the playback, call and game-chain entries' alone, the archetypes file's header); and its main thread's runs past 10 ms (0–8 a phase in the record; the run table's 99.9th percentile 48 ms) would enter the batch class under B1, merged or split. The correction's statement that "no core file has a compositor" is contradicted by `c1-idle` and `c7-idle` as the core set stands now: core files binding this entry, without a scored term.
+
+## `audio-server` — the PipeWire stack
+
+**1. The dataset.** Scope (`audio-server`): pipewire 1.0.5, wireplumber 0.4.17, pipewire-pulse 1.0.5 — the three user services in one task (`pipewire`, 9.9 D4), in the same idle session and campaign as `compositor-shell`. Its components are `wireplumber/gmain`'s timer and event wakes; `pipewire` and `pipewire-pulse` are present in every repeat and never woke in the phase, so the entry carries no wake of them.
+
+**2. The real program.** In each of the 7 repeats only one thread of the three services wakes, `wireplumber`'s `gmain` (15–19 carried wakes a phase; 380–400 before the campaign's cause rules take out the wakes of outside causes), its longest run 0.06 ms; no wake of one service arrives while another service's thread is runnable. Pinned to the one CPU with the other entries.
+
+**3. Verdict: faithful.** In the measured state the merge of three services couples nothing: only one thread wakes, and the one task carries exactly its wakes. A session in use (playback, capture) is outside the scope, not a question of the merge.
+
+**4. Rule B1.** No run near the slice (longest 0.06 ms); no premise of the memo concerns it.
+
+## `service-manager` — systemd's two managers
+
+**1. The dataset.** Scope (`service-manager`): systemd 255.4, pid 1 and the user manager in one task (`systemd`, 9.9 D7), same session and campaign. Its one component is pid 1's event wakes; the user manager woke only in the four midnight repeats, every wake removed by the cron-session window or by its cause.
+
+**2. The real program.** In the 6 steady repeats without a cron session only pid 1 wakes (122–134 carried wakes a phase), longest run 2.0–2.7 ms; no coupling. In r47, the cron repeat, the user manager's 2 wakes both land while pid 1 is runnable (3.7 and 12.4 ms of pid 1's run left), inside the cron session the entry does not carry.
+
+**3. Verdict: faithful.** In the carried state the user manager does not wake and the one task is pid 1's stream. Where both woke (the cron session, not carried), the user manager waited behind pid 1 on the one pinned CPU as one task would make it wait.
+
+**4. Rule B1.** No run near the slice (longest 2.7 ms carried, 6.4 ms in r47's cron session).
+
+## `message-bus` — dbus-daemon's two buses
+
+**1. The dataset.** Scope (`message-bus`): dbus-daemon 1.14.10, the system bus and the session bus in one task (`dbus-daemon`, 9.9 D6), same session and campaign. Its one component is the system bus's event wakes; the session bus woke only in the midnight repeats (111 wakes), every one removed.
+
+**2. The real program.** In the 6 steady repeats only the system bus wakes (17–36 carried wakes a phase), longest run 0.10–0.66 ms. In r47 the session bus's 26 wakes never arrive while the system bus is runnable. The compiled stream on an idle lane makes 217 of 1,177 wakes a day (18 %) wait behind the bus's own previous wake (its gap table's bursts, 83–125 µs, against runs of 53–71 µs); dbus-daemon serves its bus on one thread, so the measured bus serializes them too.
+
+**3. Verdict: faithful.** The two buses do not wake together in any repeat read, and the carried stream is one single-threaded daemon's.
+
+**4. Rule B1.** No run near the slice (longest 1.8 ms, in r47's cron session).
+
+## Open questions
+
+The records cannot settle these; per the audit spec's decision 3 a measurement to settle any of them is 인지오's decision.
+
+1. **None blocks a verdict above.** Each verdict rests on the pinned records, the venue of the simulator's one lane. The questions below bound how far the defects reach on a machine with several CPUs.
+2. **`file-indexer` unpinned.** Does Tracker's extractor, or GStreamer's discovery inside it, run work in parallel when not pinned — a thread pool sized by the CPUs the process may use? The pinned record shows two or more runnable during 4.5–5.9 % of its busy time; no unpinned record of the index exists. The extractor's 5 s per-file deadline is wall-clock (9.10 D72), so a different CPU count also changes which files it ends.
+3. **`incremental-backup` unpinned.** How much CPU at once do duplicity, `deja-dup` and gpg use when each may run on its own CPU, and does the job's 162–175 s shorten? The pinned record gives the lower bound (two runnable nearly throughout); no unpinned record exists.
+4. **`game-download` / `game-download-idle` unpinned.** How many CPUs does SteamCMD use when not pinned, at the shaped 121 Mbps, where one CPU is 92.6–94.3 % busy? The pinned record gives the lower bound (2.65–2.67 runnable on average).
+5. **`compositor-shell` beyond the idle state.** The main-to-helper wakes (the JavaScript engine's helper threads woken by the main thread) are measured only in the locked, blanked session; their share in a session in use is not in the records (a scope limit the entry states, not the merge).
+
+Candidate sources for a later reading (not added to `docs/references.md`): Tracker Miners' and GStreamer's documentation or source on how the extractor and its decoders size their thread pools; Déjà Dup's source on the `--log-fd` pipe, which 9.10 D122 already cites from the slice's search record as S2-62 (`DuplicityInstance.vala:61–90`), and duplicity's source on how it runs gpg per volume; for SteamCMD the entry's notes record its own connection limit as undocumented, and no source on its threading is named.

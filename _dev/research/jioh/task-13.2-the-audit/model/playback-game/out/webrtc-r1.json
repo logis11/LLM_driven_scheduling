@@ -1,0 +1,296 @@
+{
+ "run_dir": "meas-playback-webrtc-r1-full",
+ "app": "webrtc",
+ "repeat": "1",
+ "phase": "play",
+ "span_s": 480.002,
+ "tree_threads": 85,
+ "cpus_ms": {
+  "3": 113511.6
+ },
+ "cpu_share": 0.23648,
+ "segments": 1279155,
+ "wakes": 953652,
+ "resumes_merged": 325503,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.24017,
+   "2": 0.1891,
+   "3": 0.06195,
+   "4": 0.01969
+  },
+  "mean_k_when_any": 2.1517,
+  "max_k": 12
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.23648,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 135350,
+  "p50": 0.199,
+  "p99": 2.989,
+  "max": 25163.277,
+  "n_ge_10ms": 9,
+  "n_ge_100ms": 3
+ },
+ "thread_longest_wake_ms": {
+  "ThreadPoolForeg": 916.663,
+  "renderer/ThreadPoolForeg": 387.222,
+  "MemoryInfra": 8.033,
+  "renderer/chrome": 6.374,
+  "chrome": 3.784,
+  "utility/Chrome_ChildIOT": 2.341,
+  "gpu/VizCompositorTh": 2.264,
+  "renderer/VideoFrameCompo": 1.859
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "renderer/ThreadPoolForeg": [
+   267.023,
+   595.307
+  ],
+  "ThreadPoolForeg": [
+   229.535,
+   274.709
+  ],
+  "MemoryInfra": [
+   8.033,
+   11.346
+  ],
+  "chrome": [
+   3.784,
+   4.255
+  ],
+  "renderer/chrome": [
+   3.133,
+   10.758
+  ],
+  "gpu/VizCompositorTh": [
+   2.264,
+   2.272
+  ],
+  "renderer/VideoFrameCompo": [
+   1.859,
+   5.223
+  ],
+  "utility/Chrome_ChildIOT": [
+   1.836,
+   2.186
+  ]
+ },
+ "thread_cpu_ms": {
+  "renderer/ThreadPoolForeg": 66921.2,
+  "utility/AudioProcessing": 7317.9,
+  "renderer/WebRTC_W_and_N": 7275.3,
+  "gpu/VizCompositorTh": 4889.1,
+  "utility/Chrome_ChildIOT": 4482.9,
+  "utility/chrome": 3909.5,
+  "renderer/AudioOutputDevi": 3261.7,
+  "utility/AudioWorkerThre": 3141.5,
+  "renderer/Chrome_ChildIOT": 2740.2,
+  "renderer/VideoFrameCompo": 2210.4
+ },
+ "wake_graph_top": [
+  {
+   "waker": "renderer/ThreadPoolForeg",
+   "wakee": "renderer/WebRTC_W_and_N",
+   "n": 103692,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/Chrome_ChildIOT",
+   "wakee": "renderer/WebRTC_W_and_N",
+   "n": 64146,
+   "in_tree": true
+  },
+  {
+   "waker": "utility/Chrome_ChildIOT",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 58932,
+   "in_tree": true
+  },
+  {
+   "waker": "utility/AudioWorkerThre",
+   "wakee": "renderer/AudioOutputDevi",
+   "n": 57856,
+   "in_tree": true
+  },
+  {
+   "waker": "utility/FakeAudioInput",
+   "wakee": "utility/AudioProcessing",
+   "n": 50958,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/AudioInputDevic",
+   "wakee": "renderer/ThreadPoolForeg",
+   "n": 49320,
+   "in_tree": true
+  },
+  {
+   "waker": "utility/AudioProcessing",
+   "wakee": "renderer/AudioInputDevic",
+   "n": 48000,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/AudioOutputDevi",
+   "wakee": "renderer/WebRTC_W_and_N",
+   "n": 46918,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/WebRTC_W_and_N",
+   "wakee": "utility/Chrome_ChildIOT",
+   "n": 41666,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "utility/FakeAudioInput",
+   "n": 41042,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/WebRTC_W_and_N",
+   "wakee": "renderer/ThreadPoolForeg",
+   "n": 38672,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/Chrome_ChildIOT",
+   "wakee": "renderer/VideoFrameCompo",
+   "n": 36424,
+   "in_tree": true
+  },
+  {
+   "waker": "gpu/VizCompositorTh",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 30243,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/WebRTC_W_and_N",
+   "n": 25225,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "gpu/VizCompositorTh",
+   "n": 22979,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "utility/AudioWorkerThre",
+   "n": 20673,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/WebRTC_W_and_N",
+   "wakee": "renderer/chrome",
+   "n": 17736,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/ThreadPoolForeg",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 17464,
+   "in_tree": true
+  },
+  {
+   "waker": "renderer/VideoFrameCompo",
+   "wakee": "gpu/Chrome_ChildIOT",
+   "n": 15234,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "utility/chrome",
+   "n": 15129,
+   "in_tree": false
+  }
+ ],
+ "saturated_seconds": 51,
+ "per_second_cpu": {
+  "p50": 0.145,
+  "p90": 0.997,
+  "max": 1.0002
+ },
+ "ref": {
+  "component": "utility/AudioWorkerThre",
+  "wakes": 48000,
+  "cpu_ms": 3141.5,
+  "woken_by": {
+   "timer": 0.4307,
+   "renderer/ThreadPoolForeg": 0.2497,
+   "renderer/WebRTC_W_and_N": 0.1806,
+   "utility/Chrome_ChildIOT": 0.0903,
+   "renderer/Chrome_ChildIOT": 0.0109,
+   "gpu/VizCompositorTh": 0.01,
+   "utility/AudioProcessing": 0.0085,
+   "renderer/chrome": 0.0077
+  },
+  "sch_delay_ms": {
+   "p50": 0.016,
+   "p99": 2.422,
+   "max": 5.145,
+   "share_over_ms": {
+    "1.0": 0.03183,
+    "5.0": 4e-05,
+    "10.0": 0.0
+   }
+  },
+  "interval_ms": {
+   "p1": 9.989,
+   "p50": 10.0,
+   "p99": 10.011,
+   "max": 10.16
+  },
+  "run_ms": {
+   "p50": 0.064,
+   "p99": 0.093,
+   "max": 0.348
+  },
+  "in_saturated_seconds": {
+   "wakes": 5100,
+   "sch_delay_ms": {
+    "p50": 0.108,
+    "p99": 3.415,
+    "max": 5.118
+   },
+   "interval_ms": {
+    "p50": 10.0,
+    "p99": 10.022,
+    "max": 10.059
+   }
+  }
+ },
+ "cycles": {
+  "n": 47997,
+  "period_ms": 10.0004,
+  "work_ms": {
+   "mean": 2.365,
+   "p50": 1.2,
+   "p99": 12.356,
+   "max": 15.032
+  },
+  "ref_share_of_work": 0.0277,
+  "last_segment_end_from_start_ms": {
+   "p50": 9.995,
+   "p99": 12.371
+  },
+  "work_over_period_share": 0.0,
+  "work_over_mean_period_share": 0.04969,
+  "in_saturated_seconds": {
+   "cycles": 5099,
+   "work_over_period": 0
+  }
+ }
+}

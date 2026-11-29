@@ -1,0 +1,80 @@
+{
+ "dir": "meas-background-upgrade-r7-full",
+ "phase": "upgrade-install",
+ "meas_cpu": 3,
+ "tree_cpu_s": 25.413,
+ "tree_cpu_off_measured_cpu_ms": 0.885,
+ "job_span_s": 25.604,
+ "cpu_over_span": 0.9925,
+ "threads_with_cpu": 918,
+ "processes_with_cpu": 916,
+ "top_threads": [
+  {
+   "tid": 27862,
+   "comm": "unattended-upgr",
+   "share": 0.0871
+  },
+  {
+   "tid": 28673,
+   "comm": "localedef",
+   "share": 0.0428
+  },
+  {
+   "tid": 28641,
+   "comm": "localedef",
+   "share": 0.0428
+  },
+  {
+   "tid": 28669,
+   "comm": "localedef",
+   "share": 0.0427
+  },
+  {
+   "tid": 28643,
+   "comm": "localedef",
+   "share": 0.0426
+  }
+ ],
+ "cpu_by_exec_top": {
+  "localedef": 0.7653,
+  "unattended-upgrade": 0.0871,
+  "dpkg": 0.0275,
+  "apt-check": 0.0229,
+  "mandb": 0.0204,
+  "grep": 0.0138
+ },
+ "concurrency": {
+  "span_s": 25.604,
+  "share_of_span": {
+   "0": 0.0058,
+   "1": 0.9622,
+   "2": 0.0307,
+   "3": 0.0011,
+   "4": 0.0001,
+   "5": 0.0
+  },
+  "share_of_busy_with_2plus": 0.0321,
+  "share_of_busy_with_3plus": 0.0012,
+  "mean_runnable_when_busy": 1.034,
+  "max_runnable": 5
+ },
+ "cpu_share_while_another_tree_thread_waits": 0.032,
+ "per_thread_runs": {
+  "n": 14656,
+  "cpu_s": 25.413,
+  "mean_ms": 1.734,
+  "p50_ms": 0.007,
+  "max_ms": 1384.096,
+  "share_cpu_past_slice": 0.8858,
+  "share_cpu_in_runs_ge_slice": 0.9185
+ },
+ "tree_level_runs": {
+  "n": 1925,
+  "cpu_s": 25.413,
+  "mean_ms": 13.2015,
+  "p50_ms": 0.044,
+  "max_ms": 19734.543,
+  "share_cpu_past_slice": 0.9649,
+  "share_cpu_in_runs_ge_slice": 0.9807
+ }
+}

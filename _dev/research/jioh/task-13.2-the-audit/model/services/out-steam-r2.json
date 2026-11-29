@@ -1,0 +1,81 @@
+{
+ "dir": "meas-background-steamcmd-r2-full",
+ "phase": "steam-fresh-shaped",
+ "meas_cpu": 3,
+ "program_pids": [
+  4958
+ ],
+ "rows": 9172046,
+ "threads_with_cpu": 84,
+ "cpu_s": 728.471,
+ "span_s": 772.269,
+ "cpu_over_span": 0.9433,
+ "top_thread_shares": [
+  0.3575,
+  0.3567,
+  0.1049,
+  0.0649,
+  0.0378,
+  0.0213
+ ],
+ "concurrency": {
+  "share_of_span": {
+   "0": 0.0455,
+   "1": 0.0598,
+   "2": 0.5971,
+   "3": 0.151,
+   "4": 0.04,
+   "5": 0.0314,
+   "6": 0.0349,
+   "7": 0.0241,
+   "8": 0.009,
+   "9": 0.0038,
+   "10": 0.0018,
+   "11": 0.0008,
+   "12": 0.0003,
+   "13": 0.0001,
+   "14": 0.0001,
+   "15": 0.0,
+   "16": 0.0,
+   "17": 0.0,
+   "18": 0.0,
+   "19": 0.0,
+   "20": 0.0,
+   "21": 0.0,
+   "22": 0.0,
+   "23": 0.0,
+   "24": 0.0,
+   "25": 0.0,
+   "26": 0.0,
+   "27": 0.0,
+   "28": 0.0,
+   "29": 0.0,
+   "30": 0.0,
+   "31": 0.0,
+   "32": 0.0
+  },
+  "share_of_busy_with_2plus": 0.9373,
+  "share_of_busy_with_3plus": 0.3117,
+  "mean_runnable_when_busy": 2.666,
+  "max_runnable": 32
+ },
+ "cpu_share_while_another_thread_waits_at_segment_start": 0.9412,
+ "per_thread_runs": {
+  "n": 4942425,
+  "cpu_s": 728.471,
+  "mean_ms": 0.1474,
+  "p50_ms": 0.02,
+  "max_ms": 38370.539,
+  "share_cpu_past_slice": 0.7289,
+  "share_cpu_in_runs_ge_slice": 0.7502
+ },
+ "program_level_runs": {
+  "n": 152211,
+  "cpu_s": 728.471,
+  "mean_ms": 4.7859,
+  "p50_ms": 0.025,
+  "max_ms": 443453.169,
+  "share_cpu_past_slice": 0.9801,
+  "share_cpu_in_runs_ge_slice": 0.9913
+ }
+}

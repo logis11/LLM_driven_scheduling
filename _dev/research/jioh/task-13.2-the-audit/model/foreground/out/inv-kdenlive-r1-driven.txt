@@ -1,0 +1,22 @@
+kdenlive r1 driven: span 605.0 s, tree CPU 217.69 s (0.3598 of one CPU), 144899 segments, 134994 wakes; rows with a switch-out state 0.000
+-- per process
+  pid   8873 role main       cpu  217.692 s  1.000  kdenlive | kdenlive /tmp/project.kdenlive
+-- per thread (top 25 by CPU)
+  tid   8873 pid   8873 main      kdenlive           main cpu  209.547 s  0.963 wakes  86368  woken by: QXcbEventQueue[thr:main#8873] 44091, swapper[main:out#] 42176, Qt bearer threa[thr:main#8873] 55, khugepaged[main:out#] 14
+  tid   9067 pid   8873 main      kdenlive           thr  cpu    7.214 s  0.033 wakes    234  woken by: kdenlive[thr:main#8873] 234
+  tid   8893 pid   8873 main      QXcbEventQueue     thr  cpu    0.642 s  0.003 wakes  45095  woken by: Xvfb[main:main#3090] 45080, kdenlive[main:main#8873] 15
+  tid   8932 pid   8873 main      FrameRenderer      thr  cpu    0.213 s  0.001 wakes    362  woken by: kdenlive[thr:main#8873] 234, kdenlive[main:main#8873] 128
+  tid   9066 pid   8873 main      kdenlive           thr  cpu    0.029 s  0.000 wakes   1241  woken by: kdenlive[thr:main#8873] 773, kdenlive[main:main#8873] 465, :9065[thr:main#8873] 1, :9069[thr:main#8873] 1
+  tid   8913 pid   8873 main      Qt bearer threa    thr  cpu    0.021 s  0.000 wakes     60  woken by: swapper[main:out#] 51, kdenlive[main:main#8873] 8, kdenlive[thr:main#8873] 1
+  tid   8908 pid   8873 main      kdenlive           thr  cpu    0.008 s  0.000 wakes    605  woken by: swapper[main:out#] 409, kdenlive[main:main#8873] 188, kdenlive[thr:main#8873] 7, QXcbEventQueue[thr:main#8873] 1
+  tid   9072 pid   8873 main      Thread (pooled)    thr  cpu    0.008 s  0.000 wakes    629  woken by: kdenlive[main:main#8873] 629
+  tid   8951 pid   8873 main      kdenlive           thr  cpu    0.005 s  0.000 wakes      2  woken by: kdenlive[main:main#8873] 2
+  tid   9071 pid   8873 main      kdenlive           thr  cpu    0.002 s  0.000 wakes    389  woken by: kdenlive[thr:main#8873] 389
+  tid   9065 pid   8873 main      SDLHotplugALSA     thr  cpu    0.002 s  0.000 wakes      2  woken by: kdenlive[main:main#8873] 2
+  tid   8895 pid   8873 main      kdenliv:disk$0     thr  cpu    0.000 s  0.000 wakes      1  woken by: kdenlive[main:main#8873] 1
+  tid   8950 pid   8873 main      kdenlive           thr  cpu    0.000 s  0.000 wakes      2  woken by: kdenlive[main:main#8873] 1, :8961[thr:main#8873] 1
+  tid   9064 pid   8873 main      PulseMainloop      thr  cpu    0.000 s  0.000 wakes      2  woken by: kdenlive[main:main#8873] 2
+  tid   8961 pid   8873 main      kdenlive           thr  cpu    0.000 s  0.000 wakes      2  woken by: kdenlive[main:main#8873] 2
+-- threads the X server wakes
+  tid 8893 pid 8873 main QXcbEventQueue thr: 45080
+  tid 8873 pid 8873 main kdenlive main: 1

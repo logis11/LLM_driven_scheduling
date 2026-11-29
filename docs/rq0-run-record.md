@@ -2,7 +2,7 @@
 
 > Status: record · Created 2026-11-18 · Updated 2026-11-29
 
-The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening and the route change after it, the gate asked a third time.
+The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening, the route change after it, the gate asked a third time, and where the audit placed the cause.
 
 ## The outcome
 
@@ -411,3 +411,15 @@ The ground is the finding as measured; the audit (sub-task 13.2) is still to com
 - The correction makes a task split out of a merged one visible as the measured process would be on a real machine (Phase 13 spec, decision 9): it rests on the measurement of the real programs, not on any score.
 - No score on the corrected model is read before the third RQ0 gate spec's first pin (the phase's invariant; decision 6).
 - The tuning procedure is the committed one; a change to it is made only on evidence that reads no judging-file score, as a recorded deviation (decision 5).
+
+### 2026-11-29 — where the audit placed the cause (sub-task 13.2)
+
+The audit the route change names as to come (`_dev/docs/spec/jioh/task-13.2-the-audit.md`; its record `_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`), run on the merged model as the second gate ran it; no score on a corrected model read.
+
+**The cause is in the dataset, and in rule B1's grounds read against the current scored terms; nothing lies outside both, so the phase is not re-scoped** (Phase 13 spec, decision 1).
+- **The merge** (the 9.5 interactive-typing slice's decision D14) is a defect for 16 of the library's entries, measured on the campaigns' released per-thread records. Of the finding's three applications: VS Code's renderer, the input-serving thread, does about 20 ms of the 84–93 ms charged per keystroke and does not wait for the language server's work; Kdenlive's GUI does not wait for `kdenlive_render`'s; GIMP is faithful for its one thread, which does the filter and serves the pointer events, and a defect in the `script-fu` plug-in's rows, queued behind the filter. Beyond them, the call (`video-call`): its merged periodic job carries the renderer's thread pool, and it misses 5.67 % of its jobs alone on `c1-meeting` and 5.72 % on the judging file `c7-meeting` under `oracle`.
+- **The per-input window rule** (the same slice's decision D13) carries two defects beside the merge: each keystroke's run is drawn independently of the replayed gap after it, so a run exceeds its gap for 29.8 % of VS Code's keystrokes, where measured it cannot; and a window's several bursts of the input-serving thread compile to one run.
+- **Rule B1's grounds**: the scored wait is no longer `ready_wait` with cause `wake`, and a burst's tail is on the scored path wherever a wake queues behind it — both fail on `input_latency` and `app_latency` whatever the dataset; the editor blocking after its burst holds for the real input-serving threads and fails for the merged tasks; GIMP's filter, Thunderbird's send and Chrome's page load run long without a voluntary block on the real programs, rule B1's own case. Handed to sub-task 13.4.
+- **The calibrated table's pair review** read the batch class as the background job's, which the merged foregrounds' batch-class share contradicts; the tuning procedure's structure does not rely on the merge.
+
+Every judging file rests on a merge defect, a window-rule defect or an unsettled verdict — `game-task-chain`, beneath `c2-p2a`, `c2-p2b` and `c7-gaming`, is valued from the literature and has no record to audit. The trace diagnostics on the 129 core files and the 160 tuning files trace every foreground's latency behind its own work and its CPU in the batch class to these causes; the tuning set's 240 runs, re-run with their traces kept, each reproduced the trace the tuning run recorded (`harness/CHANGELOG.md`, 2026-11-29).

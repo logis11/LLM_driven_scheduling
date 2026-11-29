@@ -1,0 +1,71 @@
+{
+ "app": "code",
+ "repeat": "3",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-25/x-foreground/36076988843/meas-interactive-code-r3-full",
+ "serving_tid": 3728,
+ "delivering_tid": 3661,
+ "inputs": 1499,
+ "inputs_without_x_seed": 0,
+ "inputs_without_service_in_chain": 339,
+ "chain_share_of_window_cpu": 0.2318,
+ "chain_cpu_by_group_share_of_window": {
+  "SERVING": 0.0854,
+  "gpu": 0.0834,
+  "renderer:same-process": 0.0331,
+  "utility<node.mojom>#3790": 0.0135,
+  "main<tsserver>#3863": 0.0091,
+  "main": 0.0068,
+  "main<tsserver>#3862": 0.0004,
+  "utility<node.mojom>#3792": 0.0,
+  "utility<node.mojom>#3758": 0.0,
+  "utility<node.mojom>#3791": 0.0,
+  "utility<network.mojom>#3702": 0.0,
+  "main<jsonServerMain>#3914": 0.0,
+  "main<typingsInstaller>#3880": 0.0
+ },
+ "window_cpu_by_group_share": {
+  "gpu": 0.2591,
+  "SERVING": 0.2143,
+  "main<tsserver>#3863": 0.2128,
+  "utility<node.mojom>#3790": 0.1508,
+  "renderer:same-process": 0.1422,
+  "main": 0.0122,
+  "main<tsserver>#3862": 0.006,
+  "utility<node.mojom>#3792": 0.001,
+  "utility<node.mojom>#3791": 0.0005,
+  "utility<node.mojom>#3758": 0.0004,
+  "utility<network.mojom>#3702": 0.0004,
+  "main<jsonServerMain>#3914": 0.0001,
+  "main<typingsInstaller>#3880": 0.0,
+  "main<copilot>#3781": 0.0
+ },
+ "service_latency_ms": {
+  "p50": 3.226,
+  "p90": 3.537,
+  "p99": 7.341
+ },
+ "serving_cpu_from_input_to_next_service_ms": {
+  "p50": 20.398,
+  "p90": 39.261,
+  "p99": 102.597
+ },
+ "busy_at_input_and_served_inside": {
+  "gpu": [
+   125,
+   78
+  ],
+  "main<tsserver>#3863": [
+   92,
+   71
+  ],
+  "utility<node.mojom>#3790": [
+   73,
+   26
+  ],
+  "renderer:same-process": [
+   46,
+   7
+  ]
+ }
+}

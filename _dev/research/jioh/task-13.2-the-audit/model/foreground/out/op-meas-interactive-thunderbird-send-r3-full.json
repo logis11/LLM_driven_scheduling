@@ -1,0 +1,870 @@
+{
+ "app": "thunderbird-send",
+ "repeat": "3",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-27/x-foreground/36281381848/meas-interactive-thunderbird-send-r3-full",
+ "main_pid": 7181,
+ "windows": 25,
+ "duration_ms_p50": 2884.966,
+ "cpu_share_inside_windows": {
+  "MAIN": 0.8723,
+  "main-process:Renderer": 0.0248,
+  "main-process:Socket Thread": 0.0202,
+  "main-process:WRRende~ckend#0": 0.0125,
+  "main-process:BgIOThr~Pool #5": 0.0108,
+  "main-process:Compositor": 0.0106,
+  "main-process:WRScene~ilder#0": 0.0104,
+  "main-process:TaskCon~ller #0": 0.0078,
+  "main-process:WRRende~ckend#1": 0.0065,
+  "main-process:Softwar~cThread": 0.0032,
+  "main-process:WRScene~ilder#1": 0.003,
+  "main-process:glean.dispatche": 0.0027,
+  "main-process:StreamT~ns #136": 0.0016,
+  "main-process:TaskCon~ller #1": 0.0014,
+  "main-process:SwComposite": 0.0012,
+  "main-process:StreamT~ns #131": 0.0011,
+  "main-process:StreamT~ns #125": 0.0011,
+  "main-process:StreamT~ns #132": 0.0008,
+  "main-process:StreamT~ns #137": 0.0008,
+  "main-process:WrGlyph~terizer": 0.0008,
+  "main-process:StreamT~ns #121": 0.0008,
+  "main-process:StreamT~ns #140": 0.0007,
+  "main-process:TaskCon~ller #2": 0.0007,
+  "main-process:Timer": 0.0006,
+  "main-process:StreamT~ns #117": 0.0004,
+  "main-process:StreamT~ns #141": 0.0004,
+  "main-process:StreamT~ns #126": 0.0004,
+  "main-process:StreamT~ns #120": 0.0004,
+  "main-process:StreamT~ns #142": 0.0004,
+  "main-process:StreamT~ns #127": 0.0004,
+  "main-process:StreamT~ns #114": 0.0003,
+  "main-process:sqldb:g~lite #2": 0.0002,
+  "other-process:WebExtensions": 0.0002,
+  "other-process:StreamTrans #37": 0.0002,
+  "main-process:IPDL Background": 0.0001,
+  "other-process:IPC I/O Child": 0.0001,
+  "main-process:StreamT~ns #116": 0.0,
+  "other-process:JS Watchdog": 0.0,
+  "main-process:WRScene~derLP#1": 0.0,
+  "main-process:JS Watchdog": 0.0,
+  "main-process:gmain": 0.0,
+  "other-process:Timer": 0.0,
+  "other-process:RDD Process": 0.0,
+  "main-process:Indexed~ IO #43": 0.0,
+  "main-process:Indexed~ IO #47": 0.0,
+  "main-process:Indexed~ IO #45": 0.0,
+  "main-process:dconf worker": 0.0,
+  "main-process:TaskCon~ller #3": 0.0,
+  "main-process:StreamT~ns #128": 0.0,
+  "main-process:IPC I/O Parent": 0.0,
+  "main-process:Indexed~ IO #44": 0.0,
+  "main-process:Indexed~ IO #46": 0.0,
+  "main-process:FSBroker7394": 0.0,
+  "other-process:TaskCon~ller #0": 0.0
+ },
+ "largest_run_thread": {
+  "MAIN": 25
+ },
+ "largest_run_ms_p50": 1112.527,
+ "largest_run_offset_ms_p50": 113.033,
+ "main_blocks_inside_windows_woken_by": {
+  "main-process:Socket Thread": {
+   "n": 27162,
+   "gap_ms_p50": 0.031,
+   "gap_ms_max": 22.864
+  },
+  "main-process:Compositor": {
+   "n": 2224,
+   "gap_ms_p50": 0.823,
+   "gap_ms_max": 16.238
+  },
+  "main-process:Softwar~cThread": {
+   "n": 1540,
+   "gap_ms_p50": 0.059,
+   "gap_ms_max": 15.274
+  },
+  "other-process:Xvfb": {
+   "n": 1170,
+   "gap_ms_p50": 0.035,
+   "gap_ms_max": 15.775
+  },
+  "main-process:Timer": {
+   "n": 712,
+   "gap_ms_p50": 0.028,
+   "gap_ms_max": 18.307
+  },
+  "main-process:StreamT~ns #125": {
+   "n": 412,
+   "gap_ms_p50": 0.011,
+   "gap_ms_max": 2.602
+  },
+  "main-process:StreamT~ns #131": {
+   "n": 253,
+   "gap_ms_p50": 0.38,
+   "gap_ms_max": 2.287
+  },
+  "main-process:TaskCon~ller #0": {
+   "n": 247,
+   "gap_ms_p50": 0.035,
+   "gap_ms_max": 2.651
+  },
+  "main-process:StreamT~ns #136": {
+   "n": 239,
+   "gap_ms_p50": 0.416,
+   "gap_ms_max": 2.116
+  },
+  "main-process:StreamT~ns #121": {
+   "n": 163,
+   "gap_ms_p50": 0.389,
+   "gap_ms_max": 2.249
+  },
+  "main-process:StreamT~ns #132": {
+   "n": 160,
+   "gap_ms_p50": 0.385,
+   "gap_ms_max": 2.453
+  },
+  "main-process:StreamT~ns #137": {
+   "n": 143,
+   "gap_ms_p50": 0.408,
+   "gap_ms_max": 2.14
+  },
+  "main-process:StreamT~ns #140": {
+   "n": 116,
+   "gap_ms_p50": 0.427,
+   "gap_ms_max": 2.277
+  },
+  "main-process:BgIOThr~Pool #5": {
+   "n": 81,
+   "gap_ms_p50": 1.165,
+   "gap_ms_max": 8.909
+  },
+  "main-process:StreamT~ns #117": {
+   "n": 76,
+   "gap_ms_p50": 0.407,
+   "gap_ms_max": 2.487
+  },
+  "main-process:StreamT~ns #120": {
+   "n": 73,
+   "gap_ms_p50": 0.402,
+   "gap_ms_max": 0.728
+  },
+  "main-process:StreamT~ns #127": {
+   "n": 66,
+   "gap_ms_p50": 0.414,
+   "gap_ms_max": 2.244
+  },
+  "main-process:StreamT~ns #141": {
+   "n": 64,
+   "gap_ms_p50": 0.425,
+   "gap_ms_max": 1.87
+  },
+  "outside:swapper": {
+   "n": 61,
+   "gap_ms_p50": 0.932,
+   "gap_ms_max": 5.233
+  },
+  "main-process:TaskCon~ller #1": {
+   "n": 59,
+   "gap_ms_p50": 0.027,
+   "gap_ms_max": 0.515
+  },
+  "main-process:StreamT~ns #114": {
+   "n": 55,
+   "gap_ms_p50": 0.424,
+   "gap_ms_max": 0.783
+  },
+  "main-process:StreamT~ns #142": {
+   "n": 47,
+   "gap_ms_p50": 0.436,
+   "gap_ms_max": 2.189
+  },
+  "main-process:StreamT~ns #126": {
+   "n": 46,
+   "gap_ms_p50": 0.438,
+   "gap_ms_max": 0.703
+  },
+  "main-process:TaskCon~ller #2": {
+   "n": 18,
+   "gap_ms_p50": 0.02,
+   "gap_ms_max": 0.072
+  },
+  "main-process:sqldb:g~lite #2": {
+   "n": 13,
+   "gap_ms_p50": 0.021,
+   "gap_ms_max": 1.76
+  },
+  "main-process:TaskCon~ller #3": {
+   "n": 9,
+   "gap_ms_p50": 0.026,
+   "gap_ms_max": 0.049
+  },
+  "main-process:StreamT~ns #116": {
+   "n": 3,
+   "gap_ms_p50": 0.504,
+   "gap_ms_max": 0.574
+  },
+  "main-process:Renderer": {
+   "n": 3,
+   "gap_ms_p50": 0.014,
+   "gap_ms_max": 0.43
+  },
+  "main-process:StreamT~ns #128": {
+   "n": 1,
+   "gap_ms_p50": 0.144,
+   "gap_ms_max": 0.144
+  },
+  "outside:python3": {
+   "n": 1,
+   "gap_ms_p50": 1.756,
+   "gap_ms_max": 1.756
+  },
+  "main-process:WRRende~ckend#0": {
+   "n": 1,
+   "gap_ms_p50": 0.348,
+   "gap_ms_max": 0.348
+  }
+ },
+ "other_groups_inside_windows": {
+  "main-process:Renderer": {
+   "wakes": 8861,
+   "cpu_ms": 1391.1,
+   "sched_delay_ms_p50": 0.014,
+   "sched_delay_ms_p99": 1.953,
+   "woken_while_main_in_a_run": 2792,
+   "woken_inside_the_largest_run": 97
+  },
+  "main-process:Socket Thread": {
+   "wakes": 54137,
+   "cpu_ms": 1130.5,
+   "sched_delay_ms_p50": 0.004,
+   "sched_delay_ms_p99": 1.096,
+   "woken_while_main_in_a_run": 53505,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:WRRende~ckend#0": {
+   "wakes": 2064,
+   "cpu_ms": 699.9,
+   "sched_delay_ms_p50": 0.019,
+   "sched_delay_ms_p99": 2.026,
+   "woken_while_main_in_a_run": 695,
+   "woken_inside_the_largest_run": 12
+  },
+  "main-process:BgIOThr~Pool #5": {
+   "wakes": 239,
+   "cpu_ms": 605.3,
+   "sched_delay_ms_p50": 0.095,
+   "sched_delay_ms_p99": 2.748,
+   "woken_while_main_in_a_run": 226,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Compositor": {
+   "wakes": 42482,
+   "cpu_ms": 593.6,
+   "sched_delay_ms_p50": 0.005,
+   "sched_delay_ms_p99": 0.956,
+   "woken_while_main_in_a_run": 22950,
+   "woken_inside_the_largest_run": 3479
+  },
+  "main-process:WRScene~ilder#0": {
+   "wakes": 1811,
+   "cpu_ms": 585.1,
+   "sched_delay_ms_p50": 0.034,
+   "sched_delay_ms_p99": 1.126,
+   "woken_while_main_in_a_run": 1155,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:TaskCon~ller #0": {
+   "wakes": 2655,
+   "cpu_ms": 438.1,
+   "sched_delay_ms_p50": 0.004,
+   "sched_delay_ms_p99": 2.689,
+   "woken_while_main_in_a_run": 2649,
+   "woken_inside_the_largest_run": 291
+  },
+  "main-process:WRRende~ckend#1": {
+   "wakes": 2005,
+   "cpu_ms": 366.1,
+   "sched_delay_ms_p50": 0.016,
+   "sched_delay_ms_p99": 2.224,
+   "woken_while_main_in_a_run": 381,
+   "woken_inside_the_largest_run": 8
+  },
+  "main-process:Softwar~cThread": {
+   "wakes": 4358,
+   "cpu_ms": 180.6,
+   "sched_delay_ms_p50": 0.01,
+   "sched_delay_ms_p99": 2.398,
+   "woken_while_main_in_a_run": 2927,
+   "woken_inside_the_largest_run": 1667
+  },
+  "main-process:WRScene~ilder#1": {
+   "wakes": 1724,
+   "cpu_ms": 167.5,
+   "sched_delay_ms_p50": 0.015,
+   "sched_delay_ms_p99": 1.35,
+   "woken_while_main_in_a_run": 623,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:glean.dispatche": {
+   "wakes": 2081,
+   "cpu_ms": 149.2,
+   "sched_delay_ms_p50": 0.357,
+   "sched_delay_ms_p99": 1.901,
+   "woken_while_main_in_a_run": 901,
+   "woken_inside_the_largest_run": 56
+  },
+  "main-process:StreamT~ns #136": {
+   "wakes": 835,
+   "cpu_ms": 87.1,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 1.486,
+   "woken_while_main_in_a_run": 832,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:TaskCon~ller #1": {
+   "wakes": 308,
+   "cpu_ms": 78.7,
+   "sched_delay_ms_p50": 0.006,
+   "sched_delay_ms_p99": 3.756,
+   "woken_while_main_in_a_run": 307,
+   "woken_inside_the_largest_run": 61
+  },
+  "main-process:SwComposite": {
+   "wakes": 5313,
+   "cpu_ms": 68.2,
+   "sched_delay_ms_p50": 0.023,
+   "sched_delay_ms_p99": 0.184,
+   "woken_while_main_in_a_run": 1578,
+   "woken_inside_the_largest_run": 74
+  },
+  "main-process:StreamT~ns #131": {
+   "wakes": 388,
+   "cpu_ms": 63.3,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.038,
+   "woken_while_main_in_a_run": 387,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #125": {
+   "wakes": 413,
+   "cpu_ms": 63.0,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.296,
+   "woken_while_main_in_a_run": 410,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #132": {
+   "wakes": 479,
+   "cpu_ms": 45.4,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 1.842,
+   "woken_while_main_in_a_run": 478,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #137": {
+   "wakes": 304,
+   "cpu_ms": 44.8,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.2,
+   "woken_while_main_in_a_run": 303,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:WrGlyph~terizer": {
+   "wakes": 326,
+   "cpu_ms": 44.1,
+   "sched_delay_ms_p50": 0.011,
+   "sched_delay_ms_p99": 1.695,
+   "woken_while_main_in_a_run": 188,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #121": {
+   "wakes": 314,
+   "cpu_ms": 43.7,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.465,
+   "woken_while_main_in_a_run": 314,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #140": {
+   "wakes": 271,
+   "cpu_ms": 41.9,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.474,
+   "woken_while_main_in_a_run": 270,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:TaskCon~ller #2": {
+   "wakes": 103,
+   "cpu_ms": 38.7,
+   "sched_delay_ms_p50": 0.007,
+   "sched_delay_ms_p99": 2.471,
+   "woken_while_main_in_a_run": 102,
+   "woken_inside_the_largest_run": 22
+  },
+  "main-process:Timer": {
+   "wakes": 2074,
+   "cpu_ms": 31.6,
+   "sched_delay_ms_p50": 0.013,
+   "sched_delay_ms_p99": 2.748,
+   "woken_while_main_in_a_run": 1572,
+   "woken_inside_the_largest_run": 138
+  },
+  "main-process:StreamT~ns #117": {
+   "wakes": 118,
+   "cpu_ms": 22.4,
+   "sched_delay_ms_p50": 0.007,
+   "sched_delay_ms_p99": 1.885,
+   "woken_while_main_in_a_run": 118,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #141": {
+   "wakes": 193,
+   "cpu_ms": 22.4,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 1.949,
+   "woken_while_main_in_a_run": 193,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #126": {
+   "wakes": 111,
+   "cpu_ms": 21.8,
+   "sched_delay_ms_p50": 0.008,
+   "sched_delay_ms_p99": 2.529,
+   "woken_while_main_in_a_run": 111,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #120": {
+   "wakes": 161,
+   "cpu_ms": 21.2,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.008,
+   "woken_while_main_in_a_run": 160,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #142": {
+   "wakes": 155,
+   "cpu_ms": 20.9,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.51,
+   "woken_while_main_in_a_run": 154,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #127": {
+   "wakes": 185,
+   "cpu_ms": 20.9,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 1.958,
+   "woken_while_main_in_a_run": 184,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #114": {
+   "wakes": 52,
+   "cpu_ms": 19.4,
+   "sched_delay_ms_p50": 0.106,
+   "sched_delay_ms_p99": 2.099,
+   "woken_while_main_in_a_run": 52,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:sqldb:g~lite #2": {
+   "wakes": 131,
+   "cpu_ms": 11.3,
+   "sched_delay_ms_p50": 0.021,
+   "sched_delay_ms_p99": 2.53,
+   "woken_while_main_in_a_run": 84,
+   "woken_inside_the_largest_run": 0
+  },
+  "other-process:WebExtensions": {
+   "wakes": 90,
+   "cpu_ms": 11.0,
+   "sched_delay_ms_p50": 0.012,
+   "sched_delay_ms_p99": 1.567,
+   "woken_while_main_in_a_run": 61,
+   "woken_inside_the_largest_run": 1
+  },
+  "other-process:StreamTrans #37": {
+   "wakes": 1,
+   "cpu_ms": 10.2,
+   "sched_delay_ms_p50": 0.031,
+   "sched_delay_ms_p99": 0.031,
+   "woken_while_main_in_a_run": 1,
+   "woken_inside_the_largest_run": 1
+  },
+  "main-process:IPDL Background": {
+   "wakes": 639,
+   "cpu_ms": 6.4,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.499,
+   "woken_while_main_in_a_run": 607,
+   "woken_inside_the_largest_run": 69
+  },
+  "other-process:IPC I/O Child": {
+   "wakes": 87,
+   "cpu_ms": 4.2,
+   "sched_delay_ms_p50": 0.008,
+   "sched_delay_ms_p99": 2.772,
+   "woken_while_main_in_a_run": 81,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #116": {
+   "wakes": 43,
+   "cpu_ms": 2.3,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 1.86,
+   "woken_while_main_in_a_run": 43,
+   "woken_inside_the_largest_run": 0
+  },
+  "other-process:JS Watchdog": {
+   "wakes": 81,
+   "cpu_ms": 1.1,
+   "sched_delay_ms_p50": 0.023,
+   "sched_delay_ms_p99": 2.654,
+   "woken_while_main_in_a_run": 67,
+   "woken_inside_the_largest_run": 25
+  },
+  "main-process:WRScene~derLP#1": {
+   "wakes": 25,
+   "cpu_ms": 1.1,
+   "sched_delay_ms_p50": 0.026,
+   "sched_delay_ms_p99": 0.297,
+   "woken_while_main_in_a_run": 21,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:JS Watchdog": {
+   "wakes": 75,
+   "cpu_ms": 1.1,
+   "sched_delay_ms_p50": 0.02,
+   "sched_delay_ms_p99": 2.336,
+   "woken_while_main_in_a_run": 57,
+   "woken_inside_the_largest_run": 26
+  },
+  "main-process:gmain": {
+   "wakes": 40,
+   "cpu_ms": 1.0,
+   "sched_delay_ms_p50": 0.017,
+   "sched_delay_ms_p99": 1.637,
+   "woken_while_main_in_a_run": 26,
+   "woken_inside_the_largest_run": 10
+  },
+  "other-process:Timer": {
+   "wakes": 64,
+   "cpu_ms": 1.0,
+   "sched_delay_ms_p50": 0.08,
+   "sched_delay_ms_p99": 1.776,
+   "woken_while_main_in_a_run": 29,
+   "woken_inside_the_largest_run": 1
+  },
+  "other-process:RDD Process": {
+   "wakes": 26,
+   "cpu_ms": 0.9,
+   "sched_delay_ms_p50": 0.012,
+   "sched_delay_ms_p99": 2.249,
+   "woken_while_main_in_a_run": 26,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Indexed~ IO #43": {
+   "wakes": 2,
+   "cpu_ms": 0.7,
+   "sched_delay_ms_p50": 1.185,
+   "sched_delay_ms_p99": 2.324,
+   "woken_while_main_in_a_run": 0,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Indexed~ IO #47": {
+   "wakes": 2,
+   "cpu_ms": 0.7,
+   "sched_delay_ms_p50": 0.022,
+   "sched_delay_ms_p99": 0.026,
+   "woken_while_main_in_a_run": 0,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Indexed~ IO #45": {
+   "wakes": 2,
+   "cpu_ms": 0.7,
+   "sched_delay_ms_p50": 0.009,
+   "sched_delay_ms_p99": 0.01,
+   "woken_while_main_in_a_run": 0,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:dconf worker": {
+   "wakes": 43,
+   "cpu_ms": 0.6,
+   "sched_delay_ms_p50": 0.23,
+   "sched_delay_ms_p99": 1.386,
+   "woken_while_main_in_a_run": 43,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:TaskCon~ller #3": {
+   "wakes": 37,
+   "cpu_ms": 0.5,
+   "sched_delay_ms_p50": 0.009,
+   "sched_delay_ms_p99": 0.51,
+   "woken_while_main_in_a_run": 36,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:StreamT~ns #128": {
+   "wakes": 20,
+   "cpu_ms": 0.4,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.227,
+   "woken_while_main_in_a_run": 20,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:IPC I/O Parent": {
+   "wakes": 11,
+   "cpu_ms": 0.3,
+   "sched_delay_ms_p50": 0.067,
+   "sched_delay_ms_p99": 2.152,
+   "woken_while_main_in_a_run": 5,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Indexed~ IO #44": {
+   "wakes": 1,
+   "cpu_ms": 0.1,
+   "sched_delay_ms_p50": 0.009,
+   "sched_delay_ms_p99": 0.009,
+   "woken_while_main_in_a_run": 0,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:Indexed~ IO #46": {
+   "wakes": 1,
+   "cpu_ms": 0.1,
+   "sched_delay_ms_p50": 0.766,
+   "sched_delay_ms_p99": 0.766,
+   "woken_while_main_in_a_run": 0,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:FSBroker7394": {
+   "wakes": 2,
+   "cpu_ms": 0.1,
+   "sched_delay_ms_p50": 0.006,
+   "sched_delay_ms_p99": 0.006,
+   "woken_while_main_in_a_run": 2,
+   "woken_inside_the_largest_run": 2
+  },
+  "other-process:TaskCon~ller #0": {
+   "wakes": 1,
+   "cpu_ms": 0.0,
+   "sched_delay_ms_p50": 0.036,
+   "sched_delay_ms_p99": 0.036,
+   "woken_while_main_in_a_run": 1,
+   "woken_inside_the_largest_run": 0
+  }
+ },
+ "main_wakes_inside_windows": {
+  "wakes": 35243,
+  "sched_delay_ms_p50": 0.011,
+  "sched_delay_ms_p99": 0.499,
+  "served_while_other_work_went_on_after_strict": {
+   "main-process:glean.dispatche": 20527,
+   "main-process:WRRende~ckend#0": 19073,
+   "main-process:WRRende~ckend#1": 18408,
+   "main-process:WRScene~ilder#0": 15877,
+   "main-process:WRScene~ilder#1": 15392,
+   "main-process:Socket Thread": 12463,
+   "main-process:Softwar~cThread": 1749,
+   "main-process:WrGlyph~terizer": 1729,
+   "main-process:Timer": 495,
+   "main-process:StreamT~ns #125": 285,
+   "main-process:BgIOThr~Pool #5": 131,
+   "main-process:StreamT~ns #131": 122,
+   "main-process:WRScene~derLP#1": 74,
+   "main-process:StreamT~ns #132": 72,
+   "main-process:StreamT~ns #121": 71,
+   "main-process:Renderer": 70,
+   "main-process:StreamT~ns #136": 62,
+   "main-process:StreamT~ns #137": 55,
+   "main-process:StreamT~ns #117": 29,
+   "main-process:StreamT~ns #120": 28,
+   "main-process:StreamT~ns #127": 23,
+   "main-process:StreamT~ns #140": 23,
+   "main-process:TaskCon~ller #0": 19,
+   "main-process:StreamT~ns #141": 17,
+   "main-process:StreamT~ns #114": 14,
+   "main-process:sqldb:g~lite #2": 8,
+   "main-process:StreamT~ns #142": 7,
+   "main-process:TaskCon~ller #1": 2
+  },
+  "woken_while_other_in_a_run": {
+   "main-process:Socket Thread": {
+    "n": 27273,
+    "sched_delay_ms_p50": 0.01,
+    "sched_delay_ms_p99": 0.399
+   },
+   "main-process:glean.dispatche": {
+    "n": 20549,
+    "sched_delay_ms_p50": 0.017,
+    "sched_delay_ms_p99": 0.603
+   },
+   "main-process:WRRende~ckend#0": {
+    "n": 19141,
+    "sched_delay_ms_p50": 0.018,
+    "sched_delay_ms_p99": 0.556
+   },
+   "main-process:WRRende~ckend#1": {
+    "n": 18445,
+    "sched_delay_ms_p50": 0.018,
+    "sched_delay_ms_p99": 0.589
+   },
+   "main-process:WRScene~ilder#0": {
+    "n": 16040,
+    "sched_delay_ms_p50": 0.018,
+    "sched_delay_ms_p99": 0.556
+   },
+   "main-process:WRScene~ilder#1": {
+    "n": 15511,
+    "sched_delay_ms_p50": 0.018,
+    "sched_delay_ms_p99": 0.583
+   },
+   "main-process:Softwar~cThread": {
+    "n": 3094,
+    "sched_delay_ms_p50": 0.018,
+    "sched_delay_ms_p99": 0.592
+   },
+   "main-process:Compositor": {
+    "n": 2436,
+    "sched_delay_ms_p50": 0.015,
+    "sched_delay_ms_p99": 0.575
+   },
+   "main-process:WrGlyph~terizer": {
+    "n": 1804,
+    "sched_delay_ms_p50": 0.021,
+    "sched_delay_ms_p99": 1.431
+   },
+   "main-process:Timer": {
+    "n": 752,
+    "sched_delay_ms_p50": 0.005,
+    "sched_delay_ms_p99": 0.372
+   },
+   "main-process:StreamT~ns #125": {
+    "n": 416,
+    "sched_delay_ms_p50": 0.003,
+    "sched_delay_ms_p99": 0.813
+   },
+   "main-process:StreamT~ns #131": {
+    "n": 255,
+    "sched_delay_ms_p50": 0.338,
+    "sched_delay_ms_p99": 1.31
+   },
+   "main-process:TaskCon~ller #0": {
+    "n": 248,
+    "sched_delay_ms_p50": 0.008,
+    "sched_delay_ms_p99": 0.441
+   },
+   "main-process:StreamT~ns #136": {
+    "n": 241,
+    "sched_delay_ms_p50": 0.399,
+    "sched_delay_ms_p99": 0.864
+   },
+   "main-process:BgIOThr~Pool #5": {
+    "n": 199,
+    "sched_delay_ms_p50": 0.036,
+    "sched_delay_ms_p99": 3.022
+   },
+   "main-process:StreamT~ns #121": {
+    "n": 166,
+    "sched_delay_ms_p50": 0.376,
+    "sched_delay_ms_p99": 0.843
+   },
+   "main-process:StreamT~ns #132": {
+    "n": 162,
+    "sched_delay_ms_p50": 0.374,
+    "sched_delay_ms_p99": 0.704
+   },
+   "main-process:Renderer": {
+    "n": 144,
+    "sched_delay_ms_p50": 0.041,
+    "sched_delay_ms_p99": 1.337
+   },
+   "main-process:StreamT~ns #137": {
+    "n": 144,
+    "sched_delay_ms_p50": 0.388,
+    "sched_delay_ms_p99": 1.451
+   },
+   "main-process:StreamT~ns #140": {
+    "n": 116,
+    "sched_delay_ms_p50": 0.411,
+    "sched_delay_ms_p99": 1.767
+   },
+   "main-process:WRScene~derLP#1": {
+    "n": 80,
+    "sched_delay_ms_p50": 0.008,
+    "sched_delay_ms_p99": 1.702
+   },
+   "main-process:StreamT~ns #117": {
+    "n": 77,
+    "sched_delay_ms_p50": 0.392,
+    "sched_delay_ms_p99": 1.856
+   },
+   "main-process:StreamT~ns #120": {
+    "n": 74,
+    "sched_delay_ms_p50": 0.389,
+    "sched_delay_ms_p99": 0.559
+   },
+   "main-process:StreamT~ns #127": {
+    "n": 67,
+    "sched_delay_ms_p50": 0.395,
+    "sched_delay_ms_p99": 1.174
+   },
+   "main-process:StreamT~ns #141": {
+    "n": 64,
+    "sched_delay_ms_p50": 0.409,
+    "sched_delay_ms_p99": 1.442
+   },
+   "main-process:TaskCon~ller #1": {
+    "n": 59,
+    "sched_delay_ms_p50": 0.007,
+    "sched_delay_ms_p99": 0.21
+   },
+   "main-process:StreamT~ns #114": {
+    "n": 56,
+    "sched_delay_ms_p50": 0.405,
+    "sched_delay_ms_p99": 0.617
+   },
+   "main-process:StreamT~ns #142": {
+    "n": 49,
+    "sched_delay_ms_p50": 0.416,
+    "sched_delay_ms_p99": 1.292
+   },
+   "main-process:StreamT~ns #126": {
+    "n": 46,
+    "sched_delay_ms_p50": 0.423,
+    "sched_delay_ms_p99": 0.646
+   },
+   "main-process:sqldb:g~lite #2": {
+    "n": 23,
+    "sched_delay_ms_p50": 0.014,
+    "sched_delay_ms_p99": 0.313
+   },
+   "main-process:TaskCon~ller #2": {
+    "n": 18,
+    "sched_delay_ms_p50": 0.007,
+    "sched_delay_ms_p99": 0.056
+   },
+   "main-process:dconf worker": {
+    "n": 9,
+    "sched_delay_ms_p50": 0.013,
+    "sched_delay_ms_p99": 0.023
+   },
+   "main-process:TaskCon~ller #3": {
+    "n": 9,
+    "sched_delay_ms_p50": 0.02,
+    "sched_delay_ms_p99": 0.039
+   },
+   "main-process:StreamT~ns #116": {
+    "n": 3,
+    "sched_delay_ms_p50": 0.491,
+    "sched_delay_ms_p99": 0.558
+   },
+   "main-process:SwComposite": {
+    "n": 3,
+    "sched_delay_ms_p50": 0.071,
+    "sched_delay_ms_p99": 0.09
+   },
+   "main-process:StreamT~ns #128": {
+    "n": 1,
+    "sched_delay_ms_p50": 0.127,
+    "sched_delay_ms_p99": 0.127
+   }
+  }
+ },
+ "examples": []
+}

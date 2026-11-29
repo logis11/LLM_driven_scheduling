@@ -1,0 +1,127 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-kdenlive-from10/35337753822/meas-interactive-kdenlive-r1-full",
+ "phase": "driven",
+ "serving_tid": 8873,
+ "sleeps_ended_by": {
+  "main:QXcbEventQueue (same process)": {
+   "n": 44090,
+   "sleep_ms_p10": 0.048,
+   "sleep_ms_p50": 0.213,
+   "sleep_ms_p90": 0.309
+  },
+  "timer": {
+   "n": 42176,
+   "sleep_ms_p10": 1.063,
+   "sleep_ms_p50": 5.068,
+   "sleep_ms_p90": 16.095
+  },
+  "main:Qt bearer threa (same process)": {
+   "n": 55,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.292,
+   "sleep_ms_p90": 220.617
+  },
+  "outside:khugepaged": {
+   "n": 14,
+   "sleep_ms_p10": 0.125,
+   "sleep_ms_p50": 0.322,
+   "sleep_ms_p90": 0.424
+  },
+  "outside:provjobd8593946": {
+   "n": 6,
+   "sleep_ms_p10": 4.241,
+   "sleep_ms_p50": 5.181,
+   "sleep_ms_p90": 11.458
+  },
+  "main:kdenlive (same process)": {
+   "n": 4,
+   "sleep_ms_p10": 1.572,
+   "sleep_ms_p50": 3.403,
+   "sleep_ms_p90": 4.759
+  },
+  "outside:.NET Tiered Com": {
+   "n": 4,
+   "sleep_ms_p10": 16.116,
+   "sleep_ms_p50": 16.386,
+   "sleep_ms_p90": 17.241
+  },
+  "outside:.NET TP Worker": {
+   "n": 4,
+   "sleep_ms_p10": 2.279,
+   "sleep_ms_p50": 10.564,
+   "sleep_ms_p90": 16.071
+  },
+  "main:FrameRenderer (same process)": {
+   "n": 2,
+   "sleep_ms_p10": 0.359,
+   "sleep_ms_p50": 1.59,
+   "sleep_ms_p90": 2.822
+  },
+  "main:Thread (pooled) (same process)": {
+   "n": 2,
+   "sleep_ms_p10": 0.032,
+   "sleep_ms_p50": 0.047,
+   "sleep_ms_p90": 0.062
+  },
+  "main::8950 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.172,
+   "sleep_ms_p50": 0.172,
+   "sleep_ms_p90": 0.172
+  },
+  "main::8951 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 2.165,
+   "sleep_ms_p50": 2.165,
+   "sleep_ms_p90": 2.165
+  },
+  "main::9064 (same process)": {
+   "n": 1,
+   "sleep_ms_p10": 0.02,
+   "sleep_ms_p50": 0.02,
+   "sleep_ms_p90": 0.02
+  },
+  "outside:kworker/3:1H-kb": {
+   "n": 1,
+   "sleep_ms_p10": 15.072,
+   "sleep_ms_p50": 15.072,
+   "sleep_ms_p90": 15.072
+  },
+  "outside:systemd": {
+   "n": 1,
+   "sleep_ms_p10": 6.536,
+   "sleep_ms_p50": 6.536,
+   "sleep_ms_p90": 6.536
+  },
+  "outside:kworker/3:2-eve": {
+   "n": 1,
+   "sleep_ms_p10": 5.102,
+   "sleep_ms_p50": 5.102,
+   "sleep_ms_p90": 5.102
+  },
+  "outside:sh": {
+   "n": 1,
+   "sleep_ms_p10": 5.163,
+   "sleep_ms_p50": 5.163,
+   "sleep_ms_p90": 5.163
+  },
+  "main:main": {
+   "n": 1,
+   "sleep_ms_p10": 0.013,
+   "sleep_ms_p50": 0.013,
+   "sleep_ms_p90": 0.013
+  },
+  "outside:hv_kvp_daemon": {
+   "n": 1,
+   "sleep_ms_p10": 5.1,
+   "sleep_ms_p50": 5.1,
+   "sleep_ms_p90": 5.1
+  },
+  "outside:chronyd": {
+   "n": 1,
+   "sleep_ms_p10": 1.099,
+   "sleep_ms_p50": 1.099,
+   "sleep_ms_p90": 1.099
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "app": "chrome",
+ "repeat": "1",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-20/x-foreground/interactive-chrome-from438/35667380500/meas-interactive-chrome-r1-full",
+ "serving_tid": 3588,
+ "delivering_tid": 3324,
+ "inputs": 152,
+ "inputs_without_x_seed": 0,
+ "inputs_without_service_in_chain": 1,
+ "chain_share_of_window_cpu": 0.276,
+ "chain_cpu_by_group_share_of_window": {
+  "SERVING": 0.1065,
+  "main": 0.0694,
+  "renderer:same-process": 0.0658,
+  "gpu": 0.0343
+ },
+ "window_cpu_by_group_share": {
+  "gpu": 0.2952,
+  "renderer:same-process": 0.2846,
+  "SERVING": 0.2434,
+  "main": 0.1446,
+  "renderer": 0.0159,
+  "utility<network.mojom>#3511": 0.0069,
+  "utility#4081": 0.0047,
+  "utility<storage.mojom>#3535": 0.0046
+ },
+ "service_latency_ms": {
+  "p50": 3.313,
+  "p90": 3.518,
+  "p99": 3.718
+ },
+ "serving_cpu_from_input_to_next_service_ms": {
+  "p50": 1.568,
+  "p90": 2.797,
+  "p99": 32.722
+ },
+ "busy_at_input_and_served_inside": {
+  "renderer:same-process": [
+   1,
+   0
+  ]
+ }
+}

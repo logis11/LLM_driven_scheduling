@@ -1,0 +1,282 @@
+{
+ "run_dir": "meas-playback-mpv-video-r2-full",
+ "app": "mpv-video",
+ "repeat": "2",
+ "phase": "play",
+ "span_s": 300.003,
+ "tree_threads": 9,
+ "cpus_ms": {
+  "3": 36518.7
+ },
+ "cpu_share": 0.12173,
+ "segments": 373277,
+ "wakes": 246812,
+ "resumes_merged": 126465,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.12547,
+   "2": 0.0714,
+   "3": 0.0237,
+   "4": 0.0054
+  },
+  "mean_k_when_any": 1.802,
+  "max_k": 7
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.12173,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 81080,
+  "p50": 0.08,
+  "p99": 3.723,
+  "max": 7.022,
+  "n_ge_10ms": 0,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "vo": 5.115,
+  "mpv": 4.009,
+  "lua/osc": 0.338,
+  "demux": 0.261,
+  "ao": 0.142,
+  "lua/ytdl_hook": 0.035,
+  "lua/console": 0.03,
+  "terminal/input": 0.024
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "vo": [
+   5.115,
+   5.175
+  ],
+  "mpv": [
+   4.009,
+   6.516
+  ],
+  "lua/osc": [
+   0.338,
+   0.351
+  ],
+  "demux": [
+   0.261,
+   0.264
+  ],
+  "ao": [
+   0.142,
+   0.157
+  ],
+  "lua/ytdl_hook": [
+   0.035,
+   0.048
+  ],
+  "lua/console": [
+   0.03,
+   0.033
+  ],
+  "terminal/input": [
+   0.024,
+   0.037
+  ]
+ },
+ "thread_cpu_ms": {
+  "vo": 24999.3,
+  "mpv": 9847.3,
+  "lua/osc": 1028.9,
+  "demux": 418.4,
+  "ao": 219.6,
+  "terminal/input": 4.7,
+  "lua/ytdl_hook": 0.2,
+  "lua/stats": 0.1,
+  "lua/console": 0.1
+ },
+ "wake_graph_top": [
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "vo",
+   "n": 63494,
+   "in_tree": false
+  },
+  {
+   "waker": "vo",
+   "wakee": "mpv",
+   "n": 44151,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "demux",
+   "n": 44130,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/osc",
+   "n": 24248,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "vo",
+   "n": 16393,
+   "in_tree": true
+  },
+  {
+   "waker": "ao",
+   "wakee": "mpv",
+   "n": 15437,
+   "in_tree": true
+  },
+  {
+   "waker": "lua/osc",
+   "wakee": "mpv",
+   "n": 10620,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "vo",
+   "n": 8987,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "ao",
+   "n": 5070,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "lua/osc",
+   "n": 4976,
+   "in_tree": false
+  },
+  {
+   "waker": "mpv",
+   "wakee": "ao",
+   "n": 4198,
+   "in_tree": true
+  },
+  {
+   "waker": "vo",
+   "wakee": "lua/osc",
+   "n": 2015,
+   "in_tree": true
+  },
+  {
+   "waker": "lua/osc",
+   "wakee": "vo",
+   "n": 1523,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "mpv",
+   "n": 563,
+   "in_tree": false
+  },
+  {
+   "waker": "vo",
+   "wakee": "ao",
+   "n": 370,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "terminal/input",
+   "n": 282,
+   "in_tree": false
+  },
+  {
+   "waker": "lua/osc",
+   "wakee": "ao",
+   "n": 117,
+   "in_tree": true
+  },
+  {
+   "waker": "demux",
+   "wakee": "lua/osc",
+   "n": 99,
+   "in_tree": true
+  },
+  {
+   "waker": "ao",
+   "wakee": "lua/osc",
+   "n": 56,
+   "in_tree": true
+  },
+  {
+   "waker": "vo",
+   "wakee": "terminal/input",
+   "n": 14,
+   "in_tree": true
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.121,
+  "p90": 0.126,
+  "max": 0.1347
+ },
+ "ref": {
+  "component": "vo",
+  "wakes": 90409,
+  "cpu_ms": 24999.3,
+  "woken_by": {
+   "ext:Xvfb": 0.7023,
+   "mpv": 0.1813,
+   "timer": 0.0994,
+   "lua/osc": 0.0168,
+   "ext:provjobd2104421": 0.0,
+   "ext:.NET TP Worker": 0.0,
+   "irq": 0.0,
+   "ext:hv_kvp_daemon": 0.0
+  },
+  "sch_delay_ms": {
+   "p50": 0.012,
+   "p99": 1.185,
+   "max": 2.831,
+   "share_over_ms": {
+    "1.0": 0.01845,
+    "5.0": 0.0,
+    "10.0": 0.0
+   }
+  },
+  "interval_ms": {
+   "p1": 0.013,
+   "p50": 0.106,
+   "p99": 32.466,
+   "max": 63.93
+  },
+  "run_ms": {
+   "p50": 0.06,
+   "p99": 2.274,
+   "max": 5.115
+  }
+ },
+ "cycles": {
+  "n": 8996,
+  "period_ms": 33.3455,
+  "work_ms": {
+   "mean": 4.059,
+   "p50": 4.019,
+   "p99": 6.178,
+   "max": 8.23
+  },
+  "ref_share_of_work": 0.6846,
+  "last_segment_end_from_start_ms": {
+   "p50": 33.301,
+   "p99": 35.37
+  },
+  "work_over_period_share": 0.0,
+  "work_over_mean_period_share": 0.0,
+  "in_saturated_seconds": {
+   "cycles": 0,
+   "work_over_period": 0
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-25/x-foreground/36076988843/meas-interactive-code-r1-full",
+ "phase": "driven",
+ "serving_tid": 3905,
+ "sleeps_ended_by": {
+  "renderer:Compositor (same process)": {
+   "n": 25187,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.852,
+   "sleep_ms_p90": 8.145
+  },
+  "timer": {
+   "n": 18253,
+   "sleep_ms_p10": 0.747,
+   "sleep_ms_p50": 10.002,
+   "sleep_ms_p90": 42.972
+  },
+  "renderer:Chrome_ChildIOT (same process)": {
+   "n": 12864,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.222,
+   "sleep_ms_p90": 4.248
+  },
+  "gpu:VizCompositorTh": {
+   "n": 1599,
+   "sleep_ms_p10": 0.378,
+   "sleep_ms_p50": 2.104,
+   "sleep_ms_p90": 4.548
+  },
+  "renderer:DedicatedWorker (same process)": {
+   "n": 1319,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 1.153,
+   "sleep_ms_p90": 4.933
+  },
+  "main<tsserver>#4039:main": {
+   "n": 828,
+   "sleep_ms_p10": 2.427,
+   "sleep_ms_p50": 12.326,
+   "sleep_ms_p90": 19.783
+  },
+  "utility<node.mojom>#4003:main": {
+   "n": 564,
+   "sleep_ms_p10": 0.761,
+   "sleep_ms_p50": 14.262,
+   "sleep_ms_p90": 24.16
+  },
+  "renderer:ThreadPoolForeg (same process)": {
+   "n": 469,
+   "sleep_ms_p10": 0.006,
+   "sleep_ms_p50": 0.076,
+   "sleep_ms_p90": 5.423
+  },
+  "main<tsserver>#4039:V8Worker": {
+   "n": 289,
+   "sleep_ms_p10": 2.209,
+   "sleep_ms_p50": 12.061,
+   "sleep_ms_p90": 29.02
+  },
+  "utility<node.mojom>#4003:V8Worker": {
+   "n": 198,
+   "sleep_ms_p10": 2.146,
+   "sleep_ms_p50": 8.256,
+   "sleep_ms_p90": 31.85
+  },
+  "main:main": {
+   "n": 42,
+   "sleep_ms_p10": 0.193,
+   "sleep_ms_p50": 0.843,
+   "sleep_ms_p90": 38.325
+  },
+  "utility<node.mojom>#4003:code": {
+   "n": 15,
+   "sleep_ms_p10": 3.042,
+   "sleep_ms_p50": 13.646,
+   "sleep_ms_p90": 31.912
+  },
+  "main:libuv-worker": {
+   "n": 12,
+   "sleep_ms_p10": 0.213,
+   "sleep_ms_p50": 0.3,
+   "sleep_ms_p90": 1.77
+  },
+  "main<tsserver>#4038:main": {
+   "n": 9,
+   "sleep_ms_p10": 0.335,
+   "sleep_ms_p50": 0.714,
+   "sleep_ms_p90": 4.416
+  },
+  "gpu:Chrome_ChildIOT": {
+   "n": 6,
+   "sleep_ms_p10": 0.248,
+   "sleep_ms_p50": 7.686,
+   "sleep_ms_p90": 16.619
+  },
+  "main:code": {
+   "n": 5,
+   "sleep_ms_p10": 0.408,
+   "sleep_ms_p50": 0.453,
+   "sleep_ms_p90": 0.923
+  },
+  "utility<node.mojom>#3968:main": {
+   "n": 4,
+   "sleep_ms_p10": 1.359,
+   "sleep_ms_p50": 19.219,
+   "sleep_ms_p90": 97.836
+  },
+  "gpu:main": {
+   "n": 4,
+   "sleep_ms_p10": 1.523,
+   "sleep_ms_p50": 20.083,
+   "sleep_ms_p90": 217.749
+  },
+  "outside:provjobd9596081": {
+   "n": 3,
+   "sleep_ms_p10": 12.869,
+   "sleep_ms_p50": 43.855,
+   "sleep_ms_p90": 95.961
+  },
+  "main:Chrome_IOThread": {
+   "n": 2,
+   "sleep_ms_p10": 0.149,
+   "sleep_ms_p50": 0.228,
+   "sleep_ms_p90": 0.307
+  },
+  "utility<node.mojom>#4003:Chrome_ChildIOT": {
+   "n": 2,
+   "sleep_ms_p10": 0.662,
+   "sleep_ms_p50": 1.787,
+   "sleep_ms_p90": 2.912
+  },
+  "utility<node.mojom>#4003:libuv-worker": {
+   "n": 2,
+   "sleep_ms_p10": 2.427,
+   "sleep_ms_p50": 10.337,
+   "sleep_ms_p90": 18.246
+  },
+  "outside:pidof": {
+   "n": 1,
+   "sleep_ms_p10": 37.947,
+   "sleep_ms_p50": 37.947,
+   "sleep_ms_p90": 37.947
+  },
+  "utility<node.mojom>#3934:main": {
+   "n": 1,
+   "sleep_ms_p10": 0.232,
+   "sleep_ms_p50": 0.232,
+   "sleep_ms_p90": 0.232
+  },
+  "main<tsserver>#4038:V8Worker": {
+   "n": 1,
+   "sleep_ms_p10": 2.392,
+   "sleep_ms_p50": 2.392,
+   "sleep_ms_p90": 2.392
+  },
+  "utility<network.mojom>#3881:Chrome_ChildIOT": {
+   "n": 1,
+   "sleep_ms_p10": 1.69,
+   "sleep_ms_p50": 1.69,
+   "sleep_ms_p90": 1.69
+  }
+ }
+}

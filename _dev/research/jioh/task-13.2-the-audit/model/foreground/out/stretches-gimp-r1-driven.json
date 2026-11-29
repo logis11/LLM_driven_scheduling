@@ -1,0 +1,22 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-gimp-from10/35332161302/meas-interactive-gimp-r1-full",
+ "phase": "driven",
+ "state_rows": 0.0,
+ "basis": "wakeup rows (9.5 D21), no state recorded",
+ "threads": [
+  {
+   "tid": 4121,
+   "pid": 4121,
+   "proc": "main",
+   "comm": "gimp",
+   "main_thread": true,
+   "cpu_s": 1.737,
+   "stretches": 5243,
+   "p50_ms": 0.07,
+   "p99_ms": 2.112,
+   "max_ms": 2.378,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 2.378
+  }
+ ]
+}

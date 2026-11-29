@@ -1,0 +1,131 @@
+{
+ "app": "code",
+ "repeat": "5",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-25/x-foreground/36077685444/meas-interactive-code-r5-full",
+ "serving": {
+  "tid": 3828,
+  "pid": 3828,
+  "comm": "code",
+  "label": "renderer"
+ },
+ "inputs": 885,
+ "idle_rate_ms_per_ms": 0.014619649821093617,
+ "window_cpu_ms": {
+  "total": 93.127,
+  "total_mean": 127.62825988700563,
+  "net_p50": 90.212
+ },
+ "share_of_window_cpu": {
+  "gpu": 0.2401,
+  "main<tsserver>#3964": 0.2184,
+  "SERVING": 0.2086,
+  "renderer:same-process": 0.1683,
+  "utility<node.mojom>#3924": 0.1447,
+  "main": 0.0113,
+  "main<tsserver>#3963": 0.0055,
+  "utility<node.mojom>#3889": 0.0015,
+  "utility<node.mojom>#3856": 0.0006,
+  "utility<node.mojom>#3888": 0.0004,
+  "utility<network.mojom>#3786": 0.0004,
+  "main<jsonServerMain>#4017": 0.0002,
+  "main<typingsInstaller>#3982": 0.0,
+  "main<copilot>#3875": 0.0
+ },
+ "serving_latency_ms": {
+  "p50": 3.219,
+  "p90": 27.588,
+  "p99": 304.124
+ },
+ "serving_own_cpu_to_next_service_ms": {
+  "p50": 21.014,
+  "p90": 50.346,
+  "p99": 169.171,
+  "mean": 29.110476836158192
+ },
+ "window_tree_cpu_ms": {
+  "p50": 93.127,
+  "p90": 234.293,
+  "p99": 814.66
+ },
+ "serving_blocks_inside_window": 0.9164,
+ "dependency": {
+  "main<tsserver>#3964": {
+   "busy_at_input": 137,
+   "served_inside_busy_stretch": 85
+  },
+  "gpu": {
+   "busy_at_input": 119,
+   "served_inside_busy_stretch": 92
+  },
+  "renderer:same-process": {
+   "busy_at_input": 112,
+   "served_inside_busy_stretch": 35
+  },
+  "utility<node.mojom>#3924": {
+   "busy_at_input": 73,
+   "served_inside_busy_stretch": 45
+  },
+  "main": {
+   "busy_at_input": 3,
+   "served_inside_busy_stretch": 0
+  },
+  "utility<node.mojom>#3856": {
+   "busy_at_input": 1,
+   "served_inside_busy_stretch": 0
+  },
+  "main<tsserver>#3963": {
+   "busy_at_input": 1,
+   "served_inside_busy_stretch": 0
+  }
+ },
+ "dependency_every_serving_wake": {
+  "renderer:same-process": {
+   "busy_at_wake": 25630,
+   "scheduled_inside_busy_stretch": 11053
+  },
+  "gpu": {
+   "busy_at_wake": 10554,
+   "scheduled_inside_busy_stretch": 10365
+  },
+  "utility<node.mojom>#3924": {
+   "busy_at_wake": 6465,
+   "scheduled_inside_busy_stretch": 6127
+  },
+  "main<tsserver>#3964": {
+   "busy_at_wake": 3981,
+   "scheduled_inside_busy_stretch": 3790
+  },
+  "main": {
+   "busy_at_wake": 543,
+   "scheduled_inside_busy_stretch": 462
+  },
+  "main<tsserver>#3963": {
+   "busy_at_wake": 221,
+   "scheduled_inside_busy_stretch": 199
+  },
+  "utility<node.mojom>#3856": {
+   "busy_at_wake": 51,
+   "scheduled_inside_busy_stretch": 48
+  },
+  "utility<network.mojom>#3786": {
+   "busy_at_wake": 14,
+   "scheduled_inside_busy_stretch": 13
+  },
+  "utility<node.mojom>#3889": {
+   "busy_at_wake": 7,
+   "scheduled_inside_busy_stretch": 5
+  },
+  "utility<node.mojom>#3888": {
+   "busy_at_wake": 5,
+   "scheduled_inside_busy_stretch": 3
+  }
+ },
+ "serving_stretch_cpu_ms": {
+  "n": 39045,
+  "p50": 0.046,
+  "p99": 10.394,
+  "max": 115.31400000000002
+ },
+ "state_rows": 1.0
+}

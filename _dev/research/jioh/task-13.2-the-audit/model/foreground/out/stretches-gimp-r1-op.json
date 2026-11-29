@@ -1,0 +1,73 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-gimp-from10/35332161302/meas-interactive-gimp-r1-full",
+ "phase": "op",
+ "state_rows": 0.0,
+ "basis": "wakeup rows (9.5 D21), no state recorded",
+ "threads": [
+  {
+   "tid": 4121,
+   "pid": 4121,
+   "proc": "main",
+   "comm": "gimp",
+   "main_thread": true,
+   "cpu_s": 129.796,
+   "stretches": 1296,
+   "p50_ms": 0.051,
+   "p99_ms": 2474.1,
+   "max_ms": 2601.42,
+   "n_ge_100ms": 54,
+   "longest_wall_ms": 2602.237
+  },
+  {
+   "tid": 4147,
+   "pid": 4121,
+   "proc": "main",
+   "comm": "async",
+   "main_thread": false,
+   "cpu_s": 11.679,
+   "stretches": 67,
+   "p50_ms": 233.913,
+   "p99_ms": 268.2,
+   "max_ms": 273.088,
+   "n_ge_100ms": 49,
+   "longest_wall_ms": 339.413
+  },
+  {
+   "tid": 4349,
+   "pid": 4349,
+   "proc": "main",
+   "comm": "script-fu",
+   "main_thread": true,
+   "cpu_s": 0.046,
+   "stretches": 1363,
+   "p50_ms": 0.018,
+   "p99_ms": 0.217,
+   "max_ms": 1.766,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 1.766
+  }
+ ],
+ "op_windows": 49,
+ "op_stretches": [
+  {
+   "comm": "gimp",
+   "main_thread": true,
+   "proc": "main",
+   "n": 233,
+   "p50_ms": 0.109,
+   "p99_ms": 2527.677,
+   "max_ms": 2601.42,
+   "n_ge_100ms": 54
+  },
+  {
+   "comm": "script-fu",
+   "main_thread": true,
+   "proc": "main",
+   "n": 1347,
+   "p50_ms": 0.018,
+   "p99_ms": 0.221,
+   "max_ms": 1.766,
+   "n_ge_100ms": 0
+  }
+ ]
+}

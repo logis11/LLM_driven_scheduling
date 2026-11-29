@@ -1,0 +1,78 @@
+{
+ "dir": "meas-background-tracker-r5-full-37077654870",
+ "phase": "tracker-index",
+ "meas_cpu": 3,
+ "tree_cpu_s": 39.101,
+ "tree_cpu_off_measured_cpu_ms": 0.809,
+ "job_span_s": 59.054,
+ "cpu_over_span": 0.6621,
+ "threads_with_cpu": 67,
+ "processes_with_cpu": 5,
+ "top_threads": [
+  {
+   "tid": 27849,
+   "comm": "single",
+   "share": 0.5591
+  },
+  {
+   "tid": 27784,
+   "comm": "single",
+   "share": 0.1392
+  },
+  {
+   "tid": 27820,
+   "comm": "single",
+   "share": 0.1247
+  },
+  {
+   "tid": 27847,
+   "comm": "single",
+   "share": 0.0453
+  },
+  {
+   "tid": 27933,
+   "comm": "single",
+   "share": 0.0384
+  }
+ ],
+ "cpu_by_exec_top": {
+  "tracker-extract-3": 0.9584,
+  "tracker-miner-fs-3": 0.0392,
+  "gst-plugin-scanner": 0.0024
+ },
+ "concurrency": {
+  "span_s": 59.054,
+  "share_of_span": {
+   "0": 0.334,
+   "1": 0.6296,
+   "2": 0.0253,
+   "3": 0.01,
+   "4": 0.0011,
+   "5": 0.0001,
+   "6": 0.0
+  },
+  "share_of_busy_with_2plus": 0.0548,
+  "share_of_busy_with_3plus": 0.0167,
+  "mean_runnable_when_busy": 1.073,
+  "max_runnable": 6
+ },
+ "cpu_share_while_another_tree_thread_waits": 0.055,
+ "per_thread_runs": {
+  "n": 21370,
+  "cpu_s": 39.101,
+  "mean_ms": 1.8297,
+  "p50_ms": 0.056,
+  "max_ms": 5384.335,
+  "share_cpu_past_slice": 0.8474,
+  "share_cpu_in_runs_ge_slice": 0.9121
+ },
+ "tree_level_runs": {
+  "n": 14200,
+  "cpu_s": 39.101,
+  "mean_ms": 2.7536,
+  "p50_ms": 0.061,
+  "max_ms": 5384.48,
+  "share_cpu_past_slice": 0.9052,
+  "share_cpu_in_runs_ge_slice": 0.941
+ }
+}

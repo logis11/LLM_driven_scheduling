@@ -1,0 +1,107 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-27/x-foreground/36281716850/meas-interactive-thunderbird-send-r1-full",
+ "phase": "op",
+ "state_rows": 1.0,
+ "basis": "switch-out state (9.5 D39)",
+ "threads": [
+  {
+   "tid": 7158,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "thunderbird-bin",
+   "main_thread": true,
+   "cpu_s": 95.559,
+   "stretches": 84710,
+   "p50_ms": 0.112,
+   "p99_ms": 8.265,
+   "max_ms": 1144.6,
+   "n_ge_100ms": 95,
+   "longest_wall_ms": 1156.096
+  },
+  {
+   "tid": 7328,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "Renderer",
+   "main_thread": false,
+   "cpu_s": 5.39,
+   "stretches": 17353,
+   "p50_ms": 0.132,
+   "p99_ms": 2.294,
+   "max_ms": 12.214,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 13.671
+  },
+  {
+   "tid": 7292,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "TaskCon~ller #0",
+   "main_thread": false,
+   "cpu_s": 2.756,
+   "stretches": 9083,
+   "p50_ms": 0.008,
+   "p99_ms": 7.441,
+   "max_ms": 29.101,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 48.937
+  },
+  {
+   "tid": 7334,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "WRRende~ckend#0",
+   "main_thread": false,
+   "cpu_s": 2.402,
+   "stretches": 6292,
+   "p50_ms": 0.366,
+   "p99_ms": 1.418,
+   "max_ms": 6.343,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 196.242
+  }
+ ],
+ "op_windows": 25,
+ "op_stretches": [
+  {
+   "comm": "thunderbird-bin",
+   "main_thread": true,
+   "proc": "main",
+   "n": 33313,
+   "p50_ms": 0.141,
+   "p99_ms": 6.066,
+   "max_ms": 1144.6,
+   "n_ge_100ms": 44
+  },
+  {
+   "comm": "Renderer",
+   "main_thread": false,
+   "proc": "main",
+   "n": 9454,
+   "p50_ms": 0.077,
+   "p99_ms": 1.43,
+   "max_ms": 2.293,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "Socket Thread",
+   "main_thread": false,
+   "proc": "main",
+   "n": 55568,
+   "p50_ms": 0.012,
+   "p99_ms": 0.101,
+   "max_ms": 0.741,
+   "n_ge_100ms": 0
+  },
+  {
+   "comm": "WRRende~ckend#0",
+   "main_thread": false,
+   "proc": "main",
+   "n": 2034,
+   "p50_ms": 0.357,
+   "p99_ms": 1.572,
+   "max_ms": 6.343,
+   "n_ge_100ms": 0
+  }
+ ]
+}

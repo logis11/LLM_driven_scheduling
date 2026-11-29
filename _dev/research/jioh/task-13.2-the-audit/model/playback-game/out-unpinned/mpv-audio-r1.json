@@ -1,0 +1,284 @@
+{
+ "run_dir": "meas-playback-mpv-audio-r1-full",
+ "app": "mpv-audio",
+ "repeat": "1",
+ "phase": "play",
+ "span_s": 300.002,
+ "tree_threads": 9,
+ "cpus_ms": {
+  "0": 594.1,
+  "1": 570.8,
+  "2": 694.1,
+  "3": 683.2
+ },
+ "cpu_share": 0.00847,
+ "segments": 47946,
+ "wakes": 47940,
+ "resumes_merged": 6,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.00856,
+   "2": 0.00366,
+   "3": 0.00059,
+   "4": 1e-05
+  },
+  "mean_k_when_any": 1.497,
+  "max_k": 7
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.00702,
+   "2": 0.00133,
+   "3": 0.00013,
+   "4": 0.0
+  },
+  "max": 4
+ },
+ "tree_busy_stretch_ms": {
+  "n": 11817,
+  "p50": 0.204,
+  "p99": 0.458,
+  "max": 1.056,
+  "n_ge_10ms": 0,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "mpv": 0.505,
+  "lua/osc": 0.372,
+  "vo": 0.209,
+  "demux": 0.195,
+  "ao": 0.145,
+  "lua/ytdl_hook": 0.039,
+  "terminal/input": 0.036,
+  "lua/console": 0.027
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "mpv": [
+   0.505,
+   0.538
+  ],
+  "lua/osc": [
+   0.372,
+   0.405
+  ],
+  "vo": [
+   0.209,
+   0.226
+  ],
+  "demux": [
+   0.197,
+   0.263
+  ],
+  "ao": [
+   0.145,
+   0.255
+  ],
+  "lua/ytdl_hook": [
+   0.039,
+   0.067
+  ],
+  "terminal/input": [
+   0.036,
+   0.073
+  ],
+  "lua/console": [
+   0.027,
+   0.102
+  ]
+ },
+ "thread_cpu_ms": {
+  "mpv": 1219.3,
+  "lua/osc": 649.4,
+  "ao": 351.9,
+  "demux": 300.3,
+  "vo": 13.4,
+  "terminal/input": 7.3,
+  "lua/ytdl_hook": 0.2,
+  "lua/stats": 0.2,
+  "lua/console": 0.1
+ },
+ "wake_graph_top": [
+  {
+   "waker": "mpv",
+   "wakee": "demux",
+   "n": 12186,
+   "in_tree": true
+  },
+  {
+   "waker": "lua/osc",
+   "wakee": "mpv",
+   "n": 7069,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "ao",
+   "n": 6212,
+   "in_tree": true
+  },
+  {
+   "waker": "ao",
+   "wakee": "mpv",
+   "n": 6051,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "ao",
+   "n": 6033,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "lua/osc",
+   "n": 4474,
+   "in_tree": false
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/osc",
+   "n": 4015,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "mpv",
+   "n": 1055,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "terminal/input",
+   "n": 298,
+   "in_tree": false
+  },
+  {
+   "waker": "demux",
+   "wakee": "mpv",
+   "n": 286,
+   "in_tree": true
+  },
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "vo",
+   "n": 256,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:.NET TP Worker",
+   "wakee": "lua/osc",
+   "n": 4,
+   "in_tree": false
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/ytdl_hook",
+   "n": 4,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/stats",
+   "n": 4,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/console",
+   "n": 4,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "lua/console",
+   "n": 3,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:hv_kvp_daemon",
+   "wakee": "ao",
+   "n": 3,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:.NET TP Worker",
+   "wakee": "ao",
+   "n": 2,
+   "in_tree": false
+  },
+  {
+   "waker": "vo",
+   "wakee": "lua/stats",
+   "n": 2,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "lua/ytdl_hook",
+   "n": 2,
+   "in_tree": false
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.008,
+  "p90": 0.009,
+  "max": 0.0101
+ },
+ "ref": {
+  "component": "ao",
+  "wakes": 12253,
+  "cpu_ms": 351.9,
+  "woken_by": {
+   "mpv": 0.507,
+   "timer": 0.4924,
+   "ext:hv_kvp_daemon": 0.0002,
+   "ext:.NET TP Worker": 0.0002,
+   "ext:provjobd4689547": 0.0001,
+   "ext:.NET Tiered Com": 0.0001,
+   "ext:python3": 0.0001
+  },
+  "sch_delay_ms": {
+   "p50": 0.025,
+   "p99": 0.041,
+   "max": 0.352,
+   "share_over_ms": {
+    "1.0": 0.0,
+    "5.0": 0.0,
+    "10.0": 0.0
+   }
+  },
+  "interval_ms": {
+   "p1": 0.05,
+   "p50": 0.326,
+   "p99": 49.471,
+   "max": 49.782
+  },
+  "run_ms": {
+   "p50": 0.015,
+   "p99": 0.067,
+   "max": 0.145
+  }
+ },
+ "cycles": {
+  "n": 6040,
+  "period_ms": 49.6606,
+  "work_ms": {
+   "mean": 0.4208,
+   "p50": 0.438,
+   "p99": 0.834,
+   "max": 1.743
+  },
+  "ref_share_of_work": 0.1384,
+  "last_segment_end_from_start_ms": {
+   "p50": 0.547,
+   "p99": 39.711
+  },
+  "work_over_period_share": 0.0,
+  "work_over_mean_period_share": 0.0,
+  "in_saturated_seconds": {
+   "cycles": 0,
+   "work_over_period": 0
+  }
+ }
+}

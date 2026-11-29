@@ -1,0 +1,73 @@
+{
+ "app": "chrome",
+ "repeat": "4",
+ "phase": "driven",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-20/x-foreground/interactive-chrome-from438/35667467067/meas-interactive-chrome-r4-full",
+ "serving": {
+  "tid": 3554,
+  "pid": 3554,
+  "comm": "chrome",
+  "label": "renderer"
+ },
+ "inputs": 184,
+ "idle_rate_ms_per_ms": 0.0026763542248077875,
+ "window_cpu_ms": {
+  "total": 4.443,
+  "total_mean": 9.601847826086969,
+  "net_p50": 3.944
+ },
+ "share_of_window_cpu": {
+  "renderer:same-process": 0.2777,
+  "gpu": 0.2759,
+  "SERVING": 0.2666,
+  "main": 0.1629,
+  "utility<network.mojom>#3487": 0.0063,
+  "utility<storage.mojom>#3511": 0.0043,
+  "utility#4058": 0.0043,
+  "renderer": 0.0021
+ },
+ "serving_latency_ms": {
+  "p50": 3.272,
+  "p90": 3.536,
+  "p99": 3.734
+ },
+ "serving_own_cpu_to_next_service_ms": {
+  "p50": 1.554,
+  "p90": 1.935,
+  "p99": 30.893,
+  "mean": 2.5595434782608697
+ },
+ "window_tree_cpu_ms": {
+  "p50": 4.443,
+  "p90": 6.465,
+  "p99": 161.127
+ },
+ "serving_blocks_inside_window": 1.0,
+ "dependency": {
+  "renderer:same-process": {
+   "busy_at_input": 1,
+   "served_inside_busy_stretch": 1
+  }
+ },
+ "dependency_every_serving_wake": {
+  "renderer:same-process": {
+   "busy_at_wake": 3490,
+   "scheduled_inside_busy_stretch": 782
+  },
+  "gpu": {
+   "busy_at_wake": 1236,
+   "scheduled_inside_busy_stretch": 1101
+  },
+  "main": {
+   "busy_at_wake": 330,
+   "scheduled_inside_busy_stretch": 179
+  }
+ },
+ "serving_stretch_cpu_ms": {
+  "n": 4888,
+  "p50": 0.066,
+  "p99": 0.729,
+  "max": 3.642
+ },
+ "state_rows": 1.0
+}

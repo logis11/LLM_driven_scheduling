@@ -1,0 +1,109 @@
+## mpv-audio (5 repeats: 1, 2, 3, 4, 5)
+  cpu_share: 0.0065 – 0.00847
+  tree_threads: 9 – 9
+  cpus_ms: {"0": 594.1, "1": 570.8, "2": 694.1, "3": 683.2} | {"0": 577.3, "1": 492.6, "2": 550.7, "3": 520.5} | {"0": 419.5, "1": 440.2, "2": 570.3, "3": 519.6} | {"0": 467.8, "1": 506.2, "2": 818.7, "3": 664.8} | {"0": 573.8, "1": 526.8, "2": 497.4, "3": 393.8}
+  demand.share_k_ge.1: 0.00618 – 0.00856
+  demand.share_k_ge.2: 0.00251 – 0.00366
+  demand.share_k_ge.3: 0.0004 – 0.00063
+  demand.mean_k_when_any: 1.4742 – 1.5169
+  demand.max_k: 6 – 7
+  running.share_ge.2: 0.00096 – 0.00133
+  running.share_ge.3: 0.0001 – 0.00016
+  running.max: 4 – 5
+  tree_busy_stretch_ms.p99: 0.368 – 0.458
+  tree_busy_stretch_ms.max: 0.99 – 1.544
+  tree_busy_stretch_ms.n_ge_10ms: 0 – 0
+  tree_busy_stretch_ms.n_ge_100ms: 0 – 0
+  saturated_seconds: 0 – 0
+  per_second_cpu.max: 0.0086 – 0.0118
+  ref.woken_by: {"mpv": 0.507, "timer": 0.4924, "ext:hv_kvp_daemon": 0.0002, "ext:.NET TP Worker": 0.0002, "ext:provjobd4689547": 0.0001, "ext:.NET Tiered Com": 0.0001, "ext:python3": 0.0001} | {"mpv": 0.5031, "timer": 0.4961, "ext:python3": 0.0004, "ext:.NET TP Worker": 0.0002, "irq": 0.0001, "ext:.NET Timer": 0.0001, "ext:.NET Tiered Com": 0.0001} | {"mpv": 0.5027, "timer": 0.4963, "ext:provjobd2689853": 0.0002, "ext:.NET TP Worker": 0.0002, "ext:.NET Timer": 0.0002, "ext:hv_kvp_daemon": 0.0001, "irq": 0.0001, "ext:python3": 0.0001} | {"mpv": 0.5035, "timer": 0.4954, "ext:.NET Tiered Com": 0.0002, "ext:python3": 0.0002, "ext:.NET TP Worker": 0.0002, "ext:provjobd4216422": 0.0002, "ext:9": 0.0001, "irq": 0.0001} | {"mpv": 0.5027, "timer": 0.4962, "ext:.NET TP Worker": 0.0003, "ext:python3": 0.0003, "ext:provjobd3594066": 0.0002, "irq": 0.0001, "ext:.NET Timer": 0.0001, "ext:hv_kvp_daemon": 0.0001}
+  ref.sch_delay_ms.p99: 0.03 – 0.041
+  ref.sch_delay_ms.max: 0.112 – 0.367
+  ref.interval_ms.p50: 0.266 – 0.344
+  ref.interval_ms.p99: 49.459 – 49.471
+  cycles.n: 6040 – 6049
+  cycles.period_ms: 49.5909 – 49.6606
+  cycles.work_ms.mean: 0.3222 – 0.4208
+  cycles.work_ms.max: 1.455 – 1.803
+  cycles.ref_share_of_work: 0.1311 – 0.1594
+  cycles.last_segment_end_from_start_ms.p50: 0.364 – 0.547
+  cycles.work_over_period_share: 0.0 – 0.0
+  cycles.in_saturated_seconds.cycles: 0 – 0
+  cycles.in_saturated_seconds.work_over_period: 0 – 0
+  thread_longest_wake_ms (max over repeats): mpv 0.905, lua/osc 0.64, ao 0.237, vo 0.209, demux 0.197, terminal/input 0.083
+  thread CPU share of the tree (mean): mpv 0.472, lua/osc 0.255, ao 0.147, demux 0.117, vo 0.006, terminal/input 0.003, lua/ytdl_hook 0.000, lua/stats 0.000
+  wake graph (mean per repeat, top 10): mpv->demux 10975; lua/osc->mpv 8742; mpv->ao 6138; ao->mpv 6091; timer->ao 6034; timer->lua/osc 4488; mpv->lua/osc 4010; timer->mpv 1023; demux->mpv 405; timer->terminal/input 298
+## mpv-video (5 repeats: 1, 2, 3, 4, 5)
+  cpu_share: 0.09248 – 0.26291
+  tree_threads: 17 – 17
+  cpus_ms: {"0": 20303.8, "1": 19356.9, "2": 19706.0, "3": 19505.8} | {"0": 7048.8, "1": 6819.6, "2": 6961.6, "3": 6915.5} | {"0": 11693.3, "1": 11681.7, "2": 11922.5, "3": 11801.6} | {"0": 11793.9, "1": 11650.8, "2": 11902.6, "3": 11509.7} | {"0": 11200.6, "1": 11240.3, "2": 11136.6, "3": 11111.1}
+  demand.share_k_ge.1: 0.04744 – 0.11853
+  demand.share_k_ge.2: 0.02412 – 0.06659
+  demand.share_k_ge.3: 0.01923 – 0.05641
+  demand.mean_k_when_any: 2.4272 – 3.0588
+  demand.max_k: 9 – 10
+  running.share_ge.2: 0.02083 – 0.06135
+  running.share_ge.3: 0.01556 – 0.05032
+  running.max: 5 – 6
+  tree_busy_stretch_ms.p99: 1.443 – 3.249
+  tree_busy_stretch_ms.max: 4.615 – 10.665
+  tree_busy_stretch_ms.n_ge_10ms: 0 – 1
+  tree_busy_stretch_ms.n_ge_100ms: 0 – 0
+  saturated_seconds: 0 – 0
+  per_second_cpu.max: 0.1196 – 0.2857
+  ref.woken_by: {"ext:Xvfb": 0.7107, "worker": 0.1134, "mpv": 0.0982, "timer": 0.0769, "lua/osc": 0.0002, "ext:.NET TP Worker": 0.0001, "av:h264:df2": 0.0001, "av:h264:df0": 0.0001} | {"ext:Xvfb": 0.4213, "worker": 0.2572, "mpv": 0.185, "timer": 0.1356, "ext:python3": 0.0002, "av:h264:df0": 0.0001, "ext:.NET TP Worker": 0.0001, "av:h264:df2": 0.0001} | {"ext:Xvfb": 0.6749, "worker": 0.1399, "mpv": 0.1044, "timer": 0.08, "av:h264:df1": 0.0001, "av:h264:df4": 0.0001, "av:h264:df3": 0.0001, "av:h264:df2": 0.0001} | {"ext:Xvfb": 0.6165, "worker": 0.1614, "mpv": 0.1256, "timer": 0.0958, "av:h264:df2": 0.0002, "av:h264:df0": 0.0001, "av:h264:df3": 0.0001, "ext:.NET TP Worker": 0.0001} | {"ext:Xvfb": 0.6032, "worker": 0.1604, "mpv": 0.1316, "timer": 0.1039, "av:h264:df1": 0.0001, "lua/osc": 0.0001, "av:h264:df4": 0.0001, "av:h264:df0": 0.0001}
+  ref.sch_delay_ms.p99: 0.036 – 0.212
+  ref.sch_delay_ms.max: 1.517 – 3.737
+  ref.interval_ms.p50: 0.088 – 0.176
+  ref.interval_ms.p99: 30.497 – 32.367
+  cycles.n: 31 – 8781
+  cycles.period_ms: 34.1604 – 8373.6864
+  cycles.work_ms.mean: 8.981 – 773.9928
+  cycles.work_ms.max: 24.339 – 5054.513
+  cycles.ref_share_of_work: 0.2812 – 0.3522
+  cycles.last_segment_end_from_start_ms.p50: 33.36 – 2166.117
+  cycles.work_over_period_share: 0.0 – 0.0
+  cycles.in_saturated_seconds.cycles: 0 – 0
+  cycles.in_saturated_seconds.work_over_period: 0 – 0
+  thread_longest_wake_ms (max over repeats): av:h264:df0 4.257, av:h264:df2 4.056, vo 3.676, av:h264:df3 3.591, worker 3.078, av:h264:df4 2.894
+  thread CPU share of the tree (mean): worker 0.436, vo 0.299, mpv 0.043, av:h264:df0 0.038, av:h264:df2 0.038, av:h264:df1 0.038, av:h264:df3 0.038, av:h264:df4 0.038
+  wake graph (mean per repeat, top 10): ext:Xvfb->vo 58883; vo->worker 28571; mpv->demux 20333; lua/osc->mpv 17402; worker->vo 14891; vo->mpv 14320; mpv->vo 11634; mpv->lua/osc 10409; timer->vo 8916; timer->lua/osc 8164
+## webrtc (5 repeats: 1, 2, 3, 4, 5)
+  cpu_share: 0.19472 – 0.33583
+  tree_threads: 109 – 125
+  cpus_ms: {"0": 21105.8, "1": 20004.2, "2": 19162.0, "3": 22726.2} | {"0": 25381.1, "1": 26331.7, "2": 24718.0, "3": 24319.2} | {"0": 14317.6, "1": 15428.4, "2": 14126.6, "3": 14544.7} | {"0": 16970.5, "1": 17875.3, "2": 17224.0, "3": 17254.6} | {"0": 23674.1, "1": 22086.5, "2": 24433.1, "3": 23369.6}
+  demand.share_k_ge.1: 0.13939 – 0.2324
+  demand.share_k_ge.2: 0.05965 – 0.10165
+  demand.share_k_ge.3: 0.01092 – 0.02752
+  demand.mean_k_when_any: 1.5082 – 1.6439
+  demand.max_k: 11 – 14
+  running.share_ge.2: 0.05063 – 0.08982
+  running.share_ge.3: 0.00566 – 0.0188
+  running.max: 5 – 6
+  tree_busy_stretch_ms.p99: 3.313 – 6.65
+  tree_busy_stretch_ms.max: 528.982 – 921.735
+  tree_busy_stretch_ms.n_ge_10ms: 9 – 24
+  tree_busy_stretch_ms.n_ge_100ms: 1 – 2
+  saturated_seconds: 0 – 1
+  per_second_cpu.max: 0.6455 – 1.3139
+  ref.woken_by: {"timer": 0.9728, "renderer/ThreadPoolForeg": 0.0149, "renderer/VideoFrameCompo": 0.0033, "gpu/VizCompositorTh": 0.0022, "ext:Xvfb": 0.0011, "ext:python3": 0.001, "renderer/Chrome_ChildIOT": 0.0008, "ext:.NET TP Worker": 0.0006} | {"timer": 0.9643, "utility/chrome": 0.0111, "renderer/ThreadPoolForeg": 0.0083, "renderer/WebRTC_W_and_N": 0.0064, "renderer/VideoFrameCompo": 0.0027, "gpu/VizCompositorTh": 0.0025, "renderer/Chrome_ChildIOT": 0.0012, "ext:Xvfb": 0.0008} | {"timer": 0.9271, "renderer/WebRTC_W_and_N": 0.0303, "utility/Chrome_ChildIOT": 0.019, "renderer/Chrome_ChildIOT": 0.0093, "renderer/ThreadPoolForeg": 0.006, "gpu/VizCompositorTh": 0.0021, "renderer/VideoFrameCompo": 0.0014, "ext:Xvfb": 0.0012} | {"timer": 0.9774, "renderer/ThreadPoolForeg": 0.0123, "renderer/WebRTC_W_and_N": 0.0026, "renderer/Chrome_ChildIOT": 0.0017, "gpu/VizCompositorTh": 0.0013, "renderer/VideoFrameCompo": 0.001, "ext:Xvfb": 0.0009, "renderer/WebRTC_Signalin": 0.0005} | {"timer": 0.9156, "renderer/ThreadPoolForeg": 0.0224, "renderer/WebRTC_W_and_N": 0.0221, "utility/Chrome_ChildIOT": 0.017, "renderer/Chrome_ChildIOT": 0.0092, "renderer/VideoFrameCompo": 0.0029, "gpu/VizCompositorTh": 0.0025, "Chrome_IOThread": 0.0018}
+  ref.sch_delay_ms.p99: 0.013 – 0.034
+  ref.sch_delay_ms.max: 0.691 – 2.499
+  ref.interval_ms.p50: 10.0 – 10.0
+  ref.interval_ms.p99: 10.01 – 10.016
+  ref.in_saturated_seconds.sch_delay_ms.p99: 0.042 | 0.033 | null | null | 0.091
+  ref.in_saturated_seconds.sch_delay_ms.max: 1.724 | 0.034 | null | null | 0.1
+  ref.in_saturated_seconds.interval_ms.p99: 10.008 | 10.042 | null | null | 10.015
+  ref.in_saturated_seconds.interval_ms.max: 10.025 | 10.047 | null | null | 10.108
+  cycles.n: 29998 – 29999
+  cycles.period_ms: 10.0 – 10.0003
+  cycles.work_ms.mean: 1.9473 – 3.3584
+  cycles.work_ms.max: 411.381 – 584.502
+  cycles.ref_share_of_work: 0.0222 – 0.0358
+  cycles.last_segment_end_from_start_ms.p50: 6.544 – 9.925
+  cycles.work_over_period_share: 0.00657 – 0.1045
+  cycles.in_saturated_seconds.cycles: 0 – 100
+  cycles.in_saturated_seconds.work_over_period: 0 – 21
+  thread_longest_wake_ms (max over repeats): ThreadPoolForeg 921.38, MemoryInfra 51.715, renderer/ThreadPoolForeg 8.532, renderer/chrome 6.853, chrome 6.073, utility/Chrome_ChildIOT 5.433
+  thread CPU share of the tree (mean): renderer/ThreadPoolForeg 0.597, renderer/WebRTC_W_and_N 0.071, utility/AudioProcessing 0.063, gpu/VizCompositorTh 0.060, utility/Chrome_ChildIOT 0.048, renderer/VideoFrameCompo 0.038, utility/chrome 0.033, utility/AudioWorkerThre 0.031
+  wake graph (mean per repeat, top 10): utility/Chrome_ChildIOT->renderer/Chrome_ChildIOT 49928; renderer/Chrome_ChildIOT->renderer/WebRTC_W_and_N 48046; renderer/ThreadPoolForeg->renderer/WebRTC_W_and_N 36747; utility/AudioWorkerThre->renderer/AudioOutputDevi 34471; utility/FakeAudioInput->utility/AudioProcessing 30010; renderer/AudioInputDevic->renderer/ThreadPoolForeg 30005; utility/AudioProcessing->renderer/AudioInputDevic 30000; timer->utility/FakeAudioInput 28771; timer->utility/AudioWorkerThre 28543; renderer/WebRTC_W_and_N->utility/Chrome_ChildIOT 26318

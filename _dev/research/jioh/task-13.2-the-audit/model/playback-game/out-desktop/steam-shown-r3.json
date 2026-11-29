@@ -1,0 +1,226 @@
+{
+ "run_dir": "meas-desktop-steam-r3-full",
+ "app": "steam",
+ "repeat": "3",
+ "phase": "shown",
+ "span_s": 600.002,
+ "tree_threads": 51,
+ "cpus_ms": {
+  "3": 8417.8
+ },
+ "cpu_share": 0.01403,
+ "segments": 205964,
+ "wakes": 178844,
+ "resumes_merged": 27120,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.01824,
+   "2": 0.00276,
+   "3": 0.00056,
+   "4": 0.0001
+  },
+  "mean_k_when_any": 1.1894,
+  "max_k": 9
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.01403,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 122427,
+  "p50": 0.072,
+  "p99": 0.34,
+  "max": 56.893,
+  "n_ge_10ms": 1,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "zygote/steamwebhelper": 40.087,
+  "zygote/ThreadPoolForeg": 3.514,
+  "MemoryInfra": 1.049,
+  "zygote/VizCompositorTh": 0.982,
+  "utility/Chrome_ChildIOT": 0.75,
+  "steamwebhelper": 0.651,
+  "zygote/Compositor": 0.382,
+  "zygote/MemoryInfra": 0.373
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "zygote/steamwebhelper": [
+   40.087,
+   46.442
+  ],
+  "zygote/ThreadPoolForeg": [
+   3.514,
+   7.8
+  ],
+  "MemoryInfra": [
+   1.049,
+   1.411
+  ],
+  "zygote/VizCompositorTh": [
+   0.982,
+   1.01
+  ],
+  "utility/Chrome_ChildIOT": [
+   0.75,
+   0.887
+  ],
+  "steamwebhelper": [
+   0.651,
+   0.661
+  ],
+  "zygote/Compositor": [
+   0.382,
+   1.187
+  ],
+  "zygote/MemoryInfra": [
+   0.373,
+   1.502
+  ]
+ },
+ "thread_cpu_ms": {
+  "steamwebhelper": 2377.7,
+  "steam": 2042.6,
+  "IPC:CSteamEngin": 1374.5,
+  "zygote/Compositor": 618.9,
+  "zygote/VizCompositorTh": 532.4,
+  "zygote/steamwebhelper": 403.9,
+  "CJobMgr::m_Work": 354.7,
+  "zygote/Chrome_ChildIOT": 243.1,
+  "CSystemManager:": 94.8,
+  "CHTTPClientThre": 77.0
+ },
+ "wake_graph_top": [
+  {
+   "waker": "timer",
+   "wakee": "steam",
+   "n": 41354,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "steamwebhelper",
+   "n": 37937,
+   "in_tree": false
+  },
+  {
+   "waker": "IPC:CSteamEngin",
+   "wakee": "CJobMgr::m_Work",
+   "n": 18582,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "IPC:CSteamEngin",
+   "n": 15107,
+   "in_tree": false
+  },
+  {
+   "waker": "CJobMgr::m_Work",
+   "wakee": "IPC:CSteamEngin",
+   "n": 6374,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "CNet Encrypt:0",
+   "n": 4767,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CHTTPClientThre",
+   "n": 4759,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "IPC:CSteamEngin",
+   "n": 4658,
+   "in_tree": false
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/Chrome_ChildIOT",
+   "n": 4122,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Chrome_ChildIOT",
+   "wakee": "zygote/Compositor",
+   "n": 4112,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/VizCompositorTh",
+   "wakee": "zygote/Chrome_ChildIOT",
+   "n": 3809,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/steamwebhelper",
+   "wakee": "zygote/Compositor",
+   "n": 3452,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/ThreadPoolForeg",
+   "n": 3394,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Chrome_ChildIOT",
+   "wakee": "zygote/VizCompositorTh",
+   "n": 3089,
+   "in_tree": true
+  },
+  {
+   "waker": "zygote/Compositor",
+   "wakee": "zygote/steamwebhelper",
+   "n": 3030,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "CJobMgr::m_Work",
+   "n": 2579,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CHTTPCacheFileT",
+   "n": 2388,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "CSystemManager:",
+   "n": 2272,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "zygote/VizCompositorTh",
+   "n": 2065,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "zygote/Compositor",
+   "n": 2003,
+   "in_tree": false
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.014,
+  "p90": 0.016,
+  "max": 0.072
+ }
+}

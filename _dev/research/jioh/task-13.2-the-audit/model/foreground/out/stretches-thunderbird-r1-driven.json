@@ -1,0 +1,64 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-27/x-foreground/36281716850/meas-interactive-thunderbird-send-r1-full",
+ "phase": "driven",
+ "state_rows": 1.0,
+ "basis": "switch-out state (9.5 D39)",
+ "threads": [
+  {
+   "tid": 7158,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "thunderbird-bin",
+   "main_thread": true,
+   "cpu_s": 2.438,
+   "stretches": 6640,
+   "p50_ms": 0.083,
+   "p99_ms": 2.208,
+   "max_ms": 18.645,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 20.114
+  },
+  {
+   "tid": 7338,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "Compositor",
+   "main_thread": false,
+   "cpu_s": 0.5,
+   "stretches": 49216,
+   "p50_ms": 0.008,
+   "p99_ms": 0.058,
+   "max_ms": 0.185,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 0.21
+  },
+  {
+   "tid": 7327,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "Softwar~cThread",
+   "main_thread": false,
+   "cpu_s": 0.493,
+   "stretches": 10093,
+   "p50_ms": 0.053,
+   "p99_ms": 0.105,
+   "max_ms": 0.242,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 0.3
+  },
+  {
+   "tid": 7328,
+   "pid": 7158,
+   "proc": "main",
+   "comm": "Renderer",
+   "main_thread": false,
+   "cpu_s": 0.422,
+   "stretches": 2395,
+   "p50_ms": 0.042,
+   "p99_ms": 0.88,
+   "max_ms": 1.723,
+   "n_ge_100ms": 0,
+   "longest_wall_ms": 1.723
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "dir": "meas-background-dejadup-r27-full",
+ "phase": "dejadup-incremental",
+ "meas_cpu": 3,
+ "tree_cpu_s": 166.897,
+ "tree_cpu_off_measured_cpu_ms": 0.058,
+ "job_span_s": 167.791,
+ "cpu_over_span": 0.9947,
+ "threads_with_cpu": 116,
+ "processes_with_cpu": 52,
+ "top_threads": [
+  {
+   "tid": 33378,
+   "comm": "duplicity",
+   "share": 0.3279
+  },
+  {
+   "tid": 33250,
+   "comm": "deja-dup",
+   "share": 0.2863
+  },
+  {
+   "tid": 33356,
+   "comm": "duplicity",
+   "share": 0.2285
+  },
+  {
+   "tid": 33393,
+   "comm": "gpg",
+   "share": 0.0315
+  },
+  {
+   "tid": 33387,
+   "comm": "gpg",
+   "share": 0.0309
+  }
+ ],
+ "cpu_by_exec_top": {
+  "duplicity": 0.5715,
+  "deja-dup": 0.2865,
+  "gpg": 0.1379,
+  "gpg-agent": 0.004,
+  "deja-dup-monitor": 0.0001,
+  "sh": 0.0
+ },
+ "concurrency": {
+  "span_s": 167.791,
+  "share_of_span": {
+   "0": 0.0017,
+   "1": 0.0966,
+   "2": 0.8163,
+   "3": 0.0853,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "share_of_busy_with_2plus": 0.9032,
+  "share_of_busy_with_3plus": 0.0855,
+  "mean_runnable_when_busy": 1.989,
+  "max_runnable": 5
+ },
+ "cpu_share_while_another_tree_thread_waits": 0.9047,
+ "per_thread_runs": {
+  "n": 82160,
+  "cpu_s": 166.897,
+  "mean_ms": 2.0314,
+  "p50_ms": 1.351,
+  "max_ms": 37903.801,
+  "share_cpu_past_slice": 0.4773,
+  "share_cpu_in_runs_ge_slice": 0.5132
+ },
+ "tree_level_runs": {
+  "n": 335,
+  "cpu_s": 166.897,
+  "mean_ms": 498.1995,
+  "p50_ms": 0.035,
+  "max_ms": 60957.99,
+  "share_cpu_past_slice": 0.9969,
+  "share_cpu_in_runs_ge_slice": 0.9992
+ }
+}

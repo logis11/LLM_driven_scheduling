@@ -1,0 +1,31 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-20/x-foreground/interactive-chrome-from438/35667380500/meas-interactive-chrome-r1-full",
+ "phase": "driven",
+ "serving_tid": 3588,
+ "sleeps_ended_by": {
+  "renderer:Compositor (same process)": {
+   "n": 3589,
+   "sleep_ms_p10": 0.008,
+   "sleep_ms_p50": 0.291,
+   "sleep_ms_p90": 14.591
+  },
+  "timer": {
+   "n": 1394,
+   "sleep_ms_p10": 36.925,
+   "sleep_ms_p50": 584.644,
+   "sleep_ms_p90": 594.553
+  },
+  "renderer:Chrome_ChildIOT (same process)": {
+   "n": 5,
+   "sleep_ms_p10": 0.09,
+   "sleep_ms_p50": 0.111,
+   "sleep_ms_p90": 0.218
+  },
+  "main:main": {
+   "n": 2,
+   "sleep_ms_p10": 1.689,
+   "sleep_ms_p50": 1.723,
+   "sleep_ms_p90": 1.757
+  }
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "app": "kdenlive",
+ "repeat": "2",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-kdenlive-from10/35332161302/meas-interactive-kdenlive-r2-full",
+ "main_pid": 8921,
+ "windows": 26,
+ "duration_ms_p50": 11558.301,
+ "cpu_share_inside_windows": {
+  "other-process:kdenlive_render": 0.9477,
+  "MAIN": 0.051,
+  "other-process:kdenlive": 0.0012,
+  "main-process:QXcbEventQueue": 0.0001,
+  "main-process:Qt bearer threa": 0.0,
+  "main-process:kdenlive": 0.0
+ },
+ "largest_run_thread": {
+  "other-process:kdenlive_render": 26
+ },
+ "largest_run_ms_p50": 226.633,
+ "largest_run_offset_ms_p50": 6934.084,
+ "main_blocks_inside_windows_woken_by": {
+  "main-process:QXcbEventQueue": {
+   "n": 1433,
+   "gap_ms_p50": 1.075,
+   "gap_ms_max": 10.755
+  },
+  "other-process:kdenlive_render": {
+   "n": 1328,
+   "gap_ms_p50": 7.762,
+   "gap_ms_max": 530.905
+  },
+  "main-process:Qt bearer threa": {
+   "n": 40,
+   "gap_ms_p50": 26.898,
+   "gap_ms_max": 396.267
+  },
+  "outside:swapper": {
+   "n": 23,
+   "gap_ms_p50": 5.055,
+   "gap_ms_max": 5.071
+  },
+  "other-process::14212": {
+   "n": 1,
+   "gap_ms_p50": 5.059,
+   "gap_ms_max": 5.059
+  }
+ },
+ "other_groups_inside_windows": {
+  "other-process:kdenlive_render": {
+   "wakes": 189527,
+   "cpu_ms": 282375.8,
+   "sched_delay_ms_p50": 0.007,
+   "sched_delay_ms_p99": 3.068,
+   "woken_while_main_in_a_run": 11318,
+   "woken_inside_the_largest_run": 7279
+  },
+  "other-process:kdenlive": {
+   "wakes": 26,
+   "cpu_ms": 346.3,
+   "sched_delay_ms_p50": 0.002,
+   "sched_delay_ms_p99": 0.004,
+   "woken_while_main_in_a_run": 26,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:QXcbEventQueue": {
+   "wakes": 1570,
+   "cpu_ms": 31.0,
+   "sched_delay_ms_p50": 0.014,
+   "sched_delay_ms_p99": 2.87,
+   "woken_while_main_in_a_run": 119,
+   "woken_inside_the_largest_run": 30
+  },
+  "main-process:Qt bearer threa": {
+   "wakes": 28,
+   "cpu_ms": 10.2,
+   "sched_delay_ms_p50": 2.001,
+   "sched_delay_ms_p99": 5.702,
+   "woken_while_main_in_a_run": 5,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:kdenlive": {
+   "wakes": 300,
+   "cpu_ms": 5.1,
+   "sched_delay_ms_p50": 0.011,
+   "sched_delay_ms_p99": 4.027,
+   "woken_while_main_in_a_run": 35,
+   "woken_inside_the_largest_run": 8
+  }
+ },
+ "main_wakes_inside_windows": {
+  "wakes": 2851,
+  "sched_delay_ms_p50": 0.053,
+  "sched_delay_ms_p99": 6.17,
+  "served_while_other_work_went_on_after_strict": {
+   "other-process:kdenlive_render": 2216,
+   "other-process:kdenlive": 348,
+   "main-process:Qt bearer threa": 21,
+   "main-process:QXcbEventQueue": 10
+  },
+  "woken_while_other_in_a_run": {
+   "other-process:kdenlive_render": {
+    "n": 2670,
+    "sched_delay_ms_p50": 0.166,
+    "sched_delay_ms_p99": 6.398
+   },
+   "main-process:QXcbEventQueue": {
+    "n": 1459,
+    "sched_delay_ms_p50": 0.01,
+    "sched_delay_ms_p99": 7.262
+   },
+   "other-process:kdenlive": {
+    "n": 758,
+    "sched_delay_ms_p50": 1.211,
+    "sched_delay_ms_p99": 2.635
+   },
+   "main-process:Qt bearer threa": {
+    "n": 40,
+    "sched_delay_ms_p50": 0.007,
+    "sched_delay_ms_p99": 1.646
+   }
+  }
+ },
+ "examples": [
+  {
+   "window": 0,
+   "duration_ms": 11770.2,
+   "rows": [
+    "      3.3 main-process:QXcbEventQueue  tid 8941 run     0.048 delay   0.035 by Xvfb",
+    "      3.4 main-process:QXcbEventQueue  tid 8941 run     0.013 delay   0.007 by Xvfb",
+    "      3.5 main-process:QXcbEventQueue  tid 8941 run     0.012 delay   0.014 by Xvfb",
+    "      3.5 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.011 by Xvfb",
+    "      3.6 main-process:QXcbEventQueue  tid 8941 run     0.020 delay   0.011 by Xvfb",
+    "      3.6 main-process:QXcbEventQueue  tid 8941 run     0.012 delay   0.012 by Xvfb",
+    "      3.7 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.011 by Xvfb",
+    "      3.7 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.012 by Xvfb",
+    "      3.7 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.012 by Xvfb",
+    "      3.8 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.012 by Xvfb",
+    "      3.8 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.012 by Xvfb",
+    "      3.9 main-process:QXcbEventQueue  tid 8941 run     0.033 delay   0.012 by Xvfb",
+    "      4.0 main-process:QXcbEventQueue  tid 8941 run     0.016 delay   0.007 by Xvfb",
+    "      4.1 main-process:QXcbEventQueue  tid 8941 run     0.011 delay   0.012 by Xvfb",
+    "      4.2 main-process:QXcbEventQueue  tid 8941 run     0.009 delay   0.007 by Xvfb",
+    "      9.6 main-process:QXcbEventQueue  tid 8941 run     0.017 delay   0.018 by Xvfb",
+    "      9.6 MAIN                         tid 8921 run     5.869 delay   0.008 by QXcbEventQueue",
+    "      9.7 main-process:QXcbEventQueue  tid 8941 run     0.009 delay   0.008 by Xvfb",
+    "     15.3 other-process:kdenlive       tid 10401 run    13.571 delay   0.003 by kdenlive",
+    "     16.8 main-process:QXcbEventQueue  tid 8941 run     0.052 delay   0.907 by Xvfb",
+    "     19.8 MAIN                         tid 8921 run     4.396 delay   0.006 by kdenlive_render",
+    "     24.6 main-process:QXcbEventQueue  tid 8941 run     0.021 delay   2.400 by Xvfb",
+    "     26.6 main-process:QXcbEventQueue  tid 8941 run     0.016 delay   0.008 by Xvfb",
+    "     29.6 MAIN                         tid 8921 run     9.524 delay   2.966 by QXcbEventQueue",
+    "     40.6 other-process:kdenlive_render tid 10401 run     0.053 delay   1.876 by Xvfb",
+    "     40.7 other-process:kdenlive_render tid 10401 run     0.016 delay   0.011 by Xvfb",
+    "     40.7 other-process:kdenlive_render tid 10401 run     0.027 delay   0.009 by Xvfb",
+    "     40.8 other-process:kdenlive_render tid 10401 run     0.024 delay   0.009 by Xvfb",
+    "     40.8 other-process:kdenlive_render tid 10401 run     0.014 delay   0.008 by Xvfb",
+    "     40.9 other-process:kdenlive_render tid 10401 run     0.045 delay   0.008 by Xvfb",
+    "     40.9 other-process:kdenlive_render tid 10401 run     0.013 delay   0.009 by Xvfb",
+    "     40.9 other-process:kdenlive_render tid 10401 run     0.007 delay   0.000 by Xvfb",
+    "     41.0 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.0 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.0 other-process:kdenlive_render tid 10401 run     0.008 delay   0.000 by Xvfb",
+    "     41.0 other-process:kdenlive_render tid 10401 run     0.014 delay   0.000 by Xvfb",
+    "     41.0 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.1 other-process:kdenlive_render tid 10401 run     0.015 delay   0.000 by Xvfb",
+    "     41.1 other-process:kdenlive_render tid 10401 run     0.017 delay   0.000 by Xvfb",
+    "     41.1 other-process:kdenlive_render tid 10401 run     0.018 delay   0.000 by Xvfb",
+    "     41.1 other-process:kdenlive_render tid 10401 run     0.008 delay   0.000 by Xvfb",
+    "     41.2 other-process:kdenlive_render tid 10401 run     0.014 delay   0.000 by Xvfb",
+    "     41.2 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.2 other-process:kdenlive_render tid 10401 run     0.015 delay   0.000 by Xvfb",
+    "     41.2 other-process:kdenlive_render tid 10401 run     0.008 delay   0.000 by Xvfb",
+    "     41.2 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.3 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.3 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.3 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.3 other-process:kdenlive_render tid 10401 run     0.018 delay   0.000 by Xvfb",
+    "     41.4 other-process:kdenlive_render tid 10401 run     0.015 delay   0.000 by Xvfb",
+    "     41.4 other-process:kdenlive_render tid 10401 run     0.018 delay   0.000 by Xvfb",
+    "     41.4 other-process:kdenlive_render tid 10401 run     0.018 delay   0.000 by Xvfb",
+    "     41.4 other-process:kdenlive_render tid 10401 run     0.008 delay   0.000 by Xvfb",
+    "     41.4 other-process:kdenlive_render tid 10401 run     0.009 delay   0.000 by Xvfb",
+    "     41.5 other-process:kdenlive_render tid 10401 run     0.018 delay   0.000 by Xvfb",
+    "     41.5 other-process:kdenlive_render tid 10401 run     0.011 delay   0.000 by Xvfb",
+    "     41.5 other-process:kdenlive_render tid 10401 run     0.008 delay   0.000 by Xvfb",
+    "     41.5 other-process:kdenlive_render tid 10401 run     0.047 delay   0.000 by Xvfb",
+    "     41.6 other-process:kdenlive_render tid 10401 run     0.035 delay   0.011 by Xvfb"
+   ]
+  }
+ ]
+}

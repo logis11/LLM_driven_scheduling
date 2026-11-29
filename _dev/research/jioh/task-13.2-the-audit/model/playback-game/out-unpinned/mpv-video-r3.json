@@ -1,0 +1,286 @@
+{
+ "run_dir": "meas-playback-mpv-video-r3-full",
+ "app": "mpv-video",
+ "repeat": "3",
+ "phase": "play",
+ "span_s": 300.002,
+ "tree_threads": 17,
+ "cpus_ms": {
+  "0": 11693.3,
+  "1": 11681.7,
+  "2": 11922.5,
+  "3": 11801.6
+ },
+ "cpu_share": 0.157,
+ "segments": 253029,
+ "wakes": 246196,
+ "resumes_merged": 6833,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.08119,
+   "2": 0.03958,
+   "3": 0.03129,
+   "4": 0.02706
+  },
+  "mean_k_when_any": 2.6663,
+  "max_k": 10
+ },
+ "running": {
+  "share_ge": {
+   "1": 0.0781,
+   "2": 0.03508,
+   "3": 0.026,
+   "4": 0.01781
+  },
+  "max": 5
+ },
+ "tree_busy_stretch_ms": {
+  "n": 89527,
+  "p50": 0.065,
+  "p99": 2.179,
+  "max": 5.982,
+  "n_ge_10ms": 0,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "av:h264:df3": 3.591,
+  "av:h264:df4": 2.86,
+  "worker": 2.457,
+  "av:h264:df1": 2.39,
+  "av:h264:df0": 2.16,
+  "vo": 1.969,
+  "av:h264:df2": 1.864,
+  "mpv": 0.792
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "av:h264:df3": [
+   3.591,
+   3.859
+  ],
+  "av:h264:df4": [
+   2.86,
+   3.163
+  ],
+  "worker": [
+   2.41,
+   2.479
+  ],
+  "av:h264:df1": [
+   2.39,
+   2.483
+  ],
+  "av:h264:df0": [
+   2.16,
+   2.911
+  ],
+  "vo": [
+   1.969,
+   1.981
+  ],
+  "av:h264:df2": [
+   1.864,
+   2.513
+  ],
+  "mpv": [
+   0.792,
+   2.239
+  ]
+ },
+ "thread_cpu_ms": {
+  "worker": 20048.7,
+  "vo": 13389.1,
+  "mpv": 2319.0,
+  "av:h264:df0": 1873.0,
+  "av:h264:df1": 1872.0,
+  "av:h264:df3": 1869.3,
+  "av:h264:df2": 1862.2,
+  "av:h264:df4": 1829.1,
+  "lua/osc": 1370.2,
+  "demux": 406.8
+ },
+ "wake_graph_top": [
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "vo",
+   "n": 75199,
+   "in_tree": false
+  },
+  {
+   "waker": "vo",
+   "wakee": "worker",
+   "n": 28696,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "demux",
+   "n": 19937,
+   "in_tree": true
+  },
+  {
+   "waker": "lua/osc",
+   "wakee": "mpv",
+   "n": 18199,
+   "in_tree": true
+  },
+  {
+   "waker": "worker",
+   "wakee": "vo",
+   "n": 15591,
+   "in_tree": true
+  },
+  {
+   "waker": "vo",
+   "wakee": "mpv",
+   "n": 14008,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "vo",
+   "n": 11635,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "lua/osc",
+   "n": 10010,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "vo",
+   "n": 8911,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "lua/osc",
+   "n": 8265,
+   "in_tree": false
+  },
+  {
+   "waker": "mpv",
+   "wakee": "ao",
+   "n": 6131,
+   "in_tree": true
+  },
+  {
+   "waker": "ao",
+   "wakee": "mpv",
+   "n": 5928,
+   "in_tree": true
+  },
+  {
+   "waker": "timer",
+   "wakee": "ao",
+   "n": 5566,
+   "in_tree": false
+  },
+  {
+   "waker": "worker",
+   "wakee": "lua/osc",
+   "n": 3359,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "av:h264:df0",
+   "n": 1817,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "av:h264:df4",
+   "n": 1815,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "av:h264:df1",
+   "n": 1811,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "av:h264:df2",
+   "n": 1810,
+   "in_tree": true
+  },
+  {
+   "waker": "mpv",
+   "wakee": "av:h264:df3",
+   "n": 1809,
+   "in_tree": true
+  },
+  {
+   "waker": "demux",
+   "wakee": "mpv",
+   "n": 1234,
+   "in_tree": true
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.157,
+  "p90": 0.162,
+  "max": 0.1741
+ },
+ "ref": {
+  "component": "vo",
+  "wakes": 111414,
+  "cpu_ms": 13389.1,
+  "woken_by": {
+   "ext:Xvfb": 0.6749,
+   "worker": 0.1399,
+   "mpv": 0.1044,
+   "timer": 0.08,
+   "av:h264:df1": 0.0001,
+   "av:h264:df4": 0.0001,
+   "av:h264:df3": 0.0001,
+   "av:h264:df2": 0.0001
+  },
+  "sch_delay_ms": {
+   "p50": 0.009,
+   "p99": 0.036,
+   "max": 1.967,
+   "share_over_ms": {
+    "1.0": 0.00022,
+    "5.0": 0.0,
+    "10.0": 0.0
+   }
+  },
+  "interval_ms": {
+   "p1": 0.043,
+   "p50": 0.088,
+   "p99": 31.55,
+   "max": 73.282
+  },
+  "run_ms": {
+   "p50": 0.045,
+   "p99": 1.014,
+   "max": 1.969
+  }
+ },
+ "cycles": {
+  "n": 1211,
+  "period_ms": 247.3165,
+  "work_ms": {
+   "mean": 38.8239,
+   "p50": 16.986,
+   "p99": 215.204,
+   "max": 265.795
+  },
+  "ref_share_of_work": 0.2843,
+  "last_segment_end_from_start_ms": {
+   "p50": 100.339,
+   "p99": 1399.96
+  },
+  "work_over_period_share": 0.0,
+  "work_over_mean_period_share": 0.00248,
+  "in_saturated_seconds": {
+   "cycles": 0,
+   "work_over_period": 0
+  }
+ }
+}

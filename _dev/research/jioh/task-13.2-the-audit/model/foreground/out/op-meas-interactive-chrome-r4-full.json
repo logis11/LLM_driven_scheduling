@@ -1,0 +1,292 @@
+{
+ "app": "chrome",
+ "repeat": "4",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-20/x-foreground/interactive-chrome-from438/35667467067/meas-interactive-chrome-r4-full",
+ "main_pid": 3326,
+ "windows": 56,
+ "duration_ms_p50": 463.327,
+ "cpu_share_inside_windows": {
+  "other-process:chrome": 0.5515,
+  "other-process:ThreadPoolForeg": 0.1589,
+  "MAIN": 0.1065,
+  "other-process:VizCompositorTh": 0.0945,
+  "other-process:Chrome_ChildIOT": 0.035,
+  "main-process:Chrome_IOThread": 0.0199,
+  "other-process:Compositor": 0.017,
+  "main-process:CompositorTileW": 0.0093,
+  "main-process:ThreadPoolForeg": 0.0063,
+  "main-process:ThreadPoolSingl": 0.0006,
+  "other-process:HangWatcher": 0.0004,
+  "other-process:ThreadPoolServi": 0.0001,
+  "main-process:ThreadPoolServi": 0.0,
+  "main-process:MemoryInfra": 0.0,
+  "other-process:PerfettoTrace": 0.0,
+  "other-process:ThreadPoolSingl": 0.0,
+  "main-process:CacheThread_Blo": 0.0,
+  "main-process:HangWatcher": 0.0
+ },
+ "largest_run_thread": {
+  "other-process:chrome": 56
+ },
+ "largest_run_ms_p50": 121.588,
+ "largest_run_offset_ms_p50": 98.659,
+ "main_blocks_inside_windows_woken_by": {
+  "main-process:Chrome_IOThread": {
+   "n": 4938,
+   "gap_ms_p50": 0.316,
+   "gap_ms_max": 22.636
+  },
+  "main-process:CompositorTileW": {
+   "n": 910,
+   "gap_ms_p50": 0.074,
+   "gap_ms_max": 8.986
+  },
+  "other-process:chrome": {
+   "n": 417,
+   "gap_ms_p50": 6.065,
+   "gap_ms_max": 20.185
+  },
+  "main-process:ThreadPoolForeg": {
+   "n": 178,
+   "gap_ms_p50": 0.332,
+   "gap_ms_max": 10.55
+  },
+  "outside:swapper": {
+   "n": 99,
+   "gap_ms_p50": 4.076,
+   "gap_ms_max": 16.061
+  },
+  "outside:Xvfb": {
+   "n": 97,
+   "gap_ms_p50": 0.017,
+   "gap_ms_max": 2.195
+  },
+  "other-process:ThreadPoolForeg": {
+   "n": 49,
+   "gap_ms_p50": 13.274,
+   "gap_ms_max": 23.689
+  },
+  "other-process:VizCompositorTh": {
+   "n": 46,
+   "gap_ms_p50": 9.898,
+   "gap_ms_max": 20.973
+  },
+  "other-process:Chrome_ChildIOT": {
+   "n": 5,
+   "gap_ms_p50": 3.066,
+   "gap_ms_max": 14.98
+  },
+  "other-process:Compositor": {
+   "n": 3,
+   "gap_ms_p50": 1.07,
+   "gap_ms_max": 12.103
+  }
+ },
+ "other_groups_inside_windows": {
+  "other-process:chrome": {
+   "wakes": 3284,
+   "cpu_ms": 10317.8,
+   "sched_delay_ms_p50": 0.011,
+   "sched_delay_ms_p99": 2.868,
+   "woken_while_main_in_a_run": 1703,
+   "woken_inside_the_largest_run": 236
+  },
+  "other-process:ThreadPoolForeg": {
+   "wakes": 8894,
+   "cpu_ms": 2972.8,
+   "sched_delay_ms_p50": 0.004,
+   "sched_delay_ms_p99": 4.529,
+   "woken_while_main_in_a_run": 1805,
+   "woken_inside_the_largest_run": 2715
+  },
+  "other-process:VizCompositorTh": {
+   "wakes": 3944,
+   "cpu_ms": 1767.2,
+   "sched_delay_ms_p50": 0.011,
+   "sched_delay_ms_p99": 5.829,
+   "woken_while_main_in_a_run": 1462,
+   "woken_inside_the_largest_run": 1334
+  },
+  "other-process:Chrome_ChildIOT": {
+   "wakes": 14475,
+   "cpu_ms": 655.6,
+   "sched_delay_ms_p50": 0.006,
+   "sched_delay_ms_p99": 3.349,
+   "woken_while_main_in_a_run": 9517,
+   "woken_inside_the_largest_run": 3070
+  },
+  "main-process:Chrome_IOThread": {
+   "wakes": 15211,
+   "cpu_ms": 372.1,
+   "sched_delay_ms_p50": 0.005,
+   "sched_delay_ms_p99": 2.364,
+   "woken_while_main_in_a_run": 9556,
+   "woken_inside_the_largest_run": 3139
+  },
+  "other-process:Compositor": {
+   "wakes": 3751,
+   "cpu_ms": 317.7,
+   "sched_delay_ms_p50": 0.006,
+   "sched_delay_ms_p99": 3.88,
+   "woken_while_main_in_a_run": 1537,
+   "woken_inside_the_largest_run": 1037
+  },
+  "main-process:CompositorTileW": {
+   "wakes": 1743,
+   "cpu_ms": 174.7,
+   "sched_delay_ms_p50": 0.039,
+   "sched_delay_ms_p99": 2.912,
+   "woken_while_main_in_a_run": 1743,
+   "woken_inside_the_largest_run": 523
+  },
+  "main-process:ThreadPoolForeg": {
+   "wakes": 3937,
+   "cpu_ms": 118.1,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 2.552,
+   "woken_while_main_in_a_run": 3898,
+   "woken_inside_the_largest_run": 377
+  },
+  "main-process:ThreadPoolSingl": {
+   "wakes": 619,
+   "cpu_ms": 10.4,
+   "sched_delay_ms_p50": 0.003,
+   "sched_delay_ms_p99": 0.678,
+   "woken_while_main_in_a_run": 528,
+   "woken_inside_the_largest_run": 99
+  },
+  "other-process:HangWatcher": {
+   "wakes": 26,
+   "cpu_ms": 6.8,
+   "sched_delay_ms_p50": 0.018,
+   "sched_delay_ms_p99": 5.448,
+   "woken_while_main_in_a_run": 6,
+   "woken_inside_the_largest_run": 7
+  },
+  "other-process:ThreadPoolServi": {
+   "wakes": 73,
+   "cpu_ms": 1.5,
+   "sched_delay_ms_p50": 0.75,
+   "sched_delay_ms_p99": 5.996,
+   "woken_while_main_in_a_run": 17,
+   "woken_inside_the_largest_run": 42
+  },
+  "main-process:ThreadPoolServi": {
+   "wakes": 43,
+   "cpu_ms": 0.6,
+   "sched_delay_ms_p50": 0.273,
+   "sched_delay_ms_p99": 3.935,
+   "woken_while_main_in_a_run": 42,
+   "woken_inside_the_largest_run": 2
+  },
+  "main-process:MemoryInfra": {
+   "wakes": 3,
+   "cpu_ms": 0.6,
+   "sched_delay_ms_p50": 2.694,
+   "sched_delay_ms_p99": 5.481,
+   "woken_while_main_in_a_run": 2,
+   "woken_inside_the_largest_run": 0
+  },
+  "other-process:PerfettoTrace": {
+   "wakes": 6,
+   "cpu_ms": 0.2,
+   "sched_delay_ms_p50": 0.012,
+   "sched_delay_ms_p99": 2.364,
+   "woken_while_main_in_a_run": 1,
+   "woken_inside_the_largest_run": 2
+  },
+  "other-process:ThreadPoolSingl": {
+   "wakes": 8,
+   "cpu_ms": 0.2,
+   "sched_delay_ms_p50": 0.004,
+   "sched_delay_ms_p99": 0.51,
+   "woken_while_main_in_a_run": 2,
+   "woken_inside_the_largest_run": 0
+  },
+  "main-process:CacheThread_Blo": {
+   "wakes": 3,
+   "cpu_ms": 0.1,
+   "sched_delay_ms_p50": 0.225,
+   "sched_delay_ms_p99": 1.3,
+   "woken_while_main_in_a_run": 1,
+   "woken_inside_the_largest_run": 1
+  },
+  "main-process:HangWatcher": {
+   "wakes": 1,
+   "cpu_ms": 0.0,
+   "sched_delay_ms_p50": 0.429,
+   "sched_delay_ms_p99": 0.429,
+   "woken_while_main_in_a_run": 1,
+   "woken_inside_the_largest_run": 0
+  }
+ },
+ "main_wakes_inside_windows": {
+  "wakes": 6798,
+  "sched_delay_ms_p50": 0.011,
+  "sched_delay_ms_p99": 3.417,
+  "served_while_other_work_went_on_after_strict": {
+   "other-process:chrome": 4676,
+   "other-process:VizCompositorTh": 2021,
+   "other-process:ThreadPoolForeg": 1029,
+   "main-process:Chrome_IOThread": 805,
+   "other-process:Chrome_ChildIOT": 802,
+   "other-process:Compositor": 424,
+   "other-process:HangWatcher": 2,
+   "other-process:ThreadPoolServi": 2,
+   "main-process:ThreadPoolForeg": 1
+  },
+  "woken_while_other_in_a_run": {
+   "main-process:Chrome_IOThread": {
+    "n": 5023,
+    "sched_delay_ms_p50": 0.01,
+    "sched_delay_ms_p99": 2.999
+   },
+   "other-process:chrome": {
+    "n": 4703,
+    "sched_delay_ms_p50": 0.011,
+    "sched_delay_ms_p99": 3.658
+   },
+   "other-process:VizCompositorTh": {
+    "n": 2086,
+    "sched_delay_ms_p50": 0.01,
+    "sched_delay_ms_p99": 2.217
+   },
+   "other-process:ThreadPoolForeg": {
+    "n": 1055,
+    "sched_delay_ms_p50": 0.029,
+    "sched_delay_ms_p99": 5.998
+   },
+   "main-process:CompositorTileW": {
+    "n": 910,
+    "sched_delay_ms_p50": 0.063,
+    "sched_delay_ms_p99": 4.698
+   },
+   "other-process:Chrome_ChildIOT": {
+    "n": 828,
+    "sched_delay_ms_p50": 0.009,
+    "sched_delay_ms_p99": 2.057
+   },
+   "other-process:Compositor": {
+    "n": 455,
+    "sched_delay_ms_p50": 0.012,
+    "sched_delay_ms_p99": 3.758
+   },
+   "main-process:ThreadPoolForeg": {
+    "n": 179,
+    "sched_delay_ms_p50": 0.148,
+    "sched_delay_ms_p99": 5.845
+   },
+   "other-process:HangWatcher": {
+    "n": 3,
+    "sched_delay_ms_p50": 0.76,
+    "sched_delay_ms_p99": 7.678
+   },
+   "other-process:ThreadPoolServi": {
+    "n": 2,
+    "sched_delay_ms_p50": 0.027,
+    "sched_delay_ms_p99": 0.049
+   }
+  }
+ },
+ "examples": []
+}

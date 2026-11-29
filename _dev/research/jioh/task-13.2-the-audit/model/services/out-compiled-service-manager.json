@@ -1,0 +1,17 @@
+{
+ "archetype": "service-manager",
+ "hours": 24.0,
+ "components": {
+  "pid1/systemd[event]": {
+   "wakes": 5948,
+   "cpu_us": 990295,
+   "behind_other": 0,
+   "behind_own": 1,
+   "delay_us": 17,
+   "dropped": 0,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 0.003
+  }
+ }
+}

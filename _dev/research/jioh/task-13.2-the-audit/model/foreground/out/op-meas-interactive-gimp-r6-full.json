@@ -1,0 +1,99 @@
+{
+ "app": "gimp",
+ "repeat": "6",
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-18/x-foreground/interactive-gimp-from10/35430758081/meas-interactive-gimp-r6-full",
+ "main_pid": 4012,
+ "windows": 49,
+ "duration_ms_p50": 2340.288,
+ "cpu_share_inside_windows": {
+  "MAIN": 0.9996,
+  "other-process:script-fu": 0.0004
+ },
+ "largest_run_thread": {
+  "MAIN": 49
+ },
+ "largest_run_ms_p50": 2422.536,
+ "largest_run_offset_ms_p50": 1.233,
+ "main_blocks_inside_windows_woken_by": {
+  "other-process:script-fu": {
+   "n": 179,
+   "gap_ms_p50": 0.123,
+   "gap_ms_max": 1.589
+  },
+  "other-process:Xvfb": {
+   "n": 2,
+   "gap_ms_p50": 0.039,
+   "gap_ms_max": 0.052
+  },
+  "outside:khugepaged": {
+   "n": 1,
+   "gap_ms_p50": 0.477,
+   "gap_ms_max": 0.477
+  }
+ },
+ "other_groups_inside_windows": {
+  "other-process:script-fu": {
+   "wakes": 1341,
+   "cpu_ms": 45.4,
+   "sched_delay_ms_p50": 0.005,
+   "sched_delay_ms_p99": 0.053,
+   "woken_while_main_in_a_run": 1195,
+   "woken_inside_the_largest_run": 724
+  }
+ },
+ "main_wakes_inside_windows": {
+  "wakes": 231,
+  "sched_delay_ms_p50": 0.007,
+  "sched_delay_ms_p99": 0.027,
+  "served_while_other_work_went_on_after_strict": {
+   "other-process:script-fu": 80
+  },
+  "woken_while_other_in_a_run": {
+   "other-process:script-fu": {
+    "n": 228,
+    "sched_delay_ms_p50": 0.007,
+    "sched_delay_ms_p99": 0.026
+   }
+  }
+ },
+ "examples": [
+  {
+   "window": 0,
+   "duration_ms": 2250.9,
+   "rows": [
+    "      0.1 other-process:script-fu      tid 4247 run     0.015 delay   0.010 by python3",
+    "      0.1 other-process:script-fu      tid 4247 run     0.087 delay   0.000 by python3",
+    "      0.2 other-process:script-fu      tid 4247 run     0.019 delay   0.004 by gimp",
+    "      0.3 other-process:script-fu      tid 4247 run     0.012 delay   0.004 by gimp",
+    "      0.3 other-process:script-fu      tid 4247 run     0.012 delay   0.004 by gimp",
+    "      0.3 other-process:script-fu      tid 4247 run     0.019 delay   0.003 by gimp",
+    "      0.4 other-process:script-fu      tid 4247 run     0.016 delay   0.007 by swapper",
+    "      0.5 other-process:script-fu      tid 4247 run     0.012 delay   0.003 by gimp",
+    "      0.5 other-process:script-fu      tid 4247 run     0.010 delay   0.003 by gimp",
+    "      0.5 other-process:script-fu      tid 4247 run     0.011 delay   0.003 by gimp",
+    "      0.6 other-process:script-fu      tid 4247 run     0.012 delay   0.003 by gimp",
+    "      0.6 other-process:script-fu      tid 4247 run     0.015 delay   0.003 by gimp",
+    "      0.7 other-process:script-fu      tid 4247 run     0.036 delay   0.017 by swapper",
+    "      0.8 MAIN                         tid 4012 run     2.861 delay   0.005 by script-fu",
+    "      0.8 other-process:script-fu      tid 4247 run     0.012 delay   0.004 by gimp",
+    "      0.8 other-process:script-fu      tid 4247 run     0.011 delay   0.003 by gimp",
+    "      0.9 other-process:script-fu      tid 4247 run     0.011 delay   0.003 by gimp",
+    "      0.9 other-process:script-fu      tid 4247 run     0.012 delay   0.003 by gimp",
+    "      0.9 other-process:script-fu      tid 4247 run     0.011 delay   0.004 by gimp",
+    "      1.0 other-process:script-fu      tid 4247 run     0.012 delay   0.003 by gimp",
+    "      3.7 other-process:script-fu      tid 4247 run     0.023 delay   0.016 by gimp",
+    "      3.7 MAIN                         tid 4012 run  1408.339 delay   0.003 by script-fu",
+    "   1412.1 other-process:script-fu      tid 4247 run     0.028 delay   0.006 by gimp",
+    "   1412.3 MAIN                         tid 4012 run   910.443 delay   0.010 by Xvfb",
+    "   2240.4 other-process:script-fu      tid 4247 run     0.028 delay   0.006 by gimp",
+    "   2242.5 other-process:script-fu      tid 4247 run     0.020 delay   0.006 by gimp",
+    "   2248.2 other-process:script-fu      tid 4247 run     0.028 delay   0.006 by gimp",
+    "   2248.4 other-process:script-fu      tid 4247 run     0.022 delay   0.009 by gimp",
+    "   2248.6 other-process:script-fu      tid 4247 run     0.027 delay   0.006 by gimp",
+    "   2250.6 other-process:script-fu      tid 4247 run     0.014 delay   0.006 by gimp",
+    "   2250.7 other-process:script-fu      tid 4247 run     0.101 delay   0.017 by gimp",
+    "   2250.9 other-process:script-fu      tid 4247 run     0.044 delay   0.013 by python3"
+   ]
+  }
+ ]
+}

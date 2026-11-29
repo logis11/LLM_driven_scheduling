@@ -1,0 +1,72 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-background-2026-10-03/x/meas-background-mnist-r6-full",
+ "phase": "mnist-train",
+ "measured_cpu": 3,
+ "processes": 1,
+ "threads_with_rows": 1,
+ "process_comms": [
+  "python"
+ ],
+ "span_s": 1399.513,
+ "cpu_s": 1399.391,
+ "cpu_off_measured_cpu_ms": 0.934,
+ "saturation": 0.99991,
+ "runnable_threads_time_share": {
+  "0": 0.0,
+  "1": 1.0
+ },
+ "runnable_threads_mean_while_any": 1.0,
+ "runnable_threads_max": 1,
+ "cpu_share_by_runnable_threads": {
+  "1": 1.0
+ },
+ "per_thread_runs_pooled": {
+  "runs_ms": {
+   "n": 25,
+   "p50": 226.849,
+   "p90": 276452.593,
+   "p99": 348132.584,
+   "max": 348132.584,
+   "sum": 1399391.004
+  },
+  "share_past_slice": {
+   "10ms": 0.9999,
+   "50ms": 0.9995,
+   "100ms": 0.9991
+  }
+ },
+ "merged_stream_from_records": {
+  "program_gaps": 24,
+  "busy_period_cpu_ms": {
+   "n": 25,
+   "p50": 226.849,
+   "p90": 276452.593,
+   "p99": 348132.584,
+   "max": 348132.584,
+   "sum": 1399391.004
+  },
+  "share_past_slice": {
+   "10ms": 0.9999,
+   "50ms": 0.9995,
+   "100ms": 0.9991
+  }
+ },
+ "threads": {
+  "python[27716/27716]": {
+   "cpu_share": 1.0,
+   "runs_between_blocks_ms": {
+    "n": 25,
+    "p50": 226.849,
+    "p90": 276452.593,
+    "p99": 348132.584,
+    "max": 348132.584,
+    "sum": 1399391.004
+   },
+   "share_past_slice": {
+    "10ms": 0.9999,
+    "50ms": 0.9995,
+    "100ms": 0.9991
+   }
+  }
+ }
+}

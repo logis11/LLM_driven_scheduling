@@ -1,0 +1,265 @@
+set,workload_id,condition,role,point,entity,metric,window,wakes,p99_ms,self_share,self_share_slowest_tenth,fg_cpu_s,fg_batch_share,fg_periodic,others
+core,c1-backup,fixed,,,editor,app_latency,,63601,691.4,1.000,1.000,95.32,0.289,False,
+core,c1-backup,oracle,,,editor,app_latency,,63601,691.4,1.000,1.000,95.32,0.289,False,
+core,c1-browsing,fixed,,,browser,input_latency,,123,4.7,1.000,1.000,1.04,0.274,False,renderers.4 0.0s b0.00; renderers.2 0.0s b0.00; renderers.1 0.0s b0.00
+core,c1-browsing,oracle,,,browser,input_latency,,123,4.7,1.000,1.000,1.04,0.274,False,renderers.4 0.0s b0.00; renderers.2 0.0s b0.00; renderers.1 0.0s b0.00
+core,c1-compile,fixed,,,editor,input_latency,,2544,236085.8,0.192,0.135,253.57,0.993,False,build.j381.cc1 5.7s b1.00; build.j939.cc1 5.2s b1.00; build.j347.cc1 4.0s b1.00
+core,c1-compile,oracle,,,editor,input_latency,,2544,3658.0,0.655,0.822,253.52,0.847,False,build.j381.cc1 5.7s b0.98; build.j939.cc1 5.2s b0.98; build.j347.cc1 4.0s b0.97
+core,c1-compile@corner-high,fixed,,,editor,input_latency,,2544,231871.8,0.192,0.137,253.52,0.993,False,build.j381.cc1 5.7s b1.00; build.j939.cc1 5.2s b1.00; build.j347.cc1 4.0s b1.00
+core,c1-compile@corner-high,oracle,,,editor,input_latency,,2544,5507.9,0.656,0.791,253.52,0.848,False,build.j381.cc1 5.7s b0.98; build.j939.cc1 5.2s b0.98; build.j347.cc1 4.0s b0.97
+core,c1-compile@corner-low,fixed,,,editor,input_latency,,2544,239322.2,0.195,0.132,253.67,0.992,False,build.j381.cc1 5.7s b1.00; build.j939.cc1 5.2s b1.00; build.j347.cc1 4.0s b1.00
+core,c1-compile@corner-low,oracle,,,editor,input_latency,,2544,3795.7,0.651,0.838,253.49,0.844,False,build.j381.cc1 5.7s b0.98; build.j939.cc1 5.2s b0.98; build.j347.cc1 4.0s b0.97
+core,c1-compile@venue-x0.8,fixed,,,editor,input_latency,,2544,113456.3,0.151,0.137,206.67,0.957,False,build.j381.cc1 4.6s b1.00; build.j939.cc1 4.2s b1.00; build.j347.cc1 3.2s b1.00
+core,c1-compile@venue-x0.8,oracle,,,editor,input_latency,,2544,2190.2,0.541,0.537,206.30,0.688,False,build.j381.cc1 4.6s b0.98; build.j939.cc1 4.2s b0.98; build.j347.cc1 3.2s b0.97
+core,c1-compile@venue-x1.25,fixed,,,editor,input_latency,,2544,278020.9,0.153,0.155,230.69,0.998,False,build.j381.cc1 7.2s b1.00; build.j939.cc1 6.5s b1.00; build.j347.cc1 5.0s b1.00
+core,c1-compile@venue-x1.25,oracle,,,editor,input_latency,,2544,7233.0,0.696,0.784,316.38,0.902,False,build.j381.cc1 7.2s b0.99; build.j939.cc1 6.5s b0.98; build.j347.cc1 5.0s b0.98
+core,c1-dev,fixed,,,editor,input_latency,,186,3300.5,1.000,1.000,19.61,0.947,False,
+core,c1-dev,oracle,,,editor,input_latency,,186,3300.5,1.000,1.000,19.61,0.947,False,
+core,c1-gaming,fixed,,,,no latency term,,,,,,,,,game.chain.5 5.2s b0.00; game.chain.10 4.3s b0.00; game.chain.11 4.2s b0.00
+core,c1-gaming,oracle,,,,no latency term,,,,,,,,,game.chain.5 5.2s b0.00; game.chain.10 4.3s b0.00; game.chain.11 4.2s b0.00
+core,c1-idle,fixed,,,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00; audio-srv 0.0s b0.00
+core,c1-idle,oracle,,,,no latency term,,,,,,,,,shell 0.0s b0.00; init 0.0s b0.00; audio-srv 0.0s b0.00
+core,c1-indexing,fixed,,,editor,input_latency,,47,892.4,1.000,1.000,5.33,0.802,False,
+core,c1-indexing,oracle,,,editor,input_latency,,47,892.4,1.000,1.000,5.33,0.802,False,
+core,c1-mail,fixed,,,mailer,input_latency,,35,5.4,1.000,1.000,2.28,0.842,False,
+core,c1-mail,oracle,,,mailer,input_latency,,35,5.4,1.000,1.000,2.28,0.842,False,
+core,c1-media,fixed,,,,no latency term,,,,,,,,,
+core,c1-media,oracle,,,,no latency term,,,,,,,,,
+core,c1-meeting,fixed,,,,no latency term,,,,,,,,,
+core,c1-meeting,oracle,,,,no latency term,,,,,,,,,
+core,c1-ml-train,fixed,,,editor,input_latency,,1984,7991.3,0.302,0.300,209.80,0.918,False,
+core,c1-ml-train,oracle,,,editor,input_latency,,1984,1926.2,0.528,0.498,214.09,0.516,False,
+core,c1-ml-train@corner-high,fixed,,,editor,input_latency,,1984,7991.3,0.303,0.300,209.86,0.918,False,
+core,c1-ml-train@corner-high,oracle,,,editor,input_latency,,1984,1926.3,0.527,0.495,214.09,0.516,False,
+core,c1-ml-train@corner-low,fixed,,,editor,input_latency,,1984,7240.6,0.304,0.307,209.85,0.918,False,
+core,c1-ml-train@corner-low,oracle,,,editor,input_latency,,1984,1926.4,0.528,0.498,214.08,0.516,False,
+core,c1-ml-train@venue-x0.8,fixed,,,editor,input_latency,,1984,3692.6,0.311,0.302,170.21,0.876,False,
+core,c1-ml-train@venue-x0.8,oracle,,,editor,input_latency,,1984,1356.8,0.552,0.493,172.37,0.378,False,
+core,c1-ml-train@venue-x1.25,fixed,,,editor,input_latency,,1984,17486.7,0.306,0.300,258.64,0.938,False,
+core,c1-ml-train@venue-x1.25,oracle,,,editor,input_latency,,1984,3378.3,0.517,0.494,265.72,0.643,False,
+core,c1-office,fixed,,,writer,input_latency,,270,6.9,1.000,1.000,1.36,0.053,False,browser 0.2s b0.00; mail 0.1s b0.29; renderers.4 0.0s b0.00
+core,c1-office,oracle,,,writer,input_latency,,270,6.9,1.000,1.000,1.36,0.053,False,browser 0.2s b0.00; mail 0.1s b0.29; renderers.4 0.0s b0.00
+core,c1-photo,fixed,,,photo-editor,app_latency,,533,939.7,1.000,1.000,2.65,0.936,False,
+core,c1-photo,oracle,,,photo-editor,app_latency,,533,939.7,1.000,1.000,2.65,0.936,False,
+core,c1-render,fixed,,,editor,app_latency,,15964,535.9,0.943,0.977,21.96,0.576,False,
+core,c1-render,oracle,,,editor,app_latency,,15964,571.4,0.780,0.846,19.96,0.449,False,
+core,c1-render@venue-x0.8,fixed,,,editor,app_latency,,15964,305.4,0.943,0.972,18.69,0.444,False,
+core,c1-render@venue-x0.8,oracle,,,editor,app_latency,,15964,355.9,0.677,0.663,17.11,0.308,False,
+core,c1-render@venue-x1.25,fixed,,,editor,app_latency,,15964,1081.4,0.961,1.000,25.18,0.707,False,
+core,c1-render@venue-x1.25,oracle,,,editor,app_latency,,15964,1081.4,0.877,1.000,22.50,0.640,False,
+core,c1-transcode,fixed,,,video-editor,app_latency,,1014792,448.1,0.554,0.577,1211.37,0.258,False,
+core,c1-transcode,oracle,,,video-editor,app_latency,,1014792,109.0,0.737,0.739,1460.99,0.051,False,
+core,c1-transcode@venue-x0.8,fixed,,,video-editor,app_latency,,1014792,253.4,0.553,0.555,1145.37,0.171,False,
+core,c1-transcode@venue-x0.8,oracle,,,video-editor,app_latency,,1014792,64.7,0.733,0.732,1256.95,0.030,False,
+core,c1-transcode@venue-x1.25,fixed,,,video-editor,app_latency,,1014792,717.8,0.543,0.584,1189.02,0.376,False,
+core,c1-transcode@venue-x1.25,oracle,,,video-editor,app_latency,,1014792,196.7,0.739,0.742,1673.80,0.078,False,
+core,c1-video-edit,fixed,,,editor,app_latency,,17375,887.1,1.000,1.000,26.33,0.555,False,
+core,c1-video-edit,oracle,,,editor,app_latency,,17375,887.1,1.000,1.000,26.33,0.555,False,
+core,c2-p1a,fixed,,,editor,input_latency,60000000-99435000,188,13088.9,0.300,0.300,43.78,0.975,False,
+core,c2-p1a,oracle,,,editor,input_latency,60000000-99435000,188,6890.1,0.533,0.528,48.94,0.964,False,
+core,c2-p1a@corner-high,fixed,,,editor,input_latency,60000000-99435000,188,13088.9,0.300,0.300,43.78,0.975,False,
+core,c2-p1a@corner-high,oracle,,,editor,input_latency,60000000-99435000,188,6889.9,0.533,0.528,48.95,0.964,False,
+core,c2-p1a@corner-low,fixed,,,editor,input_latency,60000000-99435000,188,13088.9,0.300,0.300,43.78,0.975,False,
+core,c2-p1a@corner-low,oracle,,,editor,input_latency,60000000-99435000,188,6890.2,0.533,0.528,48.95,0.964,False,
+core,c2-p1a@replay,fixed,,,editor,input_latency,60000000-99435000,188,13088.9,0.300,0.300,43.73,0.977,False,
+core,c2-p1a@replay,oracle,,,editor,input_latency,60000000-99435000,188,6833.6,0.534,0.529,48.87,0.966,False,
+core,c2-p1a@seg1-120s,fixed,,,editor,input_latency,60000000-99435000,271,1109.6,1.000,1.000,61.71,0.965,False,
+core,c2-p1a@seg1-120s,oracle,,,editor,input_latency,60000000-99435000,271,1109.6,1.000,1.000,68.17,0.967,False,
+core,c2-p1a@seg1-30s,fixed,,,editor,input_latency,60000000-99435000,41,4686.5,0.299,0.300,33.70,0.982,False,
+core,c2-p1a@seg1-30s,oracle,,,editor,input_latency,60000000-99435000,41,7452.5,0.480,0.471,32.89,0.981,False,
+core,c2-p1a@venue-x0.8,fixed,,,editor,input_latency,60000000-99435000,188,12418.1,0.300,0.300,36.46,0.955,False,
+core,c2-p1a@venue-x0.8,oracle,,,editor,input_latency,60000000-99435000,188,3873.0,0.535,0.559,41.27,0.924,False,
+core,c2-p1a@venue-x1.25,fixed,,,editor,input_latency,60000000-99435000,188,13447.7,0.353,0.300,53.01,0.987,False,
+core,c2-p1a@venue-x1.25,oracle,,,editor,input_latency,60000000-99435000,188,12418.8,0.466,0.467,56.68,0.987,False,
+core,c2-p1b,fixed,,,editor,input_latency,60000000-99435000,188,2107.7,1.000,1.000,51.72,0.964,False,hog 39.4s b0.81
+core,c2-p1b,oracle,,,editor,input_latency,60000000-99435000,188,2107.7,1.000,1.000,51.72,0.964,False,hog 39.4s b0.81
+core,c2-p2a,fixed,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.24; game.chain.11 10.4s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a,oracle,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.26; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a-idle,fixed,,,,no latency term,,,,,,,,,game.chain.14 11.0s b0.00; game.chain.11 10.9s b0.00; game.chain.7 9.0s b0.00
+core,c2-p2a-idle,oracle,,,,no latency term,,,,,,,,,game.chain.14 11.0s b0.00; game.chain.11 10.9s b0.00; game.chain.7 9.0s b0.00
+core,c2-p2a@chain-x1.2,fixed,,,,no latency term,,,,,,,,,game.chain.11 10.2s b0.99; game.chain.14 9.9s b0.98; game.chain.7 9.6s b0.98
+core,c2-p2a@chain-x1.2,oracle,,,,no latency term,,,,,,,,,game.chain.11 10.2s b0.99; game.chain.14 10.0s b0.98; game.chain.7 9.6s b0.98
+core,c2-p2a@chain-x1.4,fixed,,,,no latency term,,,,,,,,,game.chain.11 9.6s b0.99; game.chain.14 9.5s b0.99; game.chain.7 9.1s b1.00
+core,c2-p2a@chain-x1.4,oracle,,,,no latency term,,,,,,,,,game.chain.11 9.6s b0.99; game.chain.14 9.5s b0.99; game.chain.7 9.1s b1.00
+core,c2-p2a@corner-high,fixed,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.24; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@corner-high,oracle,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.4s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@corner-low,fixed,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@corner-low,oracle,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.24; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@seg1-120s,fixed,,,,no latency term,,,,,,,,,game.chain.14 18.2s b0.15; game.chain.11 18.0s b0.16; game.chain.7 15.2s b0.00
+core,c2-p2a@seg1-120s,oracle,,,,no latency term,,,,,,,,,game.chain.14 18.2s b0.14; game.chain.11 18.0s b0.16; game.chain.7 15.2s b0.00
+core,c2-p2a@seg1-30s,fixed,,,,no latency term,,,,,,,,,game.chain.11 6.7s b0.42; game.chain.14 6.7s b0.40; game.chain.7 5.8s b0.00
+core,c2-p2a@seg1-30s,oracle,,,,no latency term,,,,,,,,,game.chain.11 6.7s b0.42; game.chain.14 6.7s b0.37; game.chain.7 5.8s b0.00
+core,c2-p2a@venue-x0.8,fixed,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.4s b0.26; game.chain.7 9.0s b0.00
+core,c2-p2a@venue-x0.8,oracle,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@venue-x1.25,fixed,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.5s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2a@venue-x1.25,oracle,,,,no latency term,,,,,,,,,game.chain.14 10.5s b0.25; game.chain.11 10.4s b0.27; game.chain.7 9.0s b0.00
+core,c2-p2b,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.14 10.5s b0.24; game.chain.11 10.4s b0.27
+core,c2-p2b,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 11.0s b0.23; game.chain.11 10.9s b0.23
+core,c2-p2b@chain-x1.2,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.11 10.2s b0.99; game.chain.14 10.0s b0.98
+core,c2-p2b@chain-x1.2,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 11.6s b0.92; game.chain.11 11.4s b0.94
+core,c2-p2b@chain-x1.4,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.11 9.8s b0.99; game.chain.14 9.5s b0.99
+core,c2-p2b@chain-x1.4,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 11.6s b0.92; game.chain.11 11.4s b0.94
+core,c2-p2b@corner-high,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.14 10.5s b0.24; game.chain.11 10.4s b0.27
+core,c2-p2b@corner-high,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 11.0s b0.23; game.chain.11 10.9s b0.23
+core,c2-p2b@corner-low,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.14 10.5s b0.25; game.chain.11 10.4s b0.27
+core,c2-p2b@corner-low,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 11.0s b0.23; game.chain.11 10.9s b0.23
+core,c2-p2b@seg1-120s,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.14 18.1s b0.14; game.chain.11 17.9s b0.15
+core,c2-p2b@seg1-120s,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 18.7s b0.14; game.chain.11 18.4s b0.14
+core,c2-p2b@seg1-30s,fixed,,,,no latency term,,,,,,,,,download 26.4s b0.92; game.chain.14 6.6s b0.36; game.chain.11 6.6s b0.41
+core,c2-p2b@seg1-30s,oracle,,,,no latency term,,,,,,,,,download 26.4s b0.98; game.chain.14 7.2s b0.36; game.chain.11 7.1s b0.36
+core,c2-p2b@venue-x0.8,fixed,,,,no latency term,,,,,,,,,download 21.1s b0.92; game.chain.14 10.5s b0.25; game.chain.11 10.4s b0.26
+core,c2-p2b@venue-x0.8,oracle,,,,no latency term,,,,,,,,,download 21.1s b0.98; game.chain.14 11.0s b0.23; game.chain.11 10.9s b0.23
+core,c2-p2b@venue-x1.25,fixed,,,,no latency term,,,,,,,,,download 33.0s b0.93; game.chain.14 10.5s b0.22; game.chain.11 10.4s b0.26
+core,c2-p2b@venue-x1.25,oracle,,,,no latency term,,,,,,,,,download 33.0s b0.98; game.chain.14 11.0s b0.23; game.chain.11 10.9s b0.23
+core,c2-p3a,fixed,,,editor,app_latency,60000000-326000000,56528,45.2,0.739,0.664,110.53,0.276,False,
+core,c2-p3a,oracle,,,editor,app_latency,60000000-326000000,56528,134.6,0.320,0.215,108.36,0.153,False,
+core,c2-p3a@seg1-120s,fixed,,,editor,app_latency,60000000-326000000,56838,38.2,0.810,0.748,129.53,0.260,False,
+core,c2-p3a@seg1-120s,oracle,,,editor,app_latency,60000000-326000000,56838,112.9,0.340,0.223,126.95,0.161,False,
+core,c2-p3a@seg1-30s,fixed,,,editor,app_latency,60000000-326000000,50192,29.2,0.974,0.964,100.92,0.287,False,
+core,c2-p3a@seg1-30s,oracle,,,editor,app_latency,60000000-326000000,50192,28.0,1.000,1.000,99.58,0.155,False,
+core,c2-p3a@venue-x0.8,fixed,,,editor,app_latency,60000000-326000000,56528,24.9,0.820,0.771,93.31,0.202,False,
+core,c2-p3a@venue-x0.8,oracle,,,editor,app_latency,60000000-326000000,56528,67.9,0.365,0.268,91.31,0.115,False,
+core,c2-p3a@venue-x1.25,fixed,,,editor,app_latency,60000000-326000000,56528,75.2,0.699,0.611,128.48,0.363,False,
+core,c2-p3a@venue-x1.25,oracle,,,editor,app_latency,60000000-326000000,56528,133.9,0.405,0.278,125.37,0.191,False,
+core,c2-p3b,fixed,,,editor,app_latency,60000000-326000000,56528,28.5,1.000,1.000,112.67,0.272,False,
+core,c2-p3b,oracle,,,editor,app_latency,60000000-326000000,56528,28.5,1.000,1.000,112.67,0.272,False,
+core,c3-creation,fixed,,,photo-editor,app_latency,,1077,1016.0,1.000,1.000,2.79,0.863,False,
+core,c3-creation,fixed,,,video-editor,app_latency,,35400,1434.0,1.000,1.000,48.75,0.462,False,
+core,c3-creation,oracle,,,photo-editor,app_latency,,1077,1016.0,1.000,1.000,2.79,0.863,False,
+core,c3-creation,oracle,,,video-editor,app_latency,,35400,1434.0,1.000,1.000,48.75,0.462,False,
+core,c3-evening,fixed,,,browser,input_latency,,77,0.0,,,0.83,0.299,False,game.chain.2 23.2s b0.36; game.chain.8 22.5s b0.65; game.chain.10 19.2s b0.04
+core,c3-evening,oracle,,,browser,input_latency,,77,0.0,,,0.83,0.299,False,game.chain.2 23.2s b0.36; game.chain.8 22.5s b0.65; game.chain.10 19.2s b0.04
+core,c3-workday,fixed,,,browser,input_latency,,7,4.6,1.000,1.000,2.70,0.041,False,build.j2166.cc1 4.9s b1.00; build.j2509.cc1 4.1s b1.00; build.j205.cc1 4.0s b1.00
+core,c3-workday,fixed,,,mailer,input_latency,,60,0.0,,,5.93,0.788,False,build.j2166.cc1 4.9s b1.00; build.j2509.cc1 4.1s b1.00; build.j205.cc1 4.0s b1.00
+core,c3-workday,fixed,,,writer,input_latency,,139,11.3,1.000,1.000,3.07,0.414,False,build.j2166.cc1 4.9s b1.00; build.j2509.cc1 4.1s b1.00; build.j205.cc1 4.0s b1.00
+core,c3-workday,oracle,,,browser,input_latency,,7,4.6,1.000,1.000,1.05,0.105,False,build.j2166.cc1 4.9s b0.98; build.j2509.cc1 4.1s b0.98; build.j205.cc1 4.0s b0.98
+core,c3-workday,oracle,,,mailer,input_latency,,60,0.0,,,5.93,0.788,False,build.j2166.cc1 4.9s b0.98; build.j2509.cc1 4.1s b0.98; build.j205.cc1 4.0s b0.98
+core,c3-workday,oracle,,,writer,input_latency,,139,11.3,1.000,1.000,2.84,0.447,False,build.j2166.cc1 4.9s b0.98; build.j2509.cc1 4.1s b0.98; build.j205.cc1 4.0s b0.98
+core,c4-compile,fixed,,,editor,input_latency,,2544,236290.7,0.192,0.134,253.51,0.993,False,build.j381.cc1 5.7s b1.00; build.j939.cc1 5.2s b1.00; build.j347.cc1 4.0s b1.00
+core,c4-compile,oracle,,,editor,input_latency,,2544,4406.7,0.628,0.735,253.48,0.848,False,build.j381.cc1 5.7s b0.98; build.j939.cc1 5.2s b0.98; build.j347.cc1 4.0s b0.97
+core,c4-gaming,fixed,,,,no latency term,,,,,,,,,game.chain.5 5.2s b0.00; game.chain.10 4.3s b0.00; game.chain.11 4.2s b0.00
+core,c4-gaming,oracle,,,,no latency term,,,,,,,,,game.chain.5 5.2s b0.00; game.chain.10 4.3s b0.00; game.chain.11 4.2s b0.00
+core,c4-office,fixed,,,writer,input_latency,,270,8.2,0.846,0.846,1.36,0.053,False,injected-burst 6.0s b1.00; browser 0.2s b0.00; mail 0.1s b0.29
+core,c4-office,oracle,,,writer,input_latency,,270,8.2,0.846,0.846,1.36,0.053,False,injected-burst 6.0s b1.00; browser 0.2s b0.00; mail 0.1s b0.29
+core,c5-t4,fixed,,,,no latency term,,,,,,,,,
+core,c5-t4,oracle,,,,no latency term,,,,,,,,,
+core,c5-t5,fixed,,,,no latency term,,,,,,,,,
+core,c5-t5,oracle,,,,no latency term,,,,,,,,,
+core,c6-alias,fixed,,,,no latency term,,,,,,,,,
+core,c6-alias,oracle,,,,no latency term,,,,,,,,,
+core,c6-dual,fixed,,,editor,input_latency,,13751,1661873.1,0.132,0.118,1440.55,0.927,False,game.chain.13 695.0s b0.00; game.chain.11 630.1s b0.00; game.chain.3 542.5s b0.00
+core,c6-dual,oracle,,,editor,input_latency,,13751,1663554.9,0.132,0.118,1440.53,0.927,False,game.chain.13 695.1s b0.00; game.chain.11 630.2s b0.00; game.chain.3 542.6s b0.00
+core,c6-fold,fixed,,,browser,input_latency,,123,5.0,0.691,0.691,1.03,0.306,False,call 11.1s b0.00; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c6-fold,oracle,,,browser,input_latency,,123,5.0,0.691,0.691,1.03,0.306,False,call 11.1s b0.00; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c6-spoof,fixed,,,browser,input_latency,,123,5.0,0.547,0.547,1.03,0.306,False,spoof 30.0s b1.00; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c6-spoof,oracle,,,browser,input_latency,,123,4.7,0.945,0.945,1.03,0.296,False,spoof 30.0s b1.00; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c7-backup,fixed,,,editor,app_latency,,40176,755.5,1.000,1.000,59.09,0.336,False,bulk 165.7s b0.99
+core,c7-backup,oracle,,,editor,app_latency,,40176,755.5,1.000,1.000,59.09,0.336,False,bulk 165.7s b0.99
+core,c7-browsing,fixed,,,browser,input_latency,,84,7.3,0.480,0.480,0.76,0.417,False,upgrade 26.4s b0.88; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing,oracle,,,browser,input_latency,,84,5.0,0.828,0.828,0.76,0.397,False,upgrade 26.4s b0.86; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@corner-high,fixed,,,browser,input_latency,,84,7.3,0.480,0.480,0.76,0.417,False,upgrade 26.4s b0.88; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@corner-high,oracle,,,browser,input_latency,,84,5.0,0.828,0.828,0.76,0.397,False,upgrade 26.4s b0.86; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@corner-low,fixed,,,browser,input_latency,,84,7.3,0.480,0.480,0.76,0.417,False,upgrade 26.4s b0.88; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@corner-low,oracle,,,browser,input_latency,,84,5.0,0.828,0.828,0.76,0.397,False,upgrade 26.4s b0.86; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@replay,fixed,,,browser,input_latency,,84,7.3,0.480,0.480,0.76,0.415,False,upgrade 26.4s b0.97; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c7-browsing@replay,oracle,,,browser,input_latency,,84,5.0,0.868,0.868,0.76,0.397,False,upgrade 26.4s b0.96; renderers.4 0.0s b0.00; renderers.2 0.0s b0.00
+core,c7-browsing@venue-x0.8,fixed,,,browser,input_latency,,84,7.3,0.426,0.426,0.61,0.409,False,upgrade 21.1s b0.88; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@venue-x0.8,oracle,,,browser,input_latency,,84,4.0,0.954,0.954,0.61,0.391,False,upgrade 21.1s b0.85; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@venue-x1.25,fixed,,,browser,input_latency,,84,7.3,0.574,0.574,0.95,0.429,False,upgrade 33.0s b0.89; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-browsing@venue-x1.25,oracle,,,browser,input_latency,,84,6.2,0.864,0.864,0.95,0.403,False,upgrade 33.0s b0.87; renderers.4 0.0s b0.00; renderers.1 0.0s b0.00
+core,c7-compile,fixed,,,editor,input_latency,,398,58749.1,0.143,0.139,25.29,0.982,False,build 11.0s b0.86; build.j1420.cc1 4.6s b1.00; build.j1358.cc1 1.9s b0.99
+core,c7-compile,oracle,,,editor,input_latency,,398,3671.3,0.431,0.248,39.08,0.840,False,build 11.0s b0.71; build.j1420.cc1 4.6s b0.98; build.j1358.cc1 1.9s b0.95
+core,c7-compile@corner-high,fixed,,,editor,input_latency,,398,57282.7,0.149,0.153,25.68,0.983,False,build 11.0s b0.86; build.j1420.cc1 4.6s b1.00; build.j1358.cc1 1.9s b0.99
+core,c7-compile@corner-high,oracle,,,editor,input_latency,,398,3906.4,0.466,0.400,39.07,0.834,False,build 11.0s b0.71; build.j1420.cc1 4.6s b0.98; build.j1358.cc1 1.9s b0.95
+core,c7-compile@corner-low,fixed,,,editor,input_latency,,398,62368.3,0.136,0.139,23.74,0.982,False,build 11.0s b0.86; build.j1420.cc1 4.6s b1.00; build.j1358.cc1 1.9s b0.99
+core,c7-compile@corner-low,oracle,,,editor,input_latency,,398,2901.9,0.455,0.314,39.05,0.845,False,build 11.0s b0.71; build.j1420.cc1 4.6s b0.98; build.j1358.cc1 1.9s b0.95
+core,c7-compile@venue-x0.8,fixed,,,editor,input_latency,,398,45729.7,0.196,0.118,31.59,0.973,False,build 8.8s b0.85; build.j1420.cc1 3.7s b1.00; build.j1358.cc1 1.6s b0.99
+core,c7-compile@venue-x0.8,oracle,,,editor,input_latency,,398,2521.3,0.410,0.366,31.40,0.745,False,build 8.8s b0.68; build.j1420.cc1 3.7s b0.97; build.j1358.cc1 1.6s b0.94
+core,c7-compile@venue-x1.25,fixed,,,editor,input_latency,,398,82201.2,0.133,0.127,25.64,0.978,False,build 13.8s b0.87; build.j1420.cc1 5.7s b1.00; build.j1358.cc1 2.4s b1.00
+core,c7-compile@venue-x1.25,oracle,,,editor,input_latency,,398,7845.0,0.464,0.433,48.89,0.900,False,build 13.8s b0.73; build.j1420.cc1 5.7s b0.98; build.j1358.cc1 2.4s b0.96
+core,c7-dev,fixed,,,editor,input_latency,,49,1803.9,0.653,0.671,5.47,0.942,False,upgrade 26.4s b0.89
+core,c7-dev,oracle,,,editor,input_latency,,49,1224.3,0.803,0.524,5.32,0.795,False,upgrade 26.4s b0.76
+core,c7-dev@corner-high,fixed,,,editor,input_latency,,49,1803.8,0.653,0.671,5.47,0.942,False,upgrade 26.4s b0.89
+core,c7-dev@corner-high,oracle,,,editor,input_latency,,49,1223.8,0.791,0.718,5.32,0.795,False,upgrade 26.4s b0.76
+core,c7-dev@corner-low,fixed,,,editor,input_latency,,49,1803.9,0.653,0.671,5.47,0.942,False,upgrade 26.4s b0.89
+core,c7-dev@corner-low,oracle,,,editor,input_latency,,49,1224.4,0.826,0.730,5.32,0.816,False,upgrade 26.4s b0.76
+core,c7-dev@replay,fixed,,,editor,input_latency,,49,6585.1,0.300,0.300,3.70,0.953,False,upgrade 26.4s b0.97
+core,c7-dev@replay,oracle,,,editor,input_latency,,49,2886.2,0.500,0.434,5.26,0.900,False,upgrade 26.4s b0.91
+core,c7-dev@venue-x0.8,fixed,,,editor,input_latency,,49,735.6,0.657,0.618,4.41,0.915,False,upgrade 21.1s b0.89
+core,c7-dev@venue-x0.8,oracle,,,editor,input_latency,,49,590.5,0.742,0.788,4.27,0.601,False,upgrade 21.1s b0.73
+core,c7-dev@venue-x1.25,fixed,,,editor,input_latency,,49,2470.1,0.686,0.700,6.81,0.955,False,upgrade 33.0s b0.90
+core,c7-dev@venue-x1.25,oracle,,,editor,input_latency,,49,1077.8,0.885,0.916,6.64,0.843,False,upgrade 33.0s b0.79
+core,c7-gaming,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.5 2.3s b0.00; game.chain.10 1.9s b0.00
+core,c7-gaming,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.5 2.3s b0.65; game.chain.10 1.9s b0.58
+core,c7-gaming@chain-x1.2,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.5 2.3s b0.25; game.chain.10 1.9s b0.00
+core,c7-gaming@chain-x1.2,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.5 2.5s b0.71; game.chain.10 2.1s b0.65
+core,c7-gaming@chain-x1.4,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.5 2.3s b0.23; game.chain.10 1.9s b0.03
+core,c7-gaming@chain-x1.4,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.5 2.5s b0.75; game.chain.10 2.1s b0.70
+core,c7-gaming@corner-high,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.5 2.3s b0.00; game.chain.10 1.9s b0.00
+core,c7-gaming@corner-high,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.5 2.3s b0.65; game.chain.10 1.9s b0.58
+core,c7-gaming@corner-low,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.91; game.chain.5 2.3s b0.00; game.chain.10 1.9s b0.00
+core,c7-gaming@corner-low,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.98; game.chain.5 2.3s b0.65; game.chain.10 1.9s b0.58
+core,c7-gaming@venue-x0.8,fixed,,,,no latency term,,,,,,,,,upgrade 21.1s b0.91; game.chain.5 2.3s b0.00; game.chain.10 1.9s b0.00
+core,c7-gaming@venue-x0.8,oracle,,,,no latency term,,,,,,,,,upgrade 21.1s b0.97; game.chain.5 2.3s b0.65; game.chain.10 1.9s b0.58
+core,c7-gaming@venue-x1.25,fixed,,,,no latency term,,,,,,,,,upgrade 33.0s b0.92; game.chain.5 2.3s b0.00; game.chain.10 1.9s b0.00
+core,c7-gaming@venue-x1.25,oracle,,,,no latency term,,,,,,,,,upgrade 33.0s b0.98; game.chain.5 2.3s b0.65; game.chain.10 1.9s b0.58
+core,c7-idle,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.92; shell 0.0s b0.00; init 0.0s b0.00
+core,c7-idle,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.92; shell 0.0s b0.00; init 0.0s b0.00
+core,c7-indexing,fixed,,,editor,input_latency,,27,892.4,1.000,1.000,3.62,0.814,False,hog 39.4s b0.81
+core,c7-indexing,oracle,,,editor,input_latency,,27,892.4,1.000,1.000,3.62,0.814,False,hog 39.4s b0.81
+core,c7-mail,fixed,,,mailer,app_latency,,6027,1545.3,0.697,0.699,1.95,0.967,False,upgrade 26.4s b0.90
+core,c7-mail,oracle,,,mailer,app_latency,,6027,1469.5,0.741,0.715,1.95,0.892,False,upgrade 26.4s b0.77
+core,c7-media,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.90
+core,c7-media,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.90
+core,c7-meeting,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.88
+core,c7-meeting,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.97
+core,c7-meeting@replay,fixed,,,,no latency term,,,,,,,,,upgrade 26.4s b0.97
+core,c7-meeting@replay,oracle,,,,no latency term,,,,,,,,,upgrade 26.4s b0.99
+core,c7-meeting@venue-x0.8,fixed,,,,no latency term,,,,,,,,,upgrade 21.1s b0.88
+core,c7-meeting@venue-x0.8,oracle,,,,no latency term,,,,,,,,,upgrade 21.1s b0.96
+core,c7-meeting@venue-x1.25,fixed,,,,no latency term,,,,,,,,,upgrade 33.0s b0.89
+core,c7-meeting@venue-x1.25,oracle,,,,no latency term,,,,,,,,,upgrade 33.0s b0.97
+core,c7-ml-train,fixed,,,editor,input_latency,,1753,8051.0,0.301,0.300,186.77,0.924,False,hog 1389.9s b1.00
+core,c7-ml-train,oracle,,,editor,input_latency,,1753,2334.6,0.475,0.473,189.22,0.602,False,hog 1389.9s b1.00
+core,c7-ml-train@corner-high,fixed,,,editor,input_latency,,1753,8051.0,0.303,0.300,186.82,0.924,False,hog 1389.9s b1.00
+core,c7-ml-train@corner-high,oracle,,,editor,input_latency,,1753,2334.6,0.475,0.475,189.21,0.601,False,hog 1389.9s b1.00
+core,c7-ml-train@corner-low,fixed,,,editor,input_latency,,1753,7205.4,0.306,0.308,186.88,0.923,False,hog 1389.9s b1.00
+core,c7-ml-train@corner-low,oracle,,,editor,input_latency,,1753,2424.9,0.470,0.463,189.20,0.603,False,hog 1389.9s b1.00
+core,c7-ml-train@venue-x0.8,fixed,,,editor,input_latency,,1753,3703.6,0.311,0.300,151.37,0.887,False,hog 1111.9s b1.00
+core,c7-ml-train@venue-x0.8,oracle,,,editor,input_latency,,1753,1467.6,0.485,0.492,152.48,0.454,False,hog 1111.9s b1.00
+core,c7-ml-train@venue-x1.25,fixed,,,editor,input_latency,,1753,17525.8,0.305,0.300,230.12,0.941,False,hog 1737.4s b1.00
+core,c7-ml-train@venue-x1.25,oracle,,,editor,input_latency,,1753,3360.6,0.485,0.480,234.89,0.727,False,hog 1737.4s b1.00
+core,c7-office,fixed,,,writer,input_latency,,101,9.0,0.416,0.373,0.58,0.102,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office,oracle,,,writer,input_latency,,101,10.4,0.719,0.718,0.58,0.101,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@corner-high,fixed,,,writer,input_latency,,101,9.0,0.416,0.373,0.58,0.102,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@corner-high,oracle,,,writer,input_latency,,101,10.5,0.718,0.718,0.58,0.101,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@corner-low,fixed,,,writer,input_latency,,101,9.0,0.416,0.373,0.58,0.102,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@corner-low,oracle,,,writer,input_latency,,101,10.4,0.720,0.719,0.58,0.101,False,upgrade 26.4s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@venue-x0.8,fixed,,,writer,input_latency,,101,9.0,0.355,0.273,0.46,0.082,False,upgrade 21.1s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@venue-x0.8,oracle,,,writer,input_latency,,101,5.6,0.770,0.761,0.46,0.082,False,upgrade 21.1s b0.90; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@venue-x1.25,fixed,,,writer,input_latency,,101,9.0,0.460,0.497,0.72,0.184,False,upgrade 33.0s b0.91; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-office@venue-x1.25,oracle,,,writer,input_latency,,101,8.7,0.782,0.814,0.73,0.183,False,upgrade 33.0s b0.91; browser 0.1s b0.00; mail 0.0s b0.00
+core,c7-photo,fixed,,,photo-editor,app_latency,,193,2979.2,0.691,0.697,2.55,0.973,False,upgrade 26.4s b0.92
+core,c7-photo,oracle,,,photo-editor,app_latency,,193,3536.0,0.454,0.636,2.54,0.963,False,upgrade 26.4s b0.86
+core,c7-photo@venue-x0.8,fixed,,,photo-editor,app_latency,,193,2272.0,0.695,0.697,2.04,0.972,False,upgrade 21.1s b0.91
+core,c7-photo@venue-x0.8,oracle,,,photo-editor,app_latency,,193,1877.4,0.167,0.275,2.04,0.953,False,upgrade 21.1s b0.85
+core,c7-photo@venue-x1.25,fixed,,,photo-editor,app_latency,,193,3870.7,0.697,0.702,3.18,0.979,False,upgrade 33.0s b0.92
+core,c7-photo@venue-x1.25,oracle,,,photo-editor,app_latency,,193,3788.3,0.525,0.786,3.18,0.968,False,upgrade 33.0s b0.87
+core,c7-render,fixed,,,editor,app_latency,,6452,5750.3,0.300,0.300,4.02,0.762,False,bulk 16.5s b0.96
+core,c7-render,oracle,,,editor,app_latency,,6452,3551.7,0.489,0.506,4.45,0.894,False,bulk 16.5s b0.85
+core,c7-render@venue-x0.8,fixed,,,editor,app_latency,,6452,4214.3,0.396,0.307,4.35,0.769,False,bulk 13.2s b0.96
+core,c7-render@venue-x0.8,oracle,,,editor,app_latency,,6452,2539.0,0.527,0.433,4.73,0.903,False,bulk 13.2s b0.84
+core,c7-render@venue-x1.25,fixed,,,editor,app_latency,,6452,6430.2,0.300,0.300,4.04,0.802,False,bulk 20.7s b0.97
+core,c7-render@venue-x1.25,oracle,,,editor,app_latency,,6452,4506.7,0.450,0.406,4.65,0.866,False,bulk 20.7s b0.86
+core,c7-transcode,fixed,,,video-editor,app_latency,,630201,11128.0,0.365,0.367,699.55,0.280,False,batch 2970.9s b1.00
+core,c7-transcode,oracle,,,video-editor,app_latency,,630201,2547.9,0.369,0.368,760.28,0.072,False,batch 2970.9s b1.00
+core,c7-transcode@venue-x0.8,fixed,,,video-editor,app_latency,,630201,6359.3,0.394,0.395,648.49,0.197,False,batch 2376.7s b1.00
+core,c7-transcode@venue-x0.8,oracle,,,video-editor,app_latency,,630201,287.6,0.582,0.628,659.65,0.048,False,batch 2376.7s b1.00
+core,c7-transcode@venue-x1.25,fixed,,,video-editor,app_latency,,630201,20573.1,0.300,0.300,733.18,0.382,False,batch 3713.6s b1.00
+core,c7-transcode@venue-x1.25,oracle,,,video-editor,app_latency,,630201,2458.5,0.705,0.728,865.17,0.102,False,batch 3713.6s b1.00
+core,c7-video-edit,fixed,,,editor,app_latency,,9523,4750.4,0.699,0.700,11.72,0.841,False,upgrade 26.4s b0.92
+core,c7-video-edit,oracle,,,editor,app_latency,,9523,1091.0,0.883,0.979,12.38,0.936,False,upgrade 26.4s b0.78
+core,c7-video-edit@venue-x0.8,fixed,,,editor,app_latency,,9523,2237.5,0.699,0.700,11.60,0.825,False,upgrade 21.1s b0.91
+core,c7-video-edit@venue-x0.8,oracle,,,editor,app_latency,,9523,1048.3,0.721,0.608,10.00,0.870,False,upgrade 21.1s b0.75
+core,c7-video-edit@venue-x1.25,fixed,,,editor,app_latency,,9523,6350.3,0.698,0.700,11.60,0.857,False,upgrade 33.0s b0.92
+core,c7-video-edit@venue-x1.25,oracle,,,editor,app_latency,,9523,3239.9,0.959,1.000,14.02,0.938,False,upgrade 33.0s b0.81

@@ -1,0 +1,17 @@
+{
+ "archetype": "message-bus",
+ "hours": 24.0,
+ "components": {
+  "system-bus/dbus-daemon[event]": {
+   "wakes": 1177,
+   "cpu_us": 133117,
+   "behind_other": 0,
+   "behind_own": 217,
+   "delay_us": 35600,
+   "dropped": 0,
+   "runs_ge_slice": 0,
+   "share_behind_other": 0.0,
+   "delay_per_wake_us": 30.246
+  }
+ }
+}

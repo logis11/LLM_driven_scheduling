@@ -1,0 +1,227 @@
+{
+ "run_dir": "meas-desktop-chrome-hidden-r2-full-37282164033",
+ "app": "chrome-hidden",
+ "repeat": "2",
+ "phase": "steady",
+ "span_s": 600.002,
+ "tree_threads": 84,
+ "cpus_ms": {
+  "3": 685.4
+ },
+ "cpu_share": 9e-05,
+ "segments": 1527,
+ "wakes": 1505,
+ "resumes_merged": 22,
+ "demand": {
+  "share_k_ge": {
+   "1": 0.00014,
+   "2": 4e-05,
+   "3": 4e-05,
+   "4": 4e-05
+  },
+  "mean_k_when_any": 2.8664,
+  "max_k": 12
+ },
+ "running": {
+  "share_ge": {
+   "1": 9e-05,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "max": 2
+ },
+ "tree_busy_stretch_ms": {
+  "n": 1202,
+  "p50": 0.041,
+  "p99": 0.199,
+  "max": 17.889,
+  "n_ge_10ms": 1,
+  "n_ge_100ms": 0
+ },
+ "thread_longest_wake_ms": {
+  "renderer/chrome": 0.408,
+  "renderer/MemoryInfra": 0.27,
+  "renderer/Chrome_ChildIOT": 0.082,
+  "renderer/Compositor": 0.049,
+  "renderer/HangWatcher": 0.037,
+  "renderer/PerfettoTrace": 0.037,
+  "renderer/ThreadPoolServi": 0.025
+ },
+ "thread_longest_runnable_cpu_ms": {
+  "renderer/chrome": [
+   0.408,
+   2.205
+  ],
+  "renderer/MemoryInfra": [
+   0.27,
+   2.343
+  ],
+  "renderer/Chrome_ChildIOT": [
+   0.082,
+   0.088
+  ],
+  "renderer/Compositor": [
+   0.049,
+   0.162
+  ],
+  "renderer/HangWatcher": [
+   0.037,
+   0.071
+  ],
+  "renderer/PerfettoTrace": [
+   0.037,
+   0.159
+  ],
+  "renderer/ThreadPoolServi": [
+   0.025,
+   0.054
+  ]
+ },
+ "thread_cpu_ms": {
+  "renderer/chrome": 29.0,
+  "renderer/HangWatcher": 15.2,
+  "renderer/Chrome_ChildIOT": 3.9,
+  "renderer/MemoryInfra": 3.0,
+  "renderer/Compositor": 1.0,
+  "renderer/PerfettoTrace": 0.9,
+  "renderer/ThreadPoolServi": 0.8
+ },
+ "wake_graph_top": [
+  {
+   "waker": "timer",
+   "wakee": "?",
+   "n": 7674,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/HangWatcher",
+   "n": 716,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/chrome",
+   "n": 360,
+   "in_tree": false
+  },
+  {
+   "waker": "Chrome_IOThread",
+   "wakee": "?",
+   "n": 146,
+   "in_tree": false
+  },
+  {
+   "waker": "chrome",
+   "wakee": "?",
+   "n": 144,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/chrome",
+   "wakee": "?",
+   "n": 123,
+   "in_tree": true
+  },
+  {
+   "waker": "chrome",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 122,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/Chrome_ChildIOT",
+   "wakee": "renderer/chrome",
+   "n": 119,
+   "in_tree": true
+  },
+  {
+   "waker": "MemoryInfra",
+   "wakee": "?",
+   "n": 59,
+   "in_tree": false
+  },
+  {
+   "waker": "ThreadPoolForeg",
+   "wakee": "?",
+   "n": 49,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/ThreadPoolServi",
+   "n": 48,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/PerfettoTrace",
+   "n": 48,
+   "in_tree": false
+  },
+  {
+   "waker": "timer",
+   "wakee": "renderer/Compositor",
+   "n": 48,
+   "in_tree": false
+  },
+  {
+   "waker": "ext:Xvfb",
+   "wakee": "?",
+   "n": 40,
+   "in_tree": false
+  },
+  {
+   "waker": "Chrome_ChildIOT",
+   "wakee": "?",
+   "n": 23,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/chrome",
+   "wakee": "renderer/MemoryInfra",
+   "n": 18,
+   "in_tree": true
+  },
+  {
+   "waker": "ThreadPoolServi",
+   "wakee": "?",
+   "n": 13,
+   "in_tree": false
+  },
+  {
+   "waker": "MemoryInfra",
+   "wakee": "renderer/Chrome_ChildIOT",
+   "n": 12,
+   "in_tree": false
+  },
+  {
+   "waker": "renderer/MemoryInfra",
+   "wakee": "renderer/chrome",
+   "n": 10,
+   "in_tree": true
+  },
+  {
+   "waker": "ext:provjobd3376007",
+   "wakee": "?",
+   "n": 6,
+   "in_tree": false
+  }
+ ],
+ "saturated_seconds": 0,
+ "per_second_cpu": {
+  "p50": 0.0,
+  "p90": 0.0,
+  "max": 0.0082
+ },
+ "per_process": {
+  "n": 12,
+  "k_ge_2_max": 0.0,
+  "k_ge_2_over_k_ge_1_max": 0.0,
+  "max_stretch_ms": 16.643,
+  "threads": [
+   7
+  ]
+ }
+}

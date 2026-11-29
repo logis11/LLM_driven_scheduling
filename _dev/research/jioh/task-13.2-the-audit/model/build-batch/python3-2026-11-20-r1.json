@@ -1,0 +1,98 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-background-2026-11-20/x",
+ "phase": "mnist-train",
+ "measured_cpu": 3,
+ "processes": 1,
+ "threads_with_rows": 1,
+ "process_comms": [
+  "python"
+ ],
+ "span_s": 1376.509,
+ "cpu_s": 1376.064,
+ "cpu_off_measured_cpu_ms": 0.959,
+ "saturation": 0.99968,
+ "runnable_threads_time_share": {
+  "0": 0.0002,
+  "1": 0.9998
+ },
+ "runnable_threads_mean_while_any": 1.0,
+ "runnable_threads_max": 1,
+ "cpu_share_by_runnable_threads": {
+  "1": 1.0
+ },
+ "per_thread_runs_pooled": {
+  "runs_ms": {
+   "n": 5382,
+   "p50": 0.003,
+   "p90": 0.004,
+   "p99": 8092.303,
+   "max": 38317.299,
+   "sum": 1376063.868
+  },
+  "share_past_slice": {
+   "10ms": 0.9984,
+   "50ms": 0.9921,
+   "100ms": 0.9843
+  }
+ },
+ "merged_stream_from_records": {
+  "program_gaps": 5359,
+  "busy_period_cpu_ms": {
+   "n": 5360,
+   "p50": 0.003,
+   "p90": 0.004,
+   "p99": 8092.303,
+   "max": 38317.299,
+   "sum": 1376063.868
+  },
+  "share_past_slice": {
+   "10ms": 0.9984,
+   "50ms": 0.9921,
+   "100ms": 0.9843
+  }
+ },
+ "threads": {
+  "python[27759/27759]": {
+   "cpu_share": 1.0,
+   "runs_between_blocks_ms": {
+    "n": 5382,
+    "p50": 0.003,
+    "p90": 0.004,
+    "p99": 8092.303,
+    "max": 38317.299,
+    "sum": 1376063.868
+   },
+   "share_past_slice": {
+    "10ms": 0.9984,
+    "50ms": 0.9921,
+    "100ms": 0.9843
+   }
+  }
+ },
+ "compiled": {
+  "task": "hog",
+  "name": "python",
+  "runs_ms": {
+   "n": 39,
+   "p50": 0.241,
+   "p90": 149652.017,
+   "p99": 288053.042,
+   "max": 288053.042,
+   "sum": 1389885.0
+  },
+  "sleeps_ms": {
+   "n": 38,
+   "p50": 0.467,
+   "p90": 0.585,
+   "p99": 0.797,
+   "max": 0.797,
+   "sum": 16.327
+  },
+  "share_past_slice": {
+   "10ms": 0.9999,
+   "50ms": 0.9993,
+   "100ms": 0.9986
+  },
+  "workload": "dataset/build/coreset-single/c1-ml-train.workload.json"
+ }
+}

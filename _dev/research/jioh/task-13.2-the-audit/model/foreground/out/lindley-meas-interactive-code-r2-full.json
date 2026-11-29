@@ -1,0 +1,13 @@
+{
+ "run_dir": "_dev/research/jioh/task-13.2-the-audit/sources/meas-ci-2026-09-25/x-foreground/36083881948/meas-interactive-code-r2-full",
+ "inputs": 1618,
+ "idle_rate": 0.014378140656272569,
+ "run_p50_ms": 81.931,
+ "share_waiting": 0.0136,
+ "wait_ms": {
+  "p50": 0.0,
+  "p90": 0.0,
+  "p99": 0.296,
+  "max": 2.3268125078496666
+ }
+}

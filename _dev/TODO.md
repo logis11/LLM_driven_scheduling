@@ -31,6 +31,15 @@ Re-scoped 2026-11-21: the first RQ0 verdict final as run, the configuration sear
 - [ ] **12.8** Docs sweep — the docs the phase changed, the docs index, the TODO; the Backlog's hold-time item after the second gate run, on its table
 
 ### Phase 13 [WIP] — The merged foregrounds and the RQ0 gate asked again
+Spec: `_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`. Begins after Phase 12's 12.8 (decision 7). The sub-tasks run in order, each after the one before.
+- [ ] **13.1** The ground for asking again — a route change entry in `docs/rq0-run-record.md` against the second gate's statement `failure-procedure`, the ground a measured model defect, the second verdict standing as run; the second gate's read-only configuration search recorded as superseded, with its ground; a memo to 인경민 and 박이안 (decisions 4, 6)
+- [ ] **13.2** The audit — the dataset's model of the foreground (every archetype's merged tree, 9.5 D14; the per-input window rule, 9.5 D13), rule B1 against the current scored terms, and the trace diagnostics on every core and tuning file: the foreground's latency behind its own work, its CPU in the batch class; widened only where a new symptom shows (decision 2); a problem outside the dataset re-scopes the phase (decision 1)
+- [ ] **13.3** The correction and the bless — the dataset's foreground model corrected, a split task visible as on a real machine (decision 9); the corrected library blessed once over every set: the core set and its 78 variants, the tuning set, the five generated sets (decision 10)
+- [ ] **13.4** Rule B1 judged again on the corrected dataset — a change asked of 인경민 by a memo and his agreement only if a problem remains, the phase waiting on it (decision 3)
+- [ ] **13.5** The third RQ0 gate spec at its first pin — after the bless, before the tuning run produces a score; link 1 read at the attribute level, the mode held and the attribute flipped; the rest of the spec decided in its own session (decision 6)
+- [ ] **13.6** The tuning run and the freeze — the calibrated table tuned again on the rebuilt tuning set by the committed tuning procedure, a change only on evidence that reads no judging-file score, as a recorded deviation (decision 5)
+- [ ] **13.7** The pre-run smoke and the final pin of the third gate spec
+- [ ] **13.8** The third RQ0 gate run — the second gate's outputs deleted before it on 인지오's word, the runs the finding after the opening cites kept apart (decision 8); the run, the blind reading, the verdict, the record, a memo to the team (decision 1)
 
 ### Backlog
 - Naturalistic generator + generalset + full condition matrix — its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find (audit record 2026-10-11)

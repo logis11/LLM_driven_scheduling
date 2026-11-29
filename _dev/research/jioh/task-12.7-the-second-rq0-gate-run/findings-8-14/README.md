@@ -46,3 +46,24 @@ Across the grid the P99 falls as the share rises and as the slice lengthens, wit
 ## The reading
 
 Finding 8's and finding 14's prediction reads the batch class as the background job and the share as the background's. On these six files the foreground is batch class for 76 % to 99 % of its CPU, so the 0.9 share and the long, never-preempted tenures run toward the foreground; that is what the tuning set's scores and the gate's `oracle` runs show. On compile the margin is not narrow: the editor's P99 from 96.5 s to 2.7 s on the tuning set and from 58.7 s to 3.7 s on `c7-compile`. The mechanism holds whether the build is wanted or not, which is the compile pair's `the-same-tuned-point`.
+
+## VS Code's per-keystroke run
+
+`dataset/archetypes.yaml`, `code-editor`: `input_run` quantiles p1 … p99.9 of 12.6, 13.5, 15.3, 55.8, 79.7, 108.7, 179.4, 230.7, 550.6 and 1,179.7 ms, the maximum 3,040.4 ms, from `meas-ci:interactive:2026-09-25`; the input stream `swell-word-c1`, Word typing, no code-editing keystroke dataset with timestamps existing (9.5 D4).
+
+- **What a keystroke's run is** (9.5 D13, the window rule; `_dev/research/jioh/task-9.5-interactive-typing/changelog.md`): all CPU of the application's process tree from a replayed input's send time until the next input, less the idle phase's CPU rate over that span, bounded below by zero. D13 states the consequence: non-timer work inside a long gap is charged to the preceding input.
+- **Whose CPU** (9.5 D14): the task carries every process of the tree, all threads merged into one event stream — for VS Code the main, renderer, GPU and five utility processes.
+- **Why 77 ms** (9.5 changelog, the values D19 → D25): `code-editor`'s median rose from 23.0 to 77.1 ms with a TypeScript project open, "the language server re-checking `index.ts` after each keystroke"; D19's run typed into a plain text file with no language server. The campaign ran pinned to one CPU (D21).
+- **In the file**: the archetype's program is `WAIT input`, then `RUN` one drawn `input_run` — the next keystroke is served after the previous keystroke's whole-tree run ends.
+
+## Rule B1's intent
+
+`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md`, to 인경민; open (its §7 item 5, the rules in the simulator's semantics notes).
+
+- **§4, the editor.** The memo reads an editor's keystroke burst as "a median of 80–90 ms of CPU per keystroke, then hundreds of ms waiting for the next key": non-batch at the wake, batch one slice into the burst, out at its block. Its argument that this is safe: "the number the harness scores for editors is exactly this wait, `ready_wait` with cause `wake`, so the property that matters is protected."
+- **§5, the limit stated.** The rule "cannot tell an editor's long burst from a hog's within the burst. Nothing behavioural can; that is the whole reason the recognizer exists."
+- **§6, the design choice.** Shipped systems decide who is CPU-bound by behaviour and who gets capped by declaration; the executor fuses them, the recognizer's row being the declaration at the level of the situation.
+- **The correction of 2026-10-17** re-reads the examples on the rebuilt files and keeps "the wake-to-run wait is protected as §4 says".
+- **The scored term since 2026-10-30** (`docs/harness/metrics.md` §6.12, added 2026-10-30): a typing task's term is `input_latency`, from the keystroke to the start of its service, counting the queueing `ready_wait` does not see — "a keystroke that queued while the task was behind in its program shows there as a zero wait".
+
+On the compile files the editor falls behind its keystrokes (the tables above): it does not block between them, so under B1 it stays batch class, and the term counts the queue. §4's argument rests on the editor blocking after each burst and on the term being the wake-to-run wait; on these files neither holds.

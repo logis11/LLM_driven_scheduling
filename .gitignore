@@ -1,6 +1,8 @@
 # compiled workload artifacts — hashes tracked in dataset/build.manifest.json
 dataset/build/
 dataset/generated/
+# the per-thread streams, fetched from their releases — hashes in dataset/thread-streams.yaml
+dataset/threads/
 
 __pycache__/
 .pytest_cache/

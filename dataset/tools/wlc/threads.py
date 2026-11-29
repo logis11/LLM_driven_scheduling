@@ -1,0 +1,311 @@
+"""Per-thread replay: a replayed entry compiled to one task per recorded thread (13.3 spec, decisions 4–10, 14;
+changelog D1–D8).
+
+An entry whose params carry `threads: {entry, sampling: per-task, source}` compiles each of its tasks from the
+per-thread streams dataset/tools/meas/thread_fold_in.py writes, listed in dataset/thread-streams.yaml and fetched into
+dataset/threads/ (dataset/tools/fetch_streams.py). The task's lifetime is cut by its input windows into driven
+segments (inside a window) and idle segments (outside); each segment replays slices of the streams' phase of that
+name (decision 10):
+
+  - a slice draws one repeat holding the phase by the file's seed, and an offset by the seed over the phase's span
+    less what the segment still needs; it starts at the first quiescent point at or after the offset (D2), and the
+    segment's next part continues in another seed-drawn repeat where the repeat runs out;
+  - the slice's leaving recording runs on past the slice's end until its busy stretch ends, to the next quiescent
+    point (D2): every run whose `ready` falls between the slice's start and that point is replayed, at the file
+    time the slice places it (the slice's file start plus the run's offset from the slice's quiescent start).
+
+Each thread key (D1) is a task, `<iid>.t<NN>`, named by its comm, its arrival the entry's, carrying its process
+(decision 5). A run compiles to the wait that ends the block before it and the run's CPU, with the `WAKE`s of the
+keystroke chains it carries at their recorded offsets (decision 6 as amended, D10):
+
+  - a run off a keystroke's chain — woken from outside, by another thread of the tree (D10), through a pair the
+    interrupt test drops, from before the read's start, or with no wake shown — waits on `event:<self>`, ended by an
+    exogenous wake at its recorded time (decision 9, D7);
+  - a keystroke the slice's input window holds (its seed and its served run in the slice, D8's rows) marks its chain
+    on `input:` channels (D3): the X server's wake of the delivering thread is the exogenous wake on
+    `input:<deliver>`, each hop on the chain's path a `WAKE` on `input:<receiver>@<sender>`, the hop into the served
+    run on `input:<serve>` — the k-th rule's channel (metrics doc §6.12) — and a hop the record does not show (D4)
+    a `WAKE` at the end of the sender's run and a `WAIT` at its receiver's recorded offset.
+
+A run whose file time falls at or past the task's end is not compiled; every thread waits on `event:<self>` at the
+end of its program until the entry departs.
+"""
+
+import collections
+import gzip
+import hashlib
+import json
+import pathlib
+
+import yaml
+
+from . import sampling
+
+DATASET = pathlib.Path(__file__).resolve().parents[2]
+REGISTRY = DATASET / "thread-streams.yaml"
+CACHE = DATASET / "threads"
+_DOCS = collections.OrderedDict()   # a few parsed streams at a time: each is a repeat of every thread
+_KEEP = 3
+_REGISTRY = {}
+
+
+def registry():
+    if not _REGISTRY:
+        _REGISTRY.update(yaml.safe_load(REGISTRY.read_text())["entries"] or {})
+    return _REGISTRY
+
+
+def _load(name):
+    if name in _DOCS:
+        _DOCS.move_to_end(name)
+        return _DOCS[name]
+    path = CACHE / name
+    if not path.exists():
+        raise ValueError(f"no stream {name} in dataset/threads/ (run dataset/tools/fetch_streams.py)")
+    data = path.read_bytes()
+    pinned = next((a.get("sha256") for e in registry().values() for a in e["assets"] if a["name"] == name), None)
+    if pinned and hashlib.sha256(data).hexdigest() != pinned:
+        raise ValueError(f"stream {name} differs from its SHA-256 in dataset/thread-streams.yaml")
+    doc = json.loads(gzip.decompress(data))
+    _DOCS[name] = doc
+    while len(_DOCS) > _KEEP:
+        _DOCS.popitem(last=False)
+    return doc
+
+
+def _next_quiescent(busy, t):
+    lo, hi = 0, len(busy)
+    while lo < hi:                       # the last stretch starting at or before t
+        mid = (lo + hi) // 2
+        if busy[mid][0] <= t:
+            lo = mid + 1
+        else:
+            hi = mid
+    i = lo - 1
+    return busy[i][1] if i >= 0 and busy[i][1] > t else t
+
+
+def segments(t0, t1, windows):
+    """[(from, to, phase, draw)] covering [t0, t1): `driven` inside each input window, `idle` between. `draw` is
+    what the segment's slices are drawn over — (outer from, outer to, the draw's key): a driven segment's its window,
+    or for a window that is a slice of a stream window (`slice_of`, 9.18 spec, decision 1) that window, so a derived
+    file's driven replay is its base's over the derived span; an idle segment's its own span, keyed by its order."""
+    out, t, n_idle = [], t0, 0
+    for j, w in enumerate(sorted(windows, key=lambda w: w["from"])):
+        a, b = max(t0, w["from"]), min(t1, w["to"])
+        if b <= a:
+            continue
+        if a > t:
+            out.append((t, a, "idle", (t, a, ("idle", n_idle))))
+            n_idle += 1
+        outer = w.get("slice_of") or {"from": w["from"], "to": w["to"], "index": j}
+        out.append((a, b, "driven", (outer["from"], outer["to"], ("driven", outer["index"]))))
+        t = b
+    if t < t1:
+        out.append((t, t1, "idle", (t, t1, ("idle", n_idle))))
+    return out
+
+
+def _draw(entry, seed, iid, phase, lo, hi, key):
+    """The slices covering the file span [lo, hi) of one draw, each placed at its file start."""
+    holding = [x for x in registry()[entry]["assets"] if phase in x.get("phases", {})]
+    if not holding:
+        raise ValueError(f"{iid}: no {entry} stream holds a {phase} phase")
+    out, t, k = [], lo, 0
+    while t < hi:
+        asset = holding[int(sampling.uniform(seed, iid, "threads", *key, k, "repeat") * len(holding))]
+        span = asset["phases"][phase]
+        need = hi - t
+        offset = round(sampling.uniform(seed, iid, "threads", *key, k, "offset") * max(0, span - need))
+        q = _next_quiescent(_load(asset["name"])["phases"][phase]["busy"], offset)
+        take = min(need, span - q)
+        if take <= 0:
+            raise ValueError(f"{iid}: {asset['name']}'s {phase} phase has no quiescent point before its end "
+                             f"past offset {offset}")
+        out.append({"file_from": t, "take": take, "asset": asset["name"], "repeat": asset.get("repeat"),
+                    "phase": phase, "q": q})
+        t += take
+        k += 1
+    return out
+
+
+def draw_slices(entry, seed, iid, t0, t1, windows):
+    """The slices a task replays: [{file_from, take, asset, phase, q, end}] — q the slice's quiescent start in the
+    record, `take` the file time it covers before the next slice, `end` where its leaving recording stops (D2). A
+    segment drawn over a longer span keeps the part of that draw it covers; where its start falls inside a slice, it
+    enters that slice's recording at the first quiescent point at or after the instant it starts at (D2)."""
+    slices = []
+    for a, b, phase, (lo, hi, key) in segments(t0, t1, windows):
+        for s in _draw(entry, seed, iid, phase, lo, hi, key):
+            f0, f1 = max(a, s["file_from"]), min(b, s["file_from"] + s["take"])
+            if f1 <= f0:
+                continue
+            busy = _load(s["asset"])["phases"][phase]["busy"]
+            q = s["q"] + (f0 - s["file_from"])
+            if f0 > s["file_from"]:
+                q = _next_quiescent(busy, q)
+            take = f1 - f0
+            slices.append({**s, "file_from": f0, "take": take, "q": q, "end": _next_quiescent(busy, q + take)})
+    return slices
+
+
+class _Thread:
+    def __init__(self, key, tid, name, process):
+        self.key, self.id, self.name, self.process = key, tid, name, process
+        self.program, self.demand_us = [], 0
+        self.wait_record = []   # per WAIT in program order: the file time the record shows its run ready, or None
+        #                         for a placed hop's WAIT and the closing one (the alone-on-the-lane check reads it)
+
+    def run(self, us):
+        if us > 0:
+            self.program.append({"op": "RUN", "us": int(us)})
+            self.demand_us += int(us)
+
+
+def _keystroke_marks(ph, q, cut):
+    """The input marks of the keystrokes whose seed and served run fall in [q, cut) of the record (D8's rows):
+    {(thread, run): channel spec} for the waits, {(thread, run): [(offset, receiver, channel spec)]} for the WAKEs,
+    placed waits [(receiver, run, offset, sender)], the seeds, and the count of keystrokes marked."""
+    th = ph["threads"]
+    wait_on, extra_wakes, placed_waits, seeds = {}, collections.defaultdict(list), [], set()
+    n = 0
+    for k in ph.get("keystrokes", []):
+        if k["how"] not in ("served", "placed") or not k["seed"] or not k["served"]:
+            continue
+        si, sr = k["seed"]
+        vi, vr = k["served"]
+        if not (q <= th[si]["runs"][sr][0] < cut and q <= th[vi]["runs"][vr][0] < cut):
+            continue
+        back = {(h[3], h[4]): h for h in k["hops"]}
+        node, path = (vi, vr), []
+        while node in back and node != (si, sr):
+            h = back[node]
+            path.append(h)
+            node = (h[0], h[1])
+        if node != (si, sr):
+            continue                     # no path from the seed to the served run: not marked
+        n += 1
+        seeds.add((si, sr))
+        for st, srun, off, rt, rr, roff, how in path:
+            spec = ("input", None) if (rt, rr) == (vi, vr) else ("input", st)
+            if how == "recorded":
+                wait_on[(rt, rr)] = spec
+            else:
+                extra_wakes[(st, srun)].append((off, rt, spec))
+                placed_waits.append((rt, rr, roff, spec))
+    return wait_on, extra_wakes, placed_waits, seeds, n
+
+
+def _channel(kind, me, waker_id):
+    return f"{kind}:{me}" if waker_id is None else f"{kind}:{me}@{waker_id}"
+
+
+def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
+    """The entry's thread tasks for this instance: ([_Thread], head id, report, processes). `slices`, when given,
+    replaces the seeded draw — the alone-on-the-lane check replays a chosen repeat's phase whole (decision 21).
+    `closed_edges` (the check's comparison only, not a compile mode): every recorded wake between two threads a WAKE,
+    the form D10 replaced."""
+    spec = params["threads"]
+    entry = spec["entry"]
+    seed = timeline.seed
+    t0, t1 = task["arrive"], task["depart"] or timeline.duration_us
+    windows = [w for w in timeline.input if w["task"] == task["id"]]
+    if slices is None:
+        slices = draw_slices(entry, seed, iid, t0, t1, windows)
+    keys, procs = set(), {}
+    for s in slices:
+        ph = _load(s["asset"])["phases"][s["phase"]]
+        for t in ph["threads"]:
+            keys.add(tuple(t["key"]))
+        for p in ph["procs"]:   # every process of the tree, one running no thread among them (decision 8, D9)
+            procs.setdefault((p["kind"], p["rank"]), p["comm"])
+    ordered = sorted(keys)
+    # a thread task's id is its key's place among every key of the entry's repeats, so one thread keeps its id in
+    # every file that replays it, a derived file's and its base's alike; without the list, among the keys drawn
+    listed = {tuple(k): n for n, k in enumerate(registry()[entry].get("keys") or ordered)}
+    unlisted = [k for k in ordered if k not in listed]
+    if unlisted:
+        raise ValueError(f"{iid}: thread keys missing from dataset/thread-streams.yaml's {entry} list: {unlisted[:3]}")
+    threads = {}
+    for key in ordered:
+        kind, prank, comm, _trank = key
+        threads[key] = _Thread(key, f"{iid}.t{listed[key]:03d}", comm, f"{iid}:{kind}#{prank}")
+    serve_key, deliver_key = tuple(spec["serve"]), tuple(spec["deliver"])
+    marked = 0
+    for s in slices:
+        ph = _load(s["asset"])["phases"][s["phase"]]
+        th = ph["threads"]
+        q, end, base = s["q"], s["end"], s["file_from"]
+        cut = q + s["take"]
+        ids = [threads[tuple(t["key"])].id for t in th]
+        wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], set(), 0) if s["phase"] != "driven" \
+            else _keystroke_marks(ph, q, cut)
+        marked += n
+        placed_at = collections.defaultdict(list)
+        for rt, rr, roff, wspec in placed_waits:
+            placed_at[(rt, rr)].append((roff, wspec))
+
+        def compiled(i, j, q=q, end=end, base=base, th=th):
+            ready = th[i]["runs"][j][0]
+            return q <= ready < end and base + (ready - q) < t1
+        for i, t in enumerate(th):
+            me = threads[tuple(t["key"])]
+            for j, r in enumerate(t["runs"]):
+                ready, _t_in, cpu, frm, sends = r
+                if not (q <= ready < end):
+                    continue
+                ft = base + (ready - q)
+                if ft >= t1:
+                    continue
+                # the wait that ends the block before the run
+                if (i, j) in seeds:
+                    ch = _channel("input", me.id, None)
+                    wakes.append((ft, me.id, ch))
+                elif (i, j) in wait_on:
+                    kind, sender = wait_on[(i, j)]
+                    ch = _channel(kind, me.id, None if sender is None else ids[sender])
+                elif isinstance(frm, int) and closed_edges:
+                    ch = _channel("event", me.id, ids[frm])
+                else:
+                    ch = _channel("event", me.id, None)
+                    wakes.append((ft, me.id, ch))
+                me.program.append({"op": "WAIT", "channel": ch})
+                me.wait_record.append(ft)
+                # the run: its WAKEs at their offsets, a placed hop's WAIT at its receiver offset
+                points = []
+                for off, rt, rr in sends:
+                    if not compiled(rt, rr) or (not closed_edges and (rt, rr) not in wait_on):
+                        continue
+                    if (rt, rr) in wait_on:
+                        kind, sender = wait_on[(rt, rr)]
+                        wch = _channel(kind, ids[rt], None if sender is None else ids[sender])
+                    else:
+                        wch = _channel("event", ids[rt], ids[i])
+                    points.append((off, 1, {"op": "WAKE", "target": ids[rt], "channel": wch}))
+                for off, rt, (kind, sender) in extra_wakes.get((i, j), []):
+                    wch = _channel(kind, ids[rt], None if sender is None else ids[sender])
+                    points.append((min(off, cpu), 2, {"op": "WAKE", "target": ids[rt], "channel": wch}))
+                for roff, (kind, sender) in placed_at.get((i, j), []):
+                    wch = _channel(kind, me.id, None if sender is None else ids[sender])
+                    points.append((min(roff, cpu), 0, {"op": "WAIT", "channel": wch}))
+                at = 0
+                for off, _order, op in sorted(points, key=lambda p: (p[0], p[1])):
+                    me.run(off - at)
+                    at = max(at, off)
+                    me.program.append(op)
+                    if op["op"] == "WAIT":
+                        me.wait_record.append(None)
+                me.run(cpu - at)
+    head = threads[deliver_key].id if deliver_key in threads else None
+    for me in threads.values():
+        me.program.append({"op": "WAIT", "channel": _channel("event", me.id, None)})
+        me.wait_record.append(None)
+    report = {"entry": entry, "keystrokes_marked": marked,
+              "slices": [{k: s[k] for k in ("file_from", "take", "repeat", "phase", "q", "end")} for s in slices],
+              "serve": threads[serve_key].id if serve_key in threads else None, "deliver": head}
+    missing = sorted({key[:2] for key in ordered} - set(procs))
+    if missing:
+        raise ValueError(f"{iid}: threads of processes no snapshot lists: {missing}")
+    processes =[{"id": f"{iid}:{kind}#{rank}", "name": comm} for (kind, rank), comm in sorted(procs.items())]
+    report["focus_process"] = threads[deliver_key].process if deliver_key in threads else None
+    return [threads[k] for k in ordered], head, report, processes

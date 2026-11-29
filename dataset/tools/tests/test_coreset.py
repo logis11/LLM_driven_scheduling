@@ -56,7 +56,23 @@ def test_derive_idempotent(repo_root):
 
 
 def events_by_id(canonical):
-    return {e["id"]: e for e in canonical["events"] if e["op"] == "arrive"}
+    """Each top-level task by its id; a replayed application's thread tasks (13.3, `<iid>.t<NN>` with a `process`)
+    as one record under the instance id — its threads' arrive events, their shared arrival and depart, and the
+    recorded name of the process its focus names (changelog D9)."""
+    out, groups = {}, {}
+    for e in canonical["events"]:
+        if e["op"] != "arrive":
+            continue
+        if e.get("process") is not None:
+            groups.setdefault(e["id"].rsplit(".t", 1)[0], []).append(e)
+        else:
+            out[e["id"]] = e
+    names = {p["id"]: p["name"] for p in canonical.get("processes") or []}
+    held = {w["process"] for w in canonical.get("focus") or [] if "process" in w}
+    for iid, threads in groups.items():
+        focus = next((p for p in held if p.startswith(f"{iid}:")), threads[0]["process"])
+        out[iid] = {"name": names[focus], "t": threads[0]["t"], "depart": threads[0].get("depart"), "threads": threads}
+    return out
 
 
 def test_p1_pair_differs_in_segment_one_only(coreset):
@@ -183,7 +199,11 @@ def test_c7_interactive_counterparts_inject_the_upgrade(coreset):
 
 
 def input_wakes(canonical, task_id):
-    return {e["t"] for e in canonical["events"] if e["op"] == "wake" and e["channel"] == f"input:{task_id}"}
+    """The task's keystrokes: the wakes on its input channel — a replayed application's on its delivering thread's
+    (13.3, changelog D3)."""
+    return {e["t"] for e in canonical["events"] if e["op"] == "wake"
+            and (e["channel"] == f"input:{task_id}"
+                 or (e["channel"].startswith(f"input:{task_id}.t") and "@" not in e["channel"]))}
 
 
 # the counterparts that keep a keystroke window (c7.variant.yaml's twelve `set-input` ops), by the task typed into

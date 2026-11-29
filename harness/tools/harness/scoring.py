@@ -8,8 +8,9 @@ weighted sum of its terms' normalised shares (metrics doc §9). The file carries
 terms only — which files judge, report, or are excluded is the RQ0 gate spec's.
 
 `lint_spec` checks the file against its JSON schema and against the compiled
-coreset: every entity is a task id in that file's compiled workload or a
-reserved name; metric and aggregate form a scored pair; the direction is the
+coreset: every entity is a task id in that file's compiled workload, a replayed
+application's instance id (13.3; metrics doc §6.12), or a reserved name; metric
+and aggregate form a scored pair; the direction is the
 pair's; weights are positive; windows lie inside [0, T_end] and on the compiled
 file's ground-truth segment boundaries (a window is a segment by design, 9.14
 decision 5); a file that
@@ -135,7 +136,8 @@ def lint_terms(wid, entry, compiled):
         if not isinstance(t, dict) or any(k not in t for k in _TERM_KEYS):
             continue                      # the schema already said what is missing
         where = f"{wid}: term {i} ({t['entity']}/{t['metric']}): "
-        if t["entity"] not in run.tasks and t["entity"] not in RESERVED_ENTITIES:
+        # 13.3 (decision 14): a replayed application is an entity by its instance id, its rows its own
+        if t["entity"] not in run.tasks and t["entity"] not in run.apps and t["entity"] not in RESERVED_ENTITIES:
             errors.append(f"{where}no task with that id in the compiled workload")
         pair = (t["metric"], t["aggregate"])
         if pair not in LEGAL:

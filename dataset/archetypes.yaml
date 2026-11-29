@@ -121,6 +121,11 @@ archetypes:
             - WAIT: input
             - RUN: event
     params:
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 44 pooled repeats (dataset/thread-streams.yaml); the delivering thread the X server wakes, the input-serving
+      # thread the renderer's main thread (changelog D1, D3, D4)
+      threads:
+        {entry: code-editor, deliver: [main, 0, code, 0], serve: [renderer, 0, code, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-25"}
       input_run:
         {dist: quantiles, p: [12581, 13479, 15293, 55826, 79706, 108730, 179444, 230709, 550568, 1179716], min: 4494, max: 3040360, means: [9253.426, 12977.94, 14319.47, 35233.142, 69156.202, 91222.799, 138215.138, 200486.858, 339047.672, 741138.774, 1567494.516], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
       stimulus:

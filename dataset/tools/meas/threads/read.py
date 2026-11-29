@@ -1,0 +1,243 @@
+"""One repeat's phase read thread by thread (13.3 spec, decisions 4, 6, 8, 9; changelog D1–D5).
+
+A phase of a landing — `perf.<phase>.timehist.txt.gz` (one row per schedule-in, with the switch-out state) and
+`perf.<phase>.wakeups.txt.gz` (`perf sched timehist -w`: one row per `sched_waking`, the waker the task the sample was
+taken on, `linux-perf-sched`) — becomes, for every thread of the tree with at least one run (decision 8), its
+*stretches*: the CPU between two voluntary blocks, its segments joined while the switch-out state is R (preempted,
+still runnable). Each stretch carries
+
+  - `ready`: the instant it became runnable — the wakeup event that ended the block before it, or, for the thread's
+    first stretch in the capture, its first schedule-in less its scheduling delay;
+  - `waker`: who ended that block — a thread of the tree (its tid), or an outside kind (`swapper`, `x`, `kernel`,
+    `harness`, `other`), `unread` where a thread of the tree woke it from a run that started before the read's
+    start, or `None` where no wakeup event is found (the thread's first stretch in the capture, or a block the
+    capture shows no wake for);
+  - `cpu`: its CPU, µs;
+  - `sends`: the wakes it makes of other threads of the tree, each (its CPU offset into the stretch, µs, the wakee's
+    stretch index), at the recorded point in its run (decision 6).
+
+The interrupt test of D5 and the keystrokes' chains of D4 are applied later (`pairs.py`, `chains.py`); this module
+reads the record as it stands.
+"""
+
+import bisect
+import collections
+import gzip
+import json
+import os
+import re
+
+from meas.campaign.analyze import HARNESS_COMMS, KERNEL_COMM, TASK, WAKE, X_SERVER_COMMS, load_rows
+
+EPS = 1e-6   # timehist prints microseconds
+
+
+def us(seconds):
+    return round(seconds * 1e6)
+
+
+# ---- the tree and its processes ------------------------------------------------------------------------------------
+
+def _program_of(cmd):
+    """The program a process runs where its command line names one past the executable: a script or module path's
+    base name (`tsserver.js`, `typingsInstaller.js`, `jsonServerMain`, `index.js` under its package), else None."""
+    for tok in cmd.split()[1:]:
+        if tok.startswith("-"):
+            continue
+        base = os.path.basename(tok.rstrip("/"))
+        parent = os.path.basename(os.path.dirname(tok.rstrip("/")))
+        return f"{parent}/{base}" if base in ("index.js", "main.js") else base
+    return None
+
+
+def process_kind(cmd):
+    """D1's kind: the role read from the command line — `main`, or the Chromium `--type=` with a utility's sub-type —
+    and the program it runs where one is named."""
+    m = re.search(r"--type=(\S+)", cmd)
+    kind = m.group(1) if m else "main"
+    s = re.search(r"--utility-sub-type=(\S+)", cmd)
+    if s:
+        kind += ":" + s.group(1)
+    if not m:
+        prog = _program_of(cmd)
+        if prog:
+            kind += ":" + prog
+    return kind
+
+
+def tree(D, phase):
+    """pid -> {comm, kind, cmd} over the phase's snapshots (before and after; the later one wins on a field)."""
+    procs = {}
+    for snap in (f"snap.{phase}.before.json", f"snap.{phase}.after.json"):
+        p = os.path.join(D, snap)
+        if not os.path.exists(p):
+            continue
+        for pr in json.load(open(p))["procs"]:
+            cmd = pr.get("cmd", "")
+            procs[pr["pid"]] = {"comm": pr["comm"], "kind": process_kind(cmd), "cmd": cmd}
+    if not procs:
+        raise SystemExit(f"{D}: no snapshot of the {phase} phase")
+    return procs
+
+
+# ---- the record ------------------------------------------------------------------------------------------------------
+
+def _waker_kind(wcomm, wpid, pids):
+    if wpid in pids:
+        return "tree"
+    if wcomm in X_SERVER_COMMS:
+        return "x"
+    if wcomm in HARNESS_COMMS:
+        return "harness"
+    if wcomm.startswith("swapper"):
+        return "swapper"
+    if KERNEL_COMM.match(wcomm):
+        return "kernel"
+    return "other"
+
+
+def wakeups(D, phase, pids):
+    """wakee tid -> sorted [(t, waker kind, waker tid)] for every wakee of the tree; the waker tid is -1 outside it."""
+    path = os.path.join(D, f"perf.{phase}.wakeups.txt.gz")
+    out = collections.defaultdict(list)
+    with gzip.open(path, "rt") as handle:
+        for line in handle:
+            m = WAKE.match(line)
+            if not m:
+                continue
+            t, _cpu, waker, wakee = m.groups()
+            km = TASK.match(wakee.strip())
+            if not km:
+                continue
+            ktid = int(km.group(2))
+            kpid = int(km.group(3)) if km.group(3) else ktid
+            if kpid not in pids:
+                continue
+            wm = TASK.match(waker.strip())
+            wcomm = wm.group(1) if wm else waker.strip()
+            wtid = int(wm.group(2)) if wm else -1
+            wpid = (int(wm.group(3)) if wm.group(3) else wtid) if wm else -1
+            kind = _waker_kind(wcomm, wpid, pids)
+            out[ktid].append((float(t), kind, wtid if kind == "tree" else -1))
+    for v in out.values():
+        v.sort()
+    return out
+
+
+Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs")
+
+
+def stretches(segments):
+    """tid -> [Stretch] in time order, the waker fields left empty. A stretch's `segs` are its (t_in, t_end) pairs."""
+    by = collections.defaultdict(list)
+    for r in segments:
+        by[r.tid].append(r)
+    out = {}
+    for tid, rows in by.items():
+        rows.sort(key=lambda r: r.t_in)
+        cur, acc = None, []
+        for r in rows:
+            if cur is None:
+                cur = {"ready": r.t_wake, "t_in": r.t_in, "cpu": 0.0, "segs": []}
+            cur["cpu"] += r.run / 1000.0
+            cur["segs"].append((r.t_in, r.t_end))
+            if r.state[:1] != "R":   # a voluntary block (or no state recorded) ends the stretch
+                acc.append(Stretch(tid, cur["ready"], cur["t_in"], r.t_end, cur["cpu"], None, -1, tuple(cur["segs"])))
+                cur = None
+        if cur is not None:          # still running or preempted at the capture's end
+            acc.append(Stretch(tid, cur["ready"], cur["t_in"], cur["segs"][-1][1], cur["cpu"], None, -1,
+                               tuple(cur["segs"])))
+        out[tid] = acc
+    return out
+
+
+def attach_wakers(by_tid, wakes):
+    """Each stretch's waker: the first wakeup event for its thread after the previous stretch's last schedule-in and
+    at or before this stretch's first (a `sched_waking` may precede the sleeper's own switch-out by microseconds,
+    merge_resumes' window). Returns (by_tid with wakers, counts of the oddities met)."""
+    odd = collections.Counter()
+    out = {}
+    for tid, sts in by_tid.items():
+        ev = wakes.get(tid, [])
+        times = [e[0] for e in ev]
+        fixed = []
+        prev_last_in = None
+        for s in sts:
+            lo = bisect.bisect_right(times, prev_last_in) if prev_last_in is not None else 0
+            hi = bisect.bisect_right(times, s.t_in + EPS)
+            if hi > lo:
+                t, kind, wtid = ev[lo]
+                if hi - lo > 1:
+                    odd["several wakeups for one block"] += 1
+                fixed.append(s._replace(ready=min(t, s.t_in), waker=kind, waker_tid=wtid))
+            else:
+                odd["first stretch" if prev_last_in is None else "block with no wakeup"] += 1
+                fixed.append(s)
+            prev_last_in = s.segs[-1][0]
+        out[tid] = fixed
+    return out, odd
+
+
+def _offset_in(st, t):
+    """CPU µs the stretch had run before instant t (t clamped into the stretch)."""
+    acc = 0.0
+    for a, b in st.segs:
+        if t <= a:
+            break
+        acc += min(t, b) - a
+    return us(acc)
+
+
+def read_phase(D, phase, read_from_s=0.0):
+    """The phase thread by thread: {procs, threads, t0, t1, odd} with threads tid -> {pid, comm, stretches: [...]},
+    each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
+    capture's first row), the waker a tid within the tree, an outside kind, or None."""
+    procs = tree(D, phase)
+    pids = set(procs)
+    segments, (c0, c1), _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), pids)
+    t0 = c0 + read_from_s
+    # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is
+    # anchored at its run before the read's start; the read keeps the stretches whose first schedule-in is in it
+    whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids))
+    keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS] for tid, sts in whole.items()}
+    keep = {tid: ks for tid, ks in keep.items() if ks}
+    new_index = {(tid, k): i for tid, ks in keep.items() for i, k in enumerate(ks)}
+    odd = collections.Counter()
+    pid_of = {r.tid: r.pid for r in segments}
+    comm_of = {}
+    for r in segments:
+        comm_of.setdefault(r.tid, r.comm)
+    # where each tree thread was in its run when it woke another: its stretch running at the wakeup's instant
+    starts = {tid: [s.t_in for s in sts] for tid, sts in whole.items()}
+    sends = collections.defaultdict(list)   # (waker tid, its read index) -> [(offset µs, wakee tid, wakee read index)]
+    waker_of = {}                           # (tid, read index) -> the waker as the read gives it
+    for tid, ks in keep.items():
+        for i, k in enumerate(ks):
+            s = whole[tid][k]
+            waker_of[(tid, i)] = s.waker
+            if s.waker != "tree":
+                continue
+            ws = whole.get(s.waker_tid)
+            j = bisect.bisect_right(starts[s.waker_tid], s.ready + EPS) - 1 if ws else -1
+            if j < 0 or (s.waker_tid, j) not in new_index:
+                # the sending run is not in the read (it started before the read's start): woken at its recorded time
+                odd["waker's run before the read"] += 1
+                waker_of[(tid, i)] = "unread"
+                continue
+            if ws[j].t_end + EPS < s.ready:
+                odd["waker not running at its wakeup"] += 1
+            waker_of[(tid, i)] = s.waker_tid
+            sends[(s.waker_tid, new_index[(s.waker_tid, j)])].append((_offset_in(ws[j], s.ready), tid, i))
+    threads = {}
+    for tid, ks in keep.items():
+        rows = []
+        for i, k in enumerate(ks):
+            s = whole[tid][k]
+            if s.waker is None:
+                odd["first stretch" if k == 0 else "block with no wakeup"] += 1
+            rows.append({"ready": us(s.ready - t0), "t_in": us(s.t_in - t0), "t_end": us(s.t_end - t0),
+                         "cpu": us(s.cpu), "segs": [(us(a - t0), us(b - t0)) for a, b in s.segs],
+                         "waker": waker_of[(tid, i)], "sends": sorted(sends.get((tid, i), []))})
+        threads[tid] = {"pid": pid_of[tid], "comm": comm_of[tid], "stretches": rows}
+    odd["several wakeups for one block"] = odd_all.get("several wakeups for one block", 0)
+    return {"procs": procs, "threads": threads, "t0": t0, "t1": c1, "odd": dict(odd)}

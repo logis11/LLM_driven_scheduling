@@ -69,8 +69,8 @@ class _TaskState:
     iter_ends: List[int] = field(default_factory=list)          # completion t per iteration
     deadlines: List[dict] = field(default_factory=list)
     blocked_wait: bool = False      # blocked on a WAIT: its arrival step or a run_end(block, wait), no line since
-    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": []})   # service start per input-, timer- and event-channel ready line, in order
-    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0})   # ready(wake) lines on those channels
+    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": [], "serve": []})   # service start per input-, timer-, event- and serve-channel ready line, in order
+    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0, "serve": 0})   # ready(wake) lines on those channels
     timer_waits: int = 0                                        # timer-channel WAITs of the program reached so far
     dropped: set = field(default_factory=set)                   # indices of its timer wakes a wake_drop line names
     dropped_sorted: List[int] = field(default_factory=list)     # the same indices, ascending, for drop_wake's count
@@ -432,11 +432,14 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
     # channel the k-th line served the k-th wake no wake_drop line names, and a dropped wake's row
     # runs to the service of the wake held when it arrived, marked skipped (2026-10-31, decisions
     # 2, 3, 11); a wake served by no line inside the window is censored at its task's end or T_end
-    def latency_rows(tid, kind, metric, times, noun, dropped=frozenset()):
+    def latency_rows(tid, kind, metric, times, noun, dropped=frozenset(), entity=None):
         st = tasks.get(tid)
         served = st.served[kind] if st is not None else []
         end = min(st.end[0], t_end) if st is not None and st.end is not None else t_end
-        extra = {} if kind == "input" else {"channel": kind, "skipped": 0}
+        extra = {} if kind in ("input", "serve") else {"channel": kind, "skipped": 0}
+
+        def _row(_tid, *a, **k):   # a replayed application's rows are its own, under its instance id
+            return _plain_row(entity or _tid, *a, **k)
         kept = [j for j in range(len(times)) if j not in dropped]
         service = {j: (served[k] if k < len(served) else None) for k, j in enumerate(kept)}
         for j, wt in enumerate(times):
@@ -458,13 +461,30 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
             elif wt < end:
                 rows.append(_row(tid, metric, wt, end - wt, censored=1, **extra))
 
+    # 13.3 (decision 14; changelog D3): a replayed application's keystroke is a wake on its delivering thread, and the
+    # k-th one is served by the k-th `serve` line of its input-serving thread — the row the application's, under its
+    # instance id; its threads' own wakes, from outside the tree, are not rows
+    deliver_of = {a["deliver"]: (iid, a) for iid, a in run.apps.items() if a["deliver"] and a["serve"]}
+    thread_tasks = {t for a in run.apps.values() for t in a["threads"]}
     for tid, times in run.input_wakes.items():
-        latency_rows(tid, "input", "input_latency", times, "keystroke")
+        if tid in deliver_of:
+            iid, app = deliver_of[tid]
+            latency_rows(app["serve"], "serve", "input_latency", times, "keystroke", entity=iid)
+        else:
+            latency_rows(tid, "input", "input_latency", times, "keystroke")
     for tid, times in run.event_wakes.items():
-        latency_rows(tid, "event", "app_latency", times, "event wake")
+        if tid not in thread_tasks:
+            latency_rows(tid, "event", "app_latency", times, "event wake")
     for tid, times in run.timer_wakes.items():
+        if tid in thread_tasks:
+            continue
         st = tasks.get(tid)
         latency_rows(tid, "timer", "app_latency", times, "timer wake", st.dropped if st is not None else frozenset())
+    for tid, (iid, app) in deliver_of.items():   # the stimulus guard on the serving side: one service per keystroke
+        st = tasks.get(app["serve"])
+        if st is not None and st.ready_on["serve"] > len(run.input_wakes.get(tid, [])):
+            guards.append(f"{iid}: {st.ready_on['serve']} serve ready(wake) line(s) on {app['serve']} for "
+                          f"{len(run.input_wakes.get(tid, []))} keystroke(s) in the run file")
 
     # ---- stimulus guard (§8), and wake lines the run file has no WAIT for. A task that
     # ends with input it has not reached, behind its program, is no guard; one that ends
@@ -575,3 +595,6 @@ def _row(entity, metric, t, value, **attrs):
     r = {"entity": entity, "metric": metric, "t": t, "value": value}
     r.update(attrs)
     return r
+
+
+_plain_row = _row   # latency_rows' name for it, its own `_row` placing a replayed application's rows under its id

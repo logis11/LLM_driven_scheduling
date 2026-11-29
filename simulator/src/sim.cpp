@@ -25,6 +25,8 @@
 //   AD a schedule entry at or after the workload's end is ignored (data-contracts §7, End)
 //   AE an idle-class task does not turn the cap on (recognition-vocabulary §2, 2026-11-13)
 //   AF a fork-slot wait is a voluntary block — B1's counter resets (batch-class memo §3, 2026-11-19)
+//   AG a WAKE naming a channel ends only a WAIT on that channel of its target, else waits in that
+//      channel's mailbox with its deadline (13.3 changelog D3); a WAKE with no channel is M's
 //
 // Design notes worth carrying:
 //   · gen (F): a preempted Lane reservation cannot be removed from a priority_queue, so
@@ -574,6 +576,7 @@ class Sim : public Trace, public Clock, public TaskView {
     chan_id_.emplace(name, c);
     chan_waiters_.emplace_back();
     chan_pending_.push_back(0);
+    chan_dl_.emplace_back();
     chan_name_.push_back(name);                                      // AC: the wake_drop line's
     chan_timer_.push_back(name.compare(0, 6, "timer:") == 0 ? 1 : 0); // channel and task (after ':')
     chan_fate_.emplace_back();
@@ -882,6 +885,7 @@ class Sim : public Trace, public Clock, public TaskView {
   std::map<std::string, int> chan_id_;
   std::vector<std::deque<int>> chan_waiters_;
   std::vector<int> chan_pending_;               // channel mailboxes (input:, event:, and the rest)
+  std::vector<std::deque<i64>> chan_dl_;        // AG: each pending wake's deadline, in order (-1 external)
   // AC (j): a timer: channel's mailbox holds one wake, the first, and drops a later one while it
   // is held. The k-th timer WAIT of the task pairs with the k-th timer wake of the run file, so the
   // fate of each wake that came with no waiter is kept in order until its WAIT is reached —
@@ -1080,7 +1084,8 @@ class Sim : public Trace, public Clock, public TaskView {
           }
           if (!chan_timer_[(std::size_t)c] && chan_pending_[(std::size_t)c] > 0) {
                                                    --chan_pending_[(std::size_t)c];
-                                                   t.chain_dl = -1; ++t.pc;
+                                                   auto& q = chan_dl_[(std::size_t)c];   // AG
+                                                   t.chain_dl = q.front(); q.pop_front(); ++t.pc;
                                                    ready_line(id, "wake"); break; }   // X
           if (t.mailbox > 0) { --t.mailbox; t.chain_dl = t.mail_dl.front(); t.mail_dl.pop_front();
                                ++t.pc; ready_line(id, "wake"); break; }            // X
@@ -1088,7 +1093,9 @@ class Sim : public Trace, public Clock, public TaskView {
           chan_waiters_[(std::size_t)c].push_back(id);
           return;
         }
-        case Op::WAKE: deliver(id, t.prog[t.pc].target); ++t.pc; break;
+        case Op::WAKE: if (t.prog[t.pc].chan >= 0) deliver_on(id, t.prog[t.pc].target, t.prog[t.pc].chan);
+                       else deliver(id, t.prog[t.pc].target);
+                       ++t.pc; break;
         case Op::FORK:
           if (t.spawn_next >= t.spawn_table.size()) { ++t.pc; break; }   // table exhausted
           if (t.live_children >= t.fork_cap) {   // cap >= 1, the loader checks
@@ -1220,7 +1227,7 @@ class Sim : public Trace, public Clock, public TaskView {
       }
       return;
     }
-    if (w.empty()) { ++chan_pending_[(std::size_t)c]; return; }  // mailbox (D2)
+    if (w.empty()) { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(-1); return; }  // mailbox (D2)
     // a waiter on a timer channel has met every earlier wake of it, so its WAIT is this one's
     assert(!chan_timer_[(std::size_t)c] || chan_fate_[(std::size_t)c].empty());
     const int id = w.front(); w.pop_front();
@@ -1248,6 +1255,25 @@ class Sim : public Trace, public Clock, public TaskView {
       t.chain_dl = dl;
       on_unblock(target);                       // recursion — a brigade unwinds here
     } else { ++t.mailbox; t.mail_dl.push_back(dl); }
+  }
+
+  // AG: a WAKE naming a channel (13.3 changelog D3) — channel-addressed, as an external wake is, and
+  // carrying the waker's deadline, as M's WAKE does. It ends the target's WAIT only on that channel;
+  // a target waiting elsewhere, running or not yet there leaves it in that channel's mailbox, which
+  // the target's next WAIT on that channel takes. The loader admits only the target's own input:
+  // or event: channels — `<kind>:<target>`, or `<kind>:<target>@<waker>`, one per waker, so only
+  // that waker ends the WAIT — and the timer: mailbox's depth-one rule (AC) never meets it
+  void deliver_on(int waker, int target, int c) {
+    Task& t = T(target);
+    if (t.st == State::Done) return;
+    const i64 dl = deadline(waker);   // the waker's, as M's WAKE carries it
+    if (t.st == State::Blocked && t.wait_chan == c) {
+      auto& w = chan_waiters_[(std::size_t)c];
+      w.erase(std::remove(w.begin(), w.end(), target), w.end());
+      t.wait_chan = -1;
+      t.chain_dl = dl;
+      on_unblock(target);
+    } else { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(dl); }
   }
 
   void on_unblock(int id) {                     // shared by external wake and SLEEP/TIMER expiry
@@ -1352,6 +1378,17 @@ static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& s
                                 auto st = spawn.find(tg);
                                 if (st == spawn.end()) die("WAKE target is not a known task: " + tg);
                                 i.target = -st->second - 1;                 // resolved at its birth
+                              }
+                              if (in.has("channel")) {                      // AG: the target's own channel
+                                const std::string& ch = in.at("channel").as_str("WAKE.channel");
+                                const auto colon = ch.find(':');
+                                const std::string kind = colon == std::string::npos ? "" : ch.substr(0, colon);
+                                if (i.target < 0) die("WAKE " + tg + " on " + ch + ": a spawn-table target has no channel WAKE");
+                                if (kind != "input" && kind != "event") die("WAKE on " + ch + ": only an input: or event: channel");
+                                const std::string who = ch.substr(colon + 1);   // <target> or <target>@<waker>
+                                if (who != tg && who.compare(0, tg.size() + 1, tg + "@") != 0)
+                                  die("WAKE " + tg + " on " + ch + ": not the target's own channel");
+                                i.chan = s.channel(ch);
                               }
                               out.push_back(i); }
     else if (op == "LOOP")  {

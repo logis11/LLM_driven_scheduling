@@ -75,20 +75,34 @@ def projection(doc) -> dict:
     name and class under their parent — they enter telemetry with the parent and
     never leave. `ground_truth` is not read here: only the oracle may read it,
     and it reads it from the document itself.
+
+    A replayed application (13.3, changelog D9) is its listed processes: one
+    entry per `processes` entry, a process none of whose threads runs among
+    them, and none for its thread tasks — the threads are scheduled, the
+    processes are what a recognizer sees. A focus interval names a task or a
+    process.
     """
     focus = defaultdict(list)
     for win in doc.get("focus") or []:
-        focus[win["task"]].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
+        held = ("process", win["process"]) if "process" in win else ("task", win["task"])
+        focus[held].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
     tasks = []
+    for p in doc.get("processes") or []:
+        entry = {"name": p["name"], "declared_class": p["declared_class"], "t_arrive": int(p["t_arrive"])}
+        if p.get("t_depart") is not None:
+            entry["t_depart"] = int(p["t_depart"])
+        if ("process", p["id"]) in focus:
+            entry["focus"] = sorted(focus[("process", p["id"])], key=lambda w: w["t_start"])
+        tasks.append(entry)
     for ev in doc.get("events", []):
-        if ev.get("op") != "arrive":
+        if ev.get("op") != "arrive" or ev.get("process") is not None:
             continue
         task = {"name": ev["name"], "declared_class": ev["declared_class"],
                 "t_arrive": int(ev["t"])}
         if ev.get("depart") is not None:
             task["t_depart"] = int(ev["depart"])
-        if ev["id"] in focus:
-            task["focus"] = sorted(focus[ev["id"]], key=lambda w: w["t_start"])
+        if ("task", ev["id"]) in focus:
+            task["focus"] = sorted(focus[("task", ev["id"])], key=lambda w: w["t_start"])
         if ev.get("spawn_table"):
             counts = Counter((c["name"], c["declared_class"]) for c in ev["spawn_table"])
             task["children"] = [{"name": n, "declared_class": k, "count": c}

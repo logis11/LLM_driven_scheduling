@@ -898,3 +898,33 @@ def test_drop_wake_matches_the_reference_count_on_generated_sequences():
             import bisect
             bisect.insort(dropped_sorted, got[0])
     assert seen == {None, "unnamed", "none_held"}            # both guard branches were reached
+
+
+def test_a_replayed_applications_keystroke_runs_to_its_input_serving_threads_service():
+    """13.3 (decision 14; changelog D3): the keystroke wakes the delivering thread `e.t000`; the chain hops through
+    `e.t001` to the input-serving thread `e.t002`, whose k-th `serve` line starts the k-th keystroke's service. The
+    row is the application's, under its instance id, and runs to that service; a thread's own outside wake (on its
+    event channel) is not a row."""
+    tasks = [task("e.t000", waits=["input", "event"]), task("e.t001", waits=["hop", "event"]),
+             task("e.t002", waits=["serve", "event"])]
+    run = runfile(1000, tasks, input_wakes={"e.t000": [100]}, event_wakes={"e.t002": [600]})
+    run.apps = {"e": {"deliver": "e.t000", "serve": "e.t002", "threads": ["e.t000", "e.t001", "e.t002"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("e.t000", "e.t001", "e.t002")]
+    events += [
+        {"event": "ready", "t": 100, "task": "e.t000", "cause": "wake"},
+        {"event": "run_start", "t": 100, "task": "e.t000"},
+        {"event": "ready", "t": 140, "task": "e.t001", "cause": "wake"},
+        {"event": "run_end", "t": 150, "task": "e.t000", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 150, "task": "e.t001"},
+        {"event": "ready", "t": 180, "task": "e.t002", "cause": "wake"},
+        {"event": "run_end", "t": 200, "task": "e.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 300, "task": "e.t002"},
+        {"event": "run_end", "t": 340, "task": "e.t002", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 600, "task": "e.t002", "cause": "wake"},
+        {"event": "run_start", "t": 600, "task": "e.t002"},
+        {"event": "run_end", "t": 610, "task": "e.t002", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("e", 100, 200, 0)]
+    assert rows_of(r, "app_latency") == []
+    assert r.guards == []

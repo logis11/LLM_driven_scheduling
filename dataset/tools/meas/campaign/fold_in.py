@@ -54,6 +54,18 @@ ARCHETYPES = {
     "video-call": ("webrtc", "{version}, a loopback WebRTC call in one page with a synthetic 1280×720 30 fps camera and microphone (--use-fake-device-for-media-stream); encode and decode at ~20 fps", "play", None, None, []),
 }
 
+# 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
+# param's lines as the library carries them — the pooled tables below stay beside them as stated statistics
+THREADS = {
+    "code-editor": [
+        "      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from",
+        "      # the 44 pooled repeats (dataset/thread-streams.yaml); the delivering thread the X server wakes, the input-serving",
+        "      # thread the renderer's main thread (changelog D1, D3, D4)",
+        "      threads:",
+        '        {entry: code-editor, deliver: [main, 0, code, 0], serve: [renderer, 0, code, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-25"}',
+    ],
+}
+
 VENUE_BOUND = {
     'web-browser': "Venue bound (D24, S8): without display vsync Chromium drives its compositor from a default 60 Hz timer (Chromium docs, life of a frame; BeginFrameArgs::DefaultInterval), so the compositor cadence has a 60 Hz display's period but not its phase; rasterisation and compositing run on CPU threads under --disable-gpu, so those threads' run lengths overcount what a GPU desktop would show, by an amount no source states.",
     'video-call': "Venue bound (D24, S8): without display vsync Chromium drives its compositor from a default 60 Hz timer (Chromium docs, life of a frame; BeginFrameArgs::DefaultInterval), so the compositor cadence has a 60 Hz display's period but not its phase; rasterisation and compositing run on CPU threads under --disable-gpu, so those threads' run lengths overcount what a GPU desktop would show, by an amount no source states.",
@@ -566,6 +578,7 @@ def entry(aid, spec, d):
         out += ["        - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)",
                 "            - WAIT: input", "            - RUN: event"]
     out.append("    params:")
+    out += THREADS.get(aid, [])   # 13.3: the per-thread replay the entry compiles from, ahead of its pooled tables
     ph_idle = d["phases"].get("idle") or d["phases"].get("play")
     if kind == "input":
         pi = d["phases"]["driven"]["per_input"]

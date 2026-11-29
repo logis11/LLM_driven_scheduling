@@ -2,7 +2,7 @@
 
 > Status: record · Created 2026-11-18 · Updated 2026-11-29
 
-The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening.
+The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening and the route change after it, the gate asked a third time.
 
 ## The outcome
 
@@ -383,3 +383,31 @@ A finding on what the second gate measured on 13 of its 19 judging files, read a
 - A share of its scored latency is spent behind its own work, which no configuration reorders: under `oracle` 43 % on `c7-compile`, 80 % on `c7-dev`, 47 % on `c7-ml-train`, 62 % on `c2-p1a`, 88 % on `c7-video-edit`, 49 % on `c7-render`, 45 % on `c7-photo`, 37 % on `c7-transcode`.
 - The calibrated table's pair review, findings 8 and 14 (`docs/daemon/calibrated-table-pair-review.md`), read the batch class as the background job and a LOTTERY share as the background's; on these files a share of 0.9 with a 100 ms tenure runs toward the batch-class foreground. `compile`'s two rows, one configuration, rest on that.
 - Rule B1's memo (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §4) holds the editor's wake protected because the editor blocks after each burst and the scored wait is `ready_wait` with cause `wake`; on these files the editor does not block between its wakes, and since 2026-10-30 the term is `input_latency`, which counts the queue (`docs/harness/metrics.md` §6.12).
+
+### 2026-11-29 — the route change (sub-task 13.1)
+
+The RQ0 gate is asked a third time (`_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`, decisions 4 and 6; `_dev/docs/spec/jioh/task-13.1-the-ground-for-asking-again.md`).
+
+**The second verdict stands as run, final**: fail, 9 of 19 judging files against K = 10 (this section's outcome above).
+
+**The route.** The dataset's model of the foreground is audited — every archetype's merge of its tree and the per-input run's window rule, rule B1 read against the current scored terms, and the trace diagnostics on every core and tuning file — and corrected, a task split out of a merged one visible as the measured process would be on a real machine; the corrected library is blessed once over every set, the core set and its 78 variants, the tuning set and the five generated sets. Rule B1 is judged again on the corrected dataset, a change asked of 인경민 only if a problem remains. The calibrated table is tuned again on the rebuilt tuning set and frozen. A third RQ0 gate spec is pinned, its first pin after the rebuild and before the tuning run produces a score, reading link 1 of `docs/research-claims.md`'s chain at the attribute level — the mode held, the attribute flipped — and the third gate is run, read and recorded.
+
+**What it is changed against.** The second RQ0 gate spec's statement `failure-procedure`, part by part:
+- "no further gate on these 19 files" — crossed: the third gate is asked.
+- "no re-tuning" — crossed: the calibrated table is tuned again, by the committed tuning procedure (sub-task 12.4, as 12.6 widened its out-of-pick rule), the tuning set's definition kept and its files rebuilt from the corrected library.
+- The read-only configuration search — superseded (below).
+- Kept: the fail is final for this gate, the second verdict standing as run; link 1 is reported as not shown on this dataset, the model as the second gate ran it; the actual experiment does not open; the team's decision is the one the second gate's result memo records in its closing section of 2026-11-29 (`docs/memos/2026-11-29-the-second-rq0-gate-result.md`): the experiment not started, the gate asked again on the corrected foreground model.
+
+**The configuration search superseded.** The read-only configuration search the statement names on a fail — every failing judging file classified on the calibrated table by the first search's findings — is not run, and no search spec for it is written. Its ground is the route's: the trace evidence of the finding after the opening places the cause upstream of the table, in the dataset's model of the foreground. This section's outcome bullet, stating the search as owed, stands as written.
+
+**The ground.** On the judging files the finding after the opening names, the second gate measured something other than link 1, in either direction: the scored foreground carries a model the finding measured as defective, and on those files the verdict does not read whether the correct configuration differs by situation. No direction of the defect's effect on the count is claimed; 5 of the 9 files that met g are among them (`c7-dev`, `c7-ml-train`, `c1-transcode`, `c7-transcode`, `c7-video-edit`).
+- 12 files carry a dependency the merge adds. VS Code's (`code-editor`; `c1-compile`, `c7-compile`, `c1-ml-train`, `c7-ml-train`, `c2-p1a`, `c7-dev`): the next keystroke is served after the whole tree's run from the last, the language server's re-check included, where VS Code's documentation places extensions and language servers in processes apart from the renderer; it does not state whether a keystroke's echo waits for the language server. Kdenlive's (`video-editor`; `c1-render`, `c1-transcode`, `c2-p3a`, `c7-render`, `c7-transcode`, `c7-video-edit`): the editor task carries the separate `kdenlive_render` process's 94.7 % of the preview render's CPU.
+- `c7-photo` (`image-editor`, GIMP) carries the batch-class share alone: in the measurement one `gimp` thread served the pointer events and ran the filter, and the merge adds the `script-fu` plug-in, near no CPU.
+- In the runs: the foreground batch class for 76 % to 99 % of its CPU on the files that finding lists, and 37 % to 88 % of its scored latency under `oracle` spent behind its own work, which no configuration reorders.
+
+The ground is the finding as measured; the audit (sub-task 13.2) is still to come. If the audit places the cause outside the dataset, the phase is re-scoped (Phase 13 spec, decision 1) and a later entry records it.
+
+**The results already seen.** All 19 judging files' results under the calibrated table were seen, and the defect was found after the opening, reading the run's traces and the tuning run's points file. What the third asking rests on beside that:
+- The correction makes a task split out of a merged one visible as the measured process would be on a real machine (Phase 13 spec, decision 9): it rests on the measurement of the real programs, not on any score.
+- No score on the corrected model is read before the third RQ0 gate spec's first pin (the phase's invariant; decision 6).
+- The tuning procedure is the committed one; a change to it is made only on evidence that reads no judging-file score, as a recorded deviation (decision 5).

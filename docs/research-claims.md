@@ -91,7 +91,12 @@ and the first segment's length (9 to 10; pass at 30 s) the count ranges; the
 chain scale and the sweep's 100 ms point are not read. By that spec's
 statement `failure-procedure`, the fail is final for this gate: link 1 is
 reported as not shown on this dataset, the actual experiment does not open,
-and what comes after is the team's decision. Link 2 by
+and what comes after is the team's decision. The RQ0 gate is asked a third
+time, on the dataset's model of the foreground once corrected (the route
+change, 2026-11-29, `rq0-run-record.md`): on 13 of the 19 judging files the
+scored foreground is an application the dataset carries as one merged task,
+a measured model defect; the second verdict stands as run, and the read-only
+configuration search the statement names is superseded. Link 2 by
 its headroom-count line: a difference invisible to behavioural observation is,
 in RQ0's terms, headroom — the oracle improving on `fixed`, the boot default
 that schedules by behaviour alone, on a term the scoring spec defines — and

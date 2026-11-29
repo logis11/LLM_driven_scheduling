@@ -1,5 +1,5 @@
 # Research Claims and Questions
-> Status: normative · Created 2026-08-23 · Updated 2026-11-21
+> Status: normative · Created 2026-08-23 · Updated 2026-11-29
 
 What this project asserts, what would falsify it, and what it does not claim.
 
@@ -78,10 +78,20 @@ reading the oracle's improvement over `fixed` with its sign, the simulator at
 After the fail, the failure procedure's configuration search (2026-11-21, the
 same record) named the route: the prior driver table is rewritten — 8 of the
 10 files searched have spread the prior table missed, `c7-transcode` and
-`c7-gaming` spread the row holds. The rewrite, a second RQ0 gate spec pinned
-before its run and the second RQ0 run with its own verdict come next, in
-Phase 12 (the Phase 11 spec, decision 1:
-`_dev/docs/spec/jioh/phase-11-rq0-failure-procedure-diagnosis.md`). Link 2 by
+`c7-gaming` spread the row holds. The first verdict stands as run. The RQ0
+gate was asked a second time, on the calibrated table
+(`harness/experiments/rq0-second-gate.yaml`; the second RQ0 gate run,
+2026-11-29, `rq0-run-record.md`): fail, final, 9 of the 19 judging files
+meeting g = 0.5 against K = 10; the carried-half-width lines give 9 at both
+bounds, so the re-measurement contingency did not fire. The count ranges over
+g, 14 at 0.25 to 8 at 0.67, and the verdict is a range over g: pass at 0.25 and
+0.33, fail above. Over the boot-default sweep (9 to 11; pass at six of its
+nine read points), the floor band (8 to 9), the venue factor (11 to 12, pass)
+and the first segment's length (9 to 10; pass at 30 s) the count ranges; the
+chain scale and the sweep's 100 ms point are not read. By that spec's
+statement `failure-procedure`, the fail is final for this gate: link 1 is
+reported as not shown on this dataset, the actual experiment does not open,
+and what comes after is the team's decision. Link 2 by
 its headroom-count line: a difference invisible to behavioural observation is,
 in RQ0's terms, headroom — the oracle improving on `fixed`, the boot default
 that schedules by behaviour alone, on a term the scoring spec defines — and
@@ -90,7 +100,9 @@ oracle's outcome on every term of every judging file. On the RQ0 run, as run,
 17 of the 19 judging files have headroom under the primary, and link 2 stands
 (`rq0-run-record.md`); the post hoc reading of the run's scores, a term whose
 oracle is worse than `fixed` by the floor or more read as no headroom, gives
-12 of 19, not a verdict (2026-11-18). The two readings are separate: a
+12 of 19, not a verdict (2026-11-18). On the second RQ0 gate run, 16 of the
+19 judging files have headroom under the primary, and link 2 stands
+(`rq0-run-record.md`, 2026-11-29). The two readings are separate: a
 file whose headroom `random` captures fails link 1's reading and not link 2's.
 Link 3 is held by how the dataset is built, and its limits are measured by the
 pre-committed misses: the segments shipped with `pre_committed_miss: true`

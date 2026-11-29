@@ -1,8 +1,8 @@
 # The RQ0 run
 
-> Status: record · Created 2026-11-18 · Updated 2026-11-21
+> Status: record · Created 2026-11-18 · Updated 2026-11-29
 
-The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below.
+The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end.
 
 ## The outcome
 
@@ -258,3 +258,111 @@ The form of the route the configuration search named is changed (`_dev/docs/spec
 **The ground.** Phase 12's first spec stated (`308922a7`, decision 3) that all 19 judging files' results under the prior table were seen before the rewrite; the tuning set is disjoint from the core set and its variants, and the tuning procedure is committed before any tuning run.
 
 **The configuration search read as RQ5's check of the prior table.** The configuration search's entry above stands as written. Beside it, the search is read as the third of the three checks `docs/research-proposal.md`'s RQ5 names — "how far each row sits from the best configuration a search can find for that situation" — on the prior table, for the rows the search's ten files exercise, under the limits that entry states: the primary boot default alone, no variant file searched, MLFQ's queue count and slice growth moved one at a time. Its reading is that entry's table, the row's quantity beside the best point's. It is not the first two of RQ5's checks — whether different rows of the table yield different configurations, and whether those configurations yield different metrics — and it is not a check of the calibrated table. RQ5's measured checks are outside Phase 12.
+
+## 2026-11-29 — the second RQ0 gate run (sub-task 12.7)
+
+The full matrix of the second RQ0 gate spec (`harness/experiments/rq0-second-gate.yaml`, at its final pin) on the calibrated table (`daemon/driver-table/calibrated.yaml`), run once, cold, its verdict read after the blind reading (`_dev/docs/spec/jioh/task-12.7-the-second-rq0-gate-run.md`).
+
+### The outcome
+
+- **Verdict: fail, final.** At the primary, 9 of the 19 judging files met the criterion — a gap of at least g = 0.5 between the `random` seeds' mean and the `oracle` reference — against K = 10. The runner's exit code was 2. `c7-compile`'s gap is 0.754, past g; its two rows compose one default configuration on the pinned table, so it counts as not meeting g (the criterion's `label_pairs`, statement `judging-set`).
+- **A range over g.** 14 of 19 at g = 0.25 and 12 at 0.33 (pass), 9 at 0.5 and 8 at 0.67 (fail).
+- **The re-measurement contingency did not fire.** The carried-half-width lines give 9 at the lower bound and 9 at the upper.
+- **Link 2 stands.** Under the primary, 16 of the 19 judging files have headroom.
+- **What the fail leads to** (statement `failure-procedure`): the fail is final for this gate; link 1 of `docs/research-claims.md`'s chain is reported as not shown on this dataset; the actual experiment does not open; what comes after is the team's decision. The read-only configuration search the statement names is owed, as a sub-task of the phase that follows.
+
+### The run
+
+| | |
+|---|---|
+| machine | the home M1 Pro, 16 GB; `workers` 4, `heavy_workers` 1, `heavy_mb` 50 (the 12.6 smoke's) |
+| commit | `ef61cc67` |
+| second RQ0 gate spec | SHA-256 `4e68ba0f3fab…`, the final pin, the bytes the 12.6 smoke ran; the pins as the report lists them — the calibrated table `c99e1f674c01…` |
+| machine configuration | `_dev/research/jioh/task-12.7-the-second-rq0-gate-run/machine.yaml`, SHA-256 `8ffff5083959…` |
+| programs | `simulator@841dc81131cb`, `daemon@62c71f0d2de0` |
+| N | 100 seeds per drawing condition |
+| runs | 13,668; 27,336 program invocations executed, none from the execution cache, no run's records from the results cache, cold |
+| started | 2026-11-27T18:45:53+0900, detached from the tunnel, the machine held awake by the launcher |
+| the runs | 121,320 s |
+| the end stages | aggregates and scores 2,521 s, guards 1,573 s, grades 1,563 s, report 1,414 s |
+| finished | 2026-11-29T06:26:00+0900 — **35 h 40 min** of wall time, against the projection's mean 28.36 h and upper 36.7 h |
+| disk | 247.3 GB free at the start, 60.8 GB at the finish (186.5 GB fewer), against the projection's mean 173.8 GB and upper 200.0 GB; `runs/rq0-second-gate` 121 GiB and its cache 42 GiB (`du`); `aggregates.csv` 53.53 GB |
+| the blind reading | 06:26 to 07:16, answered |
+| opened | 2026-11-29T09:05:29+0900 |
+
+The projection is the 12.6 record's (`_dev/research/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response/projection.json`).
+
+**Before the start.** The 12.6 smoke's outputs and cache deleted, on 인지오's word. The kill and the resume exercised on the short run through the run's launcher, the outputs identical byte for byte to an uninterrupted pass's; the blind reading run once on the smoke's outputs, answered (`_dev/research/jioh/task-12.7-the-second-rq0-gate-run/README.md`).
+
+**The harness since the smoke.** A harness change is read as a change to what a run executes: the package `harness/tools/harness/`, as `harness_version()` hashes it, the entry script `harness/tools/run.py`, and the specs a run reads. From the smoke's commit `8bd24bd2` to the start's, the `harness` tree differs by the second RQ0 gate spec's final pin (the bytes the smoke ran), `harness/CHANGELOG.md`, and one file a run does not execute, `harness/tools/tests/test_second_gate.py`. The smoke was not rerun.
+
+**Starts and stops.** One start and one stop, the finish; no failed run, no run flagged slow. The slowest run against its file's slowest in the smoke: 3.9 times (`c1-compile@venue-x0.8`), under the flag's 6. `c6-dual`'s 112 runs, one at a time in the heavy pool, 26.1 h, 546 to 1,560 s a run; peak memory 10,003 MB.
+
+**Beside the run.** VS Code with its tunnel and the watching conversation, in which only prose under `docs/` and `_dev/` was edited; three Claude sessions of other projects (`a2ui-spectra`, `a2uiverse`, `heron`), left open on 인지오's word, what they ran not recorded; Spotify; AhnLab V3's `v3svc`. At the start 66 % of memory was free and 4.8 GB of swap in use; 47 % and 6.2 GB at 08:00 on 2026-11-28, 60 % and 7.0 GB at 20:17.
+
+### The blind reading
+
+Read before the report, the verdict line and the exit code (`_dev/research/jioh/task-12.7-the-second-rq0-gate-run/blind_reading.py`): guards and every wait at or over 15 s of `simulator/tools/wait_check.py`'s four kinds, 3,032 s with 6 workers.
+
+- **On the 1,938 runs the criterion reads**: no non-exempt failed guard; no wait over 30 s and none of 15 s to 30 s of a kind other than `ready_done`.
+- **Answered**: 25 `ready_done` waits of 15 s to 30 s, all on `c1-compile` — `build.j2770.rm` 15.6 s and `build.j2777.cc1` 15.5 s on the `oracle` run and 11 `random` seeds under `lottery-s100000-w0.9-cnone`, `build.j2445.as` 16.9 s on `random-99` under `lottery-s50000-w0.9-cnone`. Settled by 인경민's answer of 2026-11-27, no net (`docs/memos/2026-11-27-the-compile-wait-and-the-starvation-net.md`). The longest-wait line's reopen condition reads the same 13 runs.
+
+Outside the criterion's runs, recorded with their runs: 73 `starvation_floor` failures — on judging files the `fixed` run under `ostep-slice-100000us` (`c1-ml-train`, `c1-transcode`, `c7-ml-train`, `c7-transcode`), and on `c3-creation`, `c3-evening`, `c6-dual` and the chain-scaled variants of `c2-p2a` and `c2-p2b`; 65 `tick_count` failures on `c4-compile` and `c6-dual`; the exempt `provenance_share` row on `c6-dual`'s `oracle` run; 4,619 waits at or over 15 s, 4,103 of them on `c6-dual`; those on a judging file all on its `fixed` run under `ostep-slice-100000us`.
+
+### The verdict's files
+
+Under the primary; the reference is the `oracle` file score, the mean the `random` seeds', the gap one minus the mean over the reference.
+
+| judging file | reference | `random` mean | gap | meets g | headroom |
+|---|---|---|---|---|---|
+| `c2-p1a` | 1.500 | 0.862 | 0.426 | no | yes |
+| `c2-p2a` | 1.500 | 1.500 | 0.000 | no | no term |
+| `c2-p2b` | 1.000 | 0.090 | 0.910 | yes | yes |
+| `c2-p3a` | 1.500 | 1.107 | 0.262 | no | yes |
+| `c1-compile` | 2.000 | 1.173 | 0.414 | no — one configuration | yes |
+| `c1-ml-train` | 1.500 | 0.807 | 0.462 | no | yes |
+| `c1-render` | 1.500 | 1.083 | 0.278 | no | yes |
+| `c1-transcode` | 1.500 | −1.081 | 1.721 | yes | yes |
+| `c7-browsing` | 1.000 | −93.572 | 94.572 | yes | yes |
+| `c7-office` | 1.000 | 1.000 | 0.000 | no | no term |
+| `c7-dev` | 1.000 | −0.221 | 1.221 | yes | yes |
+| `c7-photo` | 1.000 | 1.000 | 0.000 | no | no term |
+| `c7-meeting` | 1.000 | −1.080 | 2.080 | yes | yes |
+| `c7-gaming` | 1.000 | 0.133 | 0.867 | yes | yes |
+| `c7-video-edit` | 1.000 | 0.033 | 0.967 | yes | yes |
+| `c7-compile` | 1.000 | 0.246 | 0.754 | no — one configuration | yes |
+| `c7-ml-train` | 1.000 | 0.295 | 0.705 | yes | yes |
+| `c7-render` | 1.000 | 0.658 | 0.342 | no | yes |
+| `c7-transcode` | 1.000 | 0.394 | 0.606 | yes | yes |
+
+`random_beats_oracle` flags no file.
+
+### The reporting lines
+
+The verdict count beside the primary's 9 of 19:
+
+| line | values | count of 19 | verdict |
+|---|---|---|---|
+| boot-default sweep | the top slice at 0.5, 0.7, 1.2, 2, 5, 7, 12, 20, 30 ms | 11, 11, 10, 11, 9, 9, 11, 11, 9 | pass at 0.5, 0.7, 1.2, 2, 12 and 20 ms; fail at 5, 7 and 30 ms |
+| | 100 ms | — | not read: failed guards on the runs it reads |
+| g band | 0.25, 0.33, 0.5, 0.67 | 14, 12, 9, 8 | pass at 0.25 and 0.33, fail above |
+| floor band | 500, 1,000, 2,000, 5,000 µs | 9, 9, 9, 8 | fail |
+| venue factor | ×0.8, ×1.25 | 12, 11 | pass |
+| chain scale | ×1.2, ×1.4 | — | not read: `starvation_floor` failing on `random` seeds of `c2-p2a@chain-x1.2`, `c2-p2a@chain-x1.4`, `c2-p2b@chain-x1.2` and `c2-p2b@chain-x1.4` |
+| first segment's length | 30 s, 120 s | 10, 9 | pass at 30 s, fail at 120 s |
+| carried half-widths | the lower bound, the upper bound | 9, 9 | fail; the contingency does not fire |
+
+- **Headroom count**: 16 of 19; `c2-p2a`, `c7-office` and `c7-photo` have no headroom on any term. A term whose oracle is worse than `fixed` past the floor, on seven judging files: `c2-p3a`, `c1-compile`, `c1-ml-train`, `c1-render`, `c1-transcode`, `c7-office`, `c7-photo`.
+- **Table structure**: 13 distinct default configurations over the 32 rows.
+- **Seed standard error**, as a share of the reference: above 0.05 on `c7-browsing` 16.073 (its seeds' scores from −399.85 to 1.000, the median 0.000), `c1-transcode` 0.297, `c7-meeting` 0.207, `c7-dev` 0.113, `c7-render` 0.068, `c7-video-edit` 0.063, `c7-ml-train` 0.055.
+- **Trace replay**: agreement false, tolerance 0.17 — `c2-p1a` 0.426 against 0.423 agrees; `c7-dev` 1.221 against 0.463 crosses g; `c7-browsing` 94.572 against 285.984 and `c7-meeting` 2.080 against 8.092 on the same side of g, past the tolerance. Stated beside the verdict as the compiled streams' ordering threat (statement `sensitivity-lines`).
+- **Bounding pair**: `c2-p2a` 0.000 and `c2-p2a-idle` 0.000, both with no headroom on every term; the difference 0.000.
+- **Longest wait**: 288.1 s, `c1-ml-train`'s `fixed` run under `ostep-slice-100000us`, the editor; the reopen condition read on `c1-compile`'s 13 runs above.
+- **Layer 1** (the grades file): `oracle` balanced accuracy 1.000 on the attribute, 177 graded queries over 114 files; `random` 0.508 (0.503 to 0.513).
+
+### The files
+
+- The report: `harness/experiments/rq0-second-gate/report.json.gz` (its uncompressed bytes' SHA-256 `0adebb8326362a685524f5fce87604a3dbfbe7ab1145c890dad99ace51e7fcd4`, the run's `report.json`'s) and `report.md` (`5ba6d3f86f9274b7c33cc35077cdfdf3ff7412633cd2a85e12e0adb212cf4326`).
+- The hash manifest: `harness/experiments/rq0-second-gate/runs.sha256.csv` — every run's trace hash and records hash, 13,668 lines.
+- The run's operational record: `_dev/research/jioh/task-12.7-the-second-rq0-gate-run/` — the launcher, the blind reading, the resume exercise; under `run/`, the start and the stop, the log, the run and stage times, the verdict line and the exit code, the blind reading's output, the opening.
+- The run's outputs stay on disk, `runs/rq0-second-gate` and `runs/rq0-second-gate.cache`; their removal is a later decision.

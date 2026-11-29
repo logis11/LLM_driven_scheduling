@@ -1,0 +1,20 @@
+  waits: 1000/13668 traces, 186 s
+  waits: 2000/13668 traces, 294 s
+  waits: 3000/13668 traces, 680 s
+  waits: 4000/13668 traces, 692 s
+  waits: 5000/13668 traces, 820 s
+  waits: 6000/13668 traces, 920 s
+  waits: 7000/13668 traces, 1056 s
+  waits: 8000/13668 traces, 2764 s
+  waits: 9000/13668 traces, 2764 s
+  waits: 10000/13668 traces, 2764 s
+  waits: 11000/13668 traces, 2764 s
+  waits: 12000/13668 traces, 2805 s
+  waits: 13000/13668 traces, 2808 s
+# The blind reading
+
+- read 2026-11-29T07:16:34+0900: 13668 runs, 1938 the criterion reads
+- **outcome: answered** — settled by `docs/memos/2026-11-27-the-compile-wait-and-the-starvation-net.md`
+- findings: 0 non-exempt failed guard(s) on the criterion's runs, 0 wait(s) not clear, 25 `ready_done` wait(s) of 15 s to 30 s
+- outside the findings: 139 failed guard row(s), 4619 wait(s) at or over 15 s
+- seconds: guards 0.2, waits 3032.4

@@ -23,3 +23,17 @@ The hash manifest is the first run's `hash_manifest.py`, called with `--experime
 **The stop** (`stop-exercise.json`): `stop --cause` at 6 of 28 runs, the stop recorded with its cause, no runner and no sleep hold left; the detached resume finished the 28 runs and ran the blind reading. Refused: `open` on a not-clear reading, a resume of a finished run, a start over a start on record, a resume with a tree changed since the first start, a start with `runs/second-gate-smoke` on disk, a start under the free-space floor.
 
 **The blind reading on the smoke's outputs** (`pre-start-reading/`, 1,026 runs, 76 the criterion reads, 403 s with 6 workers): `answered` — no non-exempt failed guard and no wait not clear on the criterion's runs; six `ready_done` waits of 15 s to 30 s, `c1-compile`'s `oracle`, `random-1` and `random-2` runs, `build.j2770.rm` 15.6 s and `build.j2777.cc1` 15.5 s, under `lottery-s100000-w0.9-cnone`. Outside the findings, the 12 failed guard rows and the waits the 12.6 record lists.
+
+## The run
+
+| file in `run/` | what it holds |
+|---|---|
+| `starts.jsonl` | the one start: 2026-11-27T18:45:53+0900 on `ef61cc67`, the four trees, the second RQ0 gate spec `4e68ba0f…`, the machine configuration `8ffff508…`, `simulator@841dc81131cb`, `daemon@62c71f0d2de0`, 4 workers, 1 heavy, `heavy_mb` 50, 247.3 GB free, 66 % of memory free, 4.8 GB of swap |
+| `stops.jsonl` | the one stop: 2026-11-29T06:26:00+0900, finished, 13,668 runs |
+| `rq0-second-gate.log`, `launcher.log` | the runner's progress lines, one per run; the launcher's own output |
+| `run-times.csv`, `stage-times.csv` | each run's build time, peak memory and bytes; each stage's seconds |
+| `runner-stdout.txt`, `exit-code` | the runner's verdict line and its exit code, 2, sealed until the opening |
+| `readings.jsonl`, `blind-reading.json`, `blind-reading.md`, `blind-reading.log`, `waits.csv` | the chained blind reading, 06:26 to 07:16, answered; every run's longest wait of each kind |
+| `opens.jsonl` | the opening: 2026-11-29T09:05:29+0900, the reading answered, the settlement named |
+
+The run's record, the verdict and its lines: `docs/rq0-run-record.md`, the 2026-11-29 section.

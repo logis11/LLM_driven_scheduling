@@ -1,0 +1,1 @@
+verdict: fail — 9 of 19 judging files met the criterion (K = 10); 27336 invocation(s) executed, 0 from the cache; 0 run(s) of records from the results cache; report in /Users/jiohin/Desktop/future-of-sw/LLM_driven_shceduling/runs/rq0-second-gate/report.json

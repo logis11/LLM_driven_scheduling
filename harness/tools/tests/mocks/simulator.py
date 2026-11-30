@@ -40,7 +40,7 @@ import json
 import pathlib
 from collections import defaultdict
 
-from harness.reader import RunFileError, read_run_file
+from harness.reader import RunFileError, read_run_file, wait_until_as_wakes
 
 SIM = "mock-simulator@3"
 _RANK = {"config_applied": 0, "task_arrive": 1, "run_end": 2, "deadline": 3,
@@ -165,8 +165,10 @@ def _lines(doc, run, sched):
         if ev.get("op") == "arrive":
             order.append(ev["id"])
             stimuli[ev["id"]].append((int(ev["t"]), "arrive"))
-            if _first_op(ev["program"]) == "WAIT":
+            if _first_op(ev["program"]) in ("WAIT", "WAIT_UNTIL"):
                 wait_first.add(ev["id"])
+            for t_until in wait_until_as_wakes(ev["id"], ev["program"])[1]:   # 13.3 D14: its wake at t
+                stimuli[ev["id"]].append((t_until, "wake"))
             for child in ev.get("spawn_table", []):
                 order.append(child["id"])
                 parent_of[child["id"]] = ev["id"]

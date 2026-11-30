@@ -79,20 +79,30 @@ def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_in
     # the second: placed hops — a WAKE at the end of the sender's run, a WAIT after the receiver's own
     assert prog[ID["D"]][4:7] == [{"op": "WAIT", "channel": "input:e.t000"}, {"op": "RUN", "us": 50},
                                    {"op": "WAKE", "target": ID["C"], "channel": "input:e.t001@e.t000"}]
-    assert prog[ID["C"]][4:8] == [{"op": "WAIT", "channel": "event:e.t001"}, {"op": "WAIT", "channel": "input:e.t001@e.t000"},
+    assert prog[ID["C"]][4:8] == [{"op": "WAIT_UNTIL", "t": 1100}, {"op": "WAIT", "channel": "input:e.t001@e.t000"},
                                    {"op": "RUN", "us": 50}, {"op": "WAKE", "target": ID["S"], "channel": "input:e.t002"}]
-    assert prog[ID["S"]][2:5] == [{"op": "WAIT", "channel": "event:e.t002"}, {"op": "WAIT", "channel": "input:e.t002"},
+    assert prog[ID["S"]][2:5] == [{"op": "WAIT_UNTIL", "t": 1200}, {"op": "WAIT", "channel": "input:e.t002"},
                                    {"op": "RUN", "us": 40}]
-    # the outside wakes at their recorded times on event:<self>, the keystrokes' on input:<deliver>; the idle slice
-    # after the window places its run at the window's end plus its offset
+    # the outside wakes at their recorded times, each a WAIT_UNTIL (D14), the keystrokes' on input:<deliver>; the
+    # idle slice after the window places its run at the window's end plus its offset
     # a recorded wake off every keystroke's chain keeps its recorded time, as an outside wake does (D10): no WAKE
-    assert prog[ID["U"]] == [{"op": "WAIT", "channel": "event:e.t003"}, {"op": "RUN", "us": 20},
+    assert prog[ID["U"]] == [{"op": "WAIT_UNTIL", "t": 240}, {"op": "RUN", "us": 20},
                              {"op": "WAIT", "channel": "event:e.t003"}]
     assert not any(i["op"] == "WAKE" and i["target"] == ID["U"] for t in ths for i in t.program)
-    assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (240, ID["U"], "event:e.t003"),
-                             (1000, ID["D"], "input:e.t000"), (1100, ID["C"], "event:e.t001"),
-                             (1200, ID["S"], "event:e.t002"), (2500, ID["D"], "event:e.t000")]
+    assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (1000, ID["D"], "input:e.t000")]
+    assert [op for op in prog[ID["D"]] if op["op"] == "WAIT_UNTIL"] == [{"op": "WAIT_UNTIL", "t": 2500}]
     assert all(t.program[-1] == {"op": "WAIT", "channel": f"event:{t.id}"} for t in ths)
+
+
+def test_a_thread_s_outside_waits_take_its_wake_times_in_order_across_a_seam(stream):
+    """D14: at a seam the leaving recording runs on past the entering one's start (D2), so a run later in the
+    program can be woken earlier; the k-th WAIT_UNTIL takes the k-th of the thread's wake times, the pairing the
+    mailbox gave a WAIT on event:<self> and its wakes."""
+    timeline = types.SimpleNamespace(seed=1, duration_us=3000, input=[{"from": 0, "to": 1050, "task": "e"}])
+    ths, *_ = threads.unroll(timeline, TASK, "e", PARAMS, [])
+    for t in ths:
+        until = [op["t"] for op in t.program if op["op"] == "WAIT_UNTIL"]
+        assert until == sorted(until), (t.id, until)
 
 
 def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):

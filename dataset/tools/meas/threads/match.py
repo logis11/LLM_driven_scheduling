@@ -1,6 +1,7 @@
 """Threads matched across repeats (changelog D1).
 
-A thread's key is (process kind, process rank, comm, thread rank): the kind is `read.process_kind`'s; processes of
+A thread's key is (process kind, process rank, comm, thread rank): the kind is `read.process_kind`'s under the entry's
+rule (D12); processes of
 one kind are ranked by their CPU, the busiest first, ties by pid; inside a process, threads of one comm are ranked
 the same way, ties by tid. The CPU ranked is the repeat's over every phase read, so a thread keeps one key across
 the phases of its repeat.

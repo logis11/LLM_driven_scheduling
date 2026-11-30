@@ -41,6 +41,30 @@ PROCS = [{"pid": 100, "comm": "code", "cmd": "/usr/share/code/code --no-sandbox"
          {"pid": 200, "comm": "code", "cmd": "/usr/share/code/code --type=renderer --lang=en-US"}]
 
 
+def test_under_the_comm_rule_a_process_kind_is_its_comm():
+    # D12: Thunderbird's crash helper takes its parent's pid as its first argument, which the chromium rule reads
+    cmd = "/snap/thunderbird/1274/usr/lib/thunderbird/crashhelper 7216 6 /home/runner/snap"
+    assert process_kind(cmd) == "main:7216"
+    assert process_kind(cmd, "crashhelper", "comm") == "crashhelper"
+    assert process_kind("/usr/lib/libreoffice/program/soffice.bin --norestore /tmp/doc/large.odt", "soffice.bin",
+                        "comm") == "soffice.bin"
+
+
+def test_the_kind_check_stops_on_repeats_that_list_the_same_processes_under_different_kinds():
+    def ph(kinds):
+        return {"procs": {i: {"comm": c, "kind": k, "cmd": "x"} for i, (c, k) in enumerate(kinds)},
+                "threads": {i: {"pid": i} for i in range(len(kinds))}}
+    a = ph([("thunderbird-bin", "main:tbprofile"), ("crashhelper", "main:7158")])
+    b = ph([("thunderbird-bin", "main:tbprofile"), ("crashhelper", "main:7181")])
+    assert thread_fold_in.kind_check([(1, "driven", a), (2, "driven", b)]) == [("driven", [1, 2], ["main:7158", "main:7181"])]
+    c = ph([("thunderbird-bin", "thunderbird-bin"), ("crashhelper", "crashhelper")])
+    d = ph([("thunderbird-bin", "thunderbird-bin"), ("crashhelper", "crashhelper")])
+    assert thread_fold_in.kind_check([(1, "driven", c), (2, "driven", d)]) == []
+    # a repeat with another process set is not held against the others
+    e = ph([("thunderbird-bin", "main:tbprofile")])
+    assert thread_fold_in.kind_check([(1, "driven", a), (3, "driven", e)]) == []
+
+
 def test_a_process_kind_is_its_role_its_utility_sub_type_and_the_program_it_runs():
     assert process_kind("/usr/share/code/code --no-sandbox") == "main"
     assert process_kind("/usr/share/code/code --type=renderer") == "renderer"

@@ -233,6 +233,13 @@
           "properties": {"op": {"const": "WAIT"}, "channel": {"type": "string", "minLength": 1}}
         },
         {
+          "description": "Block until the absolute time t, or pass at once if t has passed: a WAIT on a channel of its own task's that nothing else names, ended by an exogenous wake at t — a replayed thread's wake from outside at its recorded time (13.3 changelog D14; the simulator's stage AH). In a top-level program only, outside a LOOP, its times in program order (contract §3).",
+          "type": "object",
+          "required": ["op", "t"],
+          "additionalProperties": false,
+          "properties": {"op": {"const": "WAIT_UNTIL"}, "t": {"$ref": "#/$defs/time_us"}}
+        },
+        {
           "description": "Make the target task runnable (waker–waiter edges), carrying the waker's deadline. Without `channel` it ends the target's WAIT on any channel, or waits in the target's mailbox for its next WAIT. With `channel` — the target's own `input:` or `event:` channel, `<kind>:<target>` or `<kind>:<target>@<waker>` (one per waker, so only that waker ends the WAIT), a top-level target — it ends only a WAIT on that channel, or waits in that channel's mailbox (13.3 changelog D3; the simulator's stage AG).",
           "type": "object",
           "required": ["op", "target"],

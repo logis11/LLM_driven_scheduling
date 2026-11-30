@@ -458,3 +458,32 @@ def test_a_channel_wake_names_its_target_s_own_awaited_channel(schema, channel, 
         assert errors
     else:
         assert len(errors) == 1 and expect in errors[0], errors
+
+
+UNTIL = lambda t: {"op": "WAIT_UNTIL", "t": t}
+
+
+@pytest.mark.parametrize("program,expect", [
+    ([UNTIL(10), RUN, UNTIL(10), RUN, UNTIL(40), RUN, {"op": "WAIT", "channel": "event:a"}], None),
+    ([UNTIL(40), RUN, UNTIL(10), RUN, UNTIL(50)], "WAIT_UNTIL at 10 before the one before it (40)"),
+    ([{"op": "LOOP", "count": 2, "body": [UNTIL(10), RUN]}, {"op": "WAIT", "channel": "event:a"}],
+     "WAIT_UNTIL inside a LOOP"),
+    ([UNTIL(10), RUN, {"op": "WAIT", "channel": "until:a"}], "an until: channel is WAIT_UNTIL's own"),
+    ([UNTIL(10), RUN, UNTIL(20)], None),   # a segment-bound program may end on one
+])
+def test_a_wait_until_stands_in_a_top_level_program_in_time_order(schema, program, expect):
+    """13.3 changelog D14 (the simulator's stage AH): WAIT_UNTIL in a top-level program outside a LOOP, its times in
+    program order from the arrival on; no step names an until: channel."""
+    errors = lint_canonical(canonical_of(program), schema)
+    if expect is None:
+        assert errors == []
+    else:
+        assert len(errors) == 1 and expect in errors[0], errors
+
+
+def test_a_wait_until_in_a_spawned_program_or_a_wake_on_its_channel_is_refused(schema):
+    errors = lint_canonical(canonical_of(None, spawned=[UNTIL(10), {"op": "EXIT"}]), schema)
+    assert errors == ["a.c: WAIT_UNTIL inside a LOOP or a spawn-table program"]
+    doc = canonical_of([UNTIL(10), RUN, {"op": "WAIT", "channel": "event:a"}])
+    doc["events"].append({"t": 5, "op": "wake", "target": "a", "channel": "until:a"})
+    assert any("wake on 'until:a'" in e for e in lint_canonical(doc, schema))

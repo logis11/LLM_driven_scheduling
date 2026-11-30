@@ -51,6 +51,12 @@ MUTANTS = [
     ("channel-wake-dropped", "test_channel_wake.py",
      "a WAKE naming a channel its target is not waiting on is dropped, not held in that channel's mailbox (stage AG)",
      [("    } else { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(dl); }\n", "    }\n")]),
+    ("wait-until-never-woken", "test_wait_until.py",
+     "the loader writes no wake for a WAIT_UNTIL: the task blocks for good at its first one (stage AH)",
+     [("      until->push_back({t, owner, i.chan});\n", "")]),
+    ("wait-until-out-of-order", "test_wait_until.py",
+     "WAIT_UNTIL's wakes at one instant are queued by target backwards, not in the compiler's order (stage AH)",
+     [("    return a.t != b.t ? a.t < b.t : a.sid < b.sid; });\n", "    return a.t != b.t ? a.t < b.t : a.sid > b.sid; });\n")]),
 ]
 
 

@@ -353,10 +353,35 @@ def test_a_replayed_application_is_read_with_its_delivering_and_serving_threads(
     path = tmp_path / "w.json"
     path.write_text(json.dumps(doc))
     run = read_run_file(path)
-    assert run.apps == {"e": {"deliver": "e.t000", "serve": "e.t002", "threads": ["e.t000", "e.t001", "e.t002"]}}
+    assert run.apps == {"e": {"deliver": "e.t000", "serve": "e.t002", "app_serve": None,
+                              "threads": ["e.t000", "e.t001", "e.t002"]}}
     assert list(run.tasks["e.t001"].wait_channels()) == ["hop", "edge", "event"]
     assert list(run.tasks["e.t002"].wait_channels()) == ["serve", "event"]
     assert list(run.tasks["e.t000"].wait_channels()) == ["input", "event"] and run.chains == []
+
+
+def test_a_replayed_applications_app_channels_are_read_as_one_family(tmp_path):
+    """13.3 changelog D17: an outside event other than a keystroke, and the input-serving thread's timer wake, is an
+    exogenous wake on an `app:` channel — `app:<task>@in` off the input-serving thread, `app:<task>` on it — each
+    gathered in `app_wakes` by the thread it wakes; the thread waiting on its own `app:` channel serves them, the hop
+    into its served run on that channel too, and a hop or a seed off it reads `apphop`."""
+    wait = lambda ch: {"op": "WAIT", "channel": ch}
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "k.t000", "name": "QXcbEventQueue", "declared_class": "normal",
+         "process": "k:kdenlive#0", "program": [wait("app:k.t000@in"),
+                                                {"op": "WAKE", "target": "k.t001", "channel": "app:k.t001"},
+                                                wait("event:k.t000")]},
+        {"op": "arrive", "t": 0, "id": "k.t001", "name": "kdenlive", "declared_class": "normal",
+         "process": "k:kdenlive#0", "program": [wait("app:k.t001"), wait("app:k.t001"), wait("event:k.t001")]},
+        {"op": "wake", "t": 50, "target": "k.t001", "channel": "app:k.t001"},
+        {"op": "wake", "t": 100, "target": "k.t000", "channel": "app:k.t000@in"}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.app_wakes == {"k.t001": [50], "k.t000": [100]} and run.event_wakes == {} and run.input_wakes == {}
+    assert run.apps["k"]["app_serve"] == "k.t001" and run.apps["k"]["serve"] is None
+    assert list(run.tasks["k.t000"].wait_channels()) == ["apphop", "event"]
+    assert list(run.tasks["k.t001"].wait_channels()) == ["app", "app", "event"]
 
 
 def test_a_wait_until_reads_as_a_wait_on_its_event_channel_and_a_wake_at_t(tmp_path):

@@ -90,7 +90,8 @@ def test_measured_stream_is_deterministic_and_seed_dependent(tmp_path, library):
     assert canonical_bytes(a) == canonical_bytes(b) != canonical_bytes(c)
 
 
-def test_cadence_archetype_swaps_components_in_focus(tmp_path, library):
+def test_cadence_archetype_swaps_components_in_focus(tmp_path, tables_library):
+    library = tables_library   # the pooled tables' path: GIMP replays its recorded threads since 13.3 (changelog D17)
     path = _timeline(tmp_path, [{"id": "px", "name": "gimp", "archetype": "image-editor",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "5s", "to": "15s", "task": "px"}])

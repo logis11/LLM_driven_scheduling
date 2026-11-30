@@ -945,3 +945,33 @@ def test_a_replayed_application_whose_delivering_thread_serves_has_its_rows_unde
     r = compute(run, events)
     assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("w", 100, 30, 0)]
     assert r.guards == []
+
+
+def test_a_replayed_applications_outside_events_and_timer_wakes_are_its_app_latency_rows():
+    """13.3 (decision 14; changelog D17): a pointer event wakes the X reader `k.t000` (`app:k.t000@in`) and reaches the
+    input-serving thread `k.t001` through one hop, on `app:k.t001`; a timer wakes `k.t001` itself (`app:k.t001`). In time order the
+    k-th of them is served by `k.t001`'s k-th `app` line: each row runs to that service, a wait at the hop inside
+    it, under the application's instance id; the thread's other outside wakes (its event channel) are not rows."""
+    tasks = [task("k.t000", waits=["apphop", "event"]), task("k.t001", waits=["app", "app", "event"])]
+    run = runfile(1000, tasks, event_wakes={"k.t001": [700]})
+    run.app_wakes = {"k.t000": [100], "k.t001": [50]}
+    run.apps = {"k": {"deliver": None, "serve": None, "app_serve": "k.t001", "threads": ["k.t000", "k.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("k.t000", "k.t001")]
+    events += [
+        {"event": "ready", "t": 50, "task": "k.t001", "cause": "wake"},
+        {"event": "run_start", "t": 60, "task": "k.t001"},
+        {"event": "run_end", "t": 70, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 100, "task": "k.t000", "cause": "wake"},
+        {"event": "run_start", "t": 100, "task": "k.t000"},
+        {"event": "ready", "t": 110, "task": "k.t001", "cause": "wake"},
+        {"event": "run_end", "t": 120, "task": "k.t000", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 400, "task": "k.t001"},
+        {"event": "run_end", "t": 420, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 700, "task": "k.t001", "cause": "wake"},
+        {"event": "run_start", "t": 700, "task": "k.t001"},
+        {"event": "run_end", "t": 710, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"], x["channel"]) for x in rows_of(r, "app_latency")] == \
+        [("k", 50, 10, 0, "app"), ("k", 100, 300, 0, "app")]
+    assert r.guards == []

@@ -11,7 +11,7 @@ import pytest
 
 from meas import thread_fold_in
 from meas.threads import pairs
-from meas.threads.chains import common_path, keystroke_chains, served_paths
+from meas.threads.chains import common_path, event_chains, keystroke_chains, served_paths
 from meas.threads.match import keys
 from meas.threads.quiet import busy_stretches, next_quiescent
 from meas.threads.read import process_kind, read_phase
@@ -253,3 +253,56 @@ def test_an_entry_pools_several_sources_numbered_in_pool_order(tmp_path):
     spec["sources"][1]["repeats"] = 3
     with pytest.raises(SystemExit, match="2 landings for 3 pooled repeats of b"):
         thread_fold_in.landings(str(tmp_path), spec)
+
+
+def test_a_wake_by_the_measurement_s_input_is_read_as_injected(tmp_path):
+    """D17: the X server's wake of a thread right after `xdotool` woke that X server thread is injected, one right
+    after a thread of the tree woke it (a reply) is not; a harness process's own wake of the driver's channel (the
+    driver's request) is, and of another thread (a peer's answer, the SMTP peer's to Thunderbird) is not."""
+    procs = [{"pid": 100, "comm": "gimp", "cmd": "gimp"}, {"pid": 300, "comm": "script-fu", "cmd": "script-fu"}]
+    rows = [_row(0.9999, 0.1, "Runner.Worker", 900, 900),
+            _row(1.1000, 0.1, "gimp", 100, 100), _row(1.2000, 0.1, "gimp", 100, 100),
+            _row(1.3000, 0.1, "script-fu", 300, 300), _row(1.4000, 0.1, "gimp", 100, 100)]
+    wakes = [_wake(1.0990, "xdotool[700]", "Xvfb[50]"), _wake(1.1000, "Xvfb[50]", "gimp[100/100]"),
+             _wake(1.1990, "gimp[100/100]", "Xvfb[50]"), _wake(1.2000, "Xvfb[50]", "gimp[100/100]"),
+             _wake(1.3000, "python3[800]", "script-fu[300/300]"), _wake(1.4000, "python3[810]", "gimp[100/100]")]
+    _landing(tmp_path, "op", rows, wakes, procs)
+    th = read_phase(str(tmp_path), "op", 0.0, "comm")["threads"]
+    assert [(s["waker"], s["injected"]) for s in th[100]["stretches"]] == [("x", True), ("x", False), ("harness", False)]
+    assert [(s["waker"], s["injected"]) for s in th[300]["stretches"]] == [("harness", True)]
+
+
+def test_an_injected_event_s_chain_runs_to_the_input_serving_thread_before_the_next_one():
+    """D17: each injected event is seeded where it lands and walked as a keystroke's chain, bounded by the next
+    injected event; one whose chain does not reach the input-serving thread is unserved, and no hop is placed."""
+    ph = _chain_phase()
+    for tid, j in ((1, 0), (1, 1)):
+        ph["threads"][tid]["stretches"][j]["injected"] = True
+    ch = event_chains(ph, {(KD, KC), (KC, KS)}, TKEY, 3)
+    assert [(c["seed"], c["how"], c.get("served")) for c in ch] == [((1, 0), "served", (3, 0)), ((1, 1), "unserved", None)]
+    assert ch[0]["kind"] == "x" and [h[6] for h in ch[0]["hops"]] == ["recorded", "recorded"]
+
+
+def test_an_injected_event_whose_chain_stops_short_is_placed_on_the_event_path():
+    """D18: where the record shows no hop — the X reader hands the event to a main thread already running — the
+    missing hops are placed on the entry's event path as D4 places a keystroke's."""
+    ph = _chain_phase()
+    for tid, j in ((1, 0), (1, 1)):
+        ph["threads"][tid]["stretches"][j]["injected"] = True
+    ch = event_chains(ph, {(KD, KC), (KC, KS)}, TKEY, 3, path=[KD, KC, KS])
+    assert [(c["how"], c.get("served")) for c in ch] == [("served", (3, 0)), ("placed", (3, 1))]
+    assert ch[1]["placed"] == [1, 2] and [h[6] for h in ch[1]["hops"]] == ["placed", "placed"]
+
+
+def test_an_operation_s_own_processes_are_ranked_within_their_operation():
+    """D20: Kdenlive starts one `kdenlive_render` a render; each is ranked among its own operation's processes, after
+    the kind's lasting ones, so the busiest of every render takes one key."""
+    st = lambda cpu: {"stretches": [{"cpu": cpu}]}
+    ph = {"procs": {1: {"kind": "kdenlive"}, 10: {"kind": "kdenlive_render", "transient": True, "op": 0},
+                    11: {"kind": "kdenlive_render", "transient": True, "op": 0},
+                    20: {"kind": "kdenlive_render", "transient": True, "op": 1}},
+          "threads": {1: {"pid": 1, "comm": "kdenlive", **st(5)}, 10: {"pid": 10, "comm": "kdenlive_render", **st(1)},
+                      11: {"pid": 11, "comm": "kdenlive_render", **st(9)}, 20: {"pid": 20, "comm": "kdenlive_render", **st(7)}}}
+    tkey, prank = keys([ph])
+    assert prank[11] == ("kdenlive_render", 0) and prank[10] == ("kdenlive_render", 1) and prank[20] == ("kdenlive_render", 0)
+    assert tkey[11] == tkey[20] == ("kdenlive_render", 0, "kdenlive_render", 0)

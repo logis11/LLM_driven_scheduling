@@ -123,7 +123,7 @@
 //     waiter, a timer: wake is held if none is held, else dropped and written as wake_drop at its
 //     time. The k-th timer WAIT pairs with the k-th timer wake: a held one is met at zero wait with
 //     its ready line; a dropped one's WAIT, and the RUN after it, pass with no block, no work and no
-//     line. event:, input: and the task channels keep M's mailbox with depth.
+//     line. event:, input:, app: and the task channels keep M's mailbox with depth.
 //   · the End rule (AD; data-contracts §7, End; mock-guards' entry 4): a schedule entry stamped
 //     at or after the workload's end is not applied and writes no config_applied line. The end is
 //     T_end, the latest time the run file writes — an arrival, a depart or a wake event — and such
@@ -1263,9 +1263,10 @@ class Sim : public Trace, public Clock, public TaskView {
   // AG: a WAKE naming a channel (13.3 changelog D3) — channel-addressed, as an external wake is, and
   // carrying the waker's deadline, as M's WAKE does. It ends the target's WAIT only on that channel;
   // a target waiting elsewhere, running or not yet there leaves it in that channel's mailbox, which
-  // the target's next WAIT on that channel takes. The loader admits only the target's own input:
-  // or event: channels — `<kind>:<target>`, or `<kind>:<target>@<waker>`, one per waker, so only
-  // that waker ends the WAIT — and the timer: mailbox's depth-one rule (AC) never meets it
+  // the target's next WAIT on that channel takes. The loader admits only the target's own input:,
+  // event: or app: channels (app: the chain of an outside event scored as app_latency, 13.3
+  // changelog D17) — `<kind>:<target>`, or `<kind>:<target>@<waker>`, one per waker, so only that
+  // waker ends the WAIT — and the timer: mailbox's depth-one rule (AC) never meets it
   void deliver_on(int waker, int target, int c) {
     Task& t = T(target);
     if (t.st == State::Done) return;
@@ -1404,7 +1405,8 @@ static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& s
                                 const auto colon = ch.find(':');
                                 const std::string kind = colon == std::string::npos ? "" : ch.substr(0, colon);
                                 if (i.target < 0) die("WAKE " + tg + " on " + ch + ": a spawn-table target has no channel WAKE");
-                                if (kind != "input" && kind != "event") die("WAKE on " + ch + ": only an input: or event: channel");
+                                if (kind != "input" && kind != "event" && kind != "app")
+                                  die("WAKE on " + ch + ": only an input:, event: or app: channel");
                                 const std::string who = ch.substr(colon + 1);   // <target> or <target>@<waker>
                                 if (who != tg && who.compare(0, tg.size() + 1, tg + "@") != 0)
                                   die("WAKE " + tg + " on " + ch + ": not the target's own channel");

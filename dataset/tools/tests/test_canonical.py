@@ -149,7 +149,10 @@ def test_input_wakes_inside_windows(fixture_path, library):
     windows = [(w["from"], w["to"]) for w in timeline.input]
     for event in inputs:
         assert any(lo <= event["t"] < hi for lo, hi in windows)
-    assert all(e["channel"] == f"input:{e['target']}" for e in wake_events)   # the rest are WAIT_UNTIL's (D14)
+    # the rest are WAIT_UNTIL's (D14), but the input-serving thread's runs whose chain starts at a timer, each its own
+    # wake on app:<serve> (D17, D19)
+    assert all(e["channel"] in (f"input:{e['target']}", f"app:{e['target']}") for e in wake_events)
+    assert len({e["target"] for e in wake_events if e["channel"].startswith("app:")}) <= 1
     ending = {tid: sum(1 for e in wake_events if e["target"] == tid) for tid in threads}
     for t in threads.values():
         for i in t["program"]:

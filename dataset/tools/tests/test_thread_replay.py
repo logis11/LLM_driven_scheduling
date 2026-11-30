@@ -81,15 +81,17 @@ def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_in
                                    {"op": "WAKE", "target": ID["C"], "channel": "input:e.t001@e.t000"}]
     assert prog[ID["C"]][4:8] == [{"op": "WAIT_UNTIL", "t": 1100}, {"op": "WAIT", "channel": "input:e.t001@e.t000"},
                                    {"op": "RUN", "us": 50}, {"op": "WAKE", "target": ID["S"], "channel": "input:e.t002"}]
-    assert prog[ID["S"]][2:5] == [{"op": "WAIT_UNTIL", "t": 1200}, {"op": "WAIT", "channel": "input:e.t002"},
-                                   {"op": "RUN", "us": 40}]
+    # the serving thread's run a timer woke is its own outside event on app:<serve> (D17)
+    assert prog[ID["S"]][2:5] == [{"op": "WAIT", "channel": "app:e.t002"}, {"op": "WAIT", "channel": "input:e.t002"},
+                                   {"op": "RUN", "us": 40}] and report["timers_marked"] == 1
     # the outside wakes at their recorded times, each a WAIT_UNTIL (D14), the keystrokes' on input:<deliver>; the
     # idle slice after the window places its run at the window's end plus its offset
     # a recorded wake off every keystroke's chain keeps its recorded time, as an outside wake does (D10): no WAKE
     assert prog[ID["U"]] == [{"op": "WAIT_UNTIL", "t": 240}, {"op": "RUN", "us": 20},
                              {"op": "WAIT", "channel": "event:e.t003"}]
     assert not any(i["op"] == "WAKE" and i["target"] == ID["U"] for t in ths for i in t.program)
-    assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (1000, ID["D"], "input:e.t000")]
+    assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (1000, ID["D"], "input:e.t000"),
+                             (1200, ID["S"], "app:e.t002")]
     assert [op for op in prog[ID["D"]] if op["op"] == "WAIT_UNTIL"] == [{"op": "WAIT_UNTIL", "t": 2500}]
     assert all(t.program[-1] == {"op": "WAIT", "channel": f"event:{t.id}"} for t in ths)
 
@@ -182,3 +184,82 @@ def test_an_operation_replays_a_recorded_one_from_its_trigger_and_cuts_its_span_
     assert idle[1]["file_from"] == 1000 + op["take"] and idle[1]["q"] >= idle[0]["q"] + 1000 + op["take"]
     with pytest.raises(ValueError, match="records no 'send' operation"):
         threads.draw_slices("e", 1, "e", 0, 4000, [], [{"at": 1000, "task": "e", "name": "send"}])
+
+
+def _app_unroll(tmp_path, monkeypatch, placed=False):
+    """D17: in a phase with no keystroke stream, an injected event whose recorded chain reaches the input-serving
+    thread is its own wake on `app:<seed>@in` off that thread, its hop on `app:<serve>`; the serving thread's run a
+    timer woke is its own wake on `app:<serve>`; an unserved event, and a run the X server woke with no input
+    behind it, keep their recorded times."""
+    procs = [{"pid": 10, "kind": "kdenlive", "rank": 0, "comm": "kdenlive"}]
+    R, M = ["kdenlive", 0, "QXcbEventQueue", 0], ["kdenlive", 0, "kdenlive", 0]
+    driven = {"span_us": 2000, "busy": [[100, 400]], "procs": procs, "threads": [
+        {"key": R, "runs": [[100, 100, 10, "x", [[8, 1, 0]]], [300, 300, 10, "x", []]]},
+        {"key": M, "runs": [[110, 112, 50, 0, []], [200, 200, 30, "swapper", []], [320, 320, 30, "x", []]]}],
+        "events": [{"kind": "x", "seed": [0, 0], "served": [1, 0], "how": "served",
+                    "hops": [[0, 0, 8, 1, 0, 0, "recorded"]]},
+                   {"kind": "x", "seed": [0, 1], "served": None, "how": "unserved", "hops": []}]}
+    if placed:   # D18: the second event's hop placed — a WAKE at the end of the reader's run, the main thread's WAIT
+        driven["events"][1] = {"kind": "x", "seed": [0, 1], "served": [1, 2], "how": "placed", "placed": [1],
+                               "hops": [[0, 1, 10, 1, 2, 5, "placed"]]}
+    (tmp_path / "threads").mkdir()
+    with gzip.open(tmp_path / "threads" / "k.json.gz", "wt") as f:
+        json.dump({"repeat": 1, "phases": {"driven": driven}}, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"k": {"assets": [{"name": "k.json.gz", "repeat": 1,
+                                                                 "phases": {"driven": 2000}}]}})
+    threads._DOCS.clear()
+    tl = types.SimpleNamespace(seed=1, duration_us=1000, input=[{"from": 0, "to": 1000, "task": "k"}])
+    task = {"id": "k", "name": "kdenlive", "archetype": "x", "arrive": 0, "depart": 1000, "count": 1}
+    params = {"threads": {"entry": "k", "deliver": R, "serve": M, "sampling": "per-task", "source": "t"}}
+    wakes = []
+    slices = [{"file_from": 0, "take": 1000, "asset": "k.json.gz", "repeat": 1, "phase": "driven", "q": 0, "end": 2000}]
+    ths, _head, report, _procs = threads.unroll(tl, task, "k", params, wakes, slices=slices)
+    threads._DOCS.clear()
+    return {t.key: t.program for t in ths}, wakes, report
+
+
+def test_an_injected_event_and_a_timer_wake_mark_their_chains_on_app_channels(tmp_path, monkeypatch):
+    R, M = ("kdenlive", 0, "QXcbEventQueue", 0), ("kdenlive", 0, "kdenlive", 0)
+    prog, wakes, report = _app_unroll(tmp_path, monkeypatch)
+    assert prog[R][:3] == [{"op": "WAIT", "channel": "app:k.t000@in"}, {"op": "RUN", "us": 8},
+                                  {"op": "WAKE", "target": "k.t001", "channel": "app:k.t001"}]
+    assert prog[R][3:5] == [{"op": "RUN", "us": 2}, {"op": "WAIT_UNTIL", "t": 300}]
+    assert [op for op in prog[M] if op["op"].startswith("WAIT")][:3] == [
+        {"op": "WAIT", "channel": "app:k.t001"}, {"op": "WAIT", "channel": "app:k.t001"},
+        {"op": "WAIT_UNTIL", "t": 320}]
+    assert sorted(wakes) == [(100, "k.t000", "app:k.t000@in"), (200, "k.t001", "app:k.t001")]
+    assert report["events_marked"] == 1 and report["timers_marked"] == 1
+
+
+def test_an_event_hop_d4_placed_is_a_wake_at_the_sender_s_end_and_a_wait_at_the_receiver_s_offset(tmp_path, monkeypatch):
+    """D18: a placed hop of an injected event's chain compiles as a keystroke's: the reader's WAKE on app:<serve> at
+    the end of its run, the main thread's WAIT on app:<serve> at its recorded offset into its run."""
+    R, M = ("kdenlive", 0, "QXcbEventQueue", 0), ("kdenlive", 0, "kdenlive", 0)
+    prog, wakes, report = _app_unroll(tmp_path, monkeypatch, placed=True)
+    assert prog[R][4:7] == [{"op": "WAIT", "channel": "app:k.t000@in"}, {"op": "RUN", "us": 10},
+                            {"op": "WAKE", "target": "k.t001", "channel": "app:k.t001"}]
+    assert prog[M][-5:-1] == [{"op": "WAIT_UNTIL", "t": 320}, {"op": "RUN", "us": 5},
+                              {"op": "WAIT", "channel": "app:k.t001"}, {"op": "RUN", "us": 25}]
+    assert (300, "k.t000", "app:k.t000@in") in wakes and report["events_marked"] == 2
+
+
+def test_a_serving_thread_run_whose_chain_starts_at_a_timer_is_found_walking_back_its_wakes():
+    """D19: walked back through the recorded wakes between threads, a run of the input-serving thread whose chain
+    starts at a run a timer woke (`swapper`) is a timer's row; one whose chain starts at the X server is not."""
+    ph = {"threads": [
+        {"key": ["main", 0, "Timer", 0], "runs": [[100, 100, 5, "swapper", [[4, 1, 0]]], [500, 500, 5, "x", [[3, 1, 1]]]]},
+        {"key": ["main", 0, "main", 0], "runs": [[104, 110, 20, 0, []], [503, 503, 20, 0, []], [900, 900, 9, "swapper", []]]}]}
+    assert threads.timer_runs(ph, 1) == {0, 2}
+
+
+def test_a_keystroke_s_served_run_keeps_its_input_wait_whatever_its_chain_s_origin(stream):
+    """D19 beside D3: a run of the input-serving thread a keystroke's chain ends in keeps its WAIT on input:<serve>,
+    though its own recorded chain starts at a timer; it carries no timer row."""
+    doc = threads._load("s.json.gz")
+    ph = doc["phases"]["driven"]
+    ph["threads"][2]["runs"][0][3] = "swapper"   # the keystroke's served run, as if a timer woke it
+    ph.pop("_timer_runs", None)
+    ths, _head, report, _p = threads.unroll(TIMELINE, TASK, "e", PARAMS, [])
+    prog = {t.id: t.program for t in ths}
+    assert prog[ID["S"]][0] == {"op": "WAIT", "channel": "input:e.t002"} and report["keystrokes_marked"] == 2

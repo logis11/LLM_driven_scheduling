@@ -25,7 +25,15 @@ keystroke chains it carries at their recorded offsets (decision 6 as amended, D1
     on `input:` channels (D3): the X server's wake of the delivering thread is the exogenous wake on
     `input:<deliver>`, each hop on the chain's path a `WAKE` on `input:<receiver>@<sender>`, the hop into the served
     run on `input:<serve>` — the k-th rule's channel (metrics doc §6.12) — and a hop the record does not show (D4)
-    a `WAKE` at the end of the sender's run and a `WAIT` at its receiver's recorded offset.
+    a `WAKE` at the end of the sender's run and a `WAIT` at its receiver's recorded offset;
+  - an injected event the slice holds (D17: the measurement's own input — `xdotool`'s keys, clicks and drags through
+    the X server, the driver's requests — in a phase with no keystroke stream) marks its chain on `app:` channels as
+    a keystroke's on `input:`: its own wake the exogenous wake on `app:<serve>` where it falls on the input-serving
+    thread and on `app:<seed>@in` where it falls on another, each hop a `WAKE` on `app:<receiver>@<sender>`, the hop
+    into the served run on `app:<serve>` — `app_latency`'s k-th rule's channel (metrics doc §6.13) — and a hop the
+    record does not show placed as D4 places a keystroke's (D18);
+  - a run of the input-serving thread whose chain starts at a timer (decision 14, D19) is its own wake on
+    `app:<serve>` at its recorded time, the hops before it at theirs (D10).
 
 A run whose file time falls at or past the task's end is not compiled; every thread waits on `event:<self>` at the
 end of its program until the entry departs.
@@ -256,7 +264,76 @@ def _keystroke_marks(ph, q, cut):
             else:
                 extra_wakes[(st, srun)].append((off, rt, spec))
                 placed_waits.append((rt, rr, roff, spec))
-    return wait_on, extra_wakes, placed_waits, seeds, n
+    return wait_on, extra_wakes, placed_waits, {sd: "input" for sd in seeds}, n
+
+
+def timer_runs(ph, serve):
+    """D19: the input-serving thread's runs whose chain starts at a timer — walked back through the recorded wakes
+    between threads (each run's `from` and its sender's `sends`) to a run woken from outside, that run's waker
+    `swapper` (campaign/analyze.py's chain-origin walk, decision 8 of timer wakes by origin)."""
+    memo = ph.setdefault("_timer_runs", {})   # kept on the loaded phase: its slices read it again
+    if serve in memo:
+        return memo[serve]
+    th = ph["threads"]
+    back = {}
+    for i, t in enumerate(th):
+        for j, r in enumerate(t["runs"]):
+            for _off, rt, rr in r[4]:
+                back[(rt, rr)] = (i, j)
+    out = set()
+    for j, r in enumerate(th[serve]["runs"]):
+        node, seen = (serve, j), 0
+        while isinstance(th[node[0]]["runs"][node[1]][3], int) and node in back and seen < 1000:
+            node, seen = back[node], seen + 1
+        if th[node[0]]["runs"][node[1]][3] == "swapper":
+            out.add(j)
+    memo[serve] = out
+    return out
+
+
+def _event_marks(ph, q, cut, serve, taken=frozenset()):
+    """D17: the `app:` marks of the slice — each injected event whose seed and served run fall in [q, cut) of the
+    record (D8's rows), its recorded chain's hops on `app:<receiver>@<sender>` and the hop into the served run on
+    `app:<serve>`, and each run of the input-serving thread whose chain starts at a timer (D19) in [q, cut), its own
+    wake on `app:<serve>`; a hop D4 placed (D18) a `WAKE` at the end of the sender's run and a `WAIT` at its
+    receiver's recorded offset, as a keystroke's. Returns (wait_on, extra_wakes, placed_waits, seeds
+    {(thread, run): "app"}, events marked, timers marked)."""
+    th = ph["threads"]
+    wait_on, extra_wakes, placed_waits, seeds, n = {}, collections.defaultdict(list), [], {}, 0
+    for ev in ph.get("events", []):
+        if ev["how"] not in ("served", "placed") or not ev["served"]:
+            continue
+        si, sr = ev["seed"]
+        vi, vr = ev["served"]
+        if not (q <= th[si]["runs"][sr][0] < cut and q <= th[vi]["runs"][vr][0] < cut):
+            continue
+        back = {(h[3], h[4]): h for h in ev["hops"]}
+        node, path = (vi, vr), []
+        while node in back and node != (si, sr):
+            h = back[node]
+            path.append(h)
+            node = (h[0], h[1])
+        if node != (si, sr):
+            continue
+        n += 1
+        seeds[(si, sr)] = "app"
+        for st, srun, off, rt, rr, roff, how in path:
+            spec = ("app", None) if (rt, rr) == (vi, vr) else ("app", st)
+            if how == "recorded":
+                wait_on[(rt, rr)] = spec
+            else:
+                extra_wakes[(st, srun)].append((off, rt, spec))
+                placed_waits.append((rt, rr, roff, spec))
+    timers = 0
+    if serve is not None:   # D19: its own wake at its recorded time, the hops before it at theirs (D10)
+        timed = timer_runs(ph, serve)
+        for j, r in enumerate(th[serve]["runs"]):
+            # a run a keystroke's chain already ends its wait in (`taken`) keeps that wait, and carries no timer row
+            if j in timed and q <= r[0] < cut and (serve, j) not in seeds and (serve, j) not in wait_on \
+                    and (serve, j) not in taken:
+                seeds[(serve, j)] = "app"
+                timers += 1
+    return wait_on, extra_wakes, placed_waits, seeds, n, timers
 
 
 def _channel(kind, me, waker_id):
@@ -295,16 +372,25 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         kind, prank, comm, _trank = key
         threads[key] = _Thread(key, f"{iid}.t{listed[key]:03d}", comm, f"{iid}:{kind}#{prank}")
     serve_key, deliver_key = tuple(spec["serve"]), tuple(spec["deliver"])
-    marked = 0
+    marked = events_marked = timers_marked = 0
     for s in slices:
         ph = _load(s["asset"])["phases"][s["phase"]]
         th = ph["threads"]
         q, end, base = s["q"], s["end"], s["file_from"]
         cut = q + s["take"]
         ids = [threads[tuple(t["key"])].id for t in th]
-        wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], set(), 0) if s["phase"] != "driven" \
+        wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], {}, 0) if s["phase"] != "driven" \
             else _keystroke_marks(ph, q, cut)
         marked += n
+        serve = next((i for i, t in enumerate(th) if tuple(t["key"]) == serve_key), None)
+        app_wait, app_extra, app_placed, app_seeds, ne, nt = _event_marks(ph, q, cut, serve, set(wait_on) | set(seeds))
+        events_marked, timers_marked = events_marked + ne, timers_marked + nt
+        wait_on = {**app_wait, **wait_on}
+        seeds = {**app_seeds, **seeds}
+        extra_wakes = collections.defaultdict(list, {k: list(v) for k, v in extra_wakes.items()})
+        for k, v in app_extra.items():
+            extra_wakes[k] += v
+        placed_waits = list(placed_waits) + app_placed
         placed_at = collections.defaultdict(list)
         for rt, rr, roff, wspec in placed_waits:
             placed_at[(rt, rr)].append((roff, wspec))
@@ -322,8 +408,9 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
                 if ft >= t1:
                     continue
                 # the wait that ends the block before the run
-                if (i, j) in seeds:
-                    ch = _channel("input", me.id, None)
+                if (i, j) in seeds:   # the outside event's own wake: on the seed's channel, `@in` off the serving thread
+                    kind = seeds[(i, j)]
+                    ch = _channel(kind, me.id, "in" if kind == "app" and i != serve else None)
                     wakes.append((ft, me.id, ch))
                 elif (i, j) in wait_on:
                     kind, sender = wait_on[(i, j)]
@@ -369,7 +456,8 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
             op["t"] = t
         me.program.append({"op": "WAIT", "channel": _channel("event", me.id, None)})
         me.wait_record.append(None)
-    report = {"entry": entry, "keystrokes_marked": marked,
+    report = {"entry": entry, "keystrokes_marked": marked, "events_marked": events_marked,
+              "timers_marked": timers_marked,
               "operations": [{"name": s["operation"], "at_us": s["file_from"], "duration_us": s["take"]}
                              for s in slices if s.get("operation")],
               "slices": [{k: s[k] for k in ("file_from", "take", "repeat", "phase", "q", "end")} for s in slices],

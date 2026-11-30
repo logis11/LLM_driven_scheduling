@@ -69,8 +69,8 @@ class _TaskState:
     iter_ends: List[int] = field(default_factory=list)          # completion t per iteration
     deadlines: List[dict] = field(default_factory=list)
     blocked_wait: bool = False      # blocked on a WAIT: its arrival step or a run_end(block, wait), no line since
-    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": [], "serve": []})   # service start per input-, timer-, event- and serve-channel ready line, in order
-    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0, "serve": 0})   # ready(wake) lines on those channels
+    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": [], "serve": [], "app": []})   # service start per input-, timer-, event-, serve- and app-channel ready line, in order
+    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0, "serve": 0, "app": 0})   # ready(wake) lines on those channels
     timer_waits: int = 0                                        # timer-channel WAITs of the program reached so far
     dropped: set = field(default_factory=set)                   # indices of its timer wakes a wake_drop line names
     dropped_sorted: List[int] = field(default_factory=list)     # the same indices, ascending, for drop_wake's count
@@ -483,6 +483,22 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
             continue
         st = tasks.get(tid)
         latency_rows(tid, "timer", "app_latency", times, "timer wake", st.dropped if st is not None else frozenset())
+    # 13.3 D17: a replayed application's other outside events — `xdotool`'s clicks and drags, the driver's requests —
+    # and its input-serving thread's timer wakes, each an exogenous wake on an `app:` channel of the thread it
+    # wakes: the k-th of the application's, in time order, is served by the k-th `app` line of its input-serving
+    # thread, the row `app_latency`'s under the instance id, a wait at any hop of its chain inside it (§6.13)
+    for iid, app in run.apps.items():
+        times = sorted(t for tid in app["threads"] for t in run.app_wakes.get(tid, []))
+        if not times:
+            continue
+        if app["app_serve"] is None:
+            guards.append(f"{iid}: {len(times)} app: wake event(s) and no thread waiting on its own app: channel")
+            continue
+        latency_rows(app["app_serve"], "app", "app_latency", times, "outside event", entity=iid)
+        st = tasks.get(app["app_serve"])
+        if st is not None and st.ready_on["app"] > len(times):
+            guards.append(f"{iid}: {st.ready_on['app']} app ready(wake) line(s) on {app['app_serve']} for "
+                          f"{len(times)} app: wake event(s) in the run file")
     for tid, (iid, app) in deliver_of.items():   # the stimulus guard on the serving side: one service per keystroke
         st = tasks.get(app["serve"])
         if st is not None and st.ready_on["serve"] > len(run.input_wakes.get(tid, [])):

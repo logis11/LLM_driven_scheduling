@@ -1,0 +1,183 @@
+{
+ "entry": "image-editor",
+ "repeat": 1,
+ "phase": "op",
+ "record_from_us": 0,
+ "span_us": 605002256,
+ "file": {
+  "tasks": 3,
+  "processes": 4,
+  "wake_events": 7273,
+  "wakes_sent": 49,
+  "bytes": 496404,
+  "keystrokes_marked": 0,
+  "events_marked": 49,
+  "timers_marked": 196
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.04,
+  "trace_lines": 22025,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 141520351,
+  "cpu_us_trace": 141520351,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 19,
+   "p90": 3000,
+   "p99": 3006,
+   "n": 7322,
+   "max": 5000
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 2962,
+   "p99": 2986,
+   "n": 7322,
+   "max": 3083
+  },
+  "busiest_threads": {
+   "app.t001 gimp/0/gimp": {
+    "cpu_us": 129795828,
+    "runs": 4460,
+    "record_wait_us": {
+     "p50": 19,
+     "p90": 3000,
+     "p99": 3004,
+     "n": 4460,
+     "max": 3149
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 2953,
+     "p99": 2987,
+     "n": 4460,
+     "max": 3083
+    }
+   },
+   "app.t000 gimp/0/async": {
+    "cpu_us": 11678750,
+    "runs": 1416,
+    "record_wait_us": {
+     "p50": 2998,
+     "p90": 3002,
+     "p99": 3014,
+     "n": 1416,
+     "max": 5000
+    },
+    "sim_wait_us": {
+     "p50": 8,
+     "p90": 2977,
+     "p99": 2988,
+     "n": 1416,
+     "max": 2996
+    }
+   },
+   "app.t002 script-fu/0/script-fu": {
+    "cpu_us": 45773,
+    "runs": 1446,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 23,
+     "p99": 1516,
+     "n": 1446,
+     "max": 2934
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 2,
+     "p99": 32,
+     "n": 1446,
+     "max": 2929
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 15,
+   "p90": 259,
+   "p99": 320,
+   "n": 245,
+   "max": 1827
+  },
+  "app_latency_us_sim": {
+   "p50": 0,
+   "p90": 204,
+   "p99": 262,
+   "n": 245,
+   "max": 1766
+  },
+  "app_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 598166479,
+   "sim": 598166459
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 2990,
+   "n": 7322,
+   "max": 3084
+  },
+  "share_over_1ms": 0.0653,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t000 gimp/0/async",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 2983,
+     "n": 1416,
+     "max": 2991
+    }
+   ],
+   [
+    "app.t001 gimp/0/gimp",
+    {
+     "p50": 0,
+     "p90": 122,
+     "p99": 2992,
+     "n": 4460,
+     "max": 3084
+    }
+   ],
+   [
+    "app.t002 script-fu/0/script-fu",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 1446,
+     "max": 0
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

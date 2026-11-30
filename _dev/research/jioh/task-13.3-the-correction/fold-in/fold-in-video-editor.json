@@ -1,0 +1,1392 @@
+{
+ "entry": "video-editor",
+ "event_path": [
+  [
+   "kdenlive",
+   0,
+   "QXcbEventQueue",
+   0
+  ],
+  [
+   "kdenlive",
+   0,
+   "kdenlive",
+   0
+  ]
+ ],
+ "event_path_share": 0.9964,
+ "keys": {
+  "distinct": 73,
+  "in_every_repeat": 60
+ },
+ "launch": {
+  "r01": {
+   "continue": 15,
+   "cpu_continuing": 0.8448,
+   "events": {
+    "x served": 12
+   },
+   "threads": 42,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 15,
+   "cpu_continuing": 0.844,
+   "events": {
+    "x served": 3
+   },
+   "threads": 41,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 15,
+   "cpu_continuing": 0.8444,
+   "events": {
+    "x served": 13
+   },
+   "threads": 41,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 15,
+   "cpu_continuing": 0.8463,
+   "events": {
+    "x served": 7
+   },
+   "threads": 43,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 15,
+   "cpu_continuing": 0.846,
+   "events": {
+    "x served": 13
+   },
+   "threads": 41,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 2218,
+  "total": 2268,
+  "wakes": 4808308,
+  "wakes_in_edges": 4802690
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "driven": {
+     "x placed": 729,
+     "x served": 777
+    },
+    "op": {
+     "x placed": 141,
+     "x served": 136
+    }
+   },
+   "odd": {
+    "driven": {
+     "block with no wakeup": 9905,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 2
+    },
+    "op": {
+     "block with no wakeup": 141892,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1606,
+     "waker's run before the read": 216
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 79.279,
+     "p50": 0.0,
+     "p99": 38.481
+    },
+    "op": {
+     "max": 1364.987,
+     "p50": 1.413,
+     "p99": 825.167
+    }
+   },
+   "run_id": "35337753822",
+   "threads": {
+    "driven": 15,
+    "op": 1469
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r02": {
+   "events": {
+    "driven": {
+     "x placed": 822,
+     "x served": 702
+    },
+    "op": {
+     "x placed": 138,
+     "x served": 127
+    }
+   },
+   "odd": {
+    "driven": {
+     "block with no wakeup": 10328,
+     "several wakeups for one block": 0,
+     "waker's run before the read": 4
+    },
+    "op": {
+     "block with no wakeup": 141343,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1099,
+     "waker's run before the read": 647
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 90.467,
+     "p50": 0.0,
+     "p99": 41.168
+    },
+    "op": {
+     "max": 1370.809,
+     "p50": 0.0,
+     "p99": 841.342
+    }
+   },
+   "run_id": "35332161302",
+   "threads": {
+    "driven": 12,
+    "op": 1420
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r03": {
+   "events": {
+    "driven": {
+     "x placed": 999,
+     "x served": 638
+    },
+    "op": {
+     "x placed": 138,
+     "x served": 128
+    }
+   },
+   "odd": {
+    "driven": {
+     "block with no wakeup": 10873,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "block with no wakeup": 142748,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1251,
+     "waker's run before the read": 468
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 70.673,
+     "p50": 0.0,
+     "p99": 39.114
+    },
+    "op": {
+     "max": 1367.866,
+     "p50": 0.0,
+     "p99": 758.468
+    }
+   },
+   "run_id": "35332161302",
+   "threads": {
+    "driven": 14,
+    "op": 1424
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r04": {
+   "events": {
+    "driven": {
+     "x placed": 765,
+     "x served": 750
+    },
+    "op": {
+     "x placed": 135,
+     "x served": 128
+    }
+   },
+   "odd": {
+    "driven": {
+     "block with no wakeup": 10083,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 2
+    },
+    "op": {
+     "block with no wakeup": 141523,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1413,
+     "waker's run before the read": 416
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 100.107,
+     "p50": 0.0,
+     "p99": 39.314
+    },
+    "op": {
+     "max": 1402.924,
+     "p50": 0.0,
+     "p99": 774.011
+    }
+   },
+   "run_id": "35332161302",
+   "threads": {
+    "driven": 15,
+    "op": 1425
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r05": {
+   "events": {
+    "driven": {
+     "x placed": 762,
+     "x served": 751
+    },
+    "op": {
+     "x placed": 144,
+     "x served": 128
+    }
+   },
+   "odd": {
+    "driven": {
+     "block with no wakeup": 10373,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 2
+    },
+    "op": {
+     "block with no wakeup": 142386,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1547,
+     "waker's run before the read": 301
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 72.151,
+     "p50": 0.0,
+     "p99": 37.736
+    },
+    "op": {
+     "max": 1366.668,
+     "p50": 0.0,
+     "p99": 740.894
+    }
+   },
+   "run_id": "35430724508",
+   "threads": {
+    "driven": 17,
+    "op": 1427
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r06": {
+   "events": {
+    "driven": {
+     "x placed": 909,
+     "x served": 687
+    },
+    "op": {
+     "x placed": 136,
+     "x served": 129
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1279,
+     "waker's run before the read": 744
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 75.911,
+     "p50": 0.0,
+     "p99": 41.11
+    },
+    "op": {
+     "max": 5519.14,
+     "p50": 7.01,
+     "p99": 3352.381
+    }
+   },
+   "run_id": "35432804310",
+   "threads": {
+    "driven": 15,
+    "op": 1420
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r07": {
+   "events": {
+    "driven": {
+     "x placed": 757,
+     "x served": 701
+    },
+    "op": {
+     "x placed": 143,
+     "x served": 132
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1378,
+     "waker's run before the read": 507
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 68.647,
+     "p50": 0.0,
+     "p99": 36.37
+    },
+    "op": {
+     "max": 5501.948,
+     "p50": 0.0,
+     "p99": 3283.655
+    }
+   },
+   "run_id": "35434359943",
+   "threads": {
+    "driven": 15,
+    "op": 1461
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r08": {
+   "events": {
+    "driven": {
+     "x placed": 673,
+     "x served": 821
+    },
+    "op": {
+     "x placed": 145,
+     "x served": 135
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1094,
+     "waker's run before the read": 628
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 83.373,
+     "p50": 0.0,
+     "p99": 41.048
+    },
+    "op": {
+     "max": 4187.803,
+     "p50": 0.0,
+     "p99": 3078.496
+    }
+   },
+   "run_id": "35435880078",
+   "threads": {
+    "driven": 14,
+    "op": 1475
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r09": {
+   "events": {
+    "driven": {
+     "x placed": 858,
+     "x served": 747
+    },
+    "op": {
+     "x placed": 144,
+     "x served": 132
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1164,
+     "waker's run before the read": 614
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 104.347,
+     "p50": 0.0,
+     "p99": 42.726
+    },
+    "op": {
+     "max": 5196.262,
+     "p50": 0.0,
+     "p99": 3238.221
+    }
+   },
+   "run_id": "35437536150",
+   "threads": {
+    "driven": 15,
+    "op": 1457
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r10": {
+   "events": {
+    "driven": {
+     "x placed": 823,
+     "x served": 746
+    },
+    "op": {
+     "x placed": 146,
+     "x served": 134
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 2
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1320,
+     "waker's run before the read": 602
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 89.546,
+     "p50": 0.0,
+     "p99": 42.16
+    },
+    "op": {
+     "max": 4446.276,
+     "p50": 0.0,
+     "p99": 2925.911
+    }
+   },
+   "run_id": "35439063729",
+   "threads": {
+    "driven": 15,
+    "op": 1467
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r11": {
+   "events": {
+    "driven": {
+     "x placed": 679,
+     "x served": 861
+    },
+    "op": {
+     "x placed": 142,
+     "x served": 134
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1572,
+     "waker's run before the read": 225
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 67.056,
+     "p50": 0.0,
+     "p99": 40.293
+    },
+    "op": {
+     "max": 4615.526,
+     "p50": 0.0,
+     "p99": 2563.034
+    }
+   },
+   "run_id": "35440486578",
+   "threads": {
+    "driven": 14,
+    "op": 1484
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r12": {
+   "events": {
+    "driven": {
+     "x placed": 885,
+     "x served": 673
+    },
+    "op": {
+     "x placed": 137,
+     "x served": 129
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 900,
+     "waker's run before the read": 959
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 68.093,
+     "p50": 0.0,
+     "p99": 40.08
+    },
+    "op": {
+     "max": 4514.929,
+     "p50": 0.0,
+     "p99": 3273.172
+    }
+   },
+   "run_id": "35442641193",
+   "threads": {
+    "driven": 13,
+    "op": 1416
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r13": {
+   "events": {
+    "driven": {
+     "x placed": 747,
+     "x served": 735
+    },
+    "op": {
+     "x placed": 148,
+     "x served": 133
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1298,
+     "waker's run before the read": 570
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 83.678,
+     "p50": 0.0,
+     "p99": 40.0
+    },
+    "op": {
+     "max": 4701.34,
+     "p50": 1.511,
+     "p99": 3031.1
+    }
+   },
+   "run_id": "35443962910",
+   "threads": {
+    "driven": 13,
+    "op": 1458
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r14": {
+   "events": {
+    "driven": {
+     "x placed": 761,
+     "x served": 761
+    },
+    "op": {
+     "x placed": 141,
+     "x served": 129
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1354,
+     "waker's run before the read": 439
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 81.338,
+     "p50": 0.0,
+     "p99": 38.795
+    },
+    "op": {
+     "max": 4664.722,
+     "p50": 0.0,
+     "p99": 3159.086
+    }
+   },
+   "run_id": "35445325169",
+   "threads": {
+    "driven": 14,
+    "op": 1424
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r15": {
+   "events": {
+    "driven": {
+     "x placed": 938,
+     "x served": 694
+    },
+    "op": {
+     "x placed": 136,
+     "x served": 131
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1164,
+     "waker's run before the read": 551
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 71.057,
+     "p50": 0.0,
+     "p99": 37.983
+    },
+    "op": {
+     "max": 8182.135,
+     "p50": 0.0,
+     "p99": 3953.629
+    }
+   },
+   "run_id": "35446754640",
+   "threads": {
+    "driven": 15,
+    "op": 1422
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r16": {
+   "events": {
+    "driven": {
+     "x placed": 774,
+     "x served": 733
+    },
+    "op": {
+     "x placed": 143,
+     "x served": 134
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 985,
+     "waker's run before the read": 786
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 79.552,
+     "p50": 0.0,
+     "p99": 42.573
+    },
+    "op": {
+     "max": 4503.354,
+     "p50": 0.0,
+     "p99": 2664.809
+    }
+   },
+   "run_id": "35448143331",
+   "threads": {
+    "driven": 15,
+    "op": 1466
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r17": {
+   "events": {
+    "driven": {
+     "x placed": 886,
+     "x served": 664
+    },
+    "op": {
+     "x placed": 136,
+     "x served": 129
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker's run before the read": 4
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1446,
+     "waker's run before the read": 420
+    }
+   },
+   "ops": 26,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 74.458,
+     "p50": 0.0,
+     "p99": 40.554
+    },
+    "op": {
+     "max": 4235.591,
+     "p50": 0.0,
+     "p99": 2520.698
+    }
+   },
+   "run_id": "35449591333",
+   "threads": {
+    "driven": 12,
+    "op": 1425
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r18": {
+   "events": {
+    "driven": {
+     "x placed": 825,
+     "x served": 721
+    },
+    "op": {
+     "x placed": 144,
+     "x served": 132
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 980,
+     "waker's run before the read": 795
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 70.062,
+     "p50": 0.0,
+     "p99": 40.78
+    },
+    "op": {
+     "max": 5944.11,
+     "p50": 0.0,
+     "p99": 3571.139
+    }
+   },
+   "run_id": "35451045847",
+   "threads": {
+    "driven": 14,
+    "op": 1450
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r19": {
+   "events": {
+    "driven": {
+     "x placed": 770,
+     "x served": 820
+    },
+    "op": {
+     "x placed": 146,
+     "x served": 133
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 2
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1183,
+     "waker's run before the read": 697
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 70.566,
+     "p50": 0.0,
+     "p99": 37.249
+    },
+    "op": {
+     "max": 5631.439,
+     "p50": 0.0,
+     "p99": 3115.977
+    }
+   },
+   "run_id": "35452546894",
+   "threads": {
+    "driven": 15,
+    "op": 1474
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r20": {
+   "events": {
+    "driven": {
+     "x placed": 724,
+     "x served": 746
+    },
+    "op": {
+     "x placed": 144,
+     "x served": 133
+    }
+   },
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1,
+     "waker's run before the read": 3
+    },
+    "op": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1470,
+     "waker's run before the read": 389
+    }
+   },
+   "ops": 27,
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 82.187,
+     "p50": 0.0,
+     "p99": 41.098
+    },
+    "op": {
+     "max": 4125.955,
+     "p50": 0.0,
+     "p99": 2573.95
+    }
+   },
+   "run_id": "35454009002",
+   "threads": {
+    "driven": 14,
+    "op": 1456
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r21": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37273046929",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r22": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37272192539",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r23": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.436,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37272322853",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r24": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.094,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37272322853",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r25": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.42,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37272322853",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r26": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.01,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37274147650",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r27": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.904,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37275048679",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r28": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.042,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37275048679",
+   "threads": {
+    "idle": 4
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r29": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.531,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276032133",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r30": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.127,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276032133",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r31": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker's run before the read": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.485,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276716093",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r32": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.308,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276104518",
+   "threads": {
+    "idle": 4
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r33": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276716093",
+   "threads": {
+    "idle": 4
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r34": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.009,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276032133",
+   "threads": {
+    "idle": 4
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r35": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.183,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276412197",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r36": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker's run before the read": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 0.003,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "37276412197",
+   "threads": {
+    "idle": 3
+   },
+   "unlisted": {
+    "idle": []
+   }
+  }
+ }
+}

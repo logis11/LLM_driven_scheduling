@@ -14,7 +14,9 @@ record is the same repeat's stream, the application alone on its pinned CPU (13.
   timing     what the simulator's scheduling sets and the record's set by Linux — each run's wait from its wake to its
              first schedule-in (the record's `t_in - ready`, the trace's `ready_wait` rows), per thread and pooled;
              the keystrokes' latency to the input-serving thread's service (the record's served run's `t_in` less
-             the X server's wake, the trace's `input_latency` rows); the last run's end against the record's.
+             the X server's wake, the trace's `input_latency` rows); the outside events' and the input-serving
+             thread's timer wakes' latency to its service (D17: the record's served run's `t_in` less the seed's
+             `ready`, the trace's `app_latency` rows); the last run's end against the record's.
 """
 
 import argparse
@@ -146,6 +148,21 @@ def main():
             vi, vr = k["served"]
             lat_rec.append(th[vi]["runs"][vr][1] - k["wake"])
     rec_last = max(r[1] + r[2] for t in th for r in t["runs"] if q <= r[0] < span) - q
+    # D17: the outside events' and the input-serving thread's timer wakes' latency to its service (the record's
+    # served run's `t_in` less the seed's `ready`; the trace's `app_latency` rows)
+    app_rec = []
+    for ev in ph.get("events", []):
+        if ev["how"] == "served" and q <= th[ev["seed"][0]]["runs"][ev["seed"][1]][0] < span:
+            vi, vr = ev["served"]
+            app_rec.append(th[vi]["runs"][vr][1] - th[ev["seed"][0]]["runs"][ev["seed"][1]][0])
+    serve_key = tuple(entry["params"]["threads"]["serve"])
+    seeded = {tuple(ev["seed"]) for ev in ph.get("events", [])}
+    for si, t in enumerate(th):
+        if tuple(t["key"]) == serve_key:   # D19: from the serving thread's own wake, its chain starting at a timer
+            app_rec += [t["runs"][j][1] - t["runs"][j][0] for j in sorted(threads.timer_runs(ph, si))
+                        if q <= t["runs"][j][0] < span and (si, j) not in seeded]
+    app_sim = [r["value"] for r in res.rows if r["metric"] == "app_latency" and r["censored"] == 0]
+    app_cens = sum(1 for r in res.rows if r["metric"] == "app_latency" and r["censored"] == 1)
 
     # ---- lag: how far each thread runs behind its record — at each WAIT that opens a run, the trace's ready line
     # (the k-th ready(wake) line completes the k-th WAIT) less the file time the record shows the run ready
@@ -183,7 +200,8 @@ def main():
     summary = {
         "entry": a.entry, "repeat": a.repeat, "phase": a.phase, "record_from_us": q, "span_us": take,
         "file": {"tasks": len(builds), "processes": len(processes), "wake_events": len(wakes) + sum(1 for b in builds for i in b.program if i["op"] == "WAIT_UNTIL"), "wakes_sent": sends,
-                 "bytes": wl.stat().st_size, "keystrokes_marked": report["keystrokes_marked"]},
+                 "bytes": wl.stat().st_size, "keystrokes_marked": report["keystrokes_marked"],
+                 "events_marked": report.get("events_marked"), "timers_marked": report.get("timers_marked")},
         "sim": {"exit": p.returncode, "wall_s": round(wall, 2), "trace_lines": len(evs), "guards": res.guards[:10],
                 "guard_count": len(res.guards)},
         "replay": {"cpu_us_file": sum(cpu_file.values()), "cpu_us_trace": sum(cpu_tr.values()),
@@ -194,6 +212,8 @@ def main():
                    "busiest_threads": per_thread,
                    "keystroke_latency_us_record": pct(lat_rec), "keystroke_latency_us_sim": pct(lat_sim),
                    "keystroke_rows_censored": cens,
+                   "app_latency_us_record": pct(app_rec), "app_latency_us_sim": pct(app_sim),
+                   "app_rows_censored": app_cens,
                    "last_run_end_us": {"record": rec_last, "sim": last_end}},
         "lag": lag_summary,
     }

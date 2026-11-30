@@ -9,12 +9,14 @@
   "processes": 31,
   "wake_events": 24627,
   "wakes_sent": 0,
-  "bytes": 1576190,
-  "keystrokes_marked": 0
+  "bytes": 1583156,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 81
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.07,
+  "wall_s": 0.08,
   "trace_lines": 70274,
   "guards": [],
   "guard_count": 0
@@ -43,7 +45,7 @@
    "max": 37451
   },
   "busiest_threads": {
-   "app.t011 gpu-process/0/VizCompositorTh": {
+   "app.t012 gpu-process/0/VizCompositorTh": {
     "cpu_us": 389428,
     "runs": 5206,
     "record_wait_us": {
@@ -61,7 +63,7 @@
      "max": 28867
     }
    },
-   "app.t192 main:page.html/0/chrome": {
+   "app.t193 main:page.html/0/chrome": {
     "cpu_us": 365820,
     "runs": 959,
     "record_wait_us": {
@@ -79,7 +81,7 @@
      "max": 31572
     }
    },
-   "app.t019 main/0/ThreadPoolForeg": {
+   "app.t020 main/0/ThreadPoolForeg": {
     "cpu_us": 338118,
     "runs": 5,
     "record_wait_us": {
@@ -97,7 +99,7 @@
      "max": 8610
     }
    },
-   "app.t200 renderer/0/Compositor": {
+   "app.t201 renderer/0/Compositor": {
     "cpu_us": 331630,
     "runs": 5326,
     "record_wait_us": {
@@ -115,7 +117,7 @@
      "max": 27319
     }
    },
-   "app.t214 renderer/0/chrome": {
+   "app.t215 renderer/0/chrome": {
     "cpu_us": 230178,
     "runs": 2703,
     "record_wait_us": {
@@ -133,7 +135,7 @@
      "max": 30525
     }
    },
-   "app.t230 renderer/1/chrome": {
+   "app.t231 renderer/1/chrome": {
     "cpu_us": 179767,
     "runs": 200,
     "record_wait_us": {
@@ -151,7 +153,7 @@
      "max": 31409
     }
    },
-   "app.t170 main:page.html/0/ThreadPoolForeg": {
+   "app.t171 main:page.html/0/ThreadPoolForeg": {
     "cpu_us": 101072,
     "runs": 157,
     "record_wait_us": {
@@ -169,7 +171,7 @@
      "max": 19031
     }
    },
-   "app.t000 gpu-process/0/Chrome_ChildIOT": {
+   "app.t001 gpu-process/0/Chrome_ChildIOT": {
     "cpu_us": 96053,
     "runs": 3313,
     "record_wait_us": {
@@ -203,6 +205,21 @@
    "max": null
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 25,
+   "p90": 29,
+   "p99": 268,
+   "n": 81,
+   "max": 268
+  },
+  "app_latency_us_sim": {
+   "p50": 0,
+   "p90": 24,
+   "p99": 3533,
+   "n": 81,
+   "max": 3533
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 420613647,
    "sim": 420613626
@@ -219,7 +236,7 @@
   "share_over_1ms": 0.0669,
   "share_over_10ms": 0.014,
   "by_100s_window_on_the_keystroke_path": {
-   "app.t200 renderer/0/Compositor": [
+   "app.t201 renderer/0/Compositor": [
     {
      "p50": 0,
      "n": 1285,
@@ -246,14 +263,14 @@
      "max": 45
     }
    ],
-   "app.t217 renderer/1/Compositor": [
+   "app.t218 renderer/1/Compositor": [
     {
      "p50": 1396,
      "n": 13,
      "max": 10777
     }
    ],
-   "app.t232 renderer/2/Compositor": [
+   "app.t233 renderer/2/Compositor": [
     {
      "p50": 0,
      "n": 2,
@@ -263,7 +280,7 @@
   },
   "threads_by_median_lag": [
    [
-    "app.t038 main/2/Compositor",
+    "app.t039 main/2/Compositor",
     {
      "p50": 6793,
      "p90": 6793,
@@ -273,7 +290,7 @@
     }
    ],
    [
-    "app.t202 renderer/0/MemoryInfra",
+    "app.t203 renderer/0/MemoryInfra",
     {
      "p50": 4336,
      "p90": 4602,
@@ -283,7 +300,7 @@
     }
    ],
    [
-    "app.t022 main/0/ThreadPoolServi",
+    "app.t023 main/0/ThreadPoolServi",
     {
      "p50": 3106,
      "p90": 3123,
@@ -293,7 +310,7 @@
     }
    ],
    [
-    "app.t301 utility:storage.mojom.StorageService/0/PerfettoTrace",
+    "app.t302 utility:storage.mojom.StorageService/0/PerfettoTrace",
     {
      "p50": 2806,
      "p90": 4791,
@@ -303,7 +320,7 @@
     }
    ],
    [
-    "app.t226 renderer/1/ThreadPoolForeg",
+    "app.t227 renderer/1/ThreadPoolForeg",
     {
      "p50": 1500,
      "p90": 7343,
@@ -313,7 +330,7 @@
     }
    ],
    [
-    "app.t217 renderer/1/Compositor",
+    "app.t218 renderer/1/Compositor",
     {
      "p50": 1396,
      "p90": 10368,
@@ -323,7 +340,7 @@
     }
    ],
    [
-    "app.t047 main/2/ThreadPoolSingl",
+    "app.t048 main/2/ThreadPoolSingl",
     {
      "p50": 989,
      "p90": 2119,
@@ -333,7 +350,7 @@
     }
    ],
    [
-    "app.t087 main/6/ThreadPoolServi",
+    "app.t088 main/6/ThreadPoolServi",
     {
      "p50": 884,
      "p90": 895,

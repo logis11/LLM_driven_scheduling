@@ -1,46 +1,70 @@
 {
  "entry": "mail-client",
+ "event_path": [
+  [
+   "thunderbird-bin",
+   0,
+   "thunderbird-bin",
+   0
+  ]
+ ],
+ "event_path_share": 1.0,
  "keys": {
-  "distinct": 603,
+  "distinct": 604,
   "in_every_repeat": 14
  },
  "launch": {
   "r01": {
-   "continue": 49,
-   "cpu_continuing": 0.9012,
+   "continue": 50,
+   "cpu_continuing": 0.902,
+   "events": {
+    "x served": 6
+   },
    "threads": 234,
    "unlisted": []
   },
   "r02": {
-   "continue": 54,
-   "cpu_continuing": 0.9147,
+   "continue": 55,
+   "cpu_continuing": 0.9155,
+   "events": {
+    "x served": 7
+   },
    "threads": 243,
    "unlisted": []
   },
   "r03": {
-   "continue": 49,
-   "cpu_continuing": 0.9038,
+   "continue": 50,
+   "cpu_continuing": 0.9046,
+   "events": {
+    "x served": 5
+   },
    "threads": 232,
    "unlisted": []
   },
   "r04": {
-   "continue": 59,
-   "cpu_continuing": 0.9147,
+   "continue": 60,
+   "cpu_continuing": 0.9154,
+   "events": {
+    "x served": 6
+   },
    "threads": 248,
    "unlisted": []
   },
   "r05": {
-   "continue": 56,
-   "cpu_continuing": 0.9137,
+   "continue": 57,
+   "cpu_continuing": 0.9145,
+   "events": {
+    "x served": 3
+   },
    "threads": 248,
    "unlisted": []
   }
  },
  "pairs": {
-  "edges": 3638,
-  "total": 5142,
-  "wakes": 3872513,
-  "wakes_in_edges": 3796574
+  "edges": 3639,
+  "total": 5144,
+  "wakes": 3872529,
+  "wakes_in_edges": 3796582
  },
  "path": [
   [
@@ -62,6 +86,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 2,
+     "x served": 6405
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -89,7 +119,7 @@
    "run_id": "36281716850",
    "threads": {
     "driven": 75,
-    "op": 332
+    "op": 333
    },
    "unlisted": {
     "driven": [],
@@ -106,6 +136,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 3,
+     "x served": 6638
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -133,7 +169,7 @@
    "run_id": "36281557239",
    "threads": {
     "driven": 75,
-    "op": 357
+    "op": 358
    },
    "unlisted": {
     "driven": [],
@@ -150,6 +186,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 5,
+     "x served": 6522
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -176,7 +218,7 @@
    "run_id": "36281381848",
    "threads": {
     "driven": 77,
-    "op": 343
+    "op": 344
    },
    "unlisted": {
     "driven": [],
@@ -193,6 +235,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 2,
+     "x served": 6449
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -219,7 +267,7 @@
    "run_id": "36281557239",
    "threads": {
     "driven": 69,
-    "op": 328
+    "op": 329
    },
    "unlisted": {
     "driven": [],
@@ -236,6 +284,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 2,
+     "x served": 6610
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1,
@@ -263,7 +317,7 @@
    "run_id": "36281614342",
    "threads": {
     "driven": 73,
-    "op": 363
+    "op": 364
    },
    "unlisted": {
     "driven": [],
@@ -280,6 +334,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 2,
+     "x served": 6559
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -307,7 +367,7 @@
    "run_id": "36281381848",
    "threads": {
     "driven": 73,
-    "op": 324
+    "op": 325
    },
    "unlisted": {
     "driven": [],
@@ -324,6 +384,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 2,
+     "x served": 6585
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -351,7 +417,7 @@
    "run_id": "36281557239",
    "threads": {
     "driven": 77,
-    "op": 317
+    "op": 318
    },
    "unlisted": {
     "driven": [],
@@ -368,6 +434,12 @@
     "thunderbird-bin",
     0
    ],
+   "events": {
+    "op": {
+     "x off path": 4,
+     "x served": 6595
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -395,7 +467,7 @@
    "run_id": "36281614342",
    "threads": {
     "driven": 75,
-    "op": 368
+    "op": 369
    },
    "unlisted": {
     "driven": [],
@@ -403,6 +475,9 @@
    }
   },
   "r09": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -424,6 +499,9 @@
    }
   },
   "r10": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -445,6 +523,9 @@
    }
   },
   "r11": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -466,6 +547,9 @@
    }
   },
   "r12": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -487,6 +571,9 @@
    }
   },
   "r13": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -508,6 +595,9 @@
    }
   },
   "r14": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -529,6 +619,9 @@
    }
   },
   "r15": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -550,6 +643,9 @@
    }
   },
   "r16": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -571,6 +667,9 @@
    }
   },
   "r17": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -592,6 +691,9 @@
    }
   },
   "r18": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -613,6 +715,9 @@
    }
   },
   "r19": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0,
@@ -635,6 +740,9 @@
    }
   },
   "r20": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -656,6 +764,9 @@
    }
   },
   "r21": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -677,6 +788,9 @@
    }
   },
   "r22": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -698,6 +812,9 @@
    }
   },
   "r23": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -719,6 +836,9 @@
    }
   },
   "r24": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -740,6 +860,9 @@
    }
   },
   "r25": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -761,6 +884,9 @@
    }
   },
   "r26": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -782,6 +908,9 @@
    }
   },
   "r27": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -803,6 +932,9 @@
    }
   },
   "r28": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -824,6 +956,9 @@
    }
   },
   "r29": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -845,6 +980,9 @@
    }
   },
   "r30": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -866,6 +1004,9 @@
    }
   },
   "r31": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -887,6 +1028,9 @@
    }
   },
   "r32": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0,
@@ -909,6 +1053,9 @@
    }
   },
   "r33": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -930,6 +1077,9 @@
    }
   },
   "r34": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -951,6 +1101,9 @@
    }
   },
   "r35": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -972,6 +1125,9 @@
    }
   },
   "r36": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -993,6 +1149,9 @@
    }
   },
   "r37": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1014,6 +1173,9 @@
    }
   },
   "r38": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1035,6 +1197,9 @@
    }
   },
   "r39": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1056,6 +1221,9 @@
    }
   },
   "r40": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1077,6 +1245,9 @@
    }
   },
   "r41": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1098,6 +1269,9 @@
    }
   },
   "r42": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1119,6 +1293,9 @@
    }
   },
   "r43": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1140,6 +1317,9 @@
    }
   },
   "r44": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1161,6 +1341,9 @@
    }
   },
   "r45": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1182,6 +1365,9 @@
    }
   },
   "r46": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1203,6 +1389,9 @@
    }
   },
   "r47": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1224,6 +1413,9 @@
    }
   },
   "r48": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1245,6 +1437,9 @@
    }
   },
   "r49": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1266,6 +1461,9 @@
    }
   },
   "r50": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1287,6 +1485,9 @@
    }
   },
   "r51": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1308,6 +1509,9 @@
    }
   },
   "r52": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1329,6 +1533,9 @@
    }
   },
   "r53": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1350,6 +1557,9 @@
    }
   },
   "r54": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1371,6 +1581,9 @@
    }
   },
   "r55": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1392,6 +1605,9 @@
    }
   },
   "r56": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1413,6 +1629,9 @@
    }
   },
   "r57": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1434,6 +1653,9 @@
    }
   },
   "r58": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1455,6 +1677,9 @@
    }
   },
   "r59": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1476,6 +1701,9 @@
    }
   },
   "r60": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0,
@@ -1498,6 +1726,9 @@
    }
   },
   "r61": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1519,6 +1750,9 @@
    }
   },
   "r62": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1540,6 +1774,9 @@
    }
   },
   "r63": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1561,6 +1798,9 @@
    }
   },
   "r64": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1582,6 +1822,9 @@
    }
   },
   "r65": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1603,6 +1846,9 @@
    }
   },
   "r66": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1624,6 +1870,9 @@
    }
   },
   "r67": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1645,6 +1894,9 @@
    }
   },
   "r68": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0,
@@ -1667,6 +1919,9 @@
    }
   },
   "r69": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1688,6 +1943,9 @@
    }
   },
   "r70": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1709,6 +1967,9 @@
    }
   },
   "r71": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1730,6 +1991,9 @@
    }
   },
   "r72": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1751,6 +2015,9 @@
    }
   },
   "r73": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1772,6 +2039,9 @@
    }
   },
   "r74": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1793,6 +2063,9 @@
    }
   },
   "r75": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1814,6 +2087,9 @@
    }
   },
   "r76": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1835,6 +2111,9 @@
    }
   },
   "r77": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1856,6 +2135,9 @@
    }
   },
   "r78": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1877,6 +2159,9 @@
    }
   },
   "r79": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1898,6 +2183,9 @@
    }
   },
   "r80": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1919,6 +2207,9 @@
    }
   },
   "r81": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0,
@@ -1941,6 +2232,9 @@
    }
   },
   "r82": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1962,6 +2256,9 @@
    }
   },
   "r83": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -1983,6 +2280,9 @@
    }
   },
   "r84": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0
@@ -2004,6 +2304,9 @@
    }
   },
   "r85": {
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "idle": {
      "several wakeups for one block": 0

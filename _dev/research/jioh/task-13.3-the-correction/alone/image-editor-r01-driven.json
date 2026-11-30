@@ -1,0 +1,127 @@
+{
+ "entry": "image-editor",
+ "repeat": 1,
+ "phase": "driven",
+ "record_from_us": 0,
+ "span_us": 605002062,
+ "file": {
+  "tasks": 1,
+  "processes": 4,
+  "wake_events": 5252,
+  "wakes_sent": 0,
+  "bytes": 457064,
+  "keystrokes_marked": 0,
+  "events_marked": 970,
+  "timers_marked": 467
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.03,
+  "trace_lines": 15759,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 1737252,
+  "cpu_us_trace": 1737252,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 17,
+   "p90": 27,
+   "p99": 54,
+   "n": 5252,
+   "max": 494
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 0,
+   "n": 5252,
+   "max": 0
+  },
+  "busiest_threads": {
+   "app.t001 gimp/0/gimp": {
+    "cpu_us": 1737252,
+    "runs": 5252,
+    "record_wait_us": {
+     "p50": 17,
+     "p90": 27,
+     "p99": 54,
+     "n": 5252,
+     "max": 494
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 5252,
+     "max": 0
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 25,
+   "p90": 40,
+   "p99": 61,
+   "n": 1437,
+   "max": 494
+  },
+  "app_latency_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 0,
+   "n": 1437,
+   "max": 0
+  },
+  "app_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 603909771,
+   "sim": 603909754
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 0,
+   "n": 5252,
+   "max": 0
+  },
+  "share_over_1ms": 0.0,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t001 gimp/0/gimp",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 5252,
+     "max": 0
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

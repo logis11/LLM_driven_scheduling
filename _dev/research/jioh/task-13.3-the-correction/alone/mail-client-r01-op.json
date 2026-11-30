@@ -5,23 +5,25 @@
  "record_from_us": 0,
  "span_us": 605001965,
  "file": {
-  "tasks": 332,
-  "processes": 4,
-  "wake_events": 456321,
+  "tasks": 333,
+  "processes": 5,
+  "wake_events": 456322,
   "wakes_sent": 0,
-  "bytes": 28660577,
-  "keystrokes_marked": 0
+  "bytes": 31294644,
+  "keystrokes_marked": 0,
+  "events_marked": 6405,
+  "timers_marked": 24219
  },
  "sim": {
   "exit": 0,
-  "wall_s": 1.25,
-  "trace_lines": 1417542,
+  "wall_s": 1.27,
+  "trace_lines": 1417547,
   "guards": [],
   "guard_count": 0
  },
  "replay": {
-  "cpu_us_file": 120177241,
-  "cpu_us_trace": 120177241,
+  "cpu_us_file": 120185239,
+  "cpu_us_trace": 120185239,
   "threads_cpu_differ": {},
   "threads_cpu_differ_n": 0,
   "threads_with_runs_unended": {},
@@ -32,14 +34,14 @@
    "p50": 7,
    "p90": 178,
    "p99": 1854,
-   "n": 456321,
+   "n": 456322,
    "max": 8736
   },
   "wait_us_sim": {
    "p50": 0,
    "p90": 160,
    "p99": 2552,
-   "n": 456321,
+   "n": 456322,
    "max": 19251
   },
   "busiest_threads": {
@@ -203,6 +205,21 @@
    "max": null
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 16,
+   "p90": 52,
+   "p99": 1625,
+   "n": 30624,
+   "max": 5911
+  },
+  "app_latency_us_sim": {
+   "p50": 9,
+   "p90": 179,
+   "p99": 1584,
+   "n": 30624,
+   "max": 16594
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 604600750,
    "sim": 604600723
@@ -213,7 +230,7 @@
    "p50": 0,
    "p90": 493,
    "p99": 6170,
-   "n": 456321,
+   "n": 456322,
    "max": 19172
   },
   "share_over_1ms": 0.0688,

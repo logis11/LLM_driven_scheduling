@@ -9,12 +9,14 @@
   "processes": 67,
   "wake_events": 13109,
   "wakes_sent": 0,
-  "bytes": 858486,
-  "keystrokes_marked": 0
+  "bytes": 941390,
+  "keystrokes_marked": 0,
+  "events_marked": 6,
+  "timers_marked": 958
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.04,
+  "wall_s": 0.05,
   "trace_lines": 40316,
   "guards": [],
   "guard_count": 0
@@ -203,6 +205,21 @@
    "max": null
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 6,
+   "p90": 21,
+   "p99": 1235,
+   "n": 964,
+   "max": 2568
+  },
+  "app_latency_us_sim": {
+   "p50": 13,
+   "p90": 144,
+   "p99": 2326,
+   "n": 964,
+   "max": 5294
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 408515372,
    "sim": 408515343

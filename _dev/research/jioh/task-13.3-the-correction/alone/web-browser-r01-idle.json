@@ -9,8 +9,10 @@
   "processes": 10,
   "wake_events": 26752,
   "wakes_sent": 0,
-  "bytes": 1697860,
-  "keystrokes_marked": 0
+  "bytes": 2068176,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 4306
  },
  "sim": {
   "exit": 0,
@@ -43,7 +45,7 @@
    "max": 7806
   },
   "busiest_threads": {
-   "app.t011 gpu-process/0/VizCompositorTh": {
+   "app.t012 gpu-process/0/VizCompositorTh": {
     "cpu_us": 589067,
     "runs": 7485,
     "record_wait_us": {
@@ -61,7 +63,7 @@
      "max": 311
     }
    },
-   "app.t217 renderer/1/Compositor": {
+   "app.t218 renderer/1/Compositor": {
     "cpu_us": 580359,
     "runs": 7727,
     "record_wait_us": {
@@ -79,7 +81,7 @@
      "max": 5559
     }
    },
-   "app.t230 renderer/1/chrome": {
+   "app.t231 renderer/1/chrome": {
     "cpu_us": 315583,
     "runs": 4310,
     "record_wait_us": {
@@ -97,7 +99,7 @@
      "max": 5250
     }
    },
-   "app.t000 gpu-process/0/Chrome_ChildIOT": {
+   "app.t001 gpu-process/0/Chrome_ChildIOT": {
     "cpu_us": 155515,
     "runs": 4621,
     "record_wait_us": {
@@ -115,7 +117,7 @@
      "max": 318
     }
    },
-   "app.t192 main:page.html/0/chrome": {
+   "app.t193 main:page.html/0/chrome": {
     "cpu_us": 77731,
     "runs": 476,
     "record_wait_us": {
@@ -133,7 +135,7 @@
      "max": 442
     }
    },
-   "app.t246 renderer/2/chrome": {
+   "app.t247 renderer/2/chrome": {
     "cpu_us": 71028,
     "runs": 602,
     "record_wait_us": {
@@ -151,7 +153,7 @@
      "max": 1135
     }
    },
-   "app.t167 main:page.html/0/MemoryInfra": {
+   "app.t168 main:page.html/0/MemoryInfra": {
     "cpu_us": 32181,
     "runs": 53,
     "record_wait_us": {
@@ -169,7 +171,7 @@
      "max": 54
     }
    },
-   "app.t012 gpu-process/0/chrome": {
+   "app.t013 gpu-process/0/chrome": {
     "cpu_us": 24625,
     "runs": 160,
     "record_wait_us": {
@@ -203,6 +205,21 @@
    "max": null
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 25,
+   "p90": 180,
+   "p99": 214,
+   "n": 4306,
+   "max": 461
+  },
+  "app_latency_us_sim": {
+   "p50": 29,
+   "p90": 163,
+   "p99": 189,
+   "n": 4306,
+   "max": 5250
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 599996372,
    "sim": 599996345
@@ -219,7 +236,7 @@
   "share_over_1ms": 0.0002,
   "share_over_10ms": 0.0,
   "by_100s_window_on_the_keystroke_path": {
-   "app.t200 renderer/0/Compositor": [
+   "app.t201 renderer/0/Compositor": [
     {
      "p50": 0,
      "n": 1,
@@ -241,7 +258,7 @@
      "max": 0
     }
    ],
-   "app.t217 renderer/1/Compositor": [
+   "app.t218 renderer/1/Compositor": [
     {
      "p50": 0,
      "n": 1318,
@@ -273,7 +290,7 @@
      "max": 23
     }
    ],
-   "app.t232 renderer/2/Compositor": [
+   "app.t233 renderer/2/Compositor": [
     {
      "p50": 0,
      "n": 1,
@@ -303,7 +320,7 @@
   },
   "threads_by_median_lag": [
    [
-    "app.t219 renderer/1/MemoryInfra",
+    "app.t220 renderer/1/MemoryInfra",
     {
      "p50": 5518,
      "p90": 5524,
@@ -313,7 +330,7 @@
     }
    ],
    [
-    "app.t000 gpu-process/0/Chrome_ChildIOT",
+    "app.t001 gpu-process/0/Chrome_ChildIOT",
     {
      "p50": 0,
      "p90": 0,
@@ -323,7 +340,7 @@
     }
    ],
    [
-    "app.t002 gpu-process/0/HangWatcher",
+    "app.t003 gpu-process/0/HangWatcher",
     {
      "p50": 0,
      "p90": 0,
@@ -333,7 +350,7 @@
     }
    ],
    [
-    "app.t004 gpu-process/0/PerfettoTrace",
+    "app.t005 gpu-process/0/PerfettoTrace",
     {
      "p50": 0,
      "p90": 0,
@@ -343,7 +360,7 @@
     }
    ],
    [
-    "app.t009 gpu-process/0/ThreadPoolServi",
+    "app.t010 gpu-process/0/ThreadPoolServi",
     {
      "p50": 0,
      "p90": 0,
@@ -353,7 +370,7 @@
     }
    ],
    [
-    "app.t011 gpu-process/0/VizCompositorTh",
+    "app.t012 gpu-process/0/VizCompositorTh",
     {
      "p50": 0,
      "p90": 0,
@@ -363,7 +380,7 @@
     }
    ],
    [
-    "app.t012 gpu-process/0/chrome",
+    "app.t013 gpu-process/0/chrome",
     {
      "p50": 0,
      "p90": 0,
@@ -373,7 +390,7 @@
     }
    ],
    [
-    "app.t162 main:page.html/0/CacheThread_Blo",
+    "app.t163 main:page.html/0/CacheThread_Blo",
     {
      "p50": 0,
      "p90": 0,

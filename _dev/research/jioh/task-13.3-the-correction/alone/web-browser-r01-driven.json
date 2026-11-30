@@ -9,8 +9,10 @@
   "processes": 10,
   "wake_events": 33823,
   "wakes_sent": 304,
-  "bytes": 2207178,
-  "keystrokes_marked": 152
+  "bytes": 2578526,
+  "keystrokes_marked": 152,
+  "events_marked": 0,
+  "timers_marked": 4318
  },
  "sim": {
   "exit": 0,
@@ -43,7 +45,7 @@
    "max": 3664
   },
   "busiest_threads": {
-   "app.t217 renderer/1/Compositor": {
+   "app.t218 renderer/1/Compositor": {
     "cpu_us": 628639,
     "runs": 9361,
     "record_wait_us": {
@@ -61,7 +63,7 @@
      "max": 3150
     }
    },
-   "app.t011 gpu-process/0/VizCompositorTh": {
+   "app.t012 gpu-process/0/VizCompositorTh": {
     "cpu_us": 587920,
     "runs": 7668,
     "record_wait_us": {
@@ -79,7 +81,7 @@
      "max": 2769
     }
    },
-   "app.t230 renderer/1/chrome": {
+   "app.t231 renderer/1/chrome": {
     "cpu_us": 536590,
     "runs": 4992,
     "record_wait_us": {
@@ -97,7 +99,7 @@
      "max": 1225
     }
    },
-   "app.t192 main:page.html/0/chrome": {
+   "app.t193 main:page.html/0/chrome": {
     "cpu_us": 223783,
     "runs": 1809,
     "record_wait_us": {
@@ -115,7 +117,7 @@
      "max": 3155
     }
    },
-   "app.t000 gpu-process/0/Chrome_ChildIOT": {
+   "app.t001 gpu-process/0/Chrome_ChildIOT": {
     "cpu_us": 145809,
     "runs": 5064,
     "record_wait_us": {
@@ -133,7 +135,7 @@
      "max": 2764
     }
    },
-   "app.t222 renderer/1/ThreadPoolForeg": {
+   "app.t223 renderer/1/ThreadPoolForeg": {
     "cpu_us": 41753,
     "runs": 232,
     "record_wait_us": {
@@ -151,7 +153,7 @@
      "max": 2272
     }
    },
-   "app.t163 main:page.html/0/Chrome_IOThread": {
+   "app.t164 main:page.html/0/Chrome_IOThread": {
     "cpu_us": 40436,
     "runs": 1786,
     "record_wait_us": {
@@ -169,7 +171,7 @@
      "max": 3156
     }
    },
-   "app.t246 renderer/2/chrome": {
+   "app.t247 renderer/2/chrome": {
     "cpu_us": 37332,
     "runs": 605,
     "record_wait_us": {
@@ -203,6 +205,21 @@
    "max": 61550
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 23,
+   "p90": 164,
+   "p99": 236,
+   "n": 4318,
+   "max": 1192
+  },
+  "app_latency_us_sim": {
+   "p50": 1,
+   "p90": 153,
+   "p99": 212,
+   "n": 4318,
+   "max": 1225
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 604956015,
    "sim": 604955989
@@ -219,7 +236,7 @@
   "share_over_1ms": 0.0016,
   "share_over_10ms": 0.0,
   "by_100s_window_on_the_keystroke_path": {
-   "app.t192 main:page.html/0/chrome": [
+   "app.t193 main:page.html/0/chrome": [
     {
      "p50": 0,
      "n": 313,
@@ -256,7 +273,7 @@
      "max": 0
     }
    ],
-   "app.t200 renderer/0/Compositor": [
+   "app.t201 renderer/0/Compositor": [
     {
      "p50": 0,
      "n": 1,
@@ -278,7 +295,7 @@
      "max": 0
     }
    ],
-   "app.t217 renderer/1/Compositor": [
+   "app.t218 renderer/1/Compositor": [
     {
      "p50": 0,
      "n": 1476,
@@ -315,7 +332,7 @@
      "max": 16
     }
    ],
-   "app.t232 renderer/2/Compositor": [
+   "app.t233 renderer/2/Compositor": [
     {
      "p50": 0,
      "n": 1,
@@ -337,7 +354,7 @@
      "max": 0
     }
    ],
-   "app.t230 renderer/1/chrome": [
+   "app.t231 renderer/1/chrome": [
     {
      "p50": 0,
      "n": 862,
@@ -377,7 +394,7 @@
   },
   "threads_by_median_lag": [
    [
-    "app.t223 renderer/1/ThreadPoolForeg",
+    "app.t224 renderer/1/ThreadPoolForeg",
     {
      "p50": 1183,
      "p90": 3206,
@@ -387,7 +404,7 @@
     }
    ],
    [
-    "app.t224 renderer/1/ThreadPoolForeg",
+    "app.t225 renderer/1/ThreadPoolForeg",
     {
      "p50": 627,
      "p90": 3208,
@@ -397,7 +414,7 @@
     }
    ],
    [
-    "app.t000 gpu-process/0/Chrome_ChildIOT",
+    "app.t001 gpu-process/0/Chrome_ChildIOT",
     {
      "p50": 0,
      "p90": 0,
@@ -407,7 +424,7 @@
     }
    ],
    [
-    "app.t002 gpu-process/0/HangWatcher",
+    "app.t003 gpu-process/0/HangWatcher",
     {
      "p50": 0,
      "p90": 0,
@@ -417,7 +434,7 @@
     }
    ],
    [
-    "app.t004 gpu-process/0/PerfettoTrace",
+    "app.t005 gpu-process/0/PerfettoTrace",
     {
      "p50": 0,
      "p90": 0,
@@ -427,7 +444,7 @@
     }
    ],
    [
-    "app.t009 gpu-process/0/ThreadPoolServi",
+    "app.t010 gpu-process/0/ThreadPoolServi",
     {
      "p50": 0,
      "p90": 0,
@@ -437,7 +454,7 @@
     }
    ],
    [
-    "app.t011 gpu-process/0/VizCompositorTh",
+    "app.t012 gpu-process/0/VizCompositorTh",
     {
      "p50": 0,
      "p90": 0,
@@ -447,7 +464,7 @@
     }
    ],
    [
-    "app.t012 gpu-process/0/chrome",
+    "app.t013 gpu-process/0/chrome",
     {
      "p50": 0,
      "p90": 0,

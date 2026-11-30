@@ -1,0 +1,323 @@
+{
+ "entry": "video-editor",
+ "repeat": 1,
+ "phase": "driven",
+ "record_from_us": 0,
+ "span_us": 605001969,
+ "file": {
+  "tasks": 15,
+  "processes": 1,
+  "wake_events": 144122,
+  "wakes_sent": 1506,
+  "bytes": 13121110,
+  "keystrokes_marked": 0,
+  "events_marked": 1506,
+  "timers_marked": 42204
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.45,
+  "trace_lines": 434075,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 217691567,
+  "cpu_us_trace": 217691567,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 14,
+   "p90": 23,
+   "p99": 2999,
+   "n": 144899,
+   "max": 6150
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 2979,
+   "n": 145628,
+   "max": 8961
+  },
+  "busiest_threads": {
+   "app.t038 kdenlive/0/kdenlive": {
+    "cpu_us": 209546712,
+    "runs": 92534,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 23,
+     "p99": 2997,
+     "n": 91805,
+     "max": 6150
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 2638,
+     "n": 92534,
+     "max": 6143
+    }
+   },
+   "app.t039 kdenlive/0/kdenlive": {
+    "cpu_us": 7214487,
+    "runs": 4073,
+    "record_wait_us": {
+     "p50": 2060,
+     "p90": 3002,
+     "p99": 3530,
+     "n": 4073,
+     "max": 5002
+    },
+    "sim_wait_us": {
+     "p50": 4,
+     "p90": 2984,
+     "p99": 2993,
+     "n": 4073,
+     "max": 4603
+    }
+   },
+   "app.t018 kdenlive/0/QXcbEventQueue": {
+    "cpu_us": 642047,
+    "runs": 45367,
+    "record_wait_us": {
+     "p50": 18,
+     "p90": 20,
+     "p99": 1125,
+     "n": 45367,
+     "max": 4975
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 694,
+     "n": 45367,
+     "max": 8961
+    }
+   },
+   "app.t000 kdenlive/0/FrameRenderer": {
+    "cpu_us": 213332,
+    "runs": 373,
+    "record_wait_us": {
+     "p50": 9,
+     "p90": 315,
+     "p99": 2983,
+     "n": 373,
+     "max": 3676
+    },
+    "sim_wait_us": {
+     "p50": 3,
+     "p90": 1993,
+     "p99": 6531,
+     "n": 373,
+     "max": 8207
+    }
+   },
+   "app.t040 kdenlive/0/kdenlive": {
+    "cpu_us": 29121,
+    "runs": 1552,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 2364,
+     "p99": 3001,
+     "n": 1552,
+     "max": 4828
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 2116,
+     "p99": 7631,
+     "n": 1552,
+     "max": 8837
+    }
+   },
+   "app.t019 kdenlive/0/Qt bearer threa": {
+    "cpu_us": 20817,
+    "runs": 93,
+    "record_wait_us": {
+     "p50": 15,
+     "p90": 1013,
+     "p99": 2728,
+     "n": 93,
+     "max": 2728
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 16,
+     "p99": 33,
+     "n": 93,
+     "max": 33
+    }
+   },
+   "app.t041 kdenlive/0/kdenlive": {
+    "cpu_us": 8031,
+    "runs": 605,
+    "record_wait_us": {
+     "p50": 22,
+     "p90": 1008,
+     "p99": 2886,
+     "n": 605,
+     "max": 3158
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 1994,
+     "n": 605,
+     "max": 4983
+    }
+   },
+   "app.t023 kdenlive/0/Thread (pooled)": {
+    "cpu_us": 7633,
+    "runs": 630,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 8,
+     "p99": 2328,
+     "n": 630,
+     "max": 4324
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 20,
+     "p99": 5247,
+     "n": 630,
+     "max": 6339
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 14,
+   "p90": 25,
+   "p99": 55,
+   "n": 42981,
+   "max": 2636
+  },
+  "app_latency_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 77,
+   "n": 43710,
+   "max": 2989
+  },
+  "app_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 604999337,
+   "sim": 604999311
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 1501,
+   "n": 144899,
+   "max": 8354
+  },
+  "share_over_1ms": 0.0108,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t000 kdenlive/0/FrameRenderer",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 378,
+     "n": 373,
+     "max": 2850
+    }
+   ],
+   [
+    "app.t004 kdenlive/0/PulseMainloop",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 2,
+     "max": 0
+    }
+   ],
+   [
+    "app.t018 kdenlive/0/QXcbEventQueue",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 45367,
+     "max": 8354
+    }
+   ],
+   [
+    "app.t019 kdenlive/0/Qt bearer threa",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 93,
+     "max": 0
+    }
+   ],
+   [
+    "app.t020 kdenlive/0/SDLHotplugALSA",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 2,
+     "max": 0
+    }
+   ],
+   [
+    "app.t023 kdenlive/0/Thread (pooled)",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 5301,
+     "n": 630,
+     "max": 6331
+    }
+   ],
+   [
+    "app.t037 kdenlive/0/kdenliv:disk$0",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 1,
+     "max": 0
+    }
+   ],
+   [
+    "app.t038 kdenlive/0/kdenlive",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 1984,
+     "n": 91805,
+     "max": 5669
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

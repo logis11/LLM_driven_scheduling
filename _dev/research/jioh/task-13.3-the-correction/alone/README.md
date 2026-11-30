@@ -38,3 +38,23 @@ The summaries `office-writer-*`, `web-browser-*` and `mail-client-*` beside this
 | the three launches, repeat 1 | — | 0.58–2.73 ms / 2.1–9.0 ms |
 
 Writer's main thread is alone on an idle lane in the simulator and runs at once; the record carries Linux's own wakeup latency on a CPU the runner's agent shares. Where many threads are runnable together — the launches, Chrome's page loads, Thunderbird's idle phase (repeat 9: 2.24 ms / 8.99 ms) — the waits are the policy's, MLFQ's 10 ms slice against Linux's scheduler, as in VS Code's tail.
+
+## The operation applications and the `app_latency` rows (plan step 3)
+
+The summaries `image-editor-*` and `video-editor-*` beside this file, and every summary above run again on the step's form: each replayed application's outside events but its keystrokes, and its input-serving thread's runs whose chain starts at a timer, are its `app_latency` rows on `app:` channels (changelog D17–D19); an operation's own processes are in its tree (D20). Every one replays its record's CPU to the microsecond, with no guards and every thread's runs complete; the last run ends within 42 µs of the record's but in Kdenlive's preview render, whose record's last run waited 3,002 µs for its CPU and ends 10 µs from it here. The keystroke rows are unchanged: VS Code's p99 47,549 µs and 61,384 µs, Chrome's 756 µs, Thunderbird's 90 µs, Writer's 0 µs.
+
+| | CPU | `app_latency` rows (outside events + timer chains) | p99, record / simulator |
+|---|---|---|---|
+| GIMP, repeat 1 driven | 1,737,252 µs | 1,437 (970 + 467) | 61 µs / 0 µs |
+| GIMP, repeat 1 unsharp masks | 141,520,351 µs | 245 (49 + 196) | 320 µs / 262 µs |
+| Kdenlive, repeat 1 driven | 217,691,567 µs | 43,710 (1,506 + 42,204) | 55 µs / 77 µs |
+| Kdenlive, repeat 1 preview renders | 300,756,805 µs | 389 (277 + 112) | 73 µs / 4,117 µs |
+| Kdenlive, idle (file 21) and launch (repeat 1) | 13,039 µs; 2,159,513 µs | 179 (0 + 179); 190 (12 + 178) | 59 / 0 µs; 418 / 365 µs |
+| VS Code, repeats 1 and 30 driven, repeat 1 idle | as above | 46,945; 38,607; 12,606 (timer chains) | 3,202 / 7,085; 3,294 / 7,365; 2,522 / 146 µs |
+| Chrome, repeat 1 driven, idle, launch, page loads | 23,990,818 µs the page loads | 4,318; 4,306; 81; 43 | 236 / 212; 214 / 189; 268 / 3,533; 2,142 / 21,694 µs |
+| Thunderbird, repeat 1 driven, sends, launch; repeat 9 idle | 120,185,239 µs the sends | 3,719; 30,624; 964; 247 | 528 / 440; 1,625 / 1,584; 1,235 / 2,326; 57 / 2,949 µs |
+| Writer, repeat 1 driven, idle, launch | as above | 10,782; 212; 128 | 33 / 0; 42 / 0; 44 / 0 µs |
+
+The record's row is the served run's `t_in` less the outside event's own wake, or for a timer's chain less the input-serving thread's own wake (D19); the simulator's is the row the harness reads from the trace. Where the input-serving thread is alone on an idle lane — GIMP's and Writer's main threads, Kdenlive's idle phase — the simulator serves it at once. Where it shares the lane with heavy work, the policy sets the tail: Kdenlive's GUI behind `kdenlive_render`'s 220 ms runs (the record's GUI is served inside the render's work in about 78 % of its wakes, 13.2's audit), Chrome's typed-into renderer behind the page load, the launches. The operation phases' CPU includes what D20 admits: Kdenlive's 27 renders, 94.6 % of its phase; one process each in Chrome (94 µs) and Thunderbird (7,998 µs).
+
+The check found one fault, fixed before these runs: a keystroke's served run whose own chain starts at a timer took the timer's `app:` wait in place of the keystroke's `input:` one, and VS Code's keystroke rows paired with the wrong services (p99 10.3 s); the keystroke's wait now stands (`dataset/tools/wlc/threads.py`, `_event_marks`).

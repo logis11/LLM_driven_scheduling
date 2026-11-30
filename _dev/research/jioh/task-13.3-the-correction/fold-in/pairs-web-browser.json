@@ -80,7 +80,7 @@
   "expected": 0.733,
   "observed": 1534,
   "p": 0.0,
-  "ratio": 2092.121,
+  "ratio": 2092.12,
   "wakee": [
    "main:page.html",
    0,
@@ -98,7 +98,7 @@
   "edge": false,
   "expected": 1.628,
   "observed": 1,
-  "p": 0.8036500750787492,
+  "p": 0.8036501387602398,
   "ratio": 0.614,
   "wakee": [
    "main:page.html",
@@ -136,7 +136,7 @@
   "edge": false,
   "expected": 5.502,
   "observed": 1,
-  "p": 0.9959233700329433,
+  "p": 0.9959233700655261,
   "ratio": 0.182,
   "wakee": [
    "main:page.html",
@@ -155,7 +155,7 @@
   "edge": false,
   "expected": 52.964,
   "observed": 16,
-  "p": 0.9999999992386982,
+  "p": 0.999999999238701,
   "ratio": 0.302,
   "wakee": [
    "main:page.html",
@@ -212,7 +212,7 @@
   "edge": false,
   "expected": 1.608,
   "observed": 2,
-  "p": 0.47773151085463544,
+  "p": 0.47773151486994114,
   "ratio": 1.244,
   "wakee": [
    "renderer",
@@ -288,7 +288,7 @@
   "edge": true,
   "expected": 15.893,
   "observed": 39,
-  "p": 7.090918488025918e-07,
+  "p": 7.090933890173275e-07,
   "ratio": 2.454,
   "wakee": [
    "renderer",
@@ -402,7 +402,7 @@
   "edge": false,
   "expected": 1.654,
   "observed": 1,
-  "p": 0.8087517585134509,
+  "p": 0.8087517606021357,
   "ratio": 0.605,
   "wakee": [
    "renderer",
@@ -516,7 +516,7 @@
   "edge": false,
   "expected": 14.089,
   "observed": 4,
-  "p": 0.9995584887113056,
+  "p": 0.9995584889452512,
   "ratio": 0.284,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -554,7 +554,7 @@
   "edge": false,
   "expected": 4.277,
   "observed": 7,
-  "p": 0.1414473658557814,
+  "p": 0.14144739189302533,
   "ratio": 1.637,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -592,7 +592,7 @@
   "edge": false,
   "expected": 4.389,
   "observed": 3,
-  "p": 0.813505990034656,
+  "p": 0.8135060448390345,
   "ratio": 0.684,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -630,7 +630,7 @@
   "edge": false,
   "expected": 4.333,
   "observed": 7,
-  "p": 0.14818072792909018,
+  "p": 0.1481807292469323,
   "ratio": 1.615,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -802,7 +802,7 @@
   "expected": 7.467,
   "observed": 159434,
   "p": 0.0,
-  "ratio": 21351.113,
+  "ratio": 21351.097,
   "wakee": [
    "main:page.html",
    0,
@@ -820,7 +820,7 @@
   "edge": false,
   "expected": 11.82,
   "observed": 9,
-  "p": 0.8328501396982587,
+  "p": 0.8328505226185206,
   "ratio": 0.761,
   "wakee": [
    "main:page.html",
@@ -877,7 +877,7 @@
   "edge": false,
   "expected": 9.984,
   "observed": 5,
-  "p": 0.970447913197336,
+  "p": 0.970448018408191,
   "ratio": 0.501,
   "wakee": [
    "main:page.html",
@@ -896,7 +896,7 @@
   "edge": true,
   "expected": 677.75,
   "observed": 1648,
-  "p": 4.5048234257203864e-217,
+  "p": 4.505306913940532e-217,
   "ratio": 2.432,
   "wakee": [
    "main:page.html",
@@ -972,7 +972,7 @@
   "edge": false,
   "expected": 11.393,
   "observed": 10,
-  "p": 0.7005341636739273,
+  "p": 0.7005341858209886,
   "ratio": 0.878,
   "wakee": [
    "renderer",
@@ -1067,7 +1067,7 @@
   "edge": false,
   "expected": 18.086,
   "observed": 2,
-  "p": 0.9999997331823939,
+  "p": 0.9999997331828772,
   "ratio": 0.111,
   "wakee": [
    "renderer",
@@ -1086,7 +1086,7 @@
   "edge": false,
   "expected": 228.387,
   "observed": 242,
-  "p": 0.19201313112584525,
+  "p": 0.19201354448993008,
   "ratio": 1.06,
   "wakee": [
    "renderer",
@@ -1276,7 +1276,7 @@
   "edge": false,
   "expected": 6.921,
   "observed": 5,
-  "p": 0.8197238793186008,
+  "p": 0.8197239001079004,
   "ratio": 0.722,
   "wakee": [
    "renderer",
@@ -1333,7 +1333,7 @@
   "edge": false,
   "expected": 32.014,
   "observed": 29,
-  "p": 0.7266724980899908,
+  "p": 0.7266726865687887,
   "ratio": 0.906,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -1371,7 +1371,7 @@
   "edge": false,
   "expected": 32.392,
   "observed": 31,
-  "p": 0.6202471545349814,
+  "p": 0.6202476256426432,
   "ratio": 0.957,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -1485,7 +1485,7 @@
   "edge": true,
   "expected": 71.471,
   "observed": 304,
-  "p": 2.106448497701542e-92,
+  "p": 2.106496765032786e-92,
   "ratio": 4.253,
   "wakee": [
    "gpu-process",
@@ -1504,7 +1504,7 @@
   "edge": true,
   "expected": 0.423,
   "observed": 55,
-  "p": 1.4233443189325628e-94,
+  "p": 1.4233915604690212e-94,
   "ratio": 130.086,
   "wakee": [
    "main:page.html",
@@ -1523,7 +1523,7 @@
   "edge": false,
   "expected": 0.781,
   "observed": 2,
-  "p": 0.18435480477130517,
+  "p": 0.184354898352542,
   "ratio": 2.561,
   "wakee": [
    "main:page.html",
@@ -1561,7 +1561,7 @@
   "edge": false,
   "expected": 41.743,
   "observed": 62,
-  "p": 0.001996060631894556,
+  "p": 0.00199606571589325,
   "ratio": 1.485,
   "wakee": [
    "main:page.html",
@@ -1580,7 +1580,7 @@
   "edge": false,
   "expected": 6.525,
   "observed": 20,
-  "p": 1.697478276442176e-05,
+  "p": 1.6974803135773985e-05,
   "ratio": 3.065,
   "wakee": [
    "renderer",
@@ -1618,7 +1618,7 @@
   "edge": false,
   "expected": 13.996,
   "observed": 3,
-  "p": 0.999905707823584,
+  "p": 0.9999057079487819,
   "ratio": 0.214,
   "wakee": [
    "renderer",
@@ -1656,7 +1656,7 @@
   "edge": false,
   "expected": 0.781,
   "observed": 1,
-  "p": 0.5419875360504174,
+  "p": 0.5419875694201601,
   "ratio": 1.281,
   "wakee": [
    "renderer",
@@ -1694,7 +1694,7 @@
   "edge": false,
   "expected": 8.308,
   "observed": 2,
-  "p": 0.9977050452947811,
+  "p": 0.9977050465532301,
   "ratio": 0.241,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -1751,7 +1751,7 @@
   "edge": false,
   "expected": 2.328,
   "observed": 2,
-  "p": 0.6755770288733873,
+  "p": 0.6755771398193904,
   "ratio": 0.859,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -1789,7 +1789,7 @@
   "edge": false,
   "expected": 2.034,
   "observed": 3,
-  "p": 0.3324828976163041,
+  "p": 0.33248291732966057,
   "ratio": 1.475,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -1827,7 +1827,7 @@
   "edge": false,
   "expected": 2.049,
   "observed": 2,
-  "p": 0.6071330370454227,
+  "p": 0.6071330423429634,
   "ratio": 0.976,
   "wakee": [
    "gpu-process",
@@ -1846,7 +1846,7 @@
   "edge": false,
   "expected": 302.864,
   "observed": 546,
-  "p": 2.6793490303647504e-36,
+  "p": 2.679397445719914e-36,
   "ratio": 1.803,
   "wakee": [
    "gpu-process",
@@ -1865,7 +1865,7 @@
   "edge": false,
   "expected": 6.749,
   "observed": 6,
-  "p": 0.6661228618147197,
+  "p": 0.6661228643242596,
   "ratio": 0.889,
   "wakee": [
    "gpu-process",
@@ -1903,7 +1903,7 @@
   "edge": false,
   "expected": 1.947,
   "observed": 3,
-  "p": 0.30892977323173204,
+  "p": 0.3089300350759119,
   "ratio": 1.541,
   "wakee": [
    "main:page.html",
@@ -2037,7 +2037,7 @@
   "expected": 0.343,
   "observed": 6283,
   "p": 0.0,
-  "ratio": 18308.41,
+  "ratio": 18308.406,
   "wakee": [
    "main:page.html",
    0,
@@ -2131,7 +2131,7 @@
   "edge": false,
   "expected": 52.98,
   "observed": 35,
-  "p": 0.9964132628183483,
+  "p": 0.9964132687953723,
   "ratio": 0.661,
   "wakee": [
    "renderer",
@@ -2416,7 +2416,7 @@
   "edge": false,
   "expected": 2.095,
   "observed": 4,
-  "p": 0.16045740375156928,
+  "p": 0.16045740753631266,
   "ratio": 1.909,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -2435,7 +2435,7 @@
   "edge": false,
   "expected": 5.139,
   "observed": 4,
-  "p": 0.7538988594152213,
+  "p": 0.7538989503982564,
   "ratio": 0.778,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -2454,7 +2454,7 @@
   "edge": false,
   "expected": 2.02,
   "observed": 5,
-  "p": 0.05444947501777624,
+  "p": 0.054449479565695326,
   "ratio": 2.476,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -2473,7 +2473,7 @@
   "edge": false,
   "expected": 5.141,
   "observed": 7,
-  "p": 0.2587372739325049,
+  "p": 0.25873744711823715,
   "ratio": 1.362,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -2511,7 +2511,7 @@
   "edge": false,
   "expected": 1.999,
   "observed": 4,
-  "p": 0.14275633306895452,
+  "p": 0.14275634198595796,
   "ratio": 2.001,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -2530,7 +2530,7 @@
   "edge": false,
   "expected": 116.685,
   "observed": 141,
-  "p": 0.015762474551489127,
+  "p": 0.015762520738422957,
   "ratio": 1.208,
   "wakee": [
    "gpu-process",
@@ -2549,7 +2549,7 @@
   "edge": false,
   "expected": 0.66,
   "observed": 2,
-  "p": 0.14189462955382884,
+  "p": 0.1418947847273292,
   "ratio": 3.032,
   "wakee": [
    "main:page.html",
@@ -2568,7 +2568,7 @@
   "edge": false,
   "expected": 1.109,
   "observed": 1,
-  "p": 0.6701268007234784,
+  "p": 0.6701269534850853,
   "ratio": 0.902,
   "wakee": [
    "main:page.html",
@@ -2606,7 +2606,7 @@
   "edge": true,
   "expected": 10.081,
   "observed": 114,
-  "p": 4.536620286167405e-77,
+  "p": 4.536669735109113e-77,
   "ratio": 11.308,
   "wakee": [
    "renderer",
@@ -2625,7 +2625,7 @@
   "edge": false,
   "expected": 0.65,
   "observed": 1,
-  "p": 0.47804190886899955,
+  "p": 0.4780419208898807,
   "ratio": 1.538,
   "wakee": [
    "renderer",
@@ -2682,7 +2682,7 @@
   "edge": false,
   "expected": 1.569,
   "observed": 1,
-  "p": 0.7917536069064165,
+  "p": 0.7917536473716047,
   "ratio": 0.637,
   "wakee": [
    "renderer",
@@ -2701,7 +2701,7 @@
   "edge": true,
   "expected": 22.211,
   "observed": 76,
-  "p": 3.6730346882550753e-19,
+  "p": 3.6730529880957174e-19,
   "ratio": 3.422,
   "wakee": [
    "renderer",
@@ -2777,7 +2777,7 @@
   "edge": false,
   "expected": 17.338,
   "observed": 4,
-  "p": 0.9999693719946301,
+  "p": 0.9999693720190553,
   "ratio": 0.231,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -2796,7 +2796,7 @@
   "edge": false,
   "expected": 1.898,
   "observed": 2,
-  "p": 0.5656552789332852,
+  "p": 0.5656553771980877,
   "ratio": 1.054,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -2834,7 +2834,7 @@
   "edge": false,
   "expected": 1.936,
   "observed": 1,
-  "p": 0.8557324838960718,
+  "p": 0.8557325754085868,
   "ratio": 0.517,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -2891,7 +2891,7 @@
   "edge": true,
   "expected": 1.762,
   "observed": 20,
-  "p": 6.417636477770637e-15,
+  "p": 6.4176394926895e-15,
   "ratio": 11.35,
   "wakee": [
    "gpu-process",
@@ -2948,7 +2948,7 @@
   "edge": true,
   "expected": 0.706,
   "observed": 13,
-  "p": 9.102777941946213e-13,
+  "p": 9.102815411380479e-13,
   "ratio": 18.403,
   "wakee": [
    "main:page.html",
@@ -2967,7 +2967,7 @@
   "edge": true,
   "expected": 2.461,
   "observed": 56,
-  "p": 1.0105855941855265e-54,
+  "p": 1.0105856886885887e-54,
   "ratio": 22.751,
   "wakee": [
    "main:page.html",
@@ -3043,7 +3043,7 @@
   "edge": false,
   "expected": 2.374,
   "observed": 5,
-  "p": 0.09264391727245062,
+  "p": 0.0926439419056723,
   "ratio": 2.106,
   "wakee": [
    "renderer",
@@ -3214,7 +3214,7 @@
   "edge": true,
   "expected": 2.329,
   "observed": 39,
-  "p": 1.0630094727720791e-33,
+  "p": 1.0630102299228701e-33,
   "ratio": 16.743,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -3233,7 +3233,7 @@
   "edge": false,
   "expected": 1.733,
   "observed": 2,
-  "p": 0.5169558103783447,
+  "p": 0.5169558242131209,
   "ratio": 1.154,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -3290,7 +3290,7 @@
   "edge": false,
   "expected": 1.763,
   "observed": 3,
-  "p": 0.2594976279716884,
+  "p": 0.2594976286992366,
   "ratio": 1.702,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -3347,7 +3347,7 @@
   "edge": false,
   "expected": 1.144,
   "observed": 1,
-  "p": 0.6815425285885182,
+  "p": 0.6815425306395573,
   "ratio": 0.874,
   "wakee": [
    "gpu-process",
@@ -3366,7 +3366,7 @@
   "edge": false,
   "expected": 106.309,
   "observed": 194,
-  "p": 1.587840829499463e-14,
+  "p": 1.587849918244103e-14,
   "ratio": 1.825,
   "wakee": [
    "gpu-process",
@@ -3405,7 +3405,7 @@
   "expected": 0.921,
   "observed": 3258,
   "p": 0.0,
-  "ratio": 3536.036,
+  "ratio": 3536.034,
   "wakee": [
    "main:page.html",
    0,
@@ -3537,7 +3537,7 @@
   "edge": true,
   "expected": 9.323,
   "observed": 80,
-  "p": 5.165648233151766e-46,
+  "p": 5.165672152489651e-46,
   "ratio": 8.581,
   "wakee": [
    "renderer",
@@ -3556,7 +3556,7 @@
   "edge": false,
   "expected": 8.236,
   "observed": 2,
-  "p": 0.9975536773702033,
+  "p": 0.9975536773981979,
   "ratio": 0.243,
   "wakee": [
    "renderer",
@@ -3575,7 +3575,7 @@
   "edge": false,
   "expected": 5.997,
   "observed": 2,
-  "p": 0.9826065724106098,
+  "p": 0.982606574090569,
   "ratio": 0.333,
   "wakee": [
    "renderer",
@@ -3594,7 +3594,7 @@
   "edge": false,
   "expected": 1.866,
   "observed": 1,
-  "p": 0.8452854572742369,
+  "p": 0.8452854746690911,
   "ratio": 0.536,
   "wakee": [
    "renderer",
@@ -3613,7 +3613,7 @@
   "edge": false,
   "expected": 0.453,
   "observed": 2,
-  "p": 0.07626268317480499,
+  "p": 0.07626268367245839,
   "ratio": 4.416,
   "wakee": [
    "renderer",
@@ -3632,7 +3632,7 @@
   "edge": false,
   "expected": 29.723,
   "observed": 6,
-  "p": 0.9999999715319309,
+  "p": 0.9999999715319706,
   "ratio": 0.202,
   "wakee": [
    "renderer",
@@ -3765,7 +3765,7 @@
   "edge": false,
   "expected": 48.033,
   "observed": 37,
-  "p": 0.9566560915353649,
+  "p": 0.9566560988017343,
   "ratio": 0.77,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -3784,7 +3784,7 @@
   "edge": false,
   "expected": 1.188,
   "observed": 2,
-  "p": 0.33294521741721095,
+  "p": 0.33294521974969,
   "ratio": 1.684,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -3803,7 +3803,7 @@
   "edge": false,
   "expected": 2.169,
   "observed": 1,
-  "p": 0.88565414748029,
+  "p": 0.8856541767514167,
   "ratio": 0.461,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -3822,7 +3822,7 @@
   "edge": false,
   "expected": 1.004,
   "observed": 1,
-  "p": 0.6336711915833506,
+  "p": 0.6336712091128442,
   "ratio": 0.996,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -3841,7 +3841,7 @@
   "edge": false,
   "expected": 2.181,
   "observed": 3,
-  "p": 0.37210098744430237,
+  "p": 0.3721010788860025,
   "ratio": 1.376,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -3860,7 +3860,7 @@
   "edge": false,
   "expected": 14.414,
   "observed": 33,
-  "p": 1.8822047816494698e-05,
+  "p": 1.8822071474035803e-05,
   "ratio": 2.289,
   "wakee": [
    "gpu-process",
@@ -3880,7 +3880,7 @@
   "expected": 0.174,
   "observed": 557,
   "p": 0.0,
-  "ratio": 3198.022,
+  "ratio": 3198.021,
   "wakee": [
    "main:page.html",
    0,
@@ -3898,7 +3898,7 @@
   "edge": false,
   "expected": 2.048,
   "observed": 10,
-  "p": 5.644331714891646e-05,
+  "p": 5.644332726359392e-05,
   "ratio": 4.883,
   "wakee": [
    "main:page.html",
@@ -3936,7 +3936,7 @@
   "edge": true,
   "expected": 0.142,
   "observed": 58,
-  "p": 2.530393185727843e-128,
+  "p": 2.530454534151621e-128,
   "ratio": 408.414,
   "wakee": [
    "main:page.html",
@@ -3955,7 +3955,7 @@
   "edge": false,
   "expected": 0.086,
   "observed": 1,
-  "p": 0.08244746245357008,
+  "p": 0.0824474738682786,
   "ratio": 11.622,
   "wakee": [
    "main:page.html",
@@ -4012,7 +4012,7 @@
   "edge": false,
   "expected": 1.402,
   "observed": 7,
-  "p": 0.0006268535841244919,
+  "p": 0.000626853825256102,
   "ratio": 4.994,
   "wakee": [
    "renderer",
@@ -4088,7 +4088,7 @@
   "edge": false,
   "expected": 7.038,
   "observed": 5,
-  "p": 0.8304188049680507,
+  "p": 0.830418812275293,
   "ratio": 0.71,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -4107,7 +4107,7 @@
   "edge": false,
   "expected": 0.203,
   "observed": 1,
-  "p": 0.18331406475868,
+  "p": 0.1833140818434541,
   "ratio": 4.938,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -4126,7 +4126,7 @@
   "edge": false,
   "expected": 0.231,
   "observed": 1,
-  "p": 0.2065329739448034,
+  "p": 0.2065330266827192,
   "ratio": 4.323,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -4354,7 +4354,7 @@
   "edge": false,
   "expected": 0.926,
   "observed": 4,
-  "p": 0.014759356078760656,
+  "p": 0.014759358800872119,
   "ratio": 4.322,
   "wakee": [
    "gpu-process",
@@ -4374,7 +4374,7 @@
   "expected": 0.529,
   "observed": 8654,
   "p": 0.0,
-  "ratio": 16346.54,
+  "ratio": 16346.538,
   "wakee": [
    "main:page.html",
    0,
@@ -4393,7 +4393,7 @@
   "expected": 0.008,
   "observed": 190,
   "p": 0.0,
-  "ratio": 22631.474,
+  "ratio": 22631.46,
   "wakee": [
    "main:page.html",
    0,
@@ -4411,7 +4411,7 @@
   "edge": false,
   "expected": 0.225,
   "observed": 1,
-  "p": 0.2014152103691629,
+  "p": 0.20141524716222572,
   "ratio": 4.446,
   "wakee": [
    "renderer",
@@ -4449,7 +4449,7 @@
   "edge": false,
   "expected": 4.503,
   "observed": 17,
-  "p": 5.310273046477405e-06,
+  "p": 5.310281247135704e-06,
   "ratio": 3.776,
   "wakee": [
    "gpu-process",
@@ -4468,7 +4468,7 @@
   "edge": false,
   "expected": 0.033,
   "observed": 3,
-  "p": 5.763321765221933e-06,
+  "p": 5.763335798800911e-06,
   "ratio": 91.331,
   "wakee": [
    "main:page.html",
@@ -4487,7 +4487,7 @@
   "edge": false,
   "expected": 3.883,
   "observed": 1,
-  "p": 0.9794166181735632,
+  "p": 0.9794166266201707,
   "ratio": 0.258,
   "wakee": [
    "main:page.html",
@@ -4525,7 +4525,7 @@
   "edge": false,
   "expected": 0.524,
   "observed": 2,
-  "p": 0.09760415976237918,
+  "p": 0.09760417931436027,
   "ratio": 3.816,
   "wakee": [
    "renderer",
@@ -4810,7 +4810,7 @@
   "edge": false,
   "expected": 13.398,
   "observed": 24,
-  "p": 0.005663676397647959,
+  "p": 0.0056636769468543695,
   "ratio": 1.791,
   "wakee": [
    "gpu-process",
@@ -4829,7 +4829,7 @@
   "edge": false,
   "expected": 1.115,
   "observed": 2,
-  "p": 0.30653503441516683,
+  "p": 0.30653505019188915,
   "ratio": 1.793,
   "wakee": [
    "gpu-process",
@@ -4848,7 +4848,7 @@
   "edge": false,
   "expected": 1631.687,
   "observed": 2845,
-  "p": 1.8467138583040184e-162,
+  "p": 1.846915593693973e-162,
   "ratio": 1.744,
   "wakee": [
    "gpu-process",
@@ -4867,7 +4867,7 @@
   "edge": false,
   "expected": 39.832,
   "observed": 49,
-  "p": 0.08799242720093194,
+  "p": 0.08799242813301797,
   "ratio": 1.23,
   "wakee": [
    "gpu-process",
@@ -4906,7 +4906,7 @@
   "expected": 9.593,
   "observed": 290149,
   "p": 0.0,
-  "ratio": 30246.653,
+  "ratio": 30246.632,
   "wakee": [
    "main:page.html",
    0,
@@ -4943,7 +4943,7 @@
   "edge": false,
   "expected": 11.363,
   "observed": 14,
-  "p": 0.2534064261805621,
+  "p": 0.25340708176564397,
   "ratio": 1.232,
   "wakee": [
    "main:page.html",
@@ -5228,7 +5228,7 @@
   "edge": false,
   "expected": 10.777,
   "observed": 13,
-  "p": 0.28717400402118365,
+  "p": 0.28717405861625483,
   "ratio": 1.206,
   "wakee": [
    "renderer",
@@ -5285,7 +5285,7 @@
   "edge": false,
   "expected": 25.2,
   "observed": 10,
-  "p": 0.999805892916012,
+  "p": 0.9998058929653498,
   "ratio": 0.397,
   "wakee": [
    "renderer",
@@ -5304,7 +5304,7 @@
   "edge": false,
   "expected": 7.356,
   "observed": 3,
-  "p": 0.9773733301523954,
+  "p": 0.9773733394344745,
   "ratio": 0.408,
   "wakee": [
    "renderer",
@@ -5342,7 +5342,7 @@
   "edge": false,
   "expected": 21.46,
   "observed": 5,
-  "p": 0.9999948605847949,
+  "p": 0.9999948605959104,
   "ratio": 0.233,
   "wakee": [
    "renderer",
@@ -5361,7 +5361,7 @@
   "edge": false,
   "expected": 300.094,
   "observed": 582,
-  "p": 3.4690773122840125e-47,
+  "p": 3.4691622919015744e-47,
   "ratio": 1.939,
   "wakee": [
    "renderer",
@@ -5494,7 +5494,7 @@
   "edge": false,
   "expected": 12.72,
   "observed": 8,
-  "p": 0.9375686931167793,
+  "p": 0.9375686960565942,
   "ratio": 0.629,
   "wakee": [
    "renderer",
@@ -5551,7 +5551,7 @@
   "edge": false,
   "expected": 23.443,
   "observed": 3,
-  "p": 0.9999999802741675,
+  "p": 0.9999999802741687,
   "ratio": 0.128,
   "wakee": [
    "renderer",
@@ -5608,7 +5608,7 @@
   "edge": false,
   "expected": 8.848,
   "observed": 11,
-  "p": 0.27612772292234955,
+  "p": 0.27612779597667064,
   "ratio": 1.243,
   "wakee": [
    "renderer",
@@ -5703,7 +5703,7 @@
   "edge": false,
   "expected": 13.7,
   "observed": 13,
-  "p": 0.6113918267674247,
+  "p": 0.6113918382376763,
   "ratio": 0.949,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -5722,7 +5722,7 @@
   "edge": false,
   "expected": 6.03,
   "observed": 1,
-  "p": 0.9975941582845093,
+  "p": 0.9975941594194238,
   "ratio": 0.166,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -5741,7 +5741,7 @@
   "edge": false,
   "expected": 31.651,
   "observed": 30,
-  "p": 0.6393409819450904,
+  "p": 0.6393413181528913,
   "ratio": 0.948,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -5779,7 +5779,7 @@
   "edge": false,
   "expected": 13.007,
   "observed": 9,
-  "p": 0.9005592989120448,
+  "p": 0.9005593102068218,
   "ratio": 0.692,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -5836,7 +5836,7 @@
   "edge": false,
   "expected": 31.727,
   "observed": 28,
-  "p": 0.7696425188829943,
+  "p": 0.769642936127884,
   "ratio": 0.883,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -5874,7 +5874,7 @@
   "edge": false,
   "expected": 13.029,
   "observed": 13,
-  "p": 0.5400630932813952,
+  "p": 0.5400631204469677,
   "ratio": 0.998,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -5893,7 +5893,7 @@
   "edge": false,
   "expected": 32.068,
   "observed": 25,
-  "p": 0.9137377533922629,
+  "p": 0.9137377680063743,
   "ratio": 0.78,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -5969,7 +5969,7 @@
   "edge": true,
   "expected": 107.495,
   "observed": 298,
-  "p": 2.1327595641533287e-51,
+  "p": 2.1328033857089613e-51,
   "ratio": 2.772,
   "wakee": [
    "gpu-process",
@@ -5988,7 +5988,7 @@
   "edge": false,
   "expected": 2.65,
   "observed": 1,
-  "p": 0.9293319707917782,
+  "p": 0.9293319720601549,
   "ratio": 0.377,
   "wakee": [
    "gpu-process",
@@ -6008,7 +6008,7 @@
   "expected": 0.725,
   "observed": 120977,
   "p": 0.0,
-  "ratio": 166867.187,
+  "ratio": 166867.069,
   "wakee": [
    "main:page.html",
    0,
@@ -6026,7 +6026,7 @@
   "edge": false,
   "expected": 0.717,
   "observed": 1,
-  "p": 0.5119980999294641,
+  "p": 0.5119983533450412,
   "ratio": 1.394,
   "wakee": [
    "main:page.html",
@@ -6064,7 +6064,7 @@
   "edge": false,
   "expected": 59.0,
   "observed": 17,
-  "p": 0.999999999966623,
+  "p": 0.9999999999666231,
   "ratio": 0.288,
   "wakee": [
    "main:page.html",
@@ -6140,7 +6140,7 @@
   "edge": true,
   "expected": 1.704,
   "observed": 179,
-  "p": 4.6685354454958336e-287,
+  "p": 4.668553165467355e-287,
   "ratio": 105.02,
   "wakee": [
    "renderer",
@@ -6159,7 +6159,7 @@
   "edge": false,
   "expected": 1.295,
   "observed": 1,
-  "p": 0.7261778601682024,
+  "p": 0.7261779038600024,
   "ratio": 0.772,
   "wakee": [
    "renderer",
@@ -6273,7 +6273,7 @@
   "edge": false,
   "expected": 0.783,
   "observed": 1,
-  "p": 0.5429255382487541,
+  "p": 0.5429255429287002,
   "ratio": 1.277,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -6292,7 +6292,7 @@
   "edge": false,
   "expected": 0.766,
   "observed": 2,
-  "p": 0.17896871644765125,
+  "p": 0.17896872517166418,
   "ratio": 2.612,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -6311,7 +6311,7 @@
   "edge": false,
   "expected": 1.967,
   "observed": 3,
-  "p": 0.3143671342524832,
+  "p": 0.3143673056325508,
   "ratio": 1.525,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -6349,7 +6349,7 @@
   "edge": false,
   "expected": 1.992,
   "observed": 1,
-  "p": 0.8635850919372883,
+  "p": 0.8635850923472108,
   "ratio": 0.502,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -6406,7 +6406,7 @@
   "edge": true,
   "expected": 198.143,
   "observed": 519,
-  "p": 5.720901753559662e-80,
+  "p": 5.721123478501052e-80,
   "ratio": 2.619,
   "wakee": [
    "gpu-process",
@@ -6461,10 +6461,10 @@
  },
  {
   "edge": true,
-  "expected": 1.028,
+  "expected": 1.029,
   "observed": 16623,
   "p": 0.0,
-  "ratio": 16162.374,
+  "ratio": 16162.361,
   "wakee": [
    "main:page.html",
    0,
@@ -6482,7 +6482,7 @@
   "edge": false,
   "expected": 1.189,
   "observed": 2,
-  "p": 0.3333688401372594,
+  "p": 0.333369151022899,
   "ratio": 1.682,
   "wakee": [
    "main:page.html",
@@ -6501,7 +6501,7 @@
   "edge": false,
   "expected": 1.288,
   "observed": 1,
-  "p": 0.7240657492478489,
+  "p": 0.7240659861673374,
   "ratio": 0.777,
   "wakee": [
    "main:page.html",
@@ -6520,7 +6520,7 @@
   "edge": false,
   "expected": 105.672,
   "observed": 97,
-  "p": 0.8130351002605418,
+  "p": 0.813035523362236,
   "ratio": 0.918,
   "wakee": [
    "main:page.html",
@@ -6558,7 +6558,7 @@
   "edge": false,
   "expected": 1.149,
   "observed": 1,
-  "p": 0.6830874655918353,
+  "p": 0.6830874702992263,
   "ratio": 0.87,
   "wakee": [
    "renderer",
@@ -6634,7 +6634,7 @@
   "edge": true,
   "expected": 2.674,
   "observed": 108,
-  "p": 7.25254681546786e-130,
+  "p": 7.252549404160274e-130,
   "ratio": 40.389,
   "wakee": [
    "renderer",
@@ -6710,7 +6710,7 @@
   "edge": false,
   "expected": 1.342,
   "observed": 3,
-  "p": 0.15272558117939042,
+  "p": 0.15272558250402063,
   "ratio": 2.235,
   "wakee": [
    "renderer",
@@ -6748,7 +6748,7 @@
   "edge": false,
   "expected": 1.114,
   "observed": 2,
-  "p": 0.3062189751550351,
+  "p": 0.3062189827007309,
   "ratio": 1.795,
   "wakee": [
    "renderer",
@@ -6786,7 +6786,7 @@
   "edge": false,
   "expected": 23.686,
   "observed": 4,
-  "p": 0.9999998698136704,
+  "p": 0.999999869813873,
   "ratio": 0.169,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -6805,7 +6805,7 @@
   "edge": false,
   "expected": 3.231,
   "observed": 3,
-  "p": 0.6265850722783687,
+  "p": 0.626585201609116,
   "ratio": 0.928,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -6843,7 +6843,7 @@
   "edge": false,
   "expected": 3.296,
   "observed": 7,
-  "p": 0.050730430584069765,
+  "p": 0.05073052001888727,
   "ratio": 2.124,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -6881,7 +6881,7 @@
   "edge": false,
   "expected": 3.283,
   "observed": 2,
-  "p": 0.8393168632806909,
+  "p": 0.8393168663717888,
   "ratio": 0.609,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -6900,7 +6900,7 @@
   "edge": false,
   "expected": 0.411,
   "observed": 1,
-  "p": 0.33724548156570805,
+  "p": 0.33724557618122053,
   "ratio": 2.431,
   "wakee": [
    "main:page.html",
@@ -6938,7 +6938,7 @@
   "edge": false,
   "expected": 8.744,
   "observed": 12,
-  "p": 0.17286337645742622,
+  "p": 0.17286337795656184,
   "ratio": 1.372,
   "wakee": [
    "gpu-process",
@@ -6995,7 +6995,7 @@
   "edge": false,
   "expected": 26.743,
   "observed": 24,
-  "p": 0.7282251741606248,
+  "p": 0.7282252398933609,
   "ratio": 0.897,
   "wakee": [
    "gpu-process",
@@ -7033,7 +7033,7 @@
   "edge": false,
   "expected": 8.356,
   "observed": 15,
-  "p": 0.024128908908782495,
+  "p": 0.02412908111493791,
   "ratio": 1.795,
   "wakee": [
    "main:page.html",
@@ -7052,7 +7052,7 @@
   "edge": false,
   "expected": 4.988,
   "observed": 6,
-  "p": 0.381991774461663,
+  "p": 0.38199177462276845,
   "ratio": 1.203,
   "wakee": [
    "main:page.html",
@@ -7090,7 +7090,7 @@
   "edge": false,
   "expected": 14.209,
   "observed": 5,
-  "p": 0.9984532177711651,
+  "p": 0.9984532268306145,
   "ratio": 0.352,
   "wakee": [
    "main:page.html",
@@ -7109,7 +7109,7 @@
   "edge": false,
   "expected": 6.19,
   "observed": 2,
-  "p": 0.9852618004911837,
+  "p": 0.9852618273408127,
   "ratio": 0.323,
   "wakee": [
    "main:page.html",
@@ -7128,7 +7128,7 @@
   "edge": false,
   "expected": 601.459,
   "observed": 1188,
-  "p": 8.233907476576209e-99,
+  "p": 8.234572475272597e-99,
   "ratio": 1.975,
   "wakee": [
    "main:page.html",
@@ -7185,7 +7185,7 @@
   "edge": false,
   "expected": 7.972,
   "observed": 4,
-  "p": 0.9568105898690366,
+  "p": 0.9568105900177923,
   "ratio": 0.502,
   "wakee": [
    "renderer",
@@ -7242,7 +7242,7 @@
   "edge": true,
   "expected": 5.293,
   "observed": 124,
-  "p": 1.8991339918003563e-120,
+  "p": 1.8991342294214935e-120,
   "ratio": 23.428,
   "wakee": [
    "renderer",
@@ -7280,7 +7280,7 @@
   "edge": true,
   "expected": 15.788,
   "observed": 321,
-  "p": 1.0003468584085634e-289,
+  "p": 1.000388732985763e-289,
   "ratio": 20.331,
   "wakee": [
    "renderer",
@@ -7356,7 +7356,7 @@
   "edge": false,
   "expected": 9.005,
   "observed": 6,
-  "p": 0.8846195901765234,
+  "p": 0.8846195904607488,
   "ratio": 0.666,
   "wakee": [
    "renderer",
@@ -7451,7 +7451,7 @@
   "edge": false,
   "expected": 8.41,
   "observed": 11,
-  "p": 0.2268002833042818,
+  "p": 0.22680028400704383,
   "ratio": 1.308,
   "wakee": [
    "renderer",
@@ -7508,7 +7508,7 @@
   "edge": false,
   "expected": 152.752,
   "observed": 305,
-  "p": 1.5228361911943945e-27,
+  "p": 1.522851305247568e-27,
   "ratio": 1.997,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -7527,7 +7527,7 @@
   "edge": false,
   "expected": 9.077,
   "observed": 6,
-  "p": 0.8888812008100344,
+  "p": 0.8888812017743237,
   "ratio": 0.661,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -7546,7 +7546,7 @@
   "edge": false,
   "expected": 6.026,
   "observed": 1,
-  "p": 0.9975845155580403,
+  "p": 0.9975845206733887,
   "ratio": 0.166,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -7565,7 +7565,7 @@
   "edge": false,
   "expected": 23.18,
   "observed": 31,
-  "p": 0.06910749884431158,
+  "p": 0.06910758027141074,
   "ratio": 1.337,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -7584,7 +7584,7 @@
   "edge": false,
   "expected": 9.299,
   "observed": 12,
-  "p": 0.22689854403695678,
+  "p": 0.22689865143223228,
   "ratio": 1.29,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -7603,7 +7603,7 @@
   "edge": false,
   "expected": 23.489,
   "observed": 14,
-  "p": 0.9862252475254051,
+  "p": 0.986225305994642,
   "ratio": 0.596,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -7622,7 +7622,7 @@
   "edge": false,
   "expected": 9.066,
   "observed": 10,
-  "p": 0.4212681671457837,
+  "p": 0.4212683044021044,
   "ratio": 1.103,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -7641,7 +7641,7 @@
   "edge": false,
   "expected": 23.567,
   "observed": 32,
-  "p": 0.056363188353082086,
+  "p": 0.05636318861990857,
   "ratio": 1.358,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -7679,7 +7679,7 @@
   "edge": true,
   "expected": 415.149,
   "observed": 1376,
-  "p": 2.4528020335524844e-301,
+  "p": 2.453062310740588e-301,
   "ratio": 3.314,
   "wakee": [
    "gpu-process",
@@ -7698,7 +7698,7 @@
   "edge": false,
   "expected": 11.521,
   "observed": 11,
-  "p": 0.6006746533497933,
+  "p": 0.6006747292723457,
   "ratio": 0.955,
   "wakee": [
    "gpu-process",
@@ -7736,7 +7736,7 @@
   "edge": true,
   "expected": 2.984,
   "observed": 178,
-  "p": 2.7242358315254715e-242,
+  "p": 2.724965818651825e-242,
   "ratio": 59.648,
   "wakee": [
    "main:page.html",
@@ -7755,7 +7755,7 @@
   "edge": false,
   "expected": 3.74,
   "observed": 2,
-  "p": 0.8874263876346228,
+  "p": 0.8874267981822804,
   "ratio": 0.535,
   "wakee": [
    "main:page.html",
@@ -7791,9 +7791,9 @@
  },
  {
   "edge": false,
-  "expected": 37.299,
+  "expected": 37.3,
   "observed": 5,
-  "p": 0.9999999999943058,
+  "p": 0.9999999999943059,
   "ratio": 0.134,
   "wakee": [
    "main:page.html",
@@ -7812,7 +7812,7 @@
   "edge": false,
   "expected": 6.931,
   "observed": 5,
-  "p": 0.8205768806688785,
+  "p": 0.8205773149687049,
   "ratio": 0.721,
   "wakee": [
    "main:page.html",
@@ -7831,7 +7831,7 @@
   "edge": false,
   "expected": 3.238,
   "observed": 1,
-  "p": 0.960738872769088,
+  "p": 0.9607389100582309,
   "ratio": 0.309,
   "wakee": [
    "main:page.html",
@@ -7850,7 +7850,7 @@
   "edge": true,
   "expected": 264.119,
   "observed": 549,
-  "p": 6.0183204554426985e-53,
+  "p": 6.018543415200135e-53,
   "ratio": 2.079,
   "wakee": [
    "main:page.html",
@@ -7907,7 +7907,7 @@
   "edge": false,
   "expected": 3.656,
   "observed": 6,
-  "p": 0.16363263275989898,
+  "p": 0.16363263365993203,
   "ratio": 1.641,
   "wakee": [
    "renderer",
@@ -7946,7 +7946,7 @@
   "expected": 7.702,
   "observed": 4395,
   "p": 0.0,
-  "ratio": 570.595,
+  "ratio": 570.594,
   "wakee": [
    "renderer",
    0,
@@ -8002,7 +8002,7 @@
   "edge": true,
   "expected": 7.472,
   "observed": 265,
-  "p": 3.5018683979997864e-301,
+  "p": 3.501963017248675e-301,
   "ratio": 35.466,
   "wakee": [
    "renderer",
@@ -8097,7 +8097,7 @@
   "edge": false,
   "expected": 13.298,
   "observed": 2,
-  "p": 0.9999760005744099,
+  "p": 0.9999760005954677,
   "ratio": 0.15,
   "wakee": [
    "renderer",
@@ -8154,7 +8154,7 @@
   "edge": false,
   "expected": 3.89,
   "observed": 5,
-  "p": 0.3496983515755754,
+  "p": 0.3496983528241344,
   "ratio": 1.285,
   "wakee": [
    "renderer",
@@ -8211,7 +8211,7 @@
   "edge": true,
   "expected": 53.018,
   "observed": 143,
-  "p": 1.5110021969275063e-24,
+  "p": 1.5110166790468425e-24,
   "ratio": 2.697,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -8249,7 +8249,7 @@
   "edge": false,
   "expected": 10.869,
   "observed": 9,
-  "p": 0.7562140326263159,
+  "p": 0.7562140510580654,
   "ratio": 0.828,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -8268,7 +8268,7 @@
   "edge": false,
   "expected": 4.329,
   "observed": 5,
-  "p": 0.4350698135851924,
+  "p": 0.43506991235191256,
   "ratio": 1.155,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -8287,7 +8287,7 @@
   "edge": false,
   "expected": 10.787,
   "observed": 8,
-  "p": 0.8424793691244624,
+  "p": 0.8424797100867623,
   "ratio": 0.742,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -8306,7 +8306,7 @@
   "edge": false,
   "expected": 4.26,
   "observed": 2,
-  "p": 0.9257166399284368,
+  "p": 0.9257166707342019,
   "ratio": 0.469,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -8325,7 +8325,7 @@
   "edge": false,
   "expected": 10.947,
   "observed": 10,
-  "p": 0.6537431628623789,
+  "p": 0.6537431635635931,
   "ratio": 0.913,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -8382,7 +8382,7 @@
   "edge": false,
   "expected": 9.704,
   "observed": 11,
-  "p": 0.3799269613130516,
+  "p": 0.3799270049499971,
   "ratio": 1.134,
   "wakee": [
    "gpu-process",
@@ -8420,7 +8420,7 @@
   "edge": true,
   "expected": 2.67,
   "observed": 29,
-  "p": 2.0185996717232826e-20,
+  "p": 2.0187028146871957e-20,
   "ratio": 10.86,
   "wakee": [
    "main:page.html",
@@ -8439,7 +8439,7 @@
   "edge": false,
   "expected": 3.514,
   "observed": 3,
-  "p": 0.6818003996455556,
+  "p": 0.6818013581412524,
   "ratio": 0.854,
   "wakee": [
    "main:page.html",
@@ -8477,7 +8477,7 @@
   "edge": false,
   "expected": 0.123,
   "observed": 1,
-  "p": 0.11603162940812775,
+  "p": 0.11603309219980745,
   "ratio": 8.108,
   "wakee": [
    "main:page.html",
@@ -8496,7 +8496,7 @@
   "edge": false,
   "expected": 33.198,
   "observed": 4,
-  "p": 0.9999999999744477,
+  "p": 0.9999999999744478,
   "ratio": 0.12,
   "wakee": [
    "main:page.html",
@@ -8515,7 +8515,7 @@
   "edge": false,
   "expected": 3.555,
   "observed": 1,
-  "p": 0.9714172131087,
+  "p": 0.9714172448358634,
   "ratio": 0.281,
   "wakee": [
    "main:page.html",
@@ -8534,7 +8534,7 @@
   "edge": false,
   "expected": 6.732,
   "observed": 3,
-  "p": 0.9637794354715583,
+  "p": 0.9637795762883883,
   "ratio": 0.446,
   "wakee": [
    "main:page.html",
@@ -8553,7 +8553,7 @@
   "edge": false,
   "expected": 3.435,
   "observed": 3,
-  "p": 0.6668762576590859,
+  "p": 0.6668764687349052,
   "ratio": 0.873,
   "wakee": [
    "main:page.html",
@@ -8572,7 +8572,7 @@
   "edge": true,
   "expected": 216.988,
   "observed": 578,
-  "p": 1.8817608320066229e-91,
+  "p": 1.8818846428124694e-91,
   "ratio": 2.664,
   "wakee": [
    "main:page.html",
@@ -8629,7 +8629,7 @@
   "edge": false,
   "expected": 3.402,
   "observed": 3,
-  "p": 0.6606250917439764,
+  "p": 0.6606250921995127,
   "ratio": 0.882,
   "wakee": [
    "renderer",
@@ -8743,7 +8743,7 @@
   "edge": true,
   "expected": 6.446,
   "observed": 120,
-  "p": 3.249574419772615e-105,
+  "p": 3.2496335636031944e-105,
   "ratio": 18.617,
   "wakee": [
    "renderer",
@@ -8800,7 +8800,7 @@
   "edge": false,
   "expected": 3.024,
   "observed": 4,
-  "p": 0.358119460490808,
+  "p": 0.35811970864125836,
   "ratio": 1.323,
   "wakee": [
    "renderer",
@@ -8838,7 +8838,7 @@
   "edge": false,
   "expected": 3.599,
   "observed": 5,
-  "p": 0.29339814104323036,
+  "p": 0.2933981414951089,
   "ratio": 1.389,
   "wakee": [
    "renderer",
@@ -8876,7 +8876,7 @@
   "edge": false,
   "expected": 34.073,
   "observed": 51,
-  "p": 0.004013644113792872,
+  "p": 0.004013656686218104,
   "ratio": 1.497,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -8933,7 +8933,7 @@
   "edge": false,
   "expected": 9.765,
   "observed": 7,
-  "p": 0.854336671233889,
+  "p": 0.8543367048400184,
   "ratio": 0.717,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -8952,7 +8952,7 @@
   "edge": false,
   "expected": 3.872,
   "observed": 3,
-  "p": 0.7425784848699584,
+  "p": 0.7425785613417262,
   "ratio": 0.775,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -8971,7 +8971,7 @@
   "edge": false,
   "expected": 9.742,
   "observed": 7,
-  "p": 0.8527041782565314,
+  "p": 0.8527045634875297,
   "ratio": 0.719,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -8990,7 +8990,7 @@
   "edge": false,
   "expected": 3.741,
   "observed": 5,
-  "p": 0.3207199868508256,
+  "p": 0.320720081769732,
   "ratio": 1.337,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -9009,7 +9009,7 @@
   "edge": false,
   "expected": 9.86,
   "observed": 7,
-  "p": 0.8607785636170735,
+  "p": 0.860778563774578,
   "ratio": 0.71,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -9066,7 +9066,7 @@
   "edge": false,
   "expected": 7.119,
   "observed": 13,
-  "p": 0.0302591149257928,
+  "p": 0.030259123461975127,
   "ratio": 1.826,
   "wakee": [
    "main:page.html",
@@ -9085,7 +9085,7 @@
   "edge": true,
   "expected": 0.945,
   "observed": 17,
-  "p": 4.4066129140119644e-16,
+  "p": 4.406615153211165e-16,
   "ratio": 17.99,
   "wakee": [
    "renderer",
@@ -9104,7 +9104,7 @@
   "edge": true,
   "expected": 3.642,
   "observed": 65,
-  "p": 1.0319922141061007e-56,
+  "p": 1.0319922263253589e-56,
   "ratio": 17.847,
   "wakee": [
    "renderer",
@@ -9199,7 +9199,7 @@
   "edge": false,
   "expected": 0.255,
   "observed": 1,
-  "p": 0.2248365877686373,
+  "p": 0.22483659400883382,
   "ratio": 3.926,
   "wakee": [
    "renderer",
@@ -9522,7 +9522,7 @@
   "edge": false,
   "expected": 4.634,
   "observed": 8,
-  "p": 0.09805658382898896,
+  "p": 0.09805666408972664,
   "ratio": 1.726,
   "wakee": [
    "main:page.html",
@@ -9541,7 +9541,7 @@
   "edge": false,
   "expected": 0.525,
   "observed": 3,
-  "p": 0.01633254418231643,
+  "p": 0.01633255171636068,
   "ratio": 5.717,
   "wakee": [
    "renderer",
@@ -9579,7 +9579,7 @@
   "edge": false,
   "expected": 0.06,
   "observed": 2,
-  "p": 0.0017082726063260226,
+  "p": 0.0017082729215869103,
   "ratio": 33.545,
   "wakee": [
    "renderer",
@@ -9598,7 +9598,7 @@
   "edge": false,
   "expected": 0.055,
   "observed": 1,
-  "p": 0.05358414270308832,
+  "p": 0.05358414801533086,
   "ratio": 18.158,
   "wakee": [
    "renderer",
@@ -9617,7 +9617,7 @@
   "edge": false,
   "expected": 47.313,
   "observed": 47,
-  "p": 0.5375290900950928,
+  "p": 0.5375290926225117,
   "ratio": 0.993,
   "wakee": [
    "gpu-process",
@@ -9655,7 +9655,7 @@
   "edge": false,
   "expected": 4.772,
   "observed": 4,
-  "p": 0.701569647340753,
+  "p": 0.7015696500261245,
   "ratio": 0.838,
   "wakee": [
    "gpu-process",
@@ -9672,7 +9672,7 @@
  },
  {
   "edge": true,
-  "expected": 6338.428,
+  "expected": 6338.429,
   "observed": 24286,
   "p": 0.0,
   "ratio": 3.832,
@@ -9693,7 +9693,7 @@
   "edge": false,
   "expected": 140.643,
   "observed": 114,
-  "p": 0.9907239756221642,
+  "p": 0.9907239780517447,
   "ratio": 0.811,
   "wakee": [
    "gpu-process",
@@ -9732,7 +9732,7 @@
   "expected": 39.682,
   "observed": 68701,
   "p": 0.0,
-  "ratio": 1731.281,
+  "ratio": 1731.279,
   "wakee": [
    "main:page.html",
    0,
@@ -9750,7 +9750,7 @@
   "edge": false,
   "expected": 43.035,
   "observed": 43,
-  "p": 0.5223985411401464,
+  "p": 0.5224006062146884,
   "ratio": 0.999,
   "wakee": [
    "main:page.html",
@@ -9769,7 +9769,7 @@
   "edge": false,
   "expected": 24.085,
   "observed": 30,
-  "p": 0.13603229750349322,
+  "p": 0.13603229950593165,
   "ratio": 1.246,
   "wakee": [
    "main:page.html",
@@ -9788,7 +9788,7 @@
   "edge": false,
   "expected": 2.646,
   "observed": 5,
-  "p": 0.12909874870370977,
+  "p": 0.12909930317465634,
   "ratio": 1.89,
   "wakee": [
    "main:page.html",
@@ -9883,7 +9883,7 @@
   "edge": false,
   "expected": 7.714,
   "observed": 7,
-  "p": 0.6504226872446263,
+  "p": 0.6504230295530173,
   "ratio": 0.907,
   "wakee": [
    "main:page.html",
@@ -9959,7 +9959,7 @@
   "edge": false,
   "expected": 39.837,
   "observed": 51,
-  "p": 0.049793387340594984,
+  "p": 0.049793387476430355,
   "ratio": 1.28,
   "wakee": [
    "renderer",
@@ -10206,7 +10206,7 @@
   "edge": false,
   "expected": 47.065,
   "observed": 53,
-  "p": 0.21141726453616613,
+  "p": 0.21141726509780234,
   "ratio": 1.126,
   "wakee": [
    "renderer",
@@ -10320,7 +10320,7 @@
   "edge": false,
   "expected": 42.644,
   "observed": 42,
-  "p": 0.5597308467140463,
+  "p": 0.5597308471954223,
   "ratio": 0.985,
   "wakee": [
    "renderer",
@@ -10434,7 +10434,7 @@
   "edge": false,
   "expected": 49.138,
   "observed": 41,
-  "p": 0.8937362554726526,
+  "p": 0.8937362565860484,
   "ratio": 0.834,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -10453,7 +10453,7 @@
   "edge": false,
   "expected": 14.107,
   "observed": 2,
-  "p": 0.9999887134600672,
+  "p": 0.9999887134876746,
   "ratio": 0.142,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -10472,7 +10472,7 @@
   "edge": false,
   "expected": 118.962,
   "observed": 105,
-  "p": 0.9096532424415281,
+  "p": 0.9096535240722219,
   "ratio": 0.883,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -10491,7 +10491,7 @@
   "edge": false,
   "expected": 47.961,
   "observed": 51,
-  "p": 0.3492264492272758,
+  "p": 0.349226517439611,
   "ratio": 1.063,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -10510,7 +10510,7 @@
   "edge": false,
   "expected": 120.531,
   "observed": 133,
-  "p": 0.13833949120816755,
+  "p": 0.13834023326249173,
   "ratio": 1.103,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -10548,7 +10548,7 @@
   "edge": false,
   "expected": 48.166,
   "observed": 47,
-  "p": 0.5859720586621942,
+  "p": 0.5859721292945442,
   "ratio": 0.976,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -10605,7 +10605,7 @@
   "edge": false,
   "expected": 120.572,
   "observed": 134,
-  "p": 0.12056506829201291,
+  "p": 0.12056506877340671,
   "ratio": 1.111,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -13075,7 +13075,7 @@
   "edge": false,
   "expected": 11.857,
   "observed": 21,
-  "p": 0.010281614774851932,
+  "p": 0.0102816212804011,
   "ratio": 1.771,
   "wakee": [
    "gpu-process",
@@ -13095,7 +13095,7 @@
   "expected": 0.109,
   "observed": 935,
   "p": 0.0,
-  "ratio": 8550.041,
+  "ratio": 8550.038,
   "wakee": [
    "main:page.html",
    0,
@@ -13113,7 +13113,7 @@
   "edge": false,
   "expected": 9.238,
   "observed": 2,
-  "p": 0.9990038456848251,
+  "p": 0.9990038459769534,
   "ratio": 0.217,
   "wakee": [
    "main:page.html",
@@ -13132,7 +13132,7 @@
   "edge": true,
   "expected": 0.983,
   "observed": 9,
-  "p": 9.824201574068863e-07,
+  "p": 9.824206483547586e-07,
   "ratio": 9.152,
   "wakee": [
    "renderer",
@@ -13246,7 +13246,7 @@
   "edge": false,
   "expected": 6.236,
   "observed": 4,
-  "p": 0.8686467868306031,
+  "p": 0.8686467920066273,
   "ratio": 0.641,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -13588,7 +13588,7 @@
   "edge": false,
   "expected": 22.835,
   "observed": 36,
-  "p": 0.006541801688187444,
+  "p": 0.006541803342307093,
   "ratio": 1.577,
   "wakee": [
    "gpu-process",
@@ -13626,7 +13626,7 @@
   "edge": false,
   "expected": 23.054,
   "observed": 2,
-  "p": 0.9999999976604365,
+  "p": 0.9999999976604369,
   "ratio": 0.087,
   "wakee": [
    "main:page.html",
@@ -13645,7 +13645,7 @@
   "edge": false,
   "expected": 1.949,
   "observed": 11,
-  "p": 6.553116912440791e-06,
+  "p": 6.5531180397122275e-06,
   "ratio": 5.643,
   "wakee": [
    "renderer",
@@ -13816,7 +13816,7 @@
   "edge": false,
   "expected": 16.093,
   "observed": 9,
-  "p": 0.9791051040770279,
+  "p": 0.9791051049614681,
   "ratio": 0.559,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -14120,7 +14120,7 @@
   "edge": true,
   "expected": 0.051,
   "observed": 39,
-  "p": 2.0870812303748557e-97,
+  "p": 2.0870886435190573e-97,
   "ratio": 762.202,
   "wakee": [
    "main:page.html",
@@ -14139,7 +14139,7 @@
   "edge": false,
   "expected": 4.477,
   "observed": 1,
-  "p": 0.9886324971045499,
+  "p": 0.9886324973695992,
   "ratio": 0.223,
   "wakee": [
    "main:page.html",
@@ -14215,7 +14215,7 @@
   "edge": true,
   "expected": 1.898,
   "observed": 12,
-  "p": 7.987417405034076e-07,
+  "p": 7.98741760684328e-07,
   "ratio": 6.323,
   "wakee": [
    "renderer",
@@ -14386,7 +14386,7 @@
   "edge": false,
   "expected": 147.708,
   "observed": 249,
-  "p": 2.022273557376641e-14,
+  "p": 2.0222829462347625e-14,
   "ratio": 1.686,
   "wakee": [
    "gpu-process",
@@ -14425,7 +14425,7 @@
   "expected": 1.375,
   "observed": 7446,
   "p": 0.0,
-  "ratio": 5416.307,
+  "ratio": 5416.306,
   "wakee": [
    "main:page.html",
    0,
@@ -14443,7 +14443,7 @@
   "edge": false,
   "expected": 0.726,
   "observed": 1,
-  "p": 0.5162816882561959,
+  "p": 0.5162818135076765,
   "ratio": 1.377,
   "wakee": [
    "main:page.html",
@@ -14462,7 +14462,7 @@
   "edge": false,
   "expected": 0.778,
   "observed": 1,
-  "p": 0.5406624478210765,
+  "p": 0.5406625667610304,
   "ratio": 1.285,
   "wakee": [
    "main:page.html",
@@ -14500,7 +14500,7 @@
   "edge": true,
   "expected": 11.486,
   "observed": 100,
-  "p": 1.2911484582944284e-57,
+  "p": 1.291153796467742e-57,
   "ratio": 8.706,
   "wakee": [
    "renderer",
@@ -14766,7 +14766,7 @@
   "edge": false,
   "expected": 86.725,
   "observed": 83,
-  "p": 0.669801042861178,
+  "p": 0.6698010595608112,
   "ratio": 0.957,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -14862,7 +14862,7 @@
   "expected": 0.034,
   "observed": 400,
   "p": 0.0,
-  "ratio": 11789.355,
+  "ratio": 11789.353,
   "wakee": [
    "main:page.html",
    0,
@@ -16343,7 +16343,7 @@
   "edge": false,
   "expected": 1.01,
   "observed": 1,
-  "p": 0.6359567869211339,
+  "p": 0.6359567874922631,
   "ratio": 0.99,
   "wakee": [
    "gpu-process",
@@ -16362,7 +16362,7 @@
   "edge": true,
   "expected": 260.7,
   "observed": 700,
-  "p": 7.867864165287225e-112,
+  "p": 7.86801820152641e-112,
   "ratio": 2.685,
   "wakee": [
    "gpu-process",
@@ -16401,7 +16401,7 @@
   "expected": 2.552,
   "observed": 37865,
   "p": 0.0,
-  "ratio": 14836.439,
+  "ratio": 14836.436,
   "wakee": [
    "main:page.html",
    0,
@@ -16419,7 +16419,7 @@
   "edge": false,
   "expected": 1.224,
   "observed": 1,
-  "p": 0.7058524260844369,
+  "p": 0.7058525924975092,
   "ratio": 0.817,
   "wakee": [
    "main:page.html",
@@ -16457,7 +16457,7 @@
   "edge": false,
   "expected": 197.219,
   "observed": 202,
-  "p": 0.37616330528632286,
+  "p": 0.3761634184398126,
   "ratio": 1.024,
   "wakee": [
    "main:page.html",
@@ -16495,7 +16495,7 @@
   "edge": true,
   "expected": 22.18,
   "observed": 162,
-  "p": 2.4296942663063814e-81,
+  "p": 2.429708884726505e-81,
   "ratio": 7.304,
   "wakee": [
    "renderer",
@@ -16666,7 +16666,7 @@
   "edge": false,
   "expected": 1.165,
   "observed": 1,
-  "p": 0.6880570891273181,
+  "p": 0.6880570896167147,
   "ratio": 0.858,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -16742,7 +16742,7 @@
   "edge": true,
   "expected": 3.495,
   "observed": 53,
-  "p": 4.817672408250372e-43,
+  "p": 4.817698834794324e-43,
   "ratio": 15.165,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -16761,7 +16761,7 @@
   "edge": false,
   "expected": 1.231,
   "observed": 1,
-  "p": 0.7081134293882855,
+  "p": 0.7081134298462173,
   "ratio": 0.812,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -16780,7 +16780,7 @@
   "edge": false,
   "expected": 3.457,
   "observed": 4,
-  "p": 0.4540443013526926,
+  "p": 0.4540444293385269,
   "ratio": 1.157,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",
@@ -16799,7 +16799,7 @@
   "edge": false,
   "expected": 3.932,
   "observed": 1,
-  "p": 0.980392743248323,
+  "p": 0.9803927433129904,
   "ratio": 0.254,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -16837,7 +16837,7 @@
   "edge": true,
   "expected": 31.249,
   "observed": 70,
-  "p": 1.7269017334048418e-09,
+  "p": 1.72690347795111e-09,
   "ratio": 2.24,
   "wakee": [
    "gpu-process",
@@ -16856,7 +16856,7 @@
   "edge": false,
   "expected": 30.747,
   "observed": 16,
-  "p": 0.9986914066387053,
+  "p": 0.9986914069833782,
   "ratio": 0.52,
   "wakee": [
    "main:page.html",
@@ -16875,7 +16875,7 @@
   "edge": false,
   "expected": 2.754,
   "observed": 13,
-  "p": 6.6457117082454366e-06,
+  "p": 6.645713876115803e-06,
   "ratio": 4.721,
   "wakee": [
    "renderer",
@@ -16970,7 +16970,7 @@
   "edge": false,
   "expected": 0.379,
   "observed": 1,
-  "p": 0.3153016298975127,
+  "p": 0.31530163192011373,
   "ratio": 2.64,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -17274,7 +17274,7 @@
   "edge": false,
   "expected": 8.095,
   "observed": 2,
-  "p": 0.997224682171986,
+  "p": 0.9972246829520578,
   "ratio": 0.247,
   "wakee": [
    "gpu-process",
@@ -17293,8 +17293,8 @@
   "edge": true,
   "expected": 0.058,
   "observed": 20,
-  "p": 7.452442627242152e-44,
-  "ratio": 344.277,
+  "p": 7.45254469049592e-44,
+  "ratio": 344.276,
   "wakee": [
    "main:page.html",
    0,
@@ -17312,7 +17312,7 @@
   "edge": false,
   "expected": 6.661,
   "observed": 5,
-  "p": 0.7938273435013421,
+  "p": 0.7938275141226643,
   "ratio": 0.751,
   "wakee": [
    "main:page.html",
@@ -17350,7 +17350,7 @@
   "edge": false,
   "expected": 0.275,
   "observed": 1,
-  "p": 0.24060608958323448,
+  "p": 0.24060610163077728,
   "ratio": 3.633,
   "wakee": [
    "renderer",
@@ -17407,7 +17407,7 @@
   "edge": false,
   "expected": 1.432,
   "observed": 4,
-  "p": 0.057349234500134565,
+  "p": 0.05734924100777504,
   "ratio": 2.794,
   "wakee": [
    "utility:storage.mojom.StorageService",
@@ -17445,8 +17445,8 @@
   "edge": true,
   "expected": 0.0,
   "observed": 21,
-  "p": 1.6325479199619508e-97,
-  "ratio": 98318.141,
+  "p": 1.6339659836471e-97,
+  "ratio": 98314.076,
   "wakee": [
    "main:page.html",
    0,
@@ -17502,8 +17502,8 @@
   "edge": true,
   "expected": 0.025,
   "observed": 25,
-  "p": 6.6794957675741e-66,
-  "ratio": 992.896,
+  "p": 6.679657193131782e-66,
+  "ratio": 992.895,
   "wakee": [
    "main:page.html",
    0,
@@ -17540,7 +17540,7 @@
   "edge": true,
   "expected": 3.413,
   "observed": 16,
-  "p": 6.658398404055388e-07,
+  "p": 6.658408151667111e-07,
   "ratio": 4.688,
   "wakee": [
    "gpu-process",
@@ -17579,7 +17579,7 @@
   "expected": 0.028,
   "observed": 741,
   "p": 0.0,
-  "ratio": 26253.373,
+  "ratio": 26253.354,
   "wakee": [
    "main:page.html",
    0,
@@ -17616,7 +17616,7 @@
   "edge": false,
   "expected": 0.275,
   "observed": 3,
-  "p": 0.00283609133131203,
+  "p": 0.0028360922668373588,
   "ratio": 10.893,
   "wakee": [
    "renderer",
@@ -17635,7 +17635,7 @@
   "edge": false,
   "expected": 0.724,
   "observed": 1,
-  "p": 0.5153255934053897,
+  "p": 0.5153256140035547,
   "ratio": 1.381,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -17730,7 +17730,7 @@
   "edge": false,
   "expected": 7.99,
   "observed": 13,
-  "p": 0.06330726196023594,
+  "p": 0.06330728180472062,
   "ratio": 1.627,
   "wakee": [
    "gpu-process",
@@ -17749,7 +17749,7 @@
   "edge": true,
   "expected": 0.056,
   "observed": 31,
-  "p": 1.691609473748151e-73,
+  "p": 1.6916457953527574e-73,
   "ratio": 554.682,
   "wakee": [
    "main:page.html",
@@ -17787,7 +17787,7 @@
   "edge": false,
   "expected": 0.552,
   "observed": 6,
-  "p": 2.4492072796660175e-05,
+  "p": 2.449209980832979e-05,
   "ratio": 10.873,
   "wakee": [
    "renderer",
@@ -17806,7 +17806,7 @@
   "edge": false,
   "expected": 0.121,
   "observed": 1,
-  "p": 0.11373556262682387,
+  "p": 0.11373556786328902,
   "ratio": 8.282,
   "wakee": [
    "renderer",
@@ -17863,7 +17863,7 @@
   "edge": false,
   "expected": 0.915,
   "observed": 3,
-  "p": 0.06529832057210867,
+  "p": 0.06529832729484318,
   "ratio": 3.28,
   "wakee": [
    "utility:network.mojom.NetworkService",
@@ -17882,7 +17882,7 @@
   "edge": false,
   "expected": 1.03,
   "observed": 1,
-  "p": 0.6430037588465478,
+  "p": 0.6430037792317453,
   "ratio": 0.971,
   "wakee": [
    "utility:on_device_model.mojom.OnDeviceModelService",

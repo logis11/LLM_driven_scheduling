@@ -16476,7 +16476,7 @@
   "edge": false,
   "expected": 8.17,
   "observed": 2,
-  "p": 0.9974047553314841,
+  "p": 0.997404864672471,
   "ratio": 0.245,
   "wakee": [
    "WebExtensions",
@@ -16571,7 +16571,7 @@
   "edge": false,
   "expected": 16.316,
   "observed": 15,
-  "p": 0.66123120353247,
+  "p": 0.6612333411826244,
   "ratio": 0.919,
   "wakee": [
    "thunderbird-bin",
@@ -16628,7 +16628,7 @@
   "edge": false,
   "expected": 826.17,
   "observed": 1456,
-  "p": 4.0180788504940947e-87,
+  "p": 4.0191340405897044e-87,
   "ratio": 1.762,
   "wakee": [
    "thunderbird-bin",
@@ -16894,7 +16894,7 @@
   "edge": false,
   "expected": 6.71,
   "observed": 4,
-  "p": 0.9018105196070049,
+  "p": 0.9018121940109974,
   "ratio": 0.596,
   "wakee": [
    "thunderbird-bin",
@@ -17025,10 +17025,10 @@
  },
  {
   "edge": true,
-  "expected": 43.768,
+  "expected": 43.769,
   "observed": 58168,
   "p": 0.0,
-  "ratio": 1329.009,
+  "ratio": 1328.984,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -17160,8 +17160,8 @@
   "edge": false,
   "expected": 0.03,
   "observed": 1,
-  "p": 0.029110217147898618,
-  "ratio": 33.85,
+  "p": 0.02914076579974148,
+  "ratio": 33.814,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -17179,7 +17179,7 @@
   "edge": false,
   "expected": 1.967,
   "observed": 6,
-  "p": 0.015385467200411066,
+  "p": 0.015392428465423685,
   "ratio": 3.051,
   "wakee": [
    "thunderbird-bin",
@@ -17274,7 +17274,7 @@
   "edge": false,
   "expected": 0.736,
   "observed": 2,
-  "p": 0.1685481471717697,
+  "p": 0.16858236384279401,
   "ratio": 2.716,
   "wakee": [
    "thunderbird-bin",
@@ -17293,8 +17293,8 @@
   "edge": false,
   "expected": 0.025,
   "observed": 1,
-  "p": 0.024920157299360146,
-  "ratio": 39.626,
+  "p": 0.024951216574147804,
+  "ratio": 39.576,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -17312,8 +17312,8 @@
   "edge": false,
   "expected": 0.915,
   "observed": 3,
-  "p": 0.06530851675338135,
-  "ratio": 3.28,
+  "p": 0.06540127700154404,
+  "ratio": 3.278,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -26242,7 +26242,7 @@
   "edge": false,
   "expected": 12.429,
   "observed": 21,
-  "p": 0.016390298238610483,
+  "p": 0.016390366495527376,
   "ratio": 1.69,
   "wakee": [
    "thunderbird-bin",
@@ -26356,8 +26356,8 @@
   "edge": true,
   "expected": 0.282,
   "observed": 86,
-  "p": 1.8707371276101252e-178,
-  "ratio": 304.507,
+  "p": 1.8791728960631218e-178,
+  "ratio": 304.491,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -27743,8 +27743,8 @@
   "edge": true,
   "expected": 0.016,
   "observed": 30,
-  "p": 4.470216489718585e-87,
-  "ratio": 1881.185,
+  "p": 4.60324517288278e-87,
+  "ratio": 1879.346,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -28254,9 +28254,9 @@
  },
  {
   "edge": false,
-  "expected": 15.984,
+  "expected": 15.985,
   "observed": 8,
-  "p": 0.9899066731429947,
+  "p": 0.9899069506786302,
   "ratio": 0.5,
   "wakee": [
    "WebExtensions",
@@ -28351,7 +28351,7 @@
   "edge": false,
   "expected": 41.386,
   "observed": 32,
-  "p": 0.9426956864848743,
+  "p": 0.9426960863995558,
   "ratio": 0.773,
   "wakee": [
    "thunderbird-bin",
@@ -28387,7 +28387,7 @@
  },
  {
   "edge": false,
-  "expected": 2033.611,
+  "expected": 2033.612,
   "observed": 352,
   "p": 1.0,
   "ratio": 0.173,
@@ -29396,7 +29396,7 @@
   "edge": true,
   "expected": 673.35,
   "observed": 1779,
-  "p": 5.45711609544532e-273,
+  "p": 5.458101971702381e-273,
   "ratio": 2.642,
   "wakee": [
    "thunderbird-bin",
@@ -29510,7 +29510,7 @@
   "edge": false,
   "expected": 16.612,
   "observed": 13,
-  "p": 0.8443249297863356,
+  "p": 0.8443263907906076,
   "ratio": 0.783,
   "wakee": [
    "thunderbird-bin",
@@ -29738,8 +29738,8 @@
   "edge": false,
   "expected": 0.018,
   "observed": 2,
-  "p": 0.00016636956766538104,
-  "ratio": 108.974,
+  "p": 0.00016647022018490882,
+  "ratio": 108.941,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -29852,8 +29852,8 @@
   "edge": false,
   "expected": 0.005,
   "observed": 1,
-  "p": 0.004874057566290799,
-  "ratio": 204.667,
+  "p": 0.004925262315837544,
+  "ratio": 202.534,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -30040,9 +30040,9 @@
  },
  {
   "edge": false,
-  "expected": 197.777,
+  "expected": 197.778,
   "observed": 160,
-  "p": 0.9974861586995889,
+  "p": 0.9974865964681576,
   "ratio": 0.809,
   "wakee": [
    "thunderbird-bin",
@@ -30365,7 +30365,7 @@
   "edge": false,
   "expected": 3.116,
   "observed": 4,
-  "p": 0.37880473380623275,
+  "p": 0.37881250350010637,
   "ratio": 1.284,
   "wakee": [
    "WebExtensions",
@@ -30441,7 +30441,7 @@
   "edge": false,
   "expected": 9.105,
   "observed": 4,
-  "p": 0.9803004295960426,
+  "p": 0.9803006823432485,
   "ratio": 0.439,
   "wakee": [
    "thunderbird-bin",
@@ -30536,7 +30536,7 @@
   "edge": false,
   "expected": 120.13,
   "observed": 159,
-  "p": 0.00040388573296555277,
+  "p": 0.0004038971944562873,
   "ratio": 1.324,
   "wakee": [
    "thunderbird-bin",
@@ -30667,10 +30667,10 @@
  },
  {
   "edge": true,
-  "expected": 22.215,
+  "expected": 22.216,
   "observed": 68163,
   "p": 0.0,
-  "ratio": 3068.332,
+  "ratio": 3068.247,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -46952,7 +46952,7 @@
   "edge": false,
   "expected": 15.336,
   "observed": 5,
-  "p": 0.9993354280035347,
+  "p": 0.9993354320271897,
   "ratio": 0.326,
   "wakee": [
    "thunderbird-bin",
@@ -47009,7 +47009,7 @@
   "edge": false,
   "expected": 826.188,
   "observed": 729,
-  "p": 0.9997330977834273,
+  "p": 0.9997330994022594,
   "ratio": 0.882,
   "wakee": [
    "thunderbird-bin",
@@ -47446,7 +47446,7 @@
   "edge": false,
   "expected": 376.794,
   "observed": 676,
-  "p": 7.651612756149261e-44,
+  "p": 7.651758862275009e-44,
   "ratio": 1.794,
   "wakee": [
    "thunderbird-bin",
@@ -47484,7 +47484,7 @@
   "edge": false,
   "expected": 6.68,
   "observed": 2,
-  "p": 0.9903569178952265,
+  "p": 0.9903569848441519,
   "ratio": 0.299,
   "wakee": [
    "thunderbird-bin",
@@ -47523,7 +47523,7 @@
   "expected": 37.872,
   "observed": 10664,
   "p": 0.0,
-  "ratio": 281.581,
+  "ratio": 281.58,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -48339,7 +48339,7 @@
   "edge": false,
   "expected": 3.532,
   "observed": 2,
-  "p": 0.8674054129686692,
+  "p": 0.8674055329353831,
   "ratio": 0.566,
   "wakee": [
    "thunderbird-bin",
@@ -48358,7 +48358,7 @@
   "edge": false,
   "expected": 122.835,
   "observed": 87,
-  "p": 0.9997177095387935,
+  "p": 0.9997177101603427,
   "ratio": 0.708,
   "wakee": [
    "thunderbird-bin",
@@ -48738,7 +48738,7 @@
   "edge": false,
   "expected": 61.738,
   "observed": 44,
-  "p": 0.9924468571389234,
+  "p": 0.9924468658872769,
   "ratio": 0.713,
   "wakee": [
    "thunderbird-bin",
@@ -48777,7 +48777,7 @@
   "expected": 10.636,
   "observed": 4429,
   "p": 0.0,
-  "ratio": 416.399,
+  "ratio": 416.398,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -49574,7 +49574,7 @@
   "edge": false,
   "expected": 44.594,
   "observed": 20,
-  "p": 0.9999869858219445,
+  "p": 0.9999869858414031,
   "ratio": 0.448,
   "wakee": [
    "thunderbird-bin",
@@ -49840,7 +49840,7 @@
   "edge": false,
   "expected": 18.711,
   "observed": 11,
-  "p": 0.9787509123030667,
+  "p": 0.9787509260734473,
   "ratio": 0.588,
   "wakee": [
    "thunderbird-bin",
@@ -49878,7 +49878,7 @@
   "edge": false,
   "expected": 0.305,
   "observed": 1,
-  "p": 0.2629416215645605,
+  "p": 0.262941933640617,
   "ratio": 3.278,
   "wakee": [
    "thunderbird-bin",
@@ -49898,7 +49898,7 @@
   "expected": 1.981,
   "observed": 1375,
   "p": 0.0,
-  "ratio": 693.965,
+  "ratio": 693.962,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -50638,7 +50638,7 @@
   "edge": false,
   "expected": 4.44,
   "observed": 1,
-  "p": 0.9882058636892902,
+  "p": 0.9882058758921253,
   "ratio": 0.225,
   "wakee": [
    "thunderbird-bin",
@@ -50714,7 +50714,7 @@
   "edge": false,
   "expected": 1.489,
   "observed": 2,
-  "p": 0.4384403866057016,
+  "p": 0.4384405604519512,
   "ratio": 1.343,
   "wakee": [
    "thunderbird-bin",
@@ -50753,7 +50753,7 @@
   "expected": 0.373,
   "observed": 827,
   "p": 0.0,
-  "ratio": 2218.453,
+  "ratio": 2218.436,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -51531,7 +51531,7 @@
   "edge": false,
   "expected": 2.024,
   "observed": 4,
-  "p": 0.14729031214037164,
+  "p": 0.14729130270393193,
   "ratio": 1.976,
   "wakee": [
    "thunderbird-bin",
@@ -51607,7 +51607,7 @@
   "edge": false,
   "expected": 80.147,
   "observed": 83,
-  "p": 0.38968239948676486,
+  "p": 0.38968505033295664,
   "ratio": 1.036,
   "wakee": [
    "thunderbird-bin",
@@ -51835,7 +51835,7 @@
   "edge": false,
   "expected": 0.79,
   "observed": 1,
-  "p": 0.5461058695038439,
+  "p": 0.5461085244349533,
   "ratio": 1.266,
   "wakee": [
    "thunderbird-bin",
@@ -51912,7 +51912,7 @@
   "expected": 5.811,
   "observed": 80223,
   "p": 0.0,
-  "ratio": 13805.573,
+  "ratio": 13805.206,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -52253,7 +52253,7 @@
   "edge": false,
   "expected": 10.735,
   "observed": 5,
-  "p": 0.9819603726771965,
+  "p": 0.981960450925623,
   "ratio": 0.466,
   "wakee": [
    "WebExtensions",
@@ -52310,7 +52310,7 @@
   "edge": false,
   "expected": 15.798,
   "observed": 13,
-  "p": 0.793211120551554,
+  "p": 0.7932113600110063,
   "ratio": 0.823,
   "wakee": [
    "thunderbird-bin",
@@ -52386,7 +52386,7 @@
   "edge": false,
   "expected": 295.341,
   "observed": 564,
-  "p": 5.807017376988235e-44,
+  "p": 5.807100367288072e-44,
   "ratio": 1.91,
   "wakee": [
    "thunderbird-bin",
@@ -52481,7 +52481,7 @@
   "edge": false,
   "expected": 7.11,
   "observed": 4,
-  "p": 0.9238079150880008,
+  "p": 0.923808094534347,
   "ratio": 0.563,
   "wakee": [
    "thunderbird-bin",
@@ -52593,7 +52593,7 @@
  },
  {
   "edge": false,
-  "expected": 61.296,
+  "expected": 61.297,
   "observed": 10,
   "p": 0.9999999999999999,
   "ratio": 0.163,
@@ -53809,10 +53809,10 @@
  },
  {
   "edge": true,
-  "expected": 0.15,
+  "expected": 0.151,
   "observed": 6,
-  "p": 1.3814801756406193e-08,
-  "ratio": 40.049,
+  "p": 1.4474898254242132e-08,
+  "ratio": 39.732,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -53828,10 +53828,10 @@
  },
  {
   "edge": false,
-  "expected": 6.12,
+  "expected": 6.121,
   "observed": 4,
-  "p": 0.8591974354271239,
-  "ratio": 0.654,
+  "p": 0.8592899979301099,
+  "ratio": 0.653,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -53847,9 +53847,9 @@
  },
  {
   "edge": false,
-  "expected": 15.368,
+  "expected": 15.371,
   "observed": 6,
-  "p": 0.9978393372506303,
+  "p": 0.9978434037581998,
   "ratio": 0.39,
   "wakee": [
    "thunderbird-bin",
@@ -53942,10 +53942,10 @@
  },
  {
   "edge": true,
-  "expected": 5.477,
+  "expected": 5.478,
   "observed": 332,
   "p": 0.0,
-  "ratio": 60.623,
+  "ratio": 60.609,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -54039,7 +54039,7 @@
   "edge": false,
   "expected": 4.603,
   "observed": 12,
-  "p": 0.00287835521951008,
+  "p": 0.0028784154526522534,
   "ratio": 2.607,
   "wakee": [
    "thunderbird-bin",
@@ -54096,7 +54096,7 @@
   "edge": false,
   "expected": 234.753,
   "observed": 156,
-  "p": 0.9999999813101517,
+  "p": 0.9999999813111841,
   "ratio": 0.665,
   "wakee": [
    "thunderbird-bin",
@@ -54172,7 +54172,7 @@
   "edge": false,
   "expected": 75.107,
   "observed": 105,
-  "p": 0.0006445723282001257,
+  "p": 0.0006445870718236997,
   "ratio": 1.398,
   "wakee": [
    "thunderbird-bin",
@@ -54229,7 +54229,7 @@
   "edge": false,
   "expected": 1.817,
   "observed": 5,
-  "p": 0.0376243725272016,
+  "p": 0.03762534510435127,
   "ratio": 2.752,
   "wakee": [
    "thunderbird-bin",
@@ -54341,9 +54341,9 @@
  },
  {
   "edge": false,
-  "expected": 12.03,
+  "expected": 12.031,
   "observed": 1,
-  "p": 0.9999940381824384,
+  "p": 0.9999940405236486,
   "ratio": 0.083,
   "wakee": [
    "thunderbird-bin",
@@ -54382,7 +54382,7 @@
   "expected": 4.425,
   "observed": 579,
   "p": 0.0,
-  "ratio": 130.856,
+  "ratio": 130.847,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -70056,8 +70056,8 @@
   "edge": false,
   "expected": 0.002,
   "observed": 1,
-  "p": 0.0017146865253358705,
-  "ratio": 582.697,
+  "p": 0.0017187795378229744,
+  "ratio": 581.308,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -70075,8 +70075,8 @@
   "edge": false,
   "expected": 0.076,
   "observed": 4,
-  "p": 1.287853693605977e-06,
-  "ratio": 52.841,
+  "p": 1.2922611837470064e-06,
+  "ratio": 52.796,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -71519,8 +71519,8 @@
   "edge": true,
   "expected": 0.007,
   "observed": 13,
-  "p": 1.0203972136977499e-38,
-  "ratio": 1917.473,
+  "p": 1.0860507479482143e-38,
+  "ratio": 1908.293,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -71555,10 +71555,10 @@
  },
  {
   "edge": true,
-  "expected": 0.259,
+  "expected": 0.26,
   "observed": 35,
-  "p": 2.2720122459050087e-61,
-  "ratio": 135.005,
+  "p": 2.4348159621548037e-61,
+  "ratio": 134.737,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -73172,8 +73172,8 @@
   "edge": true,
   "expected": 0.001,
   "observed": 8,
-  "p": 3.819402288283865e-28,
-  "ratio": 5683.064,
+  "p": 4.15977237105912e-28,
+  "ratio": 5622.734,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -73189,10 +73189,10 @@
  },
  {
   "edge": true,
-  "expected": 0.533,
+  "expected": 0.534,
   "observed": 41,
-  "p": 1.1277864670240357e-61,
-  "ratio": 76.893,
+  "p": 1.1654727865645258e-61,
+  "ratio": 76.831,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -83736,8 +83736,8 @@
   "edge": true,
   "expected": 0.001,
   "observed": 8,
-  "p": 5.355159720181779e-30,
-  "ratio": 9688.656,
+  "p": 5.482592357562282e-30,
+  "ratio": 9660.213,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -83945,8 +83945,8 @@
   "edge": true,
   "expected": 0.002,
   "observed": 8,
-  "p": 1.398681418759608e-27,
-  "ratio": 4831.758,
+  "p": 1.4760536843883299e-27,
+  "ratio": 4799.342,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -85010,7 +85010,7 @@
   "expected": 2.18,
   "observed": 805,
   "p": 0.0,
-  "ratio": 369.304,
+  "ratio": 369.274,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -85311,9 +85311,9 @@
  },
  {
   "edge": false,
-  "expected": 406.774,
+  "expected": 406.797,
   "observed": 334,
-  "p": 0.9999089808879398,
+  "p": 0.9999093766792094,
   "ratio": 0.821,
   "wakee": [
    "WebExtensions",
@@ -86698,7 +86698,7 @@
  },
  {
   "edge": true,
-  "expected": 559.613,
+  "expected": 559.625,
   "observed": 2961,
   "p": 0.0,
   "ratio": 5.291,
@@ -86793,7 +86793,7 @@
  },
  {
   "edge": false,
-  "expected": 31458.182,
+  "expected": 31458.35,
   "observed": 57082,
   "p": 0.0,
   "ratio": 1.815,
@@ -89453,7 +89453,7 @@
  },
  {
   "edge": true,
-  "expected": 13423.478,
+  "expected": 13423.533,
   "observed": 38515,
   "p": 0.0,
   "ratio": 2.869,
@@ -89624,10 +89624,10 @@
  },
  {
   "edge": true,
-  "expected": 267.163,
+  "expected": 267.176,
   "observed": 4172,
   "p": 0.0,
-  "ratio": 15.616,
+  "ratio": 15.615,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -92094,10 +92094,10 @@
  },
  {
   "edge": true,
-  "expected": 1.444,
+  "expected": 1.447,
   "observed": 213,
   "p": 0.0,
-  "ratio": 147.538,
+  "ratio": 147.214,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -92303,10 +92303,10 @@
  },
  {
   "edge": true,
-  "expected": 3.372,
+  "expected": 3.398,
   "observed": 197,
-  "p": 3.464341059503947e-266,
-  "ratio": 58.42,
+  "p": 1.5285792684414436e-265,
+  "ratio": 57.974,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -93824,6 +93824,25 @@
  {
   "edge": true,
   "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "thunderbird-bin",
+   1,
+   "thunderbird-bin",
+   0
+  ],
+  "waker": [
+   "thunderbird-bin",
+   0,
+   "thunderbird-bin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
   "observed": 2,
   "p": 0.0,
   "ratio": null,
@@ -93977,7 +93996,7 @@
   "edge": false,
   "expected": 39.654,
   "observed": 30,
-  "p": 0.9517472594112001,
+  "p": 0.9517473157607057,
   "ratio": 0.757,
   "wakee": [
    "thunderbird-bin",
@@ -94110,7 +94129,7 @@
   "edge": false,
   "expected": 20.918,
   "observed": 11,
-  "p": 0.993456817898409,
+  "p": 0.9934568223925804,
   "ratio": 0.526,
   "wakee": [
    "thunderbird-bin",
@@ -94149,7 +94168,7 @@
   "expected": 0.628,
   "observed": 360,
   "p": 0.0,
-  "ratio": 573.463,
+  "ratio": 573.454,
   "wakee": [
    "thunderbird-bin",
    0,
@@ -97695,6 +97714,25 @@
    0,
    "thunderbird-bin",
    18
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.75,
+  "observed": 8,
+  "p": 0.0004681771200026373,
+  "ratio": 4.571,
+  "wakee": [
+   "thunderbird-bin",
+   0,
+   "thunderbird-bin",
+   0
+  ],
+  "waker": [
+   "thunderbird-bin",
+   1,
+   "thunderbird-bin",
+   0
   ]
  }
 ]

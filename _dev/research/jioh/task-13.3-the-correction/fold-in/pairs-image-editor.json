@@ -1,0 +1,78 @@
+[
+ {
+  "edge": true,
+  "expected": 65.451,
+  "observed": 722,
+  "p": 0.0,
+  "ratio": 11.031,
+  "wakee": [
+   "gimp",
+   0,
+   "gimp",
+   0
+  ],
+  "waker": [
+   "gimp",
+   0,
+   "async",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 345,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gimp",
+   0,
+   "async",
+   0
+  ],
+  "waker": [
+   "gimp",
+   0,
+   "gimp",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1664.488,
+  "observed": 5770,
+  "p": 0.0,
+  "ratio": 3.467,
+  "wakee": [
+   "script-fu",
+   0,
+   "script-fu",
+   0
+  ],
+  "waker": [
+   "gimp",
+   0,
+   "gimp",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.033,
+  "observed": 1191,
+  "p": 0.0,
+  "ratio": 36598.977,
+  "wakee": [
+   "gimp",
+   0,
+   "gimp",
+   0
+  ],
+  "waker": [
+   "script-fu",
+   0,
+   "script-fu",
+   0
+  ]
+ }
+]

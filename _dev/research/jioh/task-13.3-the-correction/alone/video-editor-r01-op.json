@@ -1,0 +1,323 @@
+{
+ "entry": "video-editor",
+ "repeat": 1,
+ "phase": "op",
+ "record_from_us": 0,
+ "span_us": 605003731,
+ "file": {
+  "tasks": 59,
+  "processes": 2,
+  "wake_events": 341546,
+  "wakes_sent": 277,
+  "bytes": 21571549,
+  "keystrokes_marked": 0,
+  "events_marked": 277,
+  "timers_marked": 112
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.89,
+  "trace_lines": 1034500,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 300756805,
+  "cpu_us_trace": 300756805,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 26,
+   "p90": 3374,
+   "p99": 8997,
+   "n": 23219,
+   "max": 14004
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 2935,
+   "p99": 6317,
+   "n": 341823,
+   "max": 14255
+  },
+  "busiest_threads": {
+   "app.t038 kdenlive/0/kdenlive": {
+    "cpu_us": 16118498,
+    "runs": 9297,
+    "record_wait_us": {
+     "p50": 2007,
+     "p90": 5999,
+     "p99": 10005,
+     "n": 9156,
+     "max": 14004
+    },
+    "sim_wait_us": {
+     "p50": 16,
+     "p90": 3032,
+     "p99": 5952,
+     "n": 9297,
+     "max": 10776
+    }
+   },
+   "app.t047 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 12802854,
+    "runs": 36293,
+    "record_wait_us": {
+     "p50": 14,
+     "p90": 2853,
+     "p99": 3115,
+     "n": 902,
+     "max": 5927
+    },
+    "sim_wait_us": {
+     "p50": 4,
+     "p90": 2981,
+     "p99": 7928,
+     "n": 36293,
+     "max": 14255
+    }
+   },
+   "app.t048 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 12244536,
+    "runs": 35971,
+    "record_wait_us": {
+     "p50": 14,
+     "p90": 2880,
+     "p99": 5535,
+     "n": 871,
+     "max": 5965
+    },
+    "sim_wait_us": {
+     "p50": 4,
+     "p90": 2983,
+     "p99": 7948,
+     "n": 35971,
+     "max": 13888
+    }
+   },
+   "app.t049 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 11818428,
+    "runs": 35832,
+    "record_wait_us": {
+     "p50": 16,
+     "p90": 2887,
+     "p99": 4078,
+     "n": 906,
+     "max": 5993
+    },
+    "sim_wait_us": {
+     "p50": 4,
+     "p90": 2983,
+     "p99": 7960,
+     "n": 35832,
+     "max": 14243
+    }
+   },
+   "app.t050 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 11379240,
+    "runs": 35626,
+    "record_wait_us": {
+     "p50": 14,
+     "p90": 2845,
+     "p99": 4148,
+     "n": 885,
+     "max": 6055
+    },
+    "sim_wait_us": {
+     "p50": 4,
+     "p90": 2984,
+     "p99": 7962,
+     "n": 35626,
+     "max": 13601
+    }
+   },
+   "app.t051 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 6300555,
+    "runs": 2193,
+    "record_wait_us": {
+     "p50": 2849,
+     "p90": 6002,
+     "p99": 8004,
+     "n": 83,
+     "max": 8004
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 1038,
+     "p99": 2998,
+     "n": 2193,
+     "max": 7351
+    }
+   },
+   "app.t052 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 6178611,
+    "runs": 2171,
+    "record_wait_us": {
+     "p50": 2578,
+     "p90": 6006,
+     "p99": 8006,
+     "n": 81,
+     "max": 8006
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 1003,
+     "p99": 3008,
+     "n": 2171,
+     "max": 13073
+    }
+   },
+   "app.t053 kdenlive_render/0/kdenlive_render": {
+    "cpu_us": 6147877,
+    "runs": 2176,
+    "record_wait_us": {
+     "p50": 2614,
+     "p90": 6007,
+     "p99": 8042,
+     "n": 82,
+     "max": 8042
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 1159,
+     "p99": 3104,
+     "n": 2176,
+     "max": 7807
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 32,
+   "p90": 60,
+   "p99": 73,
+   "n": 248,
+   "max": 1185
+  },
+  "app_latency_us_sim": {
+   "p50": 16,
+   "p90": 2785,
+   "p99": 4117,
+   "n": 389,
+   "max": 4359
+  },
+  "app_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 605003731,
+   "sim": 605003721
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 2363,
+   "p99": 5518,
+   "n": 341682,
+   "max": 17008
+  },
+  "share_over_1ms": 0.1431,
+  "share_over_10ms": 0.0002,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t018 kdenlive/0/QXcbEventQueue",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 1919,
+     "max": 0
+    }
+   ],
+   [
+    "app.t019 kdenlive/0/Qt bearer threa",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 100,
+     "max": 0
+    }
+   ],
+   [
+    "app.t038 kdenlive/0/kdenlive",
+    {
+     "p50": 0,
+     "p90": 2867,
+     "p99": 7749,
+     "n": 9156,
+     "max": 17008
+    }
+   ],
+   [
+    "app.t041 kdenlive/0/kdenlive",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 604,
+     "max": 0
+    }
+   ],
+   [
+    "app.t047 kdenlive_render/0/kdenlive_render",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 3158,
+     "n": 36293,
+     "max": 9191
+    }
+   ],
+   [
+    "app.t048 kdenlive_render/0/kdenlive_render",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 3259,
+     "n": 35971,
+     "max": 10758
+    }
+   ],
+   [
+    "app.t049 kdenlive_render/0/kdenlive_render",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 3095,
+     "n": 35832,
+     "max": 10811
+    }
+   ],
+   [
+    "app.t050 kdenlive_render/0/kdenlive_render",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 3146,
+     "n": 35626,
+     "max": 9840
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

@@ -1,5 +1,14 @@
 {
  "entry": "office-writer",
+ "event_path": [
+  [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ]
+ ],
+ "event_path_share": 1.0,
  "keys": {
   "distinct": 3,
   "in_every_repeat": 3
@@ -8,30 +17,45 @@
   "r01": {
    "continue": 3,
    "cpu_continuing": 0.9619,
+   "events": {
+    "x served": 10
+   },
    "threads": 44,
    "unlisted": []
   },
   "r02": {
    "continue": 3,
    "cpu_continuing": 0.964,
+   "events": {
+    "x served": 10
+   },
    "threads": 44,
    "unlisted": []
   },
   "r03": {
    "continue": 3,
    "cpu_continuing": 0.9611,
+   "events": {
+    "x served": 13
+   },
    "threads": 44,
    "unlisted": []
   },
   "r04": {
    "continue": 3,
    "cpu_continuing": 0.9628,
+   "events": {
+    "x served": 7
+   },
    "threads": 44,
    "unlisted": []
   },
   "r05": {
    "continue": 3,
    "cpu_continuing": 0.9636,
+   "events": {
+    "x served": 13
+   },
    "threads": 44,
    "unlisted": []
   }
@@ -62,6 +86,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 35,
@@ -105,6 +132,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 43,
@@ -149,6 +179,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 32,
@@ -192,6 +225,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 32,
@@ -236,6 +272,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 30,
@@ -280,6 +319,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "block with no wakeup": 30,
@@ -323,6 +365,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -365,6 +410,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -407,6 +455,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -449,6 +500,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -491,6 +545,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -533,6 +590,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -575,6 +635,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,
@@ -617,6 +680,9 @@
     "soffice.bin",
     0
    ],
+   "events": {
+    "idle": {}
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0,

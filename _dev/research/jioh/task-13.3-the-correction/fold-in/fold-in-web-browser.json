@@ -1,37 +1,63 @@
 {
  "entry": "web-browser",
+ "event_path": [
+  [
+   "main:page.html",
+   0,
+   "chrome",
+   0
+  ],
+  [
+   "renderer",
+   1,
+   "Compositor",
+   0
+  ],
+  [
+   "renderer",
+   1,
+   "chrome",
+   0
+  ]
+ ],
+ "event_path_share": 0.9744,
  "keys": {
-  "distinct": 117,
-  "in_every_repeat": 74
+  "distinct": 118,
+  "in_every_repeat": 75
  },
  "launch": {
   "r01": {
    "continue": 70,
    "cpu_continuing": 0.8038,
+   "events": {},
    "threads": 193,
    "unlisted": []
   },
   "r02": {
    "continue": 95,
    "cpu_continuing": 0.8255,
+   "events": {},
    "threads": 227,
    "unlisted": []
   },
   "r03": {
    "continue": 80,
    "cpu_continuing": 0.9234,
+   "events": {},
    "threads": 173,
    "unlisted": []
   },
   "r04": {
    "continue": 70,
    "cpu_continuing": 0.8077,
+   "events": {},
    "threads": 191,
    "unlisted": []
   },
   "r05": {
    "continue": 86,
    "cpu_continuing": 0.8187,
+   "events": {},
    "threads": 208,
    "unlisted": []
   }
@@ -75,6 +101,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 27,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 60
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -112,7 +147,7 @@
    "threads": {
     "driven": 50,
     "idle": 50,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -131,6 +166,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 18,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -169,7 +213,7 @@
    "threads": {
     "driven": 50,
     "idle": 50,
-    "op": 74
+    "op": 75
    },
    "unlisted": {
     "driven": [],
@@ -188,6 +232,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 25,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -225,7 +278,7 @@
    "threads": {
     "driven": 60,
     "idle": 59,
-    "op": 86
+    "op": 87
    },
    "unlisted": {
     "driven": [],
@@ -244,6 +297,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 22,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 55
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -280,7 +342,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -299,6 +361,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 19,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 60
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -336,7 +407,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 80
+    "op": 81
    },
    "unlisted": {
     "driven": [],
@@ -355,6 +426,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 15,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -392,7 +472,7 @@
    "threads": {
     "driven": 50,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -411,6 +491,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 60
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -449,7 +538,7 @@
    "threads": {
     "driven": 50,
     "idle": 59,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -468,6 +557,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -507,7 +605,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 87
+    "op": 88
    },
    "unlisted": {
     "driven": [],
@@ -526,6 +624,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 3
@@ -563,7 +670,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -582,6 +689,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 22,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 62
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 2
@@ -619,7 +735,7 @@
    "threads": {
     "driven": 60,
     "idle": 50,
-    "op": 77
+    "op": 78
    },
    "unlisted": {
     "driven": [],
@@ -638,6 +754,14 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 29,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -676,7 +800,7 @@
    "threads": {
     "driven": 60,
     "idle": 51,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -695,6 +819,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 24,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 5
@@ -733,7 +866,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 84
+    "op": 85
    },
    "unlisted": {
     "driven": [],
@@ -752,6 +885,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 24,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -789,7 +931,7 @@
    "threads": {
     "driven": 68,
     "idle": 67,
-    "op": 82
+    "op": 83
    },
    "unlisted": {
     "driven": [],
@@ -808,6 +950,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -845,7 +996,7 @@
    "threads": {
     "driven": 44,
     "idle": 29,
-    "op": 78
+    "op": 79
    },
    "unlisted": {
     "driven": [],
@@ -864,6 +1015,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -902,7 +1062,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 85
+    "op": 86
    },
    "unlisted": {
     "driven": [],
@@ -921,6 +1081,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 21,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 61
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -958,7 +1127,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -977,6 +1146,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 13,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1014,7 +1192,7 @@
    "threads": {
     "driven": 50,
     "idle": 49,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -1033,6 +1211,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 17,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 60
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1070,7 +1257,7 @@
    "threads": {
     "driven": 60,
     "idle": 57,
-    "op": 94
+    "op": 95
    },
    "unlisted": {
     "driven": [],
@@ -1089,6 +1276,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 25,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 67
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1127,7 +1323,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 84
+    "op": 85
    },
    "unlisted": {
     "driven": [],
@@ -1146,6 +1342,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 25,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 2
@@ -1184,7 +1389,7 @@
    "threads": {
     "driven": 68,
     "idle": 57,
-    "op": 84
+    "op": 85
    },
    "unlisted": {
     "driven": [],
@@ -1203,6 +1408,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 29,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1240,7 +1454,7 @@
    "threads": {
     "driven": 52,
     "idle": 58,
-    "op": 74
+    "op": 75
    },
    "unlisted": {
     "driven": [],
@@ -1259,6 +1473,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 18,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1297,7 +1520,7 @@
    "threads": {
     "driven": 50,
     "idle": 59,
-    "op": 87
+    "op": 88
    },
    "unlisted": {
     "driven": [],
@@ -1316,6 +1539,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 23,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1353,7 +1585,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -1372,6 +1604,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 21,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 3
@@ -1410,7 +1651,7 @@
    "threads": {
     "driven": 51,
     "idle": 51,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -1429,6 +1670,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 19,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1468,7 +1718,7 @@
    "threads": {
     "driven": 48,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -1487,6 +1737,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 14,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1525,7 +1784,7 @@
    "threads": {
     "driven": 50,
     "idle": 50,
-    "op": 77
+    "op": 78
    },
    "unlisted": {
     "driven": [],
@@ -1544,6 +1803,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 17,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1582,7 +1850,7 @@
    "threads": {
     "driven": 51,
     "idle": 58,
-    "op": 77
+    "op": 78
    },
    "unlisted": {
     "driven": [],
@@ -1601,6 +1869,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 16,
+     "x placed": 2,
+     "x served": 3,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1639,7 +1916,7 @@
    "threads": {
     "driven": 50,
     "idle": 49,
-    "op": 78
+    "op": 79
    },
    "unlisted": {
     "driven": [],
@@ -1658,6 +1935,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 15,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1694,7 +1980,7 @@
    "threads": {
     "driven": 52,
     "idle": 59,
-    "op": 75
+    "op": 76
    },
    "unlisted": {
     "driven": [],
@@ -1713,6 +1999,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 26,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 55
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1751,7 +2046,7 @@
    "threads": {
     "driven": 59,
     "idle": 59,
-    "op": 80
+    "op": 81
    },
    "unlisted": {
     "driven": [],
@@ -1770,6 +2065,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 18,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1807,7 +2111,7 @@
    "threads": {
     "driven": 57,
     "idle": 57,
-    "op": 92
+    "op": 93
    },
    "unlisted": {
     "driven": [],
@@ -1826,6 +2130,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 21,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1863,7 +2176,7 @@
    "threads": {
     "driven": 60,
     "idle": 50,
-    "op": 77
+    "op": 78
    },
    "unlisted": {
     "driven": [],
@@ -1882,6 +2195,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 23,
+     "x placed": 2,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 1
@@ -1921,7 +2243,7 @@
    "threads": {
     "driven": 60,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -1940,6 +2262,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 22,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 57
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -1977,7 +2308,7 @@
    "threads": {
     "driven": 62,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -1997,6 +2328,14 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 20,
+     "x served": 3,
+     "x unserved": 59
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -2035,7 +2374,7 @@
    "threads": {
     "driven": 60,
     "idle": 50,
-    "op": 76
+    "op": 77
    },
    "unlisted": {
     "driven": [],
@@ -2054,6 +2393,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 26,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 56
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -2091,7 +2439,7 @@
    "threads": {
     "driven": 50,
     "idle": 50,
-    "op": 86
+    "op": 87
    },
    "unlisted": {
     "driven": [],
@@ -2110,6 +2458,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 32,
+     "x placed": 3,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -2148,7 +2505,7 @@
    "threads": {
     "driven": 51,
     "idle": 50,
-    "op": 85
+    "op": 86
    },
    "unlisted": {
     "driven": [],
@@ -2167,6 +2524,15 @@
     "chrome",
     0
    ],
+   "events": {
+    "idle": {},
+    "op": {
+     "x off path": 16,
+     "x placed": 1,
+     "x served": 2,
+     "x unserved": 58
+    }
+   },
    "odd": {
     "driven": {
      "several wakeups for one block": 0
@@ -2204,7 +2570,7 @@
    "threads": {
     "driven": 62,
     "idle": 50,
-    "op": 84
+    "op": 85
    },
    "unlisted": {
     "driven": [],

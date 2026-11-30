@@ -5,23 +5,25 @@
  "record_from_us": 0,
  "span_us": 605002146,
  "file": {
-  "tasks": 75,
-  "processes": 11,
-  "wake_events": 80307,
-  "wakes_sent": 0,
-  "bytes": 5055024,
-  "keystrokes_marked": 0
+  "tasks": 76,
+  "processes": 12,
+  "wake_events": 80304,
+  "wakes_sent": 6,
+  "bytes": 5059804,
+  "keystrokes_marked": 0,
+  "events_marked": 3,
+  "timers_marked": 40
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.26,
-  "trace_lines": 204428,
+  "wall_s": 0.21,
+  "trace_lines": 204435,
   "guards": [],
   "guard_count": 0
  },
  "replay": {
-  "cpu_us_file": 23990724,
-  "cpu_us_trace": 23990724,
+  "cpu_us_file": 23990818,
+  "cpu_us_trace": 23990818,
   "threads_cpu_differ": {},
   "threads_cpu_differ_n": 0,
   "threads_with_runs_unended": {},
@@ -32,18 +34,18 @@
    "p50": 9,
    "p90": 355,
    "p99": 3416,
-   "n": 80307,
+   "n": 80308,
    "max": 13528
   },
   "wait_us_sim": {
    "p50": 0,
    "p90": 844,
    "p99": 12738,
-   "n": 80307,
+   "n": 80310,
    "max": 33793
   },
   "busiest_threads": {
-   "app.t214 renderer/0/chrome": {
+   "app.t215 renderer/0/chrome": {
     "cpu_us": 12161818,
     "runs": 2545,
     "record_wait_us": {
@@ -61,7 +63,7 @@
      "max": 27591
     }
    },
-   "app.t192 main:page.html/0/chrome": {
+   "app.t193 main:page.html/0/chrome": {
     "cpu_us": 2706502,
     "runs": 11613,
     "record_wait_us": {
@@ -79,7 +81,7 @@
      "max": 32765
     }
    },
-   "app.t205 renderer/0/ThreadPoolForeg": {
+   "app.t206 renderer/0/ThreadPoolForeg": {
     "cpu_us": 2348993,
     "runs": 5318,
     "record_wait_us": {
@@ -97,7 +99,7 @@
      "max": 21194
     }
    },
-   "app.t011 gpu-process/0/VizCompositorTh": {
+   "app.t012 gpu-process/0/VizCompositorTh": {
     "cpu_us": 2133254,
     "runs": 5027,
     "record_wait_us": {
@@ -115,7 +117,7 @@
      "max": 27835
     }
    },
-   "app.t206 renderer/0/ThreadPoolForeg": {
+   "app.t207 renderer/0/ThreadPoolForeg": {
     "cpu_us": 1062555,
     "runs": 2939,
     "record_wait_us": {
@@ -133,7 +135,7 @@
      "max": 23758
     }
    },
-   "app.t207 renderer/0/ThreadPoolForeg": {
+   "app.t208 renderer/0/ThreadPoolForeg": {
     "cpu_us": 997908,
     "runs": 1915,
     "record_wait_us": {
@@ -151,7 +153,7 @@
      "max": 30038
     }
    },
-   "app.t163 main:page.html/0/Chrome_IOThread": {
+   "app.t164 main:page.html/0/Chrome_IOThread": {
     "cpu_us": 435272,
     "runs": 17062,
     "record_wait_us": {
@@ -169,7 +171,7 @@
      "max": 29627
     }
    },
-   "app.t279 utility:network.mojom.NetworkService/0/Chrome_ChildIOT": {
+   "app.t280 utility:network.mojom.NetworkService/0/Chrome_ChildIOT": {
     "cpu_us": 364563,
     "runs": 1905,
     "record_wait_us": {
@@ -203,6 +205,21 @@
    "max": null
   },
   "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": 15,
+   "p90": 391,
+   "p99": 2142,
+   "n": 42,
+   "max": 2142
+  },
+  "app_latency_us_sim": {
+   "p50": 98,
+   "p90": 6283,
+   "p99": 21694,
+   "n": 43,
+   "max": 21694
+  },
+  "app_rows_censored": 0,
   "last_run_end_us": {
    "record": 604881641,
    "sim": 604881604
@@ -213,13 +230,13 @@
    "p50": 0,
    "p90": 6972,
    "p99": 15887,
-   "n": 80307,
+   "n": 80308,
    "max": 40280
   },
   "share_over_1ms": 0.2825,
   "share_over_10ms": 0.0521,
   "by_100s_window_on_the_keystroke_path": {
-   "app.t200 renderer/0/Compositor": [
+   "app.t201 renderer/0/Compositor": [
     {
      "p50": 0,
      "n": 626,
@@ -256,21 +273,21 @@
      "max": 0
     }
    ],
-   "app.t217 renderer/1/Compositor": [
+   "app.t218 renderer/1/Compositor": [
     {
      "p50": 0,
      "n": 57,
      "max": 11966
     }
    ],
-   "app.t232 renderer/2/Compositor": [
+   "app.t233 renderer/2/Compositor": [
     {
      "p50": 0,
      "n": 64,
      "max": 9708
     }
    ],
-   "app.t248 renderer/3/Compositor": [
+   "app.t249 renderer/3/Compositor": [
     {
      "p50": 0,
      "n": 2,
@@ -280,7 +297,7 @@
   },
   "threads_by_median_lag": [
    [
-    "app.t298 utility:storage.mojom.StorageService/0/Chrome_ChildIOT",
+    "app.t299 utility:storage.mojom.StorageService/0/Chrome_ChildIOT",
     {
      "p50": 6882,
      "p90": 18297,
@@ -290,7 +307,7 @@
     }
    ],
    [
-    "app.t199 renderer/0/Chrome_ChildIOT",
+    "app.t200 renderer/0/Chrome_ChildIOT",
     {
      "p50": 785,
      "p90": 9866,
@@ -300,7 +317,7 @@
     }
    ],
    [
-    "app.t188 main:page.html/0/ThreadPoolSingl",
+    "app.t189 main:page.html/0/ThreadPoolSingl",
     {
      "p50": 660,
      "p90": 11687,
@@ -310,7 +327,7 @@
     }
    ],
    [
-    "app.t163 main:page.html/0/Chrome_IOThread",
+    "app.t164 main:page.html/0/Chrome_IOThread",
     {
      "p50": 112,
      "p90": 8562,
@@ -320,7 +337,7 @@
     }
    ],
    [
-    "app.t216 renderer/1/Chrome_ChildIOT",
+    "app.t217 renderer/1/Chrome_ChildIOT",
     {
      "p50": 96,
      "p90": 6783,
@@ -330,7 +347,7 @@
     }
    ],
    [
-    "app.t284 utility:network.mojom.NetworkService/0/ThreadPoolForeg",
+    "app.t285 utility:network.mojom.NetworkService/0/ThreadPoolForeg",
     {
      "p50": 19,
      "p90": 13627,
@@ -340,23 +357,23 @@
     }
    ],
    [
-    "app.t000 gpu-process/0/Chrome_ChildIOT",
+    "app.t000 chrome_crashpad/0/chrome_crashpad",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 1,
+     "max": 0
+    }
+   ],
+   [
+    "app.t001 gpu-process/0/Chrome_ChildIOT",
     {
      "p50": 0,
      "p90": 5226,
      "p99": 13183,
      "n": 4686,
      "max": 31484
-    }
-   ],
-   [
-    "app.t002 gpu-process/0/HangWatcher",
-    {
-     "p50": 0,
-     "p90": 0,
-     "p99": 0,
-     "n": 61,
-     "max": 0
     }
    ]
   ],

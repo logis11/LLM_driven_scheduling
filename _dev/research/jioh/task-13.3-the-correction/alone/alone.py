@@ -52,10 +52,10 @@ def main():
     from harness.reader import read_run_file, read_trace
 
     reg = threads.registry()[a.entry]
-    asset = next(x for x in reg["assets"] if x.get("repeat") == a.repeat)
+    asset = next(x for x in reg["assets"] if x.get("repeat") == a.repeat and a.phase in x.get("phases", {}))
     doc = threads._load(asset["name"])
     ph = doc["phases"][a.phase]
-    q = threads._next_quiescent(ph["busy"], 0)
+    q = 0 if a.phase == "launch" else threads._next_quiescent(ph["busy"], 0)   # a launch from its own start (D13)
     span = ph["span_us"]
     take = span - q
     slices = [{"file_from": 0, "take": take, "asset": asset["name"], "repeat": a.repeat, "phase": a.phase,

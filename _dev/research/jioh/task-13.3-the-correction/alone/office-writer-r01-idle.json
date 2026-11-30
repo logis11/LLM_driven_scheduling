@@ -1,0 +1,110 @@
+{
+ "entry": "office-writer",
+ "repeat": 1,
+ "phase": "idle",
+ "record_from_us": 0,
+ "span_us": 120002150,
+ "file": {
+  "tasks": 1,
+  "processes": 2,
+  "wake_events": 415,
+  "wakes_sent": 0,
+  "bytes": 26605,
+  "keystrokes_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.01,
+  "trace_lines": 1248,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 67944,
+  "cpu_us_trace": 67944,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 24,
+   "p90": 38,
+   "p99": 52,
+   "n": 415,
+   "max": 54
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 0,
+   "n": 415,
+   "max": 0
+  },
+  "busiest_threads": {
+   "app.t033 soffice.bin/0/soffice.bin": {
+    "cpu_us": 67944,
+    "runs": 415,
+    "record_wait_us": {
+     "p50": 24,
+     "p90": 38,
+     "p99": 52,
+     "n": 415,
+     "max": 54
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 415,
+     "max": 0
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 119705123,
+   "sim": 119705102
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 0,
+   "n": 415,
+   "max": 0
+  },
+  "share_over_1ms": 0.0,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t033 soffice.bin/0/soffice.bin",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 415,
+     "max": 0
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

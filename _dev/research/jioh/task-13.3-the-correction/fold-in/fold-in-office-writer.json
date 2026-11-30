@@ -1,0 +1,653 @@
+{
+ "entry": "office-writer",
+ "keys": {
+  "distinct": 3,
+  "in_every_repeat": 3
+ },
+ "launch": {
+  "r01": {
+   "continue": 3,
+   "cpu_continuing": 0.9619,
+   "threads": 44,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 3,
+   "cpu_continuing": 0.964,
+   "threads": 44,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 3,
+   "cpu_continuing": 0.9611,
+   "threads": 44,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 3,
+   "cpu_continuing": 0.9628,
+   "threads": 44,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 3,
+   "cpu_continuing": 0.9636,
+   "threads": 44,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 6,
+  "total": 6,
+  "wakes": 181,
+  "wakes_in_edges": 181
+ },
+ "path": [
+  [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ]
+ ],
+ "path_share": 1.0,
+ "repeats": {
+  "r01": {
+   "chains": {
+    "served": 1568
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 35,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 131.963,
+     "p50": 0.0,
+     "p99": 0.172
+    },
+    "idle": {
+     "max": 0.34,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35341238784",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r02": {
+   "chains": {
+    "served": 1618
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 43,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "block with no wakeup": 1,
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 147.474,
+     "p50": 0.0,
+     "p99": 0.267
+    },
+    "idle": {
+     "max": 0.366,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35341485208",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r03": {
+   "chains": {
+    "served": 1499
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 32,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 74.443,
+     "p50": 0.0,
+     "p99": 0.051
+    },
+    "idle": {
+     "max": 0.332,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35341238784",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r04": {
+   "chains": {
+    "served": 995
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 32,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "block with no wakeup": 1,
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 96.581,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.381,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35341238784",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r05": {
+   "chains": {
+    "served": 885
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 30,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "block with no wakeup": 1,
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 120.731,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.388,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35341238784",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r06": {
+   "chains": {
+    "served": 625
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "block with no wakeup": 30,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 144.322,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.321,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35430758081",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r07": {
+   "chains": {
+    "served": 857
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 165.585,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.291,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35432930785",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r08": {
+   "chains": {
+    "served": 691
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 100.906,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.335,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35434332697",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r09": {
+   "chains": {
+    "served": 745
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 169.738,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.4,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35435880078",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r10": {
+   "chains": {
+    "served": 737
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 153.515,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.278,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35437191456",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r11": {
+   "chains": {
+    "served": 1394
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 165.163,
+     "p50": 0.0,
+     "p99": 0.032
+    },
+    "idle": {
+     "max": 0.276,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35438537682",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r12": {
+   "chains": {
+    "served": 786
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 123.002,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.347,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35440351728",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r13": {
+   "chains": {
+    "served": 719
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 83.069,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "idle": {
+     "max": 0.361,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35441577685",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  },
+  "r14": {
+   "chains": {
+    "served": 1455
+   },
+   "deliver": [
+    "soffice.bin",
+    0,
+    "soffice.bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 161.357,
+     "p50": 0.0,
+     "p99": 0.137
+    },
+    "idle": {
+     "max": 0.274,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35443052230",
+   "threads": {
+    "driven": 3,
+    "idle": 1
+   },
+   "unlisted": {
+    "driven": [],
+    "idle": []
+   }
+  }
+ }
+}

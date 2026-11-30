@@ -23,3 +23,18 @@ The keystroke's latency to the input-serving thread's service (metrics doc §6.1
 Neither cause is a fault of the replayed work, which matches the record to the microsecond. In the idle phase the runs wait p99 0.97 ms in the simulator against 0.62 ms in the record, and run behind their record by 0.24 ms at p99.
 
 Two faults the check found were fixed before these runs: a hop placed partway into a run carried the keystroke on by a send earlier in that run (`dataset/tools/meas/threads/chains.py`; six keystrokes served before they were sent in repeat 1), and a derived file's window did not take its base's draw (9.18 spec, decision 1).
+
+## The other typing applications (plan step 2)
+
+The summaries `office-writer-*`, `web-browser-*` and `mail-client-*` beside this file: one repeat of each phase and one launch (D13), each alone on the lane under the boot default. Every one replays its record's CPU to the microsecond, with no guards and every thread's runs complete; the last run ends within 42 µs of the record's.
+
+| | keystroke latency p99, record / simulator | wait p99, record / simulator |
+|---|---|---|
+| Writer, repeat 1 driven | 38 µs / 0 µs | 36 µs / 0 µs |
+| Chrome, repeat 1 driven | 649 µs / 756 µs | 516 µs / 644 µs |
+| Thunderbird, repeat 1 driven | 55 µs / 90 µs | 1.51 ms / 1.71 ms |
+| Chrome, repeat 1 page loads | — | 3.42 ms / 12.7 ms |
+| Thunderbird, repeat 1 sends | — | 1.85 ms / 2.55 ms |
+| the three launches, repeat 1 | — | 0.58–2.73 ms / 2.1–9.0 ms |
+
+Writer's main thread is alone on an idle lane in the simulator and runs at once; the record carries Linux's own wakeup latency on a CPU the runner's agent shares. Where many threads are runnable together — the launches, Chrome's page loads, Thunderbird's idle phase (repeat 9: 2.24 ms / 8.99 ms) — the waits are the policy's, MLFQ's 10 ms slice against Linux's scheduler, as in VS Code's tail.

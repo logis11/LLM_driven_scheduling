@@ -1,0 +1,2028 @@
+{
+ "entry": "mail-client",
+ "keys": {
+  "distinct": 603,
+  "in_every_repeat": 14
+ },
+ "launch": {
+  "r01": {
+   "continue": 49,
+   "cpu_continuing": 0.9012,
+   "threads": 234,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 54,
+   "cpu_continuing": 0.9147,
+   "threads": 243,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 49,
+   "cpu_continuing": 0.9038,
+   "threads": 232,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 59,
+   "cpu_continuing": 0.9147,
+   "threads": 248,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 56,
+   "cpu_continuing": 0.9137,
+   "threads": 248,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 3638,
+  "total": 5142,
+  "wakes": 3872513,
+  "wakes_in_edges": 3796574
+ },
+ "path": [
+  [
+   "thunderbird-bin",
+   0,
+   "thunderbird-bin",
+   0
+  ]
+ ],
+ "path_share": 1.0,
+ "repeats": {
+  "r01": {
+   "chains": {
+    "served": 603
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    },
+    "op": {
+     "several wakeups for one block": 8,
+     "waker not running at its wakeup": 13
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 84.004,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "op": {
+     "max": 1530.407,
+     "p50": 0.0,
+     "p99": 1110.406
+    }
+   },
+   "run_id": "36281716850",
+   "threads": {
+    "driven": 75,
+    "op": 332
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r02": {
+   "chains": {
+    "served": 1059
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    },
+    "op": {
+     "several wakeups for one block": 5,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 43.065,
+     "p50": 0.0,
+     "p99": 0.075
+    },
+    "op": {
+     "max": 1434.349,
+     "p50": 0.0,
+     "p99": 1075.244
+    }
+   },
+   "run_id": "36281557239",
+   "threads": {
+    "driven": 75,
+    "op": 357
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r03": {
+   "chains": {
+    "served": 1208
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0
+    },
+    "op": {
+     "several wakeups for one block": 4,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 98.661,
+     "p50": 0.0,
+     "p99": 0.144
+    },
+    "op": {
+     "max": 1431.999,
+     "p50": 0.0,
+     "p99": 1128.006
+    }
+   },
+   "run_id": "36281381848",
+   "threads": {
+    "driven": 77,
+    "op": 343
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r04": {
+   "chains": {
+    "served": 252
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0
+    },
+    "op": {
+     "several wakeups for one block": 5,
+     "waker not running at its wakeup": 8
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 52.776,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "op": {
+     "max": 1482.433,
+     "p50": 0.0,
+     "p99": 1090.036
+    }
+   },
+   "run_id": "36281557239",
+   "threads": {
+    "driven": 69,
+    "op": 328
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r05": {
+   "chains": {
+    "served": 571
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 1,
+     "waker not running at its wakeup": 1
+    },
+    "op": {
+     "several wakeups for one block": 9,
+     "waker not running at its wakeup": 6
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 36.314,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "op": {
+     "max": 1478.086,
+     "p50": 0.0,
+     "p99": 1093.826
+    }
+   },
+   "run_id": "36281614342",
+   "threads": {
+    "driven": 73,
+    "op": 363
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r06": {
+   "chains": {
+    "served": 784
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    },
+    "op": {
+     "several wakeups for one block": 9,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 40.851,
+     "p50": 0.0,
+     "p99": 0.036
+    },
+    "op": {
+     "max": 1449.92,
+     "p50": 0.0,
+     "p99": 1076.452
+    }
+   },
+   "run_id": "36281381848",
+   "threads": {
+    "driven": 73,
+    "op": 324
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r07": {
+   "chains": {
+    "served": 1045
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    },
+    "op": {
+     "several wakeups for one block": 6,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 74.047,
+     "p50": 0.0,
+     "p99": 0.077
+    },
+    "op": {
+     "max": 1518.293,
+     "p50": 0.0,
+     "p99": 1087.788
+    }
+   },
+   "run_id": "36281557239",
+   "threads": {
+    "driven": 77,
+    "op": 317
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r08": {
+   "chains": {
+    "served": 1069
+   },
+   "deliver": [
+    "thunderbird-bin",
+    0,
+    "thunderbird-bin",
+    0
+   ],
+   "odd": {
+    "driven": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    },
+    "op": {
+     "several wakeups for one block": 3,
+     "waker not running at its wakeup": 12
+    }
+   },
+   "ops": 25,
+   "placed_at_depth": {},
+   "quiet_wait_ms": {
+    "driven": {
+     "max": 86.277,
+     "p50": 0.0,
+     "p99": 0.0
+    },
+    "op": {
+     "max": 1426.155,
+     "p50": 0.0,
+     "p99": 1083.277
+    }
+   },
+   "run_id": "36281614342",
+   "threads": {
+    "driven": 75,
+    "op": 368
+   },
+   "unlisted": {
+    "driven": [],
+    "op": []
+   }
+  },
+  "r09": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 35.761,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35439754133",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r10": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 33.661,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35440191916",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r11": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.975,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35439754133",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r12": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.581,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35439957879",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r13": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 42.476,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35439754133",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r14": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 43.461,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35442944585",
+   "threads": {
+    "idle": 54
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r15": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 34.076,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35445710972",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r16": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 42.113,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35448812203",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r17": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 28.981,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35451594065",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r18": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.418,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35452970606",
+   "threads": {
+    "idle": 51
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r19": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 46.627,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35454193433",
+   "threads": {
+    "idle": 48
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r20": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.133,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35455407756",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r21": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 42.795,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35456609084",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r22": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.007,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35457798981",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r23": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 50.011,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35458951843",
+   "threads": {
+    "idle": 47
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r24": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 28.404,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35460233076",
+   "threads": {
+    "idle": 54
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r25": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.36,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35461409718",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r26": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.115,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35462633106",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r27": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 30.196,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35463796132",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r28": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.996,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35464964672",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r29": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.202,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35466093426",
+   "threads": {
+    "idle": 53
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r30": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.863,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35467262885",
+   "threads": {
+    "idle": 47
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r31": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.903,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35468458977",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r32": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.033,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35469688606",
+   "threads": {
+    "idle": 51
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r33": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.298,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35470844610",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r34": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.023,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35471955893",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r35": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 32.581,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35473113054",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r36": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 34.582,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35474279792",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r37": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.187,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35477787920",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r38": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.872,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35479016867",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r39": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.311,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35480007141",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r40": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.339,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35481149550",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r41": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.168,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35482217850",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r42": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.751,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35483234664",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r43": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.758,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35484289975",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r44": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.085,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35485420183",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r45": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.487,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35486427711",
+   "threads": {
+    "idle": 54
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r46": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.651,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35487486347",
+   "threads": {
+    "idle": 53
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r47": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 34.775,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35488471378",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r48": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.171,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35489472727",
+   "threads": {
+    "idle": 47
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r49": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.327,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35490452186",
+   "threads": {
+    "idle": 48
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r50": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.139,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35491508744",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r51": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.156,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "35492617691",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r52": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.893,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r53": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 45.814,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r54": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 33.181,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36419094146",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r55": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 32.361,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36419094146",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r56": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 34.744,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r57": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.224,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36419285145",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r58": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.736,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36419285145",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r59": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.541,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36419285145",
+   "threads": {
+    "idle": 56
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r60": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.044,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r61": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.159,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 53
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r62": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 36.801,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r63": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.227,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r64": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.158,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36421172485",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r65": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.294,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36421538907",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r66": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.141,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r67": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 38.061,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r68": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.326,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r69": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 33.975,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r70": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 31.416,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36423184834",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r71": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 45.27,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 48
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r72": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 30.587,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r73": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 31.288,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36423379655",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r74": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.374,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36423379655",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r75": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 35.92,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36423567712",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r76": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.647,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r77": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 20.37,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r78": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.616,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36425156493",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r79": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 42.094,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r80": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.74,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36425576916",
+   "threads": {
+    "idle": 53
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r81": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 37.527,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36425576916",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r82": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 41.284,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r83": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.6,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36425576916",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r84": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 40.775,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36418991329",
+   "threads": {
+    "idle": 50
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r85": {
+   "odd": {
+    "idle": {
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 39.372,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "36425791600",
+   "threads": {
+    "idle": 52
+   },
+   "unlisted": {
+    "idle": []
+   }
+  }
+ }
+}

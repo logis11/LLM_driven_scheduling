@@ -1,0 +1,116 @@
+[
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   1
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 14,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   2
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.772,
+  "observed": 95,
+  "p": 9.93128621302699e-160,
+  "ratio": 122.999,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   2
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.138,
+  "observed": 28,
+  "p": 2.1558911059291617e-54,
+  "ratio": 203.587,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   0
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 15,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   1
+  ],
+  "waker": [
+   "soffice.bin",
+   0,
+   "soffice.bin",
+   2
+  ]
+ }
+]

@@ -181,3 +181,20 @@ A thread's wait for a wake from outside the tree, or for a recorded wake between
 Ground: in `c6-dual` compiled on VS Code's streams, the 4,547,051 top-level wakes take 368 MB and their 4,534,673 `WAIT`s on `event:` channels 195 MB, 83 % of the 679 MB file, with 6.95 GB peak memory to compile and 6.35 GB to simulate on the 16 GB machine the RQ0 run used (`docs/rq0-run-record.md`). Each such channel is one thread's own, and each wake on it pairs with one `WAIT` in order, so the two parts carry one instant. The traces are byte-identical between the two forms for VS Code's repeat 1, driven (1,710,681 lines) and idle (301,970 lines); the three alone-on-the-lane summaries are unchanged but for the file's size (`alone/`).
 
 Known effect: `c6-dual` on the same streams is 266 MB, 4.71 GB peak memory to compile (89 s) and 4.78 GB to simulate (24.5 s), its trace 3.82 GB as before. The whole corrected set's sizes are measured before the bless.
+
+## D15 — An operation replays one recorded operation whole (2026-11-30, 인지오)
+
+A replayed entry's operation — Chrome's page load, Thunderbird's send — replays one seed-drawn recorded operation of its name, a repeat's operation phase and one of its operations, from its trigger, the driver's action (D2), to its completion. Its length is that operation's own. The segment it falls in is cut around it and re-enters its own draw past it, at the next quiescent point (D2). No keystroke falls inside it. A later operation starts no earlier than the one before it ends. The compile report states each operation's window, as it did.
+
+Ground: decision 6 keeps a keystroke with the response the campaign measured for it; an operation's work and its duration are one record in the same way. The operation phases hold, per repeat, 56 page loads (`meas-ci:interactive:2026-09-20`, 446–1,013 ms) and 25 sends (`meas-ci:interactive:2026-09-27`, 2.8–3.5 s), each with its trigger and completion in the driver's `ops.jsonl`. The pooled duration tables stay as stated statistics (decision 16).
+
+## D16 — What the fold-in reads in the trees beyond VS Code's (2026-11-30, read while building)
+
+- The harness's own processes the snapshots list beside the application (`bash`, `Xvfb`, the `python3` probes; `campaign/analyze.py`'s `HARNESS_COMMS`, whose rows its loader already drops) are not processes of the tree. VS Code's snapshots list none.
+- A delivering thread named in the entry's table where the X server's most-woken thread is not it: in Chrome's repeat 1 the X server wakes the GPU process's `VizCompositorTh` most (945 times in the driven phase, its frame presentation) and the browser's main thread first after every one of the 153 keystrokes.
+- Where the delivering thread serves its keystrokes itself — Writer's and Thunderbird's main threads, the X server waking them first after every keystroke (604 in Thunderbird's repeat 1), Writer's holding 99.97 % of each keystroke window's CPU (13.2's audit) — the keystroke's row is that thread's input line, under the application's instance id.
+- An operation's transient processes, which the snapshots never see, are read from the driver's `ops.jsonl` lists (`campaign/analyze.py`'s `pid_roles`), their comm from the rows; one of whose threads none runs is not read.
+- An entry pools several sources — Thunderbird's driven phase and send from `meas-ci:interactive:2026-09-27`, its idle phase from `meas-ci:interactive:2026-09-19` over two releases — its files numbered by source, then repeat, each beside its landing's own repeat number.
+- The launch's tree is the launched process and every descendant by the fork rows (the desktop campaign's D135), every comm of it kept; a thread takes the comm it ends the launch with. Writer's launch repeat 1 reads 1,655.2 ms of CPU against the campaign's 1,655.4 ms.
+
+Known effect, until plan step 9 (decision 22): a launch's short-lived processes — Writer's `sh`, `sed`, `grep`, `gpg`, `uname` among 25 — are listed for the task's whole lifetime, so the daemon shows them while the application runs.

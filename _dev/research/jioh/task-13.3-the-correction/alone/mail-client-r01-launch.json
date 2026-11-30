@@ -1,0 +1,306 @@
+{
+ "entry": "mail-client",
+ "repeat": 1,
+ "phase": "launch",
+ "record_from_us": 0,
+ "span_us": 408917055,
+ "file": {
+  "tasks": 234,
+  "processes": 67,
+  "wake_events": 13109,
+  "wakes_sent": 0,
+  "bytes": 858486,
+  "keystrokes_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.04,
+  "trace_lines": 40316,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 3207946,
+  "cpu_us_trace": 3207946,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 7,
+   "p90": 87,
+   "p99": 2331,
+   "n": 13109,
+   "max": 6816
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 88,
+   "p99": 7615,
+   "n": 13109,
+   "max": 22151
+  },
+  "busiest_threads": {
+   "app.t775 thunderbird-bin/0/thunderbird-bin": {
+    "cpu_us": 2051684,
+    "runs": 2235,
+    "record_wait_us": {
+     "p50": 9,
+     "p90": 22,
+     "p99": 1599,
+     "n": 2235,
+     "max": 4664
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 32,
+     "p99": 803,
+     "n": 2235,
+     "max": 16374
+    }
+   },
+   "app.t061 WebExtensions/0/WebExtensions": {
+    "cpu_us": 177799,
+    "runs": 236,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 14,
+     "p99": 1920,
+     "n": 236,
+     "max": 4852
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 54,
+     "p99": 4746,
+     "n": 236,
+     "max": 12119
+    }
+   },
+   "app.t325 thunderbird-bin/0/Renderer": {
+    "cpu_us": 117748,
+    "runs": 245,
+    "record_wait_us": {
+     "p50": 17,
+     "p90": 663,
+     "p99": 3098,
+     "n": 245,
+     "max": 4076
+    },
+    "sim_wait_us": {
+     "p50": 8,
+     "p90": 194,
+     "p99": 8122,
+     "n": 245,
+     "max": 12194
+    }
+   },
+   "app.t526 thunderbird-bin/0/TaskCon~ller #0": {
+    "cpu_us": 98602,
+    "runs": 740,
+    "record_wait_us": {
+     "p50": 4,
+     "p90": 189,
+     "p99": 2780,
+     "n": 740,
+     "max": 6816
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 3,
+     "p99": 8977,
+     "n": 740,
+     "max": 17467
+    }
+   },
+   "app.t056 WebExtensions/0/TaskCon~ller #0": {
+    "cpu_us": 61604,
+    "runs": 171,
+    "record_wait_us": {
+     "p50": 4,
+     "p90": 38,
+     "p99": 2586,
+     "n": 171,
+     "max": 3669
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 11,
+     "p99": 5484,
+     "n": 171,
+     "max": 6099
+    }
+   },
+   "app.t527 thunderbird-bin/0/TaskCon~ller #1": {
+    "cpu_us": 56739,
+    "runs": 177,
+    "record_wait_us": {
+     "p50": 7,
+     "p90": 486,
+     "p99": 2937,
+     "n": 177,
+     "max": 3171
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 139,
+     "p99": 9391,
+     "n": 177,
+     "max": 9891
+    }
+   },
+   "app.t094 gfxtest/0/gfxtest": {
+    "cpu_us": 54827,
+    "runs": 22,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 2199,
+     "p99": 2508,
+     "n": 22,
+     "max": 2508
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 8976,
+     "n": 22,
+     "max": 8976
+    }
+   },
+   "app.t007 RDD Process/0/RDD Process": {
+    "cpu_us": 49582,
+    "runs": 14,
+    "record_wait_us": {
+     "p50": 13,
+     "p90": 297,
+     "p99": 2635,
+     "n": 14,
+     "max": 2635
+    },
+    "sim_wait_us": {
+     "p50": 67,
+     "p90": 7775,
+     "p99": 11510,
+     "n": 14,
+     "max": 11510
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "last_run_end_us": {
+   "record": 408515372,
+   "sim": 408515343
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 435,
+   "p99": 9594,
+   "n": 13109,
+   "max": 21359
+  },
+  "share_over_1ms": 0.0719,
+  "share_over_10ms": 0.0087,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t129 snapctl/1/snapctl",
+    {
+     "p50": 8169,
+     "p90": 8169,
+     "p99": 8169,
+     "n": 2,
+     "max": 8169
+    }
+   ],
+   [
+    "app.t127 snapctl/1/snapctl",
+    {
+     "p50": 5604,
+     "p90": 5613,
+     "p99": 5613,
+     "n": 4,
+     "max": 5613
+    }
+   ],
+   [
+    "app.t327 thunderbird-bin/0/SSL Cert #1",
+    {
+     "p50": 5005,
+     "p90": 7271,
+     "p99": 7271,
+     "n": 8,
+     "max": 7271
+    }
+   ],
+   [
+    "app.t019 WebExtensions/0/RemoteLzyStream",
+    {
+     "p50": 4511,
+     "p90": 4700,
+     "p99": 4700,
+     "n": 3,
+     "max": 4700
+    }
+   ],
+   [
+    "app.t323 thunderbird-bin/0/QuotaManager IO",
+    {
+     "p50": 4256,
+     "p90": 7118,
+     "p99": 8642,
+     "n": 47,
+     "max": 8642
+    }
+   ],
+   [
+    "app.t344 thunderbird-bin/0/StreamTrans #21",
+    {
+     "p50": 3683,
+     "p90": 3683,
+     "p99": 3683,
+     "n": 2,
+     "max": 3683
+    }
+   ],
+   [
+    "app.t335 thunderbird-bin/0/StreamTrans #13",
+    {
+     "p50": 3591,
+     "p90": 4994,
+     "p99": 5060,
+     "n": 20,
+     "max": 5060
+    }
+   ],
+   [
+    "app.t128 snapctl/1/snapctl",
+    {
+     "p50": 3443,
+     "p90": 8059,
+     "p99": 8059,
+     "n": 3,
+     "max": 8059
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

@@ -2,6 +2,13 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-30 — a replayed application whose delivering thread serves its keystrokes (jioh 13.3)
+
+Decided by 인지오 (the sub-task's changelog, D16). The scoring spec's and the guard spec's bytes are unchanged.
+
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.12): an application with a delivering thread and no input-serving thread of its own — Writer's and Thunderbird's main threads serve the keystrokes they are woken by — has its keystroke rows from that thread's `input` lines, under the application's instance id.
+- Tests: `test_primitives.py`, one.
+
 ## 2026-11-30 — a replayed thread's wake from outside as one step, `WAIT_UNTIL` (jioh 13.3)
 
 Decided by 인지오 (the sub-task's changelog, D14). In force since 인경민 and 박이안 agreed to it in person (2026-11-30; decision 20). The scoring spec's and the guard spec's bytes are unchanged, and so is every row: the trace is the one the two-part form gives.

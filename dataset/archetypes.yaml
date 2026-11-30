@@ -89,6 +89,11 @@ archetypes:
     params:
       launch:
         {stream: launch-office-writer, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 14 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches
+      # (dataset/thread-streams.yaml); the main thread delivers and serves the keystrokes (changelog D1, D12, D13)
+      threads:
+        {entry: office-writer, deliver: [soffice.bin, 0, soffice.bin, 0], serve: [soffice.bin, 0, soffice.bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}
       input_run:
         {dist: quantiles, p: [2049, 2364, 2532, 2850, 3230, 6328, 9551, 10167, 11367, 62153], min: 0, max: 194092, means: [1870.685, 2236.17, 2449.671, 2703.725, 3043.957, 3988.081, 8731.309, 9832.528, 10615.573, 13356.447, 166364.952], sampling: per-iteration, source: "meas-ci:interactive:2026-09-18"}
       stimulus:
@@ -257,6 +262,12 @@ archetypes:
     params:
       launch:
         {stream: launch-mail-client, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 8 pooled repeats of the driven phase and the send and the 77 of the idle phase, a task arriving mid-file
+      # first replaying one of the 5 pooled launches, a send one recorded send (dataset/thread-streams.yaml); the main
+      # thread delivers and serves the keystrokes (changelog D1, D12, D13)
+      threads:
+        {entry: mail-client, deliver: [thunderbird-bin, 0, thunderbird-bin, 0], serve: [thunderbird-bin, 0, thunderbird-bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-27"}
       input_run:
         {dist: quantiles, p: [2512, 2890, 3210, 3802, 4652, 5793, 6741, 8835, 47869, 130088], min: 1724, max: 219349, means: [2305.741, 2727.825, 3059.923, 3527.053, 4225.718, 5219.134, 6171.865, 7487.995, 17918.894, 73530.175, 197501.311], sampling: per-iteration, source: "meas-ci:interactive:2026-09-27"}
       stimulus:
@@ -494,6 +505,12 @@ archetypes:
     params:
       launch:
         {stream: launch-web-browser, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 38 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches, a page load one
+      # recorded page load (dataset/thread-streams.yaml); the browser's main thread delivers the keystrokes, the
+      # typed-into page's renderer main thread serves them (changelog D1, D3, D4, D13)
+      threads:
+        {entry: web-browser, deliver: ["main:page.html", 0, chrome, 0], serve: [renderer, 1, chrome, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-20"}
       input_run:
         {dist: quantiles, p: [0, 2686, 2931, 3463, 4072, 4731, 5530, 6232, 10491, 21298], min: 0, max: 108991, means: [0, 2182.462, 2818.833, 3206.32, 3788.456, 4372.86, 5060.035, 5823.981, 7636.888, 12424.809, 56568.485], sampling: per-iteration, source: "meas-ci:interactive:2026-09-20"}
       stimulus:

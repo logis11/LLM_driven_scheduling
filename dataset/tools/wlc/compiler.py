@@ -190,6 +190,7 @@ def _thread_tasks(timeline, task, iid, entry, params, wakes):
         b.head = th.id == head
         if b.head:
             b.replay, b.processes, b.focus_process = report, processes, report["focus_process"]
+            b.operations = report["operations"]   # D15: each operation's window, as the compile report states one
         builds.append(b)
     return builds
 

@@ -129,24 +129,87 @@ def _draw(entry, seed, iid, phase, lo, hi, key):
     return out
 
 
-def draw_slices(entry, seed, iid, t0, t1, windows):
+def _launch_slice(entry, seed, iid, t0, t1):
+    """D13: a task the file starts mid-file — arriving after 0 s; one at 0 s is already steady (9.10 D21) — replays one
+    seed-drawn launch repeat from the application's exec, its own recorded start, for the launch's length; None for a
+    task at 0 s or an entry with no launch streams."""
+    holding = [x for x in registry()[entry]["assets"] if "launch" in x.get("phases", {})]
+    if t0 <= 0 or not holding:
+        return None
+    asset = holding[min(int(sampling.uniform(seed, iid, "threads", "launch", "repeat") * len(holding)), len(holding) - 1)]
+    take = min(asset["phases"]["launch"], t1 - t0)
+    busy = _load(asset["name"])["phases"]["launch"]["busy"]
+    return {"file_from": t0, "take": take, "asset": asset["name"], "repeat": asset.get("repeat"), "phase": "launch",
+            "q": 0, "end": _next_quiescent(busy, take)}
+
+
+def _op_slices(entry, seed, iid, ops, t0, t1):
+    """D15: each of the task's operations replays one seed-drawn recorded operation of its name — a repeat's operation
+    phase, one of its operations — from its trigger, the driver's action, to its completion (D2); a later operation
+    starts no earlier than the one before it ends."""
+    holding = [x for x in registry()[entry]["assets"] if "op" in x.get("phases", {})]
+    out, free = [], t0
+    for j, op in enumerate(ops):
+        at = max(op["at"], free)
+        if at >= t1:
+            break
+        if not holding:
+            raise ValueError(f"{iid}: no {entry} stream holds an operation phase")
+        asset = holding[min(int(sampling.uniform(seed, iid, "threads", "op", j, "repeat") * len(holding)), len(holding) - 1)]
+        ph = _load(asset["name"])["phases"]["op"]
+        named = [o for o in ph.get("ops", []) if o[2] == op["name"]]
+        if not named:
+            raise ValueError(f"{iid}: {asset['name']} records no {op['name']!r} operation")
+        trigger, done, _name = named[min(int(sampling.uniform(seed, iid, "threads", "op", j, "which") * len(named)),
+                                         len(named) - 1)]
+        take = min(done - trigger, t1 - at)
+        out.append({"file_from": at, "take": take, "asset": asset["name"], "repeat": asset.get("repeat"), "phase": "op",
+                    "q": trigger, "end": _next_quiescent(ph["busy"], trigger + take), "operation": op["name"]})
+        free = at + take
+    return out
+
+
+def _minus(a, b, cuts):
+    """[a, b) less the intervals in cuts, as [(from, to)]."""
+    out, t = [], a
+    for c0, c1 in sorted(cuts):
+        if c1 <= t or c0 >= b:
+            continue
+        if c0 > t:
+            out.append((t, c0))
+        t = max(t, c1)
+    if t < b:
+        out.append((t, b))
+    return out
+
+
+def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
     """The slices a task replays: [{file_from, take, asset, phase, q, end}] — q the slice's quiescent start in the
     record, `take` the file time it covers before the next slice, `end` where its leaving recording stops (D2). A
     segment drawn over a longer span keeps the part of that draw it covers; where its start falls inside a slice, it
-    enters that slice's recording at the first quiescent point at or after the instant it starts at (D2)."""
+    enters that slice's recording at the first quiescent point at or after the instant it starts at (D2). A task
+    arriving mid-file replays its launch first, its steady segments from the launch's end (D13); an operation cuts
+    its span out of the segment it falls in, which re-enters its own draw past it (D15)."""
     slices = []
-    for a, b, phase, (lo, hi, key) in segments(t0, t1, windows):
-        for s in _draw(entry, seed, iid, phase, lo, hi, key):
-            f0, f1 = max(a, s["file_from"]), min(b, s["file_from"] + s["take"])
-            if f1 <= f0:
-                continue
-            busy = _load(s["asset"])["phases"][phase]["busy"]
-            q = s["q"] + (f0 - s["file_from"])
-            if f0 > s["file_from"]:
-                q = _next_quiescent(busy, q)
-            take = f1 - f0
-            slices.append({**s, "file_from": f0, "take": take, "q": q, "end": _next_quiescent(busy, q + take)})
-    return slices
+    launch = _launch_slice(entry, seed, iid, t0, t1)
+    if launch is not None:
+        slices.append(launch)
+        t0 += launch["take"]
+    op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1)
+    cuts = [(o["file_from"], o["file_from"] + o["take"]) for o in op_slices]
+    for a0, b0, phase, (lo, hi, key) in segments(t0, t1, windows):
+        for a, b in _minus(a0, b0, cuts):
+            for s in _draw(entry, seed, iid, phase, lo, hi, key):
+                f0, f1 = max(a, s["file_from"]), min(b, s["file_from"] + s["take"])
+                if f1 <= f0:
+                    continue
+                busy = _load(s["asset"])["phases"][phase]["busy"]
+                q = s["q"] + (f0 - s["file_from"])
+                if f0 > s["file_from"]:
+                    q = _next_quiescent(busy, q)
+                take = f1 - f0
+                slices.append({**s, "file_from": f0, "take": take, "q": q, "end": _next_quiescent(busy, q + take)})
+    return sorted(slices + op_slices, key=lambda s: s["file_from"])
 
 
 class _Thread:
@@ -211,7 +274,8 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
     t0, t1 = task["arrive"], task["depart"] or timeline.duration_us
     windows = [w for w in timeline.input if w["task"] == task["id"]]
     if slices is None:
-        slices = draw_slices(entry, seed, iid, t0, t1, windows)
+        ops = [o for o in getattr(timeline, "operations", []) if o["task"] == task["id"]]
+        slices = draw_slices(entry, seed, iid, t0, t1, windows, ops)
     keys, procs = set(), {}
     for s in slices:
         ph = _load(s["asset"])["phases"][s["phase"]]
@@ -306,6 +370,8 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         me.program.append({"op": "WAIT", "channel": _channel("event", me.id, None)})
         me.wait_record.append(None)
     report = {"entry": entry, "keystrokes_marked": marked,
+              "operations": [{"name": s["operation"], "at_us": s["file_from"], "duration_us": s["take"]}
+                             for s in slices if s.get("operation")],
               "slices": [{k: s[k] for k in ("file_from", "take", "repeat", "phase", "q", "end")} for s in slices],
               "serve": threads[serve_key].id if serve_key in threads else None, "deliver": head}
     missing = sorted({key[:2] for key in ordered} - set(procs))

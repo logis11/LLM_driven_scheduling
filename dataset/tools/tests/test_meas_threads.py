@@ -202,10 +202,10 @@ def test_the_fold_in_reads_every_pooled_landing_and_leaves_out_the_pool_s_exclus
         (rel / "batch" / run / f"meas-interactive-code-r{rep}-full").mkdir(parents=True)
     spec = {"release": "meas-ci-x", "landing": "meas-interactive-code-r*-full", "exclude": {(3, "333")}, "repeats": 3}
     got = thread_fold_in.landings(str(tmp_path), spec)
-    assert [(r, run) for r, run, _ in got] == [(1, "111"), (2, "111"), (3, "222")]
+    assert [(i, r, run) for i, r, run, _, _ in got] == [(1, 1, "111"), (2, 2, "111"), (3, 3, "222")]
     with pytest.raises(SystemExit):
         thread_fold_in.landings(str(tmp_path), {**spec, "exclude": set()})
-    assert collections.Counter(r for r, _, _ in got) == {1: 1, 2: 1, 3: 1}
+    assert collections.Counter(r for _, r, _, _, _ in got) == {1: 1, 2: 1, 3: 1}
 
 
 def test_a_placed_hop_carries_the_keystroke_on_only_from_its_wait():
@@ -235,3 +235,21 @@ def test_a_process_with_no_command_line_and_no_thread_running_is_not_listed():
     doc = thread_fold_in.phase_doc({**ph, "t0": 0.0, "t1": 1.0}, {1: ("main", 0, "code", 0)},
                                    {1: ("main", 0), 2: ("zygote", 0), 3: ("main", 1)}, set())
     assert [p["comm"] for p in doc["procs"]] == ["code", "code"]
+
+
+def test_an_entry_pools_several_sources_numbered_in_pool_order(tmp_path):
+    """Thunderbird's driven phase and send from one campaign, its idle phase from another over two releases: the files
+    numbered by source, then repeat, from 1; each landing's own repeat beside the file's number; an excluded landing
+    and a short pool refused."""
+    for rel, run, rep in [("A", "1", 1), ("A", "1", 2), ("B", "7", 1), ("C", "8", 3), ("B", "9", 2)]:
+        (tmp_path / rel / run / f"meas-x-r{rep}-full").mkdir(parents=True)
+    spec = {"kind": "comm", "sources": [
+        {"release": "A", "source": "a", "assets": ["a.zip"], "landing": "meas-x-r*-full", "repeats": 2, "phases": {"driven": 0.0}},
+        {"releases": ["B", "C"], "source": "b", "assets": {"B": ["b.zip"], "C": ["c.zip"]}, "landing": "meas-x-r*-full",
+         "exclude": {(2, "9")}, "repeats": 2, "phases": {"idle": 0.0}}]}
+    got = [(i, rep, run, src["release"], src["source"], src["kind"]) for i, rep, run, D, src in thread_fold_in.landings(str(tmp_path), spec)]
+    assert got == [(1, 1, "1", "A", "a", "comm"), (2, 2, "1", "A", "a", "comm"), (3, 1, "7", "B", "b", "comm"),
+                   (4, 3, "8", "C", "b", "comm")]
+    spec["sources"][1]["repeats"] = 3
+    with pytest.raises(SystemExit, match="2 landings for 3 pooled repeats of b"):
+        thread_fold_in.landings(str(tmp_path), spec)

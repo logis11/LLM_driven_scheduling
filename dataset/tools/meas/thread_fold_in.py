@@ -42,6 +42,7 @@ fold-in's report (pairing, chains, quiescent waits) as JSON.
 import argparse
 import collections
 import glob
+import gzip
 import json
 import os
 import pickle
@@ -57,7 +58,7 @@ from meas.threads import pairs  # noqa: E402
 from meas.threads.chains import common_path, keystroke_chains, served_paths  # noqa: E402
 from meas.threads.match import keys  # noqa: E402
 from meas.threads.quiet import busy_stretches, next_quiescent  # noqa: E402
-from meas.threads.read import read_phase  # noqa: E402
+from meas.threads.read import operations, read_launch, read_phase  # noqa: E402
 
 # entry -> its release and pool. `exclude`: the landings the pool leaves out, as (repeat, run id) — code's second copy
 # of window 42 (9.5 D66, `pool_runs.py interactive/code --since 566 --exclude 42@36126168885`). `serve`: the
@@ -68,26 +69,74 @@ ENTRIES = {
                     "landing": "meas-interactive-code-r*-full", "exclude": {(42, "36126168885")}, "repeats": 44,
                     "phases": {"idle": 200.0, "driven": 0.0}, "serve": ("renderer", 0, "code", 0),
                     "kind": "chromium"},
+    # Writer's main thread delivers and serves its keystrokes (13.2's audit: one thread holds 99.97 % of each
+    # keystroke window's CPU); the 14 pooled repeats of `pool-soffice` (9.5), every landing the release holds
+    "office-writer": {"release": "meas-ci-2026-09-18", "source": "meas-ci:interactive:2026-09-18",
+                      "assets": ["meas-interactive-six.zip"], "landing": "meas-interactive-soffice-r*-full",
+                      "exclude": set(), "repeats": 14, "phases": {"idle": 0.0, "driven": 0.0},
+                      "serve": ("soffice.bin", 0, "soffice.bin", 0), "kind": "comm",
+                      # D13: the launch, the five warm relaunches `dataset/launch/launch-office-writer.json.gz` pools
+                      "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                                 "assets": [f"meas-desktop-launch-soffice-r{r}.zip" for r in range(1, 6)],
+                                 "landing": "meas-desktop-launch-soffice-r*-full", "repeats": 5}},
+    # Chrome: the browser's main thread delivers — the X server wakes it first after every keystroke, where the GPU
+    # process's compositor is the thread it wakes most — and the typed-into page's renderer main thread serves (13.2's
+    # audit); the 38 pooled repeats of `pool-chrome` (9.8), the second copy of repeat 16 left out (run 35712250969)
+    "web-browser": {"release": "meas-ci-2026-09-20", "source": "meas-ci:interactive:2026-09-20",
+                    "assets": ["meas-interactive-chrome.zip"], "landing": "meas-interactive-chrome-r*-full",
+                    "exclude": {(16, "35712250969")}, "repeats": 38,
+                    "phases": {"idle": 0.0, "driven": 0.0, "op": 0.0},
+                    "deliver": ("main:page.html", 0, "chrome", 0), "serve": ("renderer", 1, "chrome", 0),
+                    "kind": "chromium",
+                    "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                               "assets": [f"meas-desktop-launch-chrome-r{r}.zip" for r in range(1, 6)],
+                               "landing": "meas-desktop-launch-chrome-r*-full", "repeats": 5}},
+    # Thunderbird's main thread delivers and serves its keystrokes, as Writer's (the X server wakes it first after
+    # every keystroke; 13.2's audit); the driven phase and the send from `pool-thunderbird-send`'s 8 repeats, the idle
+    # phase from its 77 (9.7 D94; the library's validation_stats), repeat 29 left out as its release files it
+    "mail-client": {"sources": [
+        {"release": "meas-ci-2026-09-27", "source": "meas-ci:interactive:2026-09-27",
+         "assets": ["meas-interactive-thunderbird-send-windows-1-8.zip"],
+         "landing": "meas-interactive-thunderbird-send-r*-full", "repeats": 8, "phases": {"driven": 0.0, "op": 0.0}},
+        {"releases": ["meas-ci-2026-09-18", "meas-ci-2026-09-28"], "source": "meas-ci:interactive:2026-09-19",
+         "assets": {"meas-ci-2026-09-18": ["meas-interactive-six.zip"],
+                    "meas-ci-2026-09-28": ["meas-interactive-thunderbird-send-windows-45-78.zip"]},
+         "landing": "meas-interactive-thunderbird-send-r*-full", "repeats": 77, "phases": {"idle": 0.0}}],
+                    "deliver": ("thunderbird-bin", 0, "thunderbird-bin", 0),
+                    "serve": ("thunderbird-bin", 0, "thunderbird-bin", 0), "kind": "comm",
+                    "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                               "assets": [f"meas-desktop-launch-thunderbird-send-r{r}.zip" for r in range(1, 6)],
+                               "landing": "meas-desktop-launch-thunderbird-send-r*-full", "repeats": 5}},
 }
 
 QUIET_DRAWS = 20000   # instants drawn per phase to read the wait to a quiescent point (D2's overlap)
 
 
+def sources(spec):
+    """The entry's pooled sources: its `sources` list, or the entry itself where it has one."""
+    return spec["sources"] if "sources" in spec else [spec]
+
+
 def landings(root, spec):
-    """[(repeat, run id, path)] of the pooled landings, by repeat."""
+    """[(index, repeat, run id, path, source)] of the pooled landings — by source, then by repeat — the index the
+    file's number, from 1; `source` the entry's spec with the landing's source and release over it."""
     out = []
-    for D in glob.glob(os.path.join(root, spec["release"], "**", spec["landing"]), recursive=True):
-        rep = int(re.search(r"-r(\d+)-", os.path.basename(D)).group(1))
-        run = os.path.basename(os.path.dirname(D))
-        if (rep, run) in spec["exclude"]:
-            continue
-        out.append((rep, run, D))
-    out.sort()
-    reps = [r for r, _, _ in out]
-    if len(set(reps)) != len(reps) or len(reps) != spec["repeats"]:
-        raise SystemExit(f"{len(reps)} landings for {spec['repeats']} pooled repeats under {root}/{spec['release']} "
-                         f"(repeats {sorted(collections.Counter(reps).items())})")
-    return out
+    for src in sources(spec):
+        found = []
+        for rel in src["releases"] if "releases" in src else [src["release"]]:
+            for D in glob.glob(os.path.join(root, rel, "**", src["landing"]), recursive=True):
+                rep = int(re.search(r"-r(\d+)-", os.path.basename(D)).group(1))
+                run = os.path.basename(os.path.dirname(D))
+                if (rep, run) in src.get("exclude", ()):
+                    continue
+                found.append((rep, run, D, rel))
+        found.sort()
+        reps = [r for r, _, _, _ in found]
+        if len(set(reps)) != len(reps) or len(reps) != src["repeats"]:
+            raise SystemExit(f"{len(reps)} landings for {src['repeats']} pooled repeats of {src.get('source')} under {root} "
+                             f"(repeats {sorted(collections.Counter(reps).items())})")
+        out += [(rep, run, D, {**spec, **src, "release": rel}) for rep, run, D, rel in found]
+    return [(i, *t) for i, t in enumerate(out, 1)]
 
 
 def read_landing(D, spec, work):
@@ -96,6 +145,8 @@ def read_landing(D, spec, work):
     if cache and os.path.exists(cache):
         return pickle.load(open(cache, "rb"))
     phases = {}
+    if spec.get("is_launch"):   # D13: a launch landing, read as one phase over its own tree
+        phases["launch"] = read_launch(D, spec["kind"])
     for phase, from_s in spec["phases"].items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
             phases[phase] = read_phase(D, phase, from_s, spec["kind"])
@@ -115,8 +166,13 @@ def chain_inputs(got, spec):
     if ph is None or not got["sent"]:
         return None
     tkey = got["tkey"]
-    xs = collections.Counter({t: sum(1 for s in th["stretches"] if s["waker"] == "x") for t, th in ph["threads"].items()})
-    deliver = xs.most_common(1)[0][0]
+    if spec.get("deliver"):   # an entry whose delivering thread is not the one the X server wakes most (Chrome's)
+        deliver = next((t for t in ph["threads"] if tkey[t] == spec["deliver"]), None)
+        if deliver is None:
+            raise SystemExit(f"no thread keyed {spec['deliver']} in the driven phase")
+    else:
+        xs = collections.Counter({t: sum(1 for s in th["stretches"] if s["waker"] == "x") for t, th in ph["threads"].items()})
+        deliver = xs.most_common(1)[0][0]
     serve = next((t for t in ph["threads"] if tkey[t] == spec["serve"]), None)
     if serve is None:
         raise SystemExit(f"no thread keyed {spec['serve']} in the driven phase")
@@ -208,13 +264,13 @@ def build(root, entry, work):
     lands = landings(root, spec)
     # pass 1: the pair counts, pooled over every repeat and phase (D5, D6)
     obs, exp = collections.Counter(), collections.Counter()
-    for rep, run, D in lands:
-        got = read_landing(D, spec, work)
+    for i, rep, run, D, src in lands:
+        got = read_landing(D, src, work)
         for ph in got["phases"].values():
             o, e = pairs.counts(ph, got["tkey"])
             obs.update(o)
             exp.update(e)
-        print(f"  r{rep:02d} read", file=sys.stderr, flush=True)
+        print(f"  r{i:02d} read", file=sys.stderr, flush=True)
     verdicts = {}
     for pair, n in obs.items():
         lam = exp.get(pair, 0.0)
@@ -222,16 +278,16 @@ def build(root, entry, work):
         verdicts[pair] = {"observed": n, "expected": round(lam, 3), "ratio": round(n / lam, 3) if lam else None,
                           "p": p, "edge": n > pairs.RATIO * lam and p < pairs.ALPHA}
     edges = {k for k, v in verdicts.items() if v["edge"]}
-    bad = kind_check([(rep, name, ph) for rep, run, D in lands
-                      for name, ph in read_landing(D, spec, work)["phases"].items()])
+    bad = kind_check([(i, name, ph) for i, rep, run, D, src in lands
+                      for name, ph in read_landing(D, src, work)["phases"].items()])
     if bad:   # D12: a tree where the declared rule does not give one kind per role comes back to 인지오
         raise SystemExit(f"{entry}: the {spec['kind']} kind rule does not hold: " + "; ".join(
             f"{name} phase, repeats {reps}: {kinds} not in every one" for name, reps, kinds in bad))
     # pass 2: the keystroke path, over every repeat's served chains (D4)
     paths = collections.Counter()
-    for rep, run, D in lands:
-        got = read_landing(D, spec, work)
-        ci = chain_inputs(got, spec)
+    for i, rep, run, D, src in lands:
+        got = read_landing(D, src, work)
+        ci = chain_inputs(got, src)
         if ci is None:
             continue
         sends, deliver, serve = ci
@@ -240,11 +296,11 @@ def build(root, entry, work):
     path, share = common_path(paths)
     # pass 3: the chains with D4's placing, and the files
     docs, report = {}, {"entry": entry, "path": path, "path_share": round(share, 4), "repeats": {}}
-    for rep, run, D in lands:
-        got = read_landing(D, spec, work)
+    for i, rep, run, D, src in lands:
+        got = read_landing(D, src, work)
         tkey, prank = got["tkey"], got["prank"]
         phases, rrep = {}, {"run_id": run, "threads": {}, "odd": {}, "quiet_wait_ms": {}}
-        ci = chain_inputs(got, spec)
+        ci = chain_inputs(got, src)
         for name, ph in got["phases"].items():
             chains = sends = None
             if name == "driven" and ci is not None:
@@ -257,26 +313,66 @@ def build(root, entry, work):
                 rrep["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
                     tuple(c.get("placed", ())) for c in chains if c["how"] == "placed").items()}
             doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None)
+            if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
+                t0 = ph["t0"] * 1e6
+                doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)
+                              if o.get("rc") == 0 and o.get("done_us") and t0 <= o["trigger_us"]]
+                rrep["ops"] = len(doc["ops"])
             phases[name] = doc
             rrep["threads"][name] = len(doc["threads"])
             rrep["odd"][name] = ph["odd"]
             rrep.setdefault("unlisted", {})[name] = sorted(set(unlisted(ph).values()))   # D11
-            w = quiet_waits([tuple(b) for b in doc["busy"]], rep)
+            w = quiet_waits([tuple(b) for b in doc["busy"]], i)
             rrep["quiet_wait_ms"][name] = {"p50": pct(w, .5) / 1e3, "p99": pct(w, .99) / 1e3, "max": w[-1] / 1e3} if w else None
-        docs[f"threads-{entry}-r{rep:02d}"] = {
-            "entry": entry, "source": spec["source"], "release": spec["release"], "assets": spec["assets"],
-            "landing": os.path.relpath(D, os.path.join(root, spec["release"])), "run_id": run, "repeat": rep,
-            "read_from_s": {k: v for k, v in spec["phases"].items() if k in phases},
+        assets = src["assets"][src["release"]] if isinstance(src["assets"], dict) else src["assets"]
+        docs[f"threads-{entry}-r{i:02d}"] = {
+            "entry": entry, "source": src["source"], "release": src["release"], "assets": assets,
+            "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run, "repeat": i,
+            "read_from_s": {k: v for k, v in src["phases"].items() if k in phases},
             "edges": {"rule": {"bin_us": pairs.BIN_US, "ratio": pairs.RATIO, "alpha": pairs.ALPHA},
                       "repeats": len(lands)},
             "path": [list(k) for k in path] if path else None, "phases": phases}
-        report["repeats"][f"r{rep:02d}"] = rrep
+        if rep != i:   # a pool of several sources: the landing's own repeat number beside the file's
+            docs[f"threads-{entry}-r{i:02d}"]["source_repeat"] = rep
+        report["repeats"][f"r{i:02d}"] = rrep
     keysets = collections.Counter(tuple(t["key"]) for d in docs.values() for p in d["phases"].values() for t in p["threads"])
     report["keys"] = {"distinct": len(keysets), "in_every_repeat": sum(1 for n in keysets.values() if n >= len(lands))}
     report["pairs"] = {"total": len(verdicts), "edges": len(edges),
                        "wakes": sum(v["observed"] for v in verdicts.values()),
                        "wakes_in_edges": sum(v["observed"] for v in verdicts.values() if v["edge"])}
+    if spec.get("launch"):
+        launch_docs(root, entry, spec, work, edges, set(keysets), docs, report)
     return docs, verdicts, report
+
+
+def launch_docs(root, entry, spec, work, edges, steady_keys, docs, report):
+    """D13: each pooled launch repeat, `threads-<entry>-launch-r<NN>`, one phase `launch`, the D1 keys read over the
+    launch's own CPU; the report says per repeat how many of its threads, and how much of its CPU, continue as a
+    steady thread of the same key."""
+    lspec = {**spec["launch"], "kind": spec["kind"], "is_launch": True, "phases": {}}
+    lands = landings(root, lspec)
+    reads = [(i, read_landing(D, src, work)) for i, rep, run, D, src in lands]
+    bad = kind_check([(i, "launch", got["phases"]["launch"]) for i, got in reads])
+    if bad:
+        raise SystemExit(f"{entry}: the {spec['kind']} kind rule does not hold in the launch: {bad}")
+    run_ids = {}
+    stream = os.path.join(TOOLS, "..", "launch", f"launch-{entry}.json.gz")
+    if os.path.exists(stream):   # the run ids the desktop pool recorded (meas/desktop/launch_fold_in.py)
+        run_ids = {int(r["repeat"]): r["run_id"] for r in json.load(gzip.open(stream, "rt"))["repeats"]}
+    report["launch"] = {}
+    for (i, rep, run, D, src), (_i, got) in zip(lands, reads):
+        ph, tkey, prank = got["phases"]["launch"], got["tkey"], got["prank"]
+        doc = phase_doc(ph, tkey, prank, edges)
+        cpu = {tuple(t["key"]): sum(r[2] for r in t["runs"]) for t in doc["threads"]}
+        on = [k for k in cpu if k in steady_keys]
+        report["launch"][f"r{i:02d}"] = {
+            "threads": len(cpu), "continue": len(on),
+            "cpu_continuing": round(sum(cpu[k] for k in on) / max(1, sum(cpu.values())), 4),
+            "unlisted": sorted(set(unlisted(ph).values()))}
+        docs[f"threads-{entry}-launch-r{i:02d}"] = {
+            "entry": entry, "source": src["source"], "release": src["release"], "assets": src["assets"],
+            "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run_ids.get(rep, run),
+            "repeat": i, "read_from_s": {"launch": 0.0}, "phases": {"launch": doc}}
 
 
 def main():
@@ -295,8 +391,10 @@ def main():
         path = os.path.join(a.out, f"{name}.json.gz")
         data = encode(doc)
         same = os.path.exists(path) and open(path, "rb").read() == data
-        r = report["repeats"][name.rsplit("-", 1)[1]]
-        print(f"{name}: threads {r['threads']}, chains {r.get('chains')}, {len(data)} bytes{'' if same else ' (differs)'}")
+        r = report["launch" if "-launch-" in name else "repeats"][name.rsplit("-", 1)[1]]
+        shown = f"continue {r['continue']} ({r['cpu_continuing']:.4f} of the CPU)" if "-launch-" in name \
+            else f"chains {r.get('chains')}"
+        print(f"{name}: threads {r['threads']}, {shown}, {len(data)} bytes{'' if same else ' (differs)'}")
         if a.check:
             if not same:
                 differ.append(name)

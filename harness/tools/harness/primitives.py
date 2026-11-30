@@ -464,12 +464,15 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
     # 13.3 (decision 14; changelog D3): a replayed application's keystroke is a wake on its delivering thread, and the
     # k-th one is served by the k-th `serve` line of its input-serving thread — the row the application's, under its
     # instance id; its threads' own wakes, from outside the tree, are not rows
-    deliver_of = {a["deliver"]: (iid, a) for iid, a in run.apps.items() if a["deliver"] and a["serve"]}
+    # where the delivering thread serves its keystrokes itself (Writer's main thread), the row is its input line's
+    deliver_of = {a["deliver"]: (iid, a) for iid, a in run.apps.items() if a["deliver"]}
     thread_tasks = {t for a in run.apps.values() for t in a["threads"]}
     for tid, times in run.input_wakes.items():
-        if tid in deliver_of:
+        if tid in deliver_of and deliver_of[tid][1]["serve"]:
             iid, app = deliver_of[tid]
             latency_rows(app["serve"], "serve", "input_latency", times, "keystroke", entity=iid)
+        elif tid in deliver_of:
+            latency_rows(tid, "input", "input_latency", times, "keystroke", entity=deliver_of[tid][0])
         else:
             latency_rows(tid, "input", "input_latency", times, "keystroke")
     for tid, times in run.event_wakes.items():

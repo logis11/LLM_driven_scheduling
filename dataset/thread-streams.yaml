@@ -759,3 +759,5675 @@ entries:
     release: threads-code-editor-2026-11-29
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-25
+  mail-client:
+    assets:
+    - bytes: 167095
+      name: threads-mail-client-launch-r01.json.gz
+      phases:
+        launch: 408917055
+      repeat: 1
+      sha256: f9874b6eda81bedc1bb8ec2e2edfef566d956be689664495ba8ae38e8e383a00
+    - bytes: 168237
+      name: threads-mail-client-launch-r02.json.gz
+      phases:
+        launch: 408927482
+      repeat: 2
+      sha256: ae23be9fd108f2063d548be39fb86ee8dcad6f6edb960d32640080fbe9649d8a
+    - bytes: 168187
+      name: threads-mail-client-launch-r03.json.gz
+      phases:
+        launch: 408921385
+      repeat: 3
+      sha256: d80b80315d0ff01cd9a2077365cefbf987164da54920b50f788264bf534a30ec
+    - bytes: 167068
+      name: threads-mail-client-launch-r04.json.gz
+      phases:
+        launch: 408925159
+      repeat: 4
+      sha256: 07f4a91238e5be49b7e96ffebb28770540a7e4f1630351adb1f1529b4b00cd75
+    - bytes: 168041
+      name: threads-mail-client-launch-r05.json.gz
+      phases:
+        launch: 408944468
+      repeat: 5
+      sha256: 2edb3e6811d5d1102493d0cf4e1f087089293b9abce2e5d5c4c4cb9ac589134f
+    - bytes: 7140206
+      name: threads-mail-client-r01.json.gz
+      phases:
+        driven: 605002199
+        op: 605001965
+      repeat: 1
+      sha256: bdb81a038fecd052076958b1b353466a52bef64e2c96688e6b4db1e0f134b855
+    - bytes: 7415561
+      name: threads-mail-client-r02.json.gz
+      phases:
+        driven: 605001951
+        op: 605002083
+      repeat: 2
+      sha256: 23fa647ceba7af7593fff20eb097e78190340e78ccbbbc67d6d435e3d10ef92b
+    - bytes: 7717632
+      name: threads-mail-client-r03.json.gz
+      phases:
+        driven: 605002071
+        op: 605002007
+      repeat: 3
+      sha256: 390dbe4837da113357f86c451d81d699f4ed4691e8af07c9afc2bc8843d8f432
+    - bytes: 6492269
+      name: threads-mail-client-r04.json.gz
+      phases:
+        driven: 605002189
+        op: 605002032
+      repeat: 4
+      sha256: 90b79bc25b455f9f6c9642d56f7c451d75b9eb2c41076522e729fedcd7f7def3
+    - bytes: 6918811
+      name: threads-mail-client-r05.json.gz
+      phases:
+        driven: 605002034
+        op: 605002205
+      repeat: 5
+      sha256: 52f8b1b26a7c1c9a8480867fbc4203fb7960b6d83e88e71ecff7025e2e528b64
+    - bytes: 7213364
+      name: threads-mail-client-r06.json.gz
+      phases:
+        driven: 605003182
+        op: 605002132
+      repeat: 6
+      sha256: 0b51c2fae343afb52789524e56f027f75dd33c97de63ff07e5141bad8197e8a2
+    - bytes: 7436946
+      name: threads-mail-client-r07.json.gz
+      phases:
+        driven: 605002180
+        op: 605002148
+      repeat: 7
+      sha256: 8057b9083b45a4a4784995ae8c822a0180d7d5d55cf8e9ee47ecd7eb59168e00
+    - bytes: 7242123
+      name: threads-mail-client-r08.json.gz
+      phases:
+        driven: 605002087
+        op: 605002075
+      repeat: 8
+      sha256: 1ccc95d119e2c698d8144b5cf6676f36970ca109eaaefa3669a5cf8f2cb622f3
+    - bytes: 19520
+      name: threads-mail-client-r09.json.gz
+      phases:
+        idle: 600002006
+      repeat: 9
+      sha256: b208d70ab6bcd8b5cb2f27c16f1a774d07840b3a73dca5368e224b803388334f
+    - bytes: 19146
+      name: threads-mail-client-r10.json.gz
+      phases:
+        idle: 600002000
+      repeat: 10
+      sha256: 442dc70c910b39ffdf96a1a3a7d5bb47a71a2e9620a1f398f2505bcf75738725
+    - bytes: 19128
+      name: threads-mail-client-r11.json.gz
+      phases:
+        idle: 600002027
+      repeat: 11
+      sha256: 08ee13c932289b2d9555f6fac82a729f3cd0441d7abcc14c6c95c83bd6e5e484
+    - bytes: 19465
+      name: threads-mail-client-r12.json.gz
+      phases:
+        idle: 600002289
+      repeat: 12
+      sha256: 28651927190c8481664c19c37fd8929d886a7560988b6945111cca57ef178b7b
+    - bytes: 18981
+      name: threads-mail-client-r13.json.gz
+      phases:
+        idle: 600001956
+      repeat: 13
+      sha256: 512e4bae4d7f832c01afccdc24cc8b61667973c53d50f84b368145249d6ea341
+    - bytes: 20846
+      name: threads-mail-client-r14.json.gz
+      phases:
+        idle: 600002119
+      repeat: 14
+      sha256: 99bcb67b6d16d3f75dca6a936e00beaab8b36eae8bcb1e39798cf5ce620aa402
+    - bytes: 19767
+      name: threads-mail-client-r15.json.gz
+      phases:
+        idle: 600002050
+      repeat: 15
+      sha256: 8cf0f33c3870c0b71317be042154d5aa59bd98fab5682d9613a9b3689b5c8c6c
+    - bytes: 19634
+      name: threads-mail-client-r16.json.gz
+      phases:
+        idle: 600002065
+      repeat: 16
+      sha256: 35de48f012bafb1c55dc2a23d3e37fbdeef934fb6a2c3af339aac612fca6a5ae
+    - bytes: 19988
+      name: threads-mail-client-r17.json.gz
+      phases:
+        idle: 600002098
+      repeat: 17
+      sha256: ca1338a843ce9911114fb65f23a2633c4dd571ee1c4517d24215d04932994436
+    - bytes: 18654
+      name: threads-mail-client-r18.json.gz
+      phases:
+        idle: 600002003
+      repeat: 18
+      sha256: 9b5a7f79eda9c6cf8bccae558f57e54a068e659668de7669d0ca0d9c6f1e8671
+    - bytes: 18251
+      name: threads-mail-client-r19.json.gz
+      phases:
+        idle: 600002060
+      repeat: 19
+      sha256: ef62b29c480ad36e7987b7033def1360ef6c83b1b60858104aace01ac0c35ea1
+    - bytes: 19378
+      name: threads-mail-client-r20.json.gz
+      phases:
+        idle: 600002127
+      repeat: 20
+      sha256: bbdc52ebe437c91f1a449759540370a2a69dac0bf1ee0443cde310066ad53f55
+    - bytes: 20004
+      name: threads-mail-client-r21.json.gz
+      phases:
+        idle: 600002182
+      repeat: 21
+      sha256: ad6faa3b0d8c2fdb54fb86614054e799ce7ef401deb66a0934f9353496f6fbd0
+    - bytes: 18777
+      name: threads-mail-client-r22.json.gz
+      phases:
+        idle: 600002171
+      repeat: 22
+      sha256: 63f98ec61aa3dce5cb8d4e5dac4064ad9f3c195cb45ad6b7c95d352a25fbc13a
+    - bytes: 18460
+      name: threads-mail-client-r23.json.gz
+      phases:
+        idle: 600001934
+      repeat: 23
+      sha256: 4f5697cc02082001876fee49ed28e5cf3eb62999dcf3fb05a675f9c332f6b158
+    - bytes: 20776
+      name: threads-mail-client-r24.json.gz
+      phases:
+        idle: 600002029
+      repeat: 24
+      sha256: f7e84c73606434c23e0f852a4789b6029f3cc0463f581c784e741d00dfc109c1
+    - bytes: 18985
+      name: threads-mail-client-r25.json.gz
+      phases:
+        idle: 600002072
+      repeat: 25
+      sha256: 83cb018977e68e7e56e181f8dcdd23dedad9e0c715f679109d3a1ed2110e17ae
+    - bytes: 19626
+      name: threads-mail-client-r26.json.gz
+      phases:
+        idle: 600001845
+      repeat: 26
+      sha256: e0a95040e1d3e1cb5a87607016b5ea6e7dbc14a7cfb4b44c91e9819b4fd28879
+    - bytes: 18958
+      name: threads-mail-client-r27.json.gz
+      phases:
+        idle: 600002106
+      repeat: 27
+      sha256: b673a0ab8992057e916d11dad669bb11d93739c0adbd15c198be4ba44c85d030
+    - bytes: 19252
+      name: threads-mail-client-r28.json.gz
+      phases:
+        idle: 600002345
+      repeat: 28
+      sha256: 4d1c48abd75f8535fcc8dadd7b5d606e73d29e21c455bad4e4778af9f60c0c8c
+    - bytes: 18947
+      name: threads-mail-client-r29.json.gz
+      phases:
+        idle: 600001981
+      repeat: 29
+      sha256: ac9836bdba3d6b896a2729f2fc0683a25a9faa51930b2f298c94d3fdb749a606
+    - bytes: 17865
+      name: threads-mail-client-r30.json.gz
+      phases:
+        idle: 600002076
+      repeat: 30
+      sha256: dc14f92d8b447c83b5b767433a5cf959d1bcd6f0a6ce4fac6123dee61b3a0784
+    - bytes: 19078
+      name: threads-mail-client-r31.json.gz
+      phases:
+        idle: 600002011
+      repeat: 31
+      sha256: 5196a5152b8fdc5dff236036a019cc691dfcf43286b032875f91b42ec518a4a0
+    - bytes: 18630
+      name: threads-mail-client-r32.json.gz
+      phases:
+        idle: 600002146
+      repeat: 32
+      sha256: f50bd1ba7f1477ee5dab1f596b839a5458dd3991f3fc432fc34e43429e2d7c05
+    - bytes: 18689
+      name: threads-mail-client-r33.json.gz
+      phases:
+        idle: 600002042
+      repeat: 33
+      sha256: 616638c8e2f2f744670df14d12c6f289b2407fdb89508e9621cd075bbe23c9ec
+    - bytes: 18956
+      name: threads-mail-client-r34.json.gz
+      phases:
+        idle: 600002324
+      repeat: 34
+      sha256: e13fdf192c07b6ee0bc311c6d7dd6f581b182c37c43c8b5c380980827ada95b9
+    - bytes: 19951
+      name: threads-mail-client-r35.json.gz
+      phases:
+        idle: 600002069
+      repeat: 35
+      sha256: 4e442ba6c7aebd83cddf791bee7318054ae2782213386cab99574585c915c865
+    - bytes: 18997
+      name: threads-mail-client-r36.json.gz
+      phases:
+        idle: 600002664
+      repeat: 36
+      sha256: 78fd94d17397a3b7a2add04533d2d55e7b35a7f52cbebb6689e09ea107680a16
+    - bytes: 19323
+      name: threads-mail-client-r37.json.gz
+      phases:
+        idle: 600002103
+      repeat: 37
+      sha256: 991d1840319b6e98184a4335b4922045701d10d134f994cea56cbbaed667a51d
+    - bytes: 19386
+      name: threads-mail-client-r38.json.gz
+      phases:
+        idle: 600001910
+      repeat: 38
+      sha256: 1ea9e47842200c665782e08c84c450b1b4e0543f42cb3df16cee086e12931462
+    - bytes: 19059
+      name: threads-mail-client-r39.json.gz
+      phases:
+        idle: 600002172
+      repeat: 39
+      sha256: 12f134eec77814af21880cfa6c80c1286224b39269ee95514adf7a8d3c2b30d4
+    - bytes: 18872
+      name: threads-mail-client-r40.json.gz
+      phases:
+        idle: 600001991
+      repeat: 40
+      sha256: 1ade4daac092f55b4ab24683d458c4c4ce240a77ba96c818871dfa4729ba77fb
+    - bytes: 19245
+      name: threads-mail-client-r41.json.gz
+      phases:
+        idle: 600001998
+      repeat: 41
+      sha256: 4f28715ea0ca5fe873c93f48ae171dd90a61d58e0e8336a7cd945e35c54c5a85
+    - bytes: 19818
+      name: threads-mail-client-r42.json.gz
+      phases:
+        idle: 600002092
+      repeat: 42
+      sha256: c0aa76fb17910d65749728dc21f816eb08ff0642e9f60bb6e20e4f043fe35620
+    - bytes: 19733
+      name: threads-mail-client-r43.json.gz
+      phases:
+        idle: 600002204
+      repeat: 43
+      sha256: 10f9db732e9846e952cdc4ebd613df361bb4abd046740a4c3ec6af6bf665f4a2
+    - bytes: 19467
+      name: threads-mail-client-r44.json.gz
+      phases:
+        idle: 600002111
+      repeat: 44
+      sha256: 74ffd6d08228cb1405974620cd607a85c9e6d0e9393cb4c6917d63ef4042be5b
+    - bytes: 20041
+      name: threads-mail-client-r45.json.gz
+      phases:
+        idle: 600002002
+      repeat: 45
+      sha256: 0d5a1c62cc36f36b28cc6750e4add3b116315d3fad591926f2c37be3156e9771
+    - bytes: 20091
+      name: threads-mail-client-r46.json.gz
+      phases:
+        idle: 600001784
+      repeat: 46
+      sha256: ee1ba8a857519b9ae9a3436de7b050e134ca692d9ba392f59d25c58d6ad07b1b
+    - bytes: 19790
+      name: threads-mail-client-r47.json.gz
+      phases:
+        idle: 600002004
+      repeat: 47
+      sha256: 2e65d536fa852e29999c1b9d7a0ea6e1c034a15f8643b5495f917f38bb4d8d0d
+    - bytes: 17689
+      name: threads-mail-client-r48.json.gz
+      phases:
+        idle: 600002204
+      repeat: 48
+      sha256: 29e8712bc3359f7974389ca2fbc16d9809bc3f444f0495c206d6d550e682acb2
+    - bytes: 19630
+      name: threads-mail-client-r49.json.gz
+      phases:
+        idle: 600001984
+      repeat: 49
+      sha256: 0a7597c59ec1fb6b93aa2c05ccc4174bcf61b221aeeac0e3e098663f638f72a8
+    - bytes: 19779
+      name: threads-mail-client-r50.json.gz
+      phases:
+        idle: 600001992
+      repeat: 50
+      sha256: 3a87df2db1490af596049b2aceed3c92bd5cfe599ea331200da5046648c16c19
+    - bytes: 19180
+      name: threads-mail-client-r51.json.gz
+      phases:
+        idle: 600002006
+      repeat: 51
+      sha256: 0ce027fa7a2d260100c6c87eff71c7742704b14c276250fa219f511a8f0c1894
+    - bytes: 19737
+      name: threads-mail-client-r52.json.gz
+      phases:
+        idle: 600002058
+      repeat: 52
+      sha256: aaa2bc6ff3343e5ce8b04acf31f5f0399925316962fca9c63a11338ac76ee3b5
+    - bytes: 19307
+      name: threads-mail-client-r53.json.gz
+      phases:
+        idle: 600002313
+      repeat: 53
+      sha256: 312f86384f270f77af7b5088f7ca6cb3423d713dfaab572c046c764848f7a2af
+    - bytes: 18748
+      name: threads-mail-client-r54.json.gz
+      phases:
+        idle: 600001934
+      repeat: 54
+      sha256: 6eab7619e3646ba0067c2aaf4f3e51ccbfcc097fac5da92fe4a1a153022317cf
+    - bytes: 19292
+      name: threads-mail-client-r55.json.gz
+      phases:
+        idle: 600002171
+      repeat: 55
+      sha256: 03ab265730717553953745e19b9f9625c797b754a5d319aaf20ad9daceb1c497
+    - bytes: 19577
+      name: threads-mail-client-r56.json.gz
+      phases:
+        idle: 600002083
+      repeat: 56
+      sha256: 173a85d9c4d336b9dd3cd4eeb6738f2cefffce719a76f01040fdf08ebb5b9843
+    - bytes: 18985
+      name: threads-mail-client-r57.json.gz
+      phases:
+        idle: 600002284
+      repeat: 57
+      sha256: 2a8ff6a21d3357033de993fbc7b90c6e5efd45a9f2e0a8c923d463c33e16ba9a
+    - bytes: 19029
+      name: threads-mail-client-r58.json.gz
+      phases:
+        idle: 600002013
+      repeat: 58
+      sha256: 0caf4e0b835392319998cac4cbb97e4fdd178780fa38e82b8bd6d10036b91118
+    - bytes: 20534
+      name: threads-mail-client-r59.json.gz
+      phases:
+        idle: 600002187
+      repeat: 59
+      sha256: 837fdaccd1e55f95dbbfdcbf855af76a8e081f01c3da3330f01525f81bbfca91
+    - bytes: 18658
+      name: threads-mail-client-r60.json.gz
+      phases:
+        idle: 600002106
+      repeat: 60
+      sha256: 25e81e32526bd21f2a9ca39d2da36185b505c2a95cbb990c1d2da5c99072611e
+    - bytes: 18972
+      name: threads-mail-client-r61.json.gz
+      phases:
+        idle: 600002068
+      repeat: 61
+      sha256: be5cf87b90b9126cec49f95fb97a13503c46923b1e13c1138deca3d823859b4a
+    - bytes: 19507
+      name: threads-mail-client-r62.json.gz
+      phases:
+        idle: 600002128
+      repeat: 62
+      sha256: 8b43a4465aec975253b93e34799b46b87bc12c128a197ed3259b25d5172b3650
+    - bytes: 19295
+      name: threads-mail-client-r63.json.gz
+      phases:
+        idle: 600002140
+      repeat: 63
+      sha256: 269c3eaefa654111ed071cff2a0f30521b4a951953cf8847e03694bb5570f878
+    - bytes: 19359
+      name: threads-mail-client-r64.json.gz
+      phases:
+        idle: 600002029
+      repeat: 64
+      sha256: 3601b55d3819c5fc510e2bea6dd7eb339488097866e31245985d4a43e53282ae
+    - bytes: 19554
+      name: threads-mail-client-r65.json.gz
+      phases:
+        idle: 600002044
+      repeat: 65
+      sha256: 672647aa08c0944a0ae306144e0ed1ae064c8e2d739870e028fc5af44687b87e
+    - bytes: 19438
+      name: threads-mail-client-r66.json.gz
+      phases:
+        idle: 600001973
+      repeat: 66
+      sha256: de48370814118bfa5fda8814fd8c6cd571f55556ca3f5fbe2b6ba3e739fcd5e2
+    - bytes: 19516
+      name: threads-mail-client-r67.json.gz
+      phases:
+        idle: 600002104
+      repeat: 67
+      sha256: 86bc9cf6b20721717c915f23bd5af742540227418c77d1456513e8efc4919563
+    - bytes: 19208
+      name: threads-mail-client-r68.json.gz
+      phases:
+        idle: 600002048
+      repeat: 68
+      sha256: b581d5b35b3adebe199eb013c06f6714649f138d39b27a20ea46a8f0227405bf
+    - bytes: 18725
+      name: threads-mail-client-r69.json.gz
+      phases:
+        idle: 600002208
+      repeat: 69
+      sha256: 20cddf333658123e58ebe5e480c163a4ec2d7e3e589b1ad983bbfd398a8ac7f9
+    - bytes: 19394
+      name: threads-mail-client-r70.json.gz
+      phases:
+        idle: 600002026
+      repeat: 70
+      sha256: b878739b6a895aed42087b36eef740a3881ab60828e83fcd24cb628d67eb2b6a
+    - bytes: 18082
+      name: threads-mail-client-r71.json.gz
+      phases:
+        idle: 600002096
+      repeat: 71
+      sha256: babe98bab6c7cd89728acc48084f37f47a8133e9674ababc41c39d84a34e4db4
+    - bytes: 19810
+      name: threads-mail-client-r72.json.gz
+      phases:
+        idle: 600002248
+      repeat: 72
+      sha256: ef6a1ca2ef454a8650e16a5d3bbcbe264e6600118a55dfcd978f45ebed907267
+    - bytes: 19105
+      name: threads-mail-client-r73.json.gz
+      phases:
+        idle: 600002032
+      repeat: 73
+      sha256: bc0e08b57685c5e0d108ea0fea4356dad917b53fbc457f1548dcaabcf9624215
+    - bytes: 19896
+      name: threads-mail-client-r74.json.gz
+      phases:
+        idle: 600002221
+      repeat: 74
+      sha256: bc094f05293d89428fd408166e43df27eb476b9f4344f08f2ff94d189dd64c25
+    - bytes: 19600
+      name: threads-mail-client-r75.json.gz
+      phases:
+        idle: 600002110
+      repeat: 75
+      sha256: 03bda3776c467f1545da45ed414953e623436f7a9eb6471709f4fef1534ddaed
+    - bytes: 18929
+      name: threads-mail-client-r76.json.gz
+      phases:
+        idle: 600002144
+      repeat: 76
+      sha256: 94fa376bebf9d2cc6541bd37d9ee34da7574e8c1094eba348028cdce71884e57
+    - bytes: 19322
+      name: threads-mail-client-r77.json.gz
+      phases:
+        idle: 600002067
+      repeat: 77
+      sha256: ac04379227aa461df24d1dc5e0e92284f8b0d87a3e95eff71196e9fd9573973f
+    - bytes: 19293
+      name: threads-mail-client-r78.json.gz
+      phases:
+        idle: 600001833
+      repeat: 78
+      sha256: bb91908f01c4113f14c1d62088737fa898d2599270753074466cdceb8f1470f2
+    - bytes: 19607
+      name: threads-mail-client-r79.json.gz
+      phases:
+        idle: 600001997
+      repeat: 79
+      sha256: 32daf371b28d8e7b877d77f82132fe0d85ababed9bb686b0291bffb1813a8706
+    - bytes: 19175
+      name: threads-mail-client-r80.json.gz
+      phases:
+        idle: 600002093
+      repeat: 80
+      sha256: acd20bdcf7f9f80e20050c868946f7ea641163642cb628056046457a0a55f4ec
+    - bytes: 19131
+      name: threads-mail-client-r81.json.gz
+      phases:
+        idle: 600002076
+      repeat: 81
+      sha256: e712ff713eefcbdd29c47fcc167e7fa0383f302523f228d439afa25bb979f199
+    - bytes: 19293
+      name: threads-mail-client-r82.json.gz
+      phases:
+        idle: 600001969
+      repeat: 82
+      sha256: 7158c42307cb2e301e83493a20d7a037d9782da87bac4a868cbb621e9a158034
+    - bytes: 19087
+      name: threads-mail-client-r83.json.gz
+      phases:
+        idle: 600002207
+      repeat: 83
+      sha256: 1d3e8276eb2ee3d4a7b64bc3a0aaf75c763138253a23eff69784451241ca1a2f
+    - bytes: 18811
+      name: threads-mail-client-r84.json.gz
+      phases:
+        idle: 600001889
+      repeat: 84
+      sha256: 1b6e30c92372d97f68deed7cc647970a738cee1130662d89d8f60b8327daa9a0
+    - bytes: 19896
+      name: threads-mail-client-r85.json.gz
+      phases:
+        idle: 600002059
+      repeat: 85
+      sha256: 07a788ddea4e0705c222993e06ec17c4e6fb2c812a5112d7993c59d368d24329
+    keys:
+    - - Chroot Helper
+      - 0
+      - Chroot Helper
+      - 0
+    - - Chroot Helper
+      - 1
+      - Chroot Helper
+      - 0
+    - - RDD Process
+      - 0
+      - AsyncSi~lThread
+      - 0
+    - - RDD Process
+      - 0
+      - IPC I/O Child
+      - 0
+    - - RDD Process
+      - 0
+      - MainThread
+      - 0
+    - - RDD Process
+      - 0
+      - 'MediaSu~isor #1'
+      - 0
+    - - RDD Process
+      - 0
+      - ProfilerChild
+      - 0
+    - - RDD Process
+      - 0
+      - RDD Process
+      - 0
+    - - WebExtensions
+      - 0
+      - AsyncSi~lThread
+      - 0
+    - - WebExtensions
+      - 0
+      - 'Backgro~Pool #1'
+      - 0
+    - - WebExtensions
+      - 0
+      - HTML5 Parser
+      - 0
+    - - WebExtensions
+      - 0
+      - IPC I/O Child
+      - 0
+    - - WebExtensions
+      - 0
+      - ImageBridgeChld
+      - 0
+    - - WebExtensions
+      - 0
+      - ImageIO
+      - 0
+    - - WebExtensions
+      - 0
+      - JS Watchdog
+      - 0
+    - - WebExtensions
+      - 0
+      - MainThread
+      - 0
+    - - WebExtensions
+      - 0
+      - ProcessHangMon
+      - 0
+    - - WebExtensions
+      - 0
+      - ProfilerChild
+      - 0
+    - - WebExtensions
+      - 0
+      - RemVidChild
+      - 0
+    - - WebExtensions
+      - 0
+      - RemoteLzyStream
+      - 0
+    - - WebExtensions
+      - 0
+      - Socket Thread
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #1'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #10'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #11'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #12'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #13'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #14'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #15'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #16'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #17'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #18'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #19'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #2'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #20'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #21'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #22'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #23'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #24'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #25'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #3'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #35'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #36'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #37'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #38'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #39'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #4'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #40'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #41'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #42'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #43'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #44'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #5'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #6'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #7'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #8'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'StreamTrans #9'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'TaskCon~ller #0'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'TaskCon~ller #1'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'TaskCon~ller #2'
+      - 0
+    - - WebExtensions
+      - 0
+      - 'TaskCon~ller #3'
+      - 0
+    - - WebExtensions
+      - 0
+      - Timer
+      - 0
+    - - WebExtensions
+      - 0
+      - WebExtensions
+      - 0
+    - - WebExtensions
+      - 0
+      - WebExtensions
+      - 1
+    - - WebExtensions
+      - 0
+      - Worker Launcher
+      - 0
+    - - chmod
+      - 0
+      - chmod
+      - 0
+    - - crashhelper
+      - 0
+      - crashhelper
+      - 0
+    - - crashhelper
+      - 1
+      - crashhelper
+      - 0
+    - - crashhelper
+      - 1
+      - crashhelper
+      - 1
+    - - crashreporter
+      - 0
+      - crashreporter
+      - 0
+    - - crashreporter
+      - 0
+      - glean.dispatche
+      - 0
+    - - crashreporter
+      - 0
+      - glean.init
+      - 0
+    - - crashreporter
+      - 0
+      - glean.ping_dire
+      - 0
+    - - crashreporter
+      - 0
+      - glean.shutdown
+      - 0
+    - - crashreporter
+      - 0
+      - glean.upload
+      - 0
+    - - crashreporter
+      - 0
+      - glean.upload
+      - 1
+    - - cut
+      - 0
+      - cut
+      - 0
+    - - date
+      - 0
+      - date
+      - 0
+    - - dconf worker
+      - 0
+      - dconf worker
+      - 0
+    - - desktop-launch
+      - 0
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 1
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 2
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 3
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 4
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 5
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 6
+      - desktop-launch
+      - 0
+    - - desktop-launch
+      - 7
+      - desktop-launch
+      - 0
+    - - dirname
+      - 0
+      - dirname
+      - 0
+    - - dirname
+      - 1
+      - dirname
+      - 0
+    - - dirname
+      - 2
+      - dirname
+      - 0
+    - - getent
+      - 0
+      - getent
+      - 0
+    - - getent
+      - 1
+      - getent
+      - 0
+    - - getent
+      - 2
+      - getent
+      - 0
+    - - getent
+      - 3
+      - getent
+      - 0
+    - - getent
+      - 4
+      - getent
+      - 0
+    - - gfxtest
+      - 0
+      - gfxtest
+      - 0
+    - - gfxtest
+      - 0
+      - gfxtest:disk$0
+      - 0
+    - - gpu-2404-wrappe
+      - 0
+      - gpu-2404-wrappe
+      - 0
+    - - gpu-2404-wrappe
+      - 1
+      - gpu-2404-wrappe
+      - 0
+    - - gpu-2404-wrappe
+      - 2
+      - gpu-2404-wrappe
+      - 0
+    - - grep
+      - 0
+      - grep
+      - 0
+    - - id
+      - 0
+      - id
+      - 0
+    - - ln
+      - 0
+      - ln
+      - 0
+    - - ln
+      - 1
+      - ln
+      - 0
+    - - realpath
+      - 0
+      - realpath
+      - 0
+    - - realpath
+      - 1
+      - realpath
+      - 0
+    - - realpath
+      - 2
+      - realpath
+      - 0
+    - - realpath
+      - 3
+      - realpath
+      - 0
+    - - realpath
+      - 4
+      - realpath
+      - 0
+    - - realpath
+      - 5
+      - realpath
+      - 0
+    - - realpath
+      - 6
+      - realpath
+      - 0
+    - - realpath
+      - 7
+      - realpath
+      - 0
+    - - realpath
+      - 8
+      - realpath
+      - 0
+    - - realpath
+      - 9
+      - realpath
+      - 0
+    - - snap
+      - 0
+      - snap
+      - 0
+    - - snap-confine
+      - 0
+      - snap-confine
+      - 0
+    - - snap-confine
+      - 1
+      - snap-confine
+      - 0
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 0
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 1
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 2
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 3
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 0
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 1
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 2
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 3
+    - - snapctl
+      - 0
+      - snapctl
+      - 0
+    - - snapctl
+      - 0
+      - snapctl
+      - 1
+    - - snapctl
+      - 0
+      - snapctl
+      - 2
+    - - snapctl
+      - 1
+      - snapctl
+      - 0
+    - - snapctl
+      - 1
+      - snapctl
+      - 1
+    - - snapctl
+      - 1
+      - snapctl
+      - 2
+    - - snapctl
+      - 2
+      - snapctl
+      - 0
+    - - snapctl
+      - 2
+      - snapctl
+      - 1
+    - - snapctl
+      - 2
+      - snapctl
+      - 2
+    - - snapctl
+      - 2
+      - snapctl
+      - 3
+    - - snapctl
+      - 3
+      - snapctl
+      - 0
+    - - snapctl
+      - 3
+      - snapctl
+      - 1
+    - - snapctl
+      - 3
+      - snapctl
+      - 2
+    - - snapctl
+      - 3
+      - snapctl
+      - 3
+    - - snapctl
+      - 4
+      - snapctl
+      - 0
+    - - snapctl
+      - 4
+      - snapctl
+      - 1
+    - - snapctl
+      - 4
+      - snapctl
+      - 2
+    - - snapctl
+      - 4
+      - snapctl
+      - 3
+    - - thunderbird-bin
+      - 0
+      - AsyncSi~lThread
+      - 0
+    - - thunderbird-bin
+      - 0
+      - AudioIP~allback
+      - 0
+    - - thunderbird-bin
+      - 0
+      - AudioIP~ion RPC
+      - 0
+    - - thunderbird-bin
+      - 0
+      - AudioIP~ver RPC
+      - 0
+    - - thunderbird-bin
+      - 0
+      - BGReadURLs
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Backgro~Pool #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Backgro~Pool #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Backgro~Pool #4'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #4'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #5'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'BgIOThr~Pool #6'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Cache2 I/O
+      - 0
+    - - thunderbird-bin
+      - 0
+      - CanvasRenderer
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Compositor
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Cookie
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'DNS Resolver #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'DNS Resolver #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'DNS Resolver #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 0
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 1
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 2
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 3
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 4
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 5
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 6
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 7
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 8
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 9
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 10
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 11
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 12
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 13
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 14
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 15
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 16
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 17
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 18
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 19
+    - - thunderbird-bin
+      - 0
+      - DOM Worker
+      - 20
+    - - thunderbird-bin
+      - 0
+      - FSBroker7052
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7071
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7093
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7103
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7123
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7129
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7133
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7134
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7135
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7137
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7139
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7144
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7147
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7149
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7152
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7155
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7156
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7157
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7160
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7161
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7164
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7165
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7169
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7170
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7173
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7174
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7175
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7177
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7183
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7190
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7196
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7201
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7216
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7217
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7226
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7253
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7264
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7270
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7274
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7283
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7307
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7321
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7357
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7358
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7364
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7365
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7370
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7373
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7374
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7376
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7378
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7380
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7381
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7388
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7391
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7393
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7394
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7399
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7400
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7401
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7405
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7409
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7415
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7418
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7423
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7426
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7428
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7430
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7444
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7448
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7452
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7453
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7456
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7466
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7497
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7503
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker7961
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8037
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8041
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8051
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8056
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8059
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8063
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8068
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8072
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8082
+      - 0
+    - - thunderbird-bin
+      - 0
+      - FSBroker8084
+      - 0
+    - - thunderbird-bin
+      - 0
+      - GMPThread
+      - 0
+    - - thunderbird-bin
+      - 0
+      - HTML5 Parser
+      - 0
+    - - thunderbird-bin
+      - 0
+      - IPC I/O Parent
+      - 0
+    - - thunderbird-bin
+      - 0
+      - IPC Launch
+      - 0
+    - - thunderbird-bin
+      - 0
+      - IPDL Background
+      - 0
+    - - thunderbird-bin
+      - 0
+      - ImageBridgeChld
+      - 0
+    - - thunderbird-bin
+      - 0
+      - ImageIO
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #4'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #5'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #6'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #7'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #8'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'IndexedDB IO #9'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #10'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #11'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #12'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #13'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #14'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #15'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #16'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #17'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #18'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #19'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #20'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #21'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #22'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #23'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #24'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #25'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #26'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #27'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #28'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #38'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #39'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #40'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #41'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #42'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #43'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #44'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #45'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #46'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #47'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #48'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'Indexed~ IO #49'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - JS Watchdog
+      - 0
+    - - thunderbird-bin
+      - 0
+      - LS Thread
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Netlink Monitor
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Permission
+      - 0
+    - - thunderbird-bin
+      - 0
+      - ProcessHangMon
+      - 0
+    - - thunderbird-bin
+      - 0
+      - QuotaManager IO
+      - 0
+    - - thunderbird-bin
+      - 0
+      - RemoteLzyStream
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Renderer
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Renderer
+      - 1
+    - - thunderbird-bin
+      - 0
+      - 'SSL Cert #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - SandboxReporter
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Socket Thread
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Softwar~cThread
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #10'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #11'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #12'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #13'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #14'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #15'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #16'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #17'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #18'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #19'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #20'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #21'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #22'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #23'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #24'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #25'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #26'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #27'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #28'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #29'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #30'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #31'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #32'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #33'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #34'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #35'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #36'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #37'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #38'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #39'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #4'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #40'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #41'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #42'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #43'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #44'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #45'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #46'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #47'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #48'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #49'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #5'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #50'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #51'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #52'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #53'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #54'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #55'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #56'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #57'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #58'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #59'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #6'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #60'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #61'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #62'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #63'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #64'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #65'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #66'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #67'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #68'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #69'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #7'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #70'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #71'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #72'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #73'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #74'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #75'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #76'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #77'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #78'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #79'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #8'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #80'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #81'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #82'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #83'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #84'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #85'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #86'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #87'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #88'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #89'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #9'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #90'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #91'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #92'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #93'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #94'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #95'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #96'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #97'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #98'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamTrans #99'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #100'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #101'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #102'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #103'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #104'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #105'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #106'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #107'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #108'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #109'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #110'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #111'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #112'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #113'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #114'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #115'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #116'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #117'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #118'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #119'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #120'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #121'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #122'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #123'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #124'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #125'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #126'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #127'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #128'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #129'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #130'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #131'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #132'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #133'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #134'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #135'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #136'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #137'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #138'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #139'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #140'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #141'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #142'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'StreamT~ns #143'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 0
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 1
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 2
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 3
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 4
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 5
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 6
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 7
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 8
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 9
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 10
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 11
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 12
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 13
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 14
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 15
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 16
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 17
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 18
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 19
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 20
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 21
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 22
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 23
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 24
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 25
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 26
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 27
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 28
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 29
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 30
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 31
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 32
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 33
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 34
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 35
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 36
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 37
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 38
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 39
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 40
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 41
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 42
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 43
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 44
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 45
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 46
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 47
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 48
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 49
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 50
+    - - thunderbird-bin
+      - 0
+      - SwComposite
+      - 51
+    - - thunderbird-bin
+      - 0
+      - 'TaskCon~ller #0'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'TaskCon~ller #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'TaskCon~ller #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'TaskCon~ller #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Timer
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRRende~ckend#0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRRende~ckend#1
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRScene~derLP#0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRScene~derLP#1
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRScene~ilder#0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRScene~ilder#1
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRWorker#0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WRWorkerLP#0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - Worker Launcher
+      - 0
+    - - thunderbird-bin
+      - 0
+      - WrGlyph~terizer
+      - 0
+    - - thunderbird-bin
+      - 0
+      - '[pango] fontcon'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - dconf worker
+      - 0
+    - - thunderbird-bin
+      - 0
+      - gdbus
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.dispatche
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.init
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.mps
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.ping_dire
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.upload
+      - 0
+    - - thunderbird-bin
+      - 0
+      - glean.upload
+      - 1
+    - - thunderbird-bin
+      - 0
+      - glean.upload
+      - 2
+    - - thunderbird-bin
+      - 0
+      - glean.upload
+      - 3
+    - - thunderbird-bin
+      - 0
+      - gmain
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-0
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-1
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-10
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-100
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-101
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-102
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-103
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-104
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-105
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-106
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-107
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-108
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-109
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-11
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-110
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-111
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-112
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-113
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-114
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-115
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-116
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-117
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-118
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-119
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-12
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-120
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-121
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-122
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-123
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-124
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-125
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-126
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-127
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-128
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-129
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-13
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-130
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-131
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-132
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-133
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-134
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-135
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-136
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-137
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-138
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-139
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-14
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-140
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-141
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-142
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-143
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-144
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-145
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-146
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-147
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-148
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-149
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-15
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-150
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-151
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-152
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-153
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-154
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-155
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-156
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-157
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-158
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-159
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-16
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-160
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-161
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-162
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-163
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-164
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-165
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-166
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-167
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-168
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-169
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-17
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-170
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-171
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-172
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-173
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-174
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-175
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-176
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-177
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-178
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-179
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-18
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-180
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-181
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-182
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-183
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-184
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-185
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-186
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-187
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-188
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-189
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-19
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-190
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-191
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-192
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-193
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-194
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-195
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-196
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-197
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-198
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-199
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-2
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-20
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-200
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-201
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-202
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-21
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-22
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-23
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-24
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-25
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-26
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-27
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-28
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-29
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-3
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-30
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-31
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-32
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-33
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-34
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-35
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-36
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-37
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-38
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-39
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-4
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-40
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-41
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-42
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-43
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-44
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-45
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-46
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-47
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-48
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-49
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-5
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-50
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-51
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-52
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-53
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-54
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-55
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-56
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-57
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-58
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-59
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-6
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-60
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-61
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-62
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-63
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-64
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-65
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-66
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-67
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-68
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-69
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-7
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-70
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-71
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-72
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-73
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-74
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-75
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-76
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-77
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-78
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-79
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-8
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-80
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-81
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-82
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-83
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-84
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-85
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-86
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-87
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-88
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-89
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-9
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-90
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-91
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-92
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-93
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-94
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-95
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-96
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-97
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-98
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-99
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-spawner
+      - 0
+    - - thunderbird-bin
+      - 0
+      - pool-spawner
+      - 1
+    - - thunderbird-bin
+      - 0
+      - snap
+      - 0
+    - - thunderbird-bin
+      - 0
+      - snap
+      - 1
+    - - thunderbird-bin
+      - 0
+      - snap
+      - 2
+    - - thunderbird-bin
+      - 0
+      - snap
+      - 3
+    - - thunderbird-bin
+      - 0
+      - snap-exec
+      - 0
+    - - thunderbird-bin
+      - 0
+      - snap-exec
+      - 1
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:c~lite #3'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:g~lite #2'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:o~lite #1'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:p~ite #10'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:p~ite #11'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:p~lite #4'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - 'sqldb:p~lite #8'
+      - 0
+    - - thunderbird-bin
+      - 0
+      - thunderbird
+      - 0
+    - - thunderbird-bin
+      - 0
+      - thunderbird
+      - 1
+    - - thunderbird-bin
+      - 0
+      - thunderbird
+      - 2
+    - - thunderbird-bin
+      - 0
+      - thunderbird
+      - 3
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 1
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 2
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 3
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 4
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 5
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 6
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 7
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 8
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 9
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 10
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 11
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 12
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 13
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 14
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 15
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 16
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 17
+    - - thunderbird-bin
+      - 0
+      - thunderbird-bin
+      - 18
+    - - thunderbird-bin
+      - 1
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 2
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 3
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 4
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 5
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 6
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 7
+      - thunderbird-bin
+      - 0
+    - - thunderbird-bin
+      - 8
+      - thunderbird-bin
+      - 0
+    - - thunderbird.lau
+      - 0
+      - thunderbird.lau
+      - 0
+    - - xdg-user-dir
+      - 0
+      - xdg-user-dir
+      - 0
+    - - xdg-user-dirs-u
+      - 0
+      - xdg-user-dirs-u
+      - 0
+    release: threads-mail-client-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:interactive:2026-09-27
+  office-writer:
+    assets:
+    - bytes: 11959
+      name: threads-office-writer-launch-r01.json.gz
+      phases:
+        launch: 40764195
+      repeat: 1
+      sha256: 6d6986b173ff44d3e866e97a53ff34e8a57a67138598a36fb1379def63ad7d32
+    - bytes: 12160
+      name: threads-office-writer-launch-r02.json.gz
+      phases:
+        launch: 40755703
+      repeat: 2
+      sha256: 1d7c45fe4e5dc39bd374c01bd5bc011e4b142b8146504793cb374aa6df820433
+    - bytes: 12270
+      name: threads-office-writer-launch-r03.json.gz
+      phases:
+        launch: 40768723
+      repeat: 3
+      sha256: 24aef5288ceaff8ce7f28d480d45b52c8e1f47bd4ac28aad223d6023fe703a9c
+    - bytes: 12105
+      name: threads-office-writer-launch-r04.json.gz
+      phases:
+        launch: 40769532
+      repeat: 4
+      sha256: 1114f0d6f8ac65b9fb21264c8e2bcfe6513252cd470ea981f8cea9b1ab1cbc05
+    - bytes: 12106
+      name: threads-office-writer-launch-r05.json.gz
+      phases:
+        launch: 40754047
+      repeat: 5
+      sha256: 3a3222573f4dced0eb61cd7906353b041148bfb3ef47cdb98ac0ffa8209077a9
+    - bytes: 455937
+      name: threads-office-writer-r01.json.gz
+      phases:
+        driven: 605002166
+        idle: 120002150
+      repeat: 1
+      sha256: 5fd89aec3195c0f48f03225b65d0888b54dd3e87734246bb52bc0edd0323ae0c
+    - bytes: 457169
+      name: threads-office-writer-r02.json.gz
+      phases:
+        driven: 605002128
+        idle: 120002112
+      repeat: 2
+      sha256: 1266c6d765029905453e91a81ed376b5d42fb96c55b791fc2a03fba100a7d3b7
+    - bytes: 432071
+      name: threads-office-writer-r03.json.gz
+      phases:
+        driven: 605002132
+        idle: 120002219
+      repeat: 3
+      sha256: 8c4ae4d4c53b92714f5dd686418f88362b1eaf5ea0effff8bff8ecc218067028
+    - bytes: 317080
+      name: threads-office-writer-r04.json.gz
+      phases:
+        driven: 605002240
+        idle: 120002185
+      repeat: 4
+      sha256: 5f689fffd10847cea23ec52b42bfa658023a20e007c7c80f1126d70c693f4d29
+    - bytes: 286768
+      name: threads-office-writer-r05.json.gz
+      phases:
+        driven: 605002096
+        idle: 120002110
+      repeat: 5
+      sha256: f64204c7df05a1e558e916d64703778d20601d51fdd2a2927db898b3670e57c0
+    - bytes: 228230
+      name: threads-office-writer-r06.json.gz
+      phases:
+        driven: 605002180
+        idle: 120002059
+      repeat: 6
+      sha256: bf8bf6227d09a38c3bc9465e8cdda2dd2fd5c7845479f3bd1154690a1c9d52a3
+    - bytes: 288659
+      name: threads-office-writer-r07.json.gz
+      phases:
+        driven: 605002135
+        idle: 120001980
+      repeat: 7
+      sha256: 9651619a3c47378ac4d7f08a32c2fbf20a458bf2a3cafad9fa4dbd279486485f
+    - bytes: 241521
+      name: threads-office-writer-r08.json.gz
+      phases:
+        driven: 605001991
+        idle: 120002060
+      repeat: 8
+      sha256: 2852a9b66711248db2bee659ff9745d3d365a19c53d8dc564a0bcc8f5bd76d7b
+    - bytes: 237354
+      name: threads-office-writer-r09.json.gz
+      phases:
+        driven: 605002249
+        idle: 120002248
+      repeat: 9
+      sha256: be14e323fa0623024b7051f7e567effbe6e9e439b5e96d90942047d3ae4d9e54
+    - bytes: 241176
+      name: threads-office-writer-r10.json.gz
+      phases:
+        driven: 605002152
+        idle: 120002145
+      repeat: 10
+      sha256: 567547350d4f104c683194a00b291ef721634332b551a323e27a3e3dcec6e628
+    - bytes: 400056
+      name: threads-office-writer-r11.json.gz
+      phases:
+        driven: 605002130
+        idle: 120002065
+      repeat: 11
+      sha256: 301b7edbbe642433be9de370e58442fd1c3bddff50f056eed2a5ec8fb8581edd
+    - bytes: 274175
+      name: threads-office-writer-r12.json.gz
+      phases:
+        driven: 605002069
+        idle: 120002053
+      repeat: 12
+      sha256: b42ad0437a00352c0426f35799a4d159db5b734a6dac855bc26937c3fe10e6ac
+    - bytes: 233378
+      name: threads-office-writer-r13.json.gz
+      phases:
+        driven: 605002172
+        idle: 120002248
+      repeat: 13
+      sha256: 074ed92464017a88d74571726635cb7f7da4f6bf6ac10d63c3c9a3b0599fcbd6
+    - bytes: 403432
+      name: threads-office-writer-r14.json.gz
+      phases:
+        driven: 605002163
+        idle: 120002098
+      repeat: 14
+      sha256: e840a5ef8c81ec7d04666776c2271a27e78efbc243d37122c9354f3193aaf8f2
+    keys:
+    - - basename
+      - 0
+      - basename
+      - 0
+    - - dirname
+      - 0
+      - dirname
+      - 0
+    - - dirname
+      - 1
+      - dirname
+      - 0
+    - - gpg
+      - 0
+      - gpg
+      - 0
+    - - gpgconf
+      - 0
+      - gpgconf
+      - 0
+    - - gpgconf
+      - 1
+      - gpgconf
+      - 0
+    - - gpgconf
+      - 2
+      - gpgconf
+      - 0
+    - - gpgsm
+      - 0
+      - gpgsm
+      - 0
+    - - grep
+      - 0
+      - grep
+      - 0
+    - - ls
+      - 0
+      - ls
+      - 0
+    - - oosplash
+      - 0
+      - oosplash
+      - 0
+    - - oosplash
+      - 0
+      - osl_executeProc
+      - 0
+    - - oosplash
+      - 0
+      - osl_executeProc
+      - 1
+    - - osl_executeProc
+      - 0
+      - osl_executeProc
+      - 0
+    - - sed
+      - 0
+      - sed
+      - 0
+    - - sh
+      - 0
+      - sh
+      - 0
+    - - soffice
+      - 0
+      - soffice
+      - 0
+    - - soffice
+      - 1
+      - soffice
+      - 0
+    - - soffice
+      - 2
+      - soffice
+      - 0
+    - - soffice
+      - 3
+      - soffice
+      - 0
+    - - soffice.bin
+      - 0
+      - Parser
+      - 0
+    - - soffice.bin
+      - 0
+      - Parser
+      - 1
+    - - soffice.bin
+      - 0
+      - Parser
+      - 2
+    - - soffice.bin
+      - 0
+      - PipeIPC
+      - 0
+    - - soffice.bin
+      - 0
+      - Unzipping
+      - 0
+    - - soffice.bin
+      - 0
+      - Unzipping
+      - 1
+    - - soffice.bin
+      - 0
+      - WakeUpThread
+      - 0
+    - - soffice.bin
+      - 0
+      - configmgrWriter
+      - 0
+    - - soffice.bin
+      - 0
+      - configmgrWriter
+      - 1
+    - - soffice.bin
+      - 0
+      - gdbus
+      - 0
+    - - soffice.bin
+      - 0
+      - gmain
+      - 0
+    - - soffice.bin
+      - 0
+      - pool-soffice
+      - 0
+    - - soffice.bin
+      - 0
+      - pool-spawner
+      - 0
+    - - soffice.bin
+      - 0
+      - soffice.bin
+      - 0
+    - - soffice.bin
+      - 0
+      - soffice.bin
+      - 1
+    - - soffice.bin
+      - 0
+      - soffice.bin
+      - 2
+    - - soffice.bin
+      - 0
+      - soffice.bin
+      - 3
+    - - soffice.bin
+      - 0
+      - soffice.bin
+      - 4
+    - - soffice.bin
+      - 1
+      - soffice.bin
+      - 0
+    - - soffice.bin
+      - 2
+      - soffice.bin
+      - 0
+    - - soffice.bin
+      - 3
+      - soffice.bin
+      - 0
+    - - soffice.bin
+      - 4
+      - soffice.bin
+      - 0
+    - - soffice.bin
+      - 5
+      - soffice.bin
+      - 0
+    - - uname
+      - 0
+      - uname
+      - 0
+    release: threads-office-writer-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:interactive:2026-09-18
+  web-browser:
+    assets:
+    - bytes: 349443
+      name: threads-web-browser-launch-r01.json.gz
+      phases:
+        launch: 420629166
+      repeat: 1
+      sha256: 6d19ec73ace14af08e34450c170c9e1a5c8e2d485dd66a872a8f8b2498a1e7ff
+    - bytes: 371780
+      name: threads-web-browser-launch-r02.json.gz
+      phases:
+        launch: 420633159
+      repeat: 2
+      sha256: c6ef2c6bbe09e6f88ee1a61171e4b1ea66a90c688828515068834c8042118b32
+    - bytes: 358439
+      name: threads-web-browser-launch-r03.json.gz
+      phases:
+        launch: 420643350
+      repeat: 3
+      sha256: bd0bb556a6de53c945243967f909e537440eecbfc5f64e74c4ddbb5ae5473506
+    - bytes: 355717
+      name: threads-web-browser-launch-r04.json.gz
+      phases:
+        launch: 420632677
+      repeat: 4
+      sha256: 54ed2a4890bfae2c6dbbba7038313bcc8a4534b35aa68b577cc10314f3421922
+    - bytes: 365268
+      name: threads-web-browser-launch-r05.json.gz
+      phases:
+        launch: 420632001
+      repeat: 5
+      sha256: 5ff6666a803a953b4df628e36b673b88036a478b6a3011b145e757959d09cb44
+    - bytes: 2066127
+      name: threads-web-browser-r01.json.gz
+      phases:
+        driven: 605002054
+        idle: 600002149
+        op: 605002146
+      repeat: 1
+      sha256: 8e43c046a8671d8cbe7f751792d5facb2df450d1e5028921a05f7ee9af1d008a
+    - bytes: 2060768
+      name: threads-web-browser-r02.json.gz
+      phases:
+        driven: 605002131
+        idle: 600002048
+        op: 605001998
+      repeat: 2
+      sha256: 2da24379511820deb64b05a6dfc1056968c3746cd03aa254c0a5b96dda4da842
+    - bytes: 1956479
+      name: threads-web-browser-r03.json.gz
+      phases:
+        driven: 605002190
+        idle: 600002026
+        op: 605002031
+      repeat: 3
+      sha256: 6f5f0270d2f5c44a4994b9abf009526b9145cf40de370072f96d966fc9f60269
+    - bytes: 2024467
+      name: threads-web-browser-r04.json.gz
+      phases:
+        driven: 605001992
+        idle: 600002042
+        op: 605001918
+      repeat: 4
+      sha256: 960312dd549966958c59b74e48536f1239d66c0100cfcd272e7f3c4a9283cb31
+    - bytes: 2080535
+      name: threads-web-browser-r05.json.gz
+      phases:
+        driven: 605001985
+        idle: 600002079
+        op: 605002038
+      repeat: 5
+      sha256: fd4b036523f8f2d60304910eeb89a164c54b98dbc6dfea078f222316cae241bb
+    - bytes: 2099660
+      name: threads-web-browser-r06.json.gz
+      phases:
+        driven: 605001994
+        idle: 600002089
+        op: 605002074
+      repeat: 6
+      sha256: 6ccf7c07b2555323fd9c52a4adec45cac30cf9d0d408a33ca8b093f9552404c5
+    - bytes: 2565765
+      name: threads-web-browser-r07.json.gz
+      phases:
+        driven: 605002150
+        idle: 600002171
+        op: 605002043
+      repeat: 7
+      sha256: d150a0b4cf34a778c4cad3bfb37d3c9f40749bf05c9240fc6dbce79f84ac8b39
+    - bytes: 2111106
+      name: threads-web-browser-r08.json.gz
+      phases:
+        driven: 605001945
+        idle: 600002039
+        op: 605002174
+      repeat: 8
+      sha256: 2ff035dd67a96a71f8f5ad8aa5de62a089df54c5e10ab24902836460d662fc75
+    - bytes: 2188859
+      name: threads-web-browser-r09.json.gz
+      phases:
+        driven: 605001964
+        idle: 600002049
+        op: 605001990
+      repeat: 9
+      sha256: 73cb95246a593d1eefa3e04c9852b7d19627fb04c44097539c88fedaddf635f0
+    - bytes: 2214445
+      name: threads-web-browser-r10.json.gz
+      phases:
+        driven: 605002011
+        idle: 600001995
+        op: 605002037
+      repeat: 10
+      sha256: 60e1117d6a0ddeca51ee5d2e955141fa48535becad7d17a7720464b15ed20ae7
+    - bytes: 2562467
+      name: threads-web-browser-r11.json.gz
+      phases:
+        driven: 605001919
+        idle: 600001907
+        op: 605001942
+      repeat: 11
+      sha256: 2f2e37a598026c676fef1a176233e2cda0df44703b52d84a46a4e0362322a708
+    - bytes: 2738971
+      name: threads-web-browser-r12.json.gz
+      phases:
+        driven: 605002118
+        idle: 600002020
+        op: 605002100
+      repeat: 12
+      sha256: 104d83ae83992dd581e14c759c97742076e2a96284d12061d5a681a53b3a6c44
+    - bytes: 2063107
+      name: threads-web-browser-r13.json.gz
+      phases:
+        driven: 605002150
+        idle: 600001993
+        op: 605002041
+      repeat: 13
+      sha256: e3db78a0cba676c0298b4ac959ab7d4c79bdb66c1a2481004cc2bb2fbc0b3749
+    - bytes: 2064551
+      name: threads-web-browser-r14.json.gz
+      phases:
+        driven: 605002089
+        idle: 600002077
+        op: 605002014
+      repeat: 14
+      sha256: 454f8d48fd16d3c0da3584c36cfcba84d12f121d5ca5e45b1992e90b110f91e7
+    - bytes: 2453972
+      name: threads-web-browser-r15.json.gz
+      phases:
+        driven: 605002408
+        idle: 600002089
+        op: 605002193
+      repeat: 15
+      sha256: 65adeabd3231c77894b43d934d680c8c639a6fc735683ff15b9f4f217e6d7cc9
+    - bytes: 2184240
+      name: threads-web-browser-r16.json.gz
+      phases:
+        driven: 605001879
+        idle: 600002092
+        op: 605002214
+      repeat: 16
+      sha256: e8c0fc0e76c32bd941af98c84e40faa374aaf82980700fe7a12fae717b2eddaa
+    - bytes: 1962738
+      name: threads-web-browser-r17.json.gz
+      phases:
+        driven: 605001864
+        idle: 600002016
+        op: 605001949
+      repeat: 17
+      sha256: 920124a4f9909b82878b0e49e88891ad341faf148d998c7d948891d7ba5fc4d1
+    - bytes: 2080996
+      name: threads-web-browser-r18.json.gz
+      phases:
+        driven: 605001919
+        idle: 600001913
+        op: 605002119
+      repeat: 18
+      sha256: 8b4d381f5cc38a2cdc1bfc5522283770197f84a5025204fd6c52ea0be31da449
+    - bytes: 2680582
+      name: threads-web-browser-r19.json.gz
+      phases:
+        driven: 605002149
+        idle: 600002061
+        op: 605002415
+      repeat: 19
+      sha256: a2d304ab08b2ec72a6f7dcf3ce4367e0b913bdf8413df5b8cef54df8404ddb64
+    - bytes: 3037216
+      name: threads-web-browser-r20.json.gz
+      phases:
+        driven: 605001956
+        idle: 600002000
+        op: 605002156
+      repeat: 20
+      sha256: e6b91cf5f0bb091b0fd6c8d279cce0f89701b5244d99226d49ca81678d7663b4
+    - bytes: 3008529
+      name: threads-web-browser-r21.json.gz
+      phases:
+        driven: 605002255
+        idle: 600002139
+        op: 605002224
+      repeat: 21
+      sha256: c1175cea9006103573f1416084125c3d74b848ca4cec051691d41c66345b1f25
+    - bytes: 2054767
+      name: threads-web-browser-r22.json.gz
+      phases:
+        driven: 605002076
+        idle: 600002027
+        op: 605002035
+      repeat: 22
+      sha256: 512e12224c31683f49bb6dac5a92ea7a41ecea84626b3362398f912c5dc7a61d
+    - bytes: 2094860
+      name: threads-web-browser-r23.json.gz
+      phases:
+        driven: 605001950
+        idle: 600002072
+        op: 605002088
+      repeat: 23
+      sha256: 159c2cfd12b40272046524a380a4d1ede03b38b06c97609aed1c61bb9c87441c
+    - bytes: 2199159
+      name: threads-web-browser-r24.json.gz
+      phases:
+        driven: 605001854
+        idle: 600001848
+        op: 605002139
+      repeat: 24
+      sha256: a6c892bfb489d676b90d168505ecf86e47866d8bd144799c0f96ad28d58576de
+    - bytes: 2934190
+      name: threads-web-browser-r25.json.gz
+      phases:
+        driven: 605002188
+        idle: 600002080
+        op: 605001959
+      repeat: 25
+      sha256: 42802388b2cddccd67a19910962e69e6ff467bed6a863a1eaf1a40416e40d00d
+    - bytes: 2144105
+      name: threads-web-browser-r26.json.gz
+      phases:
+        driven: 605002235
+        idle: 600002231
+        op: 605002142
+      repeat: 26
+      sha256: 20e7aed6f2278a3a385482ae0311bb777aa754266f4128854f8fe431375a11b9
+    - bytes: 2094291
+      name: threads-web-browser-r27.json.gz
+      phases:
+        driven: 605002068
+        idle: 600002015
+        op: 605002234
+      repeat: 27
+      sha256: da01e3300a315ccbc9575c2ac64a93be794ecd3d4add55125b5476c2cdb320b1
+    - bytes: 2135736
+      name: threads-web-browser-r28.json.gz
+      phases:
+        driven: 605002152
+        idle: 600002150
+        op: 605001956
+      repeat: 28
+      sha256: c5dfe6a208e33096e387b4eb80cdb4e4b59d1580d521195e0cea84a4de6923ee
+    - bytes: 1931023
+      name: threads-web-browser-r29.json.gz
+      phases:
+        driven: 605001930
+        idle: 600001884
+        op: 605001977
+      repeat: 29
+      sha256: 2c87e5d8000e62d10416e0dd60f9b0d9a26999c185cc2e3998bd78bdb65a1739
+    - bytes: 2117651
+      name: threads-web-browser-r30.json.gz
+      phases:
+        driven: 605002031
+        idle: 600001873
+        op: 605002128
+      repeat: 30
+      sha256: 5f494a8013f7d673d0d6a0ebc7ce0d037efb96b33ba5cff81c1e2f1ee0f5d428
+    - bytes: 2379558
+      name: threads-web-browser-r31.json.gz
+      phases:
+        driven: 605002058
+        idle: 600002068
+        op: 605002280
+      repeat: 31
+      sha256: c741a4419177c09d11e51010184e0330e176dd0c1cbe7c9b5c2ef44844646c5b
+    - bytes: 1960502
+      name: threads-web-browser-r32.json.gz
+      phases:
+        driven: 605002085
+        idle: 600001970
+        op: 605002121
+      repeat: 32
+      sha256: dd6a7a60ae646490f11c409d6aee470ae2b854e62e66eb7b0a880226a6de3564
+    - bytes: 2152116
+      name: threads-web-browser-r33.json.gz
+      phases:
+        driven: 605001890
+        idle: 600001858
+        op: 605001988
+      repeat: 33
+      sha256: ff13248d4bd3c316f8b15636a327a925e6b15d19c9ce62deab88dc5d155cdb3f
+    - bytes: 1999618
+      name: threads-web-browser-r34.json.gz
+      phases:
+        driven: 605002071
+        idle: 600001904
+        op: 605002102
+      repeat: 34
+      sha256: be3acd295e223debc0b0b6602398bccef016b31de038ce7b8e712ef32e85fb62
+    - bytes: 1959802
+      name: threads-web-browser-r35.json.gz
+      phases:
+        driven: 605002043
+        idle: 600002083
+        op: 605002137
+      repeat: 35
+      sha256: fdaa0f4902ff3f0967fa0c9585292f60276f108e7c8a49d4099e768991bbc056
+    - bytes: 1993099
+      name: threads-web-browser-r36.json.gz
+      phases:
+        driven: 605002068
+        idle: 600002078
+        op: 605002136
+      repeat: 36
+      sha256: 1beec56564ae33ba665e50024e81020a8791ae1860b6401f57636e26909fd3cf
+    - bytes: 1966141
+      name: threads-web-browser-r37.json.gz
+      phases:
+        driven: 605001912
+        idle: 600002057
+        op: 605002185
+      repeat: 37
+      sha256: 6a365b3cfb72c43cf1869b695d05dce65f6e9f0aefd02e03600cd947d4c97c8e
+    - bytes: 1917692
+      name: threads-web-browser-r38.json.gz
+      phases:
+        driven: 605002087
+        idle: 600002039
+        op: 605001923
+      repeat: 38
+      sha256: f069e1abacefab9ce61fcb393b105fa027639ed68f35e5c4e70c75626139da19
+    keys:
+    - - gpu-process
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - gpu-process
+      - 0
+      - GpuWatchdog
+      - 0
+    - - gpu-process
+      - 0
+      - HangWatcher
+      - 0
+    - - gpu-process
+      - 0
+      - MemoryInfra
+      - 0
+    - - gpu-process
+      - 0
+      - PerfettoTrace
+      - 0
+    - - gpu-process
+      - 0
+      - PerfettoTrace
+      - 1
+    - - gpu-process
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - gpu-process
+      - 0
+      - VizCompositorTh
+      - 0
+    - - gpu-process
+      - 0
+      - chrome
+      - 0
+    - - main
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 0
+      - Compositor
+      - 0
+    - - main
+      - 0
+      - HangWatcher
+      - 0
+    - - main
+      - 0
+      - PerfettoTrace
+      - 0
+    - - main
+      - 0
+      - ServiceWorker t
+      - 0
+    - - main
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - main
+      - 0
+      - chrome
+      - 0
+    - - main
+      - 1
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 1
+      - Compositor
+      - 0
+    - - main
+      - 1
+      - HangWatcher
+      - 0
+    - - main
+      - 1
+      - PerfettoTrace
+      - 0
+    - - main
+      - 1
+      - ServiceWorker t
+      - 0
+    - - main
+      - 1
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 1
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 1
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 1
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 1
+      - ThreadPoolSingl
+      - 0
+    - - main
+      - 1
+      - chrome
+      - 0
+    - - main
+      - 2
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 2
+      - Compositor
+      - 0
+    - - main
+      - 2
+      - HangWatcher
+      - 0
+    - - main
+      - 2
+      - PerfettoTrace
+      - 0
+    - - main
+      - 2
+      - ServiceWorker t
+      - 0
+    - - main
+      - 2
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 2
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 2
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 2
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 2
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 2
+      - ThreadPoolSingl
+      - 0
+    - - main
+      - 2
+      - chrome
+      - 0
+    - - main
+      - 3
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 3
+      - HangWatcher
+      - 0
+    - - main
+      - 3
+      - PerfettoTrace
+      - 0
+    - - main
+      - 3
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 3
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 3
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 3
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 3
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 3
+      - chrome
+      - 0
+    - - main
+      - 4
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 4
+      - HangWatcher
+      - 0
+    - - main
+      - 4
+      - PerfettoTrace
+      - 0
+    - - main
+      - 4
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 4
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 4
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 4
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 4
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 4
+      - chrome
+      - 0
+    - - main
+      - 4
+      - chrome_crashpad
+      - 0
+    - - main
+      - 4
+      - chrome_crashpad
+      - 1
+    - - main
+      - 4
+      - chrome_crashpad
+      - 2
+    - - main
+      - 5
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 5
+      - HangWatcher
+      - 0
+    - - main
+      - 5
+      - PerfettoTrace
+      - 0
+    - - main
+      - 5
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 5
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 5
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 5
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 5
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 5
+      - cat
+      - 0
+    - - main
+      - 5
+      - chrome
+      - 0
+    - - main
+      - 6
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 6
+      - HangWatcher
+      - 0
+    - - main
+      - 6
+      - PerfettoTrace
+      - 0
+    - - main
+      - 6
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 6
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 6
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 6
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 6
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 6
+      - chrome
+      - 0
+    - - main
+      - 6
+      - chrome_crashpad
+      - 0
+    - - main
+      - 6
+      - chrome_crashpad
+      - 1
+    - - main
+      - 7
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 7
+      - HangWatcher
+      - 0
+    - - main
+      - 7
+      - PerfettoTrace
+      - 0
+    - - main
+      - 7
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 7
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 7
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 7
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 7
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 7
+      - chrome
+      - 0
+    - - main
+      - 7
+      - readlink
+      - 0
+    - - main
+      - 8
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 8
+      - HangWatcher
+      - 0
+    - - main
+      - 8
+      - PerfettoTrace
+      - 0
+    - - main
+      - 8
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 8
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 8
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 8
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 8
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 8
+      - chrome
+      - 0
+    - - main
+      - 8
+      - chrome_crashpad
+      - 0
+    - - main
+      - 8
+      - chrome_crashpad
+      - 1
+    - - main
+      - 8
+      - chrome_crashpad
+      - 2
+    - - main
+      - 8
+      - mkdir
+      - 0
+    - - main
+      - 9
+      - cat
+      - 0
+    - - main
+      - 9
+      - chrome_crashpad
+      - 0
+    - - main
+      - 9
+      - chrome_crashpad
+      - 1
+    - - main
+      - 9
+      - chrome_crashpad
+      - 2
+    - - main
+      - 10
+      - cat
+      - 0
+    - - main
+      - 10
+      - chrome_crashpad
+      - 0
+    - - main
+      - 10
+      - chrome_crashpad
+      - 1
+    - - main
+      - 10
+      - dirname
+      - 0
+    - - main
+      - 10
+      - readlink
+      - 0
+    - - main
+      - 11
+      - cat
+      - 0
+    - - main
+      - 11
+      - dirname
+      - 0
+    - - main
+      - 11
+      - mkdir
+      - 0
+    - - main
+      - 11
+      - readlink
+      - 0
+    - - main
+      - 12
+      - cat
+      - 0
+    - - main
+      - 12
+      - mkdir
+      - 0
+    - - main
+      - 12
+      - readlink
+      - 0
+    - - main
+      - 13
+      - cat
+      - 0
+    - - main
+      - 13
+      - chrome_crashpad
+      - 0
+    - - main
+      - 13
+      - chrome_crashpad
+      - 1
+    - - main
+      - 13
+      - dirname
+      - 0
+    - - main
+      - 13
+      - mkdir
+      - 0
+    - - main
+      - 13
+      - readlink
+      - 0
+    - - main
+      - 14
+      - cat
+      - 0
+    - - main
+      - 14
+      - mkdir
+      - 0
+    - - main
+      - 14
+      - readlink
+      - 0
+    - - main
+      - 15
+      - cat
+      - 0
+    - - main
+      - 15
+      - dirname
+      - 0
+    - - main
+      - 15
+      - mkdir
+      - 0
+    - - main
+      - 15
+      - readlink
+      - 0
+    - - main
+      - 16
+      - cat
+      - 0
+    - - main
+      - 16
+      - chrome
+      - 0
+    - - main
+      - 16
+      - chrome_crashpad
+      - 0
+    - - main
+      - 16
+      - chrome_crashpad
+      - 1
+    - - main
+      - 16
+      - mkdir
+      - 0
+    - - main
+      - 16
+      - readlink
+      - 0
+    - - main
+      - 17
+      - cat
+      - 0
+    - - main
+      - 17
+      - chrome_crashpad
+      - 0
+    - - main
+      - 17
+      - dirname
+      - 0
+    - - main
+      - 18
+      - cat
+      - 0
+    - - main
+      - 18
+      - dirname
+      - 0
+    - - main
+      - 18
+      - readlink
+      - 0
+    - - main
+      - 19
+      - cat
+      - 0
+    - - main
+      - 19
+      - dirname
+      - 0
+    - - main
+      - 20
+      - cat
+      - 0
+    - - main
+      - 20
+      - chrome
+      - 0
+    - - main
+      - 21
+      - chrome
+      - 0
+    - - main
+      - 21
+      - chrome_crashpad
+      - 0
+    - - main
+      - 22
+      - chrome_crashpad
+      - 0
+    - - main:page.html
+      - 0
+      - CacheThread_Blo
+      - 0
+    - - main:page.html
+      - 0
+      - Chrome_IOThread
+      - 0
+    - - main:page.html
+      - 0
+      - CompositorTileW
+      - 0
+    - - main:page.html
+      - 0
+      - CrShutdownDetec
+      - 0
+    - - main:page.html
+      - 0
+      - HangWatcher
+      - 0
+    - - main:page.html
+      - 0
+      - MemoryInfra
+      - 0
+    - - main:page.html
+      - 0
+      - PerfettoTrace
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 3
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 4
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 5
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 6
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 7
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 8
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 9
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 10
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 11
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 12
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 13
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 14
+    - - main:page.html
+      - 0
+      - ThreadPoolForeg
+      - 15
+    - - main:page.html
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - main:page.html
+      - 0
+      - ThreadPoolSingl
+      - 1
+    - - main:page.html
+      - 0
+      - ThreadPoolSingl
+      - 2
+    - - main:page.html
+      - 0
+      - VideoCaptureThr
+      - 0
+    - - main:page.html
+      - 0
+      - chrome
+      - 0
+    - - main:page.html
+      - 0
+      - chrome
+      - 1
+    - - main:page.html
+      - 0
+      - gmain
+      - 0
+    - - main:page.html
+      - 0
+      - inotify_reader
+      - 0
+    - - main:page.html
+      - 0
+      - pool-google-chr
+      - 0
+    - - main:page.html
+      - 0
+      - pool-spawner
+      - 0
+    - - main:page.html
+      - 0
+      - sandbox_ipc_thr
+      - 0
+    - - renderer
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 0
+      - Compositor
+      - 0
+    - - renderer
+      - 0
+      - HangWatcher
+      - 0
+    - - renderer
+      - 0
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 0
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 5
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 0
+      - chrome
+      - 0
+    - - renderer
+      - 0
+      - chrome
+      - 1
+    - - renderer
+      - 1
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 1
+      - Compositor
+      - 0
+    - - renderer
+      - 1
+      - HangWatcher
+      - 0
+    - - renderer
+      - 1
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 1
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 1
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 1
+      - chrome
+      - 0
+    - - renderer
+      - 2
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 2
+      - Compositor
+      - 0
+    - - renderer
+      - 2
+      - HangWatcher
+      - 0
+    - - renderer
+      - 2
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 2
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 2
+      - ServiceWorker t
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 2
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 2
+      - chrome
+      - 0
+    - - renderer
+      - 3
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 3
+      - Compositor
+      - 0
+    - - renderer
+      - 3
+      - HangWatcher
+      - 0
+    - - renderer
+      - 3
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 3
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 3
+      - ServiceWorker t
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 3
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 3
+      - chrome
+      - 0
+    - - renderer
+      - 3
+      - chrome
+      - 1
+    - - renderer
+      - 3
+      - chrome
+      - 2
+    - - renderer
+      - 3
+      - chrome
+      - 3
+    - - renderer
+      - 3
+      - chrome
+      - 4
+    - - renderer
+      - 4
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 4
+      - Compositor
+      - 0
+    - - renderer
+      - 4
+      - HangWatcher
+      - 0
+    - - renderer
+      - 4
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 4
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 4
+      - ServiceWorker t
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 4
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 4
+      - chrome
+      - 0
+    - - renderer
+      - 4
+      - chrome
+      - 1
+    - - utility:network.mojom.NetworkService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - chrome
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - chrome
+      - 1
+    - - utility:network.mojom.NetworkService
+      - 0
+      - inotify_reader
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - chrome
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - chrome
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - chrome
+      - 1
+    - - zygote
+      - 0
+      - chrome
+      - 0
+    - - zygote
+      - 1
+      - chrome
+      - 0
+    release: threads-web-browser-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:interactive:2026-09-20

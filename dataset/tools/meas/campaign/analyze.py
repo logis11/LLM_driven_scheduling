@@ -75,10 +75,11 @@ def open_text(path):
     return gzip.open(path, "rt") if path.endswith(".gz") else open(path)
 
 
-def load_rows(path, pids, comm_rx=None):
+def load_rows(path, pids, comm_rx=None, keep_comms=False):
     """Rows of the application's threads, plus the capture window (first, last) over all tasks.
 
-    comm_rx (the appdef's RX, recorded as `rx` in report.json) admits rows of pids the snapshots never saw —
+    keep_comms (13.3 D13, a launch's tree read by its fork rows): no row dropped by its comm. comm_rx (the appdef's
+    RX, recorded as `rx` in report.json) admits rows of pids the snapshots never saw —
     transient children of the tree such as Kdenlive's kdenlive_render, which lives only during a preview
     render (spec decisions 8–9); their pids are returned as the third element for the caller to record."""
     rows = []
@@ -99,7 +100,7 @@ def load_rows(path, pids, comm_rx=None):
                 continue
             comm, a, b = tm.group(1), int(tm.group(2)), tm.group(3)
             tid, pid = (a, int(b)) if b else (a, a)
-            if comm in HARNESS_COMMS or comm.startswith("llvmpipe-"):
+            if not keep_comms and (comm in HARNESS_COMMS or comm.startswith("llvmpipe-")):
                 continue  # harness processes share the tree; llvmpipe-* is the runner's software rasteriser (D15)
             if pid not in pids:
                 if rx and rx.search(comm):

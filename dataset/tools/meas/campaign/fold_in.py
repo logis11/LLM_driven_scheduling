@@ -64,6 +64,29 @@ THREADS = {
         "      threads:",
         '        {entry: code-editor, deliver: [main, 0, code, 0], serve: [renderer, 0, code, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-25"}',
     ],
+    "web-browser": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 38 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches, a page load one',
+        "      # recorded page load (dataset/thread-streams.yaml); the browser's main thread delivers the keystrokes, the",
+        "      # typed-into page's renderer main thread serves them (changelog D1, D3, D4, D13)",
+        '      threads:',
+        '        {entry: web-browser, deliver: ["main:page.html", 0, chrome, 0], serve: [renderer, 1, chrome, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-20"}',
+    ],
+    "mail-client": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 8 pooled repeats of the driven phase and the send and the 77 of the idle phase, a task arriving mid-file',
+        '      # first replaying one of the 5 pooled launches, a send one recorded send (dataset/thread-streams.yaml); the main',
+        '      # thread delivers and serves the keystrokes (changelog D1, D12, D13)',
+        '      threads:',
+        '        {entry: mail-client, deliver: [thunderbird-bin, 0, thunderbird-bin, 0], serve: [thunderbird-bin, 0, thunderbird-bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-27"}',
+    ],
+    "office-writer": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 14 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches',
+        '      # (dataset/thread-streams.yaml); the main thread delivers and serves the keystrokes (changelog D1, D12, D13)',
+        '      threads:',
+        '        {entry: office-writer, deliver: [soffice.bin, 0, soffice.bin, 0], serve: [soffice.bin, 0, soffice.bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}',
+    ],
 }
 
 VENUE_BOUND = {

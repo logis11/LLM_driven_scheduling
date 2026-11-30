@@ -126,3 +126,59 @@ def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
     assert any("listed more than once" in e for e in errors)
     assert any("'e:renderer#0' is not in the processes list" in e for e in errors)
     assert any("not a listed process" in e for e in errors)
+
+
+def _phase(span, busy, runs):
+    procs = [{"pid": 10, "kind": "main", "rank": 0, "comm": "code"}, {"pid": 20, "kind": "renderer", "rank": 0, "comm": "code"}]
+    return {"span_us": span, "busy": busy, "procs": procs, "threads": [{"key": D, "runs": runs}]}
+
+
+@pytest.fixture
+def staged(tmp_path, monkeypatch):
+    """A steady stream, a launch stream and one with an operation phase of two recorded operations (D13, D15)."""
+    (tmp_path / "threads").mkdir()
+    docs = {
+        "s.json.gz": {"repeat": 1, "phases": {"idle": _phase(5000, [[100, 200]], [[100, 100, 50, "x", []]])}},
+        "l.json.gz": {"repeat": 1, "phases": {"launch": _phase(800, [[0, 300]], [[0, 0, 300, "x", []]])}},
+        "o.json.gz": {"repeat": 1, "phases": {"op": {**_phase(4000, [[1000, 1200], [3000, 3400]],
+                                                              [[1000, 1000, 200, "x", []], [3000, 3000, 400, "x", []]]),
+                                                     "ops": [[1000, 1300, "page-load"], [3000, 3500, "page-load"]]}}}}
+    for name, doc in docs.items():
+        with gzip.open(tmp_path / "threads" / name, "wt") as f:
+            json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"e": {"assets": [
+        {"name": "s.json.gz", "repeat": 1, "phases": {"idle": 5000}},
+        {"name": "l.json.gz", "repeat": 1, "phases": {"launch": 800}},
+        {"name": "o.json.gz", "repeat": 1, "phases": {"op": 4000}}]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def test_the_span_left_around_an_operation():
+    assert threads._minus(0, 10, [(3, 5), (8, 12)]) == [(0, 3), (5, 8)]
+    assert threads._minus(0, 10, []) == [(0, 10)] and threads._minus(4, 6, [(0, 10)]) == []
+
+
+def test_a_task_arriving_mid_file_replays_a_launch_then_its_steady_state(staged):
+    """D13: from its arrival, one launch from the application's exec for the launch's length; then steady. A task at
+    0 s starts steady (9.10 D21)."""
+    sl = threads.draw_slices("e", 1, "e", 1000, 4000, [])
+    assert sl[0] == {"file_from": 1000, "take": 800, "asset": "l.json.gz", "repeat": 1, "phase": "launch", "q": 0,
+                     "end": 800}
+    assert [s["phase"] for s in sl[1:]] == ["idle"] and sl[1]["file_from"] == 1800
+    assert threads.draw_slices("e", 1, "e", 0, 3000, [])[0]["phase"] == "idle"
+
+
+def test_an_operation_replays_a_recorded_one_from_its_trigger_and_cuts_its_span_out(staged):
+    """D15: the operation replays one recorded operation of its name, trigger to completion, at its authored time; the
+    segment it falls in is cut around it and re-enters its own draw past it."""
+    sl = threads.draw_slices("e", 1, "e", 0, 4000, [], [{"at": 1000, "task": "e", "name": "page-load"}])
+    op = next(s for s in sl if s["phase"] == "op")
+    assert op["file_from"] == 1000 and op["operation"] == "page-load" and (op["q"], op["take"]) in ((1000, 300), (3000, 500))
+    idle = [s for s in sl if s["phase"] == "idle"]
+    assert idle[0]["file_from"] == 0 and idle[0]["take"] == 1000
+    assert idle[1]["file_from"] == 1000 + op["take"] and idle[1]["q"] >= idle[0]["q"] + 1000 + op["take"]
+    with pytest.raises(ValueError, match="records no 'send' operation"):
+        threads.draw_slices("e", 1, "e", 0, 4000, [], [{"at": 1000, "task": "e", "name": "send"}])

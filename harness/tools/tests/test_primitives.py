@@ -928,3 +928,20 @@ def test_a_replayed_applications_keystroke_runs_to_its_input_serving_threads_ser
     assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("e", 100, 200, 0)]
     assert rows_of(r, "app_latency") == []
     assert r.guards == []
+
+
+def test_a_replayed_application_whose_delivering_thread_serves_has_its_rows_under_its_instance_id():
+    """13.3: Writer's main thread is woken by the keystroke and serves it itself — no other thread waits on an
+    `input:` channel — so the row is the delivering thread's input line, under the application's instance id."""
+    tasks = [task("w.t000", waits=["input", "event"]), task("w.t001", waits=["event"])]
+    run = runfile(1000, tasks, input_wakes={"w.t000": [100]})
+    run.apps = {"w": {"deliver": "w.t000", "serve": None, "threads": ["w.t000", "w.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("w.t000", "w.t001")]
+    events += [
+        {"event": "ready", "t": 100, "task": "w.t000", "cause": "wake"},
+        {"event": "run_start", "t": 130, "task": "w.t000"},
+        {"event": "run_end", "t": 160, "task": "w.t000", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("w", 100, 30, 0)]
+    assert r.guards == []

@@ -75,18 +75,32 @@ def process_kind(cmd, comm=None, rule="chromium"):
 
 def tree(D, phase, kind_rule="chromium"):
     """pid -> {comm, kind, cmd} over the phase's snapshots (before and after; the later one wins on a field), the kind
-    by the entry's rule (D12)."""
+    by the entry's rule (D12); the harness's own processes (campaign/analyze.py's HARNESS_COMMS, whose rows its
+    `load_rows` drops) left out."""
     procs = {}
     for snap in (f"snap.{phase}.before.json", f"snap.{phase}.after.json"):
         p = os.path.join(D, snap)
         if not os.path.exists(p):
             continue
         for pr in json.load(open(p))["procs"]:
+            if pr["comm"] in HARNESS_COMMS:   # the measurement's own processes the snapshot roots share the tree with
+                continue
             cmd = pr.get("cmd", "")
             procs[pr["pid"]] = {"comm": pr["comm"], "kind": process_kind(cmd, pr["comm"], kind_rule), "cmd": cmd}
     if not procs:
         raise SystemExit(f"{D}: no snapshot of the {phase} phase")
+    if phase == "op":   # an operation's transient processes, which the snapshots never see: ops.jsonl's lists, by
+        for op in operations(D):   # their Chromium type (campaign/analyze.py's pid_roles); the comm from the rows
+            for pid, kind in (op.get("procs") or {}).items():
+                procs.setdefault(int(pid), {"comm": None, "kind": kind if kind_rule == "chromium" else None,
+                                            "cmd": kind, "transient": True})
     return procs
+
+
+def operations(D):
+    """The operation phase's operations as the driver logged them (ops.jsonl), in order."""
+    p = os.path.join(D, "ops.jsonl")
+    return [json.loads(line) for line in open(p) if line.strip()] if os.path.exists(p) else []
 
 
 # ---- the record ------------------------------------------------------------------------------------------------------
@@ -202,13 +216,67 @@ def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium"):
     each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
     capture's first row), the waker a tid within the tree, an outside kind, or None."""
     procs = tree(D, phase, kind_rule)
+    segments, (c0, c1), _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), set(procs))
+    for pid, p in list(procs.items()):
+        if p.get("transient"):   # its comm the main thread's in the rows, its kind that under the comm rule
+            p["comm"] = next((r.comm for r in segments if r.tid == pid), None) or \
+                next((r.comm for r in segments if r.pid == pid), "")
+            if not p["comm"]:    # no thread of it runs in the phase and no snapshot names it: not seen
+                del procs[pid]
+                continue
+            if p["kind"] is None:
+                p["kind"] = p["comm"]
+    return _read(D, phase, procs, segments, c0 + read_from_s, c1, None)
+
+
+def read_launch(D, kind_rule="comm"):
+    """A launch landing (the desktop campaign's, meas/desktop/launch.py) as read_phase reads a phase, under the name
+    `launch` (D13): the tree the launched process and every descendant by the fork rows (D135), every comm of it
+    kept — the launch's own `sh`, `sed` and `grep` among them — from the application's exec to the settle's end. The
+    processes are the tree's, each with its argv from the settle's tree listing, or its last executed file for one
+    that exited before."""
+    from meas.build import analyze as _build
+    from meas.desktop import launch as dl
+    kv, edges = dl.read_kv(D), dl.read_edges(D)
+    base = os.path.join(D, "perf.launch")
+    forks, _exits = _build.load_forks(base + ".forks.txt.gz")
+    execs = dl.exec_rows(base + ".forks.txt.gz")
+    tids = dl.descendants({int(kv.get("launch.traced.root", "0") or 0)}, forks)
+    ex = dl.app_exec(execs, tids)
+    t0, t1 = (ex[0] if ex else edges.get(("traced.exec", "mark"))), edges.get(("traced.settle", "end"))
+    if t0 is None or t1 is None or t1 <= t0:
+        raise SystemExit(f"{D}: no launch phase (a missing start or settle edge)")
+    segments, _c, _extra = load_rows(base + ".timehist.txt.gz", tids, keep_comms=True)
+    segments = [r for r in segments if r.tid in tids and r.t_in < t1]
+    listed = {p["pid"]: p for p in json.load(open(os.path.join(D, "launch.tree.traced.json")))} \
+        if os.path.exists(os.path.join(D, "launch.tree.traced.json")) else {}
+    last_exec = {pid: f for _t, pid, f in execs}
+    comm_of = {}
+    for r in segments:
+        if r.tid == r.pid:
+            comm_of[r.pid] = r.comm
+    procs = {}
+    for pid in sorted({r.pid for r in segments} | (set(listed) & tids)):
+        comm = listed[pid]["comm"] if pid in listed else comm_of.get(pid, "")
+        cmd = " ".join(listed[pid]["argv"]) if pid in listed else last_exec.get(pid, "")
+        procs[pid] = {"comm": comm, "kind": process_kind(cmd, comm, kind_rule), "cmd": cmd}
+    ph = _read(D, "launch", procs, segments, t0, t1, t1)
+    last_comm = {}
+    for r in sorted(segments, key=lambda r: r.t_in):
+        last_comm[r.tid] = r.comm
+    # a thread under the comm it ends the launch with, the one it continues into the steady state under (D13): a
+    # process that execs takes the new program's
+    ph["threads"] = {tid: {**th, "comm": last_comm[tid]} for tid, th in ph["threads"].items() if th["stretches"]}
+    return ph
+
+
+def _read(D, phase, procs, segments, t0, c1, stop):
     pids = set(procs)
-    segments, (c0, c1), _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), pids)
-    t0 = c0 + read_from_s
     # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is
     # anchored at its run before the read's start; the read keeps the stretches whose first schedule-in is in it
     whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids))
-    keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS] for tid, sts in whole.items()}
+    keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS and (stop is None or s.t_in < stop)]
+            for tid, sts in whole.items()}
     keep = {tid: ks for tid, ks in keep.items() if ks}
     new_index = {(tid, k): i for tid, ks in keep.items() for i, k in enumerate(ks)}
     odd = collections.Counter()

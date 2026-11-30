@@ -27,6 +27,8 @@ def releases(task, wakes):
             if k >= len(on_channel):   # no wake answers it: the task blocks here for good (9.23 D16)
                 break
             t = on_channel[k]
+        elif op["op"] == "WAIT_UNTIL":   # 13.3 D14: its own wake at t
+            t = op["t"]
         elif op["op"] == "RUN":
             out.append((t, op["us"]))
         elif op["op"] != "EXIT":

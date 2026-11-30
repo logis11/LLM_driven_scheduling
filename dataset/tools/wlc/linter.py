@@ -414,6 +414,28 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
                 elif channel not in waits[target]:
                     errors.append(f"{prefix}{record['id']}: WAKE channel {channel!r} never awaited by {target!r}")
 
+    # 13.3 D14: a WAIT_UNTIL stands in a top-level program, outside a LOOP, its times in program order from the
+    # arrival on; no step or wake names an `until:` channel, the simulator's own for it (stage AH)
+    for entry in arrivals:
+        last = entry["t"]
+        for op in entry["program"]:
+            if op["op"] == "WAIT_UNTIL":
+                if op["t"] < last:
+                    errors.append(f"{prefix}{entry['id']}: WAIT_UNTIL at {op['t']} before "
+                                  f"{'its arrival' if last == entry['t'] else 'the one before it'} ({last})")
+                last = max(last, op["t"])
+        nested = [op for top_op in entry["program"] if top_op["op"] == "LOOP" for op in _walk(top_op["body"])]
+        for record, ops in [(entry, nested)] + [(spawn, list(_walk(spawn["program"])))
+                                                for spawn in entry.get("spawn_table") or []]:
+            if any(op["op"] == "WAIT_UNTIL" for op in ops):
+                errors.append(f"{prefix}{record['id']}: WAIT_UNTIL inside a LOOP or a spawn-table program")
+    for event in events:
+        if event["op"] == "wake" and str(event["channel"]).startswith("until:"):
+            errors.append(f"{prefix}wake on {event['channel']!r}: an until: channel is WAIT_UNTIL's own")
+    for chans in waits.values():
+        for ch in sorted(c for c in chans if c.startswith("until:")):
+            errors.append(f"{prefix}WAIT on {ch!r}: an until: channel is WAIT_UNTIL's own")
+
     # 9.23 B4: a name within the kernel's comm limit, 15 characters and the terminator (linux-sched-h)
     for entry in arrivals:
         for record in [entry] + list(entry.get("spawn_table") or []):
@@ -509,7 +531,7 @@ def _end_violation(program, bound):
     """None when the program ends as its lifetime requires; otherwise what it ends with instead."""
     last = program[-1] if program else None
     if bound:
-        if last is not None and (last["op"] in ("WAIT", "TIMER")
+        if last is not None and (last["op"] in ("WAIT", "WAIT_UNTIL", "TIMER")
                                  or (last["op"] == "LOOP" and last.get("count") == "unbounded")):
             return None
     elif last is not None and last["op"] == "EXIT":

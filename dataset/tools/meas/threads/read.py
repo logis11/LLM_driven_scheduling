@@ -50,9 +50,17 @@ def _program_of(cmd):
     return None
 
 
-def process_kind(cmd):
-    """D1's kind: the role read from the command line — `main`, or the Chromium `--type=` with a utility's sub-type —
-    and the program it runs where one is named."""
+KIND_RULES = ("chromium", "comm")
+
+
+def process_kind(cmd, comm=None, rule="chromium"):
+    """D1's kind under the entry's rule (D12). `chromium`: the role read from the command line — `main`, or the
+    Chromium `--type=` with a utility's sub-type — and the program it runs where one is named. `comm`: the process's
+    comm, where the program names each of its processes by its role."""
+    if rule == "comm":
+        return comm
+    if rule != "chromium":
+        raise ValueError(f"no kind rule {rule!r} (one of {', '.join(KIND_RULES)})")
     m = re.search(r"--type=(\S+)", cmd)
     kind = m.group(1) if m else "main"
     s = re.search(r"--utility-sub-type=(\S+)", cmd)
@@ -65,8 +73,9 @@ def process_kind(cmd):
     return kind
 
 
-def tree(D, phase):
-    """pid -> {comm, kind, cmd} over the phase's snapshots (before and after; the later one wins on a field)."""
+def tree(D, phase, kind_rule="chromium"):
+    """pid -> {comm, kind, cmd} over the phase's snapshots (before and after; the later one wins on a field), the kind
+    by the entry's rule (D12)."""
     procs = {}
     for snap in (f"snap.{phase}.before.json", f"snap.{phase}.after.json"):
         p = os.path.join(D, snap)
@@ -74,7 +83,7 @@ def tree(D, phase):
             continue
         for pr in json.load(open(p))["procs"]:
             cmd = pr.get("cmd", "")
-            procs[pr["pid"]] = {"comm": pr["comm"], "kind": process_kind(cmd), "cmd": cmd}
+            procs[pr["pid"]] = {"comm": pr["comm"], "kind": process_kind(cmd, pr["comm"], kind_rule), "cmd": cmd}
     if not procs:
         raise SystemExit(f"{D}: no snapshot of the {phase} phase")
     return procs
@@ -188,11 +197,11 @@ def _offset_in(st, t):
     return us(acc)
 
 
-def read_phase(D, phase, read_from_s=0.0):
+def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium"):
     """The phase thread by thread: {procs, threads, t0, t1, odd} with threads tid -> {pid, comm, stretches: [...]},
     each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
     capture's first row), the waker a tid within the tree, an outside kind, or None."""
-    procs = tree(D, phase)
+    procs = tree(D, phase, kind_rule)
     pids = set(procs)
     segments, (c0, c1), _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), pids)
     t0 = c0 + read_from_s

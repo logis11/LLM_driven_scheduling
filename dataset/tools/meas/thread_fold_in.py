@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write the per-thread streams of a replayed entry from its raw release (13.3 spec, decisions 6, 8, 9, 10, 13;
-changelog D1–D6).
+changelog D1–D6, D11, D12).
 
 thread_fold_in.py <raw-root> --out DIR [--entry code-editor] [--work DIR] [--report DIR] [--check]
 
@@ -8,7 +8,9 @@ thread_fold_in.py <raw-root> --out DIR [--entry code-editor] [--work DIR] [--rep
 repeat (the pool's own exclusions applied, ENTRIES below) becomes one file, `threads-<entry>-r<NN>.json.gz`, holding
 each phase read — `idle` from its stated second, `driven` from its start — thread by thread:
 
-  procs      [{pid, kind, rank, comm}]: the tree's processes as the phase's snapshots name them, `kind` and `rank` D1's
+  procs      [{pid, kind, rank, comm}]: the tree's processes as the phase's snapshots name them, `kind` and `rank` D1's,
+             the kind by the entry's rule (`kind` in ENTRIES, D12: `chromium` or `comm`; the fold-in stops where repeats
+             listing the same processes list different kinds)
              (a process none of whose threads run is still listed: it is a telemetry entry, decision 8 — but
              one the snapshots show with no command line, a zombie, is not, D11);
   threads    [{tid, key, proc, runs}]: every thread with at least one run (decision 8), `key` D1's match across
@@ -64,7 +66,8 @@ ENTRIES = {
     "code-editor": {"release": "meas-ci-2026-09-25", "source": "meas-ci:interactive:2026-09-25",
                     "assets": ["meas-interactive-code-windows-1-22.zip", "meas-interactive-code-windows-23-44.zip"],
                     "landing": "meas-interactive-code-r*-full", "exclude": {(42, "36126168885")}, "repeats": 44,
-                    "phases": {"idle": 200.0, "driven": 0.0}, "serve": ("renderer", 0, "code", 0)},
+                    "phases": {"idle": 200.0, "driven": 0.0}, "serve": ("renderer", 0, "code", 0),
+                    "kind": "chromium"},
 }
 
 QUIET_DRAWS = 20000   # instants drawn per phase to read the wait to a quiescent point (D2's overlap)
@@ -95,7 +98,7 @@ def read_landing(D, spec, work):
     phases = {}
     for phase, from_s in spec["phases"].items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
-            phases[phase] = read_phase(D, phase, from_s)
+            phases[phase] = read_phase(D, phase, from_s, spec["kind"])
     tkey, prank = keys(list(phases.values()))
     sent = [json.loads(l) for l in open(os.path.join(D, "replay.jsonl")) if l.strip()] \
         if os.path.exists(os.path.join(D, "replay.jsonl")) else []
@@ -139,6 +142,25 @@ def unlisted(ph):
     it, a zombie (`linux-proc-pid-cmdline`): {pid: comm}."""
     running = {t["pid"] for t in ph["threads"].values()}
     return {p: info["comm"] for p, info in ph["procs"].items() if not info.get("cmd", "").strip() and p not in running}
+
+
+def kind_check(reads):
+    """D12: under the entry's kind rule, repeats whose phase lists the same processes (by comm, D11's unlisted left
+    out) list the same kinds. reads: [(rep, phase name, read_phase(...))]. Returns the failures, each
+    (phase, repeats, kinds seen in some of them but not all)."""
+    groups = collections.defaultdict(list)
+    for rep, name, ph in reads:
+        gone = unlisted(ph)
+        listed = [p for pid, p in ph["procs"].items() if pid not in gone]
+        groups[(name, tuple(sorted(collections.Counter(p["comm"] for p in listed).items())))].append(
+            (rep, collections.Counter(p["kind"] for p in listed)))
+    bad = []
+    for (name, _), members in groups.items():
+        if len({tuple(sorted(k.items())) for _, k in members}) > 1:
+            every = set.intersection(*(set(k) for _, k in members))
+            some = set.union(*(set(k) for _, k in members)) - every
+            bad.append((name, sorted(r for r, _ in members), sorted(some)))
+    return bad
 
 
 def phase_doc(ph, tkey, prank, edges, chains=None, sends=None):
@@ -200,6 +222,11 @@ def build(root, entry, work):
         verdicts[pair] = {"observed": n, "expected": round(lam, 3), "ratio": round(n / lam, 3) if lam else None,
                           "p": p, "edge": n > pairs.RATIO * lam and p < pairs.ALPHA}
     edges = {k for k, v in verdicts.items() if v["edge"]}
+    bad = kind_check([(rep, name, ph) for rep, run, D in lands
+                      for name, ph in read_landing(D, spec, work)["phases"].items()])
+    if bad:   # D12: a tree where the declared rule does not give one kind per role comes back to 인지오
+        raise SystemExit(f"{entry}: the {spec['kind']} kind rule does not hold: " + "; ".join(
+            f"{name} phase, repeats {reps}: {kinds} not in every one" for name, reps, kinds in bad))
     # pass 2: the keystroke path, over every repeat's served chains (D4)
     paths = collections.Counter()
     for rep, run, D in lands:

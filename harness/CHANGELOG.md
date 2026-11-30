@@ -2,6 +2,14 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-30 — a replayed thread's wake from outside as one step, `WAIT_UNTIL` (jioh 13.3)
+
+Decided by 인지오 (the sub-task's changelog, D14). In force since 인경민 and 박이안 agreed to it in person (2026-11-30; decision 20). The scoring spec's and the guard spec's bytes are unchanged, and so is every row: the trace is the one the two-part form gives.
+
+- **The run-file reader** (`tools/harness/reader.py`, `wait_until_as_wakes`): a top-level program's `WAIT_UNTIL(t)` reads as what it stands for, a WAIT on `event:<task>` and an event wake on it at t, so the wait plan, the event wakes and every guard that reads them see the file as before (`docs/data-contracts.md` §14).
+- **The mock simulator** (`tools/tests/mocks/simulator.py`) takes the same reading.
+- Tests: `test_reader.py`, one.
+
 ## 2026-11-29 — a replayed application's keystrokes run to its input-serving thread (jioh 13.3)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`, decisions 5 and 14; the sub-task's changelog, D3, D7 and D9). Proposed; in force once 인경민 and 박이안 sign off (decision 20). The scoring spec's and the guard spec's bytes are unchanged: a replayed application keeps the entity a timeline names it by, its instance id, and its rows are its own.

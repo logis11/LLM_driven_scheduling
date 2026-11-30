@@ -285,6 +285,22 @@ def _task_info(tid, name, program, arrive=None, depart=None):
                     first_op=program[0].get("op") if program else None)
 
 
+def wait_until_as_wakes(tid, program):
+    """13.3 D14: a top-level program with its `WAIT_UNTIL(t)` steps read as what each stands for, a WAIT on
+    `event:<tid>` and an exogenous wake on it at t (the simulator's stage AH): (program, [t, …]). A program with
+    none is returned as it is."""
+    if not any(op.get("op") == "WAIT_UNTIL" for op in program):
+        return program, []
+    times, out = [], []
+    for op in program:
+        if op.get("op") == "WAIT_UNTIL":
+            times.append(int(op["t"]))
+            out.append({"op": "WAIT", "channel": f"event:{tid}"})
+        else:
+            out.append(op)
+    return out, times
+
+
 def read_run_file(path) -> RunFile:
     with open(path, "r", encoding="utf-8") as f:
         doc = json.load(f)
@@ -302,10 +318,14 @@ def read_run_file(path) -> RunFile:
             tid = ev["id"]
             if tid in tasks:
                 raise RunFileError(f"duplicate task id {tid!r}")
-            tasks[tid] = _task_info(tid, ev["name"], ev["program"],
+            program, until = wait_until_as_wakes(tid, ev["program"])
+            tasks[tid] = _task_info(tid, ev["name"], program,
                                     arrive=int(ev["t"]), depart=ev.get("depart"))
             if ev.get("process") is not None:
-                threads[tid] = (ev["process"], ev["program"])
+                threads[tid] = (ev["process"], program)
+            if until:
+                event_wakes.setdefault(tid, []).extend(until)
+                pinned.extend(until)
             pinned.append(int(ev["t"]))
             if ev.get("depart") is not None:
                 pinned.append(int(ev["depart"]))

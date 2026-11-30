@@ -357,3 +357,19 @@ def test_a_replayed_application_is_read_with_its_delivering_and_serving_threads(
     assert list(run.tasks["e.t001"].wait_channels()) == ["hop", "edge", "event"]
     assert list(run.tasks["e.t002"].wait_channels()) == ["serve", "event"]
     assert list(run.tasks["e.t000"].wait_channels()) == ["input", "event"] and run.chains == []
+
+
+def test_a_wait_until_reads_as_a_wait_on_its_event_channel_and_a_wake_at_t(tmp_path):
+    """13.3 changelog D14: a WAIT_UNTIL(t) is what it stands for, a WAIT on `event:<task>` and an exogenous wake on
+    it at t (the simulator's stage AH), so every term and guard reads it as before."""
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "e.t000", "name": "code", "declared_class": "normal", "process": "e:main#0",
+         "depart": 1000, "program": [{"op": "WAIT_UNTIL", "t": 100}, {"op": "RUN", "us": 5},
+                                     {"op": "WAIT_UNTIL", "t": 300}, {"op": "RUN", "us": 5},
+                                     {"op": "WAIT", "channel": "event:e.t000"}]}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.event_wakes == {"e.t000": [100, 300]}
+    assert list(run.tasks["e.t000"].wait_channels()) == ["event", "event", "event"]
+    assert run.tasks["e.t000"].first_op == "WAIT"

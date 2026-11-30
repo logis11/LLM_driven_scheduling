@@ -149,7 +149,7 @@ def test_input_wakes_inside_windows(fixture_path, library):
     windows = [(w["from"], w["to"]) for w in timeline.input]
     for event in inputs:
         assert any(lo <= event["t"] < hi for lo, hi in windows)
-    assert all(e["channel"] in (f"input:{e['target']}", f"event:{e['target']}") for e in wake_events)
+    assert all(e["channel"] == f"input:{e['target']}" for e in wake_events)   # the rest are WAIT_UNTIL's (D14)
     ending = {tid: sum(1 for e in wake_events if e["target"] == tid) for tid in threads}
     for t in threads.values():
         for i in t["program"]:
@@ -158,6 +158,8 @@ def test_input_wakes_inside_windows(fixture_path, library):
     for tid, t in threads.items():
         waits = [i for i in t["program"] if i["op"] == "WAIT"]
         assert len(waits) == ending[tid] + 1, tid   # and the one it waits on until it departs (9.23 N1)
+        until = [i["t"] for i in t["program"] if i["op"] == "WAIT_UNTIL"]
+        assert until == sorted(until) and all(t["t"] <= u for u in until), tid
         assert t["program"][-1] == {"op": "WAIT", "channel": f"event:{tid}"}
 
 
@@ -206,11 +208,9 @@ def test_lint_catches_a_program_that_runs_out(fixture_path, library, schema):
     """9.23 B4, N1: a segment-bound program without its trailing blocking step runs out before its depart; a finite
     or spawned program without EXIT runs out without one."""
     _, canonical, report = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
-    # one of the replayed editor's thread tasks (13.3): its last run before its closing WAIT, and another WAIT on its
-    # event channel, so the channel stays awaited once the closing WAIT is gone
+    # one of the replayed editor's thread tasks (13.3): its last run before its closing WAIT
     editor = next(e for e in canonical["events"] if e["op"] == "arrive" and e["id"].startswith("editor.t")
-                  and len(e["program"]) > 1 and e["program"][-2]["op"] == "RUN"
-                  and e["program"][:-1].count({"op": "WAIT", "channel": f"event:{e['id']}"}))
+                  and len(e["program"]) > 1 and e["program"][-2]["op"] == "RUN")
     editor["program"].pop()
     child = _with_spawn(canonical)["spawn_table"][0]
     child["program"].pop()

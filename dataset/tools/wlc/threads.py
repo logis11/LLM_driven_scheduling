@@ -19,8 +19,8 @@ Each thread key (D1) is a task, `<iid>.t<NN>`, named by its comm, its arrival th
 keystroke chains it carries at their recorded offsets (decision 6 as amended, D10):
 
   - a run off a keystroke's chain — woken from outside, by another thread of the tree (D10), through a pair the
-    interrupt test drops, from before the read's start, or with no wake shown — waits on `event:<self>`, ended by an
-    exogenous wake at its recorded time (decision 9, D7);
+    interrupt test drops, from before the read's start, or with no wake shown — waits until its recorded time,
+    `WAIT_UNTIL` (decision 9, D7, D14: a `WAIT` on `event:<self>` ended by an exogenous wake at that time, as one step);
   - a keystroke the slice's input window holds (its seed and its served run in the slice, D8's rows) marks its chain
     on `input:` channels (D3): the X server's wake of the delivering thread is the exogenous wake on
     `input:<deliver>`, each hop on the chain's path a `WAKE` on `input:<receiver>@<sender>`, the hop into the served
@@ -266,10 +266,9 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
                     ch = _channel(kind, me.id, None if sender is None else ids[sender])
                 elif isinstance(frm, int) and closed_edges:
                     ch = _channel("event", me.id, ids[frm])
-                else:
-                    ch = _channel("event", me.id, None)
-                    wakes.append((ft, me.id, ch))
-                me.program.append({"op": "WAIT", "channel": ch})
+                else:   # D14: an outside wake at its recorded time, the wait and its wake one step
+                    ch = None
+                me.program.append({"op": "WAIT", "channel": ch} if ch is not None else {"op": "WAIT_UNTIL", "t": ft})
                 me.wait_record.append(ft)
                 # the run: its WAKEs at their offsets, a placed hop's WAIT at its receiver offset
                 points = []
@@ -298,6 +297,12 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
                 me.run(cpu - at)
     head = threads[deliver_key].id if deliver_key in threads else None
     for me in threads.values():
+        # D14: the k-th outside wait ends at the k-th of the thread's outside wake times — their pairing as the
+        # simulator's mailbox gives it (contract §3, the WAIT row), where a seam's overlap (D2) puts the entering
+        # recording's first wakes before the leaving one's last
+        steps = [op for op in me.program if op["op"] == "WAIT_UNTIL"]
+        for op, t in zip(steps, sorted(op["t"] for op in steps)):
+            op["t"] = t
         me.program.append({"op": "WAIT", "channel": _channel("event", me.id, None)})
         me.wait_record.append(None)
     report = {"entry": entry, "keystrokes_marked": marked,

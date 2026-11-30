@@ -759,556 +759,614 @@ entries:
     release: threads-code-editor-2026-11-29
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-25
+  image-editor:
+    assets:
+    - bytes: 181444
+      name: threads-image-editor-r01.json.gz
+      phases:
+        driven: 605002062
+        idle: 120002107
+        op: 605002256
+      repeat: 1
+      sha256: 156509f227f266d760285c2865134af3096f4379972ef8c26358b254e0b81945
+    - bytes: 182990
+      name: threads-image-editor-r02.json.gz
+      phases:
+        driven: 605002266
+        idle: 120002302
+        op: 605002126
+      repeat: 2
+      sha256: 9f37ecf18ac5d27edccd9e262c90479b1dcc2cada609851659a46e18ca16a162
+    - bytes: 180939
+      name: threads-image-editor-r03.json.gz
+      phases:
+        driven: 605002114
+        idle: 120002003
+        op: 605002045
+      repeat: 3
+      sha256: 5fe9607a67bcaa50d7d5ec03a29e974cf432b2dc01237e59249f61261f490e1b
+    - bytes: 178475
+      name: threads-image-editor-r04.json.gz
+      phases:
+        driven: 605001991
+        idle: 120002268
+        op: 605002302
+      repeat: 4
+      sha256: ee74966765bef5778168fc198770808c74c562ae5618666962b3961dae40e60f
+    - bytes: 180629
+      name: threads-image-editor-r05.json.gz
+      phases:
+        driven: 605001699
+        idle: 120001926
+        op: 605002067
+      repeat: 5
+      sha256: d41914af72b2090f79aabcde6680332556e68f3be7cfa63662c284ba2c01274e
+    keys:
+    - - gimp
+      - 0
+      - async
+      - 0
+    - - gimp
+      - 0
+      - gimp
+      - 0
+    - - script-fu
+      - 0
+      - script-fu
+      - 0
+    release: threads-image-editor-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:interactive:2026-09-18
   mail-client:
     assets:
-    - bytes: 167095
+    - bytes: 167244
       name: threads-mail-client-launch-r01.json.gz
       phases:
         launch: 408917055
       repeat: 1
-      sha256: f9874b6eda81bedc1bb8ec2e2edfef566d956be689664495ba8ae38e8e383a00
-    - bytes: 168237
+      sha256: d00b267fc7961732f2f32254a87768f52542f27217083f04f1bd34be80fece6c
+    - bytes: 168370
       name: threads-mail-client-launch-r02.json.gz
       phases:
         launch: 408927482
       repeat: 2
-      sha256: ae23be9fd108f2063d548be39fb86ee8dcad6f6edb960d32640080fbe9649d8a
-    - bytes: 168187
+      sha256: cda81881474e8c62a0b15b1e6a8e781d28b9a9b61d03a8c4c754dca61992bd19
+    - bytes: 168300
       name: threads-mail-client-launch-r03.json.gz
       phases:
         launch: 408921385
       repeat: 3
-      sha256: d80b80315d0ff01cd9a2077365cefbf987164da54920b50f788264bf534a30ec
-    - bytes: 167068
+      sha256: b26f08a76d2e5059e392afb5187dc94e2fa0fad64ebbe56a832c0182f793e17f
+    - bytes: 167198
       name: threads-mail-client-launch-r04.json.gz
       phases:
         launch: 408925159
       repeat: 4
-      sha256: 07f4a91238e5be49b7e96ffebb28770540a7e4f1630351adb1f1529b4b00cd75
-    - bytes: 168041
+      sha256: 0eed9e29f36fd917b9a1bd56e659f977f9ec89060100b7e27d7a6ef23eef8020
+    - bytes: 168149
       name: threads-mail-client-launch-r05.json.gz
       phases:
         launch: 408944468
       repeat: 5
-      sha256: 2edb3e6811d5d1102493d0cf4e1f087089293b9abce2e5d5c4c4cb9ac589134f
-    - bytes: 7140206
+      sha256: 3e7b66b5e8a5bffb07ea28ccd781c0030fd179e6281ddfcefb4d692623fb05fe
+    - bytes: 7177723
       name: threads-mail-client-r01.json.gz
       phases:
         driven: 605002199
         op: 605001965
       repeat: 1
-      sha256: bdb81a038fecd052076958b1b353466a52bef64e2c96688e6b4db1e0f134b855
-    - bytes: 7415561
+      sha256: 23a81dadbf63b36632d3069114e89defa8954dbfa9dc158f3ed2425ad645003b
+    - bytes: 7454788
       name: threads-mail-client-r02.json.gz
       phases:
         driven: 605001951
         op: 605002083
       repeat: 2
-      sha256: 23fa647ceba7af7593fff20eb097e78190340e78ccbbbc67d6d435e3d10ef92b
-    - bytes: 7717632
+      sha256: 1250a41b35abfe415075ceeae3eac160357db1381eb5454f5b5a534a9a6e6bf7
+    - bytes: 7755477
       name: threads-mail-client-r03.json.gz
       phases:
         driven: 605002071
         op: 605002007
       repeat: 3
-      sha256: 390dbe4837da113357f86c451d81d699f4ed4691e8af07c9afc2bc8843d8f432
-    - bytes: 6492269
+      sha256: 8bd18f6a16b9671f2fbeee81531ab19ab75e3bc80bf143e3ecbebd32bcb6cc5e
+    - bytes: 6529014
       name: threads-mail-client-r04.json.gz
       phases:
         driven: 605002189
         op: 605002032
       repeat: 4
-      sha256: 90b79bc25b455f9f6c9642d56f7c451d75b9eb2c41076522e729fedcd7f7def3
-    - bytes: 6918811
+      sha256: 9472ad66a28de8f64e9bf42943d18f65345ca450b016250ee7832638808a04f2
+    - bytes: 6956264
       name: threads-mail-client-r05.json.gz
       phases:
         driven: 605002034
         op: 605002205
       repeat: 5
-      sha256: 52f8b1b26a7c1c9a8480867fbc4203fb7960b6d83e88e71ecff7025e2e528b64
-    - bytes: 7213364
+      sha256: 209207b978e175672818439f322e42d456c212d7a2c9c357d1a1b18cbfd7b45a
+    - bytes: 7251807
       name: threads-mail-client-r06.json.gz
       phases:
         driven: 605003182
         op: 605002132
       repeat: 6
-      sha256: 0b51c2fae343afb52789524e56f027f75dd33c97de63ff07e5141bad8197e8a2
-    - bytes: 7436946
+      sha256: 212a4a1024adb15d801c566c8f2cda08b93688bf314fb1231c6ead4507176447
+    - bytes: 7475820
       name: threads-mail-client-r07.json.gz
       phases:
         driven: 605002180
         op: 605002148
       repeat: 7
-      sha256: 8057b9083b45a4a4784995ae8c822a0180d7d5d55cf8e9ee47ecd7eb59168e00
-    - bytes: 7242123
+      sha256: 196f5c190ba1465b8097dc81730a7e8425ffa5b1e2301e4a3cf3220b039d34a7
+    - bytes: 7280989
       name: threads-mail-client-r08.json.gz
       phases:
         driven: 605002087
         op: 605002075
       repeat: 8
-      sha256: 1ccc95d119e2c698d8144b5cf6676f36970ca109eaaefa3669a5cf8f2cb622f3
-    - bytes: 19520
+      sha256: 16f6d3f83eff05e711e129cf29b5f30ca3c90a3c886471a078d0883c45e41599
+    - bytes: 19528
       name: threads-mail-client-r09.json.gz
       phases:
         idle: 600002006
       repeat: 9
-      sha256: b208d70ab6bcd8b5cb2f27c16f1a774d07840b3a73dca5368e224b803388334f
-    - bytes: 19146
+      sha256: b665e6c597cc5989a0e45a499cf9e053e624e8b8bec87ee4b1ba10c6d587f1a9
+    - bytes: 19154
       name: threads-mail-client-r10.json.gz
       phases:
         idle: 600002000
       repeat: 10
-      sha256: 442dc70c910b39ffdf96a1a3a7d5bb47a71a2e9620a1f398f2505bcf75738725
-    - bytes: 19128
+      sha256: e2fc273b90e6c13c8b4747a5a16bae655fd46a0f2486ff7a80fde024d69c9026
+    - bytes: 19136
       name: threads-mail-client-r11.json.gz
       phases:
         idle: 600002027
       repeat: 11
-      sha256: 08ee13c932289b2d9555f6fac82a729f3cd0441d7abcc14c6c95c83bd6e5e484
-    - bytes: 19465
+      sha256: 4473771404e362a539f23116fc9a2c09b0af821f560e59a9b0c8b5be9b5272cd
+    - bytes: 19474
       name: threads-mail-client-r12.json.gz
       phases:
         idle: 600002289
       repeat: 12
-      sha256: 28651927190c8481664c19c37fd8929d886a7560988b6945111cca57ef178b7b
-    - bytes: 18981
+      sha256: fb76c5644a68cd2885c4120de7ccbda61d10344216168726460079ffb680509d
+    - bytes: 18989
       name: threads-mail-client-r13.json.gz
       phases:
         idle: 600001956
       repeat: 13
-      sha256: 512e4bae4d7f832c01afccdc24cc8b61667973c53d50f84b368145249d6ea341
-    - bytes: 20846
+      sha256: 1c2479edbb491728121fb0cf9159cdea8b3c580af14a3c32df58543b27e062f0
+    - bytes: 20857
       name: threads-mail-client-r14.json.gz
       phases:
         idle: 600002119
       repeat: 14
-      sha256: 99bcb67b6d16d3f75dca6a936e00beaab8b36eae8bcb1e39798cf5ce620aa402
-    - bytes: 19767
+      sha256: d297987119f7752cdf88c45eece657273a72715b8620704cfba570c89265a154
+    - bytes: 19776
       name: threads-mail-client-r15.json.gz
       phases:
         idle: 600002050
       repeat: 15
-      sha256: 8cf0f33c3870c0b71317be042154d5aa59bd98fab5682d9613a9b3689b5c8c6c
-    - bytes: 19634
+      sha256: 26a340ce099acafd805914798a038e9268c0574f8c3a3654ffb10ead2da7c8e4
+    - bytes: 19645
       name: threads-mail-client-r16.json.gz
       phases:
         idle: 600002065
       repeat: 16
-      sha256: 35de48f012bafb1c55dc2a23d3e37fbdeef934fb6a2c3af339aac612fca6a5ae
-    - bytes: 19988
+      sha256: dfa6c655e4ef06d9477ad59fc485cfb3b87e1bff47d140934a1e2d4bb4c842a6
+    - bytes: 19998
       name: threads-mail-client-r17.json.gz
       phases:
         idle: 600002098
       repeat: 17
-      sha256: ca1338a843ce9911114fb65f23a2633c4dd571ee1c4517d24215d04932994436
-    - bytes: 18654
+      sha256: bc0fc5915c15a47cb1690e5e809fb9a8a3232e4a4083d08df487887076126df7
+    - bytes: 18662
       name: threads-mail-client-r18.json.gz
       phases:
         idle: 600002003
       repeat: 18
-      sha256: 9b5a7f79eda9c6cf8bccae558f57e54a068e659668de7669d0ca0d9c6f1e8671
-    - bytes: 18251
+      sha256: 28ed8323cf8e4ef420559a284bac2701be0bb7cf55990da8efb9f5f5e7989614
+    - bytes: 18263
       name: threads-mail-client-r19.json.gz
       phases:
         idle: 600002060
       repeat: 19
-      sha256: ef62b29c480ad36e7987b7033def1360ef6c83b1b60858104aace01ac0c35ea1
-    - bytes: 19378
+      sha256: 74b871c2ac44a1445dda5c8a0f0eb38cbd1cd5e80f692a52f842222399065be1
+    - bytes: 19387
       name: threads-mail-client-r20.json.gz
       phases:
         idle: 600002127
       repeat: 20
-      sha256: bbdc52ebe437c91f1a449759540370a2a69dac0bf1ee0443cde310066ad53f55
-    - bytes: 20004
+      sha256: e1dcc9d2d47b2e48c18db825fc4db9f28b82dc50f6833bc87d5ad0aee154737c
+    - bytes: 20013
       name: threads-mail-client-r21.json.gz
       phases:
         idle: 600002182
       repeat: 21
-      sha256: ad6faa3b0d8c2fdb54fb86614054e799ce7ef401deb66a0934f9353496f6fbd0
-    - bytes: 18777
+      sha256: fa25f3000aee3d0ea781b83eefadf9e3d5a52a1e6310bbdd18098359757f0f97
+    - bytes: 18789
       name: threads-mail-client-r22.json.gz
       phases:
         idle: 600002171
       repeat: 22
-      sha256: 63f98ec61aa3dce5cb8d4e5dac4064ad9f3c195cb45ad6b7c95d352a25fbc13a
-    - bytes: 18460
+      sha256: f401b0b19b44f65623c890726d5e5501ec36d2dfa726bf159752839c517fa96e
+    - bytes: 18469
       name: threads-mail-client-r23.json.gz
       phases:
         idle: 600001934
       repeat: 23
-      sha256: 4f5697cc02082001876fee49ed28e5cf3eb62999dcf3fb05a675f9c332f6b158
-    - bytes: 20776
+      sha256: 420eef2c49d569f04e9a99e8f7839dcff814e6d901fb99304de1ea7425b9a292
+    - bytes: 20784
       name: threads-mail-client-r24.json.gz
       phases:
         idle: 600002029
       repeat: 24
-      sha256: f7e84c73606434c23e0f852a4789b6029f3cc0463f581c784e741d00dfc109c1
-    - bytes: 18985
+      sha256: e8e27531d701cf476806f1d5e057c19cde07c71a8a63d3aa92ef87433f1b6456
+    - bytes: 18993
       name: threads-mail-client-r25.json.gz
       phases:
         idle: 600002072
       repeat: 25
-      sha256: 83cb018977e68e7e56e181f8dcdd23dedad9e0c715f679109d3a1ed2110e17ae
-    - bytes: 19626
+      sha256: bf438b1a9423feda82dbb7cb8af8b047432140a1d43733455b3a64b3b3636aa9
+    - bytes: 19635
       name: threads-mail-client-r26.json.gz
       phases:
         idle: 600001845
       repeat: 26
-      sha256: e0a95040e1d3e1cb5a87607016b5ea6e7dbc14a7cfb4b44c91e9819b4fd28879
-    - bytes: 18958
+      sha256: bbd5f22055558e7bbbc87cb6f1e8d5af3f8d7e836cf0fb4cd4dac5cd61dd2857
+    - bytes: 18966
       name: threads-mail-client-r27.json.gz
       phases:
         idle: 600002106
       repeat: 27
-      sha256: b673a0ab8992057e916d11dad669bb11d93739c0adbd15c198be4ba44c85d030
-    - bytes: 19252
+      sha256: 66d7952d1fde166debf4411a858af247cfa8a6328395578d1afd0baa56c2480d
+    - bytes: 19261
       name: threads-mail-client-r28.json.gz
       phases:
         idle: 600002345
       repeat: 28
-      sha256: 4d1c48abd75f8535fcc8dadd7b5d606e73d29e21c455bad4e4778af9f60c0c8c
-    - bytes: 18947
+      sha256: b0a364e86bd182d6d1b9e92de8b91a0ccb985e433945f1e4af260911b5071269
+    - bytes: 18956
       name: threads-mail-client-r29.json.gz
       phases:
         idle: 600001981
       repeat: 29
-      sha256: ac9836bdba3d6b896a2729f2fc0683a25a9faa51930b2f298c94d3fdb749a606
-    - bytes: 17865
+      sha256: 2ddbd2c5f33d95edf53a09d7b8d6d14326c4940668b98706dd9ad76259c78b01
+    - bytes: 17874
       name: threads-mail-client-r30.json.gz
       phases:
         idle: 600002076
       repeat: 30
-      sha256: dc14f92d8b447c83b5b767433a5cf959d1bcd6f0a6ce4fac6123dee61b3a0784
-    - bytes: 19078
+      sha256: d3abafd279e3735a838aaf1ab9806ddc84bcba2ba21b4273585ae7e0c0632ec2
+    - bytes: 19087
       name: threads-mail-client-r31.json.gz
       phases:
         idle: 600002011
       repeat: 31
-      sha256: 5196a5152b8fdc5dff236036a019cc691dfcf43286b032875f91b42ec518a4a0
-    - bytes: 18630
+      sha256: 1f02b94c256ed1f40f3e78b9b64eb95eb681b69dde233ab23c9683f091cbd58d
+    - bytes: 18639
       name: threads-mail-client-r32.json.gz
       phases:
         idle: 600002146
       repeat: 32
-      sha256: f50bd1ba7f1477ee5dab1f596b839a5458dd3991f3fc432fc34e43429e2d7c05
-    - bytes: 18689
+      sha256: 95e629e8a45566c781a085fadeb7478e3c99c477bb3890e3cf521b82edf2b1a1
+    - bytes: 18698
       name: threads-mail-client-r33.json.gz
       phases:
         idle: 600002042
       repeat: 33
-      sha256: 616638c8e2f2f744670df14d12c6f289b2407fdb89508e9621cd075bbe23c9ec
-    - bytes: 18956
+      sha256: d3458da53cfc8e6393e4f06cfaa7b221872c58a0a6ee54c585150a286139981d
+    - bytes: 18965
       name: threads-mail-client-r34.json.gz
       phases:
         idle: 600002324
       repeat: 34
-      sha256: e13fdf192c07b6ee0bc311c6d7dd6f581b182c37c43c8b5c380980827ada95b9
-    - bytes: 19951
+      sha256: aed17de13d9fed7fc87aa94536aa7022349b433d53f844d8b6d360efb2fbf3f5
+    - bytes: 19960
       name: threads-mail-client-r35.json.gz
       phases:
         idle: 600002069
       repeat: 35
-      sha256: 4e442ba6c7aebd83cddf791bee7318054ae2782213386cab99574585c915c865
-    - bytes: 18997
+      sha256: 39f63d11eaa22944abfc14ef22195bbcddbf70a353a3e942518cfd4af91e3073
+    - bytes: 19005
       name: threads-mail-client-r36.json.gz
       phases:
         idle: 600002664
       repeat: 36
-      sha256: 78fd94d17397a3b7a2add04533d2d55e7b35a7f52cbebb6689e09ea107680a16
-    - bytes: 19323
+      sha256: 92840552138c51ac6923fc43ed87c7857d32bd52da37a7d026b48935919950fa
+    - bytes: 19331
       name: threads-mail-client-r37.json.gz
       phases:
         idle: 600002103
       repeat: 37
-      sha256: 991d1840319b6e98184a4335b4922045701d10d134f994cea56cbbaed667a51d
-    - bytes: 19386
+      sha256: a63966db5a2553c9873eedc42d943a98be1e3d11363e5a1df829d52579785aa1
+    - bytes: 19394
       name: threads-mail-client-r38.json.gz
       phases:
         idle: 600001910
       repeat: 38
-      sha256: 1ea9e47842200c665782e08c84c450b1b4e0543f42cb3df16cee086e12931462
-    - bytes: 19059
+      sha256: 2dcc101366c10d55d741aeca68d8d136adc060cb70e4251d64d2956bd2b5686c
+    - bytes: 19067
       name: threads-mail-client-r39.json.gz
       phases:
         idle: 600002172
       repeat: 39
-      sha256: 12f134eec77814af21880cfa6c80c1286224b39269ee95514adf7a8d3c2b30d4
-    - bytes: 18872
+      sha256: f33d290b1bd337b08f0fdd45708b8359f6739c2c2b14cee7b02508ff39396100
+    - bytes: 18881
       name: threads-mail-client-r40.json.gz
       phases:
         idle: 600001991
       repeat: 40
-      sha256: 1ade4daac092f55b4ab24683d458c4c4ce240a77ba96c818871dfa4729ba77fb
-    - bytes: 19245
+      sha256: 94b2068c973817be161f368ace7f442fdaeccceeda8a597c3901fb2645e711ea
+    - bytes: 19253
       name: threads-mail-client-r41.json.gz
       phases:
         idle: 600001998
       repeat: 41
-      sha256: 4f28715ea0ca5fe873c93f48ae171dd90a61d58e0e8336a7cd945e35c54c5a85
-    - bytes: 19818
+      sha256: 1dc961bfe84313e9acdd34f6d7cdb4782402db245fe714687fb28f65b96c6c16
+    - bytes: 19829
       name: threads-mail-client-r42.json.gz
       phases:
         idle: 600002092
       repeat: 42
-      sha256: c0aa76fb17910d65749728dc21f816eb08ff0642e9f60bb6e20e4f043fe35620
-    - bytes: 19733
+      sha256: cb27ceea0a2ea4550b92e825be3075cc00177dc0959280f9383f61ffffb30da1
+    - bytes: 19742
       name: threads-mail-client-r43.json.gz
       phases:
         idle: 600002204
       repeat: 43
-      sha256: 10f9db732e9846e952cdc4ebd613df361bb4abd046740a4c3ec6af6bf665f4a2
-    - bytes: 19467
+      sha256: 309c2a1282412f73c0962ec192aceb966f761ea50c1fe684fd768a2bf3fc3be3
+    - bytes: 19475
       name: threads-mail-client-r44.json.gz
       phases:
         idle: 600002111
       repeat: 44
-      sha256: 74ffd6d08228cb1405974620cd607a85c9e6d0e9393cb4c6917d63ef4042be5b
-    - bytes: 20041
+      sha256: ff5c8f44c4bb295d00759c69057b34c06fd0e91965a48e23c681984399e8b00f
+    - bytes: 20049
       name: threads-mail-client-r45.json.gz
       phases:
         idle: 600002002
       repeat: 45
-      sha256: 0d5a1c62cc36f36b28cc6750e4add3b116315d3fad591926f2c37be3156e9771
-    - bytes: 20091
+      sha256: 7b5b7db82e218d7acfcc2f18814a98cae9356c87f701a9c17cddc7a863bc2ef4
+    - bytes: 20102
       name: threads-mail-client-r46.json.gz
       phases:
         idle: 600001784
       repeat: 46
-      sha256: ee1ba8a857519b9ae9a3436de7b050e134ca692d9ba392f59d25c58d6ad07b1b
-    - bytes: 19790
+      sha256: 9bd7ab35bc6a5c4f01e4a372a45aaa67afac9ec579d378ac58d3eca9398b7b04
+    - bytes: 19799
       name: threads-mail-client-r47.json.gz
       phases:
         idle: 600002004
       repeat: 47
-      sha256: 2e65d536fa852e29999c1b9d7a0ea6e1c034a15f8643b5495f917f38bb4d8d0d
-    - bytes: 17689
+      sha256: ffb0d39b33e5574379af2800a1df2eadd624cd45da87b3bc4f2ac7069580102f
+    - bytes: 17698
       name: threads-mail-client-r48.json.gz
       phases:
         idle: 600002204
       repeat: 48
-      sha256: 29e8712bc3359f7974389ca2fbc16d9809bc3f444f0495c206d6d550e682acb2
-    - bytes: 19630
+      sha256: 4f5652d4e6fdec92743c43945383a76a964c9dc4dd1a473a60f8a420c04bf98b
+    - bytes: 19637
       name: threads-mail-client-r49.json.gz
       phases:
         idle: 600001984
       repeat: 49
-      sha256: 0a7597c59ec1fb6b93aa2c05ccc4174bcf61b221aeeac0e3e098663f638f72a8
-    - bytes: 19779
+      sha256: 432a794d030a95f123ae710258ffcdefd9b540239c34a70b6bac655c08b124b7
+    - bytes: 19787
       name: threads-mail-client-r50.json.gz
       phases:
         idle: 600001992
       repeat: 50
-      sha256: 3a87df2db1490af596049b2aceed3c92bd5cfe599ea331200da5046648c16c19
-    - bytes: 19180
+      sha256: 76d08573be9e63721074c25951cdec4838d7f139fb04a3aaaa4a3d5282347dbb
+    - bytes: 19191
       name: threads-mail-client-r51.json.gz
       phases:
         idle: 600002006
       repeat: 51
-      sha256: 0ce027fa7a2d260100c6c87eff71c7742704b14c276250fa219f511a8f0c1894
-    - bytes: 19737
+      sha256: 7b190d46cffe31892f90e119f419b0b81758a9d1fd4dfd100757345d6adb8f7d
+    - bytes: 19748
       name: threads-mail-client-r52.json.gz
       phases:
         idle: 600002058
       repeat: 52
-      sha256: aaa2bc6ff3343e5ce8b04acf31f5f0399925316962fca9c63a11338ac76ee3b5
-    - bytes: 19307
+      sha256: cc2fa0651ff89dac1652f9b00197277740b766b9e24b9093cf08c7766a09e8b1
+    - bytes: 19317
       name: threads-mail-client-r53.json.gz
       phases:
         idle: 600002313
       repeat: 53
-      sha256: 312f86384f270f77af7b5088f7ca6cb3423d713dfaab572c046c764848f7a2af
-    - bytes: 18748
+      sha256: 0c1f848d11814af195f65cc7ff014a4073958bd48250a137c34d7f11371aa279
+    - bytes: 18757
       name: threads-mail-client-r54.json.gz
       phases:
         idle: 600001934
       repeat: 54
-      sha256: 6eab7619e3646ba0067c2aaf4f3e51ccbfcc097fac5da92fe4a1a153022317cf
-    - bytes: 19292
+      sha256: ef2ac47510b39af8f9be0a7351a58705bf39a376706bec70896352d9a0ced0a9
+    - bytes: 19302
       name: threads-mail-client-r55.json.gz
       phases:
         idle: 600002171
       repeat: 55
-      sha256: 03ab265730717553953745e19b9f9625c797b754a5d319aaf20ad9daceb1c497
-    - bytes: 19577
+      sha256: 40a4db602b5e25ed4afce81c82d3ea89ce91fed7b70b428143c524f784aa9c98
+    - bytes: 19586
       name: threads-mail-client-r56.json.gz
       phases:
         idle: 600002083
       repeat: 56
-      sha256: 173a85d9c4d336b9dd3cd4eeb6738f2cefffce719a76f01040fdf08ebb5b9843
-    - bytes: 18985
+      sha256: 4ccd0dd510b1175563ba0ee1680eaa483cc8c5001a23320ea227093949f9b6fb
+    - bytes: 18993
       name: threads-mail-client-r57.json.gz
       phases:
         idle: 600002284
       repeat: 57
-      sha256: 2a8ff6a21d3357033de993fbc7b90c6e5efd45a9f2e0a8c923d463c33e16ba9a
-    - bytes: 19029
+      sha256: e1b3e94dfac52f986c2979f9349a99758ff7983f5f3e1b842fa7f89c32a0908b
+    - bytes: 19039
       name: threads-mail-client-r58.json.gz
       phases:
         idle: 600002013
       repeat: 58
-      sha256: 0caf4e0b835392319998cac4cbb97e4fdd178780fa38e82b8bd6d10036b91118
-    - bytes: 20534
+      sha256: 49a52ba85a4ce436a8035a7893681226aff75a583b024947a58c9d2665ba065d
+    - bytes: 20543
       name: threads-mail-client-r59.json.gz
       phases:
         idle: 600002187
       repeat: 59
-      sha256: 837fdaccd1e55f95dbbfdcbf855af76a8e081f01c3da3330f01525f81bbfca91
-    - bytes: 18658
+      sha256: 79b02b02ed0fae12d97e8164c787d4bc949549f9277eabfcb3b15518d990205d
+    - bytes: 18667
       name: threads-mail-client-r60.json.gz
       phases:
         idle: 600002106
       repeat: 60
-      sha256: 25e81e32526bd21f2a9ca39d2da36185b505c2a95cbb990c1d2da5c99072611e
-    - bytes: 18972
+      sha256: 12904b3647598f4e264536245e947b5b0494b5674ca3ca055043a2f8f42f7840
+    - bytes: 18981
       name: threads-mail-client-r61.json.gz
       phases:
         idle: 600002068
       repeat: 61
-      sha256: be5cf87b90b9126cec49f95fb97a13503c46923b1e13c1138deca3d823859b4a
-    - bytes: 19507
+      sha256: 656c016e75c2ba9b5acb8c35f9f45a709adbfb8cf7170177368ec9505e01105b
+    - bytes: 19516
       name: threads-mail-client-r62.json.gz
       phases:
         idle: 600002128
       repeat: 62
-      sha256: 8b43a4465aec975253b93e34799b46b87bc12c128a197ed3259b25d5172b3650
-    - bytes: 19295
+      sha256: 4d0d3c824ec43e6ccf15db3fea7bd98e83616733ed83ac6088f4e8f48c01f7cd
+    - bytes: 19304
       name: threads-mail-client-r63.json.gz
       phases:
         idle: 600002140
       repeat: 63
-      sha256: 269c3eaefa654111ed071cff2a0f30521b4a951953cf8847e03694bb5570f878
-    - bytes: 19359
+      sha256: a63cc933f3eb877536cd6f67e191382442fe60c126a0b565cdc1c45d0c271f37
+    - bytes: 19366
       name: threads-mail-client-r64.json.gz
       phases:
         idle: 600002029
       repeat: 64
-      sha256: 3601b55d3819c5fc510e2bea6dd7eb339488097866e31245985d4a43e53282ae
-    - bytes: 19554
+      sha256: 1554daea77596c258115a4485a0012d86aa0ab3947a52e0d01d040af1bc4c01c
+    - bytes: 19564
       name: threads-mail-client-r65.json.gz
       phases:
         idle: 600002044
       repeat: 65
-      sha256: 672647aa08c0944a0ae306144e0ed1ae064c8e2d739870e028fc5af44687b87e
-    - bytes: 19438
+      sha256: a1262dee60d1e0ed02317e4ad67db7a9d08226e17267071d620f35738013031b
+    - bytes: 19446
       name: threads-mail-client-r66.json.gz
       phases:
         idle: 600001973
       repeat: 66
-      sha256: de48370814118bfa5fda8814fd8c6cd571f55556ca3f5fbe2b6ba3e739fcd5e2
-    - bytes: 19516
+      sha256: 9433cf6b15a8ebbf2f898d9e5656f58a93aff6f749d34d6ad55139145a9e3244
+    - bytes: 19525
       name: threads-mail-client-r67.json.gz
       phases:
         idle: 600002104
       repeat: 67
-      sha256: 86bc9cf6b20721717c915f23bd5af742540227418c77d1456513e8efc4919563
-    - bytes: 19208
+      sha256: b57f8a96acce99bb8d1b4f7fcfc59c59a4f5dd7aa91d423a991d9312e00ef89a
+    - bytes: 19217
       name: threads-mail-client-r68.json.gz
       phases:
         idle: 600002048
       repeat: 68
-      sha256: b581d5b35b3adebe199eb013c06f6714649f138d39b27a20ea46a8f0227405bf
-    - bytes: 18725
+      sha256: d7e3edcb9fc512893b20dedbde30b9eb66c27fe161a826e4570f79a0d99f0ce6
+    - bytes: 18734
       name: threads-mail-client-r69.json.gz
       phases:
         idle: 600002208
       repeat: 69
-      sha256: 20cddf333658123e58ebe5e480c163a4ec2d7e3e589b1ad983bbfd398a8ac7f9
-    - bytes: 19394
+      sha256: 91b8e56d4df745caa065ce0ed9423501c012aac2326d67e83186e8e2ba25ecc5
+    - bytes: 19403
       name: threads-mail-client-r70.json.gz
       phases:
         idle: 600002026
       repeat: 70
-      sha256: b878739b6a895aed42087b36eef740a3881ab60828e83fcd24cb628d67eb2b6a
-    - bytes: 18082
+      sha256: cb99f571b8a6fb031b7274f42d372460e637397517b5ac4c5b8940c3db8acce3
+    - bytes: 18090
       name: threads-mail-client-r71.json.gz
       phases:
         idle: 600002096
       repeat: 71
-      sha256: babe98bab6c7cd89728acc48084f37f47a8133e9674ababc41c39d84a34e4db4
-    - bytes: 19810
+      sha256: e80d5a5ebbc0c7605c0997348256edeb6669f43010f7f504469472a9d3a3b4eb
+    - bytes: 19819
       name: threads-mail-client-r72.json.gz
       phases:
         idle: 600002248
       repeat: 72
-      sha256: ef6a1ca2ef454a8650e16a5d3bbcbe264e6600118a55dfcd978f45ebed907267
-    - bytes: 19105
+      sha256: 78f454566cf2f891fb435844d3260accf6c29d50e34fc0229674d5a72fa37b02
+    - bytes: 19113
       name: threads-mail-client-r73.json.gz
       phases:
         idle: 600002032
       repeat: 73
-      sha256: bc0e08b57685c5e0d108ea0fea4356dad917b53fbc457f1548dcaabcf9624215
-    - bytes: 19896
+      sha256: 13943eead2d344ab5d237bce5c7a46bb3a994f3b6ccf3d0462725a7f7ef30613
+    - bytes: 19905
       name: threads-mail-client-r74.json.gz
       phases:
         idle: 600002221
       repeat: 74
-      sha256: bc094f05293d89428fd408166e43df27eb476b9f4344f08f2ff94d189dd64c25
-    - bytes: 19600
+      sha256: 18bebe6548f336d495c460f03e88c431b25a2bbc4142bf7bab00fe8e49c47038
+    - bytes: 19608
       name: threads-mail-client-r75.json.gz
       phases:
         idle: 600002110
       repeat: 75
-      sha256: 03bda3776c467f1545da45ed414953e623436f7a9eb6471709f4fef1534ddaed
-    - bytes: 18929
+      sha256: 6e20ba1ae13e72f30cc41da9518f0656836b75672b239a5258476e5608921206
+    - bytes: 18938
       name: threads-mail-client-r76.json.gz
       phases:
         idle: 600002144
       repeat: 76
-      sha256: 94fa376bebf9d2cc6541bd37d9ee34da7574e8c1094eba348028cdce71884e57
-    - bytes: 19322
+      sha256: 2e63722bca0ee9da424d175d809eac57261c79208cc51c9cd87be6cd2c4b04b6
+    - bytes: 19329
       name: threads-mail-client-r77.json.gz
       phases:
         idle: 600002067
       repeat: 77
-      sha256: ac04379227aa461df24d1dc5e0e92284f8b0d87a3e95eff71196e9fd9573973f
-    - bytes: 19293
+      sha256: df9d10bfc3c04ca5903d681c32906f45189e04702b47cf6c769707be817d8f2c
+    - bytes: 19302
       name: threads-mail-client-r78.json.gz
       phases:
         idle: 600001833
       repeat: 78
-      sha256: bb91908f01c4113f14c1d62088737fa898d2599270753074466cdceb8f1470f2
-    - bytes: 19607
+      sha256: f2d1cd8a5e7734631b0ab2fd1693635f01a08fd9a35469ca2555a63b0d606b61
+    - bytes: 19616
       name: threads-mail-client-r79.json.gz
       phases:
         idle: 600001997
       repeat: 79
-      sha256: 32daf371b28d8e7b877d77f82132fe0d85ababed9bb686b0291bffb1813a8706
-    - bytes: 19175
+      sha256: 9bd6e0b973be4a4e8c477349453a5d3b18acc06a5fc2e45eb0ad249e6b0b4b9d
+    - bytes: 19184
       name: threads-mail-client-r80.json.gz
       phases:
         idle: 600002093
       repeat: 80
-      sha256: acd20bdcf7f9f80e20050c868946f7ea641163642cb628056046457a0a55f4ec
-    - bytes: 19131
+      sha256: 8f8122ce1ec9e5e55df1422ae58c0b20b2a82d5d6d8c8b1954baf84b40a23c33
+    - bytes: 19142
       name: threads-mail-client-r81.json.gz
       phases:
         idle: 600002076
       repeat: 81
-      sha256: e712ff713eefcbdd29c47fcc167e7fa0383f302523f228d439afa25bb979f199
-    - bytes: 19293
+      sha256: d786dba02de63cc39a1710b87a395f3e734eb2afeffd6611c752481ac150e620
+    - bytes: 19301
       name: threads-mail-client-r82.json.gz
       phases:
         idle: 600001969
       repeat: 82
-      sha256: 7158c42307cb2e301e83493a20d7a037d9782da87bac4a868cbb621e9a158034
-    - bytes: 19087
+      sha256: 4a7d26cb2131f1c08a155f9c5bfe1638a1e199f3dcf5b6fe116f2a6ebfdf202c
+    - bytes: 19095
       name: threads-mail-client-r83.json.gz
       phases:
         idle: 600002207
       repeat: 83
-      sha256: 1d3e8276eb2ee3d4a7b64bc3a0aaf75c763138253a23eff69784451241ca1a2f
-    - bytes: 18811
+      sha256: 046f1c5d25602afed96a24e967b4cc1c1df5609b51cff9f7d417ddedc3a94444
+    - bytes: 18821
       name: threads-mail-client-r84.json.gz
       phases:
         idle: 600001889
       repeat: 84
-      sha256: 1b6e30c92372d97f68deed7cc647970a738cee1130662d89d8f60b8327daa9a0
-    - bytes: 19896
+      sha256: 20e57ac5116dd7a25735cf4b3c79b9eb65833a4a04cf3bb657cd7fd6765cb9e9
+    - bytes: 19906
       name: threads-mail-client-r85.json.gz
       phases:
         idle: 600002059
       repeat: 85
-      sha256: 07a788ddea4e0705c222993e06ec17c4e6fb2c812a5112d7993c59d368d24329
+      sha256: fe792e0db95e2aee6fddd9b701c86010d472f37685e3da052583b093890986c8
     keys:
     - - Chroot Helper
       - 0
@@ -4530,139 +4588,139 @@ entries:
       - 0
       - xdg-user-dirs-u
       - 0
-    release: threads-mail-client-2026-11-30
+    release: threads-mail-client-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-27
   office-writer:
     assets:
-    - bytes: 11959
+    - bytes: 12099
       name: threads-office-writer-launch-r01.json.gz
       phases:
         launch: 40764195
       repeat: 1
-      sha256: 6d6986b173ff44d3e866e97a53ff34e8a57a67138598a36fb1379def63ad7d32
-    - bytes: 12160
+      sha256: 86397ab0f23b1f8aa6c84c683a0577f3a5a35cffa17816259a84346145d9fadc
+    - bytes: 12294
       name: threads-office-writer-launch-r02.json.gz
       phases:
         launch: 40755703
       repeat: 2
-      sha256: 1d7c45fe4e5dc39bd374c01bd5bc011e4b142b8146504793cb374aa6df820433
-    - bytes: 12270
+      sha256: 5764010eb6d520c04918ef8667e95b49e9458f83aead6e23a703444ac465c218
+    - bytes: 12423
       name: threads-office-writer-launch-r03.json.gz
       phases:
         launch: 40768723
       repeat: 3
-      sha256: 24aef5288ceaff8ce7f28d480d45b52c8e1f47bd4ac28aad223d6023fe703a9c
-    - bytes: 12105
+      sha256: db8de38d2d56f8a6d638ef85b19c96f612378b1347e354c1b76c8bda4027869a
+    - bytes: 12223
       name: threads-office-writer-launch-r04.json.gz
       phases:
         launch: 40769532
       repeat: 4
-      sha256: 1114f0d6f8ac65b9fb21264c8e2bcfe6513252cd470ea981f8cea9b1ab1cbc05
-    - bytes: 12106
+      sha256: f21d495b87b578d0f443b38286ada330a0e2d2eb961de278646888ab49daf09d
+    - bytes: 12256
       name: threads-office-writer-launch-r05.json.gz
       phases:
         launch: 40754047
       repeat: 5
-      sha256: 3a3222573f4dced0eb61cd7906353b041148bfb3ef47cdb98ac0ffa8209077a9
-    - bytes: 455937
+      sha256: dcbb2cb272bcb8aa631e370f2293113ccba191940ee97db735d07d1933cb4648
+    - bytes: 455947
       name: threads-office-writer-r01.json.gz
       phases:
         driven: 605002166
         idle: 120002150
       repeat: 1
-      sha256: 5fd89aec3195c0f48f03225b65d0888b54dd3e87734246bb52bc0edd0323ae0c
-    - bytes: 457169
+      sha256: 1a53ec1f2b02b83e48daa1da47d4555bcdb3d0df0f0f6ea1261b998edadb8159
+    - bytes: 457182
       name: threads-office-writer-r02.json.gz
       phases:
         driven: 605002128
         idle: 120002112
       repeat: 2
-      sha256: 1266c6d765029905453e91a81ed376b5d42fb96c55b791fc2a03fba100a7d3b7
-    - bytes: 432071
+      sha256: 4dbc09046ce20105997875a06f14fb0915285c0303f20b8cbc95e3275c116264
+    - bytes: 432080
       name: threads-office-writer-r03.json.gz
       phases:
         driven: 605002132
         idle: 120002219
       repeat: 3
-      sha256: 8c4ae4d4c53b92714f5dd686418f88362b1eaf5ea0effff8bff8ecc218067028
-    - bytes: 317080
+      sha256: 9832a1a07c319be54c129688f96e5e81b37adbb8c73fc9da76343f6349ab5f07
+    - bytes: 317089
       name: threads-office-writer-r04.json.gz
       phases:
         driven: 605002240
         idle: 120002185
       repeat: 4
-      sha256: 5f689fffd10847cea23ec52b42bfa658023a20e007c7c80f1126d70c693f4d29
-    - bytes: 286768
+      sha256: 64e4da95a019708bcb6c321d7d3bd3647a2105a9f5abde611eb2a18018907203
+    - bytes: 286779
       name: threads-office-writer-r05.json.gz
       phases:
         driven: 605002096
         idle: 120002110
       repeat: 5
-      sha256: f64204c7df05a1e558e916d64703778d20601d51fdd2a2927db898b3670e57c0
-    - bytes: 228230
+      sha256: f08089934041b5795aaf09c99d4643b449d3633bc36a0e66a74d9d442fa96034
+    - bytes: 228240
       name: threads-office-writer-r06.json.gz
       phases:
         driven: 605002180
         idle: 120002059
       repeat: 6
-      sha256: bf8bf6227d09a38c3bc9465e8cdda2dd2fd5c7845479f3bd1154690a1c9d52a3
-    - bytes: 288659
+      sha256: 36d57f401ae5213ebef8892762330dfb4ff927be50e1c873c07483518cb599a0
+    - bytes: 288670
       name: threads-office-writer-r07.json.gz
       phases:
         driven: 605002135
         idle: 120001980
       repeat: 7
-      sha256: 9651619a3c47378ac4d7f08a32c2fbf20a458bf2a3cafad9fa4dbd279486485f
-    - bytes: 241521
+      sha256: e204f67115c332a4cf634af9fa02052381985c07fa5668bbe6df9cf21f922aff
+    - bytes: 241531
       name: threads-office-writer-r08.json.gz
       phases:
         driven: 605001991
         idle: 120002060
       repeat: 8
-      sha256: 2852a9b66711248db2bee659ff9745d3d365a19c53d8dc564a0bcc8f5bd76d7b
-    - bytes: 237354
+      sha256: 854771be45e3700625443d52aec95eae9692d02acc5872f3e4b4fb7381815eaf
+    - bytes: 237364
       name: threads-office-writer-r09.json.gz
       phases:
         driven: 605002249
         idle: 120002248
       repeat: 9
-      sha256: be14e323fa0623024b7051f7e567effbe6e9e439b5e96d90942047d3ae4d9e54
-    - bytes: 241176
+      sha256: a556e484f23cd6a0b732f747e336a7d555810cb9b3d3e162f5c5824a520f0776
+    - bytes: 241186
       name: threads-office-writer-r10.json.gz
       phases:
         driven: 605002152
         idle: 120002145
       repeat: 10
-      sha256: 567547350d4f104c683194a00b291ef721634332b551a323e27a3e3dcec6e628
-    - bytes: 400056
+      sha256: c1e38790384ede1c027cbc90962c767b8996fb330ea874927478a4deca397387
+    - bytes: 400067
       name: threads-office-writer-r11.json.gz
       phases:
         driven: 605002130
         idle: 120002065
       repeat: 11
-      sha256: 301b7edbbe642433be9de370e58442fd1c3bddff50f056eed2a5ec8fb8581edd
-    - bytes: 274175
+      sha256: 7304d91431920750a059eb076a24e7ecb5da043dfa7b7cdaa88ea721a6f7a281
+    - bytes: 274186
       name: threads-office-writer-r12.json.gz
       phases:
         driven: 605002069
         idle: 120002053
       repeat: 12
-      sha256: b42ad0437a00352c0426f35799a4d159db5b734a6dac855bc26937c3fe10e6ac
-    - bytes: 233378
+      sha256: 33dfcad093c0a330eeb28450f9dec942f0aa2a054d573ab8e847975162a9a5e2
+    - bytes: 233388
       name: threads-office-writer-r13.json.gz
       phases:
         driven: 605002172
         idle: 120002248
       repeat: 13
-      sha256: 074ed92464017a88d74571726635cb7f7da4f6bf6ac10d63c3c9a3b0599fcbd6
-    - bytes: 403432
+      sha256: 554901b02b783eda711d884ec882e67d7179599dcec53846c70b5257c70971cb
+    - bytes: 403439
       name: threads-office-writer-r14.json.gz
       phases:
         driven: 605002163
         idle: 120002098
       repeat: 14
-      sha256: e840a5ef8c81ec7d04666776c2271a27e78efbc243d37122c9354f3193aaf8f2
+      sha256: de2ff1e569b7c5af79b0e89ae78b8999625052562fcf03baaf2114684e1a18ca
     keys:
     - - basename
       - 0
@@ -4840,346 +4898,1030 @@ entries:
       - 0
       - uname
       - 0
-    release: threads-office-writer-2026-11-30
+    release: threads-office-writer-2026-11-30b
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:interactive:2026-09-18
+  video-editor:
+    assets:
+    - bytes: 28437
+      name: threads-video-editor-launch-r01.json.gz
+      phases:
+        launch: 240638271
+      repeat: 1
+      sha256: 1dd5e129b1d4f0efa6c416d46900b720ca16e173de081b9d76bcd8eb4ae37183
+    - bytes: 28176
+      name: threads-video-editor-launch-r02.json.gz
+      phases:
+        launch: 240640140
+      repeat: 2
+      sha256: d0e429a4afdd0dec3cc4722768f2407047acead0812b73364162dd865b0d0a34
+    - bytes: 27953
+      name: threads-video-editor-launch-r03.json.gz
+      phases:
+        launch: 240639425
+      repeat: 3
+      sha256: 1aca14fe97df55888de343f22fc34b75979b63c53cd0573326eb8282c4b30b34
+    - bytes: 28197
+      name: threads-video-editor-launch-r04.json.gz
+      phases:
+        launch: 240636555
+      repeat: 4
+      sha256: bcb72130244ebd7b38033c1c29649cc05004c6f6fd711611fad11b429be46b27
+    - bytes: 28170
+      name: threads-video-editor-launch-r05.json.gz
+      phases:
+        launch: 240645205
+      repeat: 5
+      sha256: 33af80c5d26d90878143618e05954c8b2e1ee77a6dde77716c58cf16ef82ec69
+    - bytes: 6423945
+      name: threads-video-editor-r01.json.gz
+      phases:
+        driven: 605001969
+        op: 605003731
+      repeat: 1
+      sha256: 437ab95790f2d4868815dea502224ecc76dc0e43a22b83393839d6971f626cf7
+    - bytes: 6207858
+      name: threads-video-editor-r02.json.gz
+      phases:
+        driven: 605002241
+        op: 605002007
+      repeat: 2
+      sha256: 17fc831a715ce6f60ab97b2fd610f492d755ed70262a1c52f65dbaf3b1caa298
+    - bytes: 6123313
+      name: threads-video-editor-r03.json.gz
+      phases:
+        driven: 605001835
+        op: 605002087
+      repeat: 3
+      sha256: 67e1e6c38eacdeca3419a913188551582b00265d071301cdc77f4dcef7882042
+    - bytes: 6271419
+      name: threads-video-editor-r04.json.gz
+      phases:
+        driven: 605002100
+        op: 605002093
+      repeat: 4
+      sha256: 1464d788c3324710e7e4d4868d7d83d2ba17e41b1abc47db24fc743fa9d3c94e
+    - bytes: 6230231
+      name: threads-video-editor-r05.json.gz
+      phases:
+        driven: 605001785
+        op: 605002077
+      repeat: 5
+      sha256: a24fac6eff94ea125582cff47d124d574e0725371f1df7e0efa5a461fedd2c94
+    - bytes: 4688777
+      name: threads-video-editor-r06.json.gz
+      phases:
+        driven: 605002091
+        op: 605002292
+      repeat: 6
+      sha256: 3afe2f88ffc5dd14adaa8f3f05a063db8374675c51ca2ac68780e7914b1ca171
+    - bytes: 4831759
+      name: threads-video-editor-r07.json.gz
+      phases:
+        driven: 605001908
+        op: 605002124
+      repeat: 7
+      sha256: 72ecf6fd364ced13bf2350bb95662f032b15c7cff1629297c3f87bfcda73349c
+    - bytes: 5067515
+      name: threads-video-editor-r08.json.gz
+      phases:
+        driven: 605002017
+        op: 605001969
+      repeat: 8
+      sha256: 0fda642b6e2f309007acd4cb5a07320cb783b4a2f1ab6cdb35a8015b90de7582
+    - bytes: 4906851
+      name: threads-video-editor-r09.json.gz
+      phases:
+        driven: 605001983
+        op: 605004608
+      repeat: 9
+      sha256: 3da69f999a631f739b24b3b3e8a72df8da971c1b790caf958efcd0c963de8b79
+    - bytes: 4942908
+      name: threads-video-editor-r10.json.gz
+      phases:
+        driven: 605001772
+        op: 605003055
+      repeat: 10
+      sha256: 8609b17a1ab04deeff4020fa1c6d4edb1830b7792af3e35ba8ed64641d18195b
+    - bytes: 5082560
+      name: threads-video-editor-r11.json.gz
+      phases:
+        driven: 605002089
+        op: 605002156
+      repeat: 11
+      sha256: d7c4f618dafc7ad4fb05cb86192d2b056254f835e4db35e601bb6e06a858508c
+    - bytes: 4728355
+      name: threads-video-editor-r12.json.gz
+      phases:
+        driven: 605002171
+        op: 605002120
+      repeat: 12
+      sha256: b4480fc4e75e009c63a2d0093bcbf8968f4916ab9979390e9f96f0ce501be03c
+    - bytes: 4951647
+      name: threads-video-editor-r13.json.gz
+      phases:
+        driven: 605002009
+        op: 605004786
+      repeat: 13
+      sha256: b8f1fc9ee7043d238c6eea0ff71ab93511b7e1c248857c8033df0ffcfba865a6
+    - bytes: 4908728
+      name: threads-video-editor-r14.json.gz
+      phases:
+        driven: 605002338
+        op: 605002105
+      repeat: 14
+      sha256: a7c9cb6f49bfaff3646353d5f7cc203951bf5426cad11228488ba4ef8ba3a073
+    - bytes: 4742012
+      name: threads-video-editor-r15.json.gz
+      phases:
+        driven: 605001941
+        op: 605002026
+      repeat: 15
+      sha256: 0b11c7704b972079fa3416875e1853f00647a55a7fa08fe143f3b2dc690b6f84
+    - bytes: 4936310
+      name: threads-video-editor-r16.json.gz
+      phases:
+        driven: 605001819
+        op: 605005679
+      repeat: 16
+      sha256: d19cd2deebf7cc76414b44ff258abbbab1f57cfff23526a631f2ca5d02b357b9
+    - bytes: 4740483
+      name: threads-video-editor-r17.json.gz
+      phases:
+        driven: 605002260
+        op: 605002176
+      repeat: 17
+      sha256: ffcad9075cdb816716159216222b1dbe8840926a4e7c3281b4ebff6afc580c2d
+    - bytes: 4851671
+      name: threads-video-editor-r18.json.gz
+      phases:
+        driven: 605001870
+        op: 605005150
+      repeat: 18
+      sha256: bc22e9795196114613a75db529138d915ad5cf6046c5ca763553b8fe9b135d10
+    - bytes: 5103065
+      name: threads-video-editor-r19.json.gz
+      phases:
+        driven: 605002042
+        op: 605008063
+      repeat: 19
+      sha256: 40eeb381d85e4db3cb6153a36114c9810b163ecfdcc1540e40cfe496e92db102
+    - bytes: 4981436
+      name: threads-video-editor-r20.json.gz
+      phases:
+        driven: 605002048
+        op: 605005057
+      repeat: 20
+      sha256: 071121ea67eb9451a09c4fec3409eac5ba56d6ce9470b565f44ebfd63fdaace8
+    - bytes: 4131
+      name: threads-video-editor-r21.json.gz
+      phases:
+        idle: 180002123
+      repeat: 21
+      sha256: 0dbf7abee64a64f96c508c91698dae306b61da0a716aaa7761e1653408046093
+    - bytes: 3985
+      name: threads-video-editor-r22.json.gz
+      phases:
+        idle: 180002038
+      repeat: 22
+      sha256: dfa1e0057e10f6e9fb729af21e08d54d62db1e2c12bf7d2283f67e01adbed644
+    - bytes: 4303
+      name: threads-video-editor-r23.json.gz
+      phases:
+        idle: 180002049
+      repeat: 23
+      sha256: 2735060285cd3c686ad8518936f8cb729a95eac93783a3335ad1f44753a68475
+    - bytes: 4006
+      name: threads-video-editor-r24.json.gz
+      phases:
+        idle: 180002081
+      repeat: 24
+      sha256: cd95b989f4cde1538c655973a67888e4044f1e3407761d2c64343c6f13dc4d21
+    - bytes: 4168
+      name: threads-video-editor-r25.json.gz
+      phases:
+        idle: 180002075
+      repeat: 25
+      sha256: 9da34c585f87637e5f1bd181c4229a2c5749a085e1310996a956b61b70964301
+    - bytes: 3925
+      name: threads-video-editor-r26.json.gz
+      phases:
+        idle: 180001975
+      repeat: 26
+      sha256: 4f4abd42d51c7e9da7d4e56b8d0f30dc10ae12ce1d91ea2950e269067436aa52
+    - bytes: 4166
+      name: threads-video-editor-r27.json.gz
+      phases:
+        idle: 180001990
+      repeat: 27
+      sha256: fdeb86047d284e4a949bbd7a7e717573535a971acfaed1d8b7328f8b4e8e927d
+    - bytes: 4244
+      name: threads-video-editor-r28.json.gz
+      phases:
+        idle: 180002105
+      repeat: 28
+      sha256: dca3a6273646424458a1c7c3aeb2a4053be4215ee6c44f33b6f2e2b3ef886400
+    - bytes: 4122
+      name: threads-video-editor-r29.json.gz
+      phases:
+        idle: 180002127
+      repeat: 29
+      sha256: 10bbfc89b812f90b9b44ee6b5de83a6b5020bc73155a00ccf3b5de3950f34da7
+    - bytes: 4092
+      name: threads-video-editor-r30.json.gz
+      phases:
+        idle: 180002003
+      repeat: 30
+      sha256: 1b6572c4fa7d646d3cc654f61ad266cee8c495501add8eabfec1664646edcbd1
+    - bytes: 4150
+      name: threads-video-editor-r31.json.gz
+      phases:
+        idle: 180001970
+      repeat: 31
+      sha256: 30e3134559344d8a62d2e2d94b3d7884b7cea8d8bbf1ecffcb3c9795d98adb39
+    - bytes: 4407
+      name: threads-video-editor-r32.json.gz
+      phases:
+        idle: 180001913
+      repeat: 32
+      sha256: 08e2993dd5e62f8f611c6466612e360a5cf361d1cf718bb7e352b5c3481ab73c
+    - bytes: 4198
+      name: threads-video-editor-r33.json.gz
+      phases:
+        idle: 180002219
+      repeat: 33
+      sha256: d68314ee185e2ec6e90f23d9cf75209c1ed49263b316616718b66a2f4dcf2994
+    - bytes: 4218
+      name: threads-video-editor-r34.json.gz
+      phases:
+        idle: 180002033
+      repeat: 34
+      sha256: 287518305611efd6889693b20a29f7658e72caa4eaa9594a54574ca691e65096
+    - bytes: 4121
+      name: threads-video-editor-r35.json.gz
+      phases:
+        idle: 180002143
+      repeat: 35
+      sha256: a3c5ba6773fc8b5874c75b30a4a6ed27bda0056a888be9f1e1ea13ca8ab8079f
+    - bytes: 4234
+      name: threads-video-editor-r36.json.gz
+      phases:
+        idle: 180002155
+      repeat: 36
+      sha256: 8793aa0dab4c7f901ce16dc710f247136afa90397bfe2f54ce9d31cb3fcf6bd6
+    keys:
+    - - kdenlive
+      - 0
+      - FrameRenderer
+      - 0
+    - - kdenlive
+      - 0
+      - FrameRenderer
+      - 1
+    - - kdenlive
+      - 0
+      - KIO::WorkerThre
+      - 0
+    - - kdenlive
+      - 0
+      - KIO::WorkerThre
+      - 1
+    - - kdenlive
+      - 0
+      - PulseMainloop
+      - 0
+    - - kdenlive
+      - 0
+      - QDBusConnection
+      - 0
+    - - kdenlive
+      - 0
+      - QQmlThread
+      - 0
+    - - kdenlive
+      - 0
+      - QQmlThread
+      - 1
+    - - kdenlive
+      - 0
+      - QQmlThread
+      - 2
+    - - kdenlive
+      - 0
+      - QQmlThread
+      - 3
+    - - kdenlive
+      - 0
+      - QQmlThread
+      - 4
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 0
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 1
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 2
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 3
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 4
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 5
+    - - kdenlive
+      - 0
+      - QQuickPixmapRea
+      - 6
+    - - kdenlive
+      - 0
+      - QXcbEventQueue
+      - 0
+    - - kdenlive
+      - 0
+      - Qt bearer threa
+      - 0
+    - - kdenlive
+      - 0
+      - SDLHotplugALSA
+      - 0
+    - - kdenlive
+      - 0
+      - SDLHotplugALSA
+      - 1
+    - - kdenlive
+      - 0
+      - SDLHotplugALSA
+      - 2
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 0
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 1
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 2
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 3
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 4
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 5
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 6
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 7
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 8
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 9
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 10
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 11
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 12
+    - - kdenlive
+      - 0
+      - Thread (pooled)
+      - 13
+    - - kdenlive
+      - 0
+      - kdenliv:disk$0
+      - 0
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 0
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 1
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 2
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 3
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 4
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 5
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 6
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 7
+    - - kdenlive
+      - 0
+      - kdenlive
+      - 8
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 0
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 1
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 2
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 3
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 4
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 5
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 6
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 7
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 8
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 9
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 10
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 11
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 12
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 13
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 14
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 15
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 16
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 17
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 18
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 19
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 20
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 21
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 22
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 23
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 24
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 25
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 26
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 27
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 28
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 29
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 30
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 31
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 32
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 33
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 34
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 35
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 36
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 37
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 38
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 39
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 40
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 41
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 42
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 43
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 44
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 45
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 46
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 47
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 48
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 49
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 50
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 51
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 52
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 53
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 54
+    release: threads-video-editor-2026-11-30
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
   web-browser:
     assets:
-    - bytes: 349443
+    - bytes: 349541
       name: threads-web-browser-launch-r01.json.gz
       phases:
         launch: 420629166
       repeat: 1
-      sha256: 6d19ec73ace14af08e34450c170c9e1a5c8e2d485dd66a872a8f8b2498a1e7ff
-    - bytes: 371780
+      sha256: 8b34c0191bc65f3cf2d6cb479b00ac0422d34197be00c9b352303588dac6493c
+    - bytes: 371863
       name: threads-web-browser-launch-r02.json.gz
       phases:
         launch: 420633159
       repeat: 2
-      sha256: c6ef2c6bbe09e6f88ee1a61171e4b1ea66a90c688828515068834c8042118b32
-    - bytes: 358439
+      sha256: 87b6267136669e2dfc72b6da1fdf98ca8242bdbba065abb4d8ce2c883f51f9b4
+    - bytes: 358529
       name: threads-web-browser-launch-r03.json.gz
       phases:
         launch: 420643350
       repeat: 3
-      sha256: bd0bb556a6de53c945243967f909e537440eecbfc5f64e74c4ddbb5ae5473506
-    - bytes: 355717
+      sha256: e1c2a9045aa692c2ef61ef2c5a927bccc78893f20c697353d7bd9747d3a29970
+    - bytes: 355795
       name: threads-web-browser-launch-r04.json.gz
       phases:
         launch: 420632677
       repeat: 4
-      sha256: 54ed2a4890bfae2c6dbbba7038313bcc8a4534b35aa68b577cc10314f3421922
-    - bytes: 365268
+      sha256: 3ea1c77899145e776dec47aac7d368e626d89d878dfc2a12be4413738ca73cd0
+    - bytes: 365352
       name: threads-web-browser-launch-r05.json.gz
       phases:
         launch: 420632001
       repeat: 5
-      sha256: 5ff6666a803a953b4df628e36b673b88036a478b6a3011b145e757959d09cb44
-    - bytes: 2066127
+      sha256: 48c8a3d389bffc5dc47f5e720390d352d2fe8b34ef31435aee81857e77bfa31e
+    - bytes: 2324140
       name: threads-web-browser-r01.json.gz
       phases:
         driven: 605002054
         idle: 600002149
         op: 605002146
       repeat: 1
-      sha256: 8e43c046a8671d8cbe7f751792d5facb2df450d1e5028921a05f7ee9af1d008a
-    - bytes: 2060768
+      sha256: ddcc589f9874675450583025e9c08c5436cf33b2c5070a2d9b89ca0e3013372e
+    - bytes: 2330386
       name: threads-web-browser-r02.json.gz
       phases:
         driven: 605002131
         idle: 600002048
         op: 605001998
       repeat: 2
-      sha256: 2da24379511820deb64b05a6dfc1056968c3746cd03aa254c0a5b96dda4da842
-    - bytes: 1956479
+      sha256: 14efb251e0280da716e80d43bea6aad0a039b86aa2cb7ee0ec93afaae3b18d86
+    - bytes: 2232532
       name: threads-web-browser-r03.json.gz
       phases:
         driven: 605002190
         idle: 600002026
         op: 605002031
       repeat: 3
-      sha256: 6f5f0270d2f5c44a4994b9abf009526b9145cf40de370072f96d966fc9f60269
-    - bytes: 2024467
+      sha256: 328e0b958a4c244bfdf2cafac127ff14dba1583d9b8569f29a373704fa06f700
+    - bytes: 2278152
       name: threads-web-browser-r04.json.gz
       phases:
         driven: 605001992
         idle: 600002042
         op: 605001918
       repeat: 4
-      sha256: 960312dd549966958c59b74e48536f1239d66c0100cfcd272e7f3c4a9283cb31
-    - bytes: 2080535
+      sha256: 1b9b1b60460404e13a2d834fdfbae56484f5a8873f421f7e4bc3807d8a0301df
+    - bytes: 2352839
       name: threads-web-browser-r05.json.gz
       phases:
         driven: 605001985
         idle: 600002079
         op: 605002038
       repeat: 5
-      sha256: fd4b036523f8f2d60304910eeb89a164c54b98dbc6dfea078f222316cae241bb
-    - bytes: 2099660
+      sha256: 1e843eb33c27728f6b4e223f80bc0b2d7aed8d6561d775393d8c0ade05a49858
+    - bytes: 2366913
       name: threads-web-browser-r06.json.gz
       phases:
         driven: 605001994
         idle: 600002089
         op: 605002074
       repeat: 6
-      sha256: 6ccf7c07b2555323fd9c52a4adec45cac30cf9d0d408a33ca8b093f9552404c5
-    - bytes: 2565765
+      sha256: c9a294875c14cdf54891d37e927a6b016c1c2345b45243924362ea24d2a18064
+    - bytes: 2850104
       name: threads-web-browser-r07.json.gz
       phases:
         driven: 605002150
         idle: 600002171
         op: 605002043
       repeat: 7
-      sha256: d150a0b4cf34a778c4cad3bfb37d3c9f40749bf05c9240fc6dbce79f84ac8b39
-    - bytes: 2111106
+      sha256: bdaf72f14c5325edf95df4fe6b0342eb162ab6c5da9086db2d27bbe20087a8db
+    - bytes: 2390247
       name: threads-web-browser-r08.json.gz
       phases:
         driven: 605001945
         idle: 600002039
         op: 605002174
       repeat: 8
-      sha256: 2ff035dd67a96a71f8f5ad8aa5de62a089df54c5e10ab24902836460d662fc75
-    - bytes: 2188859
+      sha256: cd76fa481ae0283e7268feaf6662d107094d3962e969edcf8a1bde1a50c64689
+    - bytes: 2463895
       name: threads-web-browser-r09.json.gz
       phases:
         driven: 605001964
         idle: 600002049
         op: 605001990
       repeat: 9
-      sha256: 73cb95246a593d1eefa3e04c9852b7d19627fb04c44097539c88fedaddf635f0
-    - bytes: 2214445
+      sha256: 509eb4d20fd2c93c940d5038363df1568e473efdba03442f048f9f6e592b8d15
+    - bytes: 2493494
       name: threads-web-browser-r10.json.gz
       phases:
         driven: 605002011
         idle: 600001995
         op: 605002037
       repeat: 10
-      sha256: 60e1117d6a0ddeca51ee5d2e955141fa48535becad7d17a7720464b15ed20ae7
-    - bytes: 2562467
+      sha256: dfdb46a512b095d1bb677b45c1544d867b0e24bff56ab2679f16f3117650283f
+    - bytes: 2802873
       name: threads-web-browser-r11.json.gz
       phases:
         driven: 605001919
         idle: 600001907
         op: 605001942
       repeat: 11
-      sha256: 2f2e37a598026c676fef1a176233e2cda0df44703b52d84a46a4e0362322a708
-    - bytes: 2738971
+      sha256: 86e415b54618c657545504ff8d09c50408a0cfea1cd317f80019192419b4442c
+    - bytes: 3021004
       name: threads-web-browser-r12.json.gz
       phases:
         driven: 605002118
         idle: 600002020
         op: 605002100
       repeat: 12
-      sha256: 104d83ae83992dd581e14c759c97742076e2a96284d12061d5a681a53b3a6c44
-    - bytes: 2063107
+      sha256: d94989f8ae495f79a13011d9031dba1c95b8d85ab0c89593d94228f9eaf00e9b
+    - bytes: 2342258
       name: threads-web-browser-r13.json.gz
       phases:
         driven: 605002150
         idle: 600001993
         op: 605002041
       repeat: 13
-      sha256: e3db78a0cba676c0298b4ac959ab7d4c79bdb66c1a2481004cc2bb2fbc0b3749
-    - bytes: 2064551
+      sha256: 32d26028d3ab46d9f7144d1b54652199afbbb0ebf681c8a62aebd696326dc03f
+    - bytes: 2343353
       name: threads-web-browser-r14.json.gz
       phases:
         driven: 605002089
         idle: 600002077
         op: 605002014
       repeat: 14
-      sha256: 454f8d48fd16d3c0da3584c36cfcba84d12f121d5ca5e45b1992e90b110f91e7
-    - bytes: 2453972
+      sha256: 80fbb3910bbd97d165efd11b5c6fcd4bde1c38fa8355553215f12ba2159decf4
+    - bytes: 2728605
       name: threads-web-browser-r15.json.gz
       phases:
         driven: 605002408
         idle: 600002089
         op: 605002193
       repeat: 15
-      sha256: 65adeabd3231c77894b43d934d680c8c639a6fc735683ff15b9f4f217e6d7cc9
-    - bytes: 2184240
+      sha256: 2a76211dc96a7e7589ea2b6dc9c75cf2058b42fb8af4fc6bffa5c93b29d1d7ae
+    - bytes: 2465343
       name: threads-web-browser-r16.json.gz
       phases:
         driven: 605001879
         idle: 600002092
         op: 605002214
       repeat: 16
-      sha256: e8c0fc0e76c32bd941af98c84e40faa374aaf82980700fe7a12fae717b2eddaa
-    - bytes: 1962738
+      sha256: e547e4451d589cc8b0315567135c8b79fc5d8c40425b911daf12ff2c89bddeb2
+    - bytes: 2239971
       name: threads-web-browser-r17.json.gz
       phases:
         driven: 605001864
         idle: 600002016
         op: 605001949
       repeat: 17
-      sha256: 920124a4f9909b82878b0e49e88891ad341faf148d998c7d948891d7ba5fc4d1
-    - bytes: 2080996
+      sha256: 0b7f9893e9131ad2bb9f01fafce4a8568fe61f723432dabb80faf01d79a2b58e
+    - bytes: 2348885
       name: threads-web-browser-r18.json.gz
       phases:
         driven: 605001919
         idle: 600001913
         op: 605002119
       repeat: 18
-      sha256: 8b4d381f5cc38a2cdc1bfc5522283770197f84a5025204fd6c52ea0be31da449
-    - bytes: 2680582
+      sha256: 2bc5c5d924b098afb88f92153ac8312db0d80c7581c09536933ae6a11d40990d
+    - bytes: 2954599
       name: threads-web-browser-r19.json.gz
       phases:
         driven: 605002149
         idle: 600002061
         op: 605002415
       repeat: 19
-      sha256: a2d304ab08b2ec72a6f7dcf3ce4367e0b913bdf8413df5b8cef54df8404ddb64
-    - bytes: 3037216
+      sha256: 3b1de29b4faa49e8fd85d7bc2979d43deb6f4d523064840ddf2eddcca47ea21a
+    - bytes: 3305843
       name: threads-web-browser-r20.json.gz
       phases:
         driven: 605001956
         idle: 600002000
         op: 605002156
       repeat: 20
-      sha256: e6b91cf5f0bb091b0fd6c8d279cce0f89701b5244d99226d49ca81678d7663b4
-    - bytes: 3008529
+      sha256: 6ca0c8d3ebfe19207dc22a133346855b305eac76c8bb248bd64237a2f64d2791
+    - bytes: 3282837
       name: threads-web-browser-r21.json.gz
       phases:
         driven: 605002255
         idle: 600002139
         op: 605002224
       repeat: 21
-      sha256: c1175cea9006103573f1416084125c3d74b848ca4cec051691d41c66345b1f25
-    - bytes: 2054767
+      sha256: be722df21438eab391cb2fb4813e29484ec3d97a55ef6da67b5b4e38905db10f
+    - bytes: 2330492
       name: threads-web-browser-r22.json.gz
       phases:
         driven: 605002076
         idle: 600002027
         op: 605002035
       repeat: 22
-      sha256: 512e12224c31683f49bb6dac5a92ea7a41ecea84626b3362398f912c5dc7a61d
-    - bytes: 2094860
+      sha256: 712a5bc3d18be64d6d36620650746e7f68d8bb3f8bba4138b2abe6d3ffcb7f14
+    - bytes: 2381584
       name: threads-web-browser-r23.json.gz
       phases:
         driven: 605001950
         idle: 600002072
         op: 605002088
       repeat: 23
-      sha256: 159c2cfd12b40272046524a380a4d1ede03b38b06c97609aed1c61bb9c87441c
-    - bytes: 2199159
+      sha256: e3ec58219738c265253cfc48b0b0c3e243523fdde96ec123f602a4e8916e57c5
+    - bytes: 2480386
       name: threads-web-browser-r24.json.gz
       phases:
         driven: 605001854
         idle: 600001848
         op: 605002139
       repeat: 24
-      sha256: a6c892bfb489d676b90d168505ecf86e47866d8bd144799c0f96ad28d58576de
-    - bytes: 2934190
+      sha256: 95e9121ee68577149f570c7342a2a33d06088abbdcca317206ee71a82a37eb89
+    - bytes: 3217010
       name: threads-web-browser-r25.json.gz
       phases:
         driven: 605002188
         idle: 600002080
         op: 605001959
       repeat: 25
-      sha256: 42802388b2cddccd67a19910962e69e6ff467bed6a863a1eaf1a40416e40d00d
-    - bytes: 2144105
+      sha256: cd5383720f797bfa735b173850bebda0f327a4fe1831b2d7589bc0273cbab20a
+    - bytes: 2409381
       name: threads-web-browser-r26.json.gz
       phases:
         driven: 605002235
         idle: 600002231
         op: 605002142
       repeat: 26
-      sha256: 20e7aed6f2278a3a385482ae0311bb777aa754266f4128854f8fe431375a11b9
-    - bytes: 2094291
+      sha256: 5bf175dd8ca400b8242bf3f84ca5632593edc2e4f3a0387eefa9886487865237
+    - bytes: 2361092
       name: threads-web-browser-r27.json.gz
       phases:
         driven: 605002068
         idle: 600002015
         op: 605002234
       repeat: 27
-      sha256: da01e3300a315ccbc9575c2ac64a93be794ecd3d4add55125b5476c2cdb320b1
-    - bytes: 2135736
+      sha256: 205e93933a3ffcf20169eb13186c2e72054959624c9cf6fe6fedebcfbadf3e2e
+    - bytes: 2409352
       name: threads-web-browser-r28.json.gz
       phases:
         driven: 605002152
         idle: 600002150
         op: 605001956
       repeat: 28
-      sha256: c5dfe6a208e33096e387b4eb80cdb4e4b59d1580d521195e0cea84a4de6923ee
-    - bytes: 1931023
+      sha256: 6066b039389518fee329e7feae114bfb96c02038e6ba4c5d92a2ca7399839427
+    - bytes: 2214041
       name: threads-web-browser-r29.json.gz
       phases:
         driven: 605001930
         idle: 600001884
         op: 605001977
       repeat: 29
-      sha256: 2c87e5d8000e62d10416e0dd60f9b0d9a26999c185cc2e3998bd78bdb65a1739
-    - bytes: 2117651
+      sha256: cba2fc3000aac59cc210b73bd7369086fde770d7ae622fe07eadae0870b6b49e
+    - bytes: 2377865
       name: threads-web-browser-r30.json.gz
       phases:
         driven: 605002031
         idle: 600001873
         op: 605002128
       repeat: 30
-      sha256: 5f494a8013f7d673d0d6a0ebc7ce0d037efb96b33ba5cff81c1e2f1ee0f5d428
-    - bytes: 2379558
+      sha256: 50c1b180cebbd2717498448a11627971c679ed3b971f2c7e9cf75691819d56f3
+    - bytes: 2654353
       name: threads-web-browser-r31.json.gz
       phases:
         driven: 605002058
         idle: 600002068
         op: 605002280
       repeat: 31
-      sha256: c741a4419177c09d11e51010184e0330e176dd0c1cbe7c9b5c2ef44844646c5b
-    - bytes: 1960502
+      sha256: e208dc306693bffbe945d8c8f17521dcb746a732f76a34d2dac57a9b72c41a47
+    - bytes: 2226556
       name: threads-web-browser-r32.json.gz
       phases:
         driven: 605002085
         idle: 600001970
         op: 605002121
       repeat: 32
-      sha256: dd6a7a60ae646490f11c409d6aee470ae2b854e62e66eb7b0a880226a6de3564
-    - bytes: 2152116
+      sha256: 0f3ee5b35e98c0f8691f9d9cf4cdcbefbf61750b85b9bae460643e83c869b4fc
+    - bytes: 2410954
       name: threads-web-browser-r33.json.gz
       phases:
         driven: 605001890
         idle: 600001858
         op: 605001988
       repeat: 33
-      sha256: ff13248d4bd3c316f8b15636a327a925e6b15d19c9ce62deab88dc5d155cdb3f
-    - bytes: 1999618
+      sha256: 997391581563eb40de6db1ed277134da8f8b63a8ad2ec5ec01c32804eebb2948
+    - bytes: 2257485
       name: threads-web-browser-r34.json.gz
       phases:
         driven: 605002071
         idle: 600001904
         op: 605002102
       repeat: 34
-      sha256: be3acd295e223debc0b0b6602398bccef016b31de038ce7b8e712ef32e85fb62
-    - bytes: 1959802
+      sha256: fb8aa2ddcf79b0f2a48eda89e3fdb82f6769269f7eca9a793951805ba0c25d89
+    - bytes: 2240860
       name: threads-web-browser-r35.json.gz
       phases:
         driven: 605002043
         idle: 600002083
         op: 605002137
       repeat: 35
-      sha256: fdaa0f4902ff3f0967fa0c9585292f60276f108e7c8a49d4099e768991bbc056
-    - bytes: 1993099
+      sha256: c2ca25439d9aa1c194de12962f190f48dbb36ee350dfa7905da7e74b70f6ec61
+    - bytes: 2258747
       name: threads-web-browser-r36.json.gz
       phases:
         driven: 605002068
         idle: 600002078
         op: 605002136
       repeat: 36
-      sha256: 1beec56564ae33ba665e50024e81020a8791ae1860b6401f57636e26909fd3cf
-    - bytes: 1966141
+      sha256: cfc2bd22eddca9a95065436a15e8cd675e6fc9f24f5df31a4b2c697e8f665b6a
+    - bytes: 2220760
       name: threads-web-browser-r37.json.gz
       phases:
         driven: 605001912
         idle: 600002057
         op: 605002185
       repeat: 37
-      sha256: 6a365b3cfb72c43cf1869b695d05dce65f6e9f0aefd02e03600cd947d4c97c8e
-    - bytes: 1917692
+      sha256: 9718c5261ca16faf253ee4ee8eca90e6b6c39bbf81993e560141e7bc7ad2ece7
+    - bytes: 2184309
       name: threads-web-browser-r38.json.gz
       phases:
         driven: 605002087
         idle: 600002039
         op: 605001923
       repeat: 38
-      sha256: f069e1abacefab9ce61fcb393b105fa027639ed68f35e5c4e70c75626139da19
+      sha256: c6427a9ff6beedfd8efadbc3b8d63806c447ba78f1b3cf64f93bf8b82e4ec510
     keys:
+    - - chrome_crashpad
+      - 0
+      - chrome_crashpad
+      - 0
     - - gpu-process
       - 0
       - Chrome_ChildIOT
@@ -6428,6 +7170,6 @@ entries:
       - 1
       - chrome
       - 0
-    release: threads-web-browser-2026-11-30
+    release: threads-web-browser-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-20

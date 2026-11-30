@@ -2,6 +2,14 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-11-30 — a replayed application's outside events and timer wakes as its `app_latency` rows (jioh 13.3)
+
+Decided by 인지오 (the 13.3 spec, decision 14; the sub-task's changelog, D17). Proposed; in force once 인경민 and 박이안 sign off (decision 20). The scoring spec's and the guard spec's bytes are unchanged: GIMP's and Kdenlive's terms keep their entities, the instance ids `photo-editor`, `video-editor` and `editor`.
+
+- **The run-file reader** (`tools/harness/reader.py`): an exogenous wake on an `app:` channel is gathered in `RunFile.app_wakes` by the thread it wakes; `RunFile.apps` names each application's `app_serve`, the thread waiting on its own `app:` channel; a channel `app:<task>@<waker>` or `app:<task>@in` reads `apphop`.
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.13): an application's k-th `app:` wake, in time order, is served by its `app_serve` thread's k-th `app` line, the row `app_latency`'s under the instance id, `channel` `app`; a guard when the `app` lines outnumber the wakes.
+- Tests: `test_reader.py` and `test_primitives.py`, one each.
+
 ## 2026-11-30 — a replayed application whose delivering thread serves its keystrokes (jioh 13.3)
 
 Decided by 인지오 (the sub-task's changelog, D16). The scoring spec's and the guard spec's bytes are unchanged.

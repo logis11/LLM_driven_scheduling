@@ -14,7 +14,8 @@ still runnable). Each stretch carries
     capture shows no wake for);
   - `cpu`: its CPU, µs;
   - `sends`: the wakes it makes of other threads of the tree, each (its CPU offset into the stretch, µs, the wakee's
-    stretch index), at the recorded point in its run (decision 6).
+    stretch index), at the recorded point in its run (decision 6);
+  - `injected`: woken by the measurement's own input (D17, `wakeups`).
 
 The interrupt test of D5 and the keystrokes' chains of D4 are applied later (`pairs.py`, `chains.py`); this module
 reads the record as it stands.
@@ -27,7 +28,7 @@ import json
 import os
 import re
 
-from meas.campaign.analyze import HARNESS_COMMS, KERNEL_COMM, TASK, WAKE, X_SERVER_COMMS, load_rows
+from meas.campaign.analyze import DRIVER_COMMS, HARNESS_COMMS, KERNEL_COMM, TASK, WAKE, X_SERVER_COMMS, load_rows
 
 EPS = 1e-6   # timehist prints microseconds
 
@@ -119,10 +120,22 @@ def _waker_kind(wcomm, wpid, pids):
     return "other"
 
 
+# the measurement's own input (D17): the harness's processes but the X server, whose wake of a thread of the tree
+# right after one of them woke it is an injected event — `xdotool`'s keys, clicks and drags; and a harness process's
+# own wake of the driver's channel into the application (campaign/analyze.py's DRIVER_COMMS: GIMP's `script-fu`).
+# A harness process's other wakes are the peers' answers to the application's own requests — the SMTP peer's to
+# Thunderbird's send, the local page server's to Chrome's page load — and not input
+INPUT_COMMS = frozenset(HARNESS_COMMS) - frozenset(X_SERVER_COMMS)
+
+
 def wakeups(D, phase, pids):
-    """wakee tid -> sorted [(t, waker kind, waker tid)] for every wakee of the tree; the waker tid is -1 outside it."""
+    """wakee tid -> sorted [(t, waker kind, waker tid, injected)] for every wakee of the tree; the waker tid is -1
+    outside it. `injected` (D17): a wake by the measurement's own input — a harness process's of the driver's
+    channel, or the X server's where the last wake of that X server thread before it was a harness process's
+    (campaign/analyze.py's chain walk, its first hop: the X server relays)."""
     path = os.path.join(D, f"perf.{phase}.wakeups.txt.gz")
     out = collections.defaultdict(list)
+    x_last = {}   # X server tid -> the comm of its last waker
     with gzip.open(path, "rt") as handle:
         for line in handle:
             m = WAKE.match(line)
@@ -134,20 +147,25 @@ def wakeups(D, phase, pids):
                 continue
             ktid = int(km.group(2))
             kpid = int(km.group(3)) if km.group(3) else ktid
-            if kpid not in pids:
-                continue
             wm = TASK.match(waker.strip())
             wcomm = wm.group(1) if wm else waker.strip()
+            if km.group(1) in X_SERVER_COMMS:
+                x_last[ktid] = wcomm
+            if kpid not in pids:
+                continue
             wtid = int(wm.group(2)) if wm else -1
             wpid = (int(wm.group(3)) if wm.group(3) else wtid) if wm else -1
             kind = _waker_kind(wcomm, wpid, pids)
-            out[ktid].append((float(t), kind, wtid if kind == "tree" else -1))
+            injected = (kind == "harness" and km.group(1) in DRIVER_COMMS) or \
+                (kind == "x" and x_last.get(wtid) in INPUT_COMMS)
+            out[ktid].append((float(t), kind, wtid if kind == "tree" else -1, injected))
     for v in out.values():
         v.sort()
     return out
 
 
-Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs")
+Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs injected",
+                                 defaults=(False,))
 
 
 def stretches(segments):
@@ -189,10 +207,10 @@ def attach_wakers(by_tid, wakes):
             lo = bisect.bisect_right(times, prev_last_in) if prev_last_in is not None else 0
             hi = bisect.bisect_right(times, s.t_in + EPS)
             if hi > lo:
-                t, kind, wtid = ev[lo]
+                t, kind, wtid, injected = ev[lo]
                 if hi - lo > 1:
                     odd["several wakeups for one block"] += 1
-                fixed.append(s._replace(ready=min(t, s.t_in), waker=kind, waker_tid=wtid))
+                fixed.append(s._replace(ready=min(t, s.t_in), waker=kind, waker_tid=wtid, injected=injected))
             else:
                 odd["first stretch" if prev_last_in is None else "block with no wakeup"] += 1
                 fixed.append(s)
@@ -216,17 +234,41 @@ def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium"):
     each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
     capture's first row), the waker a tid within the tree, an outside kind, or None."""
     procs = tree(D, phase, kind_rule)
-    segments, (c0, c1), _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), set(procs))
+    # D20: in the operation phase, the processes the snapshots never see are also admitted by the landing's own
+    # pattern (`report.json`'s `rx`, campaign/analyze.py's load_rows), as the campaign reads them: Kdenlive's
+    # `kdenlive_render`, one a render, starts after the trigger the driver logs its process list at
+    rx = None
+    if phase == "op" and os.path.exists(os.path.join(D, "report.json")):
+        rx = json.load(open(os.path.join(D, "report.json"))).get("rx")
+    segments, (c0, c1), extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), set(procs), rx)
+    for pid in extra:
+        procs.setdefault(pid, {"comm": None, "kind": None, "cmd": "", "transient": True})
+    ops = operations(D) if phase == "op" else []
+    triggers = [o["trigger_us"] / 1e6 for o in ops]
+    first = {}
+    for r in segments:
+        if r.pid not in first or r.t_in < first[r.pid]:
+            first[r.pid] = r.t_in
+    last = {}
+    for r in sorted(segments, key=lambda r: r.t_in):
+        last[r.tid] = r.comm
     for pid, p in list(procs.items()):
-        if p.get("transient"):   # its comm the main thread's in the rows, its kind that under the comm rule
-            p["comm"] = next((r.comm for r in segments if r.tid == pid), None) or \
-                next((r.comm for r in segments if r.pid == pid), "")
+        if p.get("transient"):   # its comm the main thread's in the rows, the one it ends with (a forked child that
+            # runs a new program — Kdenlive's `kdenlive_render` — first runs under its parent's), its kind that under
+            # the comm rule (D13, D20)
+            p["comm"] = last.get(pid) or next((last[r.tid] for r in segments if r.pid == pid), "")
             if not p["comm"]:    # no thread of it runs in the phase and no snapshot names it: not seen
                 del procs[pid]
                 continue
             if p["kind"] is None:
                 p["kind"] = p["comm"]
-    return _read(D, phase, procs, segments, c0 + read_from_s, c1, None)
+            # the operation it first runs in (D20): the last trigger at or before its first run
+            p["op"] = max(bisect.bisect_right(triggers, first[pid] + EPS) - 1, 0) if triggers else None
+    ph = _read(D, phase, procs, segments, c0 + read_from_s, c1, None)
+    for tid, th in ph["threads"].items():   # an operation's own process's threads under the comm they end with
+        if procs.get(th["pid"], {}).get("transient"):
+            th["comm"] = last.get(tid, th["comm"])
+    return ph
 
 
 def read_launch(D, kind_rule="comm"):
@@ -314,7 +356,8 @@ def _read(D, phase, procs, segments, t0, c1, stop):
                 odd["first stretch" if k == 0 else "block with no wakeup"] += 1
             rows.append({"ready": us(s.ready - t0), "t_in": us(s.t_in - t0), "t_end": us(s.t_end - t0),
                          "cpu": us(s.cpu), "segs": [(us(a - t0), us(b - t0)) for a, b in s.segs],
-                         "waker": waker_of[(tid, i)], "sends": sorted(sends.get((tid, i), []))})
+                         "waker": waker_of[(tid, i)], "sends": sorted(sends.get((tid, i), [])),
+                         "injected": s.injected})
         threads[tid] = {"pid": pid_of[tid], "comm": comm_of[tid], "stretches": rows}
     odd["several wakeups for one block"] = odd_all.get("several wakeups for one block", 0)
     return {"procs": procs, "threads": threads, "t0": t0, "t1": c1, "odd": dict(odd)}

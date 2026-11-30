@@ -10,6 +10,9 @@
     first wake waits in `event:serve@sender`'s mailbox, and `serve`'s later WAIT on that channel
     takes it at zero wait.
 (2) A WAKE with no channel is M's: it ends the WAIT whatever its channel, as before.
+(4) An `app:` channel (13.3 changelog D17) is admitted and keeps its wakes with depth: `serve` runs 3,000 µs
+    while two exogenous wakes on `app:serve` come at 1,000 and 2,000 and a WAKE on `app:serve@sender` at
+    1,500; its WAIT on `app:serve@sender` and its two WAITs on `app:serve` then pass at zero wait, in turn.
 (3) The loader refuses the file, exit 2 with the refusal on stderr, for a WAKE naming a timer:
     channel, another task's channel (one only sharing the target's id as a prefix among them), or
     a channel on a spawn-table target.
@@ -79,7 +82,25 @@ def test_the_loader_refuses_a_wake_off_its_target_s_channels(sim):
     return f"{len(bad)} refusals, each exit 2 naming the WAKE"
 
 
+def test_an_app_channel_keeps_its_wakes_with_depth(sim):
+    sender = [{"op": "RUN", "us": 1500}, {"op": "WAKE", "target": "serve", "channel": "app:serve@sender"},
+              {"op": "EXIT"}]
+    serve = [{"op": "RUN", "us": 3000}, {"op": "WAIT", "channel": "app:serve@sender"}, {"op": "RUN", "us": 10},
+             {"op": "WAIT", "channel": "app:serve"}, {"op": "RUN", "us": 10},
+             {"op": "WAIT", "channel": "app:serve"}, {"op": "RUN", "us": 10}, {"op": "EXIT"}]
+    events = [{"op": "arrive", "t": 0, "id": "sender", "name": "sender", "depart": 100_000, "program": sender},
+              {"op": "arrive", "t": 0, "id": "serve", "name": "serve", "depart": 100_000, "program": serve},
+              {"op": "wake", "t": 1000, "target": "serve", "channel": "app:serve"},
+              {"op": "wake", "t": 2000, "target": "serve", "channel": "app:serve"}]
+    tr = bb.run(sim, "ag-app", events, [bb.entry("FIFO")])
+    readies = [e for e in tr if e["event"] == "ready" and e["task"] == "serve" and e.get("cause") == "wake"]
+    drops = [e for e in tr if e["event"] == "wake_drop"]
+    assert len(readies) == 3 and not drops, f"{len(readies)} ready(wake) lines and {len(drops)} drops, not 3 and 0"
+    return f"three app: WAITs met in turn from the held wakes, none dropped"
+
+
 if __name__ == "__main__":
     sys.exit(bb.main([("ag-channel", test_a_wake_ends_only_the_wait_on_its_channel),
                       ("ag-task", test_a_wake_with_no_channel_is_task_addressed),
-                      ("ag-refused", test_the_loader_refuses_a_wake_off_its_target_s_channels)], sys.argv))
+                      ("ag-refused", test_the_loader_refuses_a_wake_off_its_target_s_channels),
+                      ("ag-app", test_an_app_channel_keeps_its_wakes_with_depth)], sys.argv))

@@ -31,7 +31,13 @@ each phase read — `idle` from its stated second, `driven` from its start — t
              phase, `sent` its send and `wake` the X server's wake of the delivering thread that seeds its chain (the
              scored row's start, D3), `seed` and `served` [thread index, run index], `how` `served` (the record's chain
              reaches the input-serving thread), `placed` (D4 placed a hop) or `no seed`, `hops`
-             [[sender, run, offset µs, receiver, run, receiver's WAIT offset µs, recorded|placed]].
+             [[sender, run, offset µs, receiver, run, receiver's WAIT offset µs, recorded|placed]];
+  events     (every phase without a keystroke stream, the launch's among them) [{kind, seed, served, how, hops}]:
+             each injected event (D17) — a run the measurement's own input woke, `kind` its waker (`x`: the X server
+             relaying `xdotool`'s keys, clicks and drags; `harness`: the driver's request, GIMP's through `script-fu`)
+             — `seed` and `served` [thread index, run index], `how` `served` (the recorded chain reaches the
+             input-serving thread), `placed` (D18: D4 placed a hop on the entry's `event_path`, the thread keys
+             most served event chains take), `unserved` or `off path`, `hops` as a keystroke's.
 
 The pair verdicts (D6) and the keystroke path (D4) are read over all the entry's repeats first, and every file
 carries them as read. Written byte-stable (gzip without a timestamp, sorted keys); --check exits 1 when a file
@@ -55,7 +61,7 @@ if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 from meas.desktop.launch_fold_in import encode  # noqa: E402
 from meas.threads import pairs  # noqa: E402
-from meas.threads.chains import common_path, keystroke_chains, served_paths  # noqa: E402
+from meas.threads.chains import common_path, event_chains, keystroke_chains, served_paths  # noqa: E402
 from meas.threads.match import keys  # noqa: E402
 from meas.threads.quiet import busy_stretches, next_quiescent  # noqa: E402
 from meas.threads.read import operations, read_launch, read_phase  # noqa: E402
@@ -107,6 +113,35 @@ ENTRIES = {
                     "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
                                "assets": [f"meas-desktop-launch-thunderbird-send-r{r}.zip" for r in range(1, 6)],
                                "landing": "meas-desktop-launch-thunderbird-send-r*-full", "repeats": 5}},
+    # GIMP's main thread delivers and serves the pointer events and runs the filter (13.2's audit: 99.96 % of the
+    # filter's CPU; the X server wakes it alone); the filter's requests reach it through `script-fu`, the driver's
+    # channel (decision 17); the 5 pooled repeats of `pool-gimp` (9.5), every landing the release holds
+    "image-editor": {"release": "meas-ci-2026-09-18", "source": "meas-ci:interactive:2026-09-18",
+                     "assets": ["meas-interactive-six.zip"], "landing": "meas-interactive-gimp-r*-full",
+                     "exclude": set(), "repeats": 5, "phases": {"idle": 0.0, "driven": 0.0, "op": 0.0},
+                     "deliver": ("gimp", 0, "gimp", 0), "serve": ("gimp", 0, "gimp", 0), "kind": "comm"},
+    # Kdenlive: Qt's X-event reader `QXcbEventQueue` delivers, the GUI's main thread serves (13.2's audit: the reader
+    # hands each event to the main thread); the preview render's `kdenlive_render`, a process of its own, from the
+    # driver's log; the driven phase and the render from `pool-kdenlive`'s 20 repeats, the idle phase from its own
+    # campaign's 16 (9.10 D146; the library's validation_stats)
+    "video-editor": {"sources": [
+        {"release": "meas-ci-2026-09-18", "source": "meas-ci:interactive:2026-09-18",
+         "assets": ["meas-interactive-six.zip"], "landing": "meas-interactive-kdenlive-r*-full", "repeats": 20,
+         "phases": {"driven": 0.0, "op": 0.0}},
+        {"release": "meas-ci-interactive-2026-10-05", "source": "meas-ci:interactive:2026-10-05",
+         "assets": [f"meas-interactive-kdenlive-r{r}-idle-{run}.zip" for r, run in (
+             (1, 37273046929), (2, 37272192539), (3, 37272322853), (4, 37272322853), (5, 37272322853),
+             (6, 37274147650), (7, 37275048679), (8, 37275048679), (9, 37276032133), (10, 37276032133),
+             (11, 37276716093), (12, 37276104518), (13, 37276716093), (14, 37276032133), (15, 37276412197),
+             (16, 37276412197))],
+         "landing": "meas-interactive-kdenlive-r*-idle", "repeats": 16, "phases": {"idle": 0.0}}],
+                     "deliver": ("kdenlive", 0, "QXcbEventQueue", 0), "serve": ("kdenlive", 0, "kdenlive", 0),
+                     "kind": "comm",
+                     "launch": {"release": "meas-ci-desktop-2026-10-05", "source": "meas-ci:desktop:2026-10-05",
+                                "assets": [f"meas-desktop-launch-kdenlive-r{r}-full-{run}.zip" for r, run in (
+                                    (1, 37272498504), (2, 37272194466), (3, 37272194466), (4, 37272194466),
+                                    (5, 37272194466))],
+                                "landing": "meas-desktop-launch-kdenlive-r*-full", "repeats": 5}},
 }
 
 QUIET_DRAWS = 20000   # instants drawn per phase to read the wait to a quiescent point (D2's overlap)
@@ -219,7 +254,12 @@ def kind_check(reads):
     return bad
 
 
-def phase_doc(ph, tkey, prank, edges, chains=None, sends=None):
+def serve_of(ph, tkey, spec):
+    """The phase's input-serving thread (the entry's `serve` key), or None where the phase holds none."""
+    return next((t for t in ph["threads"] if tkey[t] == spec["serve"]), None)
+
+
+def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None):
     th = ph["threads"]
     gone = unlisted(ph)
     pids = sorted((p for p in ph["procs"] if p not in gone), key=lambda p: prank.get(p, ("~", p)))
@@ -256,6 +296,12 @@ def phase_doc(ph, tkey, prank, edges, chains=None, sends=None):
                 k["hops"] = [[tidx[a], b, o, tidx[r], rj, ro, h] for a, b, o, r, rj, ro, h in c["hops"]]
             ks.append(k)
         doc["keystrokes"] = ks
+    if events:   # a phase with none carries no list, so a stream with no injected event is as it was before D17
+        doc["events"] = [{"kind": c["kind"], "seed": [tidx[c["seed"][0]], c["seed"][1]],
+                          "served": [tidx[c["served"][0]], c["served"][1]] if c.get("served") else None,
+                          **({"placed": c["placed"]} if c.get("placed") else {}),
+                          "how": c["how"], "hops": [[tidx[a], b, o, tidx[r], rj, ro, h] for a, b, o, r, rj, ro, h in c["hops"]]}
+                         for c in events]
     return doc
 
 
@@ -294,8 +340,23 @@ def build(root, entry, work):
         ch = keystroke_chains(got["phases"]["driven"], [s for _, s in sends], edges, got["tkey"], deliver, serve)
         paths.update(served_paths(ch, got["tkey"]))
     path, share = common_path(paths)
+    # pass 2b (D18): the event path, over every repeat's served event chains in the phases with no keystroke stream,
+    # the launches' among them
+    epaths = collections.Counter()
+    for i, rep, run, D, src in lands:
+        got = read_landing(D, src, work)
+        ci = chain_inputs(got, src)
+        for name, ph in got["phases"].items():
+            if not (name == "driven" and ci is not None):
+                epaths.update(served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], src)),
+                                           got["tkey"]))
+    for _i, got in launch_reads(root, spec, work):
+        ph = got["phases"]["launch"]
+        epaths.update(served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], spec)), got["tkey"]))
+    event_path, eshare = common_path(epaths)
     # pass 3: the chains with D4's placing, and the files
-    docs, report = {}, {"entry": entry, "path": path, "path_share": round(share, 4), "repeats": {}}
+    docs, report = {}, {"entry": entry, "path": path, "path_share": round(share, 4), "event_path": event_path,
+                        "event_path_share": round(eshare, 4), "repeats": {}}
     for i, rep, run, D, src in lands:
         got = read_landing(D, src, work)
         tkey, prank = got["tkey"], got["prank"]
@@ -312,7 +373,10 @@ def build(root, entry, work):
                 rrep["chains"] = dict(collections.Counter(c["how"] for c in chains))
                 rrep["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
                     tuple(c.get("placed", ())) for c in chains if c["how"] == "placed").items()}
-            doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None)
+            events = None if chains is not None else event_chains(ph, edges, tkey, serve_of(ph, tkey, src), event_path)
+            if events is not None:
+                rrep.setdefault("events", {})[name] = dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))
+            doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events)
             if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
                 t0 = ph["t0"] * 1e6
                 doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)
@@ -331,7 +395,8 @@ def build(root, entry, work):
             "read_from_s": {k: v for k, v in src["phases"].items() if k in phases},
             "edges": {"rule": {"bin_us": pairs.BIN_US, "ratio": pairs.RATIO, "alpha": pairs.ALPHA},
                       "repeats": len(lands)},
-            "path": [list(k) for k in path] if path else None, "phases": phases}
+            "path": [list(k) for k in path] if path else None, "phases": phases,
+            **({"event_path": [list(k) for k in event_path]} if event_path else {})}
         if rep != i:   # a pool of several sources: the landing's own repeat number beside the file's
             docs[f"threads-{entry}-r{i:02d}"]["source_repeat"] = rep
         report["repeats"][f"r{i:02d}"] = rrep
@@ -341,11 +406,19 @@ def build(root, entry, work):
                        "wakes": sum(v["observed"] for v in verdicts.values()),
                        "wakes_in_edges": sum(v["observed"] for v in verdicts.values() if v["edge"])}
     if spec.get("launch"):
-        launch_docs(root, entry, spec, work, edges, set(keysets), docs, report)
+        launch_docs(root, entry, spec, work, edges, set(keysets), docs, report, event_path)
     return docs, verdicts, report
 
 
-def launch_docs(root, entry, spec, work, edges, steady_keys, docs, report):
+def launch_reads(root, spec, work):
+    """[(index, read_landing(...))] of the entry's pooled launch repeats, or none."""
+    if not spec.get("launch"):
+        return []
+    lspec = {**spec["launch"], "kind": spec["kind"], "is_launch": True, "phases": {}}
+    return [(i, read_landing(D, src, work)) for i, rep, run, D, src in landings(root, lspec)]
+
+
+def launch_docs(root, entry, spec, work, edges, steady_keys, docs, report, event_path=None):
     """D13: each pooled launch repeat, `threads-<entry>-launch-r<NN>`, one phase `launch`, the D1 keys read over the
     launch's own CPU; the report says per repeat how many of its threads, and how much of its CPU, continue as a
     steady thread of the same key."""
@@ -362,17 +435,20 @@ def launch_docs(root, entry, spec, work, edges, steady_keys, docs, report):
     report["launch"] = {}
     for (i, rep, run, D, src), (_i, got) in zip(lands, reads):
         ph, tkey, prank = got["phases"]["launch"], got["tkey"], got["prank"]
-        doc = phase_doc(ph, tkey, prank, edges)
+        events = event_chains(ph, edges, tkey, serve_of(ph, tkey, spec), event_path)
+        doc = phase_doc(ph, tkey, prank, edges, events=events)
         cpu = {tuple(t["key"]): sum(r[2] for r in t["runs"]) for t in doc["threads"]}
         on = [k for k in cpu if k in steady_keys]
         report["launch"][f"r{i:02d}"] = {
             "threads": len(cpu), "continue": len(on),
             "cpu_continuing": round(sum(cpu[k] for k in on) / max(1, sum(cpu.values())), 4),
-            "unlisted": sorted(set(unlisted(ph).values()))}
+            "unlisted": sorted(set(unlisted(ph).values())),
+            "events": dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))}
         docs[f"threads-{entry}-launch-r{i:02d}"] = {
             "entry": entry, "source": src["source"], "release": src["release"], "assets": src["assets"],
             "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run_ids.get(rep, run),
-            "repeat": i, "read_from_s": {"launch": 0.0}, "phases": {"launch": doc}}
+            "repeat": i, "read_from_s": {"launch": 0.0}, "phases": {"launch": doc},
+            **({"event_path": [list(k) for k in event_path]} if event_path else {})}
 
 
 def main():
@@ -400,6 +476,7 @@ def main():
                 differ.append(name)
         else:
             open(path, "wb").write(data)
+    print(f"event path {report['event_path']} ({report['event_path_share']:.4f} of served event chains)")
     print(f"path {report['path']} ({report['path_share']:.4f} of served chains); pairs {report['pairs']}; "
           f"keys {report['keys']}")
     if a.report:

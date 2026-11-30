@@ -189,18 +189,23 @@ class RunFile:
     input_wakes: Dict[str, List[int]]   # times of the exogenous wake events on an input channel, per target task, ascending
     timer_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on a timer channel
     event_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on an event channel (decision 4)
+    # 13.3 D17: the same on an `app:` channel — a replayed application's outside events other than keystrokes and its
+    # input-serving thread's timer wakes, per thread task they wake (`app:<task>` or `app:<task>@in`)
+    app_wakes: Dict[str, List[int]] = field(default_factory=dict)
     # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
-    # thread whose `serve` lines start their service, "threads": its thread tasks} (metrics doc §6.12)
+    # thread whose `serve` lines start their service, "app_serve": the thread whose `app:<own>` lines start its
+    # outside events' service (D17), "threads": its thread tasks} (metrics doc §6.12, §6.13)
     apps: Dict[str, dict] = field(default_factory=dict)
 
 
 def channel_kind(channel) -> str:
     """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's channel named for
-    its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`) or a recorded
-    wake between two threads (`event:<task>@<waker>` → `edge`): neither is a wake event's channel."""
+    its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`), a recorded
+    wake between two threads (`event:<task>@<waker>` → `edge`), or a hop or a seed off the input-serving thread of
+    an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` → `apphop`, D17): none is a serving channel."""
     kind, _, rest = str(channel).partition(":")
     if "@" in rest:
-        return {"input": "hop", "event": "edge"}.get(kind, kind)
+        return {"input": "hop", "event": "edge", "app": "apphop"}.get(kind, kind)
     return kind
 
 
@@ -211,8 +216,13 @@ def _replayed_apps(threads, input_wakes, tasks):
     WAITs there are relabelled `serve`."""
     apps: Dict[str, dict] = {}
     for tid, (process, program) in threads.items():
-        app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "threads": []})
+        app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "app_serve": None,
+                                                         "threads": []})
         app["threads"].append(tid)
+        if any(op.get("op") == "WAIT" and op.get("channel") == f"app:{tid}" for op in _walk(program)):
+            if app["app_serve"] is not None:
+                raise RunFileError(f"replayed application has two app-serving threads: {app['app_serve']}, {tid}")
+            app["app_serve"] = tid
         if tid in input_wakes:
             app["deliver"] = tid
         elif any(op.get("op") == "WAIT" and op.get("channel") == f"input:{tid}" for op in _walk(program)):
@@ -310,6 +320,7 @@ def read_run_file(path) -> RunFile:
     input_wakes: Dict[str, List[int]] = {}
     timer_wakes: Dict[str, List[int]] = {}
     event_wakes: Dict[str, List[int]] = {}
+    app_wakes: Dict[str, List[int]] = {}
     threads: Dict[str, tuple] = {}   # 13.3: a replayed application's thread tasks, (process, program)
     pinned = [0]
     for ev in doc["events"]:
@@ -338,11 +349,13 @@ def read_run_file(path) -> RunFile:
             pinned.append(int(ev["t"]))
             kind = channel_kind(ev["channel"])
             by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes}
-            if kind in by_kind:
+            if str(ev["channel"]).startswith("app:"):   # D17: the serving channel or a seed off it, one family
+                app_wakes.setdefault(ev["target"], []).append(int(ev["t"]))
+            elif kind in by_kind:
                 by_kind[kind].setdefault(ev["target"], []).append(int(ev["t"]))
         else:
             raise RunFileError(f"unknown event op {op!r}")
-    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values()):
+    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values(), *app_wakes.values()):
         times.sort()
     apps = _replayed_apps(threads, input_wakes, tasks)
     chains = []
@@ -360,7 +373,7 @@ def read_run_file(path) -> RunFile:
         chains.append(chain)
     return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
                    tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,
-                   event_wakes=event_wakes, apps=apps)
+                   event_wakes=event_wakes, app_wakes=app_wakes, apps=apps)
 
 
 # ---------------------------------------------------------- config schedule

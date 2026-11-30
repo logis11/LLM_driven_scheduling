@@ -170,7 +170,7 @@
       }
     },
     "wake_event": {
-      "description": "Exogenous wake at a pinned absolute time, pre-sampled at compile time: a replayed input event (keystrokes, on `input:<task>`), or a measured entry's component wake — on `timer:<task>` when its wake chain starts at a timer, on `event:<task>` when it starts at input, another thread or another process (contract §3, the WAIT row). The target task blocks on WAIT(channel) (contract §4).",
+      "description": "Exogenous wake at a pinned absolute time, pre-sampled at compile time: a replayed input event (keystrokes, on `input:<task>`; a replayed application's other outside events and its input-serving thread's timer wakes, on `app:<task>` or `app:<task>@in`, 13.3 changelog D17), or a measured entry's component wake — on `timer:<task>` when its wake chain starts at a timer, on `event:<task>` when it starts at input, another thread or another process (contract §3, the WAIT row). The target task blocks on WAIT(channel) (contract §4).",
       "type": "object",
       "required": ["t", "op", "target", "channel"],
       "additionalProperties": false,
@@ -240,12 +240,12 @@
           "properties": {"op": {"const": "WAIT_UNTIL"}, "t": {"$ref": "#/$defs/time_us"}}
         },
         {
-          "description": "Make the target task runnable (waker–waiter edges), carrying the waker's deadline. Without `channel` it ends the target's WAIT on any channel, or waits in the target's mailbox for its next WAIT. With `channel` — the target's own `input:` or `event:` channel, `<kind>:<target>` or `<kind>:<target>@<waker>` (one per waker, so only that waker ends the WAIT), a top-level target — it ends only a WAIT on that channel, or waits in that channel's mailbox (13.3 changelog D3; the simulator's stage AG).",
+          "description": "Make the target task runnable (waker–waiter edges), carrying the waker's deadline. Without `channel` it ends the target's WAIT on any channel, or waits in the target's mailbox for its next WAIT. With `channel` — the target's own `input:`, `event:` or `app:` channel, `<kind>:<target>` or `<kind>:<target>@<waker>` (one per waker, so only that waker ends the WAIT), a top-level target — it ends only a WAIT on that channel, or waits in that channel's mailbox (13.3 changelog D3; the simulator's stage AG).",
           "type": "object",
           "required": ["op", "target"],
           "additionalProperties": false,
           "properties": {"op": {"const": "WAKE"}, "target": {"$ref": "#/$defs/task_id"},
-                         "channel": {"type": "string", "pattern": "^(input|event):.+$"}}
+                         "channel": {"type": "string", "pattern": "^(input|event|app):.+$"}}
         },
         {
           "description": "Create the next child from the spawn table, blocking on wait-for-slot at fork_cap.",

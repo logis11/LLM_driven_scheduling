@@ -1,0 +1,1 @@
+{"workload_id": "alone-code-editor-r30-driven", "condition": "fixed", "schedule": [{"t_us": 0, "config": {"algorithm": "MLFQ", "params": {"num_queues": 3, "timeslice_us": 10000, "timeslice_growth": 2, "boost_interval_us": 100000}, "batch_bandwidth_cap": null}, "provenance": "fallback"}]}

@@ -154,3 +154,30 @@ Known effect: off a keystroke's chain a delay no longer propagates from one thre
 A process of a replayed tree whose command line the phase's snapshots show empty, and none of whose threads runs in the phase read, is not in the file's `processes` list (D9) and is not a telemetry entry. Decision 8's process whose threads never run is a live one: it has a command line.
 
 Ground: `/proc/<pid>/cmdline` holds nothing for a zombie, a process that has exited and that its parent has not reaped (`linux-proc-pid-cmdline`). VS Code's tree holds `gsettings` in all 44 pooled repeats (`meas-ci-2026-09-25`), with an empty command line, one thread and 0.0 s of CPU in the snapshots, and no run in either phase read. No new process name becomes visible for VS Code, and no familiarity tier is placed (13.3 spec, decision 24).
+
+## D12 — Each replayed entry declares how a process's kind is read (2026-11-30, 인지오)
+
+D1's kind is read by the rule the entry declares in the fold-in's entry table (`dataset/tools/meas/thread_fold_in.py`, `kind`):
+
+- `chromium` — D1's rule: Chromium's `--type=` with a utility's sub-type, else `main`, and the program named past the executable. VS Code takes it.
+- `comm` — the process's comm. Writer, Thunderbird and every tree that is not Chromium's take it.
+
+The fold-in stops where two repeats' phases list the same processes by comm, D11's unlisted left out, under different kinds. That tree comes back to 인지오.
+
+Ground: the driven phase's snapshots of every pooled repeat. In LibreOffice Writer's 14 (`meas-ci-2026-09-18`), D1's rule gives `oosplash` and `soffice.bin` the same kind, `main:large.odt`, the opened document's name. In Thunderbird's 8 (`meas-ci-2026-09-27`), it gives `crashhelper` its first argument, the parent's pid, different in every repeat (`main:7158`, `main:7181`, …); `RDD Process` a build ID; and `WebExtensions` a preferences handle. In both records the set of comms is the same in every repeat, and each comm names one process. No reference on how programs name their processes is cited; the rule rests on these records. VS Code's 87 repeat-phases pass the check under `chromium`, and its streams are unchanged.
+
+## D13 — A launch's threads continue into the steady state by their D1 key (2026-11-30, 인지오)
+
+A replayed entry's launch phase is regenerated per thread from its launch landings, and its end is a seam (D2). The launch is the leaving recording and the steady repeat the entering one. Across the seam a launch thread continues as the same thread task as the steady thread with its D1 key, the kind by the entry's rule (D12) and the ranks inside a kind read over the launch's own CPU. A launch thread with no steady counterpart ends at the seam. A steady thread with no launch counterpart arrives at it. A process continues where any of its threads does. The fold-in reports, per entry and launch repeat, how many launch threads continue.
+
+Ground: a span continuing in another repeat keeps each of its thread tasks and processes as the same one, matched by D1's key (13.3 spec, decision 10; D1). The launch and the steady repeat are two recordings of one program from different landings, the same case. The launch landings (`meas-ci:desktop:2026-10-04b`; Writer's repeat 1 read) hold the per-thread traces the steady read uses: `perf.launch.timehist.txt.gz`, `perf.launch.wakeups.txt.gz`, `perf.launch.forks.txt.gz` and the tree with each process's argv (`launch.tree.traced.json`). They hold no `snap.*.json` snapshots; the tree file stands in for them. Writer's launch starts short-lived children (`sh`, `sed`, `grep`, `gpg`, `gpgconf` among them), which are tasks and processes under decision 8 that arrive and leave.
+
+Known effect: threads of one comm inside one kind are paired by rank, and a launch's ranking need not be the steady state's (D1's known effect). A launch repeat where most threads find no counterpart comes back to 인지오.
+
+## D14 — A replayed thread's wake from outside is one step, `WAIT_UNTIL` (2026-11-30, 인지오)
+
+A thread's wait for a wake from outside the tree, or for a recorded wake between two threads off a keystroke's chain (D7, D10), compiles to one program step, `WAIT_UNTIL(t)`: block until the absolute time t, or pass at once if t has passed. It replaces a `WAIT` on the thread's `event:` channel and a top-level wake at t. The k-th `WAIT_UNTIL` of a thread takes the k-th of its wake times in time order, the pairing the channel's mailbox gave. At a seam the leaving recording runs on past the entering one's start (D2), so a later run in the program can be woken earlier. The simulator reads it as a `WAIT` on a channel of the task's own that no file names, and writes its wake at t itself, queued with the file's wakes in the compiler's order (stage AH). The harness's reader reads it as the two-part form.
+
+Ground: in `c6-dual` compiled on VS Code's streams, the 4,547,051 top-level wakes take 368 MB and their 4,534,673 `WAIT`s on `event:` channels 195 MB, 83 % of the 679 MB file, with 6.95 GB peak memory to compile and 6.35 GB to simulate on the 16 GB machine the RQ0 run used (`docs/rq0-run-record.md`). Each such channel is one thread's own, and each wake on it pairs with one `WAIT` in order, so the two parts carry one instant. The traces are byte-identical between the two forms for VS Code's repeat 1, driven (1,710,681 lines) and idle (301,970 lines); the three alone-on-the-lane summaries are unchanged but for the file's size (`alone/`).
+
+Known effect: `c6-dual` on the same streams is 266 MB, 4.71 GB peak memory to compile (89 s) and 4.78 GB to simulate (24.5 s), its trace 3.82 GB as before. The whole corrected set's sizes are measured before the bless.

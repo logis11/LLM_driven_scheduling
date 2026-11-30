@@ -9,12 +9,12 @@
   "processes": 15,
   "wake_events": 483870,
   "wakes_sent": 3153,
-  "bytes": 74529455,
+  "bytes": 31122185,
   "keystrokes_marked": 1567
  },
  "sim": {
   "exit": 0,
-  "wall_s": 1.72,
+  "wall_s": 1.2,
   "trace_lines": 1208664,
   "guards": [],
   "guard_count": 0

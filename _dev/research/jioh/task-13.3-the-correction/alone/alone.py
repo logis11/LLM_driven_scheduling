@@ -105,7 +105,7 @@ def main():
 
     # ---- replay: the run file's against the trace's
     cpu_file = {b.id: b.demand_us for b in builds}
-    runs_file = {b.id: sum(1 for i in b.program if i["op"] == "WAIT") - 1 for b in builds}
+    runs_file = {b.id: sum(1 for i in b.program if i["op"] in ("WAIT", "WAIT_UNTIL")) - 1 for b in builds}   # D14
     cpu_tr, ready_wake, open_at = collections.Counter(), collections.Counter(), {}
     last_end = 0
     for e in evs:
@@ -160,7 +160,8 @@ def main():
         lag[th_.id] = [s - r for r, s in got]
         lag_t[th_.id] = got
     pooled_lag = [v for vs in lag.values() for v in vs]
-    outside = {th_.id: sum(1 for i in th_.program if i["op"] == "WAIT" and "@" not in i["channel"]) - 1 for th_ in ths}
+    outside = {th_.id: sum(1 for i in th_.program if i["op"] == "WAIT_UNTIL"
+                           or (i["op"] == "WAIT" and "@" not in i["channel"])) - 1 for th_ in ths}
     app = run.apps.get("app", {})
     path_ids = [app.get("deliver")] + [t for t in key_of if key_of[t][2] == "Compositor" and key_of[t][0] == "renderer"] \
         + [app.get("serve")]
@@ -181,7 +182,7 @@ def main():
     }
     summary = {
         "entry": a.entry, "repeat": a.repeat, "phase": a.phase, "record_from_us": q, "span_us": take,
-        "file": {"tasks": len(builds), "processes": len(processes), "wake_events": len(wakes), "wakes_sent": sends,
+        "file": {"tasks": len(builds), "processes": len(processes), "wake_events": len(wakes) + sum(1 for b in builds for i in b.program if i["op"] == "WAIT_UNTIL"), "wakes_sent": sends,
                  "bytes": wl.stat().st_size, "keystrokes_marked": report["keystrokes_marked"]},
         "sim": {"exit": p.returncode, "wall_s": round(wall, 2), "trace_lines": len(evs), "guards": res.guards[:10],
                 "guard_count": len(res.guards)},

@@ -14,6 +14,10 @@ harness/runner.yaml
 
 # research source copies and raw measurement data — local only; origins in each research folder's README.md
 _dev/research/*/*/sources/
+# 13.3's alone-on-the-lane check: the run inputs and traces alone.py writes beside its summaries
+_dev/research/jioh/task-13.3-the-correction/alone/*.workload.json
+_dev/research/jioh/task-13.3-the-correction/alone/*.schedule.json
+_dev/research/jioh/task-13.3-the-correction/alone/*.trace.jsonl
 _dev/research/jioh/2026-09-13-verification/meas/release/
 _dev/research/jioh/2026-09-13-verification/meas/cli1/
 _dev/research/jioh/2026-09-13-verification/meas/cli3/

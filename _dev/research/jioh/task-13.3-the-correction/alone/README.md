@@ -79,3 +79,19 @@ GIMP's, Writer's and Kdenlive's summaries are on the streams folded again where 
 The call's launch is the call opened in the running browser (D24): its CPU, 122,917,229 µs, is the one the desktop campaign measured for the repeat. Its threads continue into the play by their key, 68 of them and 17.6 % of its CPU: the launch's Chrome build names the call renderer's media pool `ThreadPoolPrese`, the play's `ThreadPoolForeg` (D26).
 
 The check found three faults, fixed before these runs. The call's launch was read by the launch's own rule, which found Chrome's root thread alone, the browser's processes forked before the recording (D24). The call's browser process was `main` in the play and `main:page.html` in the launch, the play's snapshots cutting its command line at 120 characters (D24). The players the timelines name otherwise — the familiarity tiers' descriptive and opaque names, c6-alias's indexers' — read `mpv`, the replayed processes taking their recorded names (D25).
+
+## The desktop clients (plan step 5)
+
+The summaries `chat-client-*`, `game-client-*` and `compositor-shell-*` beside this file: each client plays its one recorded phase over its lifetime — Element's idle phase, Steam's shown phase, GNOME Shell's steady phase (changelog D27) — every wake at its recorded time, none on an input chain (decision 9, D10). Every one replays its record's CPU to the microsecond, with no guards and every thread's runs complete; the last run ends within 31 µs of the record's.
+
+| | threads, processes | CPU | wait p99, record / simulator | wakes |
+|---|---|---|---|---|
+| Element, repeat 1 idle | 79, 7 | 604,456 µs | 580 / 3,605 µs | 7,286 |
+| Element, launch repeat 1 | 96, 7 | 3,130,369 µs | 2,863 / 9,856 µs | 9,744 |
+| Steam, repeat 1 shown | 50, 14 | 10,532,736 µs | 120 / 112 µs | 179,531 |
+| Steam, launch repeat 1 | 415, 267 | 22,945,028 µs | 267 / 466 µs | 309,258 |
+| GNOME Shell, repeat 1 steady | 7, 1 | 444,230 µs | 104 / 9,298 µs | 1,075 |
+
+The record's wait is each run's `t_in` less its `ready`; the simulator's is the trace's `ready_wait` row. GNOME Shell's main thread runs up to tens of milliseconds from one wake and wakes its `JS Helper` threads inside the run (13.2's audit): the record's kernel runs a woken helper at once, the boot default's policy holds it behind the main thread's run, and its tail is the policy's. Steam's launch holds the installer's and the runtime's own processes, 267 in repeat 1, and runs alone on the lane in 0.77 s.
+
+Steam's focus names the `steam` client process (D28). Element's names its browser process, GNOME Shell's its one process (decision 23).

@@ -1,0 +1,526 @@
+{
+ "entry": "chat-client",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 80,
+  "in_every_repeat": 76
+ },
+ "launch": {
+  "r01": {
+   "continue": 60,
+   "cpu_continuing": 0.9711,
+   "events": {},
+   "threads": 96,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 60,
+   "cpu_continuing": 0.9707,
+   "events": {},
+   "threads": 98,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 60,
+   "cpu_continuing": 0.9715,
+   "events": {},
+   "threads": 93,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 60,
+   "cpu_continuing": 0.968,
+   "events": {
+    "x unserved": 1
+   },
+   "threads": 97,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 60,
+   "cpu_continuing": 0.9716,
+   "events": {},
+   "threads": 96,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 250,
+  "total": 279,
+  "wakes": 91429,
+  "wakes_in_edges": 91377
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.382,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r1",
+   "threads": {
+    "idle": 79
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r02": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.609,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r2",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r03": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 10.176,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r3",
+   "threads": {
+    "idle": 79
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r04": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 11.846,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r4",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r05": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.551,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r5",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r06": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 10.326,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r6",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r07": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.65,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r7",
+   "threads": {
+    "idle": 76
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r08": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.462,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r8",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r09": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 7.732,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r9",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r10": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 8.578,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r10",
+   "threads": {
+    "idle": 77
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r11": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 6.083,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r11",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r12": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.692,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r12",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r13": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 12.592,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r13",
+   "threads": {
+    "idle": 76
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r14": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.789,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r14",
+   "threads": {
+    "idle": 77
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r15": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 9.662,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r15",
+   "threads": {
+    "idle": 79
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r16": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 8.43,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r16",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r17": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 8.912,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r17",
+   "threads": {
+    "idle": 79
+   },
+   "unlisted": {
+    "idle": []
+   }
+  },
+  "r18": {
+   "events": {
+    "idle": {}
+   },
+   "odd": {
+    "idle": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "idle": {
+     "max": 8.199,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-desktop-element-r17-run35597073549",
+   "threads": {
+    "idle": 78
+   },
+   "unlisted": {
+    "idle": []
+   }
+  }
+ }
+}

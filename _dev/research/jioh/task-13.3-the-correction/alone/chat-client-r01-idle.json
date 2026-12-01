@@ -1,0 +1,358 @@
+{
+ "entry": "chat-client",
+ "repeat": 1,
+ "phase": "idle",
+ "record_from_us": 0,
+ "span_us": 600002066,
+ "file": {
+  "tasks": 79,
+  "processes": 7,
+  "wake_events": 7286,
+  "wakes_sent": 0,
+  "bytes": 475823,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 0,
+  "cycles_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.03,
+  "trace_lines": 17381,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 604456,
+  "cpu_us_trace": 604456,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 16,
+   "p90": 85,
+   "p99": 580,
+   "n": 7286,
+   "max": 2720
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 266,
+   "p99": 3605,
+   "n": 7286,
+   "max": 5238
+  },
+  "busiest_threads": {
+   "app.t100 renderer/0/element-desktop": {
+    "cpu_us": 269738,
+    "runs": 1070,
+    "record_wait_us": {
+     "p50": 26,
+     "p90": 37,
+     "p99": 306,
+     "n": 1070,
+     "max": 881
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 25,
+     "p99": 292,
+     "n": 1070,
+     "max": 647
+    }
+   },
+   "app.t035 main/0/element-desktop": {
+    "cpu_us": 86838,
+    "runs": 616,
+    "record_wait_us": {
+     "p50": 13,
+     "p90": 65,
+     "p99": 353,
+     "n": 616,
+     "max": 627
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 423,
+     "p99": 3906,
+     "n": 616,
+     "max": 4977
+    }
+   },
+   "app.t017 main/0/ThreadPoolForeg": {
+    "cpu_us": 47338,
+    "runs": 1041,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 37,
+     "p99": 346,
+     "n": 1041,
+     "max": 858
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 104,
+     "p99": 3433,
+     "n": 1041,
+     "max": 4697
+    }
+   },
+   "app.t108 utility:network.mojom.NetworkService/0/Chrome_ChildIOT": {
+    "cpu_us": 45998,
+    "runs": 252,
+    "record_wait_us": {
+     "p50": 27,
+     "p90": 317,
+     "p99": 1053,
+     "n": 252,
+     "max": 1070
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 204,
+     "p99": 517,
+     "n": 252,
+     "max": 4276
+    }
+   },
+   "app.t010 main/0/Chrome_IOThread": {
+    "cpu_us": 26705,
+    "runs": 1113,
+    "record_wait_us": {
+     "p50": 7,
+     "p90": 102,
+     "p99": 1016,
+     "n": 1113,
+     "max": 2720
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 396,
+     "p99": 3805,
+     "n": 1113,
+     "max": 4708
+    }
+   },
+   "app.t093 renderer/0/ThreadPoolForeg": {
+    "cpu_us": 22567,
+    "runs": 446,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 166,
+     "p99": 855,
+     "n": 446,
+     "max": 2145
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 429,
+     "p99": 4388,
+     "n": 446,
+     "max": 4847
+    }
+   },
+   "app.t008 gpu-process/0/element-desktop": {
+    "cpu_us": 15418,
+    "runs": 161,
+    "record_wait_us": {
+     "p50": 26,
+     "p90": 47,
+     "p99": 87,
+     "n": 161,
+     "max": 114
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 161,
+     "max": 75
+    }
+   },
+   "app.t114 utility:network.mojom.NetworkService/0/element-desktop": {
+    "cpu_us": 13976,
+    "runs": 160,
+    "record_wait_us": {
+     "p50": 24,
+     "p90": 27,
+     "p99": 35,
+     "n": 160,
+     "max": 36
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 160,
+     "max": 0
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
+  "last_run_end_us": {
+   "record": 599696712,
+   "sim": 599696688
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 449,
+   "p99": 3930,
+   "n": 7286,
+   "max": 4875
+  },
+  "share_over_1ms": 0.0609,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {
+   "app.t088 renderer/0/Compositor": [
+    {
+     "p50": 0,
+     "n": 1,
+     "max": 0
+    },
+    {
+     "p50": 0,
+     "n": 1,
+     "max": 0
+    },
+    {
+     "p50": 0,
+     "n": 1,
+     "max": 0
+    }
+   ]
+  },
+  "threads_by_median_lag": [
+   [
+    "app.t060 main/0/element-desktop",
+    {
+     "p50": 887,
+     "p90": 887,
+     "p99": 887,
+     "n": 2,
+     "max": 887
+    }
+   ],
+   [
+    "app.t059 main/0/element-desktop",
+    {
+     "p50": 861,
+     "p90": 861,
+     "p99": 861,
+     "n": 2,
+     "max": 861
+    }
+   ],
+   [
+    "app.t044 main/0/element-desktop",
+    {
+     "p50": 857,
+     "p90": 857,
+     "p99": 857,
+     "n": 2,
+     "max": 857
+    }
+   ],
+   [
+    "app.t055 main/0/element-desktop",
+    {
+     "p50": 738,
+     "p90": 738,
+     "p99": 738,
+     "n": 2,
+     "max": 738
+    }
+   ],
+   [
+    "app.t051 main/0/element-desktop",
+    {
+     "p50": 716,
+     "p90": 716,
+     "p99": 716,
+     "n": 2,
+     "max": 716
+    }
+   ],
+   [
+    "app.t061 main/0/element-desktop",
+    {
+     "p50": 715,
+     "p90": 715,
+     "p99": 715,
+     "n": 2,
+     "max": 715
+    }
+   ],
+   [
+    "app.t065 main/0/element-desktop",
+    {
+     "p50": 661,
+     "p90": 661,
+     "p99": 661,
+     "n": 2,
+     "max": 661
+    }
+   ],
+   [
+    "app.t043 main/0/element-desktop",
+    {
+     "p50": 641,
+     "p90": 641,
+     "p99": 641,
+     "n": 2,
+     "max": 641
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

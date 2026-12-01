@@ -275,3 +275,15 @@ Ground: the familiarity tiers' descriptive and opaque names (c5-t4, c5-t5) and t
 The call's launch and its play are replayed as each recorded them, and the library states that they are two Chrome builds whose call renderer names its media thread pool otherwise, with the share of each launch's CPU that continues into the play.
 
 Ground: the play is recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`). The call's renderer, `renderer#0` in both, runs its media work on `ThreadPoolForeg` threads in the play and on 21 `ThreadPoolPrese` threads in each launch, 79 % to 83 % of the launch's CPU. By the D1 key (D13), 68 threads continue, 16 % to 20 % of each launch's CPU; Chrome's own launch, under the same two builds, continues about 80 % of its CPU, its page load not running on that pool. No record names the two pools one pool.
+
+## D27 — A desktop client plays its one recorded phase over its lifetime, read from the record as its campaign read it (2026-12-01, read while building)
+
+An entry whose record carries one phase plays it over its whole lifetime, as a periodic entry plays `play` (D22): the chat client its idle phase, the game client its shown phase, GNOME Shell its steady phase — the phase each campaign carries (9.8's `CARRIED`, 9.9's `steady`). Each reads its processes as its campaign does: the chat client by the Chromium rule (D12), the game client and GNOME Shell by comm; GNOME Shell's from the session census, the instances its cgroup names (9.9's `analyze.py`), the session recording holding no snapshot. A repeat pooled from two runs (9.8 D24, the chat client's 17) is two landings.
+
+Ground: the pooled tables of each entry were drawn over the instance's whole lifetime from that one phase. Steam's tree holds seven programs a Chromium command line reads as `main` — `steam`, two `srt-logger`, `srt-bwrap`, `pv-adverb`, `steam-runtime-launcher-service` and the helper's browser process — and its helper's forked processes keep the zygote's command line, so the Chromium rule names none of them apart; by comm each program is its own kind, the eight `steamwebhelper` processes ranked by their CPU (D1). The kinds hold over every repeat (D12's check).
+
+## D28 — Steam's focus holder is the `steam` client process (2026-12-01, 인지오)
+
+The focus the timelines put on the game client names the `steam` client process, its main thread the entry's delivering thread (13.3 spec, decision 23; D9). The record holds no input to Steam and names no window's creator.
+
+Ground: in the shown phase two of the tree's processes hold an X connection, a thread the X server wakes — the `steam` client's `IPC:CSteamEngin`, about 4,660 times in repeat 1 (82 % of the X server's wakes into the tree), and the helper's `VizCompositorTh`, about 1,000 times, in the process the zygote launched with `--no-zygote-sandbox` forks; the X server never wakes the helper's browser process, which is started with `-steampid` naming the `steam` client. The timelines name the task `steam`, the client's comm, so its name stays (D25).

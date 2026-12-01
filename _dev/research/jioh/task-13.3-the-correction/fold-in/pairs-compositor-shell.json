@@ -1,0 +1,401 @@
+[
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 214,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 207,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 229,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.05,
+  "observed": 6,
+  "p": 2.178958808395844e-11,
+  "ratio": 119.059,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 264,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 252,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 205,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.047,
+  "observed": 7,
+  "p": 9.106609239963196e-14,
+  "ratio": 150.175,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 282,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 271,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 226,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.042,
+  "observed": 15,
+  "p": 1.8978622113939342e-33,
+  "ratio": 353.69,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 296,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 280,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 238,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.039,
+  "observed": 21,
+  "p": 5.763210839423304e-50,
+  "ratio": 534.172,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2586,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2543,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   1
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2509,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   2
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2466,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "JS Helper",
+   3
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 12,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gnome-shell",
+   0,
+   "gnome-s:disk$0",
+   0
+  ],
+  "waker": [
+   "gnome-shell",
+   0,
+   "gnome-shell",
+   0
+  ]
+ }
+]

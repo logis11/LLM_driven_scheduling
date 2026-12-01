@@ -1,0 +1,348 @@
+{
+ "entry": "chat-client",
+ "repeat": 1,
+ "phase": "launch",
+ "record_from_us": 0,
+ "span_us": 53733104,
+ "file": {
+  "tasks": 96,
+  "processes": 7,
+  "wake_events": 9744,
+  "wakes_sent": 0,
+  "bytes": 612398,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 0,
+  "cycles_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.03,
+  "trace_lines": 31573,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 3130369,
+  "cpu_us_trace": 3130369,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 7,
+   "p90": 122,
+   "p99": 2863,
+   "n": 9744,
+   "max": 11660
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 184,
+   "p99": 9856,
+   "n": 9744,
+   "max": 49839
+  },
+  "busiest_threads": {
+   "app.t035 main/0/element-desktop": {
+    "cpu_us": 1337310,
+    "runs": 816,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 77,
+     "p99": 2642,
+     "n": 816,
+     "max": 8954
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 178,
+     "p99": 8425,
+     "n": 816,
+     "max": 18333
+    }
+   },
+   "app.t100 renderer/0/element-desktop": {
+    "cpu_us": 672523,
+    "runs": 433,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 101,
+     "p99": 1435,
+     "n": 433,
+     "max": 5023
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 162,
+     "p99": 9731,
+     "n": 433,
+     "max": 11076
+    }
+   },
+   "app.t093 renderer/0/ThreadPoolForeg": {
+    "cpu_us": 158019,
+    "runs": 1566,
+    "record_wait_us": {
+     "p50": 4,
+     "p90": 10,
+     "p99": 2336,
+     "n": 1566,
+     "max": 5791
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 3820,
+     "n": 1566,
+     "max": 10132
+    }
+   },
+   "app.t036 main/0/element-desktop": {
+    "cpu_us": 135575,
+    "runs": 1,
+    "record_wait_us": {
+     "p50": 25,
+     "p90": 25,
+     "p99": 25,
+     "n": 1,
+     "max": 25
+    },
+    "sim_wait_us": {
+     "p50": 11,
+     "p90": 11,
+     "p99": 11,
+     "n": 1,
+     "max": 11
+    }
+   },
+   "app.t094 renderer/0/ThreadPoolForeg": {
+    "cpu_us": 112043,
+    "runs": 301,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 267,
+     "p99": 2883,
+     "n": 301,
+     "max": 6743
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 187,
+     "p99": 13478,
+     "n": 301,
+     "max": 17384
+    }
+   },
+   "app.t095 renderer/0/ThreadPoolForeg": {
+    "cpu_us": 103018,
+    "runs": 102,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 2354,
+     "p99": 3197,
+     "n": 102,
+     "max": 7635
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 2103,
+     "p99": 23987,
+     "n": 102,
+     "max": 25850
+    }
+   },
+   "app.t031 main/0/V8Worker": {
+    "cpu_us": 62199,
+    "runs": 445,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 45,
+     "p99": 2848,
+     "n": 445,
+     "max": 5778
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 10775,
+     "n": 445,
+     "max": 16143
+    }
+   },
+   "app.t032 main/0/V8Worker": {
+    "cpu_us": 62195,
+    "runs": 444,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 46,
+     "p99": 2971,
+     "n": 444,
+     "max": 5382
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 9354,
+     "n": 444,
+     "max": 20776
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
+  "last_run_end_us": {
+   "record": 52967646,
+   "sim": 52967641
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 1465,
+   "p99": 9812,
+   "n": 9744,
+   "max": 42466
+  },
+  "share_over_1ms": 0.1206,
+  "share_over_10ms": 0.0084,
+  "by_100s_window_on_the_keystroke_path": {
+   "app.t088 renderer/0/Compositor": [
+    {
+     "p50": 0,
+     "n": 363,
+     "max": 13973
+    }
+   ]
+  },
+  "threads_by_median_lag": [
+   [
+    "app.t038 main/0/element-desktop",
+    {
+     "p50": 1520,
+     "p90": 7136,
+     "p99": 9635,
+     "n": 116,
+     "max": 38035
+    }
+   ],
+   [
+    "app.t002 gpu-process/0/PerfettoTrace",
+    {
+     "p50": 1168,
+     "p90": 1749,
+     "p99": 1749,
+     "n": 5,
+     "max": 1749
+    }
+   ],
+   [
+    "app.t045 main/0/element-desktop",
+    {
+     "p50": 1066,
+     "p90": 1066,
+     "p99": 1066,
+     "n": 2,
+     "max": 1066
+    }
+   ],
+   [
+    "app.t046 main/0/element-desktop",
+    {
+     "p50": 986,
+     "p90": 986,
+     "p99": 986,
+     "n": 2,
+     "max": 986
+    }
+   ],
+   [
+    "app.t089 renderer/0/DedicatedWorker",
+    {
+     "p50": 762,
+     "p90": 1933,
+     "p99": 2256,
+     "n": 46,
+     "max": 2256
+    }
+   ],
+   [
+    "app.t039 main/0/element-desktop",
+    {
+     "p50": 529,
+     "p90": 982,
+     "p99": 982,
+     "n": 9,
+     "max": 982
+    }
+   ],
+   [
+    "app.t104 utility:audio.mojom.AudioService/0/ThreadPoolForeg",
+    {
+     "p50": 262,
+     "p90": 268,
+     "p99": 268,
+     "n": 4,
+     "max": 268
+    }
+   ],
+   [
+    "app.t102 utility:audio.mojom.AudioService/0/Chrome_ChildIOT",
+    {
+     "p50": 217,
+     "p90": 514,
+     "p99": 8433,
+     "n": 18,
+     "max": 8433
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

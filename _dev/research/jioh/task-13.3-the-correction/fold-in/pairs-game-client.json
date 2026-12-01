@@ -1,0 +1,8115 @@
+[
+ {
+  "edge": false,
+  "expected": 9.908,
+  "observed": 15,
+  "p": 0.07876219048896613,
+  "ratio": 1.514,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 28.854,
+  "observed": 3,
+  "p": 0.9999999998686298,
+  "ratio": 0.104,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.989,
+  "observed": 7,
+  "p": 0.2362532663695419,
+  "ratio": 1.403,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.093,
+  "observed": 6,
+  "p": 0.40035672913581305,
+  "ratio": 1.178,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 14.637,
+  "observed": 19,
+  "p": 0.15581719962205992,
+  "ratio": 1.298,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.281,
+  "observed": 5,
+  "p": 0.6073795127006475,
+  "ratio": 0.947,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.319,
+  "observed": 4,
+  "p": 0.7769381307738894,
+  "ratio": 0.752,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.055,
+  "observed": 8,
+  "p": 0.13919044185095056,
+  "ratio": 1.583,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.636,
+  "observed": 2,
+  "p": 0.7395261743456606,
+  "ratio": 0.759,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.05,
+  "observed": 4,
+  "p": 0.7419259832576861,
+  "ratio": 0.792,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 21.939,
+  "observed": 1,
+  "p": 0.999999999703419,
+  "ratio": 0.046,
+  "wakee": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.293,
+  "observed": 1,
+  "p": 0.7256675935779713,
+  "ratio": 0.773,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 28.673,
+  "observed": 537,
+  "p": 0.0,
+  "ratio": 18.728,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 82.021,
+  "observed": 43,
+  "p": 0.9999991734436171,
+  "ratio": 0.524,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.401,
+  "observed": 7,
+  "p": 0.45775356135280104,
+  "ratio": 1.094,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.392,
+  "observed": 7,
+  "p": 0.4563312097538957,
+  "ratio": 1.095,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.562,
+  "observed": 2,
+  "p": 0.10939420457882296,
+  "ratio": 3.562,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 85.236,
+  "observed": 69,
+  "p": 0.9684753904448473,
+  "ratio": 0.81,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.416,
+  "observed": 5,
+  "p": 0.45186746342675826,
+  "ratio": 1.132,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.55,
+  "observed": 1,
+  "p": 0.921894320510091,
+  "ratio": 0.392,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.308,
+  "observed": 5,
+  "p": 0.4310506081736341,
+  "ratio": 1.161,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.131,
+  "observed": 1,
+  "p": 0.12253301083820235,
+  "ratio": 7.65,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.751,
+  "observed": 1,
+  "p": 0.8264417636672785,
+  "ratio": 0.571,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.751,
+  "observed": 4,
+  "p": 0.10102856846402741,
+  "ratio": 2.284,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.747,
+  "observed": 1,
+  "p": 0.8257905861349852,
+  "ratio": 0.572,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.75,
+  "observed": 3,
+  "p": 0.25593559872881233,
+  "ratio": 1.715,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 8.886,
+  "observed": 44,
+  "p": 3.5864199003842837e-17,
+  "ratio": 4.951,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 25.879,
+  "observed": 5,
+  "p": 0.9999998735463562,
+  "ratio": 0.193,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 27.781,
+  "observed": 2,
+  "p": 0.9999999999752178,
+  "ratio": 0.072,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 25,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steam",
+   0,
+   "CFileWriterThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.223,
+  "observed": 12,
+  "p": 0.1287159397140514,
+  "ratio": 1.459,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.197,
+  "observed": 6,
+  "p": 0.8261748022494461,
+  "ratio": 0.732,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.218,
+  "observed": 7,
+  "p": 0.7124761811660112,
+  "ratio": 0.852,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.227,
+  "observed": 8,
+  "p": 0.5782774418569625,
+  "ratio": 0.972,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.208,
+  "observed": 10,
+  "p": 0.30945784170955154,
+  "ratio": 1.218,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.22,
+  "observed": 5,
+  "p": 0.9122901663750584,
+  "ratio": 0.608,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.125,
+  "observed": 4,
+  "p": 0.5905507100268398,
+  "ratio": 0.97,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 41.772,
+  "observed": 38674,
+  "p": 0.0,
+  "ratio": 925.837,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.249,
+  "observed": 14,
+  "p": 0.15434353168652742,
+  "ratio": 1.366,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 121.578,
+  "observed": 183,
+  "p": 1.2763136489587904e-07,
+  "ratio": 1.505,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.282,
+  "observed": 9,
+  "p": 0.6979767784543776,
+  "ratio": 0.875,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.287,
+  "observed": 11,
+  "p": 0.4527567022696131,
+  "ratio": 1.069,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.033,
+  "observed": 1,
+  "p": 0.643993829836887,
+  "ratio": 0.968,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 130.531,
+  "observed": 141,
+  "p": 0.19045306459146913,
+  "ratio": 1.08,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.898,
+  "observed": 3,
+  "p": 0.9680121339435992,
+  "ratio": 0.435,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.562,
+  "observed": 5,
+  "p": 0.2863994876175129,
+  "ratio": 1.404,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 7.076,
+  "observed": 11,
+  "p": 0.10400421369505802,
+  "ratio": 1.555,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.102,
+  "observed": 1,
+  "p": 0.09690778588839245,
+  "ratio": 9.811,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steam",
+   0,
+   "CFileWriterThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.106,
+  "observed": 8,
+  "p": 0.5617738935993579,
+  "ratio": 0.987,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.078,
+  "observed": 8,
+  "p": 0.5578191173264837,
+  "ratio": 0.99,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.1,
+  "observed": 6,
+  "p": 0.8177300428171912,
+  "ratio": 0.741,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.108,
+  "observed": 9,
+  "p": 0.4224995876827556,
+  "ratio": 1.11,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.088,
+  "observed": 9,
+  "p": 0.419746869615654,
+  "ratio": 1.113,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.103,
+  "observed": 8,
+  "p": 0.5613359691526876,
+  "ratio": 0.987,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.064,
+  "observed": 1,
+  "p": 0.9828219445809193,
+  "ratio": 0.246,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 41.162,
+  "observed": 38259,
+  "p": 0.0,
+  "ratio": 929.481,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.103,
+  "observed": 18,
+  "p": 0.01563398411927343,
+  "ratio": 1.782,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 119.8,
+  "observed": 176,
+  "p": 9.2099655448775e-07,
+  "ratio": 1.469,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.132,
+  "observed": 10,
+  "p": 0.5584322012189232,
+  "ratio": 0.987,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.136,
+  "observed": 9,
+  "p": 0.6822857891484659,
+  "ratio": 0.888,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.023,
+  "observed": 1,
+  "p": 0.6405353039519637,
+  "ratio": 0.977,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 128.616,
+  "observed": 144,
+  "p": 0.0963380611339641,
+  "ratio": 1.12,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.797,
+  "observed": 5,
+  "p": 0.8076624279623603,
+  "ratio": 0.736,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.517,
+  "observed": 2,
+  "p": 0.8659152391827097,
+  "ratio": 0.569,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.976,
+  "observed": 4,
+  "p": 0.9169839977501063,
+  "ratio": 0.573,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.816,
+  "observed": 1,
+  "p": 0.8372851596558173,
+  "ratio": 0.551,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.819,
+  "observed": 7,
+  "p": 0.0027218856245489796,
+  "ratio": 3.848,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.82,
+  "observed": 3,
+  "p": 0.2746464611737398,
+  "ratio": 1.649,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 26.905,
+  "observed": 6,
+  "p": 0.9999997044479066,
+  "ratio": 0.223,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.569,
+  "observed": 1,
+  "p": 0.791673039792873,
+  "ratio": 0.637,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.963,
+  "observed": 1,
+  "p": 0.8595914353936298,
+  "ratio": 0.509,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 9.994,
+  "observed": 71,
+  "p": 5.988812285918039e-36,
+  "ratio": 7.104,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 29.105,
+  "observed": 1,
+  "p": 0.9999999999997711,
+  "ratio": 0.034,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.03,
+  "observed": 1,
+  "p": 0.02983327652355556,
+  "ratio": 33.017,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.774,
+  "observed": 3,
+  "p": 0.2624489204237226,
+  "ratio": 1.691,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.775,
+  "observed": 4,
+  "p": 0.10476973446114143,
+  "ratio": 2.253,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 9.009,
+  "observed": 9,
+  "p": 0.5455680027114226,
+  "ratio": 0.999,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 26.235,
+  "observed": 1,
+  "p": 0.9999999999959628,
+  "ratio": 0.038,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.488,
+  "observed": 1,
+  "p": 0.7741349933733461,
+  "ratio": 0.672,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 28.037,
+  "observed": 2,
+  "p": 0.9999999999806555,
+  "ratio": 0.071,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.691,
+  "observed": 2,
+  "p": 0.9477897864538309,
+  "ratio": 0.426,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.676,
+  "observed": 1,
+  "p": 0.9906839746445063,
+  "ratio": 0.214,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.686,
+  "observed": 2,
+  "p": 0.9475401831084451,
+  "ratio": 0.427,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.69,
+  "observed": 3,
+  "p": 0.8467249898862134,
+  "ratio": 0.64,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.683,
+  "observed": 5,
+  "p": 0.5022561778712197,
+  "ratio": 1.068,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.688,
+  "observed": 3,
+  "p": 0.846526741575751,
+  "ratio": 0.64,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 23.795,
+  "observed": 3600,
+  "p": 0.0,
+  "ratio": 151.29,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.851,
+  "observed": 5,
+  "p": 0.6944461872273562,
+  "ratio": 0.855,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.234,
+  "observed": 1,
+  "p": 0.20882838504424336,
+  "ratio": 4.269,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 69.32,
+  "observed": 40,
+  "p": 0.9999472981544505,
+  "ratio": 0.577,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.859,
+  "observed": 2,
+  "p": 0.9804259813895815,
+  "ratio": 0.341,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.863,
+  "observed": 6,
+  "p": 0.5320550740100063,
+  "ratio": 1.023,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 74.404,
+  "observed": 41,
+  "p": 0.9999908606672675,
+  "ratio": 0.551,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.93,
+  "observed": 1,
+  "p": 0.9803649700310055,
+  "ratio": 0.254,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.04,
+  "observed": 1,
+  "p": 0.8699077644871611,
+  "ratio": 0.49,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.041,
+  "observed": 5,
+  "p": 0.37914999196068766,
+  "ratio": 1.237,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.033,
+  "observed": 2,
+  "p": 0.0005270427898127425,
+  "ratio": 60.932,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "HTMLController ",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.063,
+  "observed": 1,
+  "p": 0.06134159893854478,
+  "ratio": 15.797,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.007,
+  "observed": 1,
+  "p": 0.6346491557505886,
+  "ratio": 0.993,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.051,
+  "observed": 3,
+  "p": 0.08997737053765247,
+  "ratio": 2.854,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.148,
+  "observed": 1,
+  "p": 0.1372763702936163,
+  "ratio": 6.772,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.72,
+  "observed": 1,
+  "p": 0.8209434735483243,
+  "ratio": 0.581,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.739,
+  "observed": 1,
+  "p": 0.9998397969732449,
+  "ratio": 0.114,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.087,
+  "observed": 1,
+  "p": 0.08322137167967202,
+  "ratio": 11.509,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 25.449,
+  "observed": 20,
+  "p": 0.8840755997157439,
+  "ratio": 0.786,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 27.322,
+  "observed": 13,
+  "p": 0.9991586336029777,
+  "ratio": 0.476,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.443,
+  "observed": 1,
+  "p": 0.7637952447575134,
+  "ratio": 0.693,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.743,
+  "observed": 1,
+  "p": 0.5244744414856037,
+  "ratio": 1.345,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.486,
+  "observed": 1,
+  "p": 0.7736818894594661,
+  "ratio": 0.673,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "srt-logger",
+   0,
+   "srt-logger",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 261,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steam",
+   0,
+   "CFileWriterThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 71.607,
+  "observed": 54,
+  "p": 0.9868037685218591,
+  "ratio": 0.754,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 71.274,
+  "observed": 392,
+  "p": 2.88957284038133e-153,
+  "ratio": 5.5,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 71.526,
+  "observed": 84,
+  "p": 0.0810496919429613,
+  "ratio": 1.174,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 6.94,
+  "observed": 111750,
+  "p": 0.0,
+  "ratio": 16102.874,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.49,
+  "observed": 112583,
+  "p": 0.0,
+  "ratio": 75551.132,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 71.591,
+  "observed": 47,
+  "p": 0.9991814188662963,
+  "ratio": 0.657,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 71.424,
+  "observed": 368,
+  "p": 1.5651802738453607e-135,
+  "ratio": 5.152,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 71.53,
+  "observed": 97,
+  "p": 0.0023984425856964603,
+  "ratio": 1.356,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 35.885,
+  "observed": 12,
+  "p": 0.999998824572121,
+  "ratio": 0.334,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 68.068,
+  "observed": 3668,
+  "p": 0.0,
+  "ratio": 53.888,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.565,
+  "observed": 147,
+  "p": 4.993305605801644e-229,
+  "ratio": 93.904,
+  "wakee": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 89.151,
+  "observed": 426,
+  "p": 2.014417452824741e-145,
+  "ratio": 4.778,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.591,
+  "observed": 1,
+  "p": 0.9724421571248605,
+  "ratio": 0.278,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.592,
+  "observed": 4,
+  "p": 0.48314530285395707,
+  "ratio": 1.113,
+  "wakee": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1057.974,
+  "observed": 1667,
+  "p": 5.698994156926081e-67,
+  "ratio": 1.576,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 89.47,
+  "observed": 67,
+  "p": 0.994245835833252,
+  "ratio": 0.749,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 89.5,
+  "observed": 54,
+  "p": 0.9999790698730636,
+  "ratio": 0.603,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 9.016,
+  "observed": 37,
+  "p": 2.502053828987974e-12,
+  "ratio": 4.104,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.796,
+  "observed": 2,
+  "p": 0.5360360525069254,
+  "ratio": 1.113,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1135.893,
+  "observed": 725,
+  "p": 1.0,
+  "ratio": 0.638,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 60.026,
+  "observed": 35,
+  "p": 0.9998142614712368,
+  "ratio": 0.583,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 31.151,
+  "observed": 16,
+  "p": 0.9989484435513086,
+  "ratio": 0.514,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.604,
+  "observed": 1,
+  "p": 0.4532822522695155,
+  "ratio": 1.656,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "GpuWatchdog",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 61.69,
+  "observed": 43,
+  "p": 0.9948746174935079,
+  "ratio": 0.697,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.8,
+  "observed": 2,
+  "p": 0.5370724625500736,
+  "ratio": 1.111,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.167,
+  "observed": 4,
+  "p": 0.03101148290903836,
+  "ratio": 3.426,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.812,
+  "observed": 1,
+  "p": 0.8367335310855049,
+  "ratio": 0.552,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.081,
+  "observed": 425,
+  "p": 0.0,
+  "ratio": 5222.655,
+  "wakee": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 12.607,
+  "observed": 2,
+  "p": 0.9999544318569388,
+  "ratio": 0.159,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 36.708,
+  "observed": 4,
+  "p": 0.9999999999989772,
+  "ratio": 0.109,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.104,
+  "observed": 1,
+  "p": 0.9551110442565243,
+  "ratio": 0.322,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.423,
+  "observed": 1,
+  "p": 0.7589395815463807,
+  "ratio": 0.703,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.53,
+  "observed": 1,
+  "p": 0.7833983166389186,
+  "ratio": 0.654,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 66,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steam",
+   0,
+   "CFileWriterThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 107.023,
+  "observed": 11,
+  "p": 1.0,
+  "ratio": 0.103,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.679,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.112,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.882,
+  "observed": 24,
+  "p": 1.0,
+  "ratio": 0.225,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.984,
+  "observed": 2,
+  "p": 0.9987482802950479,
+  "ratio": 0.223,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.966,
+  "observed": 21,
+  "p": 1.0,
+  "ratio": 0.196,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.815,
+  "observed": 14,
+  "p": 1.0,
+  "ratio": 0.131,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.922,
+  "observed": 16,
+  "p": 1.0,
+  "ratio": 0.15,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 53.616,
+  "observed": 4,
+  "p": 1.0,
+  "ratio": 0.075,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 101.771,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.118,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.228,
+  "observed": 1,
+  "p": 0.7071628315212455,
+  "ratio": 0.814,
+  "wakee": [
+   "steam",
+   0,
+   "IOCP Thread 0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 542.865,
+  "observed": 713,
+  "p": 1.8196279553684587e-12,
+  "ratio": 1.313,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 133.45,
+  "observed": 17,
+  "p": 1.0,
+  "ratio": 0.127,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.366,
+  "observed": 1,
+  "p": 0.9953260036336357,
+  "ratio": 0.186,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 133.697,
+  "observed": 24,
+  "p": 1.0,
+  "ratio": 0.18,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 133.738,
+  "observed": 20,
+  "p": 1.0,
+  "ratio": 0.15,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.639,
+  "observed": 2,
+  "p": 0.7400619133579958,
+  "ratio": 0.758,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1697.306,
+  "observed": 216,
+  "p": 1.0,
+  "ratio": 0.127,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 108,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 89.657,
+  "observed": 18,
+  "p": 1.0,
+  "ratio": 0.201,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 46.389,
+  "observed": 3,
+  "p": 1.0,
+  "ratio": 0.065,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 92.131,
+  "observed": 17,
+  "p": 1.0,
+  "ratio": 0.185,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.724,
+  "observed": 3,
+  "p": 0.2491320970790148,
+  "ratio": 1.74,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.39,
+  "observed": 1,
+  "p": 0.9084019274280258,
+  "ratio": 0.418,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 35.391,
+  "observed": 3,
+  "p": 0.9999999999997173,
+  "ratio": 0.085,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.994,
+  "observed": 7,
+  "p": 0.033202261953182786,
+  "ratio": 2.338,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.87,
+  "observed": 1,
+  "p": 0.9432946339717148,
+  "ratio": 0.348,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 33.994,
+  "observed": 4,
+  "p": 0.9999999999876505,
+  "ratio": 0.118,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.876,
+  "observed": 2,
+  "p": 0.7814829743703866,
+  "ratio": 0.696,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 36.492,
+  "observed": 2,
+  "p": 0.9999999999999947,
+  "ratio": 0.055,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steam",
+   0,
+   "steam",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.177,
+  "observed": 1,
+  "p": 0.16241421254121033,
+  "ratio": 5.642,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "CFileWriterThre",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.991,
+  "observed": 32,
+  "p": 2.041160692100591e-27,
+  "ratio": 16.075,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.625,
+  "observed": 2,
+  "p": 0.13006294595424928,
+  "ratio": 3.202,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "CacheThread_Blo",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.393,
+  "observed": 1,
+  "p": 0.7517634381764927,
+  "ratio": 0.718,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.325,
+  "observed": 2,
+  "p": 0.04269302147186076,
+  "ratio": 6.15,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.046,
+  "observed": 6,
+  "p": 0.2220533245588545,
+  "ratio": 1.483,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 30,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 32,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.371,
+  "observed": 486,
+  "p": 0.0,
+  "ratio": 111.175,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 190,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.253,
+  "observed": 39,
+  "p": 1.8976742792220095e-70,
+  "ratio": 154.396,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.302,
+  "observed": 1,
+  "p": 0.2605170046611569,
+  "ratio": 3.313,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.475,
+  "observed": 1,
+  "p": 0.37829682189618963,
+  "ratio": 2.104,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.747,
+  "observed": 4,
+  "p": 0.8247239402371686,
+  "ratio": 0.696,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 451,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 6.333,
+  "observed": 32,
+  "p": 3.7354678577026464e-13,
+  "ratio": 5.053,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 26,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.047,
+  "observed": 2,
+  "p": 0.0010540348475365144,
+  "ratio": 42.889,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.314,
+  "observed": 7,
+  "p": 0.009654725876060952,
+  "ratio": 3.025,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.014,
+  "observed": 2,
+  "p": 9.544271619024017e-05,
+  "ratio": 144.091,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 103,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 43,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.055,
+  "observed": 9,
+  "p": 1.2540858103488819e-17,
+  "ratio": 162.951,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.547,
+  "observed": 76,
+  "p": 3.089045040108871e-82,
+  "ratio": 29.84,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.021,
+  "observed": 4,
+  "p": 7.48762926005676e-09,
+  "ratio": 193.475,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.187,
+  "observed": 3,
+  "p": 0.0009444090125192474,
+  "ratio": 16.063,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.001,
+  "observed": 1,
+  "p": 0.001474108966729085,
+  "ratio": 677.876,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 8,
+  "p": 2.781330542524965e-30,
+  "ratio": 10515.541,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.827,
+  "observed": 3,
+  "p": 0.05136850282764434,
+  "ratio": 3.628,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 600,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 29,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 70,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolSingl",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolServi",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.004,
+  "observed": 1,
+  "p": 0.003714798234990465,
+  "ratio": 268.693,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolSingl",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.835,
+  "observed": 14,
+  "p": 1.0,
+  "ratio": 0.114,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.44,
+  "observed": 10,
+  "p": 1.0,
+  "ratio": 0.082,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.679,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.098,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.484,
+  "observed": 1,
+  "p": 0.9999720134375814,
+  "ratio": 0.095,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.394,
+  "observed": 1,
+  "p": 0.9087001757406985,
+  "ratio": 0.418,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.786,
+  "observed": 10,
+  "p": 1.0,
+  "ratio": 0.081,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.582,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.098,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 122.72,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.098,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 61.533,
+  "observed": 9,
+  "p": 1.0,
+  "ratio": 0.146,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 116.816,
+  "observed": 9,
+  "p": 1.0,
+  "ratio": 0.077,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 30,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steam",
+   0,
+   "HTMLController ",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.839,
+  "observed": 1,
+  "p": 0.9999999999999596,
+  "ratio": 0.032,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 623.106,
+  "observed": 54,
+  "p": 1.0,
+  "ratio": 0.087,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 153.172,
+  "observed": 14,
+  "p": 1.0,
+  "ratio": 0.091,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1814.575,
+  "observed": 359,
+  "p": 1.0,
+  "ratio": 0.198,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 153.464,
+  "observed": 14,
+  "p": 1.0,
+  "ratio": 0.091,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 153.506,
+  "observed": 13,
+  "p": 1.0,
+  "ratio": 0.085,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 252,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CFileWriterThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 15.439,
+  "observed": 1,
+  "p": 0.9999998028555532,
+  "ratio": 0.065,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.536,
+  "observed": 112,
+  "p": 8.039589139318277e-163,
+  "ratio": 72.938,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.616,
+  "observed": 27,
+  "p": 1.0650858448490511e-34,
+  "ratio": 43.818,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 79,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 186,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 121,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 102.921,
+  "observed": 6,
+  "p": 1.0,
+  "ratio": 0.058,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 53.331,
+  "observed": 3,
+  "p": 1.0,
+  "ratio": 0.056,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 105.802,
+  "observed": 11,
+  "p": 1.0,
+  "ratio": 0.104,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.524,
+  "observed": 209,
+  "p": 0.0,
+  "ratio": 137.177,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.202,
+  "observed": 2,
+  "p": 0.6458742879807968,
+  "ratio": 0.908,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.205,
+  "observed": 123,
+  "p": 1.633619761146539e-290,
+  "ratio": 599.548,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.223,
+  "observed": 5,
+  "p": 0.597672721895202,
+  "ratio": 0.957,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.197,
+  "observed": 2,
+  "p": 0.965703909565845,
+  "ratio": 0.385,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.216,
+  "observed": 3,
+  "p": 0.8923949628508264,
+  "ratio": 0.575,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.222,
+  "observed": 1,
+  "p": 0.9946037644123015,
+  "ratio": 0.191,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.207,
+  "observed": 3,
+  "p": 0.891701065011441,
+  "ratio": 0.576,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 5.22,
+  "observed": 4,
+  "p": 0.7644727744431035,
+  "ratio": 0.766,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.968,
+  "observed": 2,
+  "p": 0.9584881928999566,
+  "ratio": 0.403,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 26.503,
+  "observed": 14,
+  "p": 0.9970688620810279,
+  "ratio": 0.528,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.5,
+  "observed": 5,
+  "p": 0.776374055176394,
+  "ratio": 0.769,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.261,
+  "observed": 1,
+  "p": 0.22981940520544525,
+  "ratio": 3.83,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.26,
+  "observed": 1,
+  "p": 0.2292662895327203,
+  "ratio": 3.84,
+  "wakee": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 77.173,
+  "observed": 82,
+  "p": 0.3061013647365855,
+  "ratio": 1.063,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.528,
+  "observed": 7,
+  "p": 0.47784690700379073,
+  "ratio": 1.072,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.529,
+  "observed": 7,
+  "p": 0.47809003055637544,
+  "ratio": 1.072,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.065,
+  "observed": 111,
+  "p": 1.198521453947e-312,
+  "ratio": 1703.463,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 82.85,
+  "observed": 69,
+  "p": 0.945945930751983,
+  "ratio": 0.833,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.445,
+  "observed": 47265,
+  "p": 0.0,
+  "ratio": 10633.889,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 56,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.579,
+  "observed": 162,
+  "p": 2.8268039968867137e-224,
+  "ratio": 62.816,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 96,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.859,
+  "observed": 1,
+  "p": 0.9922381098878863,
+  "ratio": 0.206,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.055,
+  "observed": 1,
+  "p": 0.05362113063135881,
+  "ratio": 18.145,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.392,
+  "observed": 24,
+  "p": 0.898105091661668,
+  "ratio": 0.79,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.29,
+  "observed": 38,
+  "p": 0.09820722506977303,
+  "ratio": 1.255,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.35,
+  "observed": 26,
+  "p": 0.8089912063761799,
+  "ratio": 0.857,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.605,
+  "observed": 4,
+  "p": 0.2651014233871114,
+  "ratio": 1.535,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.566,
+  "observed": 1,
+  "p": 0.4322137580921229,
+  "ratio": 1.767,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.378,
+  "observed": 24,
+  "p": 0.8976875259182268,
+  "ratio": 0.79,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.33,
+  "observed": 31,
+  "p": 0.4755947794727899,
+  "ratio": 1.022,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.363,
+  "observed": 22,
+  "p": 0.9521458550213664,
+  "ratio": 0.725,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 15.228,
+  "observed": 8,
+  "p": 0.9842263260605232,
+  "ratio": 0.525,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 28.907,
+  "observed": 23,
+  "p": 0.8864680452819871,
+  "ratio": 0.796,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 7.63,
+  "observed": 5,
+  "p": 0.8771267845382346,
+  "ratio": 0.655,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 154.18,
+  "observed": 156,
+  "p": 0.45241137532788706,
+  "ratio": 1.012,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 37.885,
+  "observed": 21,
+  "p": 0.9989189310866418,
+  "ratio": 0.554,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.523,
+  "observed": 2,
+  "p": 0.45000807332424797,
+  "ratio": 1.313,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.52,
+  "observed": 4,
+  "p": 0.06818477174713691,
+  "ratio": 2.631,
+  "wakee": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 448.987,
+  "observed": 349,
+  "p": 0.9999995886589557,
+  "ratio": 0.777,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 37.972,
+  "observed": 30,
+  "p": 0.9197205192155973,
+  "ratio": 0.79,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 37.987,
+  "observed": 32,
+  "p": 0.8547202582075393,
+  "ratio": 0.842,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.819,
+  "observed": 5,
+  "p": 0.3359017035129561,
+  "ratio": 1.309,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.379,
+  "observed": 57,
+  "p": 1.59404795504524e-101,
+  "ratio": 150.46,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.757,
+  "observed": 1,
+  "p": 0.5307912885360472,
+  "ratio": 1.322,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 482.032,
+  "observed": 449,
+  "p": 0.9379596681187016,
+  "ratio": 0.931,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 41692,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 14.221,
+  "observed": 37260,
+  "p": 0.0,
+  "ratio": 2620.061,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 49603,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 27.826,
+  "observed": 458,
+  "p": 0.0,
+  "ratio": 16.46,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.763,
+  "observed": 1,
+  "p": 0.5338507896861154,
+  "ratio": 1.31,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.028,
+  "observed": 46,
+  "p": 9.8045303413908e-130,
+  "ratio": 1628.551,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.905,
+  "observed": 2,
+  "p": 0.7861324061898958,
+  "ratio": 0.689,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.869,
+  "observed": 1,
+  "p": 0.943247086453293,
+  "ratio": 0.349,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.9,
+  "observed": 3,
+  "p": 0.5540422452701953,
+  "ratio": 1.034,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.907,
+  "observed": 1,
+  "p": 0.9453702657157068,
+  "ratio": 0.344,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.884,
+  "observed": 1,
+  "p": 0.9440682472064182,
+  "ratio": 0.347,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.908,
+  "observed": 4,
+  "p": 0.3321903402415084,
+  "ratio": 1.375,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.454,
+  "observed": 2,
+  "p": 0.4268021593042128,
+  "ratio": 1.375,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.763,
+  "observed": 3,
+  "p": 0.5216065412356529,
+  "ratio": 1.086,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 14.744,
+  "observed": 8,
+  "p": 0.979155702596857,
+  "ratio": 0.543,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.596,
+  "observed": 4,
+  "p": 0.4839993780041349,
+  "ratio": 1.112,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 42.915,
+  "observed": 61,
+  "p": 0.005376234385566173,
+  "ratio": 1.421,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.632,
+  "observed": 4,
+  "p": 0.4916050181785957,
+  "ratio": 1.101,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.631,
+  "observed": 2,
+  "p": 0.8772933735421417,
+  "ratio": 0.551,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 46.074,
+  "observed": 48,
+  "p": 0.407694414607283,
+  "ratio": 1.042,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 57,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.509,
+  "observed": 17966,
+  "p": 0.0,
+  "ratio": 7161.075,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.001,
+  "observed": 1,
+  "p": 0.0006276319943786146,
+  "ratio": 1592.79,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolServi",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.828,
+  "observed": 70,
+  "p": 3.0031322817236645e-83,
+  "ratio": 38.293,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.781,
+  "observed": 100,
+  "p": 1.8131904416375226e-115,
+  "ratio": 35.955,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.048,
+  "observed": 1,
+  "p": 0.04711293674033486,
+  "ratio": 20.722,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.002,
+  "observed": 2,
+  "p": 0.26506286624037007,
+  "ratio": 1.996,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.1,
+  "observed": 1,
+  "p": 0.6671926765960019,
+  "ratio": 0.909,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.069,
+  "observed": 14,
+  "p": 5.760454473044909e-28,
+  "ratio": 203.404,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.093,
+  "observed": 2,
+  "p": 0.004034593460143159,
+  "ratio": 21.59,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.006,
+  "observed": 1,
+  "p": 0.005993320264213054,
+  "ratio": 166.352,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.911,
+  "observed": 16,
+  "p": 0.8388218456401968,
+  "ratio": 0.804,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.405,
+  "observed": 9,
+  "p": 0.996977656004772,
+  "ratio": 0.464,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.85,
+  "observed": 10,
+  "p": 0.9945506779196428,
+  "ratio": 0.504,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.829,
+  "observed": 1,
+  "p": 0.8393881302062713,
+  "ratio": 0.547,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.952,
+  "observed": 14,
+  "p": 0.9325580431641177,
+  "ratio": 0.702,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.562,
+  "observed": 16,
+  "p": 0.819607328173144,
+  "ratio": 0.818,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.911,
+  "observed": 15,
+  "p": 0.8916299154416459,
+  "ratio": 0.753,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.035,
+  "observed": 2,
+  "p": 0.9995161905640816,
+  "ratio": 0.199,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 18.926,
+  "observed": 17,
+  "p": 0.7022099515220134,
+  "ratio": 0.898,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.991,
+  "observed": 1,
+  "p": 0.9931988276480838,
+  "ratio": 0.2,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 101.096,
+  "observed": 84,
+  "p": 0.963090147291899,
+  "ratio": 0.831,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.285,
+  "observed": 18,
+  "p": 0.9213247912774802,
+  "ratio": 0.741,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.98,
+  "observed": 2,
+  "p": 0.2567862609773932,
+  "ratio": 2.041,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 294.044,
+  "observed": 195,
+  "p": 0.9999999996786436,
+  "ratio": 0.663,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.914,
+  "observed": 15,
+  "p": 0.9870766429725458,
+  "ratio": 0.602,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.841,
+  "observed": 17,
+  "p": 0.9597268036086233,
+  "ratio": 0.684,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.443,
+  "observed": 5,
+  "p": 0.10135263821838912,
+  "ratio": 2.047,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.222,
+  "observed": 160,
+  "p": 0.0,
+  "ratio": 719.703,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 315.466,
+  "observed": 269,
+  "p": 0.9965817375587244,
+  "ratio": 0.853,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 124,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 17.361,
+  "observed": 44566,
+  "p": 0.0,
+  "ratio": 2567.066,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Compositor",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 34,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 259,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 68,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 40,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolForeg",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 4,
+  "p": 5.68451487633796e-11,
+  "ratio": 657.363,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "ThreadPoolServi",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "WebCrypto",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.459,
+  "observed": 2,
+  "p": 0.9999999275371751,
+  "ratio": 0.103,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.184,
+  "observed": 1,
+  "p": 0.16830475275260365,
+  "ratio": 5.426,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   1,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.71,
+  "observed": 7,
+  "p": 0.5061719343297384,
+  "ratio": 1.043,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.686,
+  "observed": 11,
+  "p": 0.07771389366224786,
+  "ratio": 1.645,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.7,
+  "observed": 8,
+  "p": 0.35671618589376003,
+  "ratio": 1.194,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.707,
+  "observed": 9,
+  "p": 0.23354671220390127,
+  "ratio": 1.342,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.695,
+  "observed": 6,
+  "p": 0.6587064786827789,
+  "ratio": 0.896,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.704,
+  "observed": 8,
+  "p": 0.35724922997125746,
+  "ratio": 1.193,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.362,
+  "observed": 1,
+  "p": 0.9653304460103446,
+  "ratio": 0.297,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.384,
+  "observed": 8,
+  "p": 0.3103081504013126,
+  "ratio": 1.253,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.685,
+  "observed": 3,
+  "p": 0.2386920378736421,
+  "ratio": 1.781,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 34.04,
+  "observed": 45,
+  "p": 0.04106955893812721,
+  "ratio": 1.322,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.363,
+  "observed": 7,
+  "p": 0.728916167023915,
+  "ratio": 0.837,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 99.123,
+  "observed": 120,
+  "p": 0.022850001488634593,
+  "ratio": 1.211,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.383,
+  "observed": 6,
+  "p": 0.8414232354465186,
+  "ratio": 0.716,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.387,
+  "observed": 12,
+  "p": 0.14182479839368967,
+  "ratio": 1.431,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.844,
+  "observed": 1,
+  "p": 0.5698995486880963,
+  "ratio": 1.185,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.083,
+  "observed": 3,
+  "p": 8.84072270842575e-05,
+  "ratio": 36.304,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 106.415,
+  "observed": 123,
+  "p": 0.062018157189317066,
+  "ratio": 1.156,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 61,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 6.192,
+  "observed": 38658,
+  "p": 0.0,
+  "ratio": 6243.339,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 35,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 25.026,
+  "observed": 15,
+  "p": 0.9877539601514088,
+  "ratio": 0.599,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPCacheFileT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.936,
+  "observed": 22,
+  "p": 0.7487091904284474,
+  "ratio": 0.882,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.992,
+  "observed": 25,
+  "p": 0.5260009559766287,
+  "ratio": 1.0,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.142,
+  "observed": 2,
+  "p": 0.6309930433334828,
+  "ratio": 0.934,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.454,
+  "observed": 2,
+  "p": 0.07668674069918828,
+  "ratio": 4.402,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 25.015,
+  "observed": 22,
+  "p": 0.7536310239468533,
+  "ratio": 0.879,
+  "wakee": [
+   "steam",
+   0,
+   "CJobMgr::m_Work",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 24.972,
+  "observed": 19,
+  "p": 0.9070846170156497,
+  "ratio": 0.761,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 25.003,
+  "observed": 21,
+  "p": 0.8146759187382604,
+  "ratio": 0.84,
+  "wakee": [
+   "steam",
+   0,
+   "CNet Encrypt:0",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 12.539,
+  "observed": 3,
+  "p": 0.9996697411031328,
+  "ratio": 0.239,
+  "wakee": [
+   "steam",
+   0,
+   "CSteamControlle",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 23.807,
+  "observed": 28,
+  "p": 0.2201027607736302,
+  "ratio": 1.176,
+  "wakee": [
+   "steam",
+   0,
+   "CSystemManager:",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.283,
+  "observed": 5,
+  "p": 0.7510340212024942,
+  "ratio": 0.796,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CServiceEng",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 126.964,
+  "observed": 113,
+  "p": 0.9021916168702663,
+  "ratio": 0.89,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 31.192,
+  "observed": 29,
+  "p": 0.6767755577075794,
+  "ratio": 0.93,
+  "wakee": [
+   "steam",
+   0,
+   "IPC:CSteamEngin",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.252,
+  "observed": 1,
+  "p": 0.7140403322369736,
+  "ratio": 0.799,
+  "wakee": [
+   "steam",
+   0,
+   "SteamEngineWatc",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.25,
+  "observed": 1,
+  "p": 0.71335781327643,
+  "ratio": 0.8,
+  "wakee": [
+   "steam",
+   0,
+   "SteamUIWatchdog",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 369.727,
+  "observed": 320,
+  "p": 0.9961623399165404,
+  "ratio": 0.866,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 31.27,
+  "observed": 25,
+  "p": 0.8902339983932772,
+  "ratio": 0.799,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 31.281,
+  "observed": 13,
+  "p": 0.9999248432640319,
+  "ratio": 0.416,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   2
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 3.143,
+  "observed": 2,
+  "p": 0.8212427115095071,
+  "ratio": 0.636,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "CGamepadAPITask",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.622,
+  "observed": 1,
+  "p": 0.46297093678755524,
+  "ratio": 1.608,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 396.924,
+  "observed": 324,
+  "p": 0.999927697387402,
+  "ratio": 0.816,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45691,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   1,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.631,
+  "observed": 1,
+  "p": 0.4677246220526721,
+  "ratio": 1.586,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.632,
+  "observed": 1,
+  "p": 0.4683052020652227,
+  "ratio": 1.583,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "HangWatcher",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "VizCompositorTh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   2,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   2,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.183,
+  "observed": 1,
+  "p": 0.16695446513379839,
+  "ratio": 5.474,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.183,
+  "observed": 1,
+  "p": 0.1674187013266157,
+  "ratio": 5.458,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.712,
+  "observed": 6,
+  "p": 0.05773379013312472,
+  "ratio": 2.212,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.016,
+  "observed": 204,
+  "p": 0.0,
+  "ratio": 12401.456,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2.953,
+  "observed": 2,
+  "p": 0.7937086249909773,
+  "ratio": 0.677,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.112,
+  "observed": 60,
+  "p": 9.61514632738508e-140,
+  "ratio": 535.758,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.216,
+  "observed": 1,
+  "p": 0.7035712075508183,
+  "ratio": 0.822,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "HangWatcher",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.985,
+  "observed": 1,
+  "p": 0.6266821726195986,
+  "ratio": 1.015,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.026,
+  "observed": 60,
+  "p": 2.8289255700089994e-177,
+  "ratio": 2265.163,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "Chrome_ChildIOT",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   3,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   3,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "Chrome_ChildIOT",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.09,
+  "observed": 1,
+  "p": 0.08621419255906415,
+  "ratio": 11.092,
+  "wakee": [
+   "steam",
+   0,
+   "CHTTPClientThre",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "HangWatcher",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.338,
+  "observed": 1,
+  "p": 0.7375672879954704,
+  "ratio": 0.748,
+  "wakee": [
+   "steam",
+   0,
+   "steam",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "HangWatcher",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "MemoryInfra",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "ThreadPoolForeg",
+   1
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "ThreadPoolForeg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   0,
+   "Chrome_IOThread",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "MemoryInfra",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "steamwebhelper",
+   4,
+   "ThreadPoolForeg",
+   0
+  ],
+  "waker": [
+   "steamwebhelper",
+   4,
+   "steamwebhelper",
+   0
+  ]
+ }
+]

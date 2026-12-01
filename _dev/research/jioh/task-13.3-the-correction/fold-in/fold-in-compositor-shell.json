@@ -1,0 +1,619 @@
+{
+ "entry": "compositor-shell",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 7,
+  "in_every_repeat": 6
+ },
+ "pairs": {
+  "edges": 21,
+  "total": 21,
+  "wakes": 13129,
+  "wakes_in_edges": 13129
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 4.384,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r47",
+   "threads": {
+    "steady": 7
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r02": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 36.164,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r48",
+   "threads": {
+    "steady": 7
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r03": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 9.253,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r49",
+   "threads": {
+    "steady": 7
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r04": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 8.853,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r51",
+   "threads": {
+    "steady": 7
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r05": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 5.754,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r58",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r06": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 6.669,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r60",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r07": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 5.616,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r61",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r08": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 9.166,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r62",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r09": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 1.055,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r63",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r10": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r68",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r11": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 31.258,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r69",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r12": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 1.47,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r71",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r13": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 2.527,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r72",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r14": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 5.985,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r73",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r15": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 6.484,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r74",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r16": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 7.785,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r75",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r17": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 8.319,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r76",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r18": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 6.004,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r77",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r19": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 8.178,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r79",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r20": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 1.665,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r83",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r21": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 10.416,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r85",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r22": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 6.321,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r86",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r23": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 9.668,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r87",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  },
+  "r24": {
+   "events": {
+    "steady": {}
+   },
+   "odd": {
+    "steady": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "steady": {
+     "max": 4.713,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   "run_id": "meas-session-session-r88",
+   "threads": {
+    "steady": 6
+   },
+   "unlisted": {
+    "steady": []
+   }
+  }
+ }
+}

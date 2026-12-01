@@ -1,0 +1,340 @@
+{
+ "entry": "game-client",
+ "repeat": 1,
+ "phase": "launch",
+ "record_from_us": 0,
+ "span_us": 905796188,
+ "file": {
+  "tasks": 415,
+  "processes": 267,
+  "wake_events": 309258,
+  "wakes_sent": 0,
+  "bytes": 19531293,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 0,
+  "cycles_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.77,
+  "trace_lines": 879099,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 22945028,
+  "cpu_us_trace": 22945028,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 19,
+   "p90": 29,
+   "p99": 267,
+   "n": 309258,
+   "max": 50191
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 30,
+   "p99": 466,
+   "n": 309258,
+   "max": 73124
+  },
+  "busiest_threads": {
+   "app.t405 steamwebhelper/1/steamwebhelper": {
+    "cpu_us": 4124996,
+    "runs": 59607,
+    "record_wait_us": {
+     "p50": 23,
+     "p90": 26,
+     "p99": 94,
+     "n": 59607,
+     "max": 6843
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 96,
+     "n": 59607,
+     "max": 34701
+    }
+   },
+   "app.t322 steam/0/steam": {
+    "cpu_us": 3379795,
+    "runs": 58433,
+    "record_wait_us": {
+     "p50": 22,
+     "p90": 25,
+     "p99": 88,
+     "n": 58433,
+     "max": 50191
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 74,
+     "n": 58433,
+     "max": 31405
+    }
+   },
+   "app.t293 steam/0/CHTTPClientThre": {
+    "cpu_us": 2540150,
+    "runs": 4872,
+    "record_wait_us": {
+     "p50": 23,
+     "p90": 37,
+     "p99": 260,
+     "n": 4872,
+     "max": 7471
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 34,
+     "p99": 326,
+     "n": 4872,
+     "max": 13030
+    }
+   },
+   "app.t364 steamwebhelper/0/steamwebhelper": {
+    "cpu_us": 2497656,
+    "runs": 8540,
+    "record_wait_us": {
+     "p50": 25,
+     "p90": 86,
+     "p99": 462,
+     "n": 8540,
+     "max": 4320
+    },
+    "sim_wait_us": {
+     "p50": 13,
+     "p90": 89,
+     "p99": 546,
+     "n": 8540,
+     "max": 15828
+    }
+   },
+   "app.t309 steam/0/IPC:CSteamEngin": {
+    "cpu_us": 2350981,
+    "runs": 39330,
+    "record_wait_us": {
+     "p50": 18,
+     "p90": 25,
+     "p99": 90,
+     "n": 39330,
+     "max": 5480
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 113,
+     "n": 39330,
+     "max": 33324
+    }
+   },
+   "app.t349 steamwebhelper/0/Compositor": {
+    "cpu_us": 1052053,
+    "runs": 18234,
+    "record_wait_us": {
+     "p50": 13,
+     "p90": 43,
+     "p99": 271,
+     "n": 18234,
+     "max": 4160
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 67,
+     "p99": 371,
+     "n": 18234,
+     "max": 19803
+    }
+   },
+   "app.t417 steamwebhelper/2/VizCompositorTh": {
+    "cpu_us": 876191,
+    "runs": 10221,
+    "record_wait_us": {
+     "p50": 21,
+     "p90": 42,
+     "p99": 291,
+     "n": 10221,
+     "max": 3425
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 32,
+     "p99": 305,
+     "n": 10221,
+     "max": 21499
+    }
+   },
+   "app.t353 steamwebhelper/0/ThreadPoolForeg": {
+    "cpu_us": 775113,
+    "runs": 425,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 919,
+     "p99": 4470,
+     "n": 425,
+     "max": 5198
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 1313,
+     "p99": 12967,
+     "n": 425,
+     "max": 26038
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
+  "last_run_end_us": {
+   "record": 905795153,
+   "sim": 905795141
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 1796,
+   "n": 309258,
+   "max": 54857
+  },
+  "share_over_1ms": 0.0127,
+  "share_over_10ms": 0.0017,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t328 steam/0/threaded-ml",
+    {
+     "p50": 11661,
+     "p90": 12239,
+     "p99": 12239,
+     "n": 3,
+     "max": 12239
+    }
+   ],
+   [
+    "app.t484 steamwebhelper/5/steamwebhelper",
+    {
+     "p50": 10679,
+     "p90": 13968,
+     "p99": 13976,
+     "n": 16,
+     "max": 13976
+    }
+   ],
+   [
+    "app.t350 steamwebhelper/0/GpuMemoryThread",
+    {
+     "p50": 8980,
+     "p90": 8980,
+     "p99": 8980,
+     "n": 2,
+     "max": 8980
+    }
+   ],
+   [
+    "app.t414 steamwebhelper/2/ThreadPoolForeg",
+    {
+     "p50": 6850,
+     "p90": 6850,
+     "p99": 6850,
+     "n": 2,
+     "max": 6850
+    }
+   ],
+   [
+    "app.t396 steamwebhelper/1/ThreadPoolSingl",
+    {
+     "p50": 2814,
+     "p90": 10187,
+     "p99": 10615,
+     "n": 37,
+     "max": 10615
+    }
+   ],
+   [
+    "app.t615 vulkandriverque/0/vulkandriverque",
+    {
+     "p50": 2801,
+     "p90": 6503,
+     "p99": 6503,
+     "n": 4,
+     "max": 6503
+    }
+   ],
+   [
+    "app.t471 steamwebhelper/4/steamwebhelper",
+    {
+     "p50": 2203,
+     "p90": 6856,
+     "p99": 18018,
+     "n": 47,
+     "max": 18018
+    }
+   ],
+   [
+    "app.t355 steamwebhelper/0/ThreadPoolForeg",
+    {
+     "p50": 2059,
+     "p90": 12042,
+     "p99": 23592,
+     "n": 301,
+     "max": 31257
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "entry": "game-client",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 72,
+  "in_every_repeat": 50
+ },
+ "launch": {
+  "r01": {
+   "continue": 59,
+   "cpu_continuing": 0.8427,
+   "events": {
+    "x unserved": 1
+   },
+   "threads": 415,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 61,
+   "cpu_continuing": 0.7879,
+   "events": {
+    "x unserved": 19
+   },
+   "threads": 606,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 60,
+   "cpu_continuing": 0.8461,
+   "events": {},
+   "threads": 425,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 59,
+   "cpu_continuing": 0.8443,
+   "events": {
+    "x unserved": 10
+   },
+   "threads": 418,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 61,
+   "cpu_continuing": 0.7855,
+   "events": {
+    "x unserved": 9
+   },
+   "threads": 609,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 110,
+  "total": 427,
+  "wakes": 649713,
+  "wakes_in_edges": 640014
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 20
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 48.724,
+     "p50": 0.0,
+     "p99": 0.07
+    }
+   },
+   "run_id": "meas-desktop-steam-r1",
+   "threads": {
+    "shown": 50
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r02": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 49.497,
+     "p50": 0.0,
+     "p99": 0.043
+    }
+   },
+   "run_id": "meas-desktop-steam-r2",
+   "threads": {
+    "shown": 51
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r03": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 12
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 47.864,
+     "p50": 0.0,
+     "p99": 0.044
+    }
+   },
+   "run_id": "meas-desktop-steam-r3",
+   "threads": {
+    "shown": 51
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r04": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 25
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 49.174,
+     "p50": 0.0,
+     "p99": 0.076
+    }
+   },
+   "run_id": "meas-desktop-steam-r4",
+   "threads": {
+    "shown": 51
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r05": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 21
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 49.206,
+     "p50": 0.0,
+     "p99": 0.073
+    }
+   },
+   "run_id": "meas-desktop-steam-r5",
+   "threads": {
+    "shown": 64
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r06": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 44.409,
+     "p50": 0.0,
+     "p99": 0.04
+    }
+   },
+   "run_id": "meas-desktop-steam-r6",
+   "threads": {
+    "shown": 50
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r07": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 16
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 39.597,
+     "p50": 0.0,
+     "p99": 0.057
+    }
+   },
+   "run_id": "meas-desktop-steam-r7",
+   "threads": {
+    "shown": 51
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r08": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 10
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 47.871,
+     "p50": 0.0,
+     "p99": 0.043
+    }
+   },
+   "run_id": "meas-desktop-steam-r8",
+   "threads": {
+    "shown": 52
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r09": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 45.118,
+     "p50": 0.0,
+     "p99": 0.048
+    }
+   },
+   "run_id": "meas-desktop-steam-r9",
+   "threads": {
+    "shown": 51
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r10": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 22
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 49.554,
+     "p50": 0.0,
+     "p99": 0.065
+    }
+   },
+   "run_id": "meas-desktop-steam-r10",
+   "threads": {
+    "shown": 60
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r11": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 15
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 46.643,
+     "p50": 0.0,
+     "p99": 0.051
+    }
+   },
+   "run_id": "meas-desktop-steam-r11",
+   "threads": {
+    "shown": 60
+   },
+   "unlisted": {
+    "shown": []
+   }
+  },
+  "r12": {
+   "events": {
+    "shown": {}
+   },
+   "odd": {
+    "shown": {
+     "resumes folded": 0,
+     "several wakeups for one block": 19
+    }
+   },
+   "quiet_wait_ms": {
+    "shown": {
+     "max": 49.948,
+     "p50": 0.0,
+     "p99": 0.07
+    }
+   },
+   "run_id": "meas-desktop-steam-r12",
+   "threads": {
+    "shown": 53
+   },
+   "unlisted": {
+    "shown": []
+   }
+  }
+ }
+}

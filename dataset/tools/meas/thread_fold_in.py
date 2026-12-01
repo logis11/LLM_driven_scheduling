@@ -170,6 +170,30 @@ ENTRIES = {
                      "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
                                 "assets": [f"meas-desktop-launch-mpv-audio-r{r}.zip" for r in range(1, 6)],
                                 "landing": "meas-desktop-launch-mpv-audio-r*-full", "repeats": 5}},
+    # step 5, the desktop clients: each carries its one recorded phase over its lifetime (changelog D27); Element's
+    # repeat 17 pooled from two runs (9.8 D24); GNOME Shell's processes named by the session census
+    "chat-client": {"release": "meas-ci-desktop-2026-09-20", "source": "meas-ci:desktop:2026-09-20",
+                    "assets": [f"meas-desktop-element-r{r}.zip" for r in range(1, 18)]
+                    + ["meas-desktop-element-r17-run35597073549.zip"],
+                    "landing": "meas-desktop-element-r*-full", "exclude": set(), "repeats": 18,
+                    "phases": {"idle": 0.0}, "deliver": ("main", 0, "element-desktop", 0), "kind": "chromium",
+                    "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                               "assets": [f"meas-desktop-launch-element-r{r}.zip" for r in range(1, 6)],
+                               "landing": "meas-desktop-launch-element-r*-full", "repeats": 5}},
+    "game-client": {"release": "meas-ci-desktop-2026-09-20", "source": "meas-ci:desktop:2026-09-20",
+                    "assets": [f"meas-desktop-steam-r{r}.zip" for r in range(1, 13)],
+                    "landing": "meas-desktop-steam-r*-full", "exclude": set(), "repeats": 12,
+                    "phases": {"shown": 0.0}, "deliver": ("steam", 0, "steam", 0), "kind": "comm",
+                    "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                               "assets": [f"meas-desktop-launch-steam-r{r}.zip" for r in range(1, 6)],
+                               "landing": "meas-desktop-launch-steam-r*-full", "repeats": 5}},
+    "compositor-shell": {"release": "meas-ci-session-2026-09-24", "source": "meas-ci:session:2026-09-24",
+                         "assets": ["meas-session-session-r%d.zip" % r for r in (
+                             47, 48, 49, 51, 58, 60, 61, 62, 63, 68, 69, 71, 72, 73, 74, 75, 76, 77, 79, 83, 85, 86, 87,
+                             88)],
+                         "landing": "meas-session-session-r*-full", "exclude": set(), "repeats": 24,
+                         "phases": {"steady": 0.0}, "deliver": ("gnome-shell", 0, "gnome-shell", 0), "kind": "comm",
+                         "census": "gnome-shell"},
 }
 
 QUIET_DRAWS = 20000
@@ -218,7 +242,8 @@ def landings(root, spec):
                 found.append((rep, run, D, rel))
         found.sort()
         reps = [r for r, _, _, _ in found]
-        if len(set(reps)) != len(reps) or len(reps) != src["repeats"]:
+        # a repeat pooled from two runs (9.8 D24, Element's 17) is two landings, each its own run
+        if len({(r, run) for r, run, _, _ in found}) != len(found) or len(reps) != src["repeats"]:
             raise SystemExit(f"{len(reps)} landings for {src['repeats']} pooled repeats of {src.get('source')} under {root} "
                              f"(repeats {sorted(collections.Counter(reps).items())})")
         out += [(rep, run, D, {**spec, **src, "release": rel}) for rep, run, D, rel in found]
@@ -235,7 +260,7 @@ def read_landing(D, spec, work):
         phases["launch"] = read_launch(D, spec["kind"])
     for phase, from_s in spec["phases"].items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
-            phases[phase] = read_phase(D, phase, from_s, spec["kind"])
+            phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"))
     tkey, prank = keys(list(phases.values()))
     sent = [json.loads(l) for l in open(os.path.join(D, "replay.jsonl")) if l.strip()] \
         if os.path.exists(os.path.join(D, "replay.jsonl")) else []

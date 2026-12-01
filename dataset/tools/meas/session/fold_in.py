@@ -26,8 +26,23 @@ from meas.distribution import yaml_table  # noqa: E402
 TAG = "meas-ci:session:2026-09-24"
 PHASE = "steady"
 CONTROL = {}   # archetype id -> the untraced control's reading for its notes
+# 13.3: what the per-thread replay states of the entry (decision 19)
+THREAD_NOTES = {
+    "compositor-shell": "13.3: the entry replays its recorded threads, each a task — the main thread, `gmain` and the four `JS Helper` threads — the main thread's wakes of its helpers among the wakes replayed (changelog D27). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 9): how often the main thread wakes its helpers in a session in use is not measured. The records hold the locked, blanked session alone, where the main thread wakes the `JS Helper` threads 412 to 432 times in a 1800 s phase (13.2's audit).",
+}
 IDS = {"gnome-shell": "compositor-shell", "pipewire": "audio-server", "systemd": "service-manager",
        "dbus-daemon": "message-bus"}
+# 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
+# `threads` param ahead of its pooled tables
+THREADS = {
+    "compositor-shell": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 24 pooled repeats, its steady phase over its lifetime; the main thread is the one the focus names',
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decisions 9 and 23; changelog D1, D27)',
+        '      threads:',
+        '        {entry: compositor-shell, deliver: [gnome-shell, 0, gnome-shell, 0], sampling: per-task, source: "meas-ci:session:2026-09-24"}',
+    ],
+}
 LABEL = {"wakes/s": "wake rate", "gap mean (ms)": "gap mean", "run mean (ms)": "run mean"}
 
 OBSERVED = ("an Ubuntu 24.04 desktop session — ubuntu-desktop-minimal from the runner's own archive, a dedicated user "
@@ -261,7 +276,8 @@ def entry(prog, e, run, within):
     k = len(e["repeats"])
     out = [f"  {IDS[prog]}:", "    category_source: meas", "    declared_class: normal", "    pattern:", "      program:",
            "        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)",
-           "            - WAIT: timer", "            - RUN: event", "    params:", "      components:"]
+           "            - WAIT: timer", "            - RUN: event", "    params:",
+           *THREADS.get(IDS[prog], []), "      components:"]   # 13.3: the per-thread replay, ahead of the tables
     suffix = " [event]"   # campaign/analyze.py's EVENT_SUFFIX: a component's event part (timer wakes by origin, decision 10)
     timer = [c for c in comp["selected"] if not c.endswith(suffix)]
     event = [c for c in comp["selected"] if c.endswith(suffix)]
@@ -338,6 +354,8 @@ def entry(prog, e, run, within):
             + (", the repeats that met the cron session" if set(s["repeats"]) == cron else "")
             + f"), {s['wakes_per_s']} wakes/s over the pool"
             for s in spor for c in s.get("comms", [s["comm"]])) + "."
+    if IDS[prog] in THREAD_NOTES:   # before the control reading, which closes the notes
+        notes += " " + THREAD_NOTES[IDS[prog]]
     if IDS[prog] in CONTROL:   # the untraced control's reading (its record's `notes`)
         notes += " " + CONTROL[IDS[prog]]
     out += ["    modeling_notes: >-", "      " + notes]

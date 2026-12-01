@@ -330,3 +330,30 @@ def test_a_video_cycle_starts_at_the_frame_s_timer_wake_before_its_copy():
             st(33000, 50, "swapper"), st(34100, 2400, "x"), st(70000, 2600, "x")]
     assert thread_fold_in.cycle_runs(runs, "timer-frame") == [0, 4, 6]
     assert thread_fold_in.cycle_runs(runs, "frame") == [2, 5, 6]
+
+
+def test_a_repeat_pooled_from_two_runs_is_two_landings(tmp_path):
+    # D27 (9.8 D24): Element's repeat 17 pooled from two runs; the count still holds the pool to its repeats
+    rel = tmp_path / "meas-ci-x"
+    for run, rep in (("a", 1), ("a", 2), ("b", 2)):
+        (rel / f"meas-desktop-element-r{rep}-{run}" / f"meas-desktop-element-r{rep}-full").mkdir(parents=True)
+    spec = {"release": "meas-ci-x", "landing": "meas-desktop-element-r*-full", "exclude": set(), "repeats": 3}
+    got = thread_fold_in.landings(str(tmp_path), spec)
+    assert [(i, r, run) for i, r, run, _, _ in got] == [
+        (1, 1, "meas-desktop-element-r1-a"), (2, 2, "meas-desktop-element-r2-a"), (3, 2, "meas-desktop-element-r2-b")]
+    with pytest.raises(SystemExit):
+        thread_fold_in.landings(str(tmp_path), {**spec, "repeats": 2})
+
+
+def test_the_session_s_processes_are_the_ones_its_census_names_for_the_program(tmp_path):
+    # D27: the session recording holds no snapshot; its census names each program's instances by cgroup
+    from meas.threads.read import tree
+    procs = [{"pid": 7, "comm": "gnome-shell", "cmd": "/usr/bin/gnome-shell --headless"},
+             {"pid": 8, "comm": "pipewire", "cmd": "/usr/bin/pipewire"}]
+    for edge in ("start", "end"):
+        (tmp_path / f"census.steady.{edge}.json").write_text(json.dumps(
+            {"instances": {"gnome-shell": {"gnome-shell": [7]}, "pipewire": {"pipewire": [8]}}, "procs": procs}))
+    assert tree(str(tmp_path), "steady", "comm", census="gnome-shell") == {
+        7: {"comm": "gnome-shell", "kind": "gnome-shell", "cmd": "/usr/bin/gnome-shell --headless"}}
+    with pytest.raises(SystemExit):
+        tree(str(tmp_path), "steady", "comm", census="tracker-miner-fs")

@@ -7,17 +7,18 @@
  "file": {
   "tasks": 15,
   "processes": 1,
-  "wake_events": 144122,
+  "wake_events": 134217,
   "wakes_sent": 1506,
-  "bytes": 13121110,
+  "bytes": 12510160,
   "keystrokes_marked": 0,
   "events_marked": 1506,
-  "timers_marked": 42204
+  "timers_marked": 42231,
+  "cycles_marked": 0
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.45,
-  "trace_lines": 434075,
+  "wall_s": 0.41,
+  "trace_lines": 409678,
   "guards": [],
   "guard_count": 0
  },
@@ -32,125 +33,125 @@
  "timing": {
   "wait_us_record": {
    "p50": 14,
-   "p90": 23,
-   "p99": 2999,
-   "n": 144899,
-   "max": 6150
+   "p90": 20,
+   "p99": 444,
+   "n": 134994,
+   "max": 4828
   },
   "wait_us_sim": {
    "p50": 0,
    "p90": 0,
-   "p99": 2979,
-   "n": 145628,
-   "max": 8961
+   "p99": 776,
+   "n": 135723,
+   "max": 29445
   },
   "busiest_threads": {
    "app.t038 kdenlive/0/kdenlive": {
     "cpu_us": 209546712,
-    "runs": 92534,
+    "runs": 87097,
     "record_wait_us": {
      "p50": 10,
-     "p90": 23,
-     "p99": 2997,
-     "n": 91805,
-     "max": 6150
+     "p90": 17,
+     "p99": 27,
+     "n": 86368,
+     "max": 3990
     },
     "sim_wait_us": {
      "p50": 0,
      "p90": 0,
-     "p99": 2638,
-     "n": 92534,
-     "max": 6143
+     "p99": 11,
+     "n": 87097,
+     "max": 16797
     }
    },
    "app.t039 kdenlive/0/kdenlive": {
     "cpu_us": 7214487,
-    "runs": 4073,
+    "runs": 234,
     "record_wait_us": {
-     "p50": 2060,
-     "p90": 3002,
-     "p99": 3530,
-     "n": 4073,
-     "max": 5002
+     "p50": 9,
+     "p90": 16,
+     "p99": 17,
+     "n": 234,
+     "max": 20
     },
     "sim_wait_us": {
-     "p50": 4,
-     "p90": 2984,
-     "p99": 2993,
-     "n": 4073,
-     "max": 4603
+     "p50": 642,
+     "p90": 797,
+     "p99": 867,
+     "n": 234,
+     "max": 1212
     }
    },
    "app.t018 kdenlive/0/QXcbEventQueue": {
     "cpu_us": 642047,
-    "runs": 45367,
+    "runs": 45095,
     "record_wait_us": {
      "p50": 18,
      "p90": 20,
-     "p99": 1125,
-     "n": 45367,
-     "max": 4975
+     "p99": 826,
+     "n": 45095,
+     "max": 3810
     },
     "sim_wait_us": {
      "p50": 0,
      "p90": 0,
-     "p99": 694,
-     "n": 45367,
-     "max": 8961
+     "p99": 1049,
+     "n": 45095,
+     "max": 19563
     }
    },
    "app.t000 kdenlive/0/FrameRenderer": {
     "cpu_us": 213332,
-    "runs": 373,
+    "runs": 362,
     "record_wait_us": {
      "p50": 9,
-     "p90": 315,
+     "p90": 319,
      "p99": 2983,
-     "n": 373,
+     "n": 362,
      "max": 3676
     },
     "sim_wait_us": {
-     "p50": 3,
-     "p90": 1993,
-     "p99": 6531,
-     "n": 373,
-     "max": 8207
+     "p50": 2,
+     "p90": 7771,
+     "p99": 17904,
+     "n": 362,
+     "max": 19884
     }
    },
    "app.t040 kdenlive/0/kdenlive": {
     "cpu_us": 29121,
-    "runs": 1552,
+    "runs": 1241,
     "record_wait_us": {
      "p50": 6,
-     "p90": 2364,
+     "p90": 2497,
      "p99": 3001,
-     "n": 1552,
+     "n": 1241,
      "max": 4828
     },
     "sim_wait_us": {
      "p50": 0,
-     "p90": 2116,
-     "p99": 7631,
-     "n": 1552,
-     "max": 8837
+     "p90": 2120,
+     "p99": 15891,
+     "n": 1241,
+     "max": 29445
     }
    },
    "app.t019 kdenlive/0/Qt bearer threa": {
     "cpu_us": 20817,
-    "runs": 93,
+    "runs": 60,
     "record_wait_us": {
-     "p50": 15,
-     "p90": 1013,
+     "p50": 21,
+     "p90": 2413,
      "p99": 2728,
-     "n": 93,
+     "n": 60,
      "max": 2728
     },
     "sim_wait_us": {
      "p50": 0,
-     "p90": 16,
-     "p99": 33,
-     "n": 93,
-     "max": 33
+     "p90": 25,
+     "p99": 4561,
+     "n": 60,
+     "max": 4561
     }
    },
    "app.t041 kdenlive/0/kdenlive": {
@@ -166,27 +167,27 @@
     "sim_wait_us": {
      "p50": 0,
      "p90": 0,
-     "p99": 1994,
+     "p99": 6337,
      "n": 605,
-     "max": 4983
+     "max": 15942
     }
    },
    "app.t023 kdenlive/0/Thread (pooled)": {
     "cpu_us": 7633,
-    "runs": 630,
+    "runs": 629,
     "record_wait_us": {
      "p50": 5,
      "p90": 8,
      "p99": 2328,
-     "n": 630,
+     "n": 629,
      "max": 4324
     },
     "sim_wait_us": {
      "p50": 0,
-     "p90": 20,
-     "p99": 5247,
-     "n": 630,
-     "max": 6339
+     "p90": 0,
+     "p99": 16672,
+     "n": 629,
+     "max": 18766
     }
    }
   },
@@ -209,17 +210,33 @@
    "p50": 14,
    "p90": 25,
    "p99": 55,
-   "n": 42981,
+   "n": 43008,
    "max": 2636
   },
   "app_latency_us_sim": {
    "p50": 0,
    "p90": 0,
    "p99": 77,
-   "n": 43710,
+   "n": 43737,
    "max": 2989
   },
   "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
   "last_run_end_us": {
    "record": 604999337,
    "sim": 604999311
@@ -229,22 +246,32 @@
   "pooled_us": {
    "p50": 0,
    "p90": 0,
-   "p99": 1501,
-   "n": 144899,
-   "max": 8354
+   "p99": 782,
+   "n": 134994,
+   "max": 24632
   },
-  "share_over_1ms": 0.0108,
-  "share_over_10ms": 0.0,
+  "share_over_1ms": 0.0091,
+  "share_over_10ms": 0.0011,
   "by_100s_window_on_the_keystroke_path": {},
   "threads_by_median_lag": [
+   [
+    "app.t044 kdenlive/0/kdenlive",
+    {
+     "p50": 2099,
+     "p90": 2099,
+     "p99": 2099,
+     "n": 2,
+     "max": 2099
+    }
+   ],
    [
     "app.t000 kdenlive/0/FrameRenderer",
     {
      "p50": 0,
      "p90": 0,
-     "p99": 378,
-     "n": 373,
-     "max": 2850
+     "p99": 8920,
+     "n": 362,
+     "max": 14728
     }
    ],
    [
@@ -263,8 +290,8 @@
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 45367,
-     "max": 8354
+     "n": 45095,
+     "max": 15273
     }
    ],
    [
@@ -273,7 +300,7 @@
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 93,
+     "n": 60,
      "max": 0
     }
    ],
@@ -291,10 +318,10 @@
     "app.t023 kdenlive/0/Thread (pooled)",
     {
      "p50": 0,
-     "p90": 0,
-     "p99": 5301,
-     "n": 630,
-     "max": 6331
+     "p90": 5012,
+     "p99": 16657,
+     "n": 629,
+     "max": 18488
     }
    ],
    [
@@ -305,16 +332,6 @@
      "p99": 0,
      "n": 1,
      "max": 0
-    }
-   ],
-   [
-    "app.t038 kdenlive/0/kdenlive",
-    {
-     "p50": 0,
-     "p90": 0,
-     "p99": 1984,
-     "n": 91805,
-     "max": 5669
     }
    ]
   ],

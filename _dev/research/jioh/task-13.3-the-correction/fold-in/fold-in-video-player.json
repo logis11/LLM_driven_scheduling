@@ -1,0 +1,659 @@
+{
+ "entry": "video-player",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 9,
+  "in_every_repeat": 9
+ },
+ "launch": {
+  "r01": {
+   "continue": 9,
+   "cpu_continuing": 0.9989,
+   "events": {},
+   "threads": 12,
+   "unlisted": []
+  },
+  "r02": {
+   "continue": 9,
+   "cpu_continuing": 0.9988,
+   "events": {},
+   "threads": 12,
+   "unlisted": []
+  },
+  "r03": {
+   "continue": 9,
+   "cpu_continuing": 0.9989,
+   "events": {},
+   "threads": 12,
+   "unlisted": []
+  },
+  "r04": {
+   "continue": 9,
+   "cpu_continuing": 0.9989,
+   "events": {},
+   "threads": 12,
+   "unlisted": []
+  },
+  "r05": {
+   "continue": 9,
+   "cpu_continuing": 0.9988,
+   "events": {},
+   "threads": 12,
+   "unlisted": []
+  }
+ },
+ "pairs": {
+  "edges": 30,
+  "total": 41,
+  "wakes": 3918553,
+  "wakes_in_edges": 3908159
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 126562,
+     "several wakeups for one block": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 6.313,
+     "p50": 0.0,
+     "p99": 3.083
+    }
+   },
+   "run_id": "35332527751",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r02": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 126465,
+     "several wakeups for one block": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 11.625,
+     "p50": 0.0,
+     "p99": 3.033
+    }
+   },
+   "run_id": "35332161264",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r03": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 127018,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 4.25,
+     "p50": 0.0,
+     "p99": 2.936
+    }
+   },
+   "run_id": "35332161264",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r04": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 127568,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 33.244,
+     "p50": 0.0,
+     "p99": 2.913
+    }
+   },
+   "run_id": "35430789097",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r05": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "first stretch": 2,
+     "resumes folded": 127351,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 33.629,
+     "p50": 0.0,
+     "p99": 3.243
+    }
+   },
+   "run_id": "35431295158",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r06": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 124923,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 27.092,
+     "p50": 0.0,
+     "p99": 3.051
+    }
+   },
+   "run_id": "35431761759",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r07": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "first stretch": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 119932.788,
+     "p50": 0.0,
+     "p99": 116579.334
+    }
+   },
+   "run_id": "35432755181",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r08": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "first stretch": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 23.037,
+     "p50": 0.0,
+     "p99": 2.925
+    }
+   },
+   "run_id": "35434466048",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r09": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 35.307,
+     "p50": 0.0,
+     "p99": 2.802
+    }
+   },
+   "run_id": "35435117227",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r10": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 5.904,
+     "p50": 0.0,
+     "p99": 3.045
+    }
+   },
+   "run_id": "35435913749",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r11": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 32.529,
+     "p50": 0.0,
+     "p99": 3.117
+    }
+   },
+   "run_id": "35436442350",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r12": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 11
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 12.217,
+     "p50": 0.0,
+     "p99": 3.685
+    }
+   },
+   "run_id": "35437246052",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r13": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 10.519,
+     "p50": 0.0,
+     "p99": 2.937
+    }
+   },
+   "run_id": "35437782918",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r14": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 20.239,
+     "p50": 0.0,
+     "p99": 2.85
+    }
+   },
+   "run_id": "35438269919",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r15": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 19.604,
+     "p50": 0.0,
+     "p99": 2.826
+    }
+   },
+   "run_id": "35438784042",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r16": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 11.279,
+     "p50": 0.0,
+     "p99": 3.01
+    }
+   },
+   "run_id": "35439715255",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r17": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 11.509,
+     "p50": 0.0,
+     "p99": 2.876
+    }
+   },
+   "run_id": "35440351748",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r18": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 8
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 30.727,
+     "p50": 0.0,
+     "p99": 2.85
+    }
+   },
+   "run_id": "35440928077",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r19": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 11
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 31.873,
+     "p50": 0.0,
+     "p99": 3.198
+    }
+   },
+   "run_id": "35442356450",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r20": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 15.135,
+     "p50": 0.0,
+     "p99": 2.886
+    }
+   },
+   "run_id": "35443042117",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r21": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 29.523,
+     "p50": 0.0,
+     "p99": 2.581
+    }
+   },
+   "run_id": "35443488409",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r22": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 15.206,
+     "p50": 0.0,
+     "p99": 2.814
+    }
+   },
+   "run_id": "35443962997",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r23": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 31.801,
+     "p50": 0.0,
+     "p99": 2.747
+    }
+   },
+   "run_id": "35444519830",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  },
+  "r24": {
+   "events": {
+    "play": {}
+   },
+   "odd": {
+    "play": {
+     "resumes folded": 0,
+     "several wakeups for one block": 8
+    }
+   },
+   "quiet_wait_ms": {
+    "play": {
+     "max": 20.019,
+     "p50": 0.0,
+     "p99": 2.985
+    }
+   },
+   "run_id": "35444977609",
+   "threads": {
+    "play": 9
+   },
+   "unlisted": {
+    "play": []
+   }
+  }
+ }
+}

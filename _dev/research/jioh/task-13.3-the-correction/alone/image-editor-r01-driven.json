@@ -7,17 +7,18 @@
  "file": {
   "tasks": 1,
   "processes": 4,
-  "wake_events": 5252,
+  "wake_events": 5243,
   "wakes_sent": 0,
-  "bytes": 457064,
+  "bytes": 456494,
   "keystrokes_marked": 0,
   "events_marked": 970,
-  "timers_marked": 467
+  "timers_marked": 467,
+  "cycles_marked": 0
  },
  "sim": {
   "exit": 0,
   "wall_s": 0.03,
-  "trace_lines": 15759,
+  "trace_lines": 15732,
   "guards": [],
   "guard_count": 0
  },
@@ -34,32 +35,32 @@
    "p50": 17,
    "p90": 27,
    "p99": 54,
-   "n": 5252,
+   "n": 5243,
    "max": 494
   },
   "wait_us_sim": {
    "p50": 0,
    "p90": 0,
    "p99": 0,
-   "n": 5252,
+   "n": 5243,
    "max": 0
   },
   "busiest_threads": {
    "app.t001 gimp/0/gimp": {
     "cpu_us": 1737252,
-    "runs": 5252,
+    "runs": 5243,
     "record_wait_us": {
      "p50": 17,
      "p90": 27,
      "p99": 54,
-     "n": 5252,
+     "n": 5243,
      "max": 494
     },
     "sim_wait_us": {
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 5252,
+     "n": 5243,
      "max": 0
     }
    }
@@ -94,6 +95,22 @@
    "max": 0
   },
   "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
   "last_run_end_us": {
    "record": 603909771,
    "sim": 603909754
@@ -104,7 +121,7 @@
    "p50": 0,
    "p90": 0,
    "p99": 0,
-   "n": 5252,
+   "n": 5243,
    "max": 0
   },
   "share_over_1ms": 0.0,
@@ -117,7 +134,7 @@
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 5252,
+     "n": 5243,
      "max": 0
     }
    ]

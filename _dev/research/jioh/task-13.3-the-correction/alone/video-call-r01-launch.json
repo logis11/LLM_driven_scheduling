@@ -1,0 +1,377 @@
+{
+ "entry": "video-call",
+ "repeat": 1,
+ "phase": "launch",
+ "record_from_us": 0,
+ "span_us": 210125391,
+ "file": {
+  "tasks": 121,
+  "processes": 13,
+  "wake_events": 416512,
+  "wakes_sent": 0,
+  "bytes": 26054138,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 0,
+  "cycles_marked": 0
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 1.0,
+  "trace_lines": 1250483,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 122917229,
+  "cpu_us_trace": 122917229,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 10,
+   "p90": 64,
+   "p99": 2491,
+   "n": 416512,
+   "max": 9205
+  },
+  "wait_us_sim": {
+   "p50": 1,
+   "p90": 167,
+   "p99": 16766,
+   "n": 416512,
+   "max": 26350
+  },
+  "busiest_threads": {
+   "app.t053 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 51096901,
+    "runs": 6795,
+    "record_wait_us": {
+     "p50": 13,
+     "p90": 114,
+     "p99": 355,
+     "n": 6795,
+     "max": 2321
+    },
+    "sim_wait_us": {
+     "p50": 13,
+     "p90": 101,
+     "p99": 986,
+     "n": 6795,
+     "max": 10809
+    }
+   },
+   "app.t054 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 11062006,
+    "runs": 147,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 1462,
+     "p99": 2580,
+     "n": 147,
+     "max": 2675
+    },
+    "sim_wait_us": {
+     "p50": 1467,
+     "p90": 9164,
+     "p99": 10891,
+     "n": 147,
+     "max": 17093
+    }
+   },
+   "app.t055 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 11035054,
+    "runs": 136,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 1485,
+     "p99": 2809,
+     "n": 136,
+     "max": 3427
+    },
+    "sim_wait_us": {
+     "p50": 1636,
+     "p90": 9374,
+     "p99": 14067,
+     "n": 136,
+     "max": 14749
+    }
+   },
+   "app.t056 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 10948764,
+    "runs": 133,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 8,
+     "p99": 2104,
+     "n": 133,
+     "max": 2356
+    },
+    "sim_wait_us": {
+     "p50": 1441,
+     "p90": 6213,
+     "p99": 10459,
+     "n": 133,
+     "max": 12035
+    }
+   },
+   "app.t057 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 9951561,
+    "runs": 194,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 7,
+     "p99": 2406,
+     "n": 194,
+     "max": 2440
+    },
+    "sim_wait_us": {
+     "p50": 1261,
+     "p90": 5689,
+     "p99": 13992,
+     "n": 194,
+     "max": 21933
+    }
+   },
+   "app.t119 utility:audio.mojom.AudioService/0/AudioProcessing": {
+    "cpu_us": 4672949,
+    "runs": 21573,
+    "record_wait_us": {
+     "p50": 10,
+     "p90": 13,
+     "p99": 2430,
+     "n": 21573,
+     "max": 9205
+    },
+    "sim_wait_us": {
+     "p50": 1,
+     "p90": 15,
+     "p99": 14188,
+     "n": 21573,
+     "max": 21681
+    }
+   },
+   "app.t058 renderer/0/ThreadPoolPrese": {
+    "cpu_us": 3593561,
+    "runs": 49,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 2155,
+     "p99": 2469,
+     "n": 49,
+     "max": 2469
+    },
+    "sim_wait_us": {
+     "p50": 1105,
+     "p90": 7706,
+     "p99": 10308,
+     "n": 49,
+     "max": 10308
+    }
+   },
+   "app.t073 renderer/0/WebRTC_W_and_N": {
+    "cpu_us": 3063563,
+    "runs": 104674,
+    "record_wait_us": {
+     "p50": 7,
+     "p90": 29,
+     "p99": 628,
+     "n": 104674,
+     "max": 8174
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 53,
+     "p99": 8913,
+     "n": 104674,
+     "max": 22086
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
+  "last_run_end_us": {
+   "record": 210125135,
+   "sim": 210125169
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 43,
+   "p99": 14190,
+   "n": 416512,
+   "max": 50035
+  },
+  "share_over_1ms": 0.0641,
+  "share_over_10ms": 0.0167,
+  "by_100s_window_on_the_keystroke_path": {
+   "app.t039 renderer/0/Compositor": [
+    {
+     "p50": 0,
+     "n": 152,
+     "max": 19959
+    },
+    {
+     "p50": 0,
+     "n": 21,
+     "max": 19866
+    },
+    {
+     "p50": 0,
+     "n": 14,
+     "max": 2137
+    }
+   ],
+   "app.t088 renderer/2/Compositor": [
+    {
+     "p50": 8014,
+     "n": 2,
+     "max": 8014
+    }
+   ],
+   "app.t101 renderer/3/Compositor": [
+    {
+     "p50": 0,
+     "n": 7,
+     "max": 19644
+    },
+    {
+     "p50": 0,
+     "n": 1,
+     "max": 0
+    }
+   ]
+  },
+  "threads_by_median_lag": [
+   [
+    "app.t105 renderer/3/ThreadPoolForeg",
+    {
+     "p50": 20059,
+     "p90": 20170,
+     "p99": 20176,
+     "n": 16,
+     "max": 20176
+    }
+   ],
+   [
+    "app.t088 renderer/2/Compositor",
+    {
+     "p50": 8014,
+     "p90": 8014,
+     "p99": 8014,
+     "n": 2,
+     "max": 8014
+    }
+   ],
+   [
+    "app.t024 main/0/ThreadPoolSingl",
+    {
+     "p50": 4285,
+     "p90": 10076,
+     "p99": 10084,
+     "n": 11,
+     "max": 10084
+    }
+   ],
+   [
+    "app.t034 main/1/ThreadPoolServi",
+    {
+     "p50": 3465,
+     "p90": 3478,
+     "p99": 3478,
+     "n": 5,
+     "max": 3478
+    }
+   ],
+   [
+    "app.t042 renderer/0/MemoryInfra",
+    {
+     "p50": 1852,
+     "p90": 1852,
+     "p99": 1852,
+     "n": 2,
+     "max": 1852
+    }
+   ],
+   [
+    "app.t087 renderer/2/Chrome_ChildIOT",
+    {
+     "p50": 1722,
+     "p90": 10150,
+     "p99": 12810,
+     "n": 44,
+     "max": 12810
+    }
+   ],
+   [
+    "app.t023 main/0/ThreadPoolSingl",
+    {
+     "p50": 225,
+     "p90": 6389,
+     "p99": 12680,
+     "n": 12,
+     "max": 12680
+    }
+   ],
+   [
+    "app.t100 renderer/3/Chrome_ChildIOT",
+    {
+     "p50": 213,
+     "p90": 19394,
+     "p99": 23641,
+     "n": 20,
+     "max": 23641
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

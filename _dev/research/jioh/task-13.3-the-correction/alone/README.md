@@ -58,3 +58,24 @@ The summaries `image-editor-*` and `video-editor-*` beside this file, and every 
 The record's row is the served run's `t_in` less the outside event's own wake, or for a timer's chain less the input-serving thread's own wake (D19); the simulator's is the row the harness reads from the trace. Where the input-serving thread is alone on an idle lane — GIMP's and Writer's main threads, Kdenlive's idle phase — the simulator serves it at once. Where it shares the lane with heavy work, the policy sets the tail: Kdenlive's GUI behind `kdenlive_render`'s 220 ms runs (the record's GUI is served inside the render's work in about 78 % of its wakes, 13.2's audit), Chrome's typed-into renderer behind the page load, the launches. The operation phases' CPU includes what D20 admits: Kdenlive's 27 renders, 94.6 % of its phase; one process each in Chrome (94 µs) and Thunderbird (7,998 µs).
 
 The check found one fault, fixed before these runs: a keystroke's served run whose own chain starts at a timer took the timer's `app:` wait in place of the keystroke's `input:` one, and VS Code's keystroke rows paired with the wrong services (p99 10.3 s); the keystroke's wait now stands (`dataset/tools/wlc/threads.py`, `_event_marks`).
+
+## The periodic applications and the `job` rows (plan step 4)
+
+The summaries `video-call-*`, `video-player-*` and `audio-player-*` beside this file: each entry plays its one `play` phase, and each cycle of its reference thread — the call's `AudioWorkerThre`, mpv's `vo` and `ao` — is a `job` row on a `cycle:` channel, from its recorded start to the next (changelog D22, D23). Every one replays its record's CPU to the microsecond, with no guards and every thread's runs complete; the last run ends within 38 µs of the record's.
+
+| | CPU | jobs | p50, record / simulator | p99, record / simulator | outlasting their cycle, record / simulator |
+|---|---|---|---|---|---|
+| The call, repeat 1 play | 113,511,561 µs | 47,999 | 88 / 82 µs | 2,480 / 10,022 µs | 0 / 1.0 % |
+| The call, launch repeat 1 | 122,917,229 µs | — | | | |
+| Video, repeat 1 play | 37,667,639 µs | 8,995 | 4,679 / 4,588 µs | 26,037 / 26,513 µs | 0.022 / 0.044 % |
+| Video, launch repeat 1 | 3,616,733 µs | — | | | |
+| Audio, repeat 1 play | 1,913,354 µs | 6,046 | 186 / 210 µs | 322 / 333 µs | 0 / 0 % |
+| Audio, launch repeat 1 | 394,421 µs | — | | | |
+
+The record's job is the reference thread's cycle as the record runs it: from its start to its next `cycle:` wait. The simulator's is the row the harness reads from the trace. Where the reference thread's cycle is its own work on a quiet lane — mpv's — the simulator's jobs follow the record's. The call's audio worker shares the lane with the whole call's 113 s of CPU, and the policy sets its tail.
+
+GIMP's, Writer's and Kdenlive's summaries are on the streams folded again where no switch-out state is recorded (D21): their CPU and their keystroke rows are unchanged; three `app_latency` counts move, the resumes folded into their runs — GIMP's unsharp masks 245 → 326 rows (p99 309 / 251 µs), Kdenlive's driven phase 43,710 → 43,008 (55 / 77 µs), its preview renders 389 → 248 (73 / 9,523 µs). Kdenlive's preview renders end their last run 2,571 µs past the record's: its last four render threads, ready at their recorded times, wait behind a fifth's 3.5 ms run that the record ran beside them.
+
+The call's launch is the call opened in the running browser (D24): its CPU, 122,917,229 µs, is the one the desktop campaign measured for the repeat. Its threads continue into the play by their key, 68 of them and 17.6 % of its CPU: the launch's Chrome build names the call renderer's media pool `ThreadPoolPrese`, the play's `ThreadPoolForeg` (D26).
+
+The check found three faults, fixed before these runs. The call's launch was read by the launch's own rule, which found Chrome's root thread alone, the browser's processes forked before the recording (D24). The call's browser process was `main` in the play and `main:page.html` in the launch, the play's snapshots cutting its command line at 120 characters (D24). The players the timelines name otherwise — the familiarity tiers' descriptive and opaque names, c6-alias's indexers' — read `mpv`, the replayed processes taking their recorded names (D25).

@@ -7,17 +7,18 @@
  "file": {
   "tasks": 3,
   "processes": 2,
-  "wake_events": 24141,
+  "wake_events": 24106,
   "wakes_sent": 0,
-  "bytes": 2598590,
+  "bytes": 2596374,
   "keystrokes_marked": 1568,
   "events_marked": 0,
-  "timers_marked": 10782
+  "timers_marked": 10782,
+  "cycles_marked": 0
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.08,
-  "trace_lines": 72428,
+  "wall_s": 0.09,
+  "trace_lines": 72315,
   "guards": [],
   "guard_count": 0
  },
@@ -34,69 +35,69 @@
    "p50": 17,
    "p90": 26,
    "p99": 36,
-   "n": 24141,
+   "n": 24106,
    "max": 2010
   },
   "wait_us_sim": {
    "p50": 0,
    "p90": 0,
    "p99": 0,
-   "n": 24141,
-   "max": 943
+   "n": 24106,
+   "max": 2183
   },
   "busiest_threads": {
    "app.t033 soffice.bin/0/soffice.bin": {
     "cpu_us": 8248132,
-    "runs": 24131,
+    "runs": 24100,
     "record_wait_us": {
      "p50": 17,
      "p90": 26,
      "p99": 36,
-     "n": 24131,
+     "n": 24100,
      "max": 2010
     },
     "sim_wait_us": {
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 24131,
-     "max": 652
+     "n": 24100,
+     "max": 1032
     }
    },
    "app.t034 soffice.bin/0/soffice.bin": {
     "cpu_us": 1716,
-    "runs": 5,
+    "runs": 4,
     "record_wait_us": {
      "p50": 197,
-     "p90": 961,
-     "p99": 961,
-     "n": 5,
-     "max": 961
+     "p90": 419,
+     "p99": 419,
+     "n": 4,
+     "max": 419
     },
     "sim_wait_us": {
-     "p50": 230,
-     "p90": 943,
-     "p99": 943,
-     "n": 5,
-     "max": 943
+     "p50": 293,
+     "p90": 398,
+     "p99": 398,
+     "n": 4,
+     "max": 398
     }
    },
    "app.t035 soffice.bin/0/soffice.bin": {
     "cpu_us": 412,
-    "runs": 5,
+    "runs": 2,
     "record_wait_us": {
      "p50": 7,
-     "p90": 296,
-     "p99": 296,
-     "n": 5,
-     "max": 296
+     "p90": 7,
+     "p99": 7,
+     "n": 2,
+     "max": 7
     },
     "sim_wait_us": {
-     "p50": 13,
-     "p90": 943,
-     "p99": 943,
-     "n": 5,
-     "max": 943
+     "p50": 2183,
+     "p90": 2183,
+     "p99": 2183,
+     "n": 2,
+     "max": 2183
     }
    }
   },
@@ -130,6 +131,22 @@
    "max": 0
   },
   "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
   "last_run_end_us": {
    "record": 604848501,
    "sim": 604848480
@@ -140,8 +157,8 @@
    "p50": 0,
    "p90": 0,
    "p99": 0,
-   "n": 24141,
-   "max": 180
+   "n": 24106,
+   "max": 642
   },
   "share_over_1ms": 0.0,
   "share_over_10ms": 0.0,
@@ -149,32 +166,32 @@
    "app.t033 soffice.bin/0/soffice.bin": [
     {
      "p50": 0,
-     "n": 2009,
+     "n": 2008,
+     "max": 642
+    },
+    {
+     "p50": 0,
+     "n": 4196,
      "max": 0
     },
     {
      "p50": 0,
-     "n": 4203,
+     "n": 4106,
      "max": 0
     },
     {
      "p50": 0,
-     "n": 4111,
+     "n": 3991,
      "max": 0
     },
     {
      "p50": 0,
-     "n": 4000,
+     "n": 4617,
      "max": 0
     },
     {
      "p50": 0,
-     "n": 4618,
-     "max": 0
-    },
-    {
-     "p50": 0,
-     "n": 5100,
+     "n": 5092,
      "max": 0
     },
     {
@@ -186,23 +203,23 @@
   },
   "threads_by_median_lag": [
    [
+    "app.t034 soffice.bin/0/soffice.bin",
+    {
+     "p50": 175,
+     "p90": 225,
+     "p99": 225,
+     "n": 4,
+     "max": 225
+    }
+   ],
+   [
     "app.t033 soffice.bin/0/soffice.bin",
     {
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 24131,
-     "max": 0
-    }
-   ],
-   [
-    "app.t034 soffice.bin/0/soffice.bin",
-    {
-     "p50": 0,
-     "p90": 180,
-     "p99": 180,
-     "n": 5,
-     "max": 180
+     "n": 24100,
+     "max": 642
     }
    ],
    [
@@ -211,7 +228,7 @@
      "p50": 0,
      "p90": 0,
      "p99": 0,
-     "n": 5,
+     "n": 2,
      "max": 0
     }
    ]

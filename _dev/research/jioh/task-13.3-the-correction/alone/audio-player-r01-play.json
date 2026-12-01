@@ -1,0 +1,340 @@
+{
+ "entry": "audio-player",
+ "repeat": 1,
+ "phase": "play",
+ "record_from_us": 0,
+ "span_us": 300002227,
+ "file": {
+  "tasks": 9,
+  "processes": 1,
+  "wake_events": 61914,
+  "wakes_sent": 0,
+  "bytes": 4404241,
+  "keystrokes_marked": 0,
+  "events_marked": 0,
+  "timers_marked": 0,
+  "cycles_marked": 6047
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.15,
+  "trace_lines": 161645,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 1913354,
+  "cpu_us_trace": 1913354,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_with_runs_unended": {},
+  "threads_with_runs_unended_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 14,
+   "p90": 50,
+   "p99": 100,
+   "n": 61914,
+   "max": 97110
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 65,
+   "p99": 121,
+   "n": 61914,
+   "max": 289
+  },
+  "busiest_threads": {
+   "app.t007 mpv/0/mpv": {
+    "cpu_us": 886057,
+    "runs": 21018,
+    "record_wait_us": {
+     "p50": 8,
+     "p90": 42,
+     "p99": 54,
+     "n": 21018,
+     "max": 304
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 19,
+     "p99": 33,
+     "n": 21018,
+     "max": 289
+    }
+   },
+   "app.t004 mpv/0/lua/osc": {
+    "cpu_us": 553224,
+    "runs": 10938,
+    "record_wait_us": {
+     "p50": 24,
+     "p90": 38,
+     "p99": 76,
+     "n": 10938,
+     "max": 97110
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 22,
+     "p99": 59,
+     "n": 10938,
+     "max": 238
+    }
+   },
+   "app.t000 mpv/0/ao": {
+    "cpu_us": 268280,
+    "runs": 13047,
+    "record_wait_us": {
+     "p50": 25,
+     "p90": 58,
+     "p99": 99,
+     "n": 13047,
+     "max": 1873
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 66,
+     "p99": 109,
+     "n": 13047,
+     "max": 236
+    }
+   },
+   "app.t001 mpv/0/demux": {
+    "cpu_us": 188565,
+    "runs": 16302,
+    "record_wait_us": {
+     "p50": 6,
+     "p90": 73,
+     "p99": 115,
+     "n": 16302,
+     "max": 164
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 94,
+     "p99": 132,
+     "n": 16302,
+     "max": 234
+    }
+   },
+   "app.t013 mpv/0/vo": {
+    "cpu_us": 10506,
+    "runs": 261,
+    "record_wait_us": {
+     "p50": 45,
+     "p90": 77,
+     "p99": 112,
+     "n": 261,
+     "max": 118
+    },
+    "sim_wait_us": {
+     "p50": 44,
+     "p90": 79,
+     "p99": 132,
+     "n": 261,
+     "max": 273
+    }
+   },
+   "app.t012 mpv/0/terminal/input": {
+    "cpu_us": 6296,
+    "runs": 300,
+    "record_wait_us": {
+     "p50": 25,
+     "p90": 29,
+     "p99": 72,
+     "n": 300,
+     "max": 109
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 300,
+     "max": 89
+    }
+   },
+   "app.t005 mpv/0/lua/stats": {
+    "cpu_us": 149,
+    "runs": 16,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 10,
+     "p99": 31,
+     "n": 16,
+     "max": 31
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 197,
+     "p99": 198,
+     "n": 16,
+     "max": 198
+    }
+   },
+   "app.t003 mpv/0/lua/console": {
+    "cpu_us": 141,
+    "runs": 16,
+    "record_wait_us": {
+     "p50": 5,
+     "p90": 15,
+     "p99": 39,
+     "n": 16,
+     "max": 39
+    },
+    "sim_wait_us": {
+     "p50": 0,
+     "p90": 147,
+     "p99": 188,
+     "n": 16,
+     "max": 188
+    }
+   }
+  },
+  "keystroke_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "keystroke_rows_censored": 0,
+  "app_latency_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_latency_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": 186,
+   "p90": 239,
+   "p99": 322,
+   "n": 6046,
+   "max": 1994
+  },
+  "job_us_sim": {
+   "p50": 210,
+   "p90": 268,
+   "p99": 333,
+   "n": 6046,
+   "max": 1995
+  },
+  "job_miss_record": 0.0,
+  "job_miss_sim": 0.0,
+  "last_run_end_us": {
+   "record": 299958327,
+   "sim": 299958301
+  }
+ },
+ "lag": {
+  "pooled_us": {
+   "p50": 0,
+   "p90": 37,
+   "p99": 103,
+   "n": 61914,
+   "max": 229
+  },
+  "share_over_1ms": 0.0,
+  "share_over_10ms": 0.0,
+  "by_100s_window_on_the_keystroke_path": {},
+  "threads_by_median_lag": [
+   [
+    "app.t006 mpv/0/lua/ytdl_hook",
+    {
+     "p50": 87,
+     "p90": 167,
+     "p99": 169,
+     "n": 16,
+     "max": 169
+    }
+   ],
+   [
+    "app.t005 mpv/0/lua/stats",
+    {
+     "p50": 51,
+     "p90": 188,
+     "p99": 190,
+     "n": 16,
+     "max": 190
+    }
+   ],
+   [
+    "app.t003 mpv/0/lua/console",
+    {
+     "p50": 28,
+     "p90": 133,
+     "p99": 140,
+     "n": 16,
+     "max": 140
+    }
+   ],
+   [
+    "app.t001 mpv/0/demux",
+    {
+     "p50": 10,
+     "p90": 76,
+     "p99": 114,
+     "n": 16302,
+     "max": 186
+    }
+   ],
+   [
+    "app.t000 mpv/0/ao",
+    {
+     "p50": 0,
+     "p90": 47,
+     "p99": 97,
+     "n": 13047,
+     "max": 229
+    }
+   ],
+   [
+    "app.t004 mpv/0/lua/osc",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 10938,
+     "max": 160
+    }
+   ],
+   [
+    "app.t007 mpv/0/mpv",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 1,
+     "n": 21018,
+     "max": 69
+    }
+   ],
+   [
+    "app.t012 mpv/0/terminal/input",
+    {
+     "p50": 0,
+     "p90": 0,
+     "p99": 0,
+     "n": 300,
+     "max": 0
+    }
+   ]
+  ],
+  "threads_never_woken_from_outside": []
+ }
+}

@@ -155,13 +155,27 @@ def main():
         if ev["how"] == "served" and q <= th[ev["seed"][0]]["runs"][ev["seed"][1]][0] < span:
             vi, vr = ev["served"]
             app_rec.append(th[vi]["runs"][vr][1] - th[ev["seed"][0]]["runs"][ev["seed"][1]][0])
-    serve_key = tuple(entry["params"]["threads"]["serve"])
+    serve_key = tuple(entry["params"]["threads"].get("serve") or ())
     seeded = {tuple(ev["seed"]) for ev in ph.get("events", [])}
     for si, t in enumerate(th):
         if tuple(t["key"]) == serve_key:   # D19: from the serving thread's own wake, its chain starting at a timer
             app_rec += [t["runs"][j][1] - t["runs"][j][0] for j in sorted(threads.timer_runs(ph, si))
                         if q <= t["runs"][j][0] < span and (si, j) not in seeded]
     app_sim = [r["value"] for r in res.rows if r["metric"] == "app_latency" and r["censored"] == 0]
+    # D22: a periodic entry's jobs — each cycle of the reference thread from its start to the end of its last run
+    # before the next start (the record's `t_in` plus its CPU), and the share longer than the cycle
+    job_rec, miss_rec = [], 0
+    cyc = ph.get("cycles")
+    if cyc:
+        runs = th[cyc[0]]["runs"]
+        starts = [j for j in cyc[1] if q <= runs[j][0] < span]
+        for c0, c1 in zip(starts, starts[1:]):
+            end = max(runs[j][1] + runs[j][2] for j in range(c0, c1))
+            job_rec.append(end - runs[c0][0])
+            miss_rec += job_rec[-1] > runs[c1][0] - runs[c0][0]
+    jobs = [r for r in res.rows if r["metric"] == "job" and r.get("value") is not None]
+    job_sim = [r["value"] for r in jobs]
+    miss_sim = sum(r["value"] > r["period_us"] for r in jobs)
     app_cens = sum(1 for r in res.rows if r["metric"] == "app_latency" and r["censored"] == 1)
 
     # ---- lag: how far each thread runs behind its record — at each WAIT that opens a run, the trace's ready line
@@ -201,7 +215,8 @@ def main():
         "entry": a.entry, "repeat": a.repeat, "phase": a.phase, "record_from_us": q, "span_us": take,
         "file": {"tasks": len(builds), "processes": len(processes), "wake_events": len(wakes) + sum(1 for b in builds for i in b.program if i["op"] == "WAIT_UNTIL"), "wakes_sent": sends,
                  "bytes": wl.stat().st_size, "keystrokes_marked": report["keystrokes_marked"],
-                 "events_marked": report.get("events_marked"), "timers_marked": report.get("timers_marked")},
+                 "events_marked": report.get("events_marked"), "timers_marked": report.get("timers_marked"),
+                 "cycles_marked": report.get("cycles_marked")},
         "sim": {"exit": p.returncode, "wall_s": round(wall, 2), "trace_lines": len(evs), "guards": res.guards[:10],
                 "guard_count": len(res.guards)},
         "replay": {"cpu_us_file": sum(cpu_file.values()), "cpu_us_trace": sum(cpu_tr.values()),
@@ -214,6 +229,9 @@ def main():
                    "keystroke_rows_censored": cens,
                    "app_latency_us_record": pct(app_rec), "app_latency_us_sim": pct(app_sim),
                    "app_rows_censored": app_cens,
+                   "job_us_record": pct(job_rec), "job_us_sim": pct(job_sim),
+                   "job_miss_record": round(miss_rec / len(job_rec), 5) if job_rec else None,
+                   "job_miss_sim": round(miss_sim / len(job_sim), 5) if job_sim else None,
                    "last_run_end_us": {"record": rec_last, "sim": last_end}},
         "lag": lag_summary,
     }

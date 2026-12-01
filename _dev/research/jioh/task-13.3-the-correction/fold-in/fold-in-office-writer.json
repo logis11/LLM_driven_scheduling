@@ -91,11 +91,12 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 35,
+     "resumes folded": 35,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -137,19 +138,19 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 43,
+     "resumes folded": 43,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
-     "block with no wakeup": 1,
+     "resumes folded": 1,
      "several wakeups for one block": 0
     }
    },
    "placed_at_depth": {},
    "quiet_wait_ms": {
     "driven": {
-     "max": 147.474,
+     "max": 169.843,
      "p50": 0.0,
      "p99": 0.267
     },
@@ -184,18 +185,19 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 32,
+     "resumes folded": 32,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
    "placed_at_depth": {},
    "quiet_wait_ms": {
     "driven": {
-     "max": 74.443,
+     "max": 95.482,
      "p50": 0.0,
      "p99": 0.051
     },
@@ -230,12 +232,12 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 32,
+     "resumes folded": 32,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
-     "block with no wakeup": 1,
+     "resumes folded": 1,
      "several wakeups for one block": 0
     }
    },
@@ -277,19 +279,19 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 30,
+     "resumes folded": 30,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
-     "block with no wakeup": 1,
+     "resumes folded": 1,
      "several wakeups for one block": 0
     }
    },
    "placed_at_depth": {},
    "quiet_wait_ms": {
     "driven": {
-     "max": 120.731,
+     "max": 144.298,
      "p50": 0.0,
      "p99": 0.0
     },
@@ -324,18 +326,19 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 30,
+     "resumes folded": 30,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
    "placed_at_depth": {},
    "quiet_wait_ms": {
     "driven": {
-     "max": 144.322,
+     "max": 158.737,
      "p50": 0.0,
      "p99": 0.0
     },
@@ -370,10 +373,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -415,10 +420,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -460,10 +467,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -505,10 +514,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -550,10 +561,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -595,10 +608,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -640,10 +655,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -685,10 +702,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 2
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },

@@ -239,3 +239,39 @@ In the operation phase the fold-in admits, beside the processes the snapshots an
 Ground: the driver logs each operation's process list at its trigger, and Kdenlive starts its `kdenlive_render` after the trigger, one a render. Read without the pattern, repeat 1's operation phase held only the GUI's process: its 27 `kdenlive_render` processes, 94.6 % of the phase's CPU, were not in the tree. The pattern admits one process more in Chrome's repeat 1 (no CPU) and one in Thunderbird's (0.01 % of the phase's CPU), none in GIMP's. Ranked over the whole phase, the 27 renders would be 27 processes and some 1,400 thread keys.
 
 Known effect, until plan step 9 (decision 22): the render's process is listed for the task's whole lifetime, as a launch's short-lived processes are (D16).
+
+## D21 — Where no switch-out state is recorded, a resume after preemption is folded into its run (2026-11-30, read while building)
+
+A stretch is the CPU between two voluntary blocks (D1). Where the record carries the switch-out state, the state ends a stretch. Where it carries none — the 2026-09-18 campaign's landings: Writer, GIMP, Kdenlive's driven phase and preview renders, and both mpv entries — a schedule-in with no wakeup event since the one before it is that run resumed after preemption, folded into it (`meas/threads/read.py`, `fold_resumes`), as the campaign's own reader folds it (`campaign/analyze.py`, `merge_resumes`; 9.5 D21, D39). Every other campaign the replay reads records the state.
+
+Ground: read without the fold, each such resume was a run of its own, woken at its recorded time, so the replay stopped the thread where the runner's other processes had preempted it and held it until the record resumed it. Over repeats 1 and 2, 9,258 of the 14,735 runs of GIMP's unsharp-mask phases were such resumes, cutting the 2.4 s filter, rule B1's own case, into pieces no policy could join; 283,235 of 678,179 in Kdenlive's preview renders; 20,233 of 279,630 in its scrub; 78 of 48,366 in Writer's typing. The streams of the three entries are folded again and published anew.
+
+## D22 — A replayed periodic entry's job is one cycle of its reference thread, from its recorded start to the next (2026-11-30, 인지오)
+
+The call (`video-call`), `video-player` and `audio-player` replay their recorded threads. Each cycle start of the reference thread — `utility/AudioWorkerThre` each wake, `vo` each run of 1 ms or more (its frame copy), `ao` its first wake after 5 ms of silence, the campaign's own rule (9.5 D75) — waits on `cycle:<task>`, ended by an exogenous wake at its recorded time. Job k starts at the k-th cycle start and is due at the (k+1)-th, the deadline 9.5 D74 gives a playback job; it completes when the thread reaches its next `cycle:` wait, its own work of the cycle done (decision 15). What the thread waits for inside a cycle comes at its recorded time (D10). The entry plays its one `play` phase over its whole lifetime, as its job did. No input reaches these entries: they have no input-serving thread and no `app_latency` rows; the main process's main thread is the one the focus names (D9).
+
+Ground: the reference threads' recorded cycle starts, repeat 1, against a fixed grid at their mean period — the call's 48,000 starts on 10,000.0 µs within −6 µs and +8 µs (p1, p99); `ao`'s 6,047 on 49,610.7 µs within −4.6 ms and +0.4 ms; `vo`'s 9,006 on 33,312.6 µs drifting −136 ms to +103 ms (−139 ms to +108 ms at the extremes), mpv timing its frames to the audio clock (`--video-sync=audio`). A `TIMER` grid would start `vo`'s jobs where the record shows no frame, while the runs inside each cycle replay at their recorded times; the recorded starts follow the record for all three.
+
+## D23 — A video cycle starts at the frame's timer wake before its copy (2026-11-30, 인지오)
+
+A cycle of `vo`, the video entry's reference thread (D22), starts at its last timer wake in the 5 ms before each frame copy (its run of 1 ms or more, 9.5 D75), or at the copy itself where it has none. A frame's preparation — the timer wake and the round trips to the X server that end in the copy's wake — and its copy are one job. The audio and the call's cycles keep D75's starts.
+
+Ground: in repeat 1 `vo` wakes on its timer before 8,942 of its 9,006 copies, a median 1.14 ms before (p99 2.67 ms), and makes 8–10 short round trips to the X server, about 50 µs each, before the X server's reply wakes the copy. Started at the copy, a cycle holds the next frame's preparation at its end: the record's own jobs run p50 33.3 ms on a 33.3 ms period and 23.1 % outlast their cycle. Started at the timer wake, they run p50 4.7 ms (p90 22.2 ms, p99 28.9 ms, the tail `vo`'s small runs after the copy that mpv's core wakes) and none outlasts its cycle.
+
+## D24 — The call's launch is the call opened in the running browser, and a launch's command lines are read at the snapshots' width (2026-11-30, 인지오)
+
+The call's pooled launch is read as the desktop campaign reads it (9.10 D134): the call opened in a browser already launched and settled, from the `traced.call open` edge to the settle's end, over the threads `launch.seed.tsv` lists at the opening and their descendants. Every launch's command lines are read cut at 120 characters, the width the steady state's snapshots hold them at (`meas/probe/snapshot.py`), so a process has one D1 key in its launch and its steady state and its threads continue into it (D13).
+
+Ground: the call's recording starts at the opening; the browser's processes forked before it and have no fork rows, so the launch's own rule finds Chrome's root thread alone (one thread, 589 ms of CPU in repeat 1), where the seed's rule finds 121 threads in 13 processes. The call's browser command line holds the fake media device's flags and runs past 120 characters: the play's snapshots hold it without its page and read the process as `main`, the launch's tree listing whole as `main:page.html`. Cut at 120 characters, every other pooled launch's processes — Chrome's, Thunderbird's, Writer's, Kdenlive's, both mpv entries' — read as before.
+
+## D25 — A replayed task the timeline names otherwise than its record takes the name on its process (2026-11-30, read while building)
+
+Where a timeline names a replayed task otherwise than the recorded name of the process its focus names, that process takes the timeline's name, and so does each of its threads recorded under the process's own comm; the threads the program names itself keep theirs. A task named as recorded compiles as before.
+
+Ground: the familiarity tiers' descriptive and opaque names (c5-t4, c5-t5) and the name collision (c6-alias, 9.20 decision 8) are mpv's two instances under other names; replayed, both read `mpv`. A process launched under another name takes it at exec, its main thread with it, while mpv names its own threads (`vo`, `ao`, `demux`) after.
+
+## D26 — The call's launch and its play keep the threads each Chrome build records (2026-12-01, 인지오)
+
+The call's launch and its play are replayed as each recorded them, and the library states that they are two Chrome builds whose call renderer names its media thread pool otherwise, with the share of each launch's CPU that continues into the play.
+
+Ground: the play is recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`). The call's renderer, `renderer#0` in both, runs its media work on `ThreadPoolForeg` threads in the play and on 21 `ThreadPoolPrese` threads in each launch, 79 % to 83 % of the launch's CPU. By the D1 key (D13), 68 threads continue, 16 % to 20 % of each launch's CPU; Chrome's own launch, under the same two builds, continues about 80 % of its CPU, its page load not running on that pool. No record names the two pools one pool.

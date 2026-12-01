@@ -1,10 +1,10 @@
 [
  {
   "edge": true,
-  "expected": 65.451,
+  "expected": 62.166,
   "observed": 722,
   "p": 0.0,
-  "ratio": 11.031,
+  "ratio": 11.614,
   "wakee": [
    "gimp",
    0,
@@ -39,10 +39,10 @@
  },
  {
   "edge": true,
-  "expected": 1664.488,
+  "expected": 1663.53,
   "observed": 5770,
   "p": 0.0,
-  "ratio": 3.467,
+  "ratio": 3.469,
   "wakee": [
    "script-fu",
    0,

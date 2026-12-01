@@ -7,17 +7,18 @@
  "file": {
   "tasks": 3,
   "processes": 4,
-  "wake_events": 7273,
+  "wake_events": 2677,
   "wakes_sent": 49,
-  "bytes": 496404,
+  "bytes": 206932,
   "keystrokes_marked": 0,
   "events_marked": 49,
-  "timers_marked": 196
+  "timers_marked": 277,
+  "cycles_marked": 0
  },
  "sim": {
   "exit": 0,
-  "wall_s": 0.04,
-  "trace_lines": 22025,
+  "wall_s": 0.02,
+  "trace_lines": 8669,
   "guards": [],
   "guard_count": 0
  },
@@ -31,72 +32,72 @@
  },
  "timing": {
   "wait_us_record": {
-   "p50": 19,
-   "p90": 3000,
-   "p99": 3006,
-   "n": 7322,
-   "max": 5000
+   "p50": 9,
+   "p90": 23,
+   "p99": 2286,
+   "n": 2726,
+   "max": 3149
   },
   "wait_us_sim": {
    "p50": 0,
-   "p90": 2962,
-   "p99": 2986,
-   "n": 7322,
-   "max": 3083
+   "p90": 7,
+   "p99": 9709,
+   "n": 2726,
+   "max": 46919
   },
   "busiest_threads": {
    "app.t001 gimp/0/gimp": {
     "cpu_us": 129795828,
-    "runs": 4460,
+    "runs": 1296,
     "record_wait_us": {
-     "p50": 19,
-     "p90": 3000,
-     "p99": 3004,
-     "n": 4460,
+     "p50": 16,
+     "p90": 23,
+     "p99": 2360,
+     "n": 1296,
      "max": 3149
     },
     "sim_wait_us": {
      "p50": 0,
-     "p90": 2953,
-     "p99": 2987,
-     "n": 4460,
-     "max": 3083
+     "p90": 0,
+     "p99": 4265,
+     "n": 1296,
+     "max": 46919
     }
    },
    "app.t000 gimp/0/async": {
     "cpu_us": 11678750,
-    "runs": 1416,
+    "runs": 67,
     "record_wait_us": {
-     "p50": 2998,
-     "p90": 3002,
-     "p99": 3014,
-     "n": 1416,
-     "max": 5000
+     "p50": 9,
+     "p90": 2402,
+     "p99": 2589,
+     "n": 67,
+     "max": 2589
     },
     "sim_wait_us": {
-     "p50": 8,
-     "p90": 2977,
-     "p99": 2988,
-     "n": 1416,
-     "max": 2996
+     "p50": 0,
+     "p90": 0,
+     "p99": 5485,
+     "n": 67,
+     "max": 5485
     }
    },
    "app.t002 script-fu/0/script-fu": {
     "cpu_us": 45773,
-    "runs": 1446,
+    "runs": 1363,
     "record_wait_us": {
      "p50": 6,
-     "p90": 23,
-     "p99": 1516,
-     "n": 1446,
-     "max": 2934
+     "p90": 18,
+     "p99": 60,
+     "n": 1363,
+     "max": 2851
     },
     "sim_wait_us": {
      "p50": 0,
-     "p90": 2,
-     "p99": 32,
-     "n": 1446,
-     "max": 2929
+     "p90": 42,
+     "p99": 9712,
+     "n": 1363,
+     "max": 15931
     }
    }
   },
@@ -116,20 +117,36 @@
   },
   "keystroke_rows_censored": 0,
   "app_latency_us_record": {
-   "p50": 15,
-   "p90": 259,
-   "p99": 320,
-   "n": 245,
+   "p50": 9,
+   "p90": 252,
+   "p99": 309,
+   "n": 326,
    "max": 1827
   },
   "app_latency_us_sim": {
    "p50": 0,
-   "p90": 204,
-   "p99": 262,
-   "n": 245,
+   "p90": 199,
+   "p99": 251,
+   "n": 326,
    "max": 1766
   },
   "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
   "last_run_end_us": {
    "record": 598166479,
    "sim": 598166459
@@ -138,13 +155,13 @@
  "lag": {
   "pooled_us": {
    "p50": 0,
-   "p90": 0,
-   "p99": 2990,
-   "n": 7322,
-   "max": 3084
+   "p90": 7957,
+   "p99": 15840,
+   "n": 2726,
+   "max": 113015
   },
-  "share_over_1ms": 0.0653,
-  "share_over_10ms": 0.0,
+  "share_over_1ms": 0.1456,
+  "share_over_10ms": 0.0172,
   "by_100s_window_on_the_keystroke_path": {},
   "threads_by_median_lag": [
    [
@@ -152,29 +169,29 @@
     {
      "p50": 0,
      "p90": 0,
-     "p99": 2983,
-     "n": 1416,
-     "max": 2991
+     "p99": 5470,
+     "n": 67,
+     "max": 5470
     }
    ],
    [
     "app.t001 gimp/0/gimp",
     {
      "p50": 0,
-     "p90": 122,
-     "p99": 2992,
-     "n": 4460,
-     "max": 3084
+     "p90": 0,
+     "p99": 98940,
+     "n": 1296,
+     "max": 113015
     }
    ],
    [
     "app.t002 script-fu/0/script-fu",
     {
      "p50": 0,
-     "p90": 0,
-     "p99": 0,
-     "n": 1446,
-     "max": 0
+     "p90": 9618,
+     "p99": 15149,
+     "n": 1363,
+     "max": 15923
     }
    ]
   ],

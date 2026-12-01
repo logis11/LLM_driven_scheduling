@@ -1,0 +1,591 @@
+[
+ {
+  "edge": false,
+  "expected": 194.725,
+  "observed": 11,
+  "p": 1.0,
+  "ratio": 0.056,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "ao",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 64.106,
+  "observed": 435443,
+  "p": 0.0,
+  "ratio": 6792.548,
+  "wakee": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "ao",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.002,
+  "observed": 2,
+  "p": 1.8975205199067577e-06,
+  "ratio": 1025.982,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 130.039,
+  "observed": 72,
+  "p": 0.9999999893057973,
+  "ratio": 0.554,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0003300656916130331,
+  "ratio": 3029.2,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0003300640198236007,
+  "ratio": 3029.215,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 42.825,
+  "observed": 87,
+  "p": 2.0934440288416813e-09,
+  "ratio": 2.032,
+  "wakee": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.337,
+  "observed": 3,
+  "p": 0.9514788065291933,
+  "ratio": 0.473,
+  "wakee": [
+   "mpv",
+   0,
+   "terminal/input",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.079,
+  "observed": 23,
+  "p": 1.3779720485845328e-48,
+  "ratio": 292.923,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 29,
+  "p": 5.321746831106111e-144,
+  "ratio": 216648.118,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 24,
+  "p": 1.7644898245470464e-117,
+  "ratio": 179295.91,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 386.829,
+  "observed": 1,
+  "p": 1.0,
+  "ratio": 0.003,
+  "wakee": [
+   "mpv",
+   0,
+   "ao",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.017,
+  "observed": 16,
+  "p": 1.714320575438469e-42,
+  "ratio": 958.35,
+  "wakee": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.009,
+  "observed": 15,
+  "p": 3.1376531882674907e-43,
+  "ratio": 1590.847,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 12,
+  "p": 1.654196639093833e-39,
+  "ratio": 3868.126,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.003,
+  "observed": 1,
+  "p": 0.0030974556424977133,
+  "ratio": 322.345,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 131.084,
+  "observed": 156162,
+  "p": 0.0,
+  "ratio": 1191.312,
+  "wakee": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 19.173,
+  "observed": 3,
+  "p": 0.9999990388490806,
+  "ratio": 0.156,
+  "wakee": [
+   "mpv",
+   0,
+   "terminal/input",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.074,
+  "observed": 11,
+  "p": 8.020518136356544e-21,
+  "ratio": 149.488,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 11,
+  "p": 2.6214820534245142e-51,
+  "ratio": 88856.247,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.069,
+  "observed": 1,
+  "p": 0.06663273774723076,
+  "ratio": 14.502,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 619.146,
+  "observed": 225270,
+  "p": 0.0,
+  "ratio": 363.84,
+  "wakee": [
+   "mpv",
+   0,
+   "ao",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.03,
+  "observed": 502133,
+  "p": 0.0,
+  "ratio": 16676321.386,
+  "wakee": [
+   "mpv",
+   0,
+   "demux",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.017,
+  "observed": 437,
+  "p": 0.0,
+  "ratio": 26364.136,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 630.781,
+  "observed": 157101,
+  "p": 0.0,
+  "ratio": 249.058,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 452,
+  "p": 0.0,
+  "ratio": 70971.953,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/stats",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 457,
+  "p": 0.0,
+  "ratio": 71757.382,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/ytdl_hook",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 30.688,
+  "observed": 3,
+  "p": 0.9999999999763562,
+  "ratio": 0.098,
+  "wakee": [
+   "mpv",
+   0,
+   "terminal/input",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 14,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "mpv",
+   0,
+   "vo",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "mpv",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 25,
+  "p": 2.250461029728063e-94,
+  "ratio": 13683.362,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/console",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "vo",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 6.538,
+  "observed": 47,
+  "p": 1.3746783748395358e-24,
+  "ratio": 7.188,
+  "wakee": [
+   "mpv",
+   0,
+   "lua/osc",
+   0
+  ],
+  "waker": [
+   "mpv",
+   0,
+   "vo",
+   0
+  ]
+ }
+]

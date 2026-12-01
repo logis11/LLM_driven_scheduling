@@ -88,13 +88,13 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 9905,
+     "resumes folded": 9905,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 2
     },
     "op": {
-     "block with no wakeup": 141892,
+     "resumes folded": 141892,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1606,
      "waker's run before the read": 216
@@ -103,14 +103,14 @@
    "ops": 27,
    "quiet_wait_ms": {
     "driven": {
-     "max": 79.279,
+     "max": 80.194,
      "p50": 0.0,
-     "p99": 38.481
+     "p99": 38.649
     },
     "op": {
-     "max": 1364.987,
-     "p50": 1.413,
-     "p99": 825.167
+     "max": 4594.927,
+     "p50": 4.997,
+     "p99": 2708.496
     }
    },
    "run_id": "35337753822",
@@ -136,12 +136,12 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 10328,
+     "resumes folded": 10328,
      "several wakeups for one block": 0,
      "waker's run before the read": 4
     },
     "op": {
-     "block with no wakeup": 141343,
+     "resumes folded": 141343,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1099,
      "waker's run before the read": 647
@@ -155,9 +155,9 @@
      "p99": 41.168
     },
     "op": {
-     "max": 1370.809,
+     "max": 6092.218,
      "p50": 0.0,
-     "p99": 841.342
+     "p99": 3178.451
     }
    },
    "run_id": "35332161302",
@@ -183,13 +183,13 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 10873,
+     "resumes folded": 10873,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
-     "block with no wakeup": 142748,
+     "resumes folded": 142748,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1251,
      "waker's run before the read": 468
@@ -200,12 +200,12 @@
     "driven": {
      "max": 70.673,
      "p50": 0.0,
-     "p99": 39.114
+     "p99": 39.223
     },
     "op": {
-     "max": 1367.866,
+     "max": 4701.927,
      "p50": 0.0,
-     "p99": 758.468
+     "p99": 2794.193
     }
    },
    "run_id": "35332161302",
@@ -221,8 +221,8 @@
   "r04": {
    "events": {
     "driven": {
-     "x placed": 765,
-     "x served": 750
+     "x placed": 764,
+     "x served": 751
     },
     "op": {
      "x placed": 135,
@@ -231,13 +231,13 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 10083,
+     "resumes folded": 10083,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 2
     },
     "op": {
-     "block with no wakeup": 141523,
+     "resumes folded": 141523,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1413,
      "waker's run before the read": 416
@@ -251,9 +251,9 @@
      "p99": 39.314
     },
     "op": {
-     "max": 1402.924,
+     "max": 3739.48,
      "p50": 0.0,
-     "p99": 774.011
+     "p99": 2304.079
     }
    },
    "run_id": "35332161302",
@@ -279,13 +279,13 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 10373,
+     "resumes folded": 10373,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 2
     },
     "op": {
-     "block with no wakeup": 142386,
+     "resumes folded": 142386,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1547,
      "waker's run before the read": 301
@@ -296,12 +296,12 @@
     "driven": {
      "max": 72.151,
      "p50": 0.0,
-     "p99": 37.736
+     "p99": 37.791
     },
     "op": {
-     "max": 1366.668,
+     "max": 4280.486,
      "p50": 0.0,
-     "p99": 740.894
+     "p99": 2354.713
     }
    },
    "run_id": "35430724508",
@@ -327,11 +327,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1279,
      "waker's run before the read": 744
@@ -373,11 +375,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1378,
      "waker's run before the read": 507
@@ -419,11 +423,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1094,
      "waker's run before the read": 628
@@ -465,11 +471,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1164,
      "waker's run before the read": 614
@@ -511,11 +519,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 2
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1320,
      "waker's run before the read": 602
@@ -557,11 +567,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1572,
      "waker's run before the read": 225
@@ -603,11 +615,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 900,
      "waker's run before the read": 959
@@ -649,10 +663,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1298,
      "waker's run before the read": 570
@@ -694,11 +710,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1354,
      "waker's run before the read": 439
@@ -740,11 +758,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1164,
      "waker's run before the read": 551
@@ -786,11 +806,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 985,
      "waker's run before the read": 786
@@ -832,10 +854,12 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker's run before the read": 4
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1446,
      "waker's run before the read": 420
@@ -877,11 +901,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 980,
      "waker's run before the read": 795
@@ -923,11 +949,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 2
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1183,
      "waker's run before the read": 697
@@ -969,11 +997,13 @@
    },
    "odd": {
     "driven": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1,
      "waker's run before the read": 3
     },
     "op": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker not running at its wakeup": 1470,
      "waker's run before the read": 389
@@ -1008,6 +1038,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1032,6 +1063,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1056,6 +1088,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1080,6 +1113,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1104,6 +1138,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1128,6 +1163,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1152,6 +1188,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1176,6 +1213,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1200,6 +1238,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1224,6 +1263,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1248,6 +1288,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker's run before the read": 1
     }
@@ -1273,6 +1314,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1297,6 +1339,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1321,6 +1364,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1345,6 +1389,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     }
    },
@@ -1369,6 +1414,7 @@
    },
    "odd": {
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0,
      "waker's run before the read": 1
     }

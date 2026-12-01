@@ -12,7 +12,8 @@
   "bytes": 158821,
   "keystrokes_marked": 0,
   "events_marked": 12,
-  "timers_marked": 178
+  "timers_marked": 178,
+  "cycles_marked": 0
  },
  "sim": {
   "exit": 0,
@@ -220,6 +221,22 @@
    "max": 424
   },
   "app_rows_censored": 0,
+  "job_us_record": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_us_sim": {
+   "p50": null,
+   "p90": null,
+   "p99": null,
+   "n": 0,
+   "max": null
+  },
+  "job_miss_record": null,
+  "job_miss_sim": null,
   "last_run_end_us": {
    "record": 240390154,
    "sim": 240390136

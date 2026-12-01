@@ -35,14 +35,15 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 9,
+     "resumes folded": 9,
      "several wakeups for one block": 0
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     },
     "op": {
-     "block with no wakeup": 4596,
+     "resumes folded": 4596,
      "several wakeups for one block": 0
     }
    },
@@ -55,9 +56,9 @@
     },
     "idle": null,
     "op": {
-     "max": 959.726,
+     "max": 2592.567,
      "p50": 0.0,
-     "p99": 454.1
+     "p99": 2319.981
     }
    },
    "run_id": "35332161302",
@@ -85,14 +86,15 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 11,
+     "resumes folded": 11,
      "several wakeups for one block": 0
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     },
     "op": {
-     "block with no wakeup": 4662,
+     "resumes folded": 4662,
      "several wakeups for one block": 0
     }
    },
@@ -105,9 +107,9 @@
     },
     "idle": null,
     "op": {
-     "max": 712.03,
+     "max": 2548.844,
      "p50": 0.0,
-     "p99": 401.537
+     "p99": 2367.453
     }
    },
    "run_id": "35336583064",
@@ -135,14 +137,15 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 4,
+     "resumes folded": 4,
      "several wakeups for one block": 0
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     },
     "op": {
-     "block with no wakeup": 4586,
+     "resumes folded": 4586,
      "several wakeups for one block": 0
     }
    },
@@ -155,9 +158,9 @@
     },
     "idle": null,
     "op": {
-     "max": 1087.614,
+     "max": 2521.872,
      "p50": 0.0,
-     "p99": 475.87
+     "p99": 2303.646
     }
    },
    "run_id": "35332161302",
@@ -185,14 +188,15 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 6,
+     "resumes folded": 6,
      "several wakeups for one block": 0
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     },
     "op": {
-     "block with no wakeup": 4445,
+     "resumes folded": 4445,
      "several wakeups for one block": 0
     }
    },
@@ -205,9 +209,9 @@
     },
     "idle": null,
     "op": {
-     "max": 1081.889,
+     "max": 2517.728,
      "p50": 0.0,
-     "p99": 525.945
+     "p99": 2299.495
     }
    },
    "run_id": "35332161302",
@@ -235,14 +239,15 @@
    },
    "odd": {
     "driven": {
-     "block with no wakeup": 8,
+     "resumes folded": 8,
      "several wakeups for one block": 0
     },
     "idle": {
+     "resumes folded": 0,
      "several wakeups for one block": 0
     },
     "op": {
-     "block with no wakeup": 4602,
+     "resumes folded": 4602,
      "several wakeups for one block": 0
     }
    },
@@ -255,9 +260,9 @@
     },
     "idle": null,
     "op": {
-     "max": 916.724,
+     "max": 2502.887,
      "p50": 0.0,
-     "p99": 424.575
+     "p99": 2303.316
     }
    },
    "run_id": "35430758081",

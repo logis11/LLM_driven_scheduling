@@ -86,7 +86,32 @@ THREADS = {
         '      # (dataset/thread-streams.yaml); the main thread delivers and serves the keystrokes (changelog D1, D12, D13)',
         '      threads:',
         '        {entry: office-writer, deliver: [soffice.bin, 0, soffice.bin, 0], serve: [soffice.bin, 0, soffice.bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}',
-    ],    "image-editor": [
+    ],
+    "video-call": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 45 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        "      # cycle of the audio service's `AudioWorkerThre`, the reference thread, from each recorded start to the next",
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D22)',
+        '      threads:',
+        '        {entry: video-call, deliver: [main, 0, chrome, 0], cycle: ["utility:audio.mojom.AudioService", 0, AudioWorkerThre, 0], sampling: per-task, source: "meas-ci:playback:2026-09-20"}',
+    ],
+    "video-player": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 24 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        "      # cycle of the video output thread `vo`, the reference thread, from each frame's timer wake to the next",
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21–D23)',
+        '      threads:',
+        '        {entry: video-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, vo, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}',
+    ],
+    "audio-player": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 31 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        '      # cycle of the audio output thread `ao`, the reference thread, from each recorded start to the next',
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21, D22)',
+        '      threads:',
+        '        {entry: audio-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, ao, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}',
+    ],
+    "image-editor": [
         '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
         '      # the 5 pooled repeats, an unsharp mask one recorded filter (dataset/thread-streams.yaml); the main thread',
         "      # delivers and serves the pointer events and runs the filter, the driver's requests reaching it through",
@@ -107,6 +132,7 @@ THREADS = {
 
 THREAD_NOTES = {
     "image-editor": "13.3: `script-fu`, a process of the tree and a telemetry entry (the 13.3 spec, decision 17), is the measurement's own driver channel, the Script-Fu server through which the driver sends each unsharp-mask request; its own wakes are not rows of `app_latency`, and a request's chain through it to the main thread is one row a filter (changelog D17). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 2): whether GIMP's main thread serves a pointer event that arrives during the filter is not measured. The operation phase drove no pointer event, and the 2 to 4 sub-millisecond sleeps a repeat's filters hold, each ended by the X server, show the main thread touching its X connection, not what it does with an input event. A pointer event the X server delivers while the main thread runs makes no wakeup and is not in the record, so the entry's `app_latency` rows hold only the pointer events that found the main thread blocked (changelog D18).",
+    "video-call": "13.3: the call's play and its launch are two Chrome builds — the play recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch, the call opened in the running browser (9.10 D134), under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`) — and the call's renderer does its media work on a thread pool each names otherwise: `ThreadPoolForeg` in the play, `ThreadPoolPrese` in the launch, 21 threads and 79 % to 83 % of each launch's CPU. A launch's thread continues into the play by its D1 key (changelog D13, D24): 68 threads, 16 % to 20 % of each launch's CPU, continue; the launch's `ThreadPoolPrese` threads end with the launch and the play's `ThreadPoolForeg` threads start with the play (changelog D26).",
 }
 
 VENUE_BOUND = {

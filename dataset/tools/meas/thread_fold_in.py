@@ -32,6 +32,8 @@ each phase read — `idle` from its stated second, `driven` from its start — t
              scored row's start, D3), `seed` and `served` [thread index, run index], `how` `served` (the record's chain
              reaches the input-serving thread), `placed` (D4 placed a hop) or `no seed`, `hops`
              [[sender, run, offset µs, receiver, run, receiver's WAIT offset µs, recorded|placed]];
+  cycles     (a periodic entry's `play` phase, D22) [reference thread index, [run index, …]]: the runs of the
+             reference thread that start a cycle, by the entry's rule (9.5 D75);
   events     (every phase without a keystroke stream, the launch's among them) [{kind, seed, served, how, hops}]:
              each injected event (D17) — a run the measurement's own input woke, `kind` its waker (`x`: the X server
              relaying `xdotool`'s keys, clicks and drags; `harness`: the driver's request, GIMP's through `script-fu`)
@@ -142,9 +144,58 @@ ENTRIES = {
                                     (1, 37272498504), (2, 37272194466), (3, 37272194466), (4, 37272194466),
                                     (5, 37272194466))],
                                 "landing": "meas-desktop-launch-kdenlive-r*-full", "repeats": 5}},
+    # the periodic entries (decision 15, D22): the reference thread's cycles marked by the campaign's own rule (9.5
+    # D75: `each` its every wake, `frame` its runs of 1 ms or more, `silence` its first wake after 5 ms of silence;
+    # D23: `timer-frame` the timer wake before each frame copy);
+    # no input reaches them, so no input-serving thread; the delivering key the main process's main thread, which the
+    # focus names (D9)
+    "video-call": {"release": "meas-ci-2026-09-20", "source": "meas-ci:playback:2026-09-20",
+                   "assets": ["meas-playback-webrtc.zip"], "landing": "meas-playback-webrtc-r*-full", "exclude": set(),
+                   "repeats": 45, "phases": {"play": 0.0}, "deliver": ("main", 0, "chrome", 0), "kind": "chromium",
+                   "cycle": {"key": ("utility:audio.mojom.AudioService", 0, "AudioWorkerThre", 0), "rule": "each"},
+                   "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                              "assets": [f"meas-desktop-launch-webrtc-r{r}.zip" for r in range(1, 6)],
+                              "landing": "meas-desktop-launch-webrtc-r*-full", "repeats": 5}},
+    "video-player": {"release": "meas-ci-2026-09-18", "source": "meas-ci:playback:2026-09-18",
+                     "assets": ["meas-playback-six.zip"], "landing": "meas-playback-mpv-video-r*-full", "exclude": set(),
+                     "repeats": 24, "phases": {"play": 0.0}, "deliver": ("mpv", 0, "mpv", 0), "kind": "comm",
+                     "cycle": {"key": ("mpv", 0, "vo", 0), "rule": "timer-frame"},
+                     "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                                "assets": [f"meas-desktop-launch-mpv-video-r{r}.zip" for r in range(1, 6)],
+                                "landing": "meas-desktop-launch-mpv-video-r*-full", "repeats": 5}},
+    "audio-player": {"release": "meas-ci-2026-09-18", "source": "meas-ci:playback:2026-09-18",
+                     "assets": ["meas-playback-six.zip"], "landing": "meas-playback-mpv-audio-r*-full", "exclude": set(),
+                     "repeats": 31, "phases": {"play": 0.0}, "deliver": ("mpv", 0, "mpv", 0), "kind": "comm",
+                     "cycle": {"key": ("mpv", 0, "ao", 0), "rule": "silence"},
+                     "launch": {"release": "meas-ci-desktop-2026-10-04b", "source": "meas-ci:desktop:2026-10-04b",
+                                "assets": [f"meas-desktop-launch-mpv-audio-r{r}.zip" for r in range(1, 6)],
+                                "landing": "meas-desktop-launch-mpv-audio-r*-full", "repeats": 5}},
 }
 
-QUIET_DRAWS = 20000   # instants drawn per phase to read the wait to a quiescent point (D2's overlap)
+QUIET_DRAWS = 20000
+SILENCE_US = 5000   # 9.5 D75: an audio cycle's start, the first wake of `ao` after 5 ms of silence
+FRAME_US = 1000     # 9.5 D75: a video cycle's start, each run of `vo` of 1 ms or more, its frame copy
+LEAD_US = 5000      # D23: how far before its copy a frame's own timer wake is looked for
+
+
+def cycle_runs(stretches, rule):
+    """D22: the indices of the reference thread's stretches that start a cycle, by the entry's rule (9.5 D75)."""
+    if rule == "each":
+        return list(range(len(stretches)))
+    if rule == "frame":
+        return [j for j, s in enumerate(stretches) if s["cpu"] >= FRAME_US]
+    if rule == "timer-frame":   # D23: the frame's own timer wake before its copy, within 5 ms, else the copy
+        out = []
+        for c in (j for j, s in enumerate(stretches) if s["cpu"] >= FRAME_US):
+            j = c - 1
+            while j >= 0 and stretches[c]["ready"] - stretches[j]["ready"] < LEAD_US and stretches[j]["waker"] != "swapper":
+                j -= 1
+            hit = j >= 0 and stretches[j]["waker"] == "swapper" and stretches[c]["ready"] - stretches[j]["ready"] < LEAD_US
+            out.append(j if hit else c)
+        return sorted(set(out))
+    if rule == "silence":
+        return [j for j, s in enumerate(stretches) if j == 0 or s["ready"] - stretches[j - 1]["t_end"] >= SILENCE_US]
+    raise ValueError(f"no cycle rule {rule!r}")   # instants drawn per phase to read the wait to a quiescent point (D2's overlap)
 
 
 def sources(spec):
@@ -256,10 +307,10 @@ def kind_check(reads):
 
 def serve_of(ph, tkey, spec):
     """The phase's input-serving thread (the entry's `serve` key), or None where the phase holds none."""
-    return next((t for t in ph["threads"] if tkey[t] == spec["serve"]), None)
+    return next((t for t in ph["threads"] if tkey[t] == spec.get("serve")), None) if spec.get("serve") else None
 
 
-def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None):
+def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycle=None):
     th = ph["threads"]
     gone = unlisted(ph)
     pids = sorted((p for p in ph["procs"] if p not in gone), key=lambda p: prank.get(p, ("~", p)))
@@ -296,6 +347,11 @@ def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None):
                 k["hops"] = [[tidx[a], b, o, tidx[r], rj, ro, h] for a, b, o, r, rj, ro, h in c["hops"]]
             ks.append(k)
         doc["keystrokes"] = ks
+    if cycle:   # D22: the reference thread's cycle starts, [thread index, [run index, …]]
+        ref = next((t for t in tids if tkey[t] == tuple(cycle["key"])), None)
+        if ref is None:
+            raise SystemExit(f"no reference thread keyed {cycle['key']} in the phase")
+        doc["cycles"] = [tidx[ref], cycle_runs(th[ref]["stretches"], cycle["rule"])]
     if events:   # a phase with none carries no list, so a stream with no injected event is as it was before D17
         doc["events"] = [{"kind": c["kind"], "seed": [tidx[c["seed"][0]], c["seed"][1]],
                           "served": [tidx[c["served"][0]], c["served"][1]] if c.get("served") else None,
@@ -376,7 +432,8 @@ def build(root, entry, work):
             events = None if chains is not None else event_chains(ph, edges, tkey, serve_of(ph, tkey, src), event_path)
             if events is not None:
                 rrep.setdefault("events", {})[name] = dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))
-            doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events)
+            doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events,
+                            src.get("cycle") if name == "play" else None)
             if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
                 t0 = ph["t0"] * 1e6
                 doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)

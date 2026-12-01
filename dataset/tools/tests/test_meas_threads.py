@@ -306,3 +306,27 @@ def test_an_operation_s_own_processes_are_ranked_within_their_operation():
     tkey, prank = keys([ph])
     assert prank[11] == ("kdenlive_render", 0) and prank[10] == ("kdenlive_render", 1) and prank[20] == ("kdenlive_render", 0)
     assert tkey[11] == tkey[20] == ("kdenlive_render", 0, "kdenlive_render", 0)
+
+
+def test_where_no_switch_out_state_is_recorded_a_resume_after_preemption_is_folded_into_its_run(tmp_path):
+    """D21: the 2026-09-18 campaign records no switch-out state; a schedule-in with no wakeup event since the one
+    before it is the run resumed after preemption (9.5 D21), one stretch with it, not a run of its own."""
+    rows = [_row(0.9999, 0.1, "Runner.Worker", 900, 900),
+            _row(1.1000, 1.0, "gimp", 100, 100, state=""), _row(1.1050, 1.0, "gimp", 100, 100, state=""),
+            _row(1.2000, 1.0, "gimp", 100, 100, state="")]
+    wakes = [_wake(1.1000, "Xvfb[50]", "gimp[100/100]"), _wake(1.2000, "swapper[0]", "gimp[100/100]")]
+    _landing(tmp_path, "op", rows, wakes, [{"pid": 100, "comm": "gimp", "cmd": "gimp"}])
+    ph = read_phase(str(tmp_path), "op", 0.0, "comm")
+    st = ph["threads"][100]["stretches"]
+    assert [(s["waker"], s["cpu"], len(s["segs"])) for s in st] == [("x", 2000, 2), ("swapper", 1000, 1)]
+    assert ph["odd"]["resumes folded"] == 1
+
+
+def test_a_video_cycle_starts_at_the_frame_s_timer_wake_before_its_copy():
+    """D23: `vo` wakes on its timer about 1 ms before each frame copy (a run of 1 ms or more); the cycle starts there,
+    or at the copy where no timer wake of it lies within 5 ms before."""
+    st = lambda ready, cpu, waker: {"ready": ready, "cpu": cpu, "waker": waker}
+    runs = [st(0, 50, "swapper"), st(100, 50, "x"), st(1100, 2500, "x"), st(20000, 5, 1),
+            st(33000, 50, "swapper"), st(34100, 2400, "x"), st(70000, 2600, "x")]
+    assert thread_fold_in.cycle_runs(runs, "timer-frame") == [0, 4, 6]
+    assert thread_fold_in.cycle_runs(runs, "frame") == [2, 5, 6]

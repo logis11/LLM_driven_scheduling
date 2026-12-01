@@ -76,6 +76,8 @@ class _TaskState:
     dropped_sorted: List[int] = field(default_factory=list)     # the same indices, ascending, for drop_wake's count
     drop_guards: List[str] = field(default_factory=list)        # wake_drop lines the run file or the held wake contradicts
     after_end: Optional[tuple] = None                           # (kind,) of the WAIT next in program order at the end, read once
+    last_block: Optional[int] = None                            # 13.3 D22: the last run_end(block, wait)
+    cycle_reached: List[int] = field(default_factory=list)      # 13.3 D22: when the task reached each cycle WAIT
 
 
 @dataclass
@@ -177,10 +179,14 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
                 st.pending_ready = []
                 if st.iter_open is not None:
                     close_iteration(st, st.iter_open)
+            was_blocked = st.blocked_wait
             st.blocked_wait = False
             channel = None
             if ev["cause"] == "wake":
                 channel = next_wait(st)
+                if channel == "cycle":   # D22: reached at its block, or at once where its wake was held
+                    st.cycle_reached.append(st.last_block if st.running_since is None and was_blocked
+                                            and st.last_block is not None else t)
                 if channel is None:
                     st.unmatched.append(t)
                 elif channel == "input":
@@ -216,6 +222,8 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
                     st.occupancy.append((start, min(t, t_end)))
                 st.running_since = None
             st.blocked_wait = ev["reason"] == "block" and ev.get("blocked_on") == "wait"
+            if st.blocked_wait:
+                st.last_block = t
             if t <= t_end:
                 st.run_ends.append((t, ev["reason"]))
             if ev["reason"] == "preempt" and t <= t_end:
@@ -499,6 +507,24 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
         if st is not None and st.ready_on["app"] > len(times):
             guards.append(f"{iid}: {st.ready_on['app']} app ready(wake) line(s) on {app['app_serve']} for "
                           f"{len(times)} app: wake event(s) in the run file")
+    # 13.3 D22: a periodic entry's job — one cycle of its reference thread: job k starts at the k-th cycle wake, is
+    # due at the (k+1)-th, and completes when the thread reaches its (k+1)-th cycle WAIT, its own work of the cycle
+    # done (metrics doc §6.2); the row the entry's, under its instance id; a cycle with no next start has no row
+    iid_of = {t: iid for iid, a in run.apps.items() for t in a["threads"]}
+    for tid, starts in run.cycle_wakes.items():
+        st = tasks.get(tid)
+        reached = st.cycle_reached if st is not None else []
+        for k in range(len(starts) - 1):
+            if k + 1 >= len(reached) or reached[k + 1] > t_end:
+                continue
+            done = reached[k + 1]
+            if done < starts[k]:
+                guards.append(f"task {tid}: cycle {k} completed at t={done}, before its start at t={starts[k]}")
+                continue
+            rows.append(_row(iid_of.get(tid, tid), "job", starts[k], done - starts[k],
+                             period_us=starts[k + 1] - starts[k], skipped=0))
+        if st is not None and len(st.cycle_reached) > len(starts):
+            guards.append(f"task {tid}: {len(st.cycle_reached)} cycle WAIT(s) completed for {len(starts)} cycle wake(s)")
     for tid, (iid, app) in deliver_of.items():   # the stimulus guard on the serving side: one service per keystroke
         st = tasks.get(app["serve"])
         if st is not None and st.ready_on["serve"] > len(run.input_wakes.get(tid, [])):

@@ -924,6 +924,12 @@ archetypes:
     params:
       launch:
         {stream: launch-video-player, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 24 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one
+      # cycle of the video output thread `vo`, the reference thread, from each frame's timer wake to the next
+      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21–D23)
+      threads:
+        {entry: video-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, vo, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}
       period: {dist: constant, value_us: 33348, sampling: per-task, source: "meas-ci:playback:2026-09-18"}
       cycle_run: {dist: quantiles, p: [2281, 2661, 2800, 3189, 3982, 4890, 5376, 5665, 6406, 7519], min: 1747, max: 16020, means: [2131.486, 2529.382, 2736.913, 2980.484, 3654.718, 4368.632, 5124.664, 5502.455, 5935.966, 6753.422, 8148.534], sampling: per-iteration, source: "meas-ci:playback:2026-09-18"}
     lifetime: segment-bound
@@ -949,6 +955,12 @@ archetypes:
     params:
       launch:
         {stream: launch-audio-player, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 31 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one
+      # cycle of the audio output thread `ao`, the reference thread, from each recorded start to the next
+      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21, D22)
+      threads:
+        {entry: audio-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, ao, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}
       period: {dist: constant, value_us: 49635, sampling: per-task, source: "meas-ci:playback:2026-09-18"}
       cycle_run: {dist: quantiles, p: [145, 186, 204, 250, 328, 438, 531, 600, 709, 876], min: 84, max: 2381, means: [133.771, 169.604, 196.183, 227.504, 283.826, 382.233, 480.063, 561.654, 642.299, 756.705, 1203.214], sampling: per-iteration, source: "meas-ci:playback:2026-09-18"}
     lifetime: segment-bound
@@ -974,6 +986,12 @@ archetypes:
     params:
       launch:
         {stream: launch-video-call, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
+      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
+      # the 45 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one
+      # cycle of the audio service's `AudioWorkerThre`, the reference thread, from each recorded start to the next
+      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D22)
+      threads:
+        {entry: video-call, deliver: [main, 0, chrome, 0], cycle: ["utility:audio.mojom.AudioService", 0, AudioWorkerThre, 0], sampling: per-task, source: "meas-ci:playback:2026-09-20"}
       period: {dist: constant, value_us: 10001, sampling: per-task, source: "meas-ci:playback:2026-09-20"}
       cycle_run: {dist: quantiles, p: [340, 417, 508, 751, 1187, 2823, 7379, 9992, 12221, 13934], min: 111, max: 18851, means: [318.297, 380.154, 465.067, 632.326, 958.966, 1683.52, 3699.044, 9042.775, 10953.204, 12731.146, 14512.667], sampling: per-iteration, source: "meas-ci:playback:2026-09-20"}
     lifetime: segment-bound
@@ -986,7 +1004,7 @@ archetypes:
       scope: >-
         One observation (phase decision 2; D3, D10, D26): Google Chrome 152.0.7977.82 (42 repeats), Google Chrome 153.0.8010.52 (3: 37, 40, 45), a loopback WebRTC call in one page with a synthetic 1280×720 30 fps camera and microphone (--use-fake-device-for-media-stream); encode and decode at ~20 fps, on a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763 64-Core Processor, kernel 6.17.0-1022-azure), the application's process tree pinned to one of its CPUs, which the runner's own agent processes share (D21; method §4), under Xvfb 1280×800 — no display refresh, no GPU, no sound device; perf sched record on CLOCK_MONOTONIC over whole phases. No stimulus. One periodic job per audio-frame cycle (D74, D75): a cycle starts at each wake of the audio worker thread `utility/AudioWorkerThre`, once per 10 ms audio frame; the period is the mean interval between starts, 10.001 ms over 2,159,645 cycles; each job's run is the process tree's whole CPU from one start to the next, drawn per cycle from its measured table, and its deadline is the next cycle's start (period-implicit, liu-jacm73 (A2)). The deadline is the cycle's, not the output device's: an audio server buffers ahead of the device (PulseAudio up to 2 s by default, 9.5 search record S2), so a late cycle is not by itself an audible gap or a dropped frame. In about 5.0 % of cycles the tree's own work exceeds the period — the call's saturation episodes, one CPU busy for about 30 s every 240 s (D54) — so those jobs miss even with the task alone on the CPU. The call's video path — compositing at about 16.7 ms and the 30 fps frames — has no job of its own; its CPU runs inside the audio frames' cycles. Stability rule (D26, D30, D78): every value on the list — a table read by the mean it carries, over every repeat's samples — holds within 5 % or 1 µs over the 45 repeats obtained. Values are this software on this machine, not desktop truth (D10). Venue bound (D24, S8): without display vsync Chromium drives its compositor from a default 60 Hz timer (Chromium docs, life of a frame; BeginFrameArgs::DefaultInterval), so the compositor cadence has a 60 Hz display's period but not its phase; rasterisation and compositing run on CPU threads under --disable-gpu, so those threads' run lengths overcount what a GPU desktop would show, by an amount no source states.
     modeling_notes: >-
-      Per-application archetype (D2): one task carries the whole process tree merged (D14). A component is its process's role and the thread comm together (D67), so one comm naming a thread of several processes — chrome's Chrome_ChildIOT runs in the GPU process and in each utility process — is several components; a single-process tree's components carry the comm alone. The threads' own wakes are not carried one by one: the tree's CPU is summed per medium cycle into one run per job (D75), so the compiled task wakes once per cycle; the per-thread tables stay in the pooled record. Untraced control (the 9.5 untraced-control spec): six jobs each ran every carried phase but the launch phase (9.10 D133, after the 2026-09-27 control) twice, traced under `perf sched record` and untraced, read by the 95 % interval of the per-job ratios, untraced over traced; 1 interval read, about 0.1 differences by chance alone. Perf's effect on the carried values, which stay the traced ones — play phase: the tree's CPU share 0.952 (0.934–0.971).
+      Per-application archetype (D2): one task carries the whole process tree merged (D14). A component is its process's role and the thread comm together (D67), so one comm naming a thread of several processes — chrome's Chrome_ChildIOT runs in the GPU process and in each utility process — is several components; a single-process tree's components carry the comm alone. The threads' own wakes are not carried one by one: the tree's CPU is summed per medium cycle into one run per job (D75), so the compiled task wakes once per cycle; the per-thread tables stay in the pooled record. Untraced control (the 9.5 untraced-control spec): six jobs each ran every carried phase but the launch phase (9.10 D133, after the 2026-09-27 control) twice, traced under `perf sched record` and untraced, read by the 95 % interval of the per-job ratios, untraced over traced; 1 interval read, about 0.1 differences by chance alone. Perf's effect on the carried values, which stay the traced ones — play phase: the tree's CPU share 0.952 (0.934–0.971). 13.3: the call's play and its launch are two Chrome builds — the play recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch, the call opened in the running browser (9.10 D134), under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`) — and the call's renderer does its media work on a thread pool each names otherwise: `ThreadPoolForeg` in the play, `ThreadPoolPrese` in the launch, 21 threads and 79 % to 83 % of each launch's CPU. A launch's thread continues into the play by its D1 key (changelog D13, D24): 68 threads, 16 % to 20 % of each launch's CPU, continue; the launch's `ThreadPoolPrese` threads end with the launch and the play's `ThreadPoolForeg` threads start with the play (changelog D26).
 
   renderer-hidden:
     category_source: meas

@@ -6,6 +6,312 @@
 # it reads by content in the manifest.
 
 entries:
+  audio-player:
+    assets:
+    - bytes: 94224
+      name: threads-audio-player-launch-r01.json.gz
+      phases:
+        launch: 30631171
+      repeat: 1
+      sha256: db52bcf374b26661e6fc597ec94bdc696b608257bbf9c6ff0aa8669337cf8190
+    - bytes: 95700
+      name: threads-audio-player-launch-r02.json.gz
+      phases:
+        launch: 30637428
+      repeat: 2
+      sha256: a63ecc519e65ae25b64c966518347070c2c68cc64e9f2f033b3dbd2c758f22c4
+    - bytes: 97063
+      name: threads-audio-player-launch-r03.json.gz
+      phases:
+        launch: 30635469
+      repeat: 3
+      sha256: bb64b68cf44b501829d88848849004c71758bfa50cc868a164ffe4e883153000
+    - bytes: 95234
+      name: threads-audio-player-launch-r04.json.gz
+      phases:
+        launch: 30638386
+      repeat: 4
+      sha256: 4147b807b0b74500c93d16d210a7f88e227de24e80611298817a54c04153ef3f
+    - bytes: 94381
+      name: threads-audio-player-launch-r05.json.gz
+      phases:
+        launch: 30631190
+      repeat: 5
+      sha256: bcf98d015e8084854c7414a89f063f9cf34fd6425cc11841946af33fa06f69ce
+    - bytes: 855168
+      name: threads-audio-player-r01.json.gz
+      phases:
+        play: 300002227
+      repeat: 1
+      sha256: f7af747ca43c992d22b64fb1a89a8c58e006439132b01c41e3bd20effd7d3282
+    - bytes: 867114
+      name: threads-audio-player-r02.json.gz
+      phases:
+        play: 300001916
+      repeat: 2
+      sha256: a36842ad9cabd258f3eef5a891fa41137843ce36549b01b03f7c86d463201802
+    - bytes: 854197
+      name: threads-audio-player-r03.json.gz
+      phases:
+        play: 300001877
+      repeat: 3
+      sha256: 64b7b3732b4463c7f5ebdfe7e02df3aee496367f988f91ce255a3a7e3fb7d1c4
+    - bytes: 887144
+      name: threads-audio-player-r04.json.gz
+      phases:
+        play: 300002133
+      repeat: 4
+      sha256: eee0c8d8b266701d2cda14c13be253edd84e57643fca66f02ae214189aaacee8
+    - bytes: 882506
+      name: threads-audio-player-r05.json.gz
+      phases:
+        play: 300002010
+      repeat: 5
+      sha256: c2e6502b7f952bdf5b5d86bebebd88fea389c085b0a9fd76c2894f755a566ae7
+    - bytes: 890725
+      name: threads-audio-player-r06.json.gz
+      phases:
+        play: 300002018
+      repeat: 6
+      sha256: ee0f05832bd07d9910842b468cfbe67d95c0f1f5c359a609e0ca99548ba4f46b
+    - bytes: 887810
+      name: threads-audio-player-r07.json.gz
+      phases:
+        play: 300002229
+      repeat: 7
+      sha256: d9876e2b525958e7ccf432d2964706975e5618a517697a523c4f6dbb335d4f68
+    - bytes: 885615
+      name: threads-audio-player-r08.json.gz
+      phases:
+        play: 300002187
+      repeat: 8
+      sha256: 3e55040933e9b6850ebbbbb16a8e423ad75c02d621a868ac11f19c966f2081aa
+    - bytes: 872906
+      name: threads-audio-player-r09.json.gz
+      phases:
+        play: 300002169
+      repeat: 9
+      sha256: 35ed0f3af5b141f76e6efc0009d6364aafc69c8d83a237f3f825cde2bcc6d19e
+    - bytes: 849650
+      name: threads-audio-player-r10.json.gz
+      phases:
+        play: 300001872
+      repeat: 10
+      sha256: d0efafdb605b74d4ac50bcc5c705ff87d674a5a1e090b45587d71f7f6dffa0ff
+    - bytes: 878067
+      name: threads-audio-player-r11.json.gz
+      phases:
+        play: 300003669
+      repeat: 11
+      sha256: 1541d308f4ded56699f07c8bd2d983174c3b8694e01245fed5277b015f780bfe
+    - bytes: 889230
+      name: threads-audio-player-r12.json.gz
+      phases:
+        play: 300002237
+      repeat: 12
+      sha256: 4977c50769b35ec88a02e7408b6c16b3973e3930b156673df77cb0ea9c72940d
+    - bytes: 845549
+      name: threads-audio-player-r13.json.gz
+      phases:
+        play: 300002005
+      repeat: 13
+      sha256: ddc703696bf2ddb6ebf8bbebed744a29ce909c7bada5541418dbfc3632e61a60
+    - bytes: 881152
+      name: threads-audio-player-r14.json.gz
+      phases:
+        play: 300002250
+      repeat: 14
+      sha256: 49b5ed9867adb2019bf774034a25e3bafefaa34eeb34ce96134c88a252fe249a
+    - bytes: 889068
+      name: threads-audio-player-r15.json.gz
+      phases:
+        play: 300002153
+      repeat: 15
+      sha256: 6e97b2447cb684ed524bb86cb668748e69cbdaddab5e715746078bb5ccb153a9
+    - bytes: 868146
+      name: threads-audio-player-r16.json.gz
+      phases:
+        play: 300002411
+      repeat: 16
+      sha256: 32ada2ca2e867d40df8443e2043548cf5ade04b81055ee01b2c817594d46fc7a
+    - bytes: 870597
+      name: threads-audio-player-r17.json.gz
+      phases:
+        play: 300001949
+      repeat: 17
+      sha256: e8b1227bd08b60e8866ea91e64900fab38ad9cf8fe7a24dcf01c01dbf0030d46
+    - bytes: 895567
+      name: threads-audio-player-r18.json.gz
+      phases:
+        play: 300002145
+      repeat: 18
+      sha256: 43f60f59029b0973e12daa9e70eda13561076079a0a0085b027caf3a08820ada
+    - bytes: 860607
+      name: threads-audio-player-r19.json.gz
+      phases:
+        play: 300001936
+      repeat: 19
+      sha256: 2677e52b5be79d38a047eca6ae1e3f41631969f6c1149672624889a1927ad94f
+    - bytes: 889812
+      name: threads-audio-player-r20.json.gz
+      phases:
+        play: 300001966
+      repeat: 20
+      sha256: ef808c9d498fcd982acf3f29ce22e990c1858f36db6fa70661886098c620d6db
+    - bytes: 875085
+      name: threads-audio-player-r21.json.gz
+      phases:
+        play: 300001905
+      repeat: 21
+      sha256: 58d810087be9d27140e59cf3349243ff1ee5c5bd8f1e9e1ccd3cd12af50b6e96
+    - bytes: 849192
+      name: threads-audio-player-r22.json.gz
+      phases:
+        play: 300004741
+      repeat: 22
+      sha256: 4af93de7ef4f03a6f06926baec8ad64e811064ee07ed83b465ebc70519269e26
+    - bytes: 892000
+      name: threads-audio-player-r23.json.gz
+      phases:
+        play: 300002009
+      repeat: 23
+      sha256: 7b1ffac296731415bf3f42095332496489b4392e74b747151c30a678e13fc4e2
+    - bytes: 861623
+      name: threads-audio-player-r24.json.gz
+      phases:
+        play: 300002014
+      repeat: 24
+      sha256: 3629d99ab0e9770181852df6919e3f15b324af51bd374470c2d5b2c4b0ee56a1
+    - bytes: 855920
+      name: threads-audio-player-r25.json.gz
+      phases:
+        play: 300001986
+      repeat: 25
+      sha256: 82817ef0cb083196386f6d48c5626670498c047834e23c00c100804970004678
+    - bytes: 867277
+      name: threads-audio-player-r26.json.gz
+      phases:
+        play: 300001927
+      repeat: 26
+      sha256: 49695682d6413456c982be6fae59cab1d5bf6379e04117815ddef36992d912df
+    - bytes: 860577
+      name: threads-audio-player-r27.json.gz
+      phases:
+        play: 300001957
+      repeat: 27
+      sha256: 7586fd74af23bbe1fba6846b5825df573a2b9e0ee68910c88f4cc52faead7dc0
+    - bytes: 854942
+      name: threads-audio-player-r28.json.gz
+      phases:
+        play: 300001980
+      repeat: 28
+      sha256: b13757e72082e0652f3455498b724b64e129b73f12b6138600f0fa18121f0b5b
+    - bytes: 850542
+      name: threads-audio-player-r29.json.gz
+      phases:
+        play: 300002056
+      repeat: 29
+      sha256: 6af7f7fe601747b6a4d56399ce4c6fd0c4b9f6ba1f1c638ff51267fed96fa482
+    - bytes: 845255
+      name: threads-audio-player-r30.json.gz
+      phases:
+        play: 300001874
+      repeat: 30
+      sha256: c9795a4d72887a2e6149f8530388ddf8abf5d1648047a245c7f53fece0d40e5e
+    - bytes: 860172
+      name: threads-audio-player-r31.json.gz
+      phases:
+        play: 300001886
+      repeat: 31
+      sha256: 03235f74890f76dbff68d2b244acb5ba70e78da324074e6542d3d0a05da2a6a8
+    keys:
+    - - mpv
+      - 0
+      - ao
+      - 0
+    - - mpv
+      - 0
+      - demux
+      - 0
+    - - mpv
+      - 0
+      - lua/auto_profil
+      - 0
+    - - mpv
+      - 0
+      - lua/console
+      - 0
+    - - mpv
+      - 0
+      - lua/osc
+      - 0
+    - - mpv
+      - 0
+      - lua/stats
+      - 0
+    - - mpv
+      - 0
+      - lua/ytdl_hook
+      - 0
+    - - mpv
+      - 0
+      - mpv
+      - 0
+    - - mpv
+      - 0
+      - mpv:disk$0
+      - 0
+    - - mpv
+      - 0
+      - mpv:disk$0
+      - 1
+    - - mpv
+      - 0
+      - mpv:disk$0
+      - 2
+    - - mpv
+      - 0
+      - opener
+      - 0
+    - - mpv
+      - 0
+      - terminal/input
+      - 0
+    - - mpv
+      - 0
+      - vo
+      - 0
+    - - mpv
+      - 0
+      - vo
+      - 1
+    - - mpv
+      - 0
+      - vo
+      - 2
+    - - mpv
+      - 0
+      - vo
+      - 3
+    - - mpv
+      - 0
+      - vo
+      - 4
+    - - mpv
+      - 0
+      - vo
+      - 5
+    - - mpv
+      - 0
+      - vo
+      - 6
+    - - mpv
+      - 0
+      - worker
+      - 0
+    release: threads-audio-player-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:playback:2026-09-18
   code-editor:
     assets:
     - bytes: 7930702
@@ -761,46 +1067,46 @@ entries:
     source: meas-ci:interactive:2026-09-25
   image-editor:
     assets:
-    - bytes: 181444
+    - bytes: 135477
       name: threads-image-editor-r01.json.gz
       phases:
         driven: 605002062
         idle: 120002107
         op: 605002256
       repeat: 1
-      sha256: 156509f227f266d760285c2865134af3096f4379972ef8c26358b254e0b81945
-    - bytes: 182990
+      sha256: a652d4477542dd6e73237be8453f423d87b76bbdc85dbe1969b0e1930ba2882a
+    - bytes: 135278
       name: threads-image-editor-r02.json.gz
       phases:
         driven: 605002266
         idle: 120002302
         op: 605002126
       repeat: 2
-      sha256: 9f37ecf18ac5d27edccd9e262c90479b1dcc2cada609851659a46e18ca16a162
-    - bytes: 180939
+      sha256: 61d18efca8e15d6213b6738ec23290ae2980e93b9b79072beb6d4816b47387eb
+    - bytes: 135128
       name: threads-image-editor-r03.json.gz
       phases:
         driven: 605002114
         idle: 120002003
         op: 605002045
       repeat: 3
-      sha256: 5fe9607a67bcaa50d7d5ec03a29e974cf432b2dc01237e59249f61261f490e1b
-    - bytes: 178475
+      sha256: a9e69cf44e90738e0e136bd127e0d149502afff3bd9ba24a3edaac7ac6aeedfc
+    - bytes: 135295
       name: threads-image-editor-r04.json.gz
       phases:
         driven: 605001991
         idle: 120002268
         op: 605002302
       repeat: 4
-      sha256: ee74966765bef5778168fc198770808c74c562ae5618666962b3961dae40e60f
-    - bytes: 180629
+      sha256: d40742bc2929e6b3aa35867382b5851fbacd27d5cfad77b009f4c8666d2e026f
+    - bytes: 135042
       name: threads-image-editor-r05.json.gz
       phases:
         driven: 605001699
         idle: 120001926
         op: 605002067
       repeat: 5
-      sha256: d41914af72b2090f79aabcde6680332556e68f3be7cfa63662c284ba2c01274e
+      sha256: a97d01d123a97dff3d86a9b6b199cd8e49b05813cd5a787099e59dd42c1e5cdd
     keys:
     - - gimp
       - 0
@@ -814,7 +1120,7 @@ entries:
       - 0
       - script-fu
       - 0
-    release: threads-image-editor-2026-11-30
+    release: threads-image-editor-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
   mail-client:
@@ -4623,48 +4929,48 @@ entries:
         launch: 40754047
       repeat: 5
       sha256: dcbb2cb272bcb8aa631e370f2293113ccba191940ee97db735d07d1933cb4648
-    - bytes: 455947
+    - bytes: 455387
       name: threads-office-writer-r01.json.gz
       phases:
         driven: 605002166
         idle: 120002150
       repeat: 1
-      sha256: 1a53ec1f2b02b83e48daa1da47d4555bcdb3d0df0f0f6ea1261b998edadb8159
-    - bytes: 457182
+      sha256: 3f1b52890f8229dccd7f76d4c4b06582f2eb1f48a46021227b61929038162eb3
+    - bytes: 456396
       name: threads-office-writer-r02.json.gz
       phases:
         driven: 605002128
         idle: 120002112
       repeat: 2
-      sha256: 4dbc09046ce20105997875a06f14fb0915285c0303f20b8cbc95e3275c116264
-    - bytes: 432080
+      sha256: 2bc6c41c18a6c1a26f547aebf34510e79b0ea8ea4360181378e9c89acd1589f0
+    - bytes: 431543
       name: threads-office-writer-r03.json.gz
       phases:
         driven: 605002132
         idle: 120002219
       repeat: 3
-      sha256: 9832a1a07c319be54c129688f96e5e81b37adbb8c73fc9da76343f6349ab5f07
-    - bytes: 317089
+      sha256: 9391214b69b87616ca4dcfc497cdb8cadc5b05d3fcd14c4bc8632a02825aa1d4
+    - bytes: 316501
       name: threads-office-writer-r04.json.gz
       phases:
         driven: 605002240
         idle: 120002185
       repeat: 4
-      sha256: 64e4da95a019708bcb6c321d7d3bd3647a2105a9f5abde611eb2a18018907203
-    - bytes: 286779
+      sha256: 061f48a2b21d950ccb75312881ec4a19e7a359fbe01816c767e0e2962c31a7da
+    - bytes: 286290
       name: threads-office-writer-r05.json.gz
       phases:
         driven: 605002096
         idle: 120002110
       repeat: 5
-      sha256: f08089934041b5795aaf09c99d4643b449d3633bc36a0e66a74d9d442fa96034
-    - bytes: 228240
+      sha256: af14c3bee90d0f458227b8da50c95d80a0c10d0284e8250442f60f560f9ab6e1
+    - bytes: 227817
       name: threads-office-writer-r06.json.gz
       phases:
         driven: 605002180
         idle: 120002059
       repeat: 6
-      sha256: 36d57f401ae5213ebef8892762330dfb4ff927be50e1c873c07483518cb599a0
+      sha256: 606b7ef33c49161372707c322d51181be1313db02bebebb9d3d019716dbab1c4
     - bytes: 288670
       name: threads-office-writer-r07.json.gz
       phases:
@@ -4898,9 +5204,999 @@ entries:
       - 0
       - uname
       - 0
-    release: threads-office-writer-2026-11-30b
+    release: threads-office-writer-2026-11-30c
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
+  video-call:
+    assets:
+    - bytes: 4740891
+      name: threads-video-call-launch-r01.json.gz
+      phases:
+        launch: 210125391
+      repeat: 1
+      sha256: 08dec2cb668b8f731cf7bb573faeaad9e34bb2d5eac2161a230abe66ae20110c
+    - bytes: 4639904
+      name: threads-video-call-launch-r02.json.gz
+      phases:
+        launch: 210121735
+      repeat: 2
+      sha256: c5859204911adc637f8c256625e1c9362c3dabf2449cb638f97f5d9a61d937f4
+    - bytes: 4827004
+      name: threads-video-call-launch-r03.json.gz
+      phases:
+        launch: 210118320
+      repeat: 3
+      sha256: 82dcf68074e20da5bb4d41a939e14b4e9a3db2d0d3ae9f2adbbe25d9ff9427d0
+    - bytes: 4682666
+      name: threads-video-call-launch-r04.json.gz
+      phases:
+        launch: 210116060
+      repeat: 4
+      sha256: 6e723349c43ec721841586602e4be9d408a5fb896192b5fd813386998916c3aa
+    - bytes: 4825062
+      name: threads-video-call-launch-r05.json.gz
+      phases:
+        launch: 210120412
+      repeat: 5
+      sha256: c81a8f7dc91510d1c58c80bf0410d31a088ce5f7b1422f645c8a360f80eedf63
+    - bytes: 12267276
+      name: threads-video-call-r01.json.gz
+      phases:
+        play: 480001984
+      repeat: 1
+      sha256: 72f975a45b8995c3cbc542f74e710494fe4e87d552db46040624f7f5ceccc8ab
+    - bytes: 12726887
+      name: threads-video-call-r02.json.gz
+      phases:
+        play: 480001933
+      repeat: 2
+      sha256: 009c077268faaacaab238f810a4f5e30923b2ddd18bc76ec4478724526804023
+    - bytes: 12515264
+      name: threads-video-call-r03.json.gz
+      phases:
+        play: 480002000
+      repeat: 3
+      sha256: 9e1ed1e92bb5f38d740d08860ac7c8b51c8e8576f93b965e780ddbe90a02ab33
+    - bytes: 12767920
+      name: threads-video-call-r04.json.gz
+      phases:
+        play: 480001900
+      repeat: 4
+      sha256: 893ccdabee3cee8e6e770055eca5aff7f06e7de8961ccbf94ca8c978e2185ef5
+    - bytes: 12487411
+      name: threads-video-call-r05.json.gz
+      phases:
+        play: 480001923
+      repeat: 5
+      sha256: 00cb4c40f2a6256ffd02f3010e8eeed0fbe12fd4f39551ff90f6e0a4c3a99ed2
+    - bytes: 12711742
+      name: threads-video-call-r06.json.gz
+      phases:
+        play: 480002071
+      repeat: 6
+      sha256: c881ad7ed7b0e61cea680ef5685933e1b5b9d6347e0a6fe60c304e081497b2f1
+    - bytes: 12867495
+      name: threads-video-call-r07.json.gz
+      phases:
+        play: 480001819
+      repeat: 7
+      sha256: d78e2f60f5b2eda12be66f2b5beeb68365a2c0a8c31d498e30eeeca08f129414
+    - bytes: 12615723
+      name: threads-video-call-r08.json.gz
+      phases:
+        play: 480001867
+      repeat: 8
+      sha256: 98bd7442c9a2a32bdec61ef42b19ebda8e36584a89f537f37adecbd80e4a9943
+    - bytes: 12831609
+      name: threads-video-call-r09.json.gz
+      phases:
+        play: 480002459
+      repeat: 9
+      sha256: b55440e737c76fb2d64dc9f46dabefa673cd3a5d2418f49f74603b0dfba10bbd
+    - bytes: 12862082
+      name: threads-video-call-r10.json.gz
+      phases:
+        play: 480001975
+      repeat: 10
+      sha256: 2180485d0e405615e28b4ea350e4a5933df2e5a048e44fd5048bfde1d59dfb9e
+    - bytes: 13223529
+      name: threads-video-call-r11.json.gz
+      phases:
+        play: 480002053
+      repeat: 11
+      sha256: 1dc2a1235ed55c60c4e2e094e7ef72d31ae6862f1a49a5c105365ca322452f4c
+    - bytes: 12921432
+      name: threads-video-call-r12.json.gz
+      phases:
+        play: 480002003
+      repeat: 12
+      sha256: 15f3b94f005203451f7367b08e595353b38e01d6905d7fbb3d1e0eab4be58dd1
+    - bytes: 12237109
+      name: threads-video-call-r13.json.gz
+      phases:
+        play: 480003497
+      repeat: 13
+      sha256: 6b205e033ea6423dc541471005c5211d0c0181af9c2906cd220af801bb21fb0b
+    - bytes: 12897450
+      name: threads-video-call-r14.json.gz
+      phases:
+        play: 480001989
+      repeat: 14
+      sha256: 65af44c818440e656e88de2b2ed2b5ae3408357f254c6de3c4863e880b3f8783
+    - bytes: 12522053
+      name: threads-video-call-r15.json.gz
+      phases:
+        play: 480001812
+      repeat: 15
+      sha256: 97bc3c6b752ca12927fa569ffa33d4ad22103ea02a84a340ada6986c766cec98
+    - bytes: 12779443
+      name: threads-video-call-r16.json.gz
+      phases:
+        play: 480002139
+      repeat: 16
+      sha256: 18a70a98436696bf2dec99cf1486e3d90c79e67884f20313d3e5f56cb93d0825
+    - bytes: 12614898
+      name: threads-video-call-r17.json.gz
+      phases:
+        play: 480001957
+      repeat: 17
+      sha256: 92c3a700e35c5258dfc3ff2299338b67e65c4ae42268e980d28bd77afe5abda7
+    - bytes: 12546918
+      name: threads-video-call-r18.json.gz
+      phases:
+        play: 480001921
+      repeat: 18
+      sha256: 849ddaaf0bcd7c6128d7ae3e97ceacce733012a8c857711db787172e1370d103
+    - bytes: 12749376
+      name: threads-video-call-r19.json.gz
+      phases:
+        play: 480002025
+      repeat: 19
+      sha256: 04cfb29223e9e4a8c1ffac36772292e5443a130c51f9c076538d0150320f83ef
+    - bytes: 12540632
+      name: threads-video-call-r20.json.gz
+      phases:
+        play: 480001930
+      repeat: 20
+      sha256: 640dc9d7420bf03213e28d35204d62dee8d8ddc8d485e38e3f78aa197ad3c755
+    - bytes: 12093201
+      name: threads-video-call-r21.json.gz
+      phases:
+        play: 480001770
+      repeat: 21
+      sha256: f5bb96667c4a92814ab7e9a4e47e9a800c1f05ea89b53b7c48afa9d4abb39f3c
+    - bytes: 12681364
+      name: threads-video-call-r22.json.gz
+      phases:
+        play: 480001920
+      repeat: 22
+      sha256: 992661d64aaacc0314334e21e2bc13c40015c9a3faf4e0786636b888b98db594
+    - bytes: 12982410
+      name: threads-video-call-r23.json.gz
+      phases:
+        play: 480001984
+      repeat: 23
+      sha256: e537fb3e9c42c0207b4a6af23a9a87b5a477d328f9183ee23303d8a36ce88b5d
+    - bytes: 12789901
+      name: threads-video-call-r24.json.gz
+      phases:
+        play: 480001997
+      repeat: 24
+      sha256: dd9200d77af6036b20b0c78abfa4cf42cd6998a9e4a03915491ab11957540d2a
+    - bytes: 13116490
+      name: threads-video-call-r25.json.gz
+      phases:
+        play: 480001950
+      repeat: 25
+      sha256: af411b1339efcff1ac2f3f575a8a6f786c9a2847bf3ab70192668bb711b650ec
+    - bytes: 13242435
+      name: threads-video-call-r26.json.gz
+      phases:
+        play: 480001978
+      repeat: 26
+      sha256: 0c768c4daeaaf95461e1ffb28bd47387218491bb647266506d726c88e8f7c344
+    - bytes: 12915186
+      name: threads-video-call-r27.json.gz
+      phases:
+        play: 480002160
+      repeat: 27
+      sha256: 72418e988dbe4d6d021c67f7e24c7186d5d4133f256516d7fc3c508246320a8c
+    - bytes: 12816557
+      name: threads-video-call-r28.json.gz
+      phases:
+        play: 480002023
+      repeat: 28
+      sha256: c3cfca2096754577bcd77be33478b541ed4890e1c2982a12794270b7fb6ac595
+    - bytes: 12772281
+      name: threads-video-call-r29.json.gz
+      phases:
+        play: 480001985
+      repeat: 29
+      sha256: 2213cf6452a147af80af383d057a72930bc1e8a5aece31cb6f5b63ef8b660979
+    - bytes: 12558984
+      name: threads-video-call-r30.json.gz
+      phases:
+        play: 480001881
+      repeat: 30
+      sha256: f35d407d1f9a5f3e3307468e514ba4609dcb3166e3718779f4c86c76c130f637
+    - bytes: 12731901
+      name: threads-video-call-r31.json.gz
+      phases:
+        play: 480001847
+      repeat: 31
+      sha256: 0eaf7014daf5fc4da7b5d9fc66e0ef016877ec39488f58546562121f44ed2c92
+    - bytes: 12784992
+      name: threads-video-call-r32.json.gz
+      phases:
+        play: 480001984
+      repeat: 32
+      sha256: 971b9544ccd076ba0f734dd1b578f0da9823a0c9f3507af98ff877fa2143c64e
+    - bytes: 12515051
+      name: threads-video-call-r33.json.gz
+      phases:
+        play: 480002057
+      repeat: 33
+      sha256: 3928988fc6fb7fd9f216c5e216c91fb579739f5a8e4dbd9fffd09ad6186f851b
+    - bytes: 12656510
+      name: threads-video-call-r34.json.gz
+      phases:
+        play: 480002969
+      repeat: 34
+      sha256: 195564f4fd06eb70c7ce1d3121d181abc8a6872b2ae0212e253ee8ce8a63a2a5
+    - bytes: 12684441
+      name: threads-video-call-r35.json.gz
+      phases:
+        play: 480001873
+      repeat: 35
+      sha256: 748ff0518af8d52a0a60cc896d65270248359ce0f76cad8df3b4b0a819bfe59c
+    - bytes: 12683401
+      name: threads-video-call-r36.json.gz
+      phases:
+        play: 480002024
+      repeat: 36
+      sha256: 75ac42a550d1565291e73c8ca67d7cf90002b55596a472e9f0632acc92deac28
+    - bytes: 12722212
+      name: threads-video-call-r37.json.gz
+      phases:
+        play: 480002020
+      repeat: 37
+      sha256: 81e2fced7d50a66c834267ef2a78ddb4dfeedf1c1d31a08a898c68c7e56d1bbc
+    - bytes: 12546089
+      name: threads-video-call-r38.json.gz
+      phases:
+        play: 480001900
+      repeat: 38
+      sha256: 761587f2a8fdc2a38b4a4b5b2160e995522b82bad74e22c0aca1751099477f90
+    - bytes: 12855370
+      name: threads-video-call-r39.json.gz
+      phases:
+        play: 480001969
+      repeat: 39
+      sha256: 3fdf48f967155fd3c64ad5bd2a40433345a5132611698501d98ac81b3bba0cc7
+    - bytes: 12895478
+      name: threads-video-call-r40.json.gz
+      phases:
+        play: 480003052
+      repeat: 40
+      sha256: 11aaa1b58f3da9d0243d500bbf1a86637af281c0a06e444a40c38bde8993ff7a
+    - bytes: 12470687
+      name: threads-video-call-r41.json.gz
+      phases:
+        play: 480001804
+      repeat: 41
+      sha256: a4573e66e0f0ed6e657cc3b31ac377ed9b7390f4d18327ebff4c98806dc319c8
+    - bytes: 12512352
+      name: threads-video-call-r42.json.gz
+      phases:
+        play: 480002155
+      repeat: 42
+      sha256: 8dc70de0cfa33538f41ae0624f795544150928098efc5ae14da805a454cc5c8b
+    - bytes: 13215238
+      name: threads-video-call-r43.json.gz
+      phases:
+        play: 480002009
+      repeat: 43
+      sha256: 2a66e075822d9b656463617c835355b7682262b7909923fcac675d718926d52f
+    - bytes: 12653218
+      name: threads-video-call-r44.json.gz
+      phases:
+        play: 480002017
+      repeat: 44
+      sha256: 6901d8a2d03b9fa89bce9ceabd4f31c61db41e92ab4c32567e07dec15a9fa070
+    - bytes: 12699771
+      name: threads-video-call-r45.json.gz
+      phases:
+        play: 480001936
+      repeat: 45
+      sha256: 747bc2a159d34ed79fa186a953fb8d58b54676295dc4e74859731398e7f86c69
+    keys:
+    - - gpu-process
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - gpu-process
+      - 0
+      - HangWatcher
+      - 0
+    - - gpu-process
+      - 0
+      - MemoryInfra
+      - 0
+    - - gpu-process
+      - 0
+      - PerfettoTrace
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - gpu-process
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - gpu-process
+      - 0
+      - VizCompositorTh
+      - 0
+    - - gpu-process
+      - 0
+      - chrome
+      - 0
+    - - main
+      - 0
+      - CacheThread_Blo
+      - 0
+    - - main
+      - 0
+      - Chrome_IOThread
+      - 0
+    - - main
+      - 0
+      - CompositorTileW
+      - 0
+    - - main
+      - 0
+      - HangWatcher
+      - 0
+    - - main
+      - 0
+      - MemoryInfra
+      - 0
+    - - main
+      - 0
+      - PerfettoTrace
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 3
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 4
+    - - main
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 1
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 2
+    - - main
+      - 0
+      - chrome
+      - 0
+    - - main
+      - 0
+      - sandbox_ipc_thr
+      - 0
+    - - main
+      - 1
+      - Chrome_ChildIOT
+      - 0
+    - - main
+      - 1
+      - HangWatcher
+      - 0
+    - - main
+      - 1
+      - PerfettoTrace
+      - 0
+    - - main
+      - 1
+      - ThreadPoolAudio
+      - 0
+    - - main
+      - 1
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 1
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 1
+      - ThreadPoolPrese
+      - 0
+    - - main
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 1
+      - chrome
+      - 0
+    - - renderer
+      - 0
+      - AudioInputDevic
+      - 0
+    - - renderer
+      - 0
+      - AudioOutputDevi
+      - 0
+    - - renderer
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 0
+      - Compositor
+      - 0
+    - - renderer
+      - 0
+      - HangWatcher
+      - 0
+    - - renderer
+      - 0
+      - Media
+      - 0
+    - - renderer
+      - 0
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 0
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolAudio
+      - 1
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 5
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 6
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 1
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 2
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 3
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 4
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 5
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 6
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 7
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 8
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 9
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 10
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 11
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 12
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 13
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 14
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 15
+    - - renderer
+      - 0
+      - ThreadPoolPrese
+      - 16
+    - - renderer
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 0
+      - VideoFrameCompo
+      - 0
+    - - renderer
+      - 0
+      - WebRTC_Signalin
+      - 0
+    - - renderer
+      - 0
+      - WebRTC_W_and_N
+      - 0
+    - - renderer
+      - 0
+      - chrome
+      - 0
+    - - renderer
+      - 1
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 1
+      - Compositor
+      - 0
+    - - renderer
+      - 1
+      - HangWatcher
+      - 0
+    - - renderer
+      - 1
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 1
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 1
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 1
+      - chrome
+      - 0
+    - - renderer
+      - 2
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 2
+      - Compositor
+      - 0
+    - - renderer
+      - 2
+      - HangWatcher
+      - 0
+    - - renderer
+      - 2
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 2
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 2
+      - ServiceWorker t
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolAudio
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 2
+      - ThreadPoolPrese
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 2
+      - ThreadPoolSingl
+      - 0
+    - - renderer
+      - 2
+      - chrome
+      - 0
+    - - renderer
+      - 3
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 3
+      - Compositor
+      - 0
+    - - renderer
+      - 3
+      - HangWatcher
+      - 0
+    - - renderer
+      - 3
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 3
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 3
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 3
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 3
+      - chrome
+      - 0
+    - - renderer
+      - 4
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 4
+      - Compositor
+      - 0
+    - - renderer
+      - 4
+      - HangWatcher
+      - 0
+    - - renderer
+      - 4
+      - MemoryInfra
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 4
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 4
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 4
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 4
+      - chrome
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - AudioProcessing
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - AudioWorkerThre
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - FakeAudioInput
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - chrome
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+      - chrome
+      - 1
+    - - utility:network.mojom.NetworkService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - chrome
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - chrome
+      - 1
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - chrome
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+      - chrome
+      - 1
+    - - utility:storage.mojom.StorageService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - utility:storage.mojom.StorageService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - chrome
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+      - chrome
+      - 1
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - HangWatcher
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - MemoryInfra
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - ThreadPoolAudio
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - ThreadPoolPrese
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - chrome
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+      - chrome
+      - 1
+    - - zygote
+      - 0
+      - chrome
+      - 0
+    - - zygote
+      - 1
+      - chrome
+      - 0
+    release: threads-video-call-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:playback:2026-09-20
   video-editor:
     assets:
     - bytes: 28437
@@ -4933,41 +6229,41 @@ entries:
         launch: 240645205
       repeat: 5
       sha256: 33af80c5d26d90878143618e05954c8b2e1ee77a6dde77716c58cf16ef82ec69
-    - bytes: 6423945
+    - bytes: 5015731
       name: threads-video-editor-r01.json.gz
       phases:
         driven: 605001969
         op: 605003731
       repeat: 1
-      sha256: 437ab95790f2d4868815dea502224ecc76dc0e43a22b83393839d6971f626cf7
-    - bytes: 6207858
+      sha256: 4a4cf3b52433369e7f0da652c98acc0916e1c9ba074f993c8e887b0ef90ad674
+    - bytes: 4788143
       name: threads-video-editor-r02.json.gz
       phases:
         driven: 605002241
         op: 605002007
       repeat: 2
-      sha256: 17fc831a715ce6f60ab97b2fd610f492d755ed70262a1c52f65dbaf3b1caa298
-    - bytes: 6123313
+      sha256: 730aac11b4c786fbece9886a239efad102e97c5f9c312aa62dee747843e9ec6e
+    - bytes: 4685806
       name: threads-video-editor-r03.json.gz
       phases:
         driven: 605001835
         op: 605002087
       repeat: 3
-      sha256: 67e1e6c38eacdeca3419a913188551582b00265d071301cdc77f4dcef7882042
-    - bytes: 6271419
+      sha256: 332c3e0786c166fe43c8e77dd910e16d3054a3b7dfcfd99108f00cf9dac7310e
+    - bytes: 4857747
       name: threads-video-editor-r04.json.gz
       phases:
         driven: 605002100
         op: 605002093
       repeat: 4
-      sha256: 1464d788c3324710e7e4d4868d7d83d2ba17e41b1abc47db24fc743fa9d3c94e
-    - bytes: 6230231
+      sha256: 00ab1dd9c146c54664252b0efd769e34ed2619a4638f542694dfab5d7c6d8b98
+    - bytes: 4803868
       name: threads-video-editor-r05.json.gz
       phases:
         driven: 605001785
         op: 605002077
       repeat: 5
-      sha256: a24fac6eff94ea125582cff47d124d574e0725371f1df7e0efa5a461fedd2c94
+      sha256: c6738a1d62e395ea5997dc73befb1285eaa8999764a60f34d8712339f547829b
     - bytes: 4688777
       name: threads-video-editor-r06.json.gz
       phases:
@@ -5578,9 +6874,237 @@ entries:
       - 0
       - kdenlive_render
       - 54
-    release: threads-video-editor-2026-11-30
+    release: threads-video-editor-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
+  video-player:
+    assets:
+    - bytes: 341488
+      name: threads-video-player-launch-r01.json.gz
+      phases:
+        launch: 30641732
+      repeat: 1
+      sha256: b7bd4898fa6316b2c4d5a2295b22b2fa730dcba3d77f4879746441bc727cea39
+    - bytes: 341605
+      name: threads-video-player-launch-r02.json.gz
+      phases:
+        launch: 30648993
+      repeat: 2
+      sha256: 85f91bb8bbc542927ba4bc873abd3b9ce83b4fc606b5c7ac5bfb78a352fee044
+    - bytes: 360414
+      name: threads-video-player-launch-r03.json.gz
+      phases:
+        launch: 30646460
+      repeat: 3
+      sha256: 63c67517fed3a9e7f841720afc1a1bd7c6268ddb52e8e81795452f231f0007cc
+    - bytes: 319487
+      name: threads-video-player-launch-r04.json.gz
+      phases:
+        launch: 30653935
+      repeat: 4
+      sha256: aca11ba430c96430cfcd54feb74f3e17e3c610b2cd1e6a5a0d7a8a5a7373ca4e
+    - bytes: 321447
+      name: threads-video-player-launch-r05.json.gz
+      phases:
+        launch: 30636145
+      repeat: 5
+      sha256: 074be251405967bf12fdd1f37de921a90a3f6fa2e8a04765712f77d10974d3ea
+    - bytes: 3385608
+      name: threads-video-player-r01.json.gz
+      phases:
+        play: 300002103
+      repeat: 1
+      sha256: 29afe32addbbfc0bad055480943b8b4fc12679f1801ffe4f486afa43443e6d8d
+    - bytes: 3301092
+      name: threads-video-player-r02.json.gz
+      phases:
+        play: 300002843
+      repeat: 2
+      sha256: f2b777819f3d91233ef8d2783012821cff311cbda5abfb36fcb2a7524a803cf5
+    - bytes: 3351148
+      name: threads-video-player-r03.json.gz
+      phases:
+        play: 300001925
+      repeat: 3
+      sha256: e7783420c7fd9383addd9b257d90722a9f148a5f8285b784eddb60a869393562
+    - bytes: 3204252
+      name: threads-video-player-r04.json.gz
+      phases:
+        play: 300002052
+      repeat: 4
+      sha256: 323a0d35544c8ff524ff93461e212684934060bae502cb282a293a66e60926ba
+    - bytes: 3233239
+      name: threads-video-player-r05.json.gz
+      phases:
+        play: 300002269
+      repeat: 5
+      sha256: e3d83b77c31dab7b136a701c3f0373b38b9e4de902146913ac42102a98c80899
+    - bytes: 3667878
+      name: threads-video-player-r06.json.gz
+      phases:
+        play: 300001937
+      repeat: 6
+      sha256: 9ba11c251b4af71294ebffc0e04d3bfbe76bc05413e6c5f3d2a6bb87b3123e0a
+    - bytes: 3126131
+      name: threads-video-player-r07.json.gz
+      phases:
+        play: 300001891
+      repeat: 7
+      sha256: fba112deeb97c51ca2d0ac7a8ad3e7137ee8ac3fe414c9e7d1c62f92fa6ecaea
+    - bytes: 3230298
+      name: threads-video-player-r08.json.gz
+      phases:
+        play: 300002703
+      repeat: 8
+      sha256: 03b5a9935b2015330db7f756020be781812add948f1dc0d0090e4fed6896d3d0
+    - bytes: 3480442
+      name: threads-video-player-r09.json.gz
+      phases:
+        play: 300001915
+      repeat: 9
+      sha256: 53fd104ddec927791e92286b283193161dcd69c2ecac6f0d60cb873069f0bb94
+    - bytes: 3252950
+      name: threads-video-player-r10.json.gz
+      phases:
+        play: 300002108
+      repeat: 10
+      sha256: 66d51074b4709c2a632850d5158783f734627518c380c4ef75d3aeaabd25a237
+    - bytes: 3365968
+      name: threads-video-player-r11.json.gz
+      phases:
+        play: 300002717
+      repeat: 11
+      sha256: 9ca396ec0d36f56026eeae8b567984e2fa1737ca980151a61f557da3ad992674
+    - bytes: 3494138
+      name: threads-video-player-r12.json.gz
+      phases:
+        play: 300003302
+      repeat: 12
+      sha256: 4b8aed2633fd7353ff2ab5af241b100974ad0de3c664d4376af3f480687de163
+    - bytes: 3053480
+      name: threads-video-player-r13.json.gz
+      phases:
+        play: 300001954
+      repeat: 13
+      sha256: 1621211429c304033b89d95446f13968b3d76ff15646e4899ad7dbfd607c87bd
+    - bytes: 3396108
+      name: threads-video-player-r14.json.gz
+      phases:
+        play: 300001920
+      repeat: 14
+      sha256: 9becbd05ccf280248cc2163f0a4406f8d96700c699b5271898cff55e0e3a5d08
+    - bytes: 3572301
+      name: threads-video-player-r15.json.gz
+      phases:
+        play: 300001863
+      repeat: 15
+      sha256: 845c864ad9a5b530993326ec96b22c80a845567f56efb87e4ecf1bc7ace82faa
+    - bytes: 3228628
+      name: threads-video-player-r16.json.gz
+      phases:
+        play: 300001981
+      repeat: 16
+      sha256: 8cea7b693ce85434ea173a683e48c00d19dcb27d50fffee802efdb88092f0316
+    - bytes: 3691315
+      name: threads-video-player-r17.json.gz
+      phases:
+        play: 300001954
+      repeat: 17
+      sha256: 16752a59bac32d24dc9d837f9dd28f90e3086e9eba3592819ff698232ec69312
+    - bytes: 3131116
+      name: threads-video-player-r18.json.gz
+      phases:
+        play: 300003288
+      repeat: 18
+      sha256: b5fb6d95b6414d045bf3e045cf9dab41bd0924a233b9378f80d2e7724362fd83
+    - bytes: 3211296
+      name: threads-video-player-r19.json.gz
+      phases:
+        play: 300002029
+      repeat: 19
+      sha256: 8899b9679463953272887eb87a31c24316ef110ee71ebea7f943deb2eeb98fe8
+    - bytes: 3352620
+      name: threads-video-player-r20.json.gz
+      phases:
+        play: 300002077
+      repeat: 20
+      sha256: b2fd08473df66d69f6880d0090e809a652437766561e100d14f4062917987cab
+    - bytes: 3295495
+      name: threads-video-player-r21.json.gz
+      phases:
+        play: 300001842
+      repeat: 21
+      sha256: b0a1a8dfb871c6f8dc368e0807e73e112b1276ec43cf72ccf4684224429df9df
+    - bytes: 3375207
+      name: threads-video-player-r22.json.gz
+      phases:
+        play: 300003151
+      repeat: 22
+      sha256: 3f2bffb702b5940afae27eba414eb6f652002b136e8a59d081b05a38225d0971
+    - bytes: 3365820
+      name: threads-video-player-r23.json.gz
+      phases:
+        play: 300001911
+      repeat: 23
+      sha256: 814fffe55c131e509c429beeddaa974f60f0fb6487fe1da2f7cb511528e35814
+    - bytes: 3231556
+      name: threads-video-player-r24.json.gz
+      phases:
+        play: 300001988
+      repeat: 24
+      sha256: 401781de2348af8851a6b220c015a0ef42a3871f83c4188d11ce0401e4d2e86c
+    keys:
+    - - mpv
+      - 0
+      - ao
+      - 0
+    - - mpv
+      - 0
+      - demux
+      - 0
+    - - mpv
+      - 0
+      - lua/auto_profil
+      - 0
+    - - mpv
+      - 0
+      - lua/console
+      - 0
+    - - mpv
+      - 0
+      - lua/osc
+      - 0
+    - - mpv
+      - 0
+      - lua/stats
+      - 0
+    - - mpv
+      - 0
+      - lua/ytdl_hook
+      - 0
+    - - mpv
+      - 0
+      - mpv
+      - 0
+    - - mpv
+      - 0
+      - opener
+      - 0
+    - - mpv
+      - 0
+      - terminal/input
+      - 0
+    - - mpv
+      - 0
+      - vo
+      - 0
+    - - mpv
+      - 0
+      - worker
+      - 0
+    release: threads-video-player-2026-11-30
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:playback:2026-09-18
   web-browser:
     assets:
     - bytes: 349541

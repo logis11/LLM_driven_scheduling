@@ -101,7 +101,8 @@ def test_cadence_archetype_swaps_components_in_focus(tmp_path, tables_library):
     assert wakes and all(5_000_000 <= w["t"] < 15_000_000 for w in wakes)  # GIMP idles silently outside focus
 
 
-def test_playback_archetype_runs_the_whole_lifetime(tmp_path, library):
+def test_playback_archetype_runs_the_whole_lifetime(tmp_path, tables_library):
+    library = tables_library   # the pooled tables' path: mpv replays its recorded threads since 13.3 (changelog D22)
     path = _timeline(tmp_path, [{"id": "v", "name": "mpv", "archetype": "video-player",
                                  "arrive": "0s", "depart": "20s"}], [])
     canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")

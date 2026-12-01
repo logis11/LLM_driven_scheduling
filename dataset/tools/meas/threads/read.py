@@ -75,10 +75,31 @@ def process_kind(cmd, comm=None, rule="chromium"):
     return kind
 
 
-def tree(D, phase, kind_rule="chromium"):
+def census_tree(D, phase, program, kind_rule="comm"):
+    """pid -> {comm, kind, cmd} of one program of the session campaign (meas/session/census.py): the pids its census
+    names at the phase's two edges, under the program's instances, as meas/session/analyze.py reads them."""
+    procs = {}
+    for edge in ("start", "end"):
+        p = os.path.join(D, f"census.{phase}.{edge}.json")
+        if not os.path.exists(p):
+            continue
+        c = json.load(open(p))
+        pids = {pid for ps in (c.get("instances") or {}).get(program, {}).values() for pid in ps}
+        for pr in c.get("procs") or []:
+            if pr["pid"] in pids:
+                cmd = pr.get("cmd", "")
+                procs[pr["pid"]] = {"comm": pr["comm"], "kind": process_kind(cmd, pr["comm"], kind_rule), "cmd": cmd}
+    if not procs:
+        raise SystemExit(f"{D}: no census of {program} in the {phase} phase")
+    return procs
+
+
+def tree(D, phase, kind_rule="chromium", census=None):
     """pid -> {comm, kind, cmd} over the phase's snapshots (before and after; the later one wins on a field), the kind
     by the entry's rule (D12); the harness's own processes (campaign/analyze.py's HARNESS_COMMS, whose rows its
     `load_rows` drops) left out."""
+    if census:   # the session campaign's processes, named by its census, not by snapshots
+        return census_tree(D, phase, census, kind_rule)
     procs = {}
     for snap in (f"snap.{phase}.before.json", f"snap.{phase}.after.json"):
         p = os.path.join(D, snap)
@@ -249,11 +270,11 @@ def _offset_in(st, t):
     return us(acc)
 
 
-def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium"):
+def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium", census=None):
     """The phase thread by thread: {procs, threads, t0, t1, odd} with threads tid -> {pid, comm, stretches: [...]},
     each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
     capture's first row), the waker a tid within the tree, an outside kind, or None."""
-    procs = tree(D, phase, kind_rule)
+    procs = tree(D, phase, kind_rule, census)
     # D20: in the operation phase, the processes the snapshots never see are also admitted by the landing's own
     # pattern (`report.json`'s `rx`, campaign/analyze.py's load_rows), as the campaign reads them: Kdenlive's
     # `kdenlive_render`, one a render, starts after the trigger the driver logs its process list at

@@ -208,10 +208,11 @@ def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
         t0 += launch["take"]
     op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1)
     cuts = [(o["file_from"], o["file_from"] + o["take"]) for o in op_slices]
-    # a periodic entry (D22) plays its one phase over its whole lifetime, its input windows aside, as a playback
-    # entry's job ran (9.5 D74)
-    plays = any("play" in x.get("phases", {}) for x in registry()[entry]["assets"])
-    spans = [(t0, t1, "play", (t0, t1, ("play", 0)))] if plays and t1 > t0 else segments(t0, t1, windows)
+    # an entry whose record carries one phase — a periodic entry's `play` (D22), a desktop client's idle, shown or
+    # steady phase (D27) — plays it over its whole lifetime, its input windows aside, as its pooled tables did
+    carried = {p for x in registry()[entry]["assets"] for p in x.get("phases", {}) if p != "launch"}
+    one = next(iter(carried)) if len(carried) == 1 else None
+    spans = [(t0, t1, one, (t0, t1, (one, 0)))] if one and t1 > t0 else segments(t0, t1, windows)
     for a0, b0, phase, (lo, hi, key) in spans:
         for a, b in _minus(a0, b0, cuts):
             for s in _draw(entry, seed, iid, phase, lo, hi, key):

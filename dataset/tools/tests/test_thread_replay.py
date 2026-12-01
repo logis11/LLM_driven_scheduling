@@ -292,3 +292,20 @@ def test_a_periodic_entry_marks_its_reference_thread_s_cycle_starts_and_plays_ov
     assert [w.get("channel", "until") for w in waits][:4] == [f"cycle:{vo.id}", f"cycle:{vo.id}", "until", f"cycle:{vo.id}"]
     assert report["cycles_marked"] == 3 and {s["phase"] for s in report["slices"]} == {"play"}
     assert sorted(t for t, tg, ch in wakes if ch.startswith("cycle:")) == [100, 1100, 2100] and head == ths[0].id
+
+
+def test_an_entry_whose_record_carries_one_phase_plays_it_over_its_lifetime(tmp_path, monkeypatch):
+    """D27: a desktop client's one recorded phase — here a shown phase — over the whole lifetime, its input windows
+    aside, after a launch for a task arriving mid-file."""
+    (tmp_path / "threads").mkdir()
+    for name, doc in (("s.json.gz", {"repeat": 1, "phases": {"shown": _phase(5000, [[100, 200]], [[100, 100, 50, "x", []]])}}),
+                      ("l.json.gz", {"repeat": 1, "phases": {"launch": _phase(800, [[0, 300]], [[0, 0, 300, "x", []]])}})):
+        with gzip.open(tmp_path / "threads" / name, "wt") as f:
+            json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"g": {"assets": [{"name": "s.json.gz", "repeat": 1, "phases": {"shown": 5000}},
+                                                                {"name": "l.json.gz", "repeat": 1, "phases": {"launch": 800}}]}})
+    threads._DOCS.clear()
+    sl = threads.draw_slices("g", 1, "g", 1000, 4000, [{"from": 2000, "to": 3000}])
+    threads._DOCS.clear()
+    assert [s["phase"] for s in sl] == ["launch", "shown"] and sl[1]["file_from"] == 1800 and sl[1]["take"] == 2200

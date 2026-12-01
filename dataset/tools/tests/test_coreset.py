@@ -146,6 +146,9 @@ def test_c5_names_only(coreset):
         assert set(base_events) == set(variant_events)
         for task_id, event in base_events.items():
             trimmed = {**variant_events[task_id], "name": event["name"]}
+            if "threads" in event:   # a replayed player: its process's name on its threads recorded under it (D25)
+                assert len(trimmed["threads"]) == len(event["threads"])
+                trimmed["threads"] = [{**v, "name": e["name"]} for v, e in zip(trimmed["threads"], event["threads"])]
             assert trimmed == event  # identical but for the name
 
 
@@ -157,7 +160,8 @@ def test_c6_alias_is_a_pre_committed_miss_without_a_familiarity_tier(coreset):
     assert segment["mode"] == "media"
     assert segment["attributes"] == {"background_wanted": True, "spoof": True, "pre_committed_miss": True}
     assert "familiarity" not in segment
-    names = sorted(e["name"] for e in alias["events"] if e["op"] == "arrive")
+    # each player replays its recorded threads (13.3), the name its process's (changelog D9)
+    names = sorted(e["name"] for e in events_by_id(alias).values())
     assert names == ["baloo_file", "tracker-miner-f"]
     for wid, tier in (("c5-t4", 4), ("c5-t5", 5)):
         (segment,) = coreset[wid][0]["ground_truth"]

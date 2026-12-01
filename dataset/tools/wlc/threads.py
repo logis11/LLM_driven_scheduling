@@ -33,7 +33,10 @@ keystroke chains it carries at their recorded offsets (decision 6 as amended, D1
     into the served run on `app:<serve>` — `app_latency`'s k-th rule's channel (metrics doc §6.13) — and a hop the
     record does not show placed as D4 places a keystroke's (D18);
   - a run of the input-serving thread whose chain starts at a timer (decision 14, D19) is its own wake on
-    `app:<serve>` at its recorded time, the hops before it at theirs (D10).
+    `app:<serve>` at its recorded time, the hops before it at theirs (D10);
+  - a periodic entry's reference thread (decision 15, D22) has each run that starts a cycle (the stream's `cycles`)
+    wait on `cycle:<thread>`, ended by an exogenous wake at its recorded time; the entry plays its one `play` phase
+    over its whole lifetime.
 
 A run whose file time falls at or past the task's end is not compiled; every thread waits on `event:<self>` at the
 end of its program until the entry departs.
@@ -205,7 +208,11 @@ def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
         t0 += launch["take"]
     op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1)
     cuts = [(o["file_from"], o["file_from"] + o["take"]) for o in op_slices]
-    for a0, b0, phase, (lo, hi, key) in segments(t0, t1, windows):
+    # a periodic entry (D22) plays its one phase over its whole lifetime, its input windows aside, as a playback
+    # entry's job ran (9.5 D74)
+    plays = any("play" in x.get("phases", {}) for x in registry()[entry]["assets"])
+    spans = [(t0, t1, "play", (t0, t1, ("play", 0)))] if plays and t1 > t0 else segments(t0, t1, windows)
+    for a0, b0, phase, (lo, hi, key) in spans:
         for a, b in _minus(a0, b0, cuts):
             for s in _draw(entry, seed, iid, phase, lo, hi, key):
                 f0, f1 = max(a, s["file_from"]), min(b, s["file_from"] + s["take"])
@@ -371,8 +378,9 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
     for key in ordered:
         kind, prank, comm, _trank = key
         threads[key] = _Thread(key, f"{iid}.t{listed[key]:03d}", comm, f"{iid}:{kind}#{prank}")
-    serve_key, deliver_key = tuple(spec["serve"]), tuple(spec["deliver"])
-    marked = events_marked = timers_marked = 0
+    serve_key = tuple(spec["serve"]) if spec.get("serve") else None
+    deliver_key = tuple(spec["deliver"]) if spec.get("deliver") else None
+    marked = events_marked = timers_marked = cycles_marked = 0
     for s in slices:
         ph = _load(s["asset"])["phases"][s["phase"]]
         th = ph["threads"]
@@ -387,6 +395,16 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         events_marked, timers_marked = events_marked + ne, timers_marked + nt
         wait_on = {**app_wait, **wait_on}
         seeds = {**app_seeds, **seeds}
+        # D22: a cycle start of the reference thread in [q, cut) of the record, its own wake on cycle:<thread> at its
+        # recorded time — the k-th the start of the thread's job k, due at the (k+1)-th (metrics doc §6.2)
+        cyc = ph.get("cycles")
+        if cyc:
+            ri = cyc[0]
+            for j in cyc[1]:
+                if q <= th[ri]["runs"][j][0] < cut:
+                    seeds[(ri, j)] = "cycle"
+                    wait_on.pop((ri, j), None)
+                    cycles_marked += 1
         extra_wakes = collections.defaultdict(list, {k: list(v) for k, v in extra_wakes.items()})
         for k, v in app_extra.items():
             extra_wakes[k] += v
@@ -457,7 +475,7 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         me.program.append({"op": "WAIT", "channel": _channel("event", me.id, None)})
         me.wait_record.append(None)
     report = {"entry": entry, "keystrokes_marked": marked, "events_marked": events_marked,
-              "timers_marked": timers_marked,
+              "timers_marked": timers_marked, "cycles_marked": cycles_marked,
               "operations": [{"name": s["operation"], "at_us": s["file_from"], "duration_us": s["take"]}
                              for s in slices if s.get("operation")],
               "slices": [{k: s[k] for k in ("file_from", "take", "repeat", "phase", "q", "end")} for s in slices],

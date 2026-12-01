@@ -975,3 +975,28 @@ def test_a_replayed_applications_outside_events_and_timer_wakes_are_its_app_late
     assert [(x["entity"], x["t"], x["value"], x["censored"], x["channel"]) for x in rows_of(r, "app_latency")] == \
         [("k", 50, 10, 0, "app"), ("k", 100, 300, 0, "app")]
     assert r.guards == []
+
+
+def test_a_periodic_entry_s_job_is_one_cycle_of_its_reference_thread():
+    """13.3 (decision 15; changelog D22): job k starts at the reference thread's k-th cycle wake, is due at the
+    (k+1)-th, and completes when the thread reaches its (k+1)-th cycle WAIT — at its block there, or at once where the
+    next cycle's wake came while it still worked: the row the entry's, under its instance id."""
+    tasks = [task("v.t001", waits=["cycle", "event", "cycle", "cycle"])]
+    run = runfile(100000, tasks)
+    run.cycle_wakes = {"v.t001": [0, 1000, 2000]}
+    run.apps = {"v": {"deliver": None, "serve": None, "app_serve": None, "threads": ["v.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": "v.t001", "source": "file"},
+              {"event": "ready", "t": 0, "task": "v.t001", "cause": "wake"},          # cycle 0 starts
+              {"event": "run_start", "t": 0, "task": "v.t001"},
+              {"event": "run_end", "t": 300, "task": "v.t001", "reason": "block", "blocked_on": "wait"},
+              {"event": "ready", "t": 400, "task": "v.t001", "cause": "wake"},        # a recorded wake inside it
+              {"event": "run_start", "t": 400, "task": "v.t001"},
+              {"event": "run_end", "t": 600, "task": "v.t001", "reason": "block", "blocked_on": "wait"},  # done at 600
+              {"event": "ready", "t": 1000, "task": "v.t001", "cause": "wake"},       # cycle 1 starts
+              {"event": "run_start", "t": 1000, "task": "v.t001"},
+              {"event": "ready", "t": 2300, "task": "v.t001", "cause": "wake"},       # cycle 2's wake held: reached at 2300
+              {"event": "run_end", "t": 2400, "task": "v.t001", "reason": "block", "blocked_on": "wait"}]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["period_us"]) for x in rows_of(r, "job")] == \
+        [("v", 0, 600, 1000), ("v", 1000, 1300, 1000)]
+    assert r.guards == []

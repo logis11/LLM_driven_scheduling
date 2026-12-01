@@ -52,6 +52,7 @@ def _program_of(cmd):
 
 
 KIND_RULES = ("chromium", "comm")
+SNAPSHOT_CMD = 120   # the width a snapshot holds a command line at (meas/probe/snapshot.py)
 
 
 def process_kind(cmd, comm=None, rule="chromium"):
@@ -164,8 +165,8 @@ def wakeups(D, phase, pids):
     return out
 
 
-Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs injected",
-                                 defaults=(False,))
+Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs injected stateless",
+                                 defaults=(False, False))
 
 
 def stretches(segments):
@@ -183,7 +184,8 @@ def stretches(segments):
             cur["cpu"] += r.run / 1000.0
             cur["segs"].append((r.t_in, r.t_end))
             if r.state[:1] != "R":   # a voluntary block (or no state recorded) ends the stretch
-                acc.append(Stretch(tid, cur["ready"], cur["t_in"], r.t_end, cur["cpu"], None, -1, tuple(cur["segs"])))
+                acc.append(Stretch(tid, cur["ready"], cur["t_in"], r.t_end, cur["cpu"], None, -1, tuple(cur["segs"]),
+                                   stateless=not r.state))
                 cur = None
         if cur is not None:          # still running or preempted at the capture's end
             acc.append(Stretch(tid, cur["ready"], cur["t_in"], cur["segs"][-1][1], cur["cpu"], None, -1,
@@ -217,6 +219,24 @@ def attach_wakers(by_tid, wakes):
             prev_last_in = s.segs[-1][0]
         out[tid] = fixed
     return out, odd
+
+
+def fold_resumes(by_tid):
+    """D21: where the record carries no switch-out state (the 2026-09-18 campaign), a stretch with no wakeup event
+    after the one before it is that stretch resumed after preemption, folded into it — campaign/analyze.py's
+    merge_resumes, the row deciding (9.5 D21, D39). Returns (by_tid, the number folded)."""
+    out, n = {}, 0
+    for tid, sts in by_tid.items():
+        acc = []
+        for s in sts:
+            if acc and s.waker is None and acc[-1].stateless:
+                p = acc[-1]
+                acc[-1] = p._replace(t_end=s.t_end, cpu=p.cpu + s.cpu, segs=p.segs + s.segs, stateless=s.stateless)
+                n += 1
+            else:
+                acc.append(s)
+        out[tid] = acc
+    return out, n
 
 
 def _offset_in(st, t):
@@ -276,16 +296,23 @@ def read_launch(D, kind_rule="comm"):
     `launch` (D13): the tree the launched process and every descendant by the fork rows (D135), every comm of it
     kept — the launch's own `sh`, `sed` and `grep` among them — from the application's exec to the settle's end. The
     processes are the tree's, each with its argv from the settle's tree listing, or its last executed file for one
-    that exited before."""
+    that exited before. The call's launch is the call opened in the running browser (9.10 D134, as
+    meas/desktop/launch.py reads it): the threads launch.seed.tsv lists and their descendants, from the opening. Each
+    command line is read as the steady state's snapshots hold it, cut at their width (SNAPSHOT_CMD), so a process
+    has one D1 key in both (D13)."""
     from meas.build import analyze as _build
     from meas.desktop import launch as dl
     kv, edges = dl.read_kv(D), dl.read_edges(D)
     base = os.path.join(D, "perf.launch")
     forks, _exits = _build.load_forks(base + ".forks.txt.gz")
     execs = dl.exec_rows(base + ".forks.txt.gz")
-    tids = dl.descendants({int(kv.get("launch.traced.root", "0") or 0)}, forks)
-    ex = dl.app_exec(execs, tids)
-    t0, t1 = (ex[0] if ex else edges.get(("traced.exec", "mark"))), edges.get(("traced.settle", "end"))
+    t1 = edges.get(("traced.settle", "end"))
+    if kv.get("app") == "launch-webrtc":
+        tids, t0 = dl.descendants(dl.seed_roots(D), forks), edges.get(("traced.call", "open"))
+    else:
+        tids = dl.descendants({int(kv.get("launch.traced.root", "0") or 0)}, forks)
+        ex = dl.app_exec(execs, tids)
+        t0 = ex[0] if ex else edges.get(("traced.exec", "mark"))
     if t0 is None or t1 is None or t1 <= t0:
         raise SystemExit(f"{D}: no launch phase (a missing start or settle edge)")
     segments, _c, _extra = load_rows(base + ".timehist.txt.gz", tids, keep_comms=True)
@@ -300,7 +327,7 @@ def read_launch(D, kind_rule="comm"):
     procs = {}
     for pid in sorted({r.pid for r in segments} | (set(listed) & tids)):
         comm = listed[pid]["comm"] if pid in listed else comm_of.get(pid, "")
-        cmd = " ".join(listed[pid]["argv"]) if pid in listed else last_exec.get(pid, "")
+        cmd = (" ".join(listed[pid]["argv"]) if pid in listed else last_exec.get(pid, ""))[:SNAPSHOT_CMD]
         procs[pid] = {"comm": comm, "kind": process_kind(cmd, comm, kind_rule), "cmd": cmd}
     ph = _read(D, "launch", procs, segments, t0, t1, t1)
     last_comm = {}
@@ -317,6 +344,8 @@ def _read(D, phase, procs, segments, t0, c1, stop):
     # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is
     # anchored at its run before the read's start; the read keeps the stretches whose first schedule-in is in it
     whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids))
+    whole, folded = fold_resumes(whole)
+    odd_all["resumes folded"] = folded
     keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS and (stop is None or s.t_in < stop)]
             for tid, sts in whole.items()}
     keep = {tid: ks for tid, ks in keep.items() if ks}
@@ -360,4 +389,5 @@ def _read(D, phase, procs, segments, t0, c1, stop):
                          "injected": s.injected})
         threads[tid] = {"pid": pid_of[tid], "comm": comm_of[tid], "stretches": rows}
     odd["several wakeups for one block"] = odd_all.get("several wakeups for one block", 0)
+    odd["resumes folded"] = odd_all.get("resumes folded", 0)
     return {"procs": procs, "threads": threads, "t0": t0, "t1": c1, "odd": dict(odd)}

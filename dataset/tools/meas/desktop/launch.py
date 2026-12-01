@@ -202,6 +202,17 @@ def exec_rows(path):
     return out
 
 
+def seed_roots(D):
+    """The threads launch.seed.tsv lists (D134: the call's browser at the opening), by tid."""
+    roots, p = set(), os.path.join(D, "launch.seed.tsv")
+    if os.path.exists(p):
+        for line in open(p):
+            f = line.rstrip("\n").split("\t")
+            if len(f) >= 2 and f[1].isdigit():
+                roots.add(int(f[1]))
+    return roots
+
+
 def descendants(roots, forks):
     children = defaultdict(list)
     for _t, p, _pc, c, _cc in forks:
@@ -276,14 +287,8 @@ def analyze(D):
     out = {"subject": subject, "repeat": kv.get("repeat"), "mode": kv.get("mode"), "version": kv.get("version")}
     t1 = edges.get(("traced.settle", "end"))
     if subject == "launch-webrtc":   # D134: the call opened in the running browser
-        roots, start = set(), edges.get(("traced.call", "open"))
-        p = os.path.join(D, "launch.seed.tsv")
-        if os.path.exists(p):
-            for line in open(p):
-                f = line.rstrip("\n").split("\t")
-                if len(f) >= 2 and f[1].isdigit():
-                    roots.add(int(f[1]))
-        tree = descendants(roots, forks)
+        start = edges.get(("traced.call", "open"))
+        tree = descendants(seed_roots(D), forks)
         t0 = start
         out["start"] = "the call's opening"
     else:

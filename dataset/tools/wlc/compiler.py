@@ -182,9 +182,18 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
 def _thread_tasks(timeline, task, iid, entry, params, wakes):
     """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py)."""
     threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
+    # a task the timeline names otherwise than its record (9.20 decision 8, the familiarity tiers): the process its
+    # focus names takes the name, as an exec under that name sets it, with each of its threads recorded under the
+    # process's own comm; the threads the program names itself keep theirs
+    rename = {}
+    recorded = next((p["name"] for p in processes if p["id"] == report["focus_process"]), None)
+    if recorded is not None and task["name"] != recorded:
+        rename = {report["focus_process"]: (recorded, task["name"])}
+        processes = [{**p, "name": task["name"]} if p["id"] in rename else p for p in processes]
     builds = []
     for th in threads:
-        b = _TaskBuild(th.id, th.name, entry["declared_class"])
+        old, new = rename.get(th.process, (None, None))
+        b = _TaskBuild(th.id, new if th.name == old else th.name, entry["declared_class"])
         b.arrive, b.depart = task["arrive"], task["depart"]
         b.program, b.demand_us, b.process = th.program, th.demand_us, th.process
         b.head = th.id == head

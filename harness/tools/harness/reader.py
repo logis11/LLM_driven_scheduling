@@ -192,6 +192,9 @@ class RunFile:
     # 13.3 D17: the same on an `app:` channel — a replayed application's outside events other than keystrokes and its
     # input-serving thread's timer wakes, per thread task they wake (`app:<task>` or `app:<task>@in`)
     app_wakes: Dict[str, List[int]] = field(default_factory=dict)
+    # 13.3 D22: the same on a `cycle:` channel — a periodic entry's reference thread's cycle starts, at their recorded
+    # times, per thread task
+    cycle_wakes: Dict[str, List[int]] = field(default_factory=dict)
     # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
     # thread whose `serve` lines start their service, "app_serve": the thread whose `app:<own>` lines start its
     # outside events' service (D17), "threads": its thread tasks} (metrics doc §6.12, §6.13)
@@ -321,6 +324,7 @@ def read_run_file(path) -> RunFile:
     timer_wakes: Dict[str, List[int]] = {}
     event_wakes: Dict[str, List[int]] = {}
     app_wakes: Dict[str, List[int]] = {}
+    cycle_wakes: Dict[str, List[int]] = {}
     threads: Dict[str, tuple] = {}   # 13.3: a replayed application's thread tasks, (process, program)
     pinned = [0]
     for ev in doc["events"]:
@@ -348,14 +352,15 @@ def read_run_file(path) -> RunFile:
         elif op == "wake":
             pinned.append(int(ev["t"]))
             kind = channel_kind(ev["channel"])
-            by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes}
+            by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes, "cycle": cycle_wakes}
             if str(ev["channel"]).startswith("app:"):   # D17: the serving channel or a seed off it, one family
                 app_wakes.setdefault(ev["target"], []).append(int(ev["t"]))
             elif kind in by_kind:
                 by_kind[kind].setdefault(ev["target"], []).append(int(ev["t"]))
         else:
             raise RunFileError(f"unknown event op {op!r}")
-    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values(), *app_wakes.values()):
+    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values(), *app_wakes.values(),
+                  *cycle_wakes.values()):
         times.sort()
     apps = _replayed_apps(threads, input_wakes, tasks)
     chains = []
@@ -373,7 +378,7 @@ def read_run_file(path) -> RunFile:
         chains.append(chain)
     return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
                    tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,
-                   event_wakes=event_wakes, app_wakes=app_wakes, apps=apps)
+                   event_wakes=event_wakes, app_wakes=app_wakes, cycle_wakes=cycle_wakes, apps=apps)
 
 
 # ---------------------------------------------------------- config schedule

@@ -263,3 +263,32 @@ def test_a_keystroke_s_served_run_keeps_its_input_wait_whatever_its_chain_s_orig
     ths, _head, report, _p = threads.unroll(TIMELINE, TASK, "e", PARAMS, [])
     prog = {t.id: t.program for t in ths}
     assert prog[ID["S"]][0] == {"op": "WAIT", "channel": "input:e.t002"} and report["keystrokes_marked"] == 2
+
+
+def test_a_periodic_entry_marks_its_reference_thread_s_cycle_starts_and_plays_over_its_lifetime(tmp_path, monkeypatch):
+    """D22: the `play` phase is drawn over the task's whole lifetime, its input windows aside; each cycle start of the
+    reference thread waits on cycle:<thread>, ended by an exogenous wake at its recorded time; its other runs keep
+    theirs."""
+    procs = [{"pid": 1, "kind": "mpv", "rank": 0, "comm": "mpv"}]
+    play = {"span_us": 3000, "busy": [[100, 1000], [1100, 1510], [2100, 2700]], "procs": procs, "threads": [
+        {"key": ["mpv", 0, "mpv", 0], "runs": [[90, 90, 5, "swapper", []]]},
+        {"key": ["mpv", 0, "vo", 0], "runs": [[100, 100, 900, 0, []], [1100, 1100, 300, 0, []], [1500, 1500, 10, "x", []],
+                                               [2100, 2100, 600, 0, []]]}],
+        "cycles": [1, [0, 1, 3]]}
+    (tmp_path / "threads").mkdir()
+    with gzip.open(tmp_path / "threads" / "p.json.gz", "wt") as f:
+        json.dump({"repeat": 1, "phases": {"play": play}}, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"p": {"assets": [{"name": "p.json.gz", "repeat": 1, "phases": {"play": 3000}}]}})
+    threads._DOCS.clear()
+    tl = types.SimpleNamespace(seed=1, duration_us=3000, input=[{"from": 0, "to": 1000, "task": "v"}])
+    task = {"id": "v", "name": "mpv", "archetype": "x", "arrive": 0, "depart": 3000, "count": 1}
+    wakes = []
+    ths, head, report, _procs = threads.unroll(tl, task, "v", {"threads": {"entry": "p", "deliver": ["mpv", 0, "mpv", 0],
+                                                                         "sampling": "per-task", "source": "t"}}, wakes)
+    threads._DOCS.clear()
+    vo = next(t for t in ths if t.key[2] == "vo")
+    waits = [op for op in vo.program if op["op"].startswith("WAIT")]
+    assert [w.get("channel", "until") for w in waits][:4] == [f"cycle:{vo.id}", f"cycle:{vo.id}", "until", f"cycle:{vo.id}"]
+    assert report["cycles_marked"] == 3 and {s["phase"] for s in report["slices"]} == {"play"}
+    assert sorted(t for t, tg, ch in wakes if ch.startswith("cycle:")) == [100, 1100, 2100] and head == ths[0].id

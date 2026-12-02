@@ -81,7 +81,9 @@ elif [ "$MODE" = probe ]; then SETTLE=30; IDLE="${MEAS_PHASE_S:?probe needs MEAS
 # 9.10 D143, D144: the campaign's own settle and idle phase, so the driven windows open where every repeat's driven
 # phase opened; each window as long as a repeat's driven phase (600 s; a dry run shorter)
 elif [ "$MODE" = idle ]; then SETTLE="$(settle_for "$APP")"; IDLE="$(idle_for "$APP")"; DRIVEN=0; PLAY=0; OPS=0
-elif [ "$MODE" = probe-driven ]; then SETTLE="$(settle_for "$APP")"; IDLE="$(idle_for "$APP")"
+# 13.3 D36: a probe whose repeats opened their driven phase earlier than today's settle and idle phase name theirs
+# ($MEAS_SETTLE_S, $MEAS_IDLE_S; the long-probe trigger's `opens`)
+elif [ "$MODE" = probe-driven ]; then SETTLE="${MEAS_SETTLE_S:-$(settle_for "$APP")}"; IDLE="${MEAS_IDLE_S:-$(idle_for "$APP")}"
   DRIVEN="${MEAS_WINDOW_S:-600}"; WINDOWS="${MEAS_WINDOWS:?probe-driven needs MEAS_WINDOWS}"; PLAY=0; OPS=0
 else SETTLE="$(settle_for "$APP")"; IDLE="$(idle_for "$APP")"; DRIVEN=600; PLAY="$(play_for "$APP")"; OPS=600; fi
 rec app "$APP"; rec repeat "$REPEAT"; rec mode "$MODE_ARG"; rec control "$CONTROL"; rec started_utc "$(date -u +%FT%TZ)"

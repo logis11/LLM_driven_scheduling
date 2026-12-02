@@ -118,7 +118,7 @@ def test_the_plan_runs_a_driven_index_in_probe_driven_mode(tmp_path):
                           "driven": {"code": [11], "kdenlive": [11]}, "windows": {"code": 21, "kdenlive": 8}})
     inc = {(j["app"], j["repeat"]): j for j in json.loads(out["matrix"])["include"]}
     assert inc[("code", 11)] == {"app": "code", "repeat": 11, "run_mode": "probe-driven", "phase_s": 0,
-                                 "windows": 21, "window_s": 600}
+                                 "windows": 21, "window_s": 600, "settle_s": "", "idle_s": ""}
     assert inc[("kdenlive", 10)]["run_mode"] == "probe" and inc[("kdenlive", 10)]["phase_s"] == 3000
     assert inc[("kdenlive", 11)]["windows"] == 8 and inc[("soffice", 10)]["phase_s"] == 1500
     assert out["mode"] == "probe" and out["count"] == "4"
@@ -127,7 +127,8 @@ def test_the_plan_runs_a_driven_index_in_probe_driven_mode(tmp_path):
 def test_the_plan_keeps_9_5s_trigger_form(tmp_path):
     out = plan(tmp_path, {"mode": "probe", "apps": ["webrtc"], "repeats": {"webrtc": [1]}, "phase_s": {"webrtc": 2000}})
     assert json.loads(out["matrix"])["include"] == [{"app": "webrtc", "repeat": 1, "run_mode": "probe",
-                                                     "phase_s": 2000, "windows": 0, "window_s": 0}]
+                                                     "phase_s": 2000, "windows": 0, "window_s": 0,
+                                                     "settle_s": "", "idle_s": ""}]
 
 
 def test_the_plan_runs_a_reset_index_in_probe_driven_reset_mode(tmp_path):
@@ -135,3 +136,11 @@ def test_the_plan_runs_a_reset_index_in_probe_driven_reset_mode(tmp_path):
                           "driven": {"code": [11, 12]}, "reset": {"code": [12]}, "windows": {"code": 21}})
     inc = {j["repeat"]: j["run_mode"] for j in json.loads(out["matrix"])["include"]}
     assert inc == {11: "probe-driven", 12: "probe-driven-reset"}   # 9.10 D154
+
+
+def test_an_index_under_opens_names_its_settle_and_idle_phase(tmp_path):
+    out = plan(tmp_path, {"mode": "probe", "apps": ["kdenlive"], "repeats": {"kdenlive": [14]}, "phase_s": {},
+                          "driven": {"kdenlive": [11, 12, 14]}, "windows": {"kdenlive": 9},
+                          "opens": {"kdenlive": {"14": {"settle_s": 30, "idle_s": 120}}}})
+    (j,) = json.loads(out["matrix"])["include"]
+    assert (j["run_mode"], j["windows"], j["settle_s"], j["idle_s"]) == ("probe-driven", 9, "30", "120")   # 13.3 D36

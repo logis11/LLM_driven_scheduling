@@ -7,7 +7,8 @@ name: meas-long-probe
 # each application's phase length in seconds (`phase_s`, design, stated in the method before the launch; an
 # application without one fails the plan). One artifact per (app, index), suffixed with the trigger's mode.
 # 9.10 D143, D144: a probe index named under `driven` runs campaign/run.sh in probe-driven mode instead — the
-# campaign's settle and idle phase, then `windows` driven windows of `window_s` seconds back to back.
+# campaign's settle and idle phase, then `windows` driven windows of `window_s` seconds back to back. 13.3 D36: an
+# index under `opens` (app -> index -> {settle_s, idle_s}) runs that settle and idle phase before its windows.
 
 on:
   push:
@@ -40,11 +41,15 @@ jobs:
                   if r in driven.get(a, []):
                       # 9.10 D154: an index under `reset` restores the application between windows
                       mode = "probe-driven-reset" if r in c.get("reset", {}).get(a, []) else "probe-driven"
+                      # 13.3 D35, D36: an index under `opens` opens its windows after the settle and idle phase it
+                      # names, in place of run.sh's own for the application
+                      op = c.get("opens", {}).get(a, {}).get(str(r), {})
                       inc.append({"app": a, "repeat": r, "run_mode": mode, "phase_s": 0,
-                                  "windows": int(windows[a]), "window_s": window_s})
+                                  "windows": int(windows[a]), "window_s": window_s,
+                                  "settle_s": str(op.get("settle_s", "")), "idle_s": str(op.get("idle_s", ""))})
                   else:
                       inc.append({"app": a, "repeat": r, "run_mode": "probe", "phase_s": int(phase_s[a]),
-                                  "windows": 0, "window_s": 0})
+                                  "windows": 0, "window_s": 0, "settle_s": "", "idle_s": ""})
           print("matrix=" + json.dumps({"include": inc}))
           print("cpu_model=" + c.get("cpu_model", ""))
           print("mode=" + c.get("mode", "probe"))
@@ -64,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update > /dev/null && sudo apt-get install -y --no-install-recommends xvfb > /dev/null
-      - run: MEAS_OUT=/tmp/meas MEAS_CPU_MODEL="${{ needs.plan.outputs.cpu_model }}" MEAS_PHASE_S="${{ matrix.phase_s }}" MEAS_WINDOWS="${{ matrix.windows }}" MEAS_WINDOW_S="${{ matrix.window_s }}" bash dataset/tools/meas/campaign/run.sh ${{ matrix.app }} ${{ matrix.repeat }} ${{ matrix.run_mode }}
+      - run: MEAS_OUT=/tmp/meas MEAS_CPU_MODEL="${{ needs.plan.outputs.cpu_model }}" MEAS_PHASE_S="${{ matrix.phase_s }}" MEAS_WINDOWS="${{ matrix.windows }}" MEAS_WINDOW_S="${{ matrix.window_s }}" MEAS_SETTLE_S="${{ matrix.settle_s }}" MEAS_IDLE_S="${{ matrix.idle_s }}" bash dataset/tools/meas/campaign/run.sh ${{ matrix.app }} ${{ matrix.repeat }} ${{ matrix.run_mode }}
       - name: own the output
         if: always()
         run: sudo chown -R "$(id -u):$(id -g)" /tmp/meas && sudo chmod -R a+rX /tmp/meas

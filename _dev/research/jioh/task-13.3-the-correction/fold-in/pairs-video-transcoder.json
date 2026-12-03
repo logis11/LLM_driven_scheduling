@@ -1,0 +1,5854 @@
+[
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 19157,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.728,
+  "observed": 8663,
+  "p": 0.0,
+  "ratio": 5014.184,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.728,
+  "observed": 11775,
+  "p": 0.0,
+  "ratio": 6815.461,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.485,
+  "observed": 7610,
+  "p": 0.0,
+  "ratio": 1696.647,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 16445,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.485,
+  "observed": 1676,
+  "p": 0.0,
+  "ratio": 373.678,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 21753,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.197,
+  "observed": 4554,
+  "p": 0.0,
+  "ratio": 23163.417,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.082,
+  "observed": 17487,
+  "p": 0.0,
+  "ratio": 212286.256,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 18.194,
+  "observed": 24814,
+  "p": 0.0,
+  "ratio": 1363.824,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 197839,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 25.981,
+  "observed": 99563,
+  "p": 0.0,
+  "ratio": 3832.118,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 22379,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 17127,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 24705,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 121,
+  "p": 0.0,
+  "ratio": 1946166.894,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 11986,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3331,
+  "p": 0.0,
+  "ratio": 170394324.654,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4005,
+  "p": 0.0,
+  "ratio": 204873335.892,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1698,
+  "p": 0.0,
+  "ratio": 11155677.03,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9730,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 161244,
+  "p": 0.0,
+  "ratio": 1059411004.925,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13381,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2770,
+  "p": 0.0,
+  "ratio": 250787821.69,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 10689,
+  "p": 0.0,
+  "ratio": 1071635340.922,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 8.052,
+  "observed": 15329,
+  "p": 0.0,
+  "ratio": 1903.83,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4690,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.75,
+  "observed": 60945,
+  "p": 0.0,
+  "ratio": 34824.125,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13756,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 10175,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 15387,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 81,
+  "p": 0.0,
+  "ratio": 992984.191,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2817,
+  "p": 0.0,
+  "ratio": 25217695.045,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3176,
+  "p": 0.0,
+  "ratio": 28431610.509,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2874,
+  "p": 0.0,
+  "ratio": 10009359.208,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2917,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 185,
+  "p": 0.0,
+  "ratio": 644330.52,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6518,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1260,
+  "p": 0.0,
+  "ratio": 85557578.158,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4813,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 17.32,
+  "observed": 7562,
+  "p": 0.0,
+  "ratio": 436.604,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2932,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 22.357,
+  "observed": 30660,
+  "p": 0.0,
+  "ratio": 1371.376,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6221,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3750,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7950,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 61,
+  "p": 0.0,
+  "ratio": 2058460.977,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4924,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1962,
+  "p": 0.0,
+  "ratio": 117091746.963,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2118,
+  "p": 0.0,
+  "ratio": 126402500.122,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1930,
+  "p": 0.0,
+  "ratio": 28424056.152,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4363,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 178440,
+  "p": 0.0,
+  "ratio": 2628069009.895,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5823,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1173,
+  "p": 0.0,
+  "ratio": 119475046.642,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4758,
+  "p": 0.0,
+  "ratio": 715526375.541,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 5.373,
+  "observed": 6545,
+  "p": 0.0,
+  "ratio": 1218.059,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2025,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.868,
+  "observed": 25853,
+  "p": 0.0,
+  "ratio": 13836.719,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5809,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4635,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6631,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 43,
+  "p": 2.2186302191466453e-246,
+  "ratio": 1314865.564,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3809,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1625,
+  "p": 0.0,
+  "ratio": 96979657.907,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1740,
+  "p": 0.0,
+  "ratio": 103843413.698,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1680,
+  "p": 0.0,
+  "ratio": 23129975.579,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3666,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 363363,
+  "p": 0.0,
+  "ratio": 5002893936.885,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4398,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 895,
+  "p": 0.0,
+  "ratio": 91159562.442,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3678,
+  "p": 0.0,
+  "ratio": 474095840.252,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.116,
+  "observed": 5002,
+  "p": 0.0,
+  "ratio": 1215.218,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1655,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.43,
+  "observed": 19669,
+  "p": 0.0,
+  "ratio": 13751.574,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4363,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3924,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5040,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 21,
+  "p": 3.2466428811705126e-115,
+  "ratio": 684798.142,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3196,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1102,
+  "p": 0.0,
+  "ratio": 65767128.009,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1286,
+  "p": 0.0,
+  "ratio": 76748637.94,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 741,
+  "p": 0.0,
+  "ratio": 10999278.654,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2742,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 164349,
+  "p": 0.0,
+  "ratio": 2439652390.048,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3592,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 822,
+  "p": 0.0,
+  "ratio": 83724201.483,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2992,
+  "p": 0.0,
+  "ratio": 337461367.531,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 3.469,
+  "observed": 4060,
+  "p": 0.0,
+  "ratio": 1170.201,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1226,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.403,
+  "observed": 16381,
+  "p": 0.0,
+  "ratio": 11678.892,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3792,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2980,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4129,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 246,
+  "p": 0.0,
+  "ratio": 2672073.336,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2526,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2141,
+  "p": 0.0,
+  "ratio": 109520939.383,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2188,
+  "p": 0.0,
+  "ratio": 111925807.473,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 24102,
+  "p": 0.0,
+  "ratio": 152760094.046,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2448,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 870,
+  "p": 0.0,
+  "ratio": 5514202.784,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2937,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 578,
+  "p": 0.0,
+  "ratio": 58871762.113,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2327,
+  "p": 0.0,
+  "ratio": 55254193.797,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.065,
+  "observed": 3227,
+  "p": 0.0,
+  "ratio": 1562.471,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1715,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 12858,
+  "p": 0.0,
+  "ratio": 11496430.426,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2956,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2530,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3162,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 38,
+  "p": 1.2832086516178305e-207,
+  "ratio": 703879.502,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1971,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 121638,
+  "p": 0.0,
+  "ratio": 588597630.726,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2289,
+  "p": 0.0,
+  "ratio": 6899841.499,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1880,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 154,
+  "p": 0.0,
+  "ratio": 464227.0,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2295,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 473,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1888,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.499,
+  "observed": 2499,
+  "p": 0.0,
+  "ratio": 1667.543,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 777,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 10157,
+  "p": 0.0,
+  "ratio": 3060081.856,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2259,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2007,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2594,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 78992,
+  "p": 0.0,
+  "ratio": 910237896.18,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1877,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2801,
+  "p": 0.0,
+  "ratio": 13197086.079,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 526,
+  "p": 0.0,
+  "ratio": 1375749.686,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1799,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 134,
+  "p": 0.0,
+  "ratio": 350488.144,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2282,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 410,
+  "p": 0.0,
+  "ratio": 17583261.677,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1836,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.602,
+  "observed": 2367,
+  "p": 0.0,
+  "ratio": 1477.421,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 714,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.004,
+  "observed": 9615,
+  "p": 0.0,
+  "ratio": 2420564.194,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2138,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2002,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2382,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 11,
+  "p": 1.833556296738654e-52,
+  "ratio": 113164.94,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1134,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 646,
+  "p": 0.0,
+  "ratio": 38553144.005,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 614,
+  "p": 0.0,
+  "ratio": 36643595.408,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 814,
+  "p": 0.0,
+  "ratio": 5810369.211,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1094,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 146280,
+  "p": 0.0,
+  "ratio": 1044176145.16,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1399,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 301,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1118,
+  "p": 0.0,
+  "ratio": 12609686.126,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.21,
+  "observed": 1457,
+  "p": 0.0,
+  "ratio": 1204.055,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 533,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.36,
+  "observed": 5767,
+  "p": 0.0,
+  "ratio": 16030.565,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1376,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1170,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1512,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 3.7542127058348636e-25,
+  "ratio": 23595.377,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 632,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 18411,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 102829,
+  "p": 0.0,
+  "ratio": 613681307.259,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 242,
+  "p": 0.0,
+  "ratio": 1444258.972,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 655,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 784,
+  "p": 0.0,
+  "ratio": 1242441.914,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 654,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 144,
+  "p": 0.0,
+  "ratio": 2607469.049,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 586,
+  "p": 0.0,
+  "ratio": 9976408.101,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.36,
+  "observed": 673,
+  "p": 0.0,
+  "ratio": 1870.362,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 246,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.019,
+  "observed": 2929,
+  "p": 0.0,
+  "ratio": 156016.47,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 711,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 732,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 738,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 23,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 116,
+  "p": 0.0,
+  "ratio": 1258701.015,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 108,
+  "p": 0.0,
+  "ratio": 1171900.593,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 89,
+  "p": 0.0,
+  "ratio": 341187.507,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 10,
+  "p": 4.0172847712247495e-43,
+  "ratio": 38337.178,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 95,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 30,
+  "p": 4.247156516711154e-176,
+  "ratio": 1746073.024,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 159,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.521,
+  "observed": 554,
+  "p": 0.0,
+  "ratio": 1064.199,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 134,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.555,
+  "observed": 1609,
+  "p": 0.0,
+  "ratio": 2897.584,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 132,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 170571,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 223,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 101484,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 25,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 100745,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 205071,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 101031,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 15,
+  "p": 2.714738329990453e-68,
+  "ratio": 74599.737,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 10,
+  "p": 2.9762743384144706e-44,
+  "ratio": 49733.436,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 102710,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 76864,
+  "p": 0.0,
+  "ratio": 98551230.843,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 22,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 42,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 1.5974893617725658e-32,
+  "ratio": 72200.488,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 29,
+  "p": 5.33862370022146e-152,
+  "ratio": 408856.102,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.084,
+  "observed": 35,
+  "p": 2.279083127578694e-78,
+  "ratio": 415.085,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 12,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.109,
+  "observed": 137,
+  "p": 0.0,
+  "ratio": 1255.046,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 34,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 20,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 33,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 27880,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 111696,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.095,
+  "observed": 3,
+  "p": 0.00013215881502046898,
+  "ratio": 31.655,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.108,
+  "observed": 19,
+  "p": 3.153684490514856e-36,
+  "ratio": 176.067,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 3.3804995849043223e-09,
+  "ratio": 24322.749,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 6.498,
+  "observed": 26,
+  "p": 6.647205899735222e-09,
+  "ratio": 4.001,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 12.125,
+  "observed": 98,
+  "p": 1.0410530695124341e-53,
+  "ratio": 8.082,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 32546,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 5.017935156135766e-14,
+  "ratio": 44759.842,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 8.407881929394959e-19,
+  "ratio": 59680.123,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 2.57842953960745e-08,
+  "ratio": 8806.523,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.101,
+  "observed": 10,
+  "p": 2.665350503066645e-07,
+  "ratio": 9.082,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 4.177,
+  "observed": 40,
+  "p": 1.435371536650045e-25,
+  "ratio": 9.575,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 130012,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.015,
+  "observed": 4,
+  "p": 2.039355343183714e-09,
+  "ratio": 268.126,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.012,
+  "observed": 1,
+  "p": 0.011846551618950233,
+  "ratio": 83.912,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.581,
+  "observed": 6,
+  "p": 3.243840689641673e-05,
+  "ratio": 10.334,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.023,
+  "observed": 5,
+  "p": 5.3715225804624515e-11,
+  "ratio": 216.493,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.023,
+  "observed": 2,
+  "p": 0.0002626266287814138,
+  "ratio": 86.598,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.011,
+  "observed": 1,
+  "p": 0.010737994624207154,
+  "ratio": 92.626,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.01,
+  "observed": 7,
+  "p": 1.5891603631261025e-18,
+  "ratio": 721.678,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.136,
+  "observed": 10,
+  "p": 5.422497543230951e-16,
+  "ratio": 73.32,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.498,
+  "observed": 39,
+  "p": 4.784867230174639e-59,
+  "ratio": 78.274,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 14,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.019,
+  "observed": 5,
+  "p": 1.9235078990741673e-11,
+  "ratio": 266.045,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 8.0984495088726e-05,
+  "ratio": 12347.543,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 8.852653957787809e-14,
+  "ratio": 37042.835,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 1.271277634221324e-12,
+  "ratio": 15239.451,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 79040,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 1.2228602158158088e-39,
+  "ratio": 45720.115,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.091,
+  "observed": 9,
+  "p": 1.0747346077273536e-15,
+  "ratio": 99.023,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.161,
+  "observed": 15,
+  "p": 8.433049017175186e-25,
+  "ratio": 93.086,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 8.056070852316328e-05,
+  "ratio": 12412.499,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 4.776620383816957e-09,
+  "ratio": 20461.642,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 1.5562457197610025e-13,
+  "ratio": 30692.635,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.00026967923428827947,
+  "ratio": 3707.609,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 7.530574058215645e-11,
+  "ratio": 162966.816,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.012,
+  "observed": 14,
+  "p": 2.024649186224435e-38,
+  "ratio": 1139.51,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.012,
+  "observed": 26,
+  "p": 5.029554595284759e-77,
+  "ratio": 2118.554,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28560,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.00022139749523786192,
+  "ratio": 4516.263,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.023,
+  "observed": 1,
+  "p": 0.022340056567308638,
+  "ratio": 44.261,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   16
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.039,
+  "observed": 2,
+  "p": 0.0007466651882742126,
+  "ratio": 51.085,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.016,
+  "observed": 5,
+  "p": 8.481199149820549e-12,
+  "ratio": 313.537,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   0
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   1
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   2
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   3
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   4
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   5
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   6
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.008,
+  "observed": 5,
+  "p": 2.653331038406702e-13,
+  "ratio": 627.768,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   7
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.008,
+  "observed": 5,
+  "p": 2.653257038894425e-13,
+  "ratio": 627.771,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   8
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   9
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.038,
+  "observed": 5,
+  "p": 6.236449290000651e-10,
+  "ratio": 132.255,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   10
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   11
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.038,
+  "observed": 5,
+  "p": 6.235086090058351e-10,
+  "ratio": 132.26,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   12
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   13
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.004,
+  "observed": 1,
+  "p": 0.0042714772543702775,
+  "ratio": 233.611,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   14
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.004,
+  "observed": 4,
+  "p": 8.384862774004541e-12,
+  "ratio": 1061.221,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   15
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   17
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 1.732,
+  "observed": 3,
+  "p": 0.2513577198531114,
+  "ratio": 1.732,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   18
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   19
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   20
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   21
+  ],
+  "waker": [
+   "HandBrakeCLI",
+   0,
+   "HandBrakeCLI",
+   22
+  ]
+ }
+]

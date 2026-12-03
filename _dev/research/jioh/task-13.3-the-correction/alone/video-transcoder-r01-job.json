@@ -1,0 +1,55 @@
+{
+ "entry": "video-transcoder",
+ "repeat": 1,
+ "phase": "job",
+ "file": {
+  "tasks": 23,
+  "processes": 1,
+  "wakes_sent": 745945,
+  "handoff_waits": 745945,
+  "sleeps": 36,
+  "bytes": 134377023
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 4.14,
+  "trace_lines": 2263742,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 3023757604,
+  "cpu_us_trace": 3023757604,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_not_exited": [],
+  "threads_not_exited_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 9,
+   "p90": 1041,
+   "p99": 3830,
+   "n": 745982,
+   "max": 11825
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 1575,
+   "p99": 20026,
+   "n": 745982,
+   "max": 66373
+  },
+  "job_end_us": {
+   "record": 3025515094,
+   "sim": 3024238754
+  },
+  "instance_rows": {
+   "arrival": 0,
+   "cpu_delivered": 3023757604,
+   "demand": 3023757604,
+   "completed": 1,
+   "turnaround": 3024238754
+  }
+ }
+}

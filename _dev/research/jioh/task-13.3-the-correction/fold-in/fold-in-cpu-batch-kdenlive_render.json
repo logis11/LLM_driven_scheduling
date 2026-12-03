@@ -1,0 +1,795 @@
+{
+ "entry": "cpu-batch-kdenlive_render",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 14,
+  "in_every_repeat": 14
+ },
+ "pairs": {
+  "edges": 52,
+  "total": 52,
+  "wakes": 253382,
+  "wakes_in_edges": 253382
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16169.263,
+     "p50": 7983.461,
+     "p99": 15994.468
+    }
+   },
+   "run_id": "meas-background-kdenlive-r1-full-37124818629",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r02": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16532.468,
+     "p50": 8225.438,
+     "p99": 16382.838
+    }
+   },
+   "run_id": "meas-background-kdenlive-r2-full-37124818629",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r03": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16168.255,
+     "p50": 8059.496,
+     "p99": 16006.226
+    }
+   },
+   "run_id": "meas-background-kdenlive-r3-full-37124818629",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r04": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16165.071,
+     "p50": 7964.673,
+     "p99": 15977.165
+    }
+   },
+   "run_id": "meas-background-kdenlive-r4-full-37124854279",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r05": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16625.802,
+     "p50": 8126.863,
+     "p99": 16446.046
+    }
+   },
+   "run_id": "meas-background-kdenlive-r5-full-37125022331",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r06": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16444.902,
+     "p50": 8050.251,
+     "p99": 16276.663
+    }
+   },
+   "run_id": "meas-background-kdenlive-r6-full-37126020125",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r07": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16238.864,
+     "p50": 8044.475,
+     "p99": 16075.099
+    }
+   },
+   "run_id": "meas-background-kdenlive-r7-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r08": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16587.585,
+     "p50": 8142.572,
+     "p99": 16417.587
+    }
+   },
+   "run_id": "meas-background-kdenlive-r8-full-37125847561",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r09": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16334.008,
+     "p50": 8015.84,
+     "p99": 16150.163
+    }
+   },
+   "run_id": "meas-background-kdenlive-r9-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r10": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15884.732,
+     "p50": 7754.739,
+     "p99": 15723.443
+    }
+   },
+   "run_id": "meas-background-kdenlive-r10-full-37126020125",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r11": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16291.596,
+     "p50": 8095.6,
+     "p99": 16130.448
+    }
+   },
+   "run_id": "meas-background-kdenlive-r11-full-37125847561",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r12": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16865.201,
+     "p50": 8271.395,
+     "p99": 16711.786
+    }
+   },
+   "run_id": "meas-background-kdenlive-r12-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r13": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15918.105,
+     "p50": 7862.223,
+     "p99": 15752.128
+    }
+   },
+   "run_id": "meas-background-kdenlive-r13-full-37126020125",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r14": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 17126.799,
+     "p50": 8436.683,
+     "p99": 16944.779
+    }
+   },
+   "run_id": "meas-background-kdenlive-r14-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r15": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16394.881,
+     "p50": 8095.962,
+     "p99": 16220.86
+    }
+   },
+   "run_id": "meas-background-kdenlive-r15-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r16": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15946.467,
+     "p50": 7902.335,
+     "p99": 15785.549
+    }
+   },
+   "run_id": "meas-background-kdenlive-r16-full-37126535233",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r17": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16239.754,
+     "p50": 7993.858,
+     "p99": 16065.556
+    }
+   },
+   "run_id": "meas-background-kdenlive-r17-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r18": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16068.908,
+     "p50": 7907.24,
+     "p99": 15910.946
+    }
+   },
+   "run_id": "meas-background-kdenlive-r18-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r19": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15998.937,
+     "p50": 7915.727,
+     "p99": 15843.436
+    }
+   },
+   "run_id": "meas-background-kdenlive-r19-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r20": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15985.612,
+     "p50": 7857.497,
+     "p99": 15836.835
+    }
+   },
+   "run_id": "meas-background-kdenlive-r20-full-37126535233",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r21": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 17040.866,
+     "p50": 8253.472,
+     "p99": 16864.935
+    }
+   },
+   "run_id": "meas-background-kdenlive-r21-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r22": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16736.597,
+     "p50": 8191.975,
+     "p99": 16551.78
+    }
+   },
+   "run_id": "meas-background-kdenlive-r22-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r23": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16861.108,
+     "p50": 8422.016,
+     "p99": 16696.096
+    }
+   },
+   "run_id": "meas-background-kdenlive-r23-full-37127200770",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r24": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16912.368,
+     "p50": 8321.008,
+     "p99": 16756.7
+    }
+   },
+   "run_id": "meas-background-kdenlive-r24-full-37127200770",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r25": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16041.386,
+     "p50": 7716.918,
+     "p99": 15876.139
+    }
+   },
+   "run_id": "meas-background-kdenlive-r25-full-37127913545",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r26": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16463.455,
+     "p50": 7999.615,
+     "p99": 16287.383
+    }
+   },
+   "run_id": "meas-background-kdenlive-r26-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r27": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16616.406,
+     "p50": 8080.952,
+     "p99": 16442.515
+    }
+   },
+   "run_id": "meas-background-kdenlive-r27-full-37127738977",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r28": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16303.515,
+     "p50": 7989.067,
+     "p99": 16134.279
+    }
+   },
+   "run_id": "meas-background-kdenlive-r28-full-37127200770",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r29": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 16242.025,
+     "p50": 8026.78,
+     "p99": 16085.312
+    }
+   },
+   "run_id": "meas-background-kdenlive-r29-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r30": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 15937.739,
+     "p50": 7913.553,
+     "p99": 15773.923
+    }
+   },
+   "run_id": "meas-background-kdenlive-r30-full-37125789856",
+   "threads": {
+    "job": 14
+   },
+   "unlisted": {
+    "job": []
+   }
+  }
+ }
+}

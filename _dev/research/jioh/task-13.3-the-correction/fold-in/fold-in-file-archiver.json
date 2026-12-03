@@ -1,0 +1,175 @@
+{
+ "entry": "file-archiver",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 34,
+  "in_every_repeat": 34
+ },
+ "pairs": {
+  "edges": 162,
+  "total": 198,
+  "wakes": 7240430,
+  "wakes_in_edges": 7236900
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2495450.319,
+     "p50": 1120977.159,
+     "p99": 2445914.06
+    }
+   },
+   "run_id": "zip-meas-background-7z-r1-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r02": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2418911.133,
+     "p50": 1108248.78,
+     "p99": 2372634.555
+    }
+   },
+   "run_id": "zip-meas-background-7z-r2-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r03": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2405160.678,
+     "p50": 1094424.044,
+     "p99": 2361647.001
+    }
+   },
+   "run_id": "zip-meas-background-7z-r3-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r04": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2347057.756,
+     "p50": 1067649.61,
+     "p99": 2302329.898
+    }
+   },
+   "run_id": "zip-meas-background-7z-r4-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r05": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2538581.939,
+     "p50": 1164546.432,
+     "p99": 2490935.859
+    }
+   },
+   "run_id": "zip-meas-background-7z-r5-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r06": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2349461.279,
+     "p50": 1075874.899,
+     "p99": 2299012.564
+    }
+   },
+   "run_id": "zip-meas-background-7z-r6-full",
+   "threads": {
+    "job": 34
+   },
+   "unlisted": {
+    "job": []
+   }
+  }
+ }
+}

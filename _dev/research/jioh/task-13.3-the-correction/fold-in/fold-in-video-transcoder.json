@@ -1,0 +1,145 @@
+{
+ "entry": "video-transcoder",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 23,
+  "in_every_repeat": 23
+ },
+ "pairs": {
+  "edges": 295,
+  "total": 308,
+  "wakes": 3711836,
+  "wakes_in_edges": 3711812
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2006279.077,
+     "p50": 755553.694,
+     "p99": 1976227.971
+    }
+   },
+   "run_id": "meas-background-handbrake-r1-full-37109133562",
+   "threads": {
+    "job": 23
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r02": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 1980775.179,
+     "p50": 755751.832,
+     "p99": 1948973.416
+    }
+   },
+   "run_id": "meas-background-handbrake-r2-full-37109133562",
+   "threads": {
+    "job": 23
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r03": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2863429.585,
+     "p50": 1426272.497,
+     "p99": 2835519.728
+    }
+   },
+   "run_id": "meas-background-handbrake-r3-full-37109133562",
+   "threads": {
+    "job": 23
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r04": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 1940408.715,
+     "p50": 761217.947,
+     "p99": 1911890.846
+    }
+   },
+   "run_id": "meas-background-handbrake-r4-full-37109333265",
+   "threads": {
+    "job": 23
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r05": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 0
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 2279733.466,
+     "p50": 794775.434,
+     "p99": 2250808.634
+    }
+   },
+   "run_id": "meas-background-handbrake-r5-full-37109333265",
+   "threads": {
+    "job": 23
+   },
+   "unlisted": {
+    "job": []
+   }
+  }
+ }
+}

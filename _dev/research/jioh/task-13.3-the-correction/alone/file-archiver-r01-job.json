@@ -1,0 +1,55 @@
+{
+ "entry": "file-archiver",
+ "repeat": 1,
+ "phase": "job",
+ "file": {
+  "tasks": 34,
+  "processes": 1,
+  "wakes_sent": 1222951,
+  "handoff_waits": 1222951,
+  "sleeps": 2263,
+  "bytes": 223217994
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 6.3,
+  "trace_lines": 4554015,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 5181149251,
+  "cpu_us_trace": 5181149251,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_not_exited": [],
+  "threads_not_exited_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 3622,
+   "p90": 7548,
+   "p99": 10611,
+   "n": 1225215,
+   "max": 22903
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 26447,
+   "p99": 39990,
+   "n": 1225215,
+   "max": 78540
+  },
+  "job_end_us": {
+   "record": 5183102511,
+   "sim": 5183226954
+  },
+  "instance_rows": {
+   "arrival": 0,
+   "cpu_delivered": 5181149251,
+   "demand": 5181149251,
+   "completed": 1,
+   "turnaround": 5183226954
+  }
+ }
+}

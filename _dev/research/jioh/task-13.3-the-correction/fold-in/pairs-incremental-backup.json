@@ -1,0 +1,15696 @@
+[
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 110,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "dconf worker",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$1",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$0",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$2",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$0",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.539,
+  "observed": 31,
+  "p": 1.7529655240041972e-29,
+  "ratio": 20.141,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$0",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$0",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$1",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.366,
+  "observed": 14,
+  "p": 6.36663243769022e-18,
+  "ratio": 38.227,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$1",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.04,
+  "observed": 4,
+  "p": 1.024763183971386e-07,
+  "ratio": 100.204,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-du:disk$2",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 152,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "dconf worker",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 145,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$0",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 43,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$1",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$2",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-du:disk$3",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 2152.212,
+  "observed": 115,
+  "p": 1.0,
+  "ratio": 0.053,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1098,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 96,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 55.553,
+  "observed": 398,
+  "p": 5.344352795850977e-194,
+  "ratio": 7.164,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.77,
+  "observed": 315,
+  "p": 0.0,
+  "ratio": 409.237,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.208,
+  "observed": 194,
+  "p": 0.0,
+  "ratio": 932.407,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 155,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 126,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 97,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 218,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   1,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 56.78,
+  "observed": 28,
+  "p": 0.9999913753296439,
+  "ratio": 0.493,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.619,
+  "observed": 28,
+  "p": 2.6494647996550406e-36,
+  "ratio": 45.236,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 10.815,
+  "observed": 28,
+  "p": 9.33374834578896e-06,
+  "ratio": 2.589,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 3.784,
+  "observed": 28,
+  "p": 1.3031107373126838e-15,
+  "ratio": 7.4,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 33.85,
+  "observed": 28,
+  "p": 0.8640515613316442,
+  "ratio": 0.827,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.14,
+  "observed": 28,
+  "p": 4.2325127835874306e-29,
+  "ratio": 24.572,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 46.862,
+  "observed": 85,
+  "p": 3.577385853661463e-07,
+  "ratio": 1.814,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 240,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "dconf worker",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 15.305,
+  "observed": 840,
+  "p": 0.0,
+  "ratio": 54.885,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.004,
+  "observed": 24,
+  "p": 2.857160753209944e-82,
+  "ratio": 6115.75,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 4,
+  "p": 2.1497124953327315e-12,
+  "ratio": 1491.692,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 16.43,
+  "observed": 125,
+  "p": 4.020891914353031e-65,
+  "ratio": 7.608,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 70.237,
+  "observed": 2,
+  "p": 1.0,
+  "ratio": 0.028,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 15,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.613,
+  "observed": 285,
+  "p": 0.0,
+  "ratio": 464.819,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 24,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.017,
+  "observed": 1,
+  "p": 0.016856685083830085,
+  "ratio": 58.822,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.652,
+  "observed": 180,
+  "p": 0.0,
+  "ratio": 276.081,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.064,
+  "observed": 2,
+  "p": 0.00195691638275188,
+  "ratio": 31.297,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 16,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.533,
+  "observed": 129,
+  "p": 6.782615495910329e-254,
+  "ratio": 241.983,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.041,
+  "observed": 1,
+  "p": 0.03971408320070212,
+  "ratio": 24.677,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 4,
+  "p": 1.2497802981578386e-12,
+  "ratio": 1708.423,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 5,
+  "p": 1.7755457729069745e-15,
+  "ratio": 1710.235,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.446,
+  "observed": 113,
+  "p": 6.49644230129356e-225,
+  "ratio": 253.475,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 12,
+  "p": 6.0612238149963076e-43,
+  "ratio": 7479.735,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.029,
+  "observed": 97,
+  "p": 7.866935283443898e-302,
+  "ratio": 3341.747,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.624,
+  "observed": 165,
+  "p": 2.1102677412603932e-262,
+  "ratio": 101.582,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.088,
+  "observed": 28,
+  "p": 8.061005102087254e-60,
+  "ratio": 318.657,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 28,
+  "p": 4.36903312823679e-105,
+  "ratio": 13220.576,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 28,
+  "p": 1.7037194312299388e-108,
+  "ratio": 17498.776,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 25,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.063,
+  "observed": 25,
+  "p": 1.342807523309764e-06,
+  "ratio": 3.101,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   1,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup",
+   1,
+   "deja-dup",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "dconf worker",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "dconf worker",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 27.851,
+  "observed": 4,
+  "p": 0.9999999967747442,
+  "ratio": 0.144,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 61,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "dconf worker",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 159,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 58,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 38,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   1
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 87,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 51,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "dconf worker",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 134,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 31,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   1
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 23,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 56,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "deja-dup-monito",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   0
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup-monito",
+   0,
+   "pool-deja-dup-m",
+   1
+  ],
+  "waker": [
+   "deja-dup-monito",
+   0,
+   "pool-spawner",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1005.17,
+  "observed": 547368,
+  "p": 0.0,
+  "ratio": 544.552,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 21,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 144,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 50,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 37,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 32,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 38,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 35,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 30,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   7
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 32,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   8
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 142,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 61,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 31,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 462.796,
+  "observed": 159036,
+  "p": 0.0,
+  "ratio": 343.642,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 338.704,
+  "observed": 150658,
+  "p": 0.0,
+  "ratio": 444.807,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 330.925,
+  "observed": 146674,
+  "p": 0.0,
+  "ratio": 443.224,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 176.913,
+  "observed": 82550,
+  "p": 0.0,
+  "ratio": 466.615,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 32.511,
+  "observed": 11956,
+  "p": 0.0,
+  "ratio": 367.754,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 33.458,
+  "observed": 962,
+  "p": 0.0,
+  "ratio": 28.752,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 11.902,
+  "observed": 1021,
+  "p": 0.0,
+  "ratio": 85.783,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 3.408,
+  "observed": 1197,
+  "p": 0.0,
+  "ratio": 351.191,
+  "wakee": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.147,
+  "observed": 1,
+  "p": 0.13680784612335725,
+  "ratio": 6.797,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.01,
+  "observed": 48,
+  "p": 1.1020549706768368e-158,
+  "ratio": 5002.117,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.014,
+  "observed": 52,
+  "p": 1.295330475923321e-165,
+  "ratio": 3809.87,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.016,
+  "observed": 53,
+  "p": 3.0461740033593916e-166,
+  "ratio": 3414.35,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.013,
+  "observed": 53,
+  "p": 1.2280787993914718e-170,
+  "ratio": 4132.809,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.01,
+  "observed": 50,
+  "p": 1.4303417904733645e-165,
+  "ratio": 5082.951,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 47,
+  "p": 1.267918599413791e-164,
+  "ratio": 7854.394,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 55,
+  "p": 4.670249466497176e-196,
+  "ratio": 9175.398,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   7
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 56,
+  "p": 1.849412328745282e-199,
+  "ratio": 9126.489,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "duplicity",
+   8
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.032,
+  "observed": 112,
+  "p": 0.0,
+  "ratio": 3503.112,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   0,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 143.088,
+  "observed": 497798,
+  "p": 0.0,
+  "ratio": 3478.952,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 213,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 44,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 141,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 64,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 33,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 389,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 968,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1348,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 46,
+  "p": 1.1455338445664472e-191,
+  "ratio": 36174.908,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 42,
+  "p": 1.497754903868716e-180,
+  "ratio": 48638.014,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 113,
+  "p": 0.0,
+  "ratio": 34616.393,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   1,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 779.795,
+  "observed": 1194,
+  "p": 3.0812249190349413e-43,
+  "ratio": 1.531,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 61.23,
+  "observed": 6,
+  "p": 1.0,
+  "ratio": 0.098,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 8.115,
+  "observed": 1,
+  "p": 0.9997009566959247,
+  "ratio": 0.123,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 176,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 47,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 51,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 142,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 62,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 30,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.006,
+  "observed": 89831,
+  "p": 0.0,
+  "ratio": 44791.679,
+  "wakee": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.358,
+  "observed": 90230,
+  "p": 0.0,
+  "ratio": 66450.676,
+  "wakee": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.148,
+  "observed": 47,
+  "p": 3.3524835074388985e-99,
+  "ratio": 317.588,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.047,
+  "observed": 53,
+  "p": 1.247407979306941e-140,
+  "ratio": 1121.509,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.161,
+  "observed": 1,
+  "p": 0.14875234495425352,
+  "ratio": 6.209,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.075,
+  "observed": 41,
+  "p": 1.8778418932953626e-96,
+  "ratio": 548.133,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.459,
+  "observed": 112,
+  "p": 4.2467042014899847e-221,
+  "ratio": 244.018,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   2,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 677.638,
+  "observed": 660,
+  "p": 0.7560018902980932,
+  "ratio": 0.974,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 200,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 141,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 66,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 29,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.46,
+  "observed": 1,
+  "p": 0.3689502645609218,
+  "ratio": 2.172,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 40,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 112,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   3,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 489.72,
+  "observed": 590,
+  "p": 6.077808508267405e-06,
+  "ratio": 1.205,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 162,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 140,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 69,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 32,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 112,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   4,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 503.915,
+  "observed": 593,
+  "p": 6.0145673176026425e-05,
+  "ratio": 1.177,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 202,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 141,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 67,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 29,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 31,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 112,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   5,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 710.985,
+  "observed": 599,
+  "p": 0.9999925929448658,
+  "ratio": 0.842,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 76.608,
+  "observed": 12,
+  "p": 1.0,
+  "ratio": 0.157,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   2
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 216,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 140,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "gdbus",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 52,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "gmain",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   0,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   1,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   2,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   3,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   4,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   5,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "uname",
+   6,
+   "uname",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.032,
+  "observed": 31,
+  "p": 5.608670957077549e-81,
+  "ratio": 967.476,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.109,
+  "observed": 112,
+  "p": 8.470550451321784e-291,
+  "ratio": 1025.864,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   6,
+   "gdbus",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 315.589,
+  "observed": 84,
+  "p": 1.0,
+  "ratio": 0.266,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 31,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 29,
+  "p": 6.41080720663384e-125,
+  "ratio": 47619.782,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "duplicity",
+   7,
+   "duplicity",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 509,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 14.368,
+  "observed": 86839,
+  "p": 0.0,
+  "ratio": 6044.088,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   7
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 74,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 27,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.188,
+  "observed": 3,
+  "p": 0.7881547078918631,
+  "ratio": 0.716,
+  "wakee": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.084,
+  "observed": 487,
+  "p": 0.0,
+  "ratio": 5795.375,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 18.856,
+  "observed": 89066,
+  "p": 0.0,
+  "ratio": 4723.437,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   7
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 82,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 63,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 27,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.84,
+  "observed": 9,
+  "p": 0.2503480431040099,
+  "ratio": 1.316,
+  "wakee": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.324,
+  "observed": 507,
+  "p": 0.0,
+  "ratio": 1565.247,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   5
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 18.649,
+  "observed": 91559,
+  "p": 0.0,
+  "ratio": 4909.687,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 144,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 27,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 12.894,
+  "observed": 16,
+  "p": 0.22709631761029542,
+  "ratio": 1.241,
+  "wakee": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 419,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 34.479,
+  "observed": 70526,
+  "p": 0.0,
+  "ratio": 2045.454,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 37,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 63,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 72,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 72,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 19.039,
+  "observed": 132,
+  "p": 4.588806977763952e-64,
+  "ratio": 6.933,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 210.199,
+  "observed": 91659,
+  "p": 0.0,
+  "ratio": 436.058,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 17,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   4,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 94.587,
+  "observed": 135,
+  "p": 5.380211286825843e-05,
+  "ratio": 1.427,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 123.424,
+  "observed": 91854,
+  "p": 0.0,
+  "ratio": 744.215,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 16,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 11,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   5,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 98.37,
+  "observed": 70,
+  "p": 0.9988798224787154,
+  "ratio": 0.712,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 73.282,
+  "observed": 12872,
+  "p": 0.0,
+  "ratio": 175.65,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 10,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 18,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 54,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 99,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 316.318,
+  "observed": 18,
+  "p": 1.0,
+  "ratio": 0.057,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 20.4,
+  "observed": 952,
+  "p": 0.0,
+  "ratio": 46.666,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.338,
+  "observed": 388,
+  "p": 0.0,
+  "ratio": 1146.7,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 17,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 27,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 19,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 18,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 54,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 161.347,
+  "observed": 22,
+  "p": 1.0,
+  "ratio": 0.136,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 8.589,
+  "observed": 1018,
+  "p": 0.0,
+  "ratio": 118.518,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.343,
+  "observed": 970,
+  "p": 0.0,
+  "ratio": 2830.104,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 18,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 18,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 36,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 69.5,
+  "observed": 24,
+  "p": 0.9999999999129398,
+  "ratio": 0.345,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   3
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-org.gnome.",
+   4
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 2.587,
+  "observed": 1197,
+  "p": 0.0,
+  "ratio": 462.685,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.311,
+  "observed": 1361,
+  "p": 0.0,
+  "ratio": 4369.807,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.212,
+  "observed": 4,
+  "p": 7.125347609422202e-05,
+  "ratio": 18.856,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.827,
+  "observed": 5,
+  "p": 0.001631139594773459,
+  "ratio": 6.045,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.207,
+  "observed": 2,
+  "p": 0.018752339161195487,
+  "ratio": 9.643,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.013,
+  "observed": 5,
+  "p": 3.3471438883365656e-12,
+  "ratio": 377.782,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   10,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.187,
+  "observed": 3,
+  "p": 0.000952596103528649,
+  "ratio": 16.015,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 5,
+  "p": 6.999177637961127e-14,
+  "ratio": 819.753,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.749,
+  "observed": 8,
+  "p": 1.2637280330851556e-06,
+  "ratio": 10.684,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.142,
+  "observed": 2,
+  "p": 0.009123107452576946,
+  "ratio": 14.128,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.011,
+  "observed": 3,
+  "p": 2.390282599970535e-07,
+  "ratio": 265.273,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   11,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 6.751,
+  "observed": 1,
+  "p": 0.9988304051989159,
+  "ratio": 0.148,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.123,
+  "observed": 5,
+  "p": 2.083651135328981e-07,
+  "ratio": 40.786,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.315,
+  "observed": 1,
+  "p": 0.27007231688738303,
+  "ratio": 3.177,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.473,
+  "observed": 5,
+  "p": 0.00013295301181262076,
+  "ratio": 10.577,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   12,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 7.81,
+  "observed": 1,
+  "p": 0.9995943235286767,
+  "ratio": 0.128,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.099,
+  "observed": 1,
+  "p": 0.09414626657622287,
+  "ratio": 10.114,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.178,
+  "observed": 1,
+  "p": 0.16315705312824216,
+  "ratio": 5.614,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.331,
+  "observed": 5,
+  "p": 2.5224626455129173e-05,
+  "ratio": 15.097,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.011,
+  "observed": 7,
+  "p": 4.3533458094504184e-18,
+  "ratio": 624.798,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   13,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.107,
+  "observed": 3,
+  "p": 0.000186317643683332,
+  "ratio": 28.148,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 4,
+  "p": 6.855419925813117e-11,
+  "ratio": 627.256,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.269,
+  "observed": 4,
+  "p": 0.0001766956820744051,
+  "ratio": 14.857,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.135,
+  "observed": 4,
+  "p": 1.2375967512604862e-05,
+  "ratio": 29.66,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.115,
+  "observed": 3,
+  "p": 0.00023062221634938496,
+  "ratio": 26.163,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.011,
+  "observed": 1,
+  "p": 0.010930357834598876,
+  "ratio": 90.987,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   14,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.025,
+  "observed": 2,
+  "p": 0.00030058426280436134,
+  "ratio": 80.902,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.006,
+  "observed": 2,
+  "p": 1.703579561675854e-05,
+  "ratio": 341.969,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.504,
+  "observed": 3,
+  "p": 0.01467810620651449,
+  "ratio": 5.955,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   3
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.297,
+  "observed": 3,
+  "p": 0.0035100140455485073,
+  "ratio": 10.091,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.022,
+  "observed": 3,
+  "p": 1.73168929044108e-06,
+  "ratio": 136.731,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   15,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 4.681,
+  "observed": 1,
+  "p": 0.9907275274716765,
+  "ratio": 0.214,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.026,
+  "observed": 7,
+  "p": 1.6411563735684877e-15,
+  "ratio": 267.226,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   4
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.013,
+  "observed": 4,
+  "p": 1.0484623729624542e-09,
+  "ratio": 316.791,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   2
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.593,
+  "observed": 3,
+  "p": 0.022422724757191703,
+  "ratio": 5.06,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.203,
+  "observed": 5,
+  "p": 2.4354501924753434e-06,
+  "ratio": 24.612,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   7,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   16,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.117,
+  "observed": 3,
+  "p": 0.0002440920866577414,
+  "ratio": 25.658,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   5
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   6
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.006,
+  "observed": 3,
+  "p": 4.064888537744031e-08,
+  "ratio": 479.412,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.358,
+  "observed": 3,
+  "p": 0.0058582063031272225,
+  "ratio": 8.381,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.224,
+  "observed": 5,
+  "p": 3.928502283480449e-06,
+  "ratio": 22.289,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   1
+  ],
+  "waker": [
+   "gpg",
+   17,
+   "gpg",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 23.501,
+  "observed": 75,
+  "p": 2.4549470842058248e-17,
+  "ratio": 3.191,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 30,
+  "p": 3.863017894015113e-120,
+  "ratio": 23809.524,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 90,
+  "p": 0.0,
+  "ratio": 34090.909,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 160,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.033,
+  "observed": 72,
+  "p": 1.801132757849842e-211,
+  "ratio": 2201.193,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.014,
+  "observed": 36,
+  "p": 9.66323165315126e-109,
+  "ratio": 2522.384,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.011,
+  "observed": 45,
+  "p": 1.3479032909564547e-144,
+  "ratio": 4018.388,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.01,
+  "observed": 36,
+  "p": 1.4152181247278114e-114,
+  "ratio": 3663.762,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 36,
+  "p": 5.365175733520838e-152,
+  "ratio": 40133.856,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 27,
+  "p": 2.9694020939692804e-97,
+  "ratio": 9289.626,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   2
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.033,
+  "observed": 27,
+  "p": 1.0199480085013942e-68,
+  "ratio": 814.036,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.013,
+  "observed": 63,
+  "p": 9.509327482512463e-207,
+  "ratio": 4828.027,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.01,
+  "observed": 45,
+  "p": 2.8527581271650345e-147,
+  "ratio": 4607.829,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 63,
+  "p": 1.2007185156331914e-249,
+  "ratio": 23161.765,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 18,
+  "p": 8.990276973965217e-73,
+  "ratio": 23971.403,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 18,
+  "p": 7.934730908135076e-66,
+  "ratio": 9858.103,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 18,
+  "p": 5.5478942457279375e-74,
+  "ratio": 27983.266,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   3
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.015,
+  "observed": 45,
+  "p": 3.926200958823563e-139,
+  "ratio": 3038.006,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.014,
+  "observed": 27,
+  "p": 8.968768535231217e-79,
+  "ratio": 1920.341,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.012,
+  "observed": 9,
+  "p": 1.507881383213198e-23,
+  "ratio": 744.223,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 72,
+  "p": 3.8879279254938596e-285,
+  "ratio": 23225.806,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 45,
+  "p": 2.3327063531560083e-185,
+  "ratio": 32356.552,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 36,
+  "p": 3.3995007251360164e-133,
+  "ratio": 12056.279,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 18,
+  "p": 9.314727807969087e-73,
+  "ratio": 23924.233,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   4
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.016,
+  "observed": 36,
+  "p": 5.393923904329513e-107,
+  "ratio": 2255.639,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.011,
+  "observed": 45,
+  "p": 3.359392247901521e-144,
+  "ratio": 3937.643,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.021,
+  "observed": 9,
+  "p": 2.2799205956209327e-21,
+  "ratio": 425.733,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.008,
+  "observed": 71,
+  "p": 6.491453383833724e-253,
+  "ratio": 9279.445,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.004,
+  "observed": 54,
+  "p": 1.7114130554432477e-204,
+  "ratio": 15285.489,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 18,
+  "p": 1.6442854703420728e-72,
+  "ratio": 23180.669,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 9,
+  "p": 1.49890743065157e-34,
+  "ratio": 12436.749,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 9,
+  "p": 1.7871158846984561e-34,
+  "ratio": 12196.068,
+  "wakee": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   5
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 45,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.012,
+  "observed": 9,
+  "p": 9.660200005659138e-24,
+  "ratio": 782.015,
+  "wakee": [
+   "gpg",
+   3,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 99,
+  "p": 0.0,
+  "ratio": 29953.939,
+  "wakee": [
+   "gpg",
+   6,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.004,
+  "observed": 54,
+  "p": 1.294066530788331e-203,
+  "ratio": 14723.392,
+  "wakee": [
+   "gpg",
+   7,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.003,
+  "observed": 35,
+  "p": 3.907244271914548e-129,
+  "ratio": 11737.402,
+  "wakee": [
+   "gpg",
+   8,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 9,
+  "p": 2.689280426214908e-35,
+  "ratio": 15052.777,
+  "wakee": [
+   "gpg",
+   9,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   6
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   0,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   1,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 16,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg",
+   2,
+   "gpg",
+   0
+  ],
+  "waker": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "gpg-agent",
+   0,
+   "gpg-agent",
+   1
+  ],
+  "waker": [
+   "gpg-agent",
+   1,
+   "gpg-agent",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   0,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   1,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   2,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   3,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   4,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   5,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   0,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   1,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   2,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   3,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   4,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   5,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "sh",
+   6,
+   "sh",
+   0
+  ],
+  "waker": [
+   "rm",
+   6,
+   "rm",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.781,
+  "observed": 56,
+  "p": 2.6670626958055807e-62,
+  "ratio": 31.442,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 12,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   0,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.593,
+  "observed": 56,
+  "p": 6.245670769567638e-65,
+  "ratio": 35.149,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   1,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.305,
+  "observed": 56,
+  "p": 1.1759105312714316e-69,
+  "ratio": 42.903,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   2,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.58,
+  "observed": 55,
+  "p": 1.4093241193653434e-63,
+  "ratio": 34.81,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 9,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   3,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.273,
+  "observed": 56,
+  "p": 3.01306043830748e-70,
+  "ratio": 43.984,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   4,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.584,
+  "observed": 56,
+  "p": 4.49659807255912e-65,
+  "ratio": 35.362,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   5,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 1.662,
+  "observed": 56,
+  "p": 6.154728576200325e-64,
+  "ratio": 33.702,
+  "wakee": [
+   "deja-dup",
+   0,
+   "deja-dup",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 28,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "deja-dup",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   0,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   1,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   2,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   3,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   4,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   5,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "rm",
+   6,
+   "rm",
+   0
+  ],
+  "waker": [
+   "sh",
+   6,
+   "sh",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.033,
+  "observed": 2,
+  "p": 0.0005187738238887488,
+  "ratio": 61.421,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.223,
+  "observed": 4,
+  "p": 8.630299878732833e-05,
+  "ratio": 17.935,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.059,
+  "observed": 5,
+  "p": 5.665917564176583e-09,
+  "ratio": 84.764,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   0,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.02,
+  "observed": 4,
+  "p": 6.8321220176290085e-09,
+  "ratio": 197.977,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 13,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.062,
+  "observed": 1,
+  "p": 0.05967262280747516,
+  "ratio": 16.253,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   1,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.027,
+  "observed": 3,
+  "p": 3.0682178685517887e-06,
+  "ratio": 112.865,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.001,
+  "observed": 3,
+  "p": 3.7308600681949376e-10,
+  "ratio": 2292.587,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.005,
+  "observed": 1,
+  "p": 0.005442078160826169,
+  "ratio": 183.253,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.042,
+  "observed": 4,
+  "p": 1.1985224384805668e-07,
+  "ratio": 96.325,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   2,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.026,
+  "observed": 3,
+  "p": 2.9649677459314726e-06,
+  "ratio": 114.169,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 7,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.105,
+  "observed": 3,
+  "p": 0.00017955457211629792,
+  "ratio": 28.506,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 1,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.027,
+  "observed": 4,
+  "p": 2.0456784991685515e-08,
+  "ratio": 150.31,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.018,
+  "observed": 1,
+  "p": 0.018008627217899784,
+  "ratio": 55.027,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   3,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.013,
+  "observed": 3,
+  "p": 3.5719484684513447e-07,
+  "ratio": 231.934,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.002,
+  "observed": 1,
+  "p": 0.002414126428961948,
+  "ratio": 413.728,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.17,
+  "observed": 1,
+  "p": 0.1563790116941499,
+  "ratio": 5.881,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.063,
+  "observed": 3,
+  "p": 3.918592967428599e-05,
+  "ratio": 47.852,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   4,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.017,
+  "observed": 1,
+  "p": 0.016816423756303572,
+  "ratio": 58.964,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.139,
+  "observed": 2,
+  "p": 0.00885238979894715,
+  "ratio": 14.353,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.039,
+  "observed": 3,
+  "p": 9.581610957876215e-06,
+  "ratio": 76.978,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 5,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   5,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.021,
+  "observed": 1,
+  "p": 0.02029809072410684,
+  "ratio": 48.764,
+  "wakee": [
+   "duplicity",
+   0,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   0,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.002,
+  "observed": 3,
+  "p": 2.470757629604971e-09,
+  "ratio": 1220.47,
+  "wakee": [
+   "duplicity",
+   1,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 6,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   1,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.178,
+  "observed": 6,
+  "p": 3.7642477297109496e-08,
+  "ratio": 33.752,
+  "wakee": [
+   "duplicity",
+   2,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 8,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   2,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   3,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 2,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   4,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.026,
+  "observed": 2,
+  "p": 0.0003307093131144439,
+  "ratio": 77.098,
+  "wakee": [
+   "duplicity",
+   5,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 3,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   5,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": false,
+  "expected": 0.014,
+  "observed": 1,
+  "p": 0.014134313561716388,
+  "ratio": 70.249,
+  "wakee": [
+   "duplicity",
+   6,
+   "duplicity",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ },
+ {
+  "edge": true,
+  "expected": 0.0,
+  "observed": 4,
+  "p": 0.0,
+  "ratio": null,
+  "wakee": [
+   "duplicity",
+   6,
+   "pool-spawner",
+   0
+  ],
+  "waker": [
+   "uname",
+   6,
+   "uname",
+   0
+  ]
+ }
+]

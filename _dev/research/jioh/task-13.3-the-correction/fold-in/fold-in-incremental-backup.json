@@ -1,0 +1,748 @@
+{
+ "entry": "incremental-backup",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 118,
+  "in_every_repeat": 114
+ },
+ "pairs": {
+  "edges": 749,
+  "total": 826,
+  "wakes": 2346447,
+  "wakes_in_edges": 2341969
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 10,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 62998.74,
+     "p50": 15830.771,
+     "p99": 61275.908
+    }
+   },
+   "run_id": "meas-background-dejadup-r1-full-37177612398",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r02": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 22,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 59881.548,
+     "p50": 16399.218,
+     "p99": 58227.018
+    }
+   },
+   "run_id": "meas-background-dejadup-r2-full-37177612398",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r03": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 10,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 166246.672,
+     "p50": 82184.518,
+     "p99": 164661.17
+    }
+   },
+   "run_id": "meas-background-dejadup-r3-full-37177897212",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r04": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 20,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 56217.505,
+     "p50": 14323.761,
+     "p99": 54468.816
+    }
+   },
+   "run_id": "meas-background-dejadup-r4-full-37177580623",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r05": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 17,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 61361.881,
+     "p50": 15749.598,
+     "p99": 59532.07
+    }
+   },
+   "run_id": "meas-background-dejadup-r5-full-37177612398",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r06": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 5,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 46438.819,
+     "p50": 12974.846,
+     "p99": 44766.169
+    }
+   },
+   "run_id": "meas-background-dejadup-r6-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r07": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 8,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 60509.452,
+     "p50": 12036.226,
+     "p99": 58741.479
+    }
+   },
+   "run_id": "meas-background-dejadup-r7-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r08": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 28,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 33576.814,
+     "p50": 9422.522,
+     "p99": 31936.974
+    }
+   },
+   "run_id": "meas-background-dejadup-r8-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r09": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 165587.298,
+     "p50": 82880.971,
+     "p99": 164030.225
+    }
+   },
+   "run_id": "meas-background-dejadup-r9-full-37180430331",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r10": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 13,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 59894.184,
+     "p50": 13029.539,
+     "p99": 58316.812
+    }
+   },
+   "run_id": "meas-background-dejadup-r10-full-37180281641",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r11": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 11,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 61476.398,
+     "p50": 16455.54,
+     "p99": 59662.921
+    }
+   },
+   "run_id": "meas-background-dejadup-r11-full-37180430331",
+   "threads": {
+    "job": 117
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r12": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 26,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 61363.135,
+     "p50": 15305.735,
+     "p99": 59776.992
+    }
+   },
+   "run_id": "meas-background-dejadup-r13-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r13": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 14,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 61566.713,
+     "p50": 13587.886,
+     "p99": 59933.319
+    }
+   },
+   "run_id": "meas-background-dejadup-r14-full-37180982965",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r14": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 25,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 60202.128,
+     "p50": 16151.288,
+     "p99": 58481.779
+    }
+   },
+   "run_id": "meas-background-dejadup-r15-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r15": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 7,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 30095.001,
+     "p50": 10070.746,
+     "p99": 29105.316
+    }
+   },
+   "run_id": "meas-background-dejadup-r16-full-37180238545",
+   "threads": {
+    "job": 117
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r16": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 14,
+     "waker not running at its wakeup": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 62371.955,
+     "p50": 14312.681,
+     "p99": 60612.54
+    }
+   },
+   "run_id": "meas-background-dejadup-r17-full-37182261621",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r17": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 10,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 54488.48,
+     "p50": 13468.514,
+     "p99": 52902.768
+    }
+   },
+   "run_id": "meas-background-dejadup-r18-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r18": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 4,
+     "waker not running at its wakeup": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 60982.002,
+     "p50": 16234.479,
+     "p99": 59226.391
+    }
+   },
+   "run_id": "meas-background-dejadup-r19-full-37181647319",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r19": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 24,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 38494.001,
+     "p50": 11226.574,
+     "p99": 36899.967
+    }
+   },
+   "run_id": "meas-background-dejadup-r20-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r20": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 16,
+     "waker not running at its wakeup": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 166392.192,
+     "p50": 84753.732,
+     "p99": 164664.382
+    }
+   },
+   "run_id": "meas-background-dejadup-r21-full-37181647319",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r21": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 16,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 33202.243,
+     "p50": 11292.323,
+     "p99": 31698.372
+    }
+   },
+   "run_id": "meas-background-dejadup-r22-full-37181647319",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r22": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 26,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 168467.708,
+     "p50": 84520.751,
+     "p99": 166996.456
+    }
+   },
+   "run_id": "meas-background-dejadup-r23-full-37180238545",
+   "threads": {
+    "job": 118
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r23": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 12,
+     "waker not running at its wakeup": 6
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 62247.621,
+     "p50": 16132.053,
+     "p99": 60525.727
+    }
+   },
+   "run_id": "meas-background-dejadup-r24-full-37182261621",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r24": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 24,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 169504.273,
+     "p50": 84947.516,
+     "p99": 167705.897
+    }
+   },
+   "run_id": "meas-background-dejadup-r26-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r25": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 18,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 61551.504,
+     "p50": 16666.456,
+     "p99": 60197.056
+    }
+   },
+   "run_id": "meas-background-dejadup-r27-full-37182754648",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r26": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 12,
+     "waker not running at its wakeup": 7
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 165713.526,
+     "p50": 82371.896,
+     "p99": 164255.519
+    }
+   },
+   "run_id": "meas-background-dejadup-r28-full-37182754648",
+   "threads": {
+    "job": 117
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r27": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 16,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 60025.421,
+     "p50": 16016.085,
+     "p99": 58316.104
+    }
+   },
+   "run_id": "meas-background-dejadup-r29-full-37180238545",
+   "threads": {
+    "job": 116
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r28": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 9,
+     "waker not running at its wakeup": 5
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 64064.559,
+     "p50": 16915.082,
+     "p99": 62477.761
+    }
+   },
+   "run_id": "meas-background-dejadup-r30-full-37180238545",
+   "threads": {
+    "job": 115
+   },
+   "unlisted": {
+    "job": []
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "entry": "incremental-backup",
+ "repeat": 1,
+ "phase": "job",
+ "file": {
+  "tasks": 116,
+  "processes": 52,
+  "wakes_sent": 82568,
+  "handoff_waits": 82568,
+  "sleeps": 640,
+  "bytes": 15071392
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.47,
+  "trace_lines": 235865,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 173976834,
+  "cpu_us_trace": 173976834,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_not_exited": [],
+  "threads_not_exited_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 1513,
+   "p90": 2670,
+   "p99": 3980,
+   "n": 83209,
+   "max": 20373
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 1508,
+   "p99": 10670,
+   "n": 83209,
+   "max": 33689
+  },
+  "job_end_us": {
+   "record": 174904382,
+   "sim": 174865420
+  },
+  "instance_rows": {
+   "arrival": 0,
+   "cpu_delivered": 173976834,
+   "demand": 173976834,
+   "completed": 1,
+   "turnaround": 174865420
+  }
+ }
+}

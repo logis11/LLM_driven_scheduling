@@ -1,0 +1,55 @@
+{
+ "entry": "cpu-batch-kdenlive_render",
+ "repeat": 1,
+ "phase": "job",
+ "file": {
+  "tasks": 14,
+  "processes": 4,
+  "wakes_sent": 8425,
+  "handoff_waits": 8425,
+  "sleeps": 114,
+  "bytes": 1521197
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 0.06,
+  "trace_lines": 29760,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 16341453,
+  "cpu_us_trace": 16341453,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_not_exited": [],
+  "threads_not_exited_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 10,
+   "p90": 2086,
+   "p99": 2991,
+   "n": 8540,
+   "max": 7319
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 2860,
+   "p99": 10060,
+   "n": 8540,
+   "max": 18274
+  },
+  "job_end_us": {
+   "record": 16467500,
+   "sim": 16389017
+  },
+  "instance_rows": {
+   "arrival": 0,
+   "cpu_delivered": 16341453,
+   "demand": 16341453,
+   "completed": 1,
+   "turnaround": 16389017
+  }
+ }
+}

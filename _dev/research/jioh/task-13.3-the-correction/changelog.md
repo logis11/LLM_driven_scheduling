@@ -287,3 +287,69 @@ Ground: the pooled tables of each entry were drawn over the instance's whole lif
 The focus the timelines put on the game client names the `steam` client process, its main thread the entry's delivering thread (13.3 spec, decision 23; D9). The record holds no input to Steam and names no window's creator.
 
 Ground: in the shown phase two of the tree's processes hold an X connection, a thread the X server wakes — the `steam` client's `IPC:CSteamEngin`, about 4,660 times in repeat 1 (82 % of the X server's wakes into the tree), and the helper's `VizCompositorTh`, about 1,000 times, in the process the zygote launched with `--no-zygote-sandbox` forks; the X server never wakes the helper's browser process, which is started with `-steampid` naming the `steam` client. The timelines name the task `steam`, the client's comm, so its name stays (D25).
+
+## D29 — In a batch entry, a recorded wake between two threads of the job is a `WAKE` (2026-12-02, 인지오)
+
+In the batch entries — HandBrake (`video-transcoder`), 7-Zip (`file-archiver`), the Kdenlive export (`cpu-batch`'s `kdenlive_render` binding), Déjà Dup (`incremental-backup`), SteamCMD (`game-download` and `game-download-idle`) — every recorded wake from one thread of the job to another on a pair the interrupt test keeps (D5, D6) is a `WAKE` at the recorded point in the waker's run. Every other block of a thread — ended from outside the tree, through a pair the test does not keep, or with no wake recorded — is a sleep of its recorded length, from the thread's block (13.3 spec, decision 9). No step of a batch entry waits for an absolute time. D10 holds for the other replayed entries.
+
+Ground: repeat 1 of each job, read as its campaign reads the job's tree (`meas/background/analyze.py`). The runs woken by another thread of the job are 8,425 of 8,540 in the Kdenlive export (99.0 % of its CPU), 82,735 of 83,209 in Déjà Dup (99.3 %), 745,950 of 745,982 in HandBrake (99.7 %), 1,223,502 of 1,225,215 in 7-Zip (99.8 %) and 2,524,369 of 4,723,273 in SteamCMD (91.0 %), whose other runs are woken mostly from the idle CPU (2,146,616). The interrupt test keeps 8,422 of the Kdenlive export's 8,425 such wakes, 1,223,422 of 7-Zip's 1,223,502 and 2,094,525 of SteamCMD's 2,524,342. D10 rested on a keystroke's latency, a term no batch entry carries; the decision 9 sentence for the batch entries and decision 10's replay from the job's start until its bound work is spent both keep the job's own time. The trade-off between a replay that keeps the record's dependencies and one that keeps its times is `mesnier-fast07`'s, whose synchronization time "can therefore vary based on the rates of progress of the nodes"; the choice rests on the alone-on-the-lane check of each job.
+
+Known effect: the interrupt test estimates interrupt wakes from the wakes out of the idle CPU, which a job that saturates the CPU leaves few of (the Kdenlive export's 3 in repeat 1), so a timer interrupt that lands on a running thread of the job is read as that thread's `WAKE`, and a delay to that thread delays the wake.
+
+## D30 — A batch job bound whole replays its drawn repeat whole; a design bound cuts it (2026-12-02, 인지오)
+
+A file that binds a batch job's measured whole binds `total_work: whole`: the job replays its drawn repeat from its first run to its exit, the file's demand that repeat's own CPU total. A file that binds a design size — 7-Zip's 6 s burst, the generated sets' `span` — replays the drawn repeat from the job's start until that much of the job's CPU, summed over its threads, is spent, and every thread of the job exits there (13.3 spec, decision 10).
+
+Ground: the bindings at the measured mean stand for the whole job (9.10 D17), the mean the tables' only way to state it. Each repeat's own total differs from the mean: the Kdenlive export 16.055–17.305 s against 16.545 s, HandBrake 2,863.5–3,023.8 s against 2,970.871 s, Déjà Dup 161.661–173.977 s against 165.668 s, SteamCMD 697–761 s against 727.170 s. Cut at the mean, HandBrake's repeat 1 would stop 53 s of CPU before its exit; continued in another repeat, a shorter job would take on the start of a second encode. 7-Zip's repeats run 4,882–5,283 s of CPU, longer than any file binding it.
+
+Cost: the core and variant timelines binding a mean — `c1-render`, `c2-p3a`, `c1-transcode`, `c3-creation`, `c1-backup`, `c2-p2a` and the variants patching them — change their `total_work` to `whole`, compile inputs whose manifests the bless rewrites (plan step 12). A file's demand varies with its drawn repeat, by up to ±4 % (SteamCMD).
+
+## D31 — A replayed batch job's terms are its instance's (2026-12-02, 인지오)
+
+A replayed batch job's `turnaround`, `cpu_delivered`, `demand` and `completed` rows carry the job's instance id (metrics doc §6.3–§6.6). Its arrival is the job's; it completes when the last of its thread tasks exits — the drawn repeat's last thread at its recorded end, or every thread at a design bound's cut (D30); a thread still alive at the window's end leaves the job uncompleted, scored on the censored bound as before. `cpu_delivered` and `demand` are summed over its thread tasks. Each thread task of a batch job exits at its record's end. The scoring spec's entities — `batch`, `bulk`, `hog`, `download` — name the instance.
+
+Ground: the rows of a replayed application's other terms carry its instance id (D17, D22). The job's span is its last thread's exit. Its launched process is not always the last to exit: Déjà Dup's job ends at `deja-dup`'s exit while an agent `gpg` lives on (9.10 D118), and SteamCMD's launched root is the `bash` wrapper that starts its binary. The jobs hold 14 (the Kdenlive export) to 116 (Déjà Dup) threads that run in repeat 1.
+
+Cost: the metrics doc's lifetime terms, the harness's primitives, which group a job's thread tasks by their instance, and the compiler, under the 13.3 spec's decision 20 sign-off by 인경민 and 박이안.
+
+## D32 — SteamCMD replays its untraced install (2026-12-02, 인지오)
+
+`game-download` and `game-download-idle` replay each pooled repeat's `steam-fresh-untraced` phase: the same fresh install over the same shaped link as the `steam-fresh-shaped` phase the tables are read from, recorded by `perf sched record` without `perf trace`. The pooled tables stay the traced phase's, as stated statistics (13.3 spec, decision 16); the entry's notes say which phase the compiler reads.
+
+Ground: the two phases of each landing run the same depot over the same `htb` root and `fq_codel` leaf at 121.0 Mbps (repeat 1's `tc` listings). Untraced against traced, the program's CPU total is 0.975 (95 % interval 0.970–0.981, 29 of 30 repeats below 1) and the duration 0.991 (0.988–0.995) (9.7 D15 (b), D36). The replay reads the schedule rows alone, which both phases hold: a network wait is a sleep of its recorded length (D29), and a whole binding is the repeat's own total (D30).
+
+Known effect: the entry's tables and its compiled job describe two runs of the same install, the compiled one about 2.5 % less CPU.
+
+## D33 — A generated placement scales a whole-bound job as a fraction of its drawn repeat (2026-12-02, 인지오)
+
+Where a C1 file binds a replayed batch job `whole` (D30), a generated placement binds the share of the job its span gives it, by 9.19's decision 1 rule — the ratio of the span the job must be alive in to its C1 span: `whole` where the ratio is 1 or more, else that fraction of `whole` (`<fraction> whole`), the compiler cutting the drawn repeat when that fraction of its own CPU total, summed over its threads, is spent. The binding's source becomes `design` where it changed, as before.
+
+Ground: the three C1 files D30 changes — `c1-render` (the Kdenlive export), `c1-backup` (Déjà Dup), `c1-transcode` (HandBrake) — each complete their job inside the file. Composed under the rule as it stood, the five generated sets bind the Kdenlive export 0.571–33.661 s against its repeats' 16.055–17.305 s, Déjà Dup 1.205–71.087 s against 161.661–173.977 s and HandBrake 1.248–73.648 s against 2,863.5–3,023.8 s; the Kdenlive export's 33.661 s, in the distractor and transition grids, where the job lives 118 s against its C1 span of 58 s, is more than any repeat of the job holds. The fraction keeps the work in proportion to the span against the job D30 makes it, with no copy of the measured mean. 7-Zip's `span` and `python3`'s tables are unchanged.
+
+Cost: a binding form, a fraction of `whole`, in the timeline schema, the linter and the composer.
+
+## D34 — A whole-bound job's segment ends by D78's arithmetic over its thread tasks (2026-12-02, 인지오)
+
+A segment holding a batch job bound `whole` (D30) runs to the smallest whole second by which the job ends under every work-conserving policy: the job's arrival, plus its CPU, plus its blocks, plus the other tasks' CPU released after its arrival, as compiled under the file's seed (9.10 D78, D123), the job's CPU and blocks summed over its thread tasks (`dataset/tools/end_bound.py`). Iterated to the second that holds, the lengths are `c1-backup` 746 s, pair P3's segment 1 60–791 s in `c2-p3a` and `c2-p3b`, `c3-creation`'s segment 3 240–3,233 s and `c1-transcode` 4,836 s; the editor departs at each file's end, its input to 2 s before it, the preview render of `c1-backup` and `c1-transcode` at the window's middle (9.10 D96).
+
+Ground: the arithmetic on the files as compiled. `c1-backup`: 2 s + Déjà Dup's 166.897 s of CPU + 297.446 s of blocks + the editor's 279.371 s = 745.714 s. `c2-p3b`: 60 s + 163.344 s + 292.329 s + 274.858 s = 790.531 s. `c3-creation`: 240 s + HandBrake's 2,987.294 s + 2.664 s + 2.710 s = 3,232.667 s. `c1-transcode`: 2 s + 3,023.758 s + 4.113 s + 1,806.065 s = 4,835.935 s. Every block of a batch job's thread task that no thread of the job ends is a sleep of its recorded length (D29), so the lane is idle before the job ends only while some thread task of the job sleeps, and the summed blocks bound that time under any order of the job's threads.
+
+Known effect: Déjà Dup's 116 threads sleep side by side; their blocks sum to 297.4 s against the job's 162.5–174.9 s from first run to exit in its record, so the backup segments hold the job for about a quarter of their length, the editor alone after it. HandBrake's blocks are 2.7–4.1 s; its segments lengthen by its drawn repeat's CPU and the editor's CPU over the longer span.
+
+Cost: four core files and the derived `c2-p3b`; the files' headers restate the bound; the counterparts' C (9.10 D78, "as compiled under the file's seed") becomes the drawn repeat's CPU total.
+
+## D35 — `video-editor`'s driven state probed again over `c1-transcode`'s 4,832 s (2026-12-02, 인지오)
+
+A third Kdenlive driven probe, `kdenlive` 14 of the `long-probe` family, as `kdenlive` 11 and 12 (9.10 D145, D150) but nine 600 s windows of the scripted pointer loop, 5,400 s of input: `c1-transcode` (D34) holds Kdenlive under input from 2 s to 4,834 s, 4,832 s, past the 4,800 s each earlier probe holds. Read on 9.10 D143's standard over 4,832 s. Where it fails, the question comes back.
+
+Ground: 9.10 D143 asks for a long-phase probe at least the file's span long. The two probes read again (`span_probe.py`) reproduce 9.10 D153: averaged, CPU −2.8 % and wakes +4.8 % over 4,758 s, the same over 4,800 s. The other spans D34 moves are inside their probes and hold: `video-editor`'s idle state in `c3-creation`, 360.6 s to 3,233 s, 2,872.4 s of `kdenlive` 13's 2,890 s past the 240 s settle, CPU −0.3 % and wakes +2.9 % (worst +4.5 %, +3.8 %); the driven state in `c7-transcode`, 2 s to C − 2 s with C its drawn repeat's 3,023.758 s, 3,020 s of the two probes averaged, CPU −2.1 % and wakes +3.6 % (worst −3.8 %, +7.0 %). 9.15's K06 took a re-measurement for an idle probe 61 s short of `c3-creation`'s span.
+
+Cost: one `meas-long-probe` run and a probe release; the method's §6 amended before the launch.
+
+## D36 — `kdenlive` 14 opens its input where the driven repeats opened theirs (2026-12-02, 인지오)
+
+`kdenlive` 14 (D35) runs a 30 s settle and a 120 s idle phase before its first driven window, as `kdenlive` 11 and 12 and every repeat of `meas-ci:interactive:2026-09-18`, the campaign `video-editor`'s driven values are read from. The long-probe trigger names a probe index's settle and idle phase under `opens`; `campaign/run.sh`'s `probe-driven` mode runs them in place of the application's own. A dry run of three 60 s windows on any machine model goes first, never read.
+
+Ground: 9.10 D145, "each probe running its campaign's own phases up to the long one, so the long phase opens where every repeat's opened". 9.10 D146 set Kdenlive's settle to 240 s and its idle phase to 180 s in every mode of `run.sh`, re-measuring the idle phase alone; the driven repeats opened at 150 s. Run 46859949665, `kdenlive` 14's first launch, stopped at the machine gate (an Intel Xeon 6975P-C) and recorded `settle_s=240`, `idle_s=180`.
+
+Cost: `run.sh`, `meas-long-probe.yml` and their test; the method's §6.

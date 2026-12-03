@@ -85,6 +85,12 @@ def c1_sets(timelines_dir):
 
 
 def _scaled_value(key, old, span_us, ref_span_us):
+    if key == "total_work" and str(old).strip().endswith("whole"):   # 13.3 D33: a share of the drawn repeat's job
+        text = str(old).strip()
+        base = 1.0 if text == "whole" else float(text[:-len(" whole")])
+        f = round(base * span_us / ref_span_us, 4)
+        new = "whole" if f >= 1 else f"{f:.4f} whole"
+        return new, new != text
     if key == "total_work":
         new_us = round(parse_us(old) * span_us / ref_span_us / 1000) * 1000   # millisecond precision
         return f"{new_us / 1_000_000:.3f}s", new_us != parse_us(old)

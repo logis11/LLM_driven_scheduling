@@ -272,6 +272,26 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
         else:
             rows.append(_row(tid, "completed", t_end, 0))
         rows.append(_row(tid, "preempt_count", t_end, st.preempts))
+    # 13.3 D31: a replayed batch job's lifetime rows under its instance id — its arrival the earliest of its thread
+    # tasks', its CPU and demand their sums, complete when the last of them exits (metrics doc §6.3–§6.6)
+    for iid, app in sorted(run.apps.items()):
+        members = [tasks[t] for t in app["threads"] if t in tasks and tasks[t].arrive_t is not None]
+        if not app.get("job") or not members or min(st.arrive_t for st in members) > t_end:
+            continue
+        arrive = min(st.arrive_t for st in members)
+        rows.append(_row(iid, "arrival", t_end, arrive))
+        rows.append(_row(iid, "cpu_delivered", t_end, sum(st.cpu for st in members)))
+        demands = [run.tasks[t].demand for t in app["threads"] if t in run.tasks]
+        if demands and all(d is not None for d in demands):
+            rows.append(_row(iid, "demand", t_end, sum(demands)))
+        ends = [st.end for st in members]
+        if len(members) == len(app["threads"]) and all(e is not None and e[1] == "exit" and e[0] <= t_end
+                                                       for e in ends):
+            done = max(e[0] for e in ends)
+            rows.append(_row(iid, "completed", done, 1))
+            rows.append(_row(iid, "turnaround", done, done - arrive))
+        else:
+            rows.append(_row(iid, "completed", t_end, 0))
     rows.append(_row("lane", "busy", t_end, busy))
 
     # ---- schedule rows

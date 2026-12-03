@@ -1,12 +1,12 @@
 # C3 — creation arc (building-plan §3 C3): gimp -> kdenlive -> HandBrakeCLI.
 # The order is design; SYSmark 30 ACC defines photo editing beside a
 # background encode (existence; BAPCo's whitepaper v1.2, §2.2, in `sysmark30`). The transcode is `video-transcoder`, shown as
-# `HandBrakeCLI`, bound whole at its measured CPU total
+# `HandBrakeCLI`, bound whole, its drawn repeat replayed to its exit (13.3 D30)
 # (meas-ci:background:2026-10-03b; 9.10 D17, D97): its segment runs from 240 s
 # to the smallest whole second by which it ends under every policy — 240 s + the
 # job's CPU and blocks + the other tasks' CPU after 240 s as compiled under the
-# file's seed, 3,211.504 s — kdenlive staying open to its end (D78's arithmetic,
-# D162). kdenlive, started at 120 s, runs its observed launch phase first,
+# file's seed, 3,232.667 s — kdenlive staying open to its end (D78's arithmetic,
+# D162; 13.3 D34). kdenlive, started at 120 s, runs its observed launch phase first,
 # replayed, traced to its 240 s settle (meas-ci:desktop:2026-10-05; 9.10 D21,
 # D132-D138, D146).
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
@@ -19,16 +19,16 @@ segments:
      scenario: [S6]}
   - {from: 120s, to: 240s, mode: video-edit, attributes: {background_wanted: true},
      scenario: [S7]}
-  - {from: 240s, to: 3212s, mode: transcode,
+  - {from: 240s, to: 3233s, mode: transcode,
      attributes: {background_wanted: true, initiated: user}, scenario: [S8, S7]}
 
 tasks:
   - {id: photo-editor, name: gimp, archetype: image-editor,
      arrive: 0s, depart: 120s}
   - {id: video-editor, name: kdenlive, archetype: video-editor,
-     arrive: 120s, depart: 3212s}
+     arrive: 120s, depart: 3233s}
   - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, arrive: 240s,
-     bind: {total_work: 2970.871s},
+     bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-03b"}}
 
 input:
@@ -37,7 +37,7 @@ input:
 
 focus:
   - {from: 0s, to: 120s, task: photo-editor}
-  - {from: 120s, to: 3212s, task: video-editor}
+  - {from: 120s, to: 3233s, task: video-editor}
 
 operations:
   - {at: 30s, task: photo-editor, name: unsharp-mask}

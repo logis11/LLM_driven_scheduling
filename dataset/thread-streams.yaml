@@ -1859,6 +1859,426 @@ entries:
     release: threads-compositor-shell-2026-12-01
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:session:2026-09-24
+  cpu-batch-kdenlive_render:
+    assets:
+    - bytes: 138995
+      name: threads-cpu-batch-kdenlive_render-r01.json.gz
+      phases:
+        job: 16468925
+      repeat: 1
+      sha256: cef00f229f6079afb4eb4f8d14d55d697ba531b77654f1a8c0f9baf6b47b8609
+    - bytes: 139125
+      name: threads-cpu-batch-kdenlive_render-r02.json.gz
+      phases:
+        job: 16772593
+      repeat: 2
+      sha256: 0847ea1fc9006e761833887a57f9bee5ab3670da584ddb45bd7d067d86f78a3e
+    - bytes: 139096
+      name: threads-cpu-batch-kdenlive_render-r03.json.gz
+      phases:
+        job: 16462101
+      repeat: 3
+      sha256: 5826c9a6acf72819d4a3ee51defbace42c8a4b685205952e8e764cf7c44c9dbd
+    - bytes: 139337
+      name: threads-cpu-batch-kdenlive_render-r04.json.gz
+      phases:
+        job: 16463257
+      repeat: 4
+      sha256: 5335b6646b2f1575b0c8fd533a58fface5cdc88c0950320ce66ae5e74d78d90a
+    - bytes: 140630
+      name: threads-cpu-batch-kdenlive_render-r05.json.gz
+      phases:
+        job: 16909692
+      repeat: 5
+      sha256: edb6eaa8c79e0ad2b357397a662bc5f93ed787f1dfb48a877bc5034bf8580542
+    - bytes: 139436
+      name: threads-cpu-batch-kdenlive_render-r06.json.gz
+      phases:
+        job: 16749624
+      repeat: 6
+      sha256: e9df3c9e85fd68fa2ce69c8c8a0ddb88e924e5777d853208cb690fb645bcd60f
+    - bytes: 139246
+      name: threads-cpu-batch-kdenlive_render-r07.json.gz
+      phases:
+        job: 16541355
+      repeat: 7
+      sha256: ff142abf31d58c9d4b8a8d5500dec91504e92f48cf3e28e092e40a8aec0db91e
+    - bytes: 140264
+      name: threads-cpu-batch-kdenlive_render-r08.json.gz
+      phases:
+        job: 16882750
+      repeat: 8
+      sha256: 3270588744b3a1abb39629c65abb9363f75ed7fbc20f1c9f061b10460df09088
+    - bytes: 139033
+      name: threads-cpu-batch-kdenlive_render-r09.json.gz
+      phases:
+        job: 16633558
+      repeat: 9
+      sha256: fbc3748bd7714909f97852b13961169e06a1a6ce19ea8dad7fdf6f9f9c564908
+    - bytes: 139991
+      name: threads-cpu-batch-kdenlive_render-r10.json.gz
+      phases:
+        job: 16180936
+      repeat: 10
+      sha256: 75f19470f8bbc6af6bdadb8e39e7a28c8e28f9b8c7a66c26f79cfe465a8bbfdd
+    - bytes: 140259
+      name: threads-cpu-batch-kdenlive_render-r11.json.gz
+      phases:
+        job: 16593681
+      repeat: 11
+      sha256: f49badde18b14bae0e446765ad0c97e785ba2954d4d6f98218700c4afc1f0f21
+    - bytes: 140420
+      name: threads-cpu-batch-kdenlive_render-r12.json.gz
+      phases:
+        job: 17184517
+      repeat: 12
+      sha256: 401775a50dc81298058bdaeadcedbb6117ed24efb472dc902d7dc8646eaf0e39
+    - bytes: 138847
+      name: threads-cpu-batch-kdenlive_render-r13.json.gz
+      phases:
+        job: 16204148
+      repeat: 13
+      sha256: 5f96892c2926c53c75d86cf79ef1afd467e9c61c2eafe9810c99d28ef54fe043
+    - bytes: 140256
+      name: threads-cpu-batch-kdenlive_render-r14.json.gz
+      phases:
+        job: 17427220
+      repeat: 14
+      sha256: 9c16b9afa92e2c01068417c3a7800dbc75340334bf684f02c6a52c3ca264fdf1
+    - bytes: 140207
+      name: threads-cpu-batch-kdenlive_render-r15.json.gz
+      phases:
+        job: 16695044
+      repeat: 15
+      sha256: e5bd5b97fcec72c0b82ff00ac0e86eda48e1d7b31de3096d1bfd78e3b29987d5
+    - bytes: 137965
+      name: threads-cpu-batch-kdenlive_render-r16.json.gz
+      phases:
+        job: 16241498
+      repeat: 16
+      sha256: 53702d6efe2bf482d0f1e548d93816a0e0d04d4c679e6eaf6ea6b9ffabf93501
+    - bytes: 139417
+      name: threads-cpu-batch-kdenlive_render-r17.json.gz
+      phases:
+        job: 16540560
+      repeat: 17
+      sha256: c1160ba2639518e7e20140183158b081f9db3dda244fb7b17b7813f041ff1ae0
+    - bytes: 140312
+      name: threads-cpu-batch-kdenlive_render-r18.json.gz
+      phases:
+        job: 16371203
+      repeat: 18
+      sha256: 1df15fa87677cb649f274b92aab3a12c9a00a4867145b0d606cd9606dec1dc5e
+    - bytes: 139483
+      name: threads-cpu-batch-kdenlive_render-r19.json.gz
+      phases:
+        job: 16294574
+      repeat: 19
+      sha256: ec8a504f16d59207054e399c6f8d9f290e3e3ad2ba89b8e7128183cd091d6541
+    - bytes: 140410
+      name: threads-cpu-batch-kdenlive_render-r20.json.gz
+      phases:
+        job: 16281242
+      repeat: 20
+      sha256: 9e95112dfbfdacd23ccfc98191d46ff6b47226ac755a00b40b76bb5730af9ad9
+    - bytes: 140562
+      name: threads-cpu-batch-kdenlive_render-r21.json.gz
+      phases:
+        job: 17363238
+      repeat: 21
+      sha256: a3d98d24ad46fe38cd161f92836431a066c8df2b2565774be7e905db7a43b8fa
+    - bytes: 141547
+      name: threads-cpu-batch-kdenlive_render-r22.json.gz
+      phases:
+        job: 17048553
+      repeat: 22
+      sha256: 6ab6e6aebf8e93c872bd4011e480c7a5b8934dffea0da638d35c2e6b68e50140
+    - bytes: 140932
+      name: threads-cpu-batch-kdenlive_render-r23.json.gz
+      phases:
+        job: 17162242
+      repeat: 23
+      sha256: c7d4c12c00d7a613b3cd2a1616ac475b5f77ffb7f7bc4aa860236e1de126384d
+    - bytes: 139840
+      name: threads-cpu-batch-kdenlive_render-r24.json.gz
+      phases:
+        job: 17220881
+      repeat: 24
+      sha256: aee33a8210b4d08644205574ed6648595888e87a498ad5762a94cb21a8454720
+    - bytes: 138426
+      name: threads-cpu-batch-kdenlive_render-r25.json.gz
+      phases:
+        job: 16370240
+      repeat: 25
+      sha256: 50cce76fd67c13b0854960347abe17d84c9f24a5c9f200c8860d47e67c2b47c0
+    - bytes: 140191
+      name: threads-cpu-batch-kdenlive_render-r26.json.gz
+      phases:
+        job: 16772658
+      repeat: 26
+      sha256: 6561aaeaad392344e9d6bf23d8568bfeb5974da26cdb02ae3ed489315a65b37f
+    - bytes: 139452
+      name: threads-cpu-batch-kdenlive_render-r27.json.gz
+      phases:
+        job: 16938994
+      repeat: 27
+      sha256: 96af658d14e54b886a97b5e1820d3d52eb7b41087911af3f79b3c6653d180b63
+    - bytes: 138904
+      name: threads-cpu-batch-kdenlive_render-r28.json.gz
+      phases:
+        job: 16599818
+      repeat: 28
+      sha256: a24dca5a74a652cc22b14e6a687bb73971a3d3e01fb5d0566c5b295510e71ea5
+    - bytes: 139772
+      name: threads-cpu-batch-kdenlive_render-r29.json.gz
+      phases:
+        job: 16547360
+      repeat: 29
+      sha256: 8ee951c7befb0eceb69498a7a9795adcedecbe4757bd9b6413e2c0bac7867c5b
+    - bytes: 139047
+      name: threads-cpu-batch-kdenlive_render-r30.json.gz
+      phases:
+        job: 16231192
+      repeat: 30
+      sha256: 452a65b1aede20d021c7a9e2a180e8b57262d94b5203eb9ad4cb5a658ca8bada
+    keys:
+    - - kdenlive_render
+      - 0
+      - QDBusConnection
+      - 0
+    - - kdenlive_render
+      - 0
+      - QXcbEventQueue
+      - 0
+    - - kdenlive_render
+      - 0
+      - kdenlive_render
+      - 0
+    - - kdenlive_render
+      - 1
+      - kdenlive_render
+      - 0
+    - - kdenlive_render
+      - 2
+      - kdenlive_render
+      - 0
+    - - melt-7
+      - 0
+      - QXcbEventQueue
+      - 0
+    - - melt-7
+      - 0
+      - melt-7
+      - 0
+    - - melt-7
+      - 0
+      - melt-7
+      - 1
+    - - melt-7
+      - 0
+      - melt-7
+      - 2
+    - - melt-7
+      - 0
+      - melt-7
+      - 3
+    - - melt-7
+      - 0
+      - melt-7
+      - 4
+    - - melt-7
+      - 0
+      - melt-7
+      - 5
+    - - melt-7
+      - 0
+      - melt-7
+      - 6
+    - - melt-7
+      - 0
+      - melt-7
+      - 7
+    release: threads-cpu-batch-kdenlive_render-2026-12-02
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:background:2026-10-03c
+  file-archiver:
+    assets:
+    - bytes: 24069753
+      name: threads-file-archiver-r01.json.gz
+      phases:
+        job: 5183102511
+      repeat: 1
+      sha256: ac59946b62c5e49a7df6a62c94e9625b73eefc9acadf98e059e2df270659c7ea
+    - bytes: 23608183
+      name: threads-file-archiver-r02.json.gz
+      phases:
+        job: 5034811964
+      repeat: 2
+      sha256: fb22b5a17d3cb90cddf5d0e21429bcf297aad738fc6a01d93d4c0e75469c669d
+    - bytes: 23951373
+      name: threads-file-archiver-r03.json.gz
+      phases:
+        job: 5041031875
+      repeat: 3
+      sha256: 7ffab3011d85c4a949fcdf281573e26934b2941c06dca8f0e711a11abebc8656
+    - bytes: 23106797
+      name: threads-file-archiver-r04.json.gz
+      phases:
+        job: 4883299101
+      repeat: 4
+      sha256: 5533112b8ec25863b8ed6a680bc5934a145fad2d3b69a32663ab6e3849fe4d15
+    - bytes: 24032360
+      name: threads-file-archiver-r05.json.gz
+      phases:
+        job: 5285408920
+      repeat: 5
+      sha256: 6b1a8d0f70804c23da6fccb244e100b0b5a294433f7d6d3b2816e01fe403d618
+    - bytes: 23707869
+      name: threads-file-archiver-r06.json.gz
+      phases:
+        job: 4936639645
+      repeat: 6
+      sha256: 698ac06887880391261d9d3ddfa76006f8bab98245fa390b4af0a26504c8bb25
+    keys:
+    - - 7z
+      - 0
+      - 7z
+      - 0
+    - - 7z
+      - 0
+      - 7z
+      - 1
+    - - 7z
+      - 0
+      - 7z
+      - 2
+    - - 7z
+      - 0
+      - 7z
+      - 3
+    - - 7z
+      - 0
+      - 7z
+      - 4
+    - - 7z
+      - 0
+      - 7z
+      - 5
+    - - 7z
+      - 0
+      - 7z
+      - 6
+    - - 7z
+      - 0
+      - 7z
+      - 7
+    - - 7z
+      - 0
+      - 7z
+      - 8
+    - - 7z
+      - 0
+      - 7z
+      - 9
+    - - 7z
+      - 0
+      - 7z
+      - 10
+    - - 7z
+      - 0
+      - 7z
+      - 11
+    - - 7z
+      - 0
+      - 7z
+      - 12
+    - - 7z
+      - 0
+      - 7z
+      - 13
+    - - 7z
+      - 0
+      - 7z
+      - 14
+    - - 7z
+      - 0
+      - 7z
+      - 15
+    - - 7z
+      - 0
+      - 7z
+      - 16
+    - - 7z
+      - 0
+      - 7z
+      - 17
+    - - 7z
+      - 0
+      - 7z
+      - 18
+    - - 7z
+      - 0
+      - 7z
+      - 19
+    - - 7z
+      - 0
+      - 7z
+      - 20
+    - - 7z
+      - 0
+      - 7z
+      - 21
+    - - 7z
+      - 0
+      - 7z
+      - 22
+    - - 7z
+      - 0
+      - 7z
+      - 23
+    - - 7z
+      - 0
+      - 7z
+      - 24
+    - - 7z
+      - 0
+      - 7z
+      - 25
+    - - 7z
+      - 0
+      - 7z
+      - 26
+    - - 7z
+      - 0
+      - 7z
+      - 27
+    - - 7z
+      - 0
+      - 7z
+      - 28
+    - - 7z
+      - 0
+      - 7z
+      - 29
+    - - 7z
+      - 0
+      - 7z
+      - 30
+    - - 7z
+      - 0
+      - 7z
+      - 31
+    - - 7z
+      - 0
+      - 7z
+      - 32
+    - - 7z
+      - 0
+      - 7z
+      - 33
+    release: threads-file-archiver-2026-12-02
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:background:2026-09-19
   game-client:
     assets:
     - bytes: 4487403
@@ -4645,6 +5065,652 @@ entries:
     release: threads-image-editor-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
+  incremental-backup:
+    assets:
+    - bytes: 1367722
+      name: threads-incremental-backup-r01.json.gz
+      phases:
+        job: 174904382
+      repeat: 1
+      sha256: cc4d142f20f9165722b31b2fd30a6124fa13a69e2e43d5344151285cf08bd214
+    - bytes: 1850359
+      name: threads-incremental-backup-r02.json.gz
+      phases:
+        job: 166113101
+      repeat: 2
+      sha256: 70906aa6c08802c537db725923cd4fb208519f7868431d8b05919f948d85939c
+    - bytes: 1317056
+      name: threads-incremental-backup-r03.json.gz
+      phases:
+        job: 166331728
+      repeat: 3
+      sha256: 74661f7de99e5ef1e20e7189465113cdb6e90bc9a76f509d44d728506519087f
+    - bytes: 1859572
+      name: threads-incremental-backup-r04.json.gz
+      phases:
+        job: 168654362
+      repeat: 4
+      sha256: fe48bd83ceda5dd8b45030e71e7fff28c4ceaa723e674b72dd189593bb32341f
+    - bytes: 1314158
+      name: threads-incremental-backup-r05.json.gz
+      phases:
+        job: 166353374
+      repeat: 5
+      sha256: 6a3bd728228ecebc658263df00decb2e080e6071b43a895910de15a6572c9d37
+    - bytes: 1325275
+      name: threads-incremental-backup-r06.json.gz
+      phases:
+        job: 166998464
+      repeat: 6
+      sha256: 3784b53ebf0dd82422970eba91b4dcebeac3afa951294ac8b0b0d2ddaf04925a
+    - bytes: 1306058
+      name: threads-incremental-backup-r07.json.gz
+      phases:
+        job: 164844785
+      repeat: 7
+      sha256: e8dac50237ea94407e1e99c8094a72817f643cdbf0f48189792f1beefa42d518
+    - bytes: 1323708
+      name: threads-incremental-backup-r08.json.gz
+      phases:
+        job: 166624357
+      repeat: 8
+      sha256: a14946d24fde9b8786bf28f2e81e54836d80ff83035d175f84b9dd5bb9ce91c4
+    - bytes: 1317502
+      name: threads-incremental-backup-r09.json.gz
+      phases:
+        job: 165674388
+      repeat: 9
+      sha256: 187efdb243d9ff7608fd4dae5b6d705b5634dcb41e16d4135bbc64d9024c4aae
+    - bytes: 1313460
+      name: threads-incremental-backup-r10.json.gz
+      phases:
+        job: 164559978
+      repeat: 10
+      sha256: 47b8201d90a07c57cd0c797fa26ec7b6b06025efeb25cb12cd93888d58a3950a
+    - bytes: 1300857
+      name: threads-incremental-backup-r11.json.gz
+      phases:
+        job: 165243766
+      repeat: 11
+      sha256: 383414c7e80aa6094396388574f733bd04fc76d39c732b4cbc6f9f94587d3739
+    - bytes: 1302287
+      name: threads-incremental-backup-r12.json.gz
+      phases:
+        job: 164230727
+      repeat: 12
+      sha256: 3167eaba996e46dd49e67e40afbd4f910d0f7698f7aba6aaa62d234dd5af583c
+    - bytes: 1313620
+      name: threads-incremental-backup-r13.json.gz
+      phases:
+        job: 165215185
+      repeat: 13
+      sha256: fc6dcb42fe9e1f8008dab5582a0bef97529a220baf6a29c418950615e2de08ec
+    - bytes: 1297319
+      name: threads-incremental-backup-r14.json.gz
+      phases:
+        job: 162530701
+      repeat: 14
+      sha256: 0b9b135114bb26e43fa98a15ea3afe67a58872c2080e8deb983f3e4129565300
+    - bytes: 1318625
+      name: threads-incremental-backup-r15.json.gz
+      phases:
+        job: 165551113
+      repeat: 15
+      sha256: 6c0451322048caae2cbff98af2288ab62f49b5eeefda6dcfe46385da57ae4aa5
+    - bytes: 1324016
+      name: threads-incremental-backup-r16.json.gz
+      phases:
+        job: 167166266
+      repeat: 16
+      sha256: ba449f3b71e6e9ed309ad454d3ccc31c0489572891973e710d11b789333966d2
+    - bytes: 1308809
+      name: threads-incremental-backup-r17.json.gz
+      phases:
+        job: 164690363
+      repeat: 17
+      sha256: 220f82d36a85ec48fefd7459be9458f28082ccbcd16104422d93ac887067bf4b
+    - bytes: 1307323
+      name: threads-incremental-backup-r18.json.gz
+      phases:
+        job: 164750193
+      repeat: 18
+      sha256: 27c24c040731284467240599acbdcf97d1213604c3ef9b904876c3d251518462
+    - bytes: 1313074
+      name: threads-incremental-backup-r19.json.gz
+      phases:
+        job: 163917814
+      repeat: 19
+      sha256: 6721fdb96eb5c1230641ffcf042776d768854f85a1ba4ce8dd961ef3f54d9914
+    - bytes: 1315758
+      name: threads-incremental-backup-r20.json.gz
+      phases:
+        job: 166470871
+      repeat: 20
+      sha256: ef36db527d7a2f302cf595891b580d41ee807ab4fdf884f617342f3efe6512a8
+    - bytes: 1321769
+      name: threads-incremental-backup-r21.json.gz
+      phases:
+        job: 167341235
+      repeat: 21
+      sha256: 6f1d805e75daac4e19506bfe021562261a6c21a288972e1a7a84e6399075c709
+    - bytes: 1329764
+      name: threads-incremental-backup-r22.json.gz
+      phases:
+        job: 168555605
+      repeat: 22
+      sha256: 0f6f92185dabeb37f2fbeacb6a3d7142d5d4f4a98933d8200cde68ef9d7e073b
+    - bytes: 1338179
+      name: threads-incremental-backup-r23.json.gz
+      phases:
+        job: 169112558
+      repeat: 23
+      sha256: e706db4e80c5aceeaed26e7c1970c33a63979a1ef66fc995f90d4833ad623b56
+    - bytes: 1333608
+      name: threads-incremental-backup-r24.json.gz
+      phases:
+        job: 169605753
+      repeat: 24
+      sha256: 96640bb59e8c36fa96722f70c0b1fc24aa512e5100a3b709422bba8e4cb6c769
+    - bytes: 1332069
+      name: threads-incremental-backup-r25.json.gz
+      phases:
+        job: 167791489
+      repeat: 25
+      sha256: 261b9990854ee1af9ed737175143c087d311101c949dd36c274793733501fced
+    - bytes: 1315079
+      name: threads-incremental-backup-r26.json.gz
+      phases:
+        job: 165798025
+      repeat: 26
+      sha256: 87c53a6fba4a15c79c6e10ba449208b9f24ff72af5154e636230023bc6e12c38
+    - bytes: 1320635
+      name: threads-incremental-backup-r27.json.gz
+      phases:
+        job: 165959660
+      repeat: 27
+      sha256: 2b28588be1a1568775145a018415f952fd79d98407c30b277a197560a1482251
+    - bytes: 1342987
+      name: threads-incremental-backup-r28.json.gz
+      phases:
+        job: 169475825
+      repeat: 28
+      sha256: 22b3d3d2b4b1857a8ef4e3c7388238fa69269b695d8f08f23d616bdaca2890f1
+    keys:
+    - - deja-dup
+      - 0
+      - dconf worker
+      - 0
+    - - deja-dup
+      - 0
+      - deja-du:disk$0
+      - 0
+    - - deja-dup
+      - 0
+      - deja-du:disk$1
+      - 0
+    - - deja-dup
+      - 0
+      - deja-du:disk$2
+      - 0
+    - - deja-dup
+      - 0
+      - deja-du:disk$3
+      - 0
+    - - deja-dup
+      - 0
+      - deja-dup
+      - 0
+    - - deja-dup
+      - 0
+      - deja-dup
+      - 1
+    - - deja-dup
+      - 0
+      - gdbus
+      - 0
+    - - deja-dup
+      - 0
+      - gmain
+      - 0
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 0
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 1
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 2
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 3
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 4
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 5
+    - - deja-dup
+      - 0
+      - pool-spawner
+      - 0
+    - - deja-dup
+      - 1
+      - deja-dup
+      - 0
+    - - deja-dup-monito
+      - 0
+      - dconf worker
+      - 0
+    - - deja-dup-monito
+      - 0
+      - deja-dup-monito
+      - 0
+    - - deja-dup-monito
+      - 0
+      - gdbus
+      - 0
+    - - deja-dup-monito
+      - 0
+      - gmain
+      - 0
+    - - deja-dup-monito
+      - 0
+      - pool-deja-dup-m
+      - 0
+    - - deja-dup-monito
+      - 0
+      - pool-deja-dup-m
+      - 1
+    - - deja-dup-monito
+      - 0
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 0
+      - duplicity
+      - 0
+    - - duplicity
+      - 0
+      - duplicity
+      - 1
+    - - duplicity
+      - 0
+      - duplicity
+      - 2
+    - - duplicity
+      - 0
+      - duplicity
+      - 3
+    - - duplicity
+      - 0
+      - duplicity
+      - 4
+    - - duplicity
+      - 0
+      - duplicity
+      - 5
+    - - duplicity
+      - 0
+      - duplicity
+      - 6
+    - - duplicity
+      - 0
+      - duplicity
+      - 7
+    - - duplicity
+      - 0
+      - duplicity
+      - 8
+    - - duplicity
+      - 0
+      - gdbus
+      - 0
+    - - duplicity
+      - 0
+      - gmain
+      - 0
+    - - duplicity
+      - 0
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 1
+      - duplicity
+      - 0
+    - - duplicity
+      - 1
+      - duplicity
+      - 1
+    - - duplicity
+      - 1
+      - duplicity
+      - 2
+    - - duplicity
+      - 1
+      - gdbus
+      - 0
+    - - duplicity
+      - 1
+      - gmain
+      - 0
+    - - duplicity
+      - 1
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 2
+      - duplicity
+      - 0
+    - - duplicity
+      - 2
+      - duplicity
+      - 1
+    - - duplicity
+      - 2
+      - duplicity
+      - 2
+    - - duplicity
+      - 2
+      - duplicity
+      - 3
+    - - duplicity
+      - 2
+      - gdbus
+      - 0
+    - - duplicity
+      - 2
+      - gmain
+      - 0
+    - - duplicity
+      - 2
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 3
+      - duplicity
+      - 0
+    - - duplicity
+      - 3
+      - duplicity
+      - 1
+    - - duplicity
+      - 3
+      - gdbus
+      - 0
+    - - duplicity
+      - 3
+      - gmain
+      - 0
+    - - duplicity
+      - 3
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 4
+      - duplicity
+      - 0
+    - - duplicity
+      - 4
+      - duplicity
+      - 1
+    - - duplicity
+      - 4
+      - gdbus
+      - 0
+    - - duplicity
+      - 4
+      - gmain
+      - 0
+    - - duplicity
+      - 4
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 5
+      - duplicity
+      - 0
+    - - duplicity
+      - 5
+      - duplicity
+      - 1
+    - - duplicity
+      - 5
+      - gdbus
+      - 0
+    - - duplicity
+      - 5
+      - gmain
+      - 0
+    - - duplicity
+      - 5
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 6
+      - duplicity
+      - 0
+    - - duplicity
+      - 6
+      - duplicity
+      - 1
+    - - duplicity
+      - 6
+      - gdbus
+      - 0
+    - - duplicity
+      - 6
+      - gmain
+      - 0
+    - - duplicity
+      - 6
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 7
+      - duplicity
+      - 0
+    - - duplicity
+      - 7
+      - duplicity
+      - 1
+    - - gpg
+      - 0
+      - gpg
+      - 0
+    - - gpg
+      - 1
+      - gpg
+      - 0
+    - - gpg
+      - 2
+      - gpg
+      - 0
+    - - gpg
+      - 3
+      - gpg
+      - 0
+    - - gpg
+      - 4
+      - gpg
+      - 0
+    - - gpg
+      - 5
+      - gpg
+      - 0
+    - - gpg
+      - 6
+      - gpg
+      - 0
+    - - gpg
+      - 7
+      - gpg
+      - 0
+    - - gpg
+      - 8
+      - gpg
+      - 0
+    - - gpg
+      - 9
+      - gpg
+      - 0
+    - - gpg
+      - 10
+      - gpg
+      - 0
+    - - gpg
+      - 11
+      - gpg
+      - 0
+    - - gpg
+      - 12
+      - gpg
+      - 0
+    - - gpg
+      - 13
+      - gpg
+      - 0
+    - - gpg
+      - 14
+      - gpg
+      - 0
+    - - gpg
+      - 15
+      - gpg
+      - 0
+    - - gpg
+      - 16
+      - gpg
+      - 0
+    - - gpg
+      - 17
+      - gpg
+      - 0
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 0
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 1
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 2
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 3
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 4
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 5
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 6
+    - - gpg-agent
+      - 1
+      - gpg-agent
+      - 0
+    - - rm
+      - 0
+      - rm
+      - 0
+    - - rm
+      - 1
+      - rm
+      - 0
+    - - rm
+      - 2
+      - rm
+      - 0
+    - - rm
+      - 3
+      - rm
+      - 0
+    - - rm
+      - 4
+      - rm
+      - 0
+    - - rm
+      - 5
+      - rm
+      - 0
+    - - rm
+      - 6
+      - rm
+      - 0
+    - - sh
+      - 0
+      - sh
+      - 0
+    - - sh
+      - 1
+      - sh
+      - 0
+    - - sh
+      - 2
+      - sh
+      - 0
+    - - sh
+      - 3
+      - sh
+      - 0
+    - - sh
+      - 4
+      - sh
+      - 0
+    - - sh
+      - 5
+      - sh
+      - 0
+    - - sh
+      - 6
+      - sh
+      - 0
+    - - uname
+      - 0
+      - uname
+      - 0
+    - - uname
+      - 1
+      - uname
+      - 0
+    - - uname
+      - 2
+      - uname
+      - 0
+    - - uname
+      - 3
+      - uname
+      - 0
+    - - uname
+      - 4
+      - uname
+      - 0
+    - - uname
+      - 5
+      - uname
+      - 0
+    - - uname
+      - 6
+      - uname
+      - 0
+    release: threads-incremental-backup-2026-12-02
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:background:2026-10-04
   mail-client:
     assets:
     - bytes: 167244
@@ -10627,6 +11693,134 @@ entries:
     release: threads-video-player-2026-11-30
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:playback:2026-09-18
+  video-transcoder:
+    assets:
+    - bytes: 12497308
+      name: threads-video-transcoder-r01.json.gz
+      phases:
+        job: 3025515107
+      repeat: 1
+      sha256: 73e093daf75a88ce813a40bdb55aed73b136e45ee83593a8118d0757b67a0842
+    - bytes: 12325472
+      name: threads-video-transcoder-r02.json.gz
+      phases:
+        job: 2989086204
+      repeat: 2
+      sha256: 4a081e5ba245493ceaa435726c430789ce8d8caae75550bd86845ec545cf9203
+    - bytes: 12290070
+      name: threads-video-transcoder-r03.json.gz
+      phases:
+        job: 2864955946
+      repeat: 3
+      sha256: d314d56a0d198d40f06c9e1958b6ca03cfdf7d9072ea224b11920bef88544fc8
+    - bytes: 12407334
+      name: threads-video-transcoder-r04.json.gz
+      phases:
+        job: 3009356381
+      repeat: 4
+      sha256: ccf86266e7d70957bcf57488db0c0a38508beb03dd63df0faee5a168bdb89b55
+    - bytes: 12285215
+      name: threads-video-transcoder-r05.json.gz
+      phases:
+        job: 2973958901
+      repeat: 5
+      sha256: 60e483c748e9d4cdb8833057d7f6037a7dd045e97e823a7d3f8daa8b05e68d0c
+    keys:
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 0
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 1
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 2
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 3
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 4
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 5
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 6
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 7
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 8
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 9
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 10
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 11
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 12
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 13
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 14
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 15
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 16
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 17
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 18
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 19
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 20
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 21
+    - - HandBrakeCLI
+      - 0
+      - HandBrakeCLI
+      - 22
+    release: threads-video-transcoder-2026-12-02
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:background:2026-10-03b
   web-browser:
     assets:
     - bytes: 349541

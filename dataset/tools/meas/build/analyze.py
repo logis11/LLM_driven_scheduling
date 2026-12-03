@@ -92,8 +92,8 @@ def outside(comm):
 
 # ---- loading -------------------------------------------------------------
 
-def load_segments(path):
-    """All timehist rows as segments (times in s, run/delay in ms), every CPU."""
+def load_segments(path, only_cpu=None):
+    """All timehist rows as segments (times in s, run/delay in ms), every CPU, or `only_cpu`'s alone."""
     segs = []
     with open_text(path) as handle:
         for line in handle:
@@ -101,6 +101,8 @@ def load_segments(path):
             if not m:
                 continue
             t, cpu, task, _wait, delay, run, state = m.groups()
+            if only_cpu is not None and int(cpu) != only_cpu:
+                continue
             tm = TASK.match(task.strip())
             if not tm:
                 continue

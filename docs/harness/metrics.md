@@ -1,6 +1,6 @@
 # Metrics — primitives, records, and the aggregates the research reads
 
-> Status: normative · Created 2026-09-08 · Updated 2026-11-30
+> Status: normative · Created 2026-09-08 · Updated 2026-12-02
 
 Every number the project reports is defined here. The document fixes three things: the **primitives** — the raw observations the harness computes from a trace or a recognition log; the **records** file they land in; and the **aggregates** — the statistics, the normalisation rule, and the constants that turn records into the figures the research questions ask for. Per-file weights are not here; they are data, in the scoring spec (`harness/scoring/scoring-spec.yaml`, §2). The code that implements the trace primitives lives in `harness/`; the grader that implements the recognition primitives is built in Phase 8 to the definitions below.
 
@@ -169,6 +169,8 @@ One row per tick inside the window — consumed with its completion also inside 
 *From arrival to completion.* Only when `completed` is 1: `task_end` time minus `task_arrive` time, at the `task_end` time. A spawned child's arrival is its `task_arrive(source = spawn)` line, an emergent time. An orchestrator's turnaround is the build's makespan, since it exits only after its children.
 
 The arrival is a row of its own, `arrival`: one per task, at `T_end`, `value` = the time of the task's `task_arrive` line. §9's censored bound reads it. Added 2026-10-17 (9.15).
+
+**A replayed batch job** (2026-12-02; `../data-contracts.md` §14; pending 인경민's and 박이안's sign-off) — HandBrake (`video-transcoder`), 7-Zip (`file-archiver`), the Kdenlive export (`cpu-batch`'s `kdenlive_render` binding), Déjà Dup (`incremental-backup`), SteamCMD (`game-download`, `game-download-idle`) — is its recorded threads, each a task that exits after its last run (the 13.3 sub-task's changelog, D29–D31). Its `arrival`, `cpu_delivered`, `demand`, `completed` and `turnaround` rows carry its instance id, beside its thread tasks' own: the arrival the earliest of its thread tasks', `cpu_delivered` and `demand` their sums, `completed` 1 at the exit of the last of them when every one exits at or before `T_end`, and `turnaround` from the arrival to that exit. A thread task alive at `T_end` leaves the job uncompleted, its turnaround the censored bound (§9). The harness reads a replayed application whose every thread task's program ends in `EXIT` as such a job (`harness/tools/harness/reader.py`).
 
 ### 6.7 `preempt_count`
 

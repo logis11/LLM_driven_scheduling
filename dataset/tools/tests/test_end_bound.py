@@ -35,3 +35,27 @@ def test_a_wait_no_wake_answers_blocks_the_task_for_good():
     art["events"][0]["program"].append({"op": "WAIT", "channel": "timer:editor"})
     r = end_bound.end_bound(art, "bulk")
     assert (r["others_after"], r["bound"], r["fixed_point"]) == (4000, 11000, 12000)
+
+
+def test_a_replayed_batch_job_is_its_thread_tasks_summed():
+    # 13.3 D29–D31: the job `b` is two thread tasks, a hand-off between them its own; 4 ms of CPU, a 1 ms sleep
+    art = _artifact()
+    art["events"][1] = {"op": "arrive", "id": "b.t000", "t": 2000, "process": "b:enc#0",
+                        "program": [{"op": "RUN", "us": 2000}, {"op": "WAKE", "target": "b.t001",
+                                                                "channel": "event:b.t001@b.t000"}, {"op": "EXIT"}]}
+    art["events"].append({"op": "arrive", "id": "b.t001", "t": 2000, "process": "b:enc#0",
+                          "program": [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 1000},
+                                      {"op": "SLEEP", "us": 1000}, {"op": "RUN", "us": 1000}, {"op": "EXIT"}]})
+    r = end_bound.end_bound(art, "b")
+    assert (r["a"], r["C"], r["S"], r["others_after"], r["bound"]) == (2000, 4000, 1000, 4000, 11000)
+
+
+def test_a_run_a_hand_off_releases_beside_the_job_counts_in_full_from_its_arrival():
+    # 13.3: a replayed editor thread's run after a hand-off WAIT has no release time of its own; counted at the job's
+    # arrival, all 500 µs of it count against the job
+    art = _artifact()
+    art["events"].append({"op": "arrive", "id": "e.t001", "t": 0, "process": "e:main#0",
+                          "program": [{"op": "WAIT", "channel": "event:e.t001@editor"}, {"op": "RUN", "us": 500}]})
+    art["events"][0]["program"].append({"op": "WAKE", "target": "e.t001", "channel": "event:e.t001@editor"})
+    r = end_bound.end_bound(art, "bulk")
+    assert (r["others_after"], r["bound"]) == (4500, 11500)

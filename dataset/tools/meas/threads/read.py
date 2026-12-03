@@ -360,6 +360,40 @@ def read_launch(D, kind_rule="comm"):
     return ph
 
 
+def read_batch(D, phase):
+    """A batch landing's job (the background campaign's, meas/background/analyze.py) as read_phase reads a phase
+    (D29): the tree of the process the phase launched and every descendant by the fork rows, its rows on the measured
+    CPU, from the tree's first schedule-in; Déjà Dup's job to the last row of its launched process (9.10 D118). Each
+    process under its comm (D12's `comm`), the last file it executed its command."""
+    from meas.background import analyze as bg
+    kv = bg.read_kv(os.path.join(D, "report.kv"))
+    meas_cpu = int(kv.get("pin.load_cpu", 3))
+    job = bg.job_of(phase)
+    base = os.path.join(D, f"perf.{phase}")
+    # the measured CPU's rows alone: the job runs pinned there (9.10's analyzer reads its tree's rows on it alone);
+    # the other CPUs hold the harness
+    segs = bg.load_segments(base + ".timehist.txt.gz", only_cpu=meas_cpu)
+    forks, _exits = bg.load_forks(base + ".forks.txt.gz")
+    exec_rows = bg.load_exec_rows(base + ".forks.txt.gz")
+    execs = {pid: f for _t, pid, f in exec_rows}
+    root, tids, _tid2pid, last_comm, _out = bg.phase_tree(job, segs, forks, meas_cpu, bg.launched_root(job, exec_rows))
+    rows = [s for s in segs if s.cpu == meas_cpu and s.tid in tids]
+    del segs
+    if not rows:
+        raise SystemExit(f"{D}: no row of the {phase} job on CPU {meas_cpu}")
+    stop = max(s.t_end for s in rows if s.pid == root) if job == "dejadup" else None
+    procs = {}
+    for pid in sorted({s.pid for s in rows}):
+        comm = last_comm.get(pid, "")
+        procs[pid] = {"comm": comm, "kind": comm, "cmd": execs.get(pid, comm)}
+    ph = _read(D, phase, procs, rows, rows[0].t_in, max(s.t_end for s in rows), stop)
+    # a thread under the comm it ends the job with, as the campaign keys it (`comm#rank`): a forked child that execs
+    # takes the new program's
+    ph["threads"] = {tid: {**th, "comm": last_comm.get(tid, th["comm"])} for tid, th in ph["threads"].items()}
+    ph["root"] = root
+    return ph
+
+
 def _read(D, phase, procs, segments, t0, c1, stop):
     pids = set(procs)
     # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is

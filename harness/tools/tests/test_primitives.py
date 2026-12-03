@@ -1000,3 +1000,39 @@ def test_a_periodic_entry_s_job_is_one_cycle_of_its_reference_thread():
     assert [(x["entity"], x["t"], x["value"], x["period_us"]) for x in rows_of(r, "job")] == \
         [("v", 0, 600, 1000), ("v", 1000, 1300, 1000)]
     assert r.guards == []
+
+
+def test_a_replayed_batch_job_s_lifetime_rows_are_its_instance_s():
+    """13.3 D31: a batch job's thread tasks each exit; the job's arrival is the earliest of theirs, its CPU and demand
+    their sums, and it completes when the last exits — its turnaround to that exit, under its instance id. A job
+    with a thread still alive at T_end is not completed."""
+    tasks = [task("b.t000", arrive=100, demand=300, waits=[]), task("b.t001", arrive=100, demand=200, waits=["edge"])]
+    run = runfile(10000, tasks)
+    run.apps = {"b": {"deliver": None, "serve": None, "app_serve": None, "threads": ["b.t000", "b.t001"], "job": True}}
+    events = [{"event": "task_arrive", "t": 100, "task": t, "source": "file"} for t in ("b.t000", "b.t001")]
+    events += [
+        {"event": "ready", "t": 100, "task": "b.t000", "cause": "arrive"},
+        {"event": "run_start", "t": 100, "task": "b.t000"},
+        {"event": "run_end", "t": 400, "task": "b.t000", "reason": "exit"},
+        {"event": "task_end", "t": 400, "task": "b.t000", "reason": "exit"},
+        {"event": "ready", "t": 400, "task": "b.t001", "cause": "wake"},
+        {"event": "run_start", "t": 400, "task": "b.t001"},
+        {"event": "run_end", "t": 600, "task": "b.t001", "reason": "exit"},
+        {"event": "task_end", "t": 600, "task": "b.t001", "reason": "exit"},
+    ]
+    r = compute(run, events)
+    got = {x["metric"]: (x["t"], x["value"]) for x in r.rows if x["entity"] == "b"}
+    assert got == {"arrival": (10000, 100), "cpu_delivered": (10000, 500), "demand": (10000, 500),
+                   "completed": (600, 1), "turnaround": (600, 500)}
+    r = compute(run, events[:-2])
+    got = {x["metric"]: (x["t"], x["value"]) for x in r.rows if x["entity"] == "b"}
+    assert got["completed"] == (10000, 0) and "turnaround" not in got
+
+
+def test_a_replayed_application_whose_threads_park_has_no_instance_lifetime_rows():
+    """13.3 D31: an application whose thread tasks end parked (not every one in EXIT) is no batch job: no instance
+    lifetime rows."""
+    run = runfile(1000, [task("e.t000", waits=["event"])])
+    run.apps = {"e": {"deliver": None, "serve": None, "app_serve": None, "threads": ["e.t000"], "job": False}}
+    events = [{"event": "task_arrive", "t": 0, "task": "e.t000", "source": "file"}]
+    assert [x for x in compute(run, events).rows if x["entity"] == "e"] == []

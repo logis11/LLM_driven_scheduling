@@ -309,3 +309,94 @@ def test_an_entry_whose_record_carries_one_phase_plays_it_over_its_lifetime(tmp_
     sl = threads.draw_slices("g", 1, "g", 1000, 4000, [{"from": 2000, "to": 3000}])
     threads._DOCS.clear()
     assert [s["phase"] for s in sl] == ["launch", "shown"] and sl[1]["file_from"] == 1800 and sl[1]["take"] == 2200
+
+
+# ---- a replayed batch job (D29–D31, D33)
+
+def _job():
+    """A job of two threads: the main thread runs, hands off to the worker at 30 µs into its run, sleeps a recorded
+    block ended from outside, runs again; the worker's second run is woken by an interrupt the test drops."""
+    procs = [{"pid": 7, "kind": "enc", "rank": 0, "comm": "enc"}]
+    job = {"span_us": 1000, "busy": [[0, 1000]], "procs": procs, "batch": True, "root": 0, "threads": [
+        {"key": ["enc", 0, "enc", 0], "runs": [[0, 0, 100, None, [[30, 1, 0]], 0], [400, 400, 100, "swapper", [], 300]]},
+        {"key": ["enc", 0, "worker", 0], "runs": [[30, 100, 200, 0, [], 30], [600, 600, 50, "interrupt", [], 300]]}]}
+    return {"repeat": 1, "phases": {"job": job}}
+
+
+@pytest.fixture
+def job(tmp_path, monkeypatch):
+    (tmp_path / "threads").mkdir()
+    with gzip.open(tmp_path / "threads" / "j.json.gz", "wt") as f:
+        json.dump(_job(), f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"j": {"assets": [{"name": "j.json.gz", "repeat": 1, "phases": {"job": 1000}}]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def _batch(total_work):
+    tl = types.SimpleNamespace(seed=1, duration_us=5000, input=[])
+    task = {"id": "b", "name": "enc", "archetype": "x", "arrive": 0, "depart": None, "count": 1,
+            "bind": {"total_work": total_work}}
+    return threads.unroll_batch(tl, task, "b", {"threads": {"entry": "j", "sampling": "per-task", "source": "t"}}, [])
+
+
+def test_a_batch_job_hands_off_by_wake_sleeps_its_other_blocks_and_exits(job):
+    """D29: a wake from another thread of the job on an edge is a WAKE at its recorded offset; every other block a
+    SLEEP of its recorded length; D31: each thread exits after its last run, the job whole under `whole`."""
+    ths, head, report, procs = _batch("whole")
+    main, worker = ths
+    assert main.program == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+                            {"op": "RUN", "us": 70}, {"op": "SLEEP", "us": 300}, {"op": "RUN", "us": 100}, {"op": "EXIT"}]
+    assert worker.program == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
+                              {"op": "SLEEP", "us": 300}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
+    assert head == "b.t000" and report["job_us"] == report["replayed_us"] == 450 and procs == [{"id": "b:enc#0", "name": "enc"}]
+
+
+def test_a_design_bound_cuts_the_job_in_the_record_s_order_and_a_fraction_of_whole_scales_its_own_total(job):
+    """D30: a duration cuts the job when that much of its CPU, in the order of first schedule-in, is spent; D33: a
+    fraction of `whole` is that share of the repeat's own total."""
+    ths, _h, report, _p = _batch("0.000250s")
+    assert report["replayed_us"] == 250
+    assert [op for op in ths[1].program if op["op"] == "RUN"] == [{"op": "RUN", "us": 150}]
+    assert ths[0].program[-1] == {"op": "EXIT"} and sum(op["us"] for op in ths[0].program if op["op"] == "RUN") == 100
+    assert _batch("0.5 whole")[2]["replayed_us"] == 225
+    with pytest.raises(ValueError, match="more than the drawn repeat"):
+        _batch("0.001s")
+
+
+def test_a_hand_off_whose_sending_run_the_cut_leaves_out_sleeps_its_block(job):
+    """D29, D30: a kept run woken by a run the cut drops would wait for good; it sleeps its recorded block instead."""
+    ths, _h, _r, _p = threads.unroll_batch(types.SimpleNamespace(seed=1, duration_us=5000, input=[]),
+                                           {"id": "b", "name": "enc", "archetype": "x", "arrive": 0, "depart": None,
+                                            "count": 1, "bind": {"total_work": "0.000100s"}},
+                                           "b", {"threads": {"entry": "j", "sampling": "per-task", "source": "t"}}, [])
+    assert [t.id for t in ths] == ["b.t000"] and ths[0].program == [{"op": "RUN", "us": 100}, {"op": "EXIT"}]
+
+
+def test_a_block_whose_wake_precedes_its_switch_out_sleeps_zero(tmp_path, monkeypatch):
+    """Decision 9: a block ended from outside sleeps its recorded length, 0 where the wake's whole-µs timestamp falls
+    before the switch-out's, and stays a block; the thread's first run, with none before it, opens with no sleep."""
+    (tmp_path / "threads").mkdir()
+    doc = {"repeat": 1, "phases": {"job": {"span_us": 200, "busy": [[0, 200]], "batch": True, "root": 0,
+                                           "procs": [{"pid": 7, "kind": "dup", "rank": 0, "comm": "duplicity"}],
+                                           "threads": [{"key": ["dup", 0, "duplicity", 0], "runs": [
+                                               [0, 0, 100, None, [], 0], [99, 112, 50, "kernel", [], 0]]}]}}}
+    with gzip.open(tmp_path / "threads" / "j.json.gz", "wt") as f:
+        json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"j": {"assets": [{"name": "j.json.gz", "repeat": 1, "phases": {"job": 200}}]}})
+    threads._DOCS.clear()
+    try:
+        (main,), _h, _r, _p = _batch("whole")
+    finally:
+        threads._DOCS.clear()
+    assert main.program == [{"op": "RUN", "us": 100}, {"op": "SLEEP", "us": 0}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
+
+
+def test_the_bound_forms():
+    assert threads.batch_bound("whole") == ("whole", None) and threads.batch_bound("1 whole") == ("whole", None)
+    assert threads.batch_bound("0.2109 whole") == ("fraction", 0.2109) and threads.batch_bound("6s") == ("us", 6_000_000)
+    with pytest.raises(ValueError):
+        threads.batch_bound("1.5 whole")

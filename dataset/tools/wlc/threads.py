@@ -487,3 +487,110 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
     processes =[{"id": f"{iid}:{kind}#{rank}", "name": comm} for (kind, rank), comm in sorted(procs.items())]
     report["focus_process"] = threads[deliver_key].process if deliver_key in threads else None
     return [threads[k] for k in ordered], head, report, processes
+
+
+# ---- the batch entries (D29–D31, D33) ---------------------------------------------------------------------------
+
+def batch_bound(value):
+    """A replayed batch job's `total_work` (D30, D33): ("whole", None), ("fraction", f) for `<f> whole`, or
+    ("us", µs) for a duration."""
+    from .units import parse_us
+    text = str(value).strip()
+    if text == "whole":
+        return "whole", None
+    if text.endswith(" whole"):
+        f = float(text[:-len(" whole")])
+        if not 0 < f <= 1:
+            raise ValueError(f"total_work {value!r}: a fraction of the job is in (0, 1]")
+        return ("whole", None) if f == 1 else ("fraction", f)
+    return "us", parse_us(text)
+
+
+def _batch_cut(th, total):
+    """{thread index: (runs kept, the last one's CPU µs)}: the job's runs from its start, in the record's order of
+    first schedule-in, until `total` µs of its CPU are spent (D30); None keeps the whole job."""
+    if total is None:
+        return {i: (len(t["runs"]), t["runs"][-1][2] if t["runs"] else 0) for i, t in enumerate(th)}
+    order = sorted((r[1], i, j) for i, t in enumerate(th) for j, r in enumerate(t["runs"]))
+    whole = sum(th[i]["runs"][j][2] for _t_in, i, j in order)
+    if total > whole:
+        raise ValueError(f"a bound of {total} µs is more than the drawn repeat's {whole} µs of CPU (D30)")
+    out, spent = {}, 0
+    for _t_in, i, j in order:
+        if spent >= total:
+            break
+        cpu = min(th[i]["runs"][j][2], total - spent)
+        spent += cpu
+        out[i] = (j + 1, cpu)
+    return out
+
+
+def unroll_batch(timeline, task, iid, params, wakes, asset_name=None):
+    """A replayed batch job (D29–D31): one seed-drawn repeat of the job, from its start, whole or cut at its bound
+    (D30, D33). Each thread with a run in it is a task, named by its comm, carrying its process, arriving with the
+    job. A run woken by another thread of the job on an edge waits on `event:<self>@<waker>`, the waker's run making
+    the `WAKE` at its recorded offset; every other run sleeps its recorded block first (decision 9). Each thread exits
+    after its last run (D31). `asset_name`, when given, replaces the seeded draw — the alone-on-the-lane check
+    replays a chosen repeat (decision 21). Returns (threads, head id, report, processes) as unroll does."""
+    spec = params["threads"]
+    entry = spec["entry"]
+    holding = [x for x in registry()[entry]["assets"] if "job" in x.get("phases", {})]
+    if not holding:
+        raise ValueError(f"{iid}: no {entry} stream holds a job")
+    asset = next(x for x in holding if x["name"] == asset_name) if asset_name else \
+        holding[min(int(sampling.uniform(timeline.seed, iid, "threads", "job", "repeat") * len(holding)), len(holding) - 1)]
+    ph = _load(asset["name"])["phases"]["job"]
+    th = ph["threads"]
+    whole = sum(r[2] for t in th for r in t["runs"])
+    kind, value = batch_bound(task["bind"]["total_work"])
+    total = None if kind == "whole" else value if kind == "us" else int(round(whole * value))
+    keep = _batch_cut(th, total)
+    listed = {tuple(k): n for n, k in enumerate(registry()[entry].get("keys") or sorted(tuple(t["key"]) for t in th))}
+    unlisted = [tuple(t["key"]) for t in th if tuple(t["key"]) not in listed]
+    if unlisted:
+        raise ValueError(f"{iid}: thread keys missing from dataset/thread-streams.yaml's {entry} list: {unlisted[:3]}")
+    ids = [f"{iid}.t{listed[tuple(t['key'])]:03d}" for t in th]
+    # the runs a kept run's WAKE reaches: a hand-off whose sending run the cut leaves out sleeps its block instead
+    received = {(rt, rr) for i, (n, _c) in keep.items() for r in th[i]["runs"][:n] for _o, rt, rr in r[4]
+                if rt in keep and rr < keep[rt][0]}
+    out = []
+    for i, t in enumerate(th):
+        if i not in keep:
+            continue
+        kind_, prank, comm, _trank = t["key"]
+        me = _Thread(tuple(t["key"]), ids[i], comm, f"{iid}:{kind_}#{prank}")
+        n, last_cpu = keep[i]
+        for j, r in enumerate(t["runs"][:n]):
+            _ready, _t_in, cpu, frm, sends, block = r
+            if j == n - 1:
+                cpu = last_cpu
+            if isinstance(frm, int) and (i, j) in received:   # D29: a hand-off from another thread of the job
+                me.program.append({"op": "WAIT", "channel": _channel("event", me.id, ids[frm])})
+            elif j > 0 or block > 0:   # decision 9: a block ended from outside the job, its recorded length — 0
+                # where the recorded wake falls before the recorded switch-out, still a block (`sched_waking` can be
+                # stamped while the sleeping CPU has yet to record its switch: docs/references.md, linux-perf-sched)
+                me.program.append({"op": "SLEEP", "us": max(0, int(block))})
+            at = 0
+            for off, rt, rr in sorted(sends):
+                if rt not in keep or rr >= keep[rt][0]:
+                    continue
+                off = min(off, cpu)
+                me.run(off - at)
+                at = max(at, off)
+                me.program.append({"op": "WAKE", "target": ids[rt], "channel": _channel("event", ids[rt], ids[i])})
+            me.run(cpu - at)
+        me.program.append({"op": "EXIT"})
+        out.append(me)
+    root = ph.get("root")
+    head = ids[root] if root is not None and root in keep else out[0].id
+    procs = {}
+    for p in ph["procs"]:
+        procs.setdefault((p["kind"], p["rank"]), p["comm"])
+    running = {th_.process for th_ in out}
+    processes = [{"id": f"{iid}:{k}#{r}", "name": c} for (k, r), c in sorted(procs.items())
+                 if total is None or f"{iid}:{k}#{r}" in running]
+    focus = next(th_.process for th_ in out if th_.id == head)
+    report = {"entry": entry, "slices": [{"repeat": asset.get("repeat"), "phase": "job", "asset": asset["name"]}],
+              "bound": task["bind"]["total_work"], "job_us": whole, "replayed_us": sum(t.demand_us for t in out),
+              "deliver": head, "serve": None, "focus_process": focus, "operations": []}
+    return sorted(out, key=lambda t: t.id), head, report, processes

@@ -197,7 +197,8 @@ class RunFile:
     cycle_wakes: Dict[str, List[int]] = field(default_factory=dict)
     # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
     # thread whose `serve` lines start their service, "app_serve": the thread whose `app:<own>` lines start its
-    # outside events' service (D17), "threads": its thread tasks} (metrics doc §6.12, §6.13)
+    # outside events' service (D17), "threads": its thread tasks, "job": every thread task ends in its EXIT, a
+    # replayed batch job (D31)} (metrics doc §6.3–§6.6, §6.12, §6.13)
     apps: Dict[str, dict] = field(default_factory=dict)
 
 
@@ -220,8 +221,10 @@ def _replayed_apps(threads, input_wakes, tasks):
     apps: Dict[str, dict] = {}
     for tid, (process, program) in threads.items():
         app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "app_serve": None,
-                                                         "threads": []})
+                                                         "threads": [], "job": True})
         app["threads"].append(tid)
+        # D31: a replayed batch job — every thread task ends in its EXIT — has its lifetime rows under its instance
+        app["job"] = app["job"] and bool(program) and program[-1].get("op") == "EXIT"
         if any(op.get("op") == "WAIT" and op.get("channel") == f"app:{tid}" for op in _walk(program)):
             if app["app_serve"] is not None:
                 raise RunFileError(f"replayed application has two app-serving threads: {app['app_serve']}, {tid}")

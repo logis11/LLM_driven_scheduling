@@ -2,7 +2,7 @@
 """Write the per-thread streams of a replayed entry from its raw release (13.3 spec, decisions 6, 8, 9, 10, 13;
 changelog D1–D6, D11, D12).
 
-thread_fold_in.py <raw-root> --out DIR [--entry code-editor] [--work DIR] [--report DIR] [--check]
+thread_fold_in.py <raw-root> --out DIR [--entry code-editor] [--work DIR] [--report DIR] [--jobs N] [--check]
 
 <raw-root>/<release>/… holds the entry's landings as its release assets unpack them, at any depth. Every pooled
 repeat (the pool's own exclusions applied, ENTRIES below) becomes one file, `threads-<entry>-r<NN>.json.gz`, holding
@@ -66,7 +66,7 @@ from meas.threads import pairs  # noqa: E402
 from meas.threads.chains import common_path, event_chains, keystroke_chains, served_paths  # noqa: E402
 from meas.threads.match import keys  # noqa: E402
 from meas.threads.quiet import busy_stretches, next_quiescent  # noqa: E402
-from meas.threads.read import operations, read_launch, read_phase  # noqa: E402
+from meas.threads.read import operations, read_batch, read_launch, read_phase  # noqa: E402
 
 # entry -> its release and pool. `exclude`: the landings the pool leaves out, as (repeat, run id) — code's second copy
 # of window 42 (9.5 D66, `pool_runs.py interactive/code --since 566 --exclude 42@36126168885`). `serve`: the
@@ -196,6 +196,40 @@ ENTRIES = {
                          "census": "gnome-shell"},
 }
 
+
+def _full_landings(release, program, exclude=()):
+    """The full landings of one batch program a release holds, as dataset/meas-releases.yaml lists them, the pool's
+    exclusions left out."""
+    import yaml
+    reg = yaml.safe_load(open(os.path.join(TOOLS, "..", "meas-releases.yaml")))["campaigns"]
+    pat = re.compile(rf"^meas-background-{re.escape(program)}-r(\d+)-full(?:-\d+)?\.zip$")
+    names = {a["name"] for rels in reg.values() for r in rels if r["release"] == release for a in r["assets"]
+             if pat.match(a["name"]) and int(pat.match(a["name"]).group(1)) not in exclude}
+    return sorted(names, key=lambda n: int(pat.match(n).group(1)))
+
+
+# step 6, the batch entries: each pooled repeat's job, one phase `job` read from the record's `job_phase` as the
+# campaign reads its tree (D29); a wake between two threads of the job on an edge a WAKE, every other block a sleep of
+# its recorded length (decision 9). SteamCMD's untraced install (D32); Déjà Dup's repeats 12 and 25 fetched no set
+# (9.10 D121), SteamCMD's 21 ran unshaped, 23 was wrongly launched, 32's and 33's check phases failed (9.7 D27, D32,
+# D33)
+BATCH = {
+    "video-transcoder": ("meas-ci-background-2026-10-03b", "meas-ci:background:2026-10-03b", "handbrake",
+                         "handbrake-transcode", ()),
+    "file-archiver": ("meas-ci-background-2026-09-19", "meas-ci:background:2026-09-19", "7z", "7z-mmt8-warm", ()),
+    "cpu-batch-kdenlive_render": ("meas-ci-background-2026-10-03c", "meas-ci:background:2026-10-03c", "kdenlive",
+                                  "kdenlive-export", ()),
+    "incremental-backup": ("meas-ci-background-2026-10-04", "meas-ci:background:2026-10-04", "dejadup",
+                           "dejadup-incremental", (12, 25)),
+    "game-download": ("meas-ci-background-2026-09-19", "meas-ci:background:2026-09-19", "steamcmd",
+                      "steam-fresh-untraced", (21, 23, 32, 33)),
+}
+for _entry, (_rel, _src, _prog, _phase, _ex) in BATCH.items():
+    _assets = _full_landings(_rel, _prog, _ex)
+    ENTRIES[_entry] = {"release": _rel, "source": _src, "assets": _assets, "landing": f"meas-background-{_prog}-r*-full",
+                       "exclude": set(), "repeats": len(_assets), "phases": {"job": 0.0}, "job_phase": _phase,
+                       "kind": "comm", "batch": True}
+
 QUIET_DRAWS = 20000
 SILENCE_US = 5000   # 9.5 D75: an audio cycle's start, the first wake of `ao` after 5 ms of silence
 FRAME_US = 1000     # 9.5 D75: a video cycle's start, each run of `vo` of 1 ms or more, its frame copy
@@ -254,11 +288,17 @@ def read_landing(D, spec, work):
     """{phase: read_phase(...)} for the phases the landing holds, with the repeat's D1 keys, cached under work."""
     cache = os.path.join(work, re.sub(r"[^\w.-]", "_", os.path.relpath(D, "/")) + ".pkl") if work else None
     if cache and os.path.exists(cache):
-        return pickle.load(open(cache, "rb"))
+        try:
+            with open(cache, "rb") as f:
+                return pickle.load(f)
+        except (EOFError, pickle.UnpicklingError, ValueError):   # a write cut off: the landing read again
+            os.remove(cache)
     phases = {}
     if spec.get("is_launch"):   # D13: a launch landing, read as one phase over its own tree
         phases["launch"] = read_launch(D, spec["kind"])
-    for phase, from_s in spec["phases"].items():
+    if spec.get("batch"):   # D29: the job, as its campaign reads the tree
+        phases["job"] = read_batch(D, spec["job_phase"])
+    for phase, from_s in ({} if spec.get("batch") else spec["phases"]).items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
             phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"))
     tkey, prank = keys(list(phases.values()))
@@ -267,7 +307,9 @@ def read_landing(D, spec, work):
     got = {"phases": phases, "tkey": tkey, "prank": prank, "sent": sent}
     if cache:
         os.makedirs(work, exist_ok=True)
-        pickle.dump(got, open(cache, "wb"), protocol=pickle.HIGHEST_PROTOCOL)
+        with open(cache + ".tmp", "wb") as f:   # whole or absent: written aside, then renamed into place
+            pickle.dump(got, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(cache + ".tmp", cache)
     return got
 
 
@@ -335,7 +377,9 @@ def serve_of(ph, tkey, spec):
     return next((t for t in ph["threads"] if tkey[t] == spec.get("serve")), None) if spec.get("serve") else None
 
 
-def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycle=None):
+def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycle=None, batch=False):
+    """One phase's document. A batch job's run carries a sixth field (D29, decision 9): its block, µs from the end of
+    the thread's previous run in the job — from the job's start for its first — to its `ready`."""
     th = ph["threads"]
     gone = unlisted(ph)
     pids = sorted((p for p in ph["procs"] if p not in gone), key=lambda p: prank.get(p, ("~", p)))
@@ -345,6 +389,7 @@ def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycl
     threads = []
     for t in tids:
         runs = []
+        prev_end = 0
         for s in th[t]["stretches"]:
             w = s["waker"]
             if isinstance(w, int):
@@ -352,12 +397,16 @@ def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycl
             else:
                 frm = w
             out = [[o, tidx[rt], rj] for o, rt, rj in s["sends"] if (tkey[t], tkey[rt]) in edges]
-            runs.append([s["ready"], s["t_in"], s["cpu"], frm, out])
+            runs.append([s["ready"], s["t_in"], s["cpu"], frm, out] + ([max(0, s["ready"] - prev_end)] if batch else []))
+            prev_end = s["t_end"]
         threads.append({"tid": t, "key": list(tkey[t]), "proc": pidx[th[t]["pid"]], "runs": runs})
     doc = {"span_us": round((ph["t1"] - ph["t0"]) * 1e6),
            "procs": [{"pid": p, "kind": ph["procs"][p]["kind"], "rank": prank.get(p, (None, None))[1],
                       "comm": ph["procs"][p]["comm"]} for p in pids],
            "threads": threads, "busy": [list(b) for b in busy_stretches(ph)]}
+    if batch:   # D31: the job's launched process's main thread, the thread its process ids and its focus name
+        doc["batch"] = True
+        doc["root"] = tidx[ph["root"]] if ph.get("root") in tidx else None
     if chains is not None:
         ks = []
         for (e, _st), c in zip(sends, chains):
@@ -386,9 +435,21 @@ def phase_doc(ph, tkey, prank, edges, chains=None, sends=None, events=None, cycl
     return doc
 
 
-def build(root, entry, work):
+def _cache(job):
+    """One landing read into the --work cache (a worker of --jobs)."""
+    D, src, work = job
+    read_landing(D, src, work)
+    return D
+
+
+def build(root, entry, work, jobs=1):
     spec = ENTRIES[entry]
     lands = landings(root, spec)
+    if jobs > 1 and work:   # the landings read into the cache in parallel; the passes below read the cache
+        import multiprocessing
+        with multiprocessing.get_context("spawn").Pool(jobs, maxtasksperchild=1) as pool:
+            for D in pool.imap_unordered(_cache, [(D, src, work) for _i, _rep, _run, D, src in lands]):
+                print(f"  {os.path.basename(os.path.dirname(D))} cached", file=sys.stderr, flush=True)
     # pass 1: the pair counts, pooled over every repeat and phase (D5, D6)
     obs, exp = collections.Counter(), collections.Counter()
     for i, rep, run, D, src in lands:
@@ -458,7 +519,7 @@ def build(root, entry, work):
             if events is not None:
                 rrep.setdefault("events", {})[name] = dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))
             doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events,
-                            src.get("cycle") if name == "play" else None)
+                            src.get("cycle") if name == "play" else None, batch=bool(src.get("batch")))
             if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
                 t0 = ph["t0"] * 1e6
                 doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)
@@ -541,8 +602,9 @@ def main():
     ap.add_argument("--work", default=None)
     ap.add_argument("--report", default=None)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--jobs", type=int, default=1, help="landings read into --work in parallel first")
     a = ap.parse_args()
-    docs, verdicts, report = build(a.root, a.entry, a.work)
+    docs, verdicts, report = build(a.root, a.entry, a.work, a.jobs)
     differ = []
     os.makedirs(a.out, exist_ok=True)
     for name, doc in sorted(docs.items()):

@@ -3,21 +3,21 @@
 focus:
 - from: 0s
   task: editor
-  to: 165.668s
+  to: 166.896s
 input:
 - from: 2s
   slice_of:
     from: 2s
     index: 0
-    to: 275s
+    to: 744s
   task: editor
-  to: 163.668s
+  to: 164.896s
 meta:
   demand: calibration
   id: c7-backup
   seed: 116
 operations:
-- at: 82.834s
+- at: 83.448s
   name: preview-render
   task: editor
 segments:
@@ -30,17 +30,17 @@ segments:
   scenario:
   - S7
   - S15
-  to: 165.668s
+  to: 166.896s
 tasks:
 - archetype: video-editor
   arrive: 0s
-  depart: 165.668s
+  depart: 166.896s
   id: editor
   name: kdenlive
 - archetype: incremental-backup
   arrive: 0s
   bind:
-    total_work: 165.668s
+    total_work: whole
   id: bulk
   name: deja-dup
   source:

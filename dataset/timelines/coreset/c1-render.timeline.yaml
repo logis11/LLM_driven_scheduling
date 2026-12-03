@@ -3,7 +3,7 @@
 # export). The render is Kdenlive's own export of the video-editor project as
 # `cpu-batch`'s `kdenlive_render` program measured it
 # (meas-ci:background:2026-10-03c): Kdenlive 23.08.5's shipped default profile,
-# the task shown as `kdenlive_render`, bound whole at its measured CPU total
+# the task shown as `kdenlive_render`, bound whole, its drawn repeat replayed to its exit (13.3 D30)
 # (9.10 D10, D17, D101–D107). The job ends inside the 60 s segment under every
 # policy — 2 s + its CPU and blocks + the editor's CPU as compiled under the
 # file's seed — so the turnaround term reads a finished job and the segment
@@ -22,7 +22,7 @@ tasks:
   - {id: editor, name: kdenlive, archetype: video-editor,
      arrive: 0s, depart: 60s}
   - {id: bulk, name: kdenlive_render, archetype: cpu-batch, arrive: 2s,
-     bind: {total_work: 16.545s, program: kdenlive_render},
+     bind: {total_work: whole, program: kdenlive_render},
      source: {total_work: "meas-ci:background:2026-10-03c", program: [kdenlive, "meas-ci:background:2026-10-03c"]}}
 
 input:

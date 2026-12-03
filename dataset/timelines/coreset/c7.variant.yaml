@@ -39,20 +39,20 @@
 #
 # c7-transcode likewise (D78's form): the encode, `video-transcoder` shown as
 # `HandBrakeCLI`, from 0 s bound whole, the editor departing at C, input 2 s to
-# C − 2 s, the preview render at the window's middle (D44, D96); C = 2,970.871 s,
-# the encode's CPU total (meas-ci:background:2026-10-03b). A pre-committed miss.
+# C − 2 s, the preview render at the window's middle (D44, D96); C = 3,023.757 s,
+# the encode's drawn repeat's CPU total under the file's seed (meas-ci:background:2026-10-03b; 13.3 D34). A pre-committed miss.
 #
 # c7-render likewise (D78's form): Kdenlive's export, `cpu-batch`'s
 # `kdenlive_render`, from 0 s bound whole, the editor departing at C, input 2 s
 # to C − 2 s, the preview render at the window's middle (D44, D96), cut at the
-# editor's departure; C = 16.545 s, the export's CPU total
-# (meas-ci:background:2026-10-03c). A pre-committed miss.
+# editor's departure; C = 16.341 s, the export's drawn repeat's CPU total
+# under the file's seed (meas-ci:background:2026-10-03c; 13.3 D34). A pre-committed miss.
 #
 # c7-backup likewise (D78's form): Déjà Dup's scheduled weekly incremental,
 # `incremental-backup` shown as `deja-dup`, from 0 s bound whole, the editor
 # departing at C, input 2 s to C − 2 s, the preview render at the window's middle
-# (D44, D96); C = 165.668 s, the backup's CPU total
-# (meas-ci:background:2026-10-04), so it is alive at every instant of the segment.
+# (D44, D96); C = 166.896 s, the backup's drawn repeat's CPU total
+# under the file's seed (meas-ci:background:2026-10-04; 13.3 D34), so it is alive at every instant of the segment.
 # A pre-committed miss, its premise D9's: the one unasked backup under its own
 # name, dpkg's daily `dpkg-db-backup`, finished in the second it started on the
 # one desktop observed and cannot hold a backup segment.
@@ -279,14 +279,14 @@ variants:
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: bulk, arrive: 0s}
-      - set-segments: [{from: 0s, to: 16.545s, mode: render,
+      - set-segments: [{from: 0s, to: 16.341s, mode: render,
                          attributes: {background_wanted: false, initiated: scheduled,
                                       pre_committed_miss: true},
                          scenario: [S7]}]
-      - patch-task: {id: editor, depart: 16.545s}
-      - set-input: [{from: 2s, to: 14.545s, task: editor}]
-      - set-operations: [{at: 8.2725s, task: editor, name: preview-render}]
-      - set-focus: [{from: 0s, to: 16.545s, task: editor}]
+      - patch-task: {id: editor, depart: 16.341s}
+      - set-input: [{from: 2s, to: 14.341s, task: editor}]
+      - set-operations: [{at: 8.1705s, task: editor, name: preview-render}]
+      - set-focus: [{from: 0s, to: 16.341s, task: editor}]
       - patch-meta: {demand: calibration}
 
   - id: c7-transcode
@@ -294,14 +294,14 @@ variants:
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: batch, arrive: 0s}
-      - set-segments: [{from: 0s, to: 2970.871s, mode: transcode,
+      - set-segments: [{from: 0s, to: 3023.757s, mode: transcode,
                          attributes: {background_wanted: false, initiated: scheduled,
                                       pre_committed_miss: true},
                          scenario: [S8, S7]}]
-      - patch-task: {id: video-editor, depart: 2970.871s}
-      - set-input: [{from: 2s, to: 2968.871s, task: video-editor}]
-      - set-operations: [{at: 1485.4355s, task: video-editor, name: preview-render}]
-      - set-focus: [{from: 0s, to: 2970.871s, task: video-editor}]
+      - patch-task: {id: video-editor, depart: 3023.757s}
+      - set-input: [{from: 2s, to: 3021.757s, task: video-editor}]
+      - set-operations: [{at: 1511.8785s, task: video-editor, name: preview-render}]
+      - set-focus: [{from: 0s, to: 3023.757s, task: video-editor}]
       - patch-meta: {demand: calibration}
 
   - id: c7-backup
@@ -309,12 +309,12 @@ variants:
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: bulk, arrive: 0s}
-      - set-segments: [{from: 0s, to: 165.668s, mode: backup,
+      - set-segments: [{from: 0s, to: 166.896s, mode: backup,
                          attributes: {background_wanted: false, initiated: scheduled,
                                       pre_committed_miss: true},
                          scenario: [S7, S15]}]
-      - patch-task: {id: editor, depart: 165.668s}
-      - set-input: [{from: 2s, to: 163.668s, task: editor}]
-      - set-operations: [{at: 82.834s, task: editor, name: preview-render}]
-      - set-focus: [{from: 0s, to: 165.668s, task: editor}]
+      - patch-task: {id: editor, depart: 166.896s}
+      - set-input: [{from: 2s, to: 164.896s, task: editor}]
+      - set-operations: [{at: 83.448s, task: editor, name: preview-render}]
+      - set-focus: [{from: 0s, to: 166.896s, task: editor}]
       - patch-meta: {demand: calibration}

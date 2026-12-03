@@ -154,7 +154,10 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
         return _chain_constructor(timeline, task, iid, entry, mode)
 
     params = entry.get("params") or {}
-    if "threads" in params:   # 13.3: a replayed entry is its recorded threads, one task each
+    replayed = params.get("threads")
+    if replayed and replayed.get("program") not in (None, (task.get("bind") or {}).get("program")):
+        replayed = None   # D29: `cpu-batch` replays its `kdenlive_render` binding alone; `python3` stays on tables
+    if replayed:   # 13.3: a replayed entry is its recorded threads, one task each
         if "replay" in params:   # 13.3 spec, decision 18: the trace-replay set swaps only the entries still on tables
             raise ValueError(f"{iid}: {task['archetype']} replays its recorded threads; the trace-replay set does not "
                              "swap it (13.3 spec, decision 18)")
@@ -180,8 +183,12 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
 
 
 def _thread_tasks(timeline, task, iid, entry, params, wakes):
-    """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py)."""
-    threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
+    """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py); a batch job one
+    drawn repeat of its recorded job (D29–D31, D33)."""
+    if (entry.get("pattern") or {}).get("constructor") == "batch-loop":
+        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes)
+    else:
+        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
     # a task the timeline names otherwise than its record (9.20 decision 8, the familiarity tiers): the process its
     # focus names takes the name, as an exec under that name sets it, with each of its threads recorded under the
     # process's own comm; the threads the program names itself keep theirs

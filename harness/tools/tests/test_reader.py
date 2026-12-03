@@ -354,7 +354,7 @@ def test_a_replayed_application_is_read_with_its_delivering_and_serving_threads(
     path.write_text(json.dumps(doc))
     run = read_run_file(path)
     assert run.apps == {"e": {"deliver": "e.t000", "serve": "e.t002", "app_serve": None,
-                              "threads": ["e.t000", "e.t001", "e.t002"]}}
+                              "threads": ["e.t000", "e.t001", "e.t002"], "job": False}}
     assert list(run.tasks["e.t001"].wait_channels()) == ["hop", "edge", "event"]
     assert list(run.tasks["e.t002"].wait_channels()) == ["serve", "event"]
     assert list(run.tasks["e.t000"].wait_channels()) == ["input", "event"] and run.chains == []
@@ -398,3 +398,17 @@ def test_a_wait_until_reads_as_a_wait_on_its_event_channel_and_a_wake_at_t(tmp_p
     assert run.event_wakes == {"e.t000": [100, 300]}
     assert list(run.tasks["e.t000"].wait_channels()) == ["event", "event", "event"]
     assert run.tasks["e.t000"].first_op == "WAIT"
+
+
+def test_a_replayed_application_whose_every_thread_exits_is_a_batch_job(tmp_path):
+    """13.3 D31: every thread task's program ends in EXIT — a replayed batch job, its lifetime rows its instance's."""
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "b.t000", "name": "enc", "declared_class": "normal", "process": "b:enc#0",
+         "program": [{"op": "RUN", "us": 10}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+                     {"op": "EXIT"}]},
+        {"op": "arrive", "t": 0, "id": "b.t001", "name": "worker", "declared_class": "normal", "process": "b:enc#0",
+         "program": [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 10}, {"op": "SLEEP", "us": 5},
+                     {"op": "RUN", "us": 10}, {"op": "EXIT"}]}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    assert read_run_file(path).apps["b"]["job"] is True

@@ -1,9 +1,9 @@
 # C1 — single-situation calibration: pure backup (building-plan §3 C1; Phase 7
 # spec decision 8). Task set lifted from c2-p3b segment 1: the editor and Déjà
 # Dup's scheduled weekly incremental, `incremental-backup` shown as `deja-dup`,
-# bound whole at its measured CPU total (meas-ci:background:2026-10-04; 9.10 D17,
+# bound whole, its drawn repeat replayed to its exit (meas-ci:background:2026-10-04; 13.3 D30; 9.10 D17,
 # D119, D120). The segment is the smallest whole second by which the backup ends
-# under every policy (9.10 D78's arithmetic, D90's form); the preview render sits
+# under every policy, 745.714 s (9.10 D78's arithmetic, D90's form; 13.3 D34); the preview render sits
 # at the focus window's middle (D96).
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
 meta:
@@ -12,21 +12,21 @@ meta:
   demand: calibration
 
 segments:
-  - {from: 0s, to: 277s, mode: backup,
+  - {from: 0s, to: 746s, mode: backup,
      attributes: {background_wanted: true, initiated: scheduled}, scenario: [S7, S15]}
 
 tasks:
   - {id: editor, name: kdenlive, archetype: video-editor,
-     arrive: 0s, depart: 277s}
+     arrive: 0s, depart: 746s}
   - {id: bulk, name: deja-dup, archetype: incremental-backup, arrive: 2s,
-     bind: {total_work: 165.668s},
+     bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-04"}}
 
 input:
-  - {from: 2s, to: 275s, task: editor}
+  - {from: 2s, to: 744s, task: editor}
 
 focus:
-  - {from: 0s, to: 277s, task: editor}
+  - {from: 0s, to: 746s, task: editor}
 
 operations:
-  - {at: 138.5s, task: editor, name: preview-render}
+  - {at: 373s, task: editor, name: preview-render}

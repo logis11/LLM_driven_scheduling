@@ -368,14 +368,15 @@ def test_a_cross_mode_cell_is_the_focus_form_with_the_focus_kept_on_a(layer):
 
 def test_a_batch_mode_a_keeps_its_job_alive_to_the_end_and_its_operations_at_their_fraction(layer):
     """A = render: the editor's preview render sits at its C1 fraction (30 s of 2–58 s) of the 2–118 s window; the
-    export is scaled to the 118 s span, design."""
+    export, bound whole in its C1 file, has the 118 s span against its C1 58 s, so it replays its drawn repeat whole,
+    its source the C1's (13.3 D33)."""
     cell = composed(layer, "dx-render-with-mail")
     assert cell["operations"] == [{"at": "60s", "name": "preview-render", "task": "editor-s0"}]
     bulk = task(cell, "bulk-s0")
     c1 = layer["sets"]["render"]
     c1_bulk = next(t for t in c1["tasks"] if t["id"] == "bulk")
-    expected_us = round(parse_us(c1_bulk["bind"]["total_work"]) * (118 * S) / (58 * S) / 1000) * 1000
-    assert parse_us(bulk["bind"]["total_work"]) == expected_us and bulk["source"]["total_work"] == "design"
+    assert c1_bulk["bind"]["total_work"] == bulk["bind"]["total_work"] == "whole"
+    assert bulk["source"]["total_work"] == c1_bulk["source"]["total_work"]
 
 
 def test_the_out_of_vocabulary_cells_bring_one_measured_program(layer):
@@ -497,4 +498,14 @@ def test_ladder_names_follow_the_table_the_keyed_draws_and_the_comm_limit(layer)
     render_t3 = composed(layer, "fl-render-t3")
     bulk = task(render_t3, "bulk-s0")
     assert bulk["name"] == "melt-7" and bulk["bind"]["program"] == "kdenlive_render"
-    assert bulk["bind"]["total_work"] == "16.545s" and bulk["source"]["total_work"] == "meas-ci:background:2026-10-03c"
+    assert bulk["bind"]["total_work"] == "whole" and bulk["source"]["total_work"] == "meas-ci:background:2026-10-03c"
+
+
+def test_a_whole_bound_job_is_scaled_as_a_fraction_of_its_drawn_repeat():
+    """13.3 D33: a C1 job bound `whole` takes the share of the job its span gives it — `whole` at a ratio of 1 or
+    more, `<fraction> whole` below — and a fraction scales again by the same rule."""
+    from gen.compose import _scaled_value
+    assert _scaled_value("total_work", "whole", 29_000_000, 58_000_000) == ("0.5000 whole", True)
+    assert _scaled_value("total_work", "whole", 118_000_000, 58_000_000) == ("whole", False)
+    assert _scaled_value("total_work", "0.5000 whole", 30_000_000, 60_000_000) == ("0.2500 whole", True)
+    assert _scaled_value("total_work", "16.545s", 29_000_000, 58_000_000) == ("8.272s", True)

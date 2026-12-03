@@ -184,7 +184,11 @@ def test_a_batch_stream_applies_to_the_program_it_names_alone(tmp_path, repo_roo
     canonical, report = _compile(tmp_path, lib, HOG)
     assert _program(canonical, "h")[0] == {"op": "RUN", "us": 3000} and report["replay"]["h"]["offset_us"] == 0
     other = [dict(HOG[0], name="kdenlive_rende", bind={"total_work": "10ms", "program": "kdenlive_render"})]
-    plain, _ = _compile(tmp_path, Library(repo_root / "dataset" / "archetypes.yaml"), other)
+    # the same table-compiled copy without the stream: the library's own `cpu-batch` replays `kdenlive_render`'s threads
+    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    data["archetypes"]["cpu-batch"]["params"].pop("threads", None)
+    (tmp_path / "plain.yaml").write_text(yaml.safe_dump(data))
+    plain, _ = _compile(tmp_path, Library(tmp_path / "plain.yaml"), other)
     replayed, report = _compile(tmp_path, lib, other)
     assert _program(replayed, "h") == _program(plain, "h")
     assert report["replay"]["h"] == {"stream": "fx-replay", "applied": False, "program": "kdenlive_render"}

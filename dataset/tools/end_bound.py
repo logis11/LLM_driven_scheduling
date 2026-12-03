@@ -16,11 +16,17 @@ import json
 import sys
 
 
-def releases(task, wakes):
-    """[(t_us, run_us)] for a task of WAITs and RUNs: each RUN at the time of the wake its WAIT consumes."""
+def releases(task, wakes, handed=frozenset(), unknown=None):
+    """[(t_us, run_us)] for a task of WAITs and RUNs: each RUN at the time of the wake its WAIT consumes. A WAIT on a
+    channel another task's `WAKE` answers (`handed`; a replayed thread's hand-off, 13.3 D3, D29) or a SLEEP has no
+    release time of its own: the RUNs after it until the next timed wait are released at `unknown` — the job's
+    arrival, so each counts in full against the job."""
     seen, out, t = {}, [], task["t"]
     for op in task["program"]:
         if op["op"] == "WAIT":
+            if op["channel"] in handed and unknown is not None:
+                t = unknown
+                continue
             k = seen.get(op["channel"], 0)
             seen[op["channel"]] = k + 1
             on_channel = wakes.get((task["id"], op["channel"]), [])
@@ -29,15 +35,20 @@ def releases(task, wakes):
             t = on_channel[k]
         elif op["op"] == "WAIT_UNTIL":   # 13.3 D14: its own wake at t
             t = op["t"]
+        elif op["op"] == "SLEEP" and unknown is not None:
+            t = unknown
         elif op["op"] == "RUN":
             out.append((t, op["us"]))
-        elif op["op"] != "EXIT":
+        elif op["op"] not in ("EXIT", "WAKE"):
             sys.exit(f"{task['id']}: {op['op']} beside the job; its RUNs have no release time of their own")
     return out
 
 
 def end_bound(artifact, job_id):
-    """{a, C, S, B, others_after, bound, fixed_point} in µs for the job `job_id` of a compiled artifact."""
+    """{a, C, S, B, others_after, bound, fixed_point} in µs for the job `job_id` of a compiled artifact. A replayed
+    batch job (13.3 D29–D31) is named by its instance id: its thread tasks are the job, C their RUNs and S their
+    SLEEPs summed — the lane idles while the job is alive only when every thread of it is blocked, one of them in a
+    SLEEP, every other waiting on a hand-off from another — and their hand-off WAITs are the job's own."""
     wakes = {}
     for e in artifact["events"]:
         if e["op"] == "wake":
@@ -45,11 +56,15 @@ def end_bound(artifact, job_id):
     for v in wakes.values():
         v.sort()
     tasks = [e for e in artifact["events"] if e["op"] == "arrive"]
-    job = next(t for t in tasks if t["id"] == job_id)
-    a = job["t"]
-    C = sum(o["us"] for o in job["program"] if o["op"] == "RUN")
-    S = sum(o["us"] for o in job["program"] if o["op"] == "SLEEP")
-    rel = sorted(r for t in tasks if t["id"] != job_id for r in releases(t, wakes))
+    members = [t for t in tasks if t["id"] == job_id or str(t.get("process", "")).split(":", 1)[0] == job_id]
+    if not members:
+        raise SystemExit(f"no task or replayed job {job_id!r} in the artifact")
+    ids = {t["id"] for t in members}
+    a = min(t["t"] for t in members)
+    C = sum(o["us"] for t in members for o in t["program"] if o["op"] == "RUN")
+    S = sum(o["us"] for t in members for o in t["program"] if o["op"] == "SLEEP")
+    handed = {o["channel"] for t in tasks for o in t["program"] if o["op"] == "WAKE"}
+    rel = sorted(r for t in tasks if t["id"] not in ids for r in releases(t, wakes, handed, a))
     ts = [t for t, _ in rel]
     cum = [0]
     for _, u in rel:

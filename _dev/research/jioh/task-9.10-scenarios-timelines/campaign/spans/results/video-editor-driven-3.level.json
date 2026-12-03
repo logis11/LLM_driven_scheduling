@@ -1,0 +1,24 @@
+{
+ "slice_s": 10.0,
+ "phase_s": 600.0,
+ "span_s": 4832.0,
+ "cpu_ms_per_s": {
+  "level": 359.5758,
+  "placement": -0.0043,
+  "worst": 0.0216,
+  "worst_at_s": 920.0,
+  "least": -0.0128,
+  "largest": 0.0216,
+  "holds": true
+ },
+ "wakes_per_s": {
+  "level": 226.1321,
+  "placement": -0.0052,
+  "worst": -0.0275,
+  "worst_at_s": 920.0,
+  "least": -0.0275,
+  "largest": 0.0118,
+  "holds": true
+ },
+ "holds": true
+}

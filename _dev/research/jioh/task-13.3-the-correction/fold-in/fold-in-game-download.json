@@ -1,0 +1,796 @@
+{
+ "entry": "game-download",
+ "event_path": null,
+ "event_path_share": 0.0,
+ "keys": {
+  "distinct": 92,
+  "in_every_repeat": 88
+ },
+ "pairs": {
+  "edges": 743,
+  "total": 2015,
+  "wakes": 87020400,
+  "wakes_in_edges": 67285587
+ },
+ "path": null,
+ "path_share": 0.0,
+ "repeats": {
+  "r01": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 12,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 143848.905,
+     "p50": 4654.74,
+     "p99": 135452.627
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r1-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r02": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 47,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 457386.1,
+     "p50": 78407.788,
+     "p99": 450804.768
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r2-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r03": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 45
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 321355.063,
+     "p50": 38922.996,
+     "p99": 314725.69
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r3-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r04": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 95,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 407989.176,
+     "p50": 62899.198,
+     "p99": 400444.911
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r4-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r05": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 90
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 364581.702,
+     "p50": 47712.979,
+     "p99": 356506.885
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r5-full",
+   "threads": {
+    "job": 89
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r06": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 3,
+     "resumes folded": 0,
+     "several wakeups for one block": 33,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 172951.988,
+     "p50": 8163.995,
+     "p99": 165543.915
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r6-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r07": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 42,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 402610.109,
+     "p50": 46544.379,
+     "p99": 394688.817
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r7-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r08": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 3,
+     "resumes folded": 0,
+     "several wakeups for one block": 66
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 471829.356,
+     "p50": 88871.861,
+     "p99": 463141.044
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r8-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r09": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 62
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 424548.085,
+     "p50": 66131.912,
+     "p99": 417042.888
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r9-full",
+   "threads": {
+    "job": 89
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r10": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 28
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 307016.87,
+     "p50": 34144.503,
+     "p99": 299967.498
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r10-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r11": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 30,
+     "waker not running at its wakeup": 3
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 175787.144,
+     "p50": 9363.006,
+     "p99": 167888.256
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r11-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r12": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 50
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 401485.959,
+     "p50": 51464.871,
+     "p99": 394232.175
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r12-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r13": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 37
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 423757.134,
+     "p50": 63259.938,
+     "p99": 415883.443
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r13-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r14": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 100
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 358689.431,
+     "p50": 40982.293,
+     "p99": 351849.524
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r14-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r15": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 56
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 485688.992,
+     "p50": 99119.055,
+     "p99": 477554.47
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r15-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r16": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 47,
+     "waker not running at its wakeup": 4
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 475059.648,
+     "p50": 85452.23,
+     "p99": 467498.976
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r16-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r17": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 44,
+     "waker's run before the read": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 262470.912,
+     "p50": 40286.212,
+     "p99": 254902.5
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r17-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r18": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 14,
+     "waker not running at its wakeup": 2
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 126574.594,
+     "p50": 2290.965,
+     "p99": 119436.046
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r18-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r19": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 63
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 570097.793,
+     "p50": 178870.754,
+     "p99": 562484.478
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r19-full",
+   "threads": {
+    "job": 91
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r20": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 108,
+     "waker's run before the read": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 348713.468,
+     "p50": 37455.622,
+     "p99": 341173.658
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r20-full",
+   "threads": {
+    "job": 89
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r21": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 58,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 429410.786,
+     "p50": 66540.629,
+     "p99": 421445.422
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r22-full",
+   "threads": {
+    "job": 91
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r22": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 35,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 412190.25,
+     "p50": 50177.242,
+     "p99": 405060.31
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r24-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r23": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 28,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 417364.436,
+     "p50": 58047.358,
+     "p99": 409315.846
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r25-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r24": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 53
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 442689.678,
+     "p50": 81892.906,
+     "p99": 435250.924
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r26-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r25": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 62,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 169427.242,
+     "p50": 12161.852,
+     "p99": 161458.628
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r27-full",
+   "threads": {
+    "job": 91
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r26": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 1,
+     "resumes folded": 0,
+     "several wakeups for one block": 34
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 423732.385,
+     "p50": 68454.414,
+     "p99": 415693.996
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r28-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r27": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 26
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 97467.029,
+     "p50": 1958.601,
+     "p99": 89974.51
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r29-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r28": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 22
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 152467.62,
+     "p50": 2766.615,
+     "p99": 144507.836
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r30-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r29": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "resumes folded": 0,
+     "several wakeups for one block": 36,
+     "waker not running at its wakeup": 1
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 413276.893,
+     "p50": 57652.086,
+     "p99": 405861.615
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r31-full",
+   "threads": {
+    "job": 90
+   },
+   "unlisted": {
+    "job": []
+   }
+  },
+  "r30": {
+   "events": {
+    "job": {}
+   },
+   "odd": {
+    "job": {
+     "block with no wakeup": 2,
+     "resumes folded": 0,
+     "several wakeups for one block": 22
+    }
+   },
+   "quiet_wait_ms": {
+    "job": {
+     "max": 198623.035,
+     "p50": 21445.449,
+     "p99": 190659.721
+    }
+   },
+   "run_id": "zip-meas-background-steamcmd-r34-full",
+   "threads": {
+    "job": 91
+   },
+   "unlisted": {
+    "job": []
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "entry": "game-download",
+ "repeat": 1,
+ "phase": "job",
+ "file": {
+  "tasks": 90,
+  "processes": 7,
+  "wakes_sent": 2585406,
+  "handoff_waits": 2585406,
+  "sleeps": 0,
+  "bytes": 627049065
+ },
+ "sim": {
+  "exit": 0,
+  "wall_s": 20.36,
+  "trace_lines": 13101333,
+  "guards": [],
+  "guard_count": 0
+ },
+ "replay": {
+  "cpu_us_file": 685876825,
+  "cpu_us_trace": 685876825,
+  "threads_cpu_differ": {},
+  "threads_cpu_differ_n": 0,
+  "threads_not_exited": [],
+  "threads_not_exited_n": 0
+ },
+ "timing": {
+  "wait_us_record": {
+   "p50": 9,
+   "p90": 24,
+   "p99": 1250,
+   "n": 5213807,
+   "max": 40519
+  },
+  "wait_us_sim": {
+   "p50": 0,
+   "p90": 0,
+   "p99": 3963,
+   "n": 5213807,
+   "max": 49103
+  },
+  "job_end_us": {
+   "record": 761154263,
+   "sim": 761154159
+  },
+  "instance_rows": {
+   "arrival": 0,
+   "cpu_delivered": 685876825,
+   "demand": 685876825,
+   "completed": 1,
+   "turnaround": 761154159
+  }
+ }
+}

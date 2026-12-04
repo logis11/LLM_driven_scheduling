@@ -355,7 +355,7 @@ def unlisted(ph):
 
 def kind_check(reads):
     """D12: under the entry's kind rule, repeats whose phase lists the same processes (by comm, D11's unlisted left
-    out) list the same kinds. reads: [(rep, phase name, read_phase(...))]. Returns the failures, each
+    out) list the same kinds. reads: an iterable of (rep, phase name, read_phase(...)). Returns the failures, each
     (phase, repeats, kinds seen in some of them but not all)."""
     groups = collections.defaultdict(list)
     for rep, name, ph in reads:
@@ -466,8 +466,8 @@ def build(root, entry, work, jobs=1):
         verdicts[pair] = {"observed": n, "expected": round(lam, 3), "ratio": round(n / lam, 3) if lam else None,
                           "p": p, "edge": n > pairs.RATIO * lam and p < pairs.ALPHA}
     edges = {k for k, v in verdicts.items() if v["edge"]}
-    bad = kind_check([(i, name, ph) for i, rep, run, D, src in lands
-                      for name, ph in read_landing(D, src, work)["phases"].items()])
+    bad = kind_check((i, name, ph) for i, rep, run, D, src in lands   # one repeat's read held at a time
+                     for name, ph in read_landing(D, src, work)["phases"].items())
     if bad:   # D12: a tree where the declared rule does not give one kind per role comes back to 인지오
         raise SystemExit(f"{entry}: the {spec['kind']} kind rule does not hold: " + "; ".join(
             f"{name} phase, repeats {reps}: {kinds} not in every one" for name, reps, kinds in bad))
@@ -499,6 +499,7 @@ def build(root, entry, work, jobs=1):
     # pass 3: the chains with D4's placing, and the files
     docs, report = {}, {"entry": entry, "path": path, "path_share": round(share, 4), "event_path": event_path,
                         "event_path_share": round(eshare, 4), "repeats": {}}
+    keysets = collections.Counter()
     for i, rep, run, D, src in lands:
         got = read_landing(D, src, work)
         tkey, prank = got["tkey"], got["prank"]
@@ -532,7 +533,7 @@ def build(root, entry, work, jobs=1):
             w = quiet_waits([tuple(b) for b in doc["busy"]], i)
             rrep["quiet_wait_ms"][name] = {"p50": pct(w, .5) / 1e3, "p99": pct(w, .99) / 1e3, "max": w[-1] / 1e3} if w else None
         assets = src["assets"][src["release"]] if isinstance(src["assets"], dict) else src["assets"]
-        docs[f"threads-{entry}-r{i:02d}"] = {
+        doc = {
             "entry": entry, "source": src["source"], "release": src["release"], "assets": assets,
             "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run, "repeat": i,
             "read_from_s": {k: v for k, v in src["phases"].items() if k in phases},
@@ -541,9 +542,10 @@ def build(root, entry, work, jobs=1):
             "path": [list(k) for k in path] if path else None, "phases": phases,
             **({"event_path": [list(k) for k in event_path]} if event_path else {})}
         if rep != i:   # a pool of several sources: the landing's own repeat number beside the file's
-            docs[f"threads-{entry}-r{i:02d}"]["source_repeat"] = rep
+            doc["source_repeat"] = rep
+        keysets.update(tuple(t["key"]) for p in phases.values() for t in p["threads"])
+        docs[f"threads-{entry}-r{i:02d}"] = encode(doc)   # the file's bytes: one repeat's stream held at a time
         report["repeats"][f"r{i:02d}"] = rrep
-    keysets = collections.Counter(tuple(t["key"]) for d in docs.values() for p in d["phases"].values() for t in p["threads"])
     report["keys"] = {"distinct": len(keysets), "in_every_repeat": sum(1 for n in keysets.values() if n >= len(lands))}
     report["pairs"] = {"total": len(verdicts), "edges": len(edges),
                        "wakes": sum(v["observed"] for v in verdicts.values()),
@@ -587,11 +589,11 @@ def launch_docs(root, entry, spec, work, edges, steady_keys, docs, report, event
             "cpu_continuing": round(sum(cpu[k] for k in on) / max(1, sum(cpu.values())), 4),
             "unlisted": sorted(set(unlisted(ph).values())),
             "events": dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))}
-        docs[f"threads-{entry}-launch-r{i:02d}"] = {
+        docs[f"threads-{entry}-launch-r{i:02d}"] = encode({
             "entry": entry, "source": src["source"], "release": src["release"], "assets": src["assets"],
             "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run_ids.get(rep, run),
             "repeat": i, "read_from_s": {"launch": 0.0}, "phases": {"launch": doc},
-            **({"event_path": [list(k) for k in event_path]} if event_path else {})}
+            **({"event_path": [list(k) for k in event_path]} if event_path else {})})
 
 
 def main():
@@ -607,9 +609,8 @@ def main():
     docs, verdicts, report = build(a.root, a.entry, a.work, a.jobs)
     differ = []
     os.makedirs(a.out, exist_ok=True)
-    for name, doc in sorted(docs.items()):
+    for name, data in sorted(docs.items()):   # build's docs: each file's bytes
         path = os.path.join(a.out, f"{name}.json.gz")
-        data = encode(doc)
         same = os.path.exists(path) and open(path, "rb").read() == data
         r = report["launch" if "-launch-" in name else "repeats"][name.rsplit("-", 1)[1]]
         shown = f"continue {r['continue']} ({r['cpu_continuing']:.4f} of the CPU)" if "-launch-" in name \

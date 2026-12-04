@@ -5007,6 +5007,560 @@ entries:
     release: threads-game-client-2026-12-01
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:desktop:2026-09-20
+  game-download:
+    assets:
+    - bytes: 65065623
+      name: threads-game-download-r01.json.gz
+      phases:
+        job: 761154263
+      repeat: 1
+      sha256: 85f2f650ccc4c9da2ef26a77ff0aa5a1ea308fba85eba54688dd3afed75bb18c
+    - bytes: 67862493
+      name: threads-game-download-r02.json.gz
+      phases:
+        job: 761794717
+      repeat: 2
+      sha256: 15a1cd27402b54c7e54936c8f70b54b797b1e051cac2b6b19900dfa451435dbc
+    - bytes: 61422921
+      name: threads-game-download-r03.json.gz
+      phases:
+        job: 767646294
+      repeat: 3
+      sha256: fe2ab02fd4a418c8c442a59934520b1e61c9aa2de9ca9315d91ec0e11cd6d2ad
+    - bytes: 65268197
+      name: threads-game-download-r04.json.gz
+      phases:
+        job: 777733831
+      repeat: 4
+      sha256: 8eee68e9e8d81c01d7e924396a8f58414a4ffbd0d5b99fcbe269c04a4157ee0a
+    - bytes: 60120356
+      name: threads-game-download-r05.json.gz
+      phases:
+        job: 772005253
+      repeat: 5
+      sha256: 5329b77f891e2271262ad3fbf2986df38e92b134b5493bd5744df5c2635507fa
+    - bytes: 61369941
+      name: threads-game-download-r06.json.gz
+      phases:
+        job: 765377550
+      repeat: 6
+      sha256: b5ce62661761b86d120c3c674911823f0d40581d5b78871b0273b76adc3d1646
+    - bytes: 60190555
+      name: threads-game-download-r07.json.gz
+      phases:
+        job: 768827355
+      repeat: 7
+      sha256: 7e41543432db68a2ce27044e8fee46f667b6533fd6ea6d4682d13d4e746436ca
+    - bytes: 64573313
+      name: threads-game-download-r08.json.gz
+      phases:
+        job: 768772418
+      repeat: 8
+      sha256: 32feb1124f885e062a0808a1dc504e9d595feedffbebcc8e3daee8802a4f66d8
+    - bytes: 64677974
+      name: threads-game-download-r09.json.gz
+      phases:
+        job: 772748748
+      repeat: 9
+      sha256: 38fc1ba626cd938b7f3496db2889efa05675eba37881e318966307a16abe30a1
+    - bytes: 60532472
+      name: threads-game-download-r10.json.gz
+      phases:
+        job: 769916498
+      repeat: 10
+      sha256: e9d1249a5daa6981c909b50744eb08a8e7a8f9c826711ffcdc01bb76d576d6f0
+    - bytes: 61391482
+      name: threads-game-download-r11.json.gz
+      phases:
+        job: 759900320
+      repeat: 11
+      sha256: ce66766d685c05f4e9285e17f46e16d5f438468f7dc9429baf26f6ecc13b9db0
+    - bytes: 66988460
+      name: threads-game-download-r12.json.gz
+      phases:
+        job: 777747776
+      repeat: 12
+      sha256: 54046ad156156f7d421b4b1a45450a11cb08a2e7392df7f88e2c962db32da1bb
+    - bytes: 61398698
+      name: threads-game-download-r13.json.gz
+      phases:
+        job: 773523666
+      repeat: 13
+      sha256: f35cdecf3ede15a7daff4b4cd95c15d3bb9b8984a35de0f558036b125cededb7
+    - bytes: 60280139
+      name: threads-game-download-r14.json.gz
+      phases:
+        job: 772886769
+      repeat: 14
+      sha256: 20213070649f278c37136a13e7ee711bf1c0a1613ec54d869a79f6fba8577f0a
+    - bytes: 63054141
+      name: threads-game-download-r15.json.gz
+      phases:
+        job: 771228401
+      repeat: 15
+      sha256: 1d1072513901b2680ce479c41f3dce5d46f96c317b745b97a0fd3e3c2a46eb73
+    - bytes: 64462748
+      name: threads-game-download-r16.json.gz
+      phases:
+        job: 768880518
+      repeat: 16
+      sha256: 87c786c1f0df3fc145230d8ea792147a6538b9f49ab95dc562d58c9d819e207e
+    - bytes: 63409983
+      name: threads-game-download-r17.json.gz
+      phases:
+        job: 774849407
+      repeat: 17
+      sha256: 4850046902299ef0b9443cd381b03edff70e6be53c7e248d1672e816ce9727ac
+    - bytes: 64848760
+      name: threads-game-download-r18.json.gz
+      phases:
+        job: 760172269
+      repeat: 18
+      sha256: ad542e1077f097b58395208ce4f69d1091579282fa0cc1d75427a41bf04d826b
+    - bytes: 62150935
+      name: threads-game-download-r19.json.gz
+      phases:
+        job: 785101855
+      repeat: 19
+      sha256: 1121c2acb92c5427692825649f864793ee44ae6f85ec32e226a6aa73b55dac3d
+    - bytes: 61749758
+      name: threads-game-download-r20.json.gz
+      phases:
+        job: 771463842
+      repeat: 20
+      sha256: 7089911b092fb6a5dcc4ac91385ff9397fce7258a1f4397ad982307e12bd780e
+    - bytes: 60421949
+      name: threads-game-download-r21.json.gz
+      phases:
+        job: 782338700
+      repeat: 21
+      sha256: 68bb812627e22be84296cdcfb990a12a665e66663a971c94de0545c687876332
+    - bytes: 67602650
+      name: threads-game-download-r22.json.gz
+      phases:
+        job: 768879195
+      repeat: 22
+      sha256: cc96ee05a7692d1bab813aa6b895675a4844f35aa3a248491b7f64b782dcba26
+    - bytes: 49016501
+      name: threads-game-download-r23.json.gz
+      phases:
+        job: 765414731
+      repeat: 23
+      sha256: 47e4d992258e837a449db6e22ae9731550f0743011f4e04876cc1c05cc8dc278
+    - bytes: 58841009
+      name: threads-game-download-r24.json.gz
+      phases:
+        job: 785430017
+      repeat: 24
+      sha256: e6c9cde7b41b2185174a15597791cc9a7205e24daeaf96d3a0f1ee1297b02572
+    - bytes: 49452031
+      name: threads-game-download-r25.json.gz
+      phases:
+        job: 767376859
+      repeat: 25
+      sha256: c140d83f5895e9916ebbfee95023a10536386134490c33406d000f25e7cf5080
+    - bytes: 58960969
+      name: threads-game-download-r26.json.gz
+      phases:
+        job: 774261798
+      repeat: 26
+      sha256: 0b76384055b6df729525dd3b7df2c0332132827dbe62240b57f837bea223e295
+    - bytes: 60082845
+      name: threads-game-download-r27.json.gz
+      phases:
+        job: 758134874
+      repeat: 27
+      sha256: c8f2259c2144349cf9bd33fb9cbb5bf898951e81327a772ad6d02ffbaae08cf8
+    - bytes: 58489075
+      name: threads-game-download-r28.json.gz
+      phases:
+        job: 759996982
+      repeat: 28
+      sha256: 3d88307a8fb49a73b7d7971e9cc411fd910c4e43feb929bcfdbf0ed2002172a8
+    - bytes: 60272753
+      name: threads-game-download-r29.json.gz
+      phases:
+        job: 772259841
+      repeat: 29
+      sha256: 3bd72a6f97db6c0c057dcd3f056bdff5ffc57b600fd7d28f0ca65eb99de22bbe
+    - bytes: 66140789
+      name: threads-game-download-r30.json.gz
+      phases:
+        job: 769552721
+      repeat: 30
+      sha256: 2bc4cdcc282c999619552ad809f99854c4a078fd33f40f8ef83c6b732482e5e5
+    keys:
+    - - basename
+      - 0
+      - basename
+      - 0
+    - - bash
+      - 0
+      - bash
+      - 0
+    - - bash
+      - 1
+      - bash
+      - 0
+    - - dirname
+      - 0
+      - dirname
+      - 0
+    - - steamcmd
+      - 0
+      - CAppInfoCacheRe
+      - 0
+    - - steamcmd
+      - 0
+      - CContentUpdateC
+      - 0
+    - - steamcmd
+      - 0
+      - CContentUpdateC
+      - 1
+    - - steamcmd
+      - 0
+      - CFileWriterThre
+      - 0
+    - - steamcmd
+      - 0
+      - CFileWriterThre
+      - 1
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 0
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 1
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 2
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 3
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 4
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 5
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 6
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 7
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 8
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 9
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 10
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 11
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 12
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 13
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 14
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 15
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 16
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 17
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 18
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 19
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 20
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 21
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 22
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 23
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 24
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 25
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 26
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 27
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 28
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 29
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 30
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 31
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 32
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 33
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 34
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 35
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 36
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 37
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 38
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 39
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 40
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 41
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 42
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 43
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 44
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 45
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 46
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 47
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 48
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 49
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 50
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 51
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 52
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 53
+    - - steamcmd
+      - 0
+      - CGenericAsyncFi
+      - 54
+    - - steamcmd
+      - 0
+      - CHTTPCacheFileT
+      - 0
+    - - steamcmd
+      - 0
+      - CHTTPCacheIniti
+      - 0
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 0
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 1
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 2
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 3
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 4
+    - - steamcmd
+      - 0
+      - CHTTPClientThre
+      - 5
+    - - steamcmd
+      - 0
+      - CJobMgr::m_Work
+      - 0
+    - - steamcmd
+      - 0
+      - CJobMgr::m_Work
+      - 1
+    - - steamcmd
+      - 0
+      - CNet Encrypt:0
+      - 0
+    - - steamcmd
+      - 0
+      - CNet Encrypt:0
+      - 1
+    - - steamcmd
+      - 0
+      - COfflineMessage
+      - 0
+    - - steamcmd
+      - 0
+      - COfflineMessage
+      - 1
+    - - steamcmd
+      - 0
+      - IOCP Thread
+      - 0
+    - - steamcmd
+      - 0
+      - IOCP Thread 0
+      - 0
+    - - steamcmd
+      - 0
+      - IPC:CSteamEngin
+      - 0
+    - - steamcmd
+      - 0
+      - IPC:CSteamEngin
+      - 1
+    - - steamcmd
+      - 0
+      - MachineIDInfoTh
+      - 0
+    - - steamcmd
+      - 0
+      - SteamEngineWatc
+      - 0
+    - - steamcmd
+      - 0
+      - ThreadedValidat
+      - 0
+    - - steamcmd
+      - 0
+      - ThreadedValidat
+      - 1
+    - - steamcmd
+      - 0
+      - ThreadedValidat
+      - 2
+    - - steamcmd
+      - 0
+      - steamcmd
+      - 0
+    - - steamcmd
+      - 0
+      - steamcmd
+      - 1
+    - - steamcmd
+      - 0
+      - steamcmd
+      - 2
+    - - uname
+      - 0
+      - uname
+      - 0
+    - - uname
+      - 1
+      - uname
+      - 0
+    release: threads-game-download-2026-12-02
+    repo: logis11/LLM_driven_shceduling
+    source: meas-ci:background:2026-09-19
   image-editor:
     assets:
     - bytes: 135477

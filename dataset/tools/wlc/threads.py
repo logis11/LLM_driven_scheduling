@@ -529,11 +529,16 @@ def unroll_batch(timeline, task, iid, params, wakes, asset_name=None):
     """A replayed batch job (D29–D31): one seed-drawn repeat of the job, from its start, whole or cut at its bound
     (D30, D33). Each thread with a run in it is a task, named by its comm, carrying its process, arriving with the
     job. A run woken by another thread of the job on an edge waits on `event:<self>@<waker>`, the waker's run making
-    the `WAKE` at its recorded offset; every other run sleeps its recorded block first (decision 9). Each thread exits
+    the `WAKE` at its recorded offset; every other run sleeps its recorded block first (decision 9) — or, where the
+    binding's `blocks` is `recorded-time` (D37), waits until its recorded ready from the job's arrival. Each thread exits
     after its last run (D31). `asset_name`, when given, replaces the seeded draw — the alone-on-the-lane check
     replays a chosen repeat (decision 21). Returns (threads, head id, report, processes) as unroll does."""
     spec = params["threads"]
     entry = spec["entry"]
+    blocks = spec.get("blocks", "recorded-length")
+    if blocks not in ("recorded-length", "recorded-time"):
+        raise ValueError(f"{iid}: the threads binding's blocks is {blocks!r}, not recorded-length or recorded-time")
+    at_time = blocks == "recorded-time"
     holding = [x for x in registry()[entry]["assets"] if "job" in x.get("phases", {})]
     if not holding:
         raise ValueError(f"{iid}: no {entry} stream holds a job")
@@ -566,6 +571,8 @@ def unroll_batch(timeline, task, iid, params, wakes, asset_name=None):
                 cpu = last_cpu
             if isinstance(frm, int) and (i, j) in received:   # D29: a hand-off from another thread of the job
                 me.program.append({"op": "WAIT", "channel": _channel("event", me.id, ids[frm])})
+            elif (j > 0 or block > 0) and at_time:   # D37: the block ends at its recorded time from the job's arrival
+                me.program.append({"op": "WAIT_UNTIL", "t": task["arrive"] + max(0, int(_ready))})
             elif j > 0 or block > 0:   # decision 9: a block ended from outside the job, its recorded length — 0
                 # where the recorded wake falls before the recorded switch-out, still a block (`sched_waking` can be
                 # stamped while the sleeping CPU has yet to record its switch: docs/references.md, linux-perf-sched)

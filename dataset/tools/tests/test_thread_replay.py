@@ -354,6 +354,22 @@ def test_a_batch_job_hands_off_by_wake_sleeps_its_other_blocks_and_exits(job):
     assert head == "b.t000" and report["job_us"] == report["replayed_us"] == 450 and procs == [{"id": "b:enc#0", "name": "enc"}]
 
 
+def test_a_job_whose_blocks_end_at_their_recorded_time_waits_until_them_from_its_arrival(job):
+    """D37: under `blocks: recorded-time` a block no hand-off ends is a WAIT_UNTIL at the run's recorded ready from
+    the job's arrival; the hand-off stays a WAIT. Any other value is refused."""
+    tl = types.SimpleNamespace(seed=1, duration_us=5000, input=[])
+    task = {"id": "b", "name": "enc", "archetype": "x", "arrive": 1000, "depart": None, "count": 1,
+            "bind": {"total_work": "whole"}}
+    spec = {"entry": "j", "blocks": "recorded-time", "sampling": "per-task", "source": "t"}
+    main, worker = threads.unroll_batch(tl, task, "b", {"threads": spec}, [])[0]
+    assert main.program == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+                            {"op": "RUN", "us": 70}, {"op": "WAIT_UNTIL", "t": 1400}, {"op": "RUN", "us": 100}, {"op": "EXIT"}]
+    assert worker.program == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
+                              {"op": "WAIT_UNTIL", "t": 1600}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
+    with pytest.raises(ValueError, match="blocks"):
+        threads.unroll_batch(tl, task, "b", {"threads": {**spec, "blocks": "until"}}, [])
+
+
 def test_a_design_bound_cuts_the_job_in_the_record_s_order_and_a_fraction_of_whole_scales_its_own_total(job):
     """D30: a duration cuts the job when that much of its CPU, in the order of first schedule-in, is spent; D33: a
     fraction of `whole` is that share of the repeat's own total."""

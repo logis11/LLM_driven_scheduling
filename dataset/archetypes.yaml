@@ -1822,7 +1822,7 @@ archetypes:
             - SLEEP: steamcmd_block
         - EXIT: {}
     params:                        # D29: the program's runs, pooled over its threads, and the block after each
-      threads: {entry: game-download, sampling: per-task, source: "meas-ci:background:2026-09-19"}
+      threads: {entry: game-download, blocks: recorded-time, sampling: per-task, source: "meas-ci:background:2026-09-19"}   # 13.3 D37
       steamcmd_run:
         {dist: quantiles, p: [6, 6, 6, 12, 23, 29, 39, 59, 424, 4061], min: 0, max: 62812110, means: [5.945, 6, 6, 8.759, 17.403, 26.162, 32.625, 45.724, 142.399, 1191.913, 126337.235], sampling: per-iteration, source: "meas-ci:background:2026-09-19"}
       steamcmd_block:

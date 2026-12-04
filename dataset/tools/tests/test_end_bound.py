@@ -50,6 +50,18 @@ def test_a_replayed_batch_job_is_its_thread_tasks_summed():
     assert (r["a"], r["C"], r["S"], r["others_after"], r["bound"]) == (2000, 4000, 1000, 4000, 11000)
 
 
+def test_a_job_whose_blocks_end_at_their_recorded_time_starts_the_sum_at_the_latest_of_them():
+    # 13.3 D37: the lane idles while the job is alive only before its last WAIT_UNTIL (U, 4.5 ms) or in a SLEEP (none):
+    # U + C 2 ms + S 0 + the editor's 4 ms after the arrival = 10.5 ms; with no WAIT_UNTIL, U is the arrival
+    art = _artifact()
+    art["events"][1] = {"op": "arrive", "id": "g.t000", "t": 2000, "process": "g:steamcmd#0",
+                        "program": [{"op": "RUN", "us": 1000}, {"op": "WAIT_UNTIL", "t": 4500}, {"op": "RUN", "us": 1000},
+                                    {"op": "EXIT"}]}
+    r = end_bound.end_bound(art, "g")
+    assert (r["a"], r["U"], r["C"], r["S"], r["others_after"], r["bound"]) == (2000, 4500, 2000, 0, 4000, 10500)
+    assert end_bound.end_bound(_artifact(), "bulk")["U"] == 2000
+
+
 def test_a_run_a_hand_off_releases_beside_the_job_counts_in_full_from_its_arrival():
     # 13.3: a replayed editor thread's run after a hand-off WAIT has no release time of its own; counted at the job's
     # arrival, all 500 µs of it count against the job

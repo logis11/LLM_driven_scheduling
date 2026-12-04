@@ -169,13 +169,15 @@ def test_the_log_names_the_shape_shown(table, boot):
 
 @needs_build
 def test_c1_compile_opens_with_the_editor_then_the_whole_build():
-    """The rebuilt c1-compile (9.10 D141, 9.6 D19): the editor at 0, then at 2 s `make` with its
-    2,908 object jobs, six members each, folded by name; the terminal snapshot at the file's end
+    """The rebuilt c1-compile (9.10 D141, 9.6 D19): the editor at 0, its 15 processes one entry each (13.3 D9), then at
+    2 s `make` with its 2,908 object jobs, six members each, folded by name; the terminal snapshot at the file's end
     (rule 4) with the editor gone and the finite build still present."""
     doc = json.loads((BUILD / "c1-compile.workload.json").read_text())
     snaps = daemon.snapshots(daemon.projection(doc))
-    assert snaps[0] == {"t_us": 0, "processes": [{"name": "code", "count": 1}], "focus": "code"}
-    members = [{"name": n, "count": 2908} for n in ("as", "cc1")] + [{"name": "code", "count": 1}] + \
+    editor = sum(1 for p in doc["processes"] if p["name"] == "code")
+    assert editor == 15
+    assert snaps[0] == {"t_us": 0, "processes": [{"name": "code", "count": editor}], "focus": "code"}
+    members = [{"name": n, "count": 2908} for n in ("as", "cc1")] + [{"name": "code", "count": editor}] + \
               [{"name": n, "count": 2908} for n in ("fixdep", "gcc")] + [{"name": "make", "count": 1}] + \
               [{"name": n, "count": 2908} for n in ("rm", "sh")]
     assert snaps[1] == {"t_us": 2000000, "processes": members, "focus": "code"}  # the editor keeps the focus (9.17)

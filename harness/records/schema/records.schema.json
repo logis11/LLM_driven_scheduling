@@ -105,7 +105,7 @@
    ]
   },
   "channel": {
-   "description": "On a ready_wait row with cause wake: the kind of the channel the completed WAIT named, its name before the colon (input, timer, event, chain, job, children); added 2026-09-26, from 9.5 D74. On an app_latency row: the wake's channel kind, timer or event (2026-10-31)",
+   "description": "On a ready_wait row with cause wake: the kind of the channel the completed WAIT named, its name before the colon (input, timer, event, chain, job, children); added 2026-09-26, from 9.5 D74. On an app_latency row: the wake's channel kind, timer or event (2026-10-31), or app on a replayed application's (docs/harness/metrics.md §6.13; 13.3 D17, 2026-11-30)",
    "type": "string",
    "pattern": "^[^:]+$"
   },
@@ -242,7 +242,8 @@
       "channel": {
        "enum": [
         "timer",
-        "event"
+        "event",
+        "app"
        ]
       }
      }

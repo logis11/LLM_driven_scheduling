@@ -56,7 +56,9 @@ def test_keyed_isolation_unrelated_task(fixture_path, library, tmp_path):
 
 
 def test_one_entry_diff(fixture_path, library, tmp_path):
-    """C2 discipline: a one-field edit changes exactly that task's event."""
+    """C2 discipline: a one-field edit changes exactly that task's event — for a replayed job (the fixture's
+    `kdenlive_render` export, 13.3 D29–D31) its thread tasks, the name on those that carry the recorded process's own
+    comm, and its process's name (`dataset/tools/wlc/compiler.py`, `_thread_tasks`)."""
     base_path = fixture_path("fx-mixed.timeline.yaml")
     base, _ = compile_fixture(base_path, library, "single")
 
@@ -69,13 +71,18 @@ def test_one_entry_diff(fixture_path, library, tmp_path):
 
     base_arrivals, variant_arrivals = arrivals_by_id(base), arrivals_by_id(variant)
     assert set(base_arrivals) == set(variant_arrivals)
+    job = lambda task_id: task_id == "transcode" or task_id.startswith("transcode.")
     for task_id in base_arrivals:
-        if task_id == "transcode":
-            assert variant_arrivals[task_id]["name"] == "HandBrakeCLI"
-            trimmed = {**variant_arrivals[task_id], "name": "ffmpeg"}
-            assert trimmed == base_arrivals[task_id]
+        if job(task_id):
+            was = base_arrivals[task_id]["name"]
+            assert variant_arrivals[task_id]["name"] == ("HandBrakeCLI" if was == "ffmpeg" else was)
+            assert {**variant_arrivals[task_id], "name": was} == base_arrivals[task_id]
         else:
             assert variant_arrivals[task_id] == base_arrivals[task_id]
+    assert any(job(t) and a["name"] == "HandBrakeCLI" for t, a in variant_arrivals.items())
+    named = lambda c: [{**q, "name": None} if q["id"].startswith("transcode:") else q for q in c.get("processes") or []]
+    assert named(variant) == named(base)
+    assert {q["name"] for q in variant["processes"] if q["id"].startswith("transcode:")} >= {"HandBrakeCLI"}
     assert wakes(variant) == wakes(base)
     assert variant["ground_truth"] == base["ground_truth"]
 

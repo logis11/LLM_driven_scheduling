@@ -189,8 +189,8 @@ files:
 
   # ---- C2 — intent pairs. Latency and frame terms over the second segment,
   # 60 s to the file's end — each window is that ground-truth segment, which the
-  # lint checks (9.14 decision 5); the files end where 9.10 bound their jobs:
-  # 99.435 s (P1), 86.385 s (P2), 326 s (P3). Batch terms unwindowed (the batch
+  # lint checks (9.14 decision 5); the files end where 9.10 bound their jobs,
+  # P3's where 13.3 D34 does: 99.435 s (P1), 86.385 s (P2), 791 s (P3). Batch terms unwindowed (the batch
   # task arrives at 60 s); P1's and P2's batch tasks do not finish inside the file
   # and score progress; P3's two jobs, the render and the backup, finish under
   # every row and score their turnaround (9.14 decision 6; 9.16 D4).
@@ -223,7 +223,7 @@ files:
     # Kdenlive's measured export, 16.5 s of CPU in a 266 s segment, finishes under every row, so its
     # delivered CPU cannot move; its turnaround can (9.14 decision 6), at the render mode's weight.
     terms:
-      - {entity: editor, metric: app_latency, window: {start_us: 60000000, end_us: 326000000}, aggregate: p99, direction: lower, weight: 1.0}
+      - {entity: editor, metric: app_latency, window: {start_us: 60000000, end_us: 791000000}, aggregate: p99, direction: lower, weight: 1.0}
       - {entity: bulk, metric: turnaround, aggregate: turnaround, direction: lower, weight: 0.5}
   c2-p3b:
     # the idle-class backup gets the editor's idle lane only, about 166 s of it against its 165.7 s of
@@ -231,7 +231,7 @@ files:
     # conformance item (e), the strict idle class): turnaround by the header's rule, as c1-backup's
     # (9.16 D4), expected "no headroom" (the header)
     terms:
-      - {entity: editor, metric: app_latency, window: {start_us: 60000000, end_us: 326000000}, aggregate: p99, direction: lower, weight: 1.0}
+      - {entity: editor, metric: app_latency, window: {start_us: 60000000, end_us: 791000000}, aggregate: p99, direction: lower, weight: 1.0}
       - {entity: bulk, metric: turnaround, aggregate: turnaround, direction: lower, weight: 0.25}
 
   # ---- C3 — transition arcs. Per-task terms; focus and task lifetimes window them.

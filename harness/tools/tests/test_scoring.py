@@ -18,7 +18,7 @@ RECIPES = REPO / "dataset" / "timelines" / "coreset"
 
 C2_WINDOWS = {"c2-p1a": (60000000, 99435000), "c2-p1b": (60000000, 99435000),
               "c2-p2a": (60000000, 86385000), "c2-p2a-idle": (60000000, 86385000), "c2-p2b": (60000000, 86385000),
-              "c2-p3a": (60000000, 326000000), "c2-p3b": (60000000, 326000000)}   # each file's second segment (9.14 decision 5)
+              "c2-p3a": (60000000, 791000000), "c2-p3b": (60000000, 791000000)}   # each file's second segment (9.14 decision 5; P3's 13.3 D34)
 
 
 @pytest.fixture(scope="module")

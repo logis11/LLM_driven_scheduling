@@ -76,13 +76,13 @@ def test_every_core_file_with_a_job_has_its_length_rule():
 
 def test_relength_moves_the_end_the_departs_the_margins_and_the_operations_fraction():
     doc = yaml.safe_load((CORESET / "c1-transcode.timeline.yaml").read_text())
-    new = ts.relength(doc, 4_762_000_000, 4_727_000_000)
+    new = ts.relength(doc, 4_836_000_000, 4_727_000_000)   # c1-transcode's end (13.3 D34)
     assert new["segments"][0]["to"] == "4727s" and new["tasks"][0]["depart"] == "4727s"
     assert new["tasks"][1]["arrive"] == "2s" and "depart" not in new["tasks"][1]
     assert new["input"] == [{"from": "2s", "to": "4725s", "task": "video-editor"}]
     assert new["focus"] == [{"from": "0s", "to": "4727s", "task": "video-editor"}]
     assert new["operations"][0]["at"] == "2363.5s"                       # the window's middle, (2 + 4725) / 2
-    assert ts.relength(doc, 4_762_000_000, 4_762_000_000) == doc
+    assert ts.relength(doc, 4_836_000_000, 4_836_000_000) == doc
     mail = yaml.safe_load((CORESET / "c1-mail.timeline.yaml").read_text())
     assert ts.relength(mail, 60_000_000, 26_385_000)["operations"][0]["at"] == "17.189821s"   # c7-mail's 38/56
     with pytest.raises(ts.TuningSetError):

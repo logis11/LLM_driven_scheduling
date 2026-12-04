@@ -95,7 +95,8 @@ def test_p1_pair_differs_in_segment_one_only(coreset):
 def test_idle_download_variant_differs_in_the_class_alone(coreset):
     """9.11 D21 (9.13 spec decision 4): `c2-p2a-idle` is `c2-p2a` with the download bound to `game-download-idle` —
     the same tables under the declared class `idle` — so the two compiled files differ in that task's class and
-    nowhere else: every other event, the download's program, the wakes and the ground truth byte-identical."""
+    nowhere else: the download's thread tasks (13.3 D32) and its processes `idle` where the base's are `normal`, every
+    other event, the download's programs, the wakes and the ground truth byte-identical."""
     base, _ = coreset["c2-p2a"]
     variant, _ = coreset["c2-p2a-idle"]
     assert variant["ground_truth"] == base["ground_truth"]
@@ -103,10 +104,15 @@ def test_idle_download_variant_differs_in_the_class_alone(coreset):
     assert set(b) == set(v) and "download" in b
     for task_id, event in b.items():
         if task_id == "download":
-            assert (event["declared_class"], v[task_id]["declared_class"]) == ("normal", "idle")
-            assert {**v[task_id], "declared_class": "normal"} == event
+            bt, vt = event["threads"], v[task_id]["threads"]
+            assert {e["declared_class"] for e in bt} == {"normal"} and {e["declared_class"] for e in vt} == {"idle"}
+            assert [{**e, "declared_class": "normal"} for e in vt] == bt
+            assert {k: x for k, x in v[task_id].items() if k != "threads"} == {k: x for k, x in event.items() if k != "threads"}
         else:
             assert v[task_id] == event
+    unclassed = lambda c: [{k: x for k, x in p.items() if not (k == "declared_class" and p["id"].startswith("download:"))}
+                           for p in c.get("processes") or []]
+    assert unclassed(variant) == unclassed(base)
     wakes = lambda c: [e for e in c["events"] if e["op"] == "wake"]
     assert wakes(variant) == wakes(base)
 
@@ -292,8 +298,8 @@ def test_c7_ml_train_is_its_bases_first_c_seconds(coreset):
     assert gt["attributes"].get("initiated") == "scheduled" and gt["attributes"].get("pre_committed_miss") is True
 
 
-TRANSCODE_C_US = 2_970_871_000   # 9.10 D97: the encode's CPU total, meas-ci:background:2026-10-03b, total_work as compiled
-TRANSCODE_BASE_US = 4_762_000_000   # c1-transcode: the smallest whole second by which the encode ends under every policy
+TRANSCODE_C_US = 3_023_757_000   # 13.3 D34: the encode's drawn repeat's CPU total under the file's seed, meas-ci:background:2026-10-03b
+TRANSCODE_BASE_US = 4_836_000_000   # c1-transcode: the smallest whole second by which the encode ends under every policy (13.3 D34)
 
 
 def test_c7_transcode_is_its_bases_first_c_seconds(coreset):
@@ -315,7 +321,7 @@ def test_c7_transcode_is_its_bases_first_c_seconds(coreset):
     assert gt["attributes"].get("initiated") == "scheduled" and gt["attributes"].get("pre_committed_miss") is True
 
 
-RENDER_C_US = 16_545_000   # 9.10 D105: the export's measured CPU total, meas-ci:background:2026-10-03c
+RENDER_C_US = 16_341_000   # 13.3 D34: the export's drawn repeat's CPU total under the file's seed, meas-ci:background:2026-10-03c
 
 
 def test_c7_render_is_its_bases_first_c_seconds(coreset):
@@ -337,7 +343,7 @@ def test_c7_render_is_its_bases_first_c_seconds(coreset):
     assert gt["attributes"].get("initiated") == "scheduled" and gt["attributes"].get("pre_committed_miss") is True
 
 
-BACKUP_C_US = 165_668_000   # 9.10 D119: the scheduled incremental's measured CPU total, meas-ci:background:2026-10-04
+BACKUP_C_US = 166_896_000   # 13.3 D34: the scheduled incremental's drawn repeat's CPU total under the file's seed, meas-ci:background:2026-10-04
 
 
 def test_c7_backup_is_its_bases_first_c_seconds(coreset):
@@ -352,7 +358,7 @@ def test_c7_backup_is_its_bases_first_c_seconds(coreset):
     assert (v["editor"]["name"], v["editor"]["t"], v["editor"]["depart"]) == (b["editor"]["name"], b["editor"]["t"], BACKUP_C_US)
     assert (b["bulk"]["name"], b["bulk"]["t"]) == ("deja-dup", 2_000_000)
     assert (v["bulk"]["name"], v["bulk"]["t"]) == ("deja-dup", 0)
-    assert b["editor"]["depart"] == base["ground_truth"][0]["t_end"] == 277_000_000
+    assert b["editor"]["depart"] == base["ground_truth"][0]["t_end"] == 746_000_000   # 13.3 D34
     assert ground_truth(variant) == [("backup", False)]
     gt = variant["ground_truth"][0]
     assert (gt["t_start"], gt["t_end"]) == (0, BACKUP_C_US)
@@ -360,17 +366,17 @@ def test_c7_backup_is_its_bases_first_c_seconds(coreset):
 
 
 def test_p3_pair_segment_one_holds_the_backup_in_both_files(coreset):
-    """Pair P3's segment 1 runs 60–326 s in both files, which keep one length and differ only in segment 1's job — the
-    export in c2-p3a, the scheduled incremental shown as `deja-dup` in c2-p3b. The length is 9.10 D123's, set on a
-    shared lane; under the idle class (9.13) the backup does not end inside it and is scored by progress (9.14)."""
+    """Pair P3's segment 1 runs 60–791 s in both files, which keep one length and differ only in segment 1's job — the
+    export in c2-p3a, the scheduled incremental shown as `deja-dup` in c2-p3b. The length is 13.3 D34's, the backup's
+    end by 9.10 D78's arithmetic over its thread tasks in c2-p3b."""
     base, _ = coreset["c2-p3a"]
     variant, _ = coreset["c2-p3b"]
     spans = lambda c: [(g["t_start"], g["t_end"]) for g in c["ground_truth"]]
-    assert spans(base) == spans(variant) == [(0, 60_000_000), (60_000_000, 326_000_000)]
+    assert spans(base) == spans(variant) == [(0, 60_000_000), (60_000_000, 791_000_000)]
     b, v = events_by_id(base), events_by_id(variant)
     assert (b["bulk"]["name"], b["bulk"]["t"]) == ("kdenlive_render", 60_000_000)
     assert (v["bulk"]["name"], v["bulk"]["t"]) == ("deja-dup", 60_000_000)
-    assert b["editor"]["depart"] == v["editor"]["depart"] == 326_000_000
+    assert b["editor"]["depart"] == v["editor"]["depart"] == 791_000_000
 
 
 def test_c7_same_name_counterparts_flip_the_label_only(coreset):

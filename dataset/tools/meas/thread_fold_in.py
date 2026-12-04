@@ -442,7 +442,92 @@ def _cache(job):
     return D
 
 
+def _pair_counts(got):
+    """Pass 1's counts of one repeat, phase by phase."""
+    return [pairs.counts(ph, got["tkey"]) for ph in got["phases"].values()]
+
+
+def _kind_views(i, got):
+    """What D12's kind check reads of one repeat's phases: the processes and each thread's process."""
+    return [(i, name, {"procs": ph["procs"], "threads": {t: {"pid": th["pid"]} for t, th in ph["threads"].items()}})
+            for name, ph in got["phases"].items()]
+
+
+def _kind_reads(lands, work):
+    for i, _rep, _run, D, src in lands:
+        yield from _kind_views(i, read_landing(D, src, work))
+
+
+def _keystroke_paths(got, src, edges):
+    """Pass 2's served paths of one repeat, or None where it has no keystroke stream."""
+    ci = chain_inputs(got, src)
+    if ci is None:
+        return None
+    sends, deliver, serve = ci
+    ch = keystroke_chains(got["phases"]["driven"], [s for _, s in sends], edges, got["tkey"], deliver, serve)
+    return served_paths(ch, got["tkey"])
+
+
+def _event_paths(got, src, edges):
+    """Pass 2b's served event paths of one repeat, phase by phase."""
+    ci = chain_inputs(got, src)
+    return [served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], src)), got["tkey"])
+            for name, ph in got["phases"].items() if not (name == "driven" and ci is not None)]
+
+
+def _stream(root, entry, D, src, work, i, rep, run, n_lands, edges, path, event_path):
+    """Pass 3 for one repeat: (its file's bytes, its report, its thread keys). The read is let go before the file is
+    encoded."""
+    got = read_landing(D, src, work)
+    tkey, prank = got["tkey"], got["prank"]
+    phases, rrep = {}, {"run_id": run, "threads": {}, "odd": {}, "quiet_wait_ms": {}}
+    ci = chain_inputs(got, src)
+    for name, ph in got["phases"].items():
+        chains = sends = None
+        if name == "driven" and ci is not None:
+            sends, deliver, serve = ci
+            chains = keystroke_chains(ph, [s for _, s in sends], edges, tkey, deliver, serve, path=path)
+            for c in chains:
+                c["deliver"] = deliver
+            rrep["deliver"] = list(tkey[deliver])
+            rrep["chains"] = dict(collections.Counter(c["how"] for c in chains))
+            rrep["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
+                tuple(c.get("placed", ())) for c in chains if c["how"] == "placed").items()}
+        events = None if chains is not None else event_chains(ph, edges, tkey, serve_of(ph, tkey, src), event_path)
+        if events is not None:
+            rrep.setdefault("events", {})[name] = dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))
+        doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events,
+                        src.get("cycle") if name == "play" else None, batch=bool(src.get("batch")))
+        if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
+            t0 = ph["t0"] * 1e6
+            doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)
+                          if o.get("rc") == 0 and o.get("done_us") and t0 <= o["trigger_us"]]
+            rrep["ops"] = len(doc["ops"])
+        phases[name] = doc
+        rrep["threads"][name] = len(doc["threads"])
+        rrep["odd"][name] = ph["odd"]
+        rrep.setdefault("unlisted", {})[name] = sorted(set(unlisted(ph).values()))   # D11
+        w = quiet_waits([tuple(b) for b in doc["busy"]], i)
+        rrep["quiet_wait_ms"][name] = {"p50": pct(w, .5) / 1e3, "p99": pct(w, .99) / 1e3, "max": w[-1] / 1e3} if w else None
+    got = ph = ci = chains = events = None   # the read let go before the file is encoded
+    assets = src["assets"][src["release"]] if isinstance(src["assets"], dict) else src["assets"]
+    doc = {
+        "entry": entry, "source": src["source"], "release": src["release"], "assets": assets,
+        "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run, "repeat": i,
+        "read_from_s": {k: v for k, v in src["phases"].items() if k in phases},
+        "edges": {"rule": {"bin_us": pairs.BIN_US, "ratio": pairs.RATIO, "alpha": pairs.ALPHA},
+                  "repeats": n_lands},
+        "path": [list(k) for k in path] if path else None, "phases": phases,
+        **({"event_path": [list(k) for k in event_path]} if event_path else {})}
+    if rep != i:   # a pool of several sources: the landing's own repeat number beside the file's
+        doc["source_repeat"] = rep
+    keys = [tuple(t["key"]) for p in phases.values() for t in p["threads"]]
+    return encode(doc), rrep, keys
+
+
 def build(root, entry, work, jobs=1):
+    """Each pass reads one repeat at a time inside a function of its own, the read let go when it returns, so no two
+    reads are held at once."""
     spec = ENTRIES[entry]
     lands = landings(root, spec)
     if jobs > 1 and work:   # the landings read into the cache in parallel; the passes below read the cache
@@ -453,9 +538,7 @@ def build(root, entry, work, jobs=1):
     # pass 1: the pair counts, pooled over every repeat and phase (D5, D6)
     obs, exp = collections.Counter(), collections.Counter()
     for i, rep, run, D, src in lands:
-        got = read_landing(D, src, work)
-        for ph in got["phases"].values():
-            o, e = pairs.counts(ph, got["tkey"])
+        for o, e in _pair_counts(read_landing(D, src, work)):
             obs.update(o)
             exp.update(e)
         print(f"  r{i:02d} read", file=sys.stderr, flush=True)
@@ -466,32 +549,23 @@ def build(root, entry, work, jobs=1):
         verdicts[pair] = {"observed": n, "expected": round(lam, 3), "ratio": round(n / lam, 3) if lam else None,
                           "p": p, "edge": n > pairs.RATIO * lam and p < pairs.ALPHA}
     edges = {k for k, v in verdicts.items() if v["edge"]}
-    bad = kind_check((i, name, ph) for i, rep, run, D, src in lands   # one repeat's read held at a time
-                     for name, ph in read_landing(D, src, work)["phases"].items())
+    bad = kind_check(_kind_reads(lands, work))
     if bad:   # D12: a tree where the declared rule does not give one kind per role comes back to 인지오
         raise SystemExit(f"{entry}: the {spec['kind']} kind rule does not hold: " + "; ".join(
             f"{name} phase, repeats {reps}: {kinds} not in every one" for name, reps, kinds in bad))
     # pass 2: the keystroke path, over every repeat's served chains (D4)
     paths = collections.Counter()
     for i, rep, run, D, src in lands:
-        got = read_landing(D, src, work)
-        ci = chain_inputs(got, src)
-        if ci is None:
-            continue
-        sends, deliver, serve = ci
-        ch = keystroke_chains(got["phases"]["driven"], [s for _, s in sends], edges, got["tkey"], deliver, serve)
-        paths.update(served_paths(ch, got["tkey"]))
+        served = _keystroke_paths(read_landing(D, src, work), src, edges)
+        if served is not None:
+            paths.update(served)
     path, share = common_path(paths)
     # pass 2b (D18): the event path, over every repeat's served event chains in the phases with no keystroke stream,
     # the launches' among them
     epaths = collections.Counter()
     for i, rep, run, D, src in lands:
-        got = read_landing(D, src, work)
-        ci = chain_inputs(got, src)
-        for name, ph in got["phases"].items():
-            if not (name == "driven" and ci is not None):
-                epaths.update(served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], src)),
-                                           got["tkey"]))
+        for served in _event_paths(read_landing(D, src, work), src, edges):
+            epaths.update(served)
     for _i, got in launch_reads(root, spec, work):
         ph = got["phases"]["launch"]
         epaths.update(served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], spec)), got["tkey"]))
@@ -501,50 +575,9 @@ def build(root, entry, work, jobs=1):
                         "event_path_share": round(eshare, 4), "repeats": {}}
     keysets = collections.Counter()
     for i, rep, run, D, src in lands:
-        got = read_landing(D, src, work)
-        tkey, prank = got["tkey"], got["prank"]
-        phases, rrep = {}, {"run_id": run, "threads": {}, "odd": {}, "quiet_wait_ms": {}}
-        ci = chain_inputs(got, src)
-        for name, ph in got["phases"].items():
-            chains = sends = None
-            if name == "driven" and ci is not None:
-                sends, deliver, serve = ci
-                chains = keystroke_chains(ph, [s for _, s in sends], edges, tkey, deliver, serve, path=path)
-                for c in chains:
-                    c["deliver"] = deliver
-                rrep["deliver"] = list(tkey[deliver])
-                rrep["chains"] = dict(collections.Counter(c["how"] for c in chains))
-                rrep["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
-                    tuple(c.get("placed", ())) for c in chains if c["how"] == "placed").items()}
-            events = None if chains is not None else event_chains(ph, edges, tkey, serve_of(ph, tkey, src), event_path)
-            if events is not None:
-                rrep.setdefault("events", {})[name] = dict(collections.Counter(f"{c['kind']} {c['how']}" for c in events))
-            doc = phase_doc(ph, tkey, prank, edges, chains, sends[:-1] if sends else None, events,
-                            src.get("cycle") if name == "play" else None, batch=bool(src.get("batch")))
-            if name == "op":   # each operation the driver completed: [trigger, done] µs from the read's start, its name
-                t0 = ph["t0"] * 1e6
-                doc["ops"] = [[round(o["trigger_us"] - t0), round(o["done_us"] - t0), o["op"]] for o in operations(D)
-                              if o.get("rc") == 0 and o.get("done_us") and t0 <= o["trigger_us"]]
-                rrep["ops"] = len(doc["ops"])
-            phases[name] = doc
-            rrep["threads"][name] = len(doc["threads"])
-            rrep["odd"][name] = ph["odd"]
-            rrep.setdefault("unlisted", {})[name] = sorted(set(unlisted(ph).values()))   # D11
-            w = quiet_waits([tuple(b) for b in doc["busy"]], i)
-            rrep["quiet_wait_ms"][name] = {"p50": pct(w, .5) / 1e3, "p99": pct(w, .99) / 1e3, "max": w[-1] / 1e3} if w else None
-        assets = src["assets"][src["release"]] if isinstance(src["assets"], dict) else src["assets"]
-        doc = {
-            "entry": entry, "source": src["source"], "release": src["release"], "assets": assets,
-            "landing": os.path.relpath(D, os.path.join(root, src["release"])), "run_id": run, "repeat": i,
-            "read_from_s": {k: v for k, v in src["phases"].items() if k in phases},
-            "edges": {"rule": {"bin_us": pairs.BIN_US, "ratio": pairs.RATIO, "alpha": pairs.ALPHA},
-                      "repeats": len(lands)},
-            "path": [list(k) for k in path] if path else None, "phases": phases,
-            **({"event_path": [list(k) for k in event_path]} if event_path else {})}
-        if rep != i:   # a pool of several sources: the landing's own repeat number beside the file's
-            doc["source_repeat"] = rep
-        keysets.update(tuple(t["key"]) for p in phases.values() for t in p["threads"])
-        docs[f"threads-{entry}-r{i:02d}"] = encode(doc)   # the file's bytes: one repeat's stream held at a time
+        data, rrep, keys = _stream(root, entry, D, src, work, i, rep, run, len(lands), edges, path, event_path)
+        keysets.update(keys)
+        docs[f"threads-{entry}-r{i:02d}"] = data   # the file's bytes: one repeat's stream held at a time
         report["repeats"][f"r{i:02d}"] = rrep
     report["keys"] = {"distinct": len(keysets), "in_every_repeat": sum(1 for n in keysets.values() if n >= len(lands))}
     report["pairs"] = {"total": len(verdicts), "edges": len(edges),

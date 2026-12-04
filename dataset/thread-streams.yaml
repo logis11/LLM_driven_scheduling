@@ -1861,186 +1861,186 @@ entries:
     source: meas-ci:session:2026-09-24
   cpu-batch-kdenlive_render:
     assets:
-    - bytes: 138995
+    - bytes: 139007
       name: threads-cpu-batch-kdenlive_render-r01.json.gz
       phases:
         job: 16468925
       repeat: 1
-      sha256: cef00f229f6079afb4eb4f8d14d55d697ba531b77654f1a8c0f9baf6b47b8609
-    - bytes: 139125
+      sha256: e05fad7d11108e46cf4718357c95ef73492083190637d8579193b72495e2acf3
+    - bytes: 139137
       name: threads-cpu-batch-kdenlive_render-r02.json.gz
       phases:
         job: 16772593
       repeat: 2
-      sha256: 0847ea1fc9006e761833887a57f9bee5ab3670da584ddb45bd7d067d86f78a3e
-    - bytes: 139096
+      sha256: 5e0c1e6ec8642c91b295d185c415735422c0c911d4c7ad643bf2ce688e527c5c
+    - bytes: 139103
       name: threads-cpu-batch-kdenlive_render-r03.json.gz
       phases:
         job: 16462101
       repeat: 3
-      sha256: 5826c9a6acf72819d4a3ee51defbace42c8a4b685205952e8e764cf7c44c9dbd
-    - bytes: 139337
+      sha256: 478b22a952050948c2d2a5016104f2d96b628706fbbf4f67ec4e1af1a469b32b
+    - bytes: 139346
       name: threads-cpu-batch-kdenlive_render-r04.json.gz
       phases:
         job: 16463257
       repeat: 4
-      sha256: 5335b6646b2f1575b0c8fd533a58fface5cdc88c0950320ce66ae5e74d78d90a
-    - bytes: 140630
+      sha256: 33401bee07e05651848a129da4ab77ae212d67c6257537914290f2861efc98d2
+    - bytes: 140638
       name: threads-cpu-batch-kdenlive_render-r05.json.gz
       phases:
         job: 16909692
       repeat: 5
-      sha256: edb6eaa8c79e0ad2b357397a662bc5f93ed787f1dfb48a877bc5034bf8580542
-    - bytes: 139436
+      sha256: f1cb5ed2ef5d3ad407a7c11616610383bfc92235398eeed1737812b59e9b23c3
+    - bytes: 139446
       name: threads-cpu-batch-kdenlive_render-r06.json.gz
       phases:
         job: 16749624
       repeat: 6
-      sha256: e9df3c9e85fd68fa2ce69c8c8a0ddb88e924e5777d853208cb690fb645bcd60f
-    - bytes: 139246
+      sha256: 745315476825fa2bea1f60ddc7015c326353aaf31bcebabe7ff8a7b74041262c
+    - bytes: 139254
       name: threads-cpu-batch-kdenlive_render-r07.json.gz
       phases:
         job: 16541355
       repeat: 7
-      sha256: ff142abf31d58c9d4b8a8d5500dec91504e92f48cf3e28e092e40a8aec0db91e
-    - bytes: 140264
+      sha256: ec0518dada43acd696ff0c859c089d351b5256276b3d72ba6bd853559b65ea22
+    - bytes: 140274
       name: threads-cpu-batch-kdenlive_render-r08.json.gz
       phases:
         job: 16882750
       repeat: 8
-      sha256: 3270588744b3a1abb39629c65abb9363f75ed7fbc20f1c9f061b10460df09088
-    - bytes: 139033
+      sha256: 27d4e38b182b4cb898d5f00b8e5667a9431af24d3ed5c7caf8b0303a7fc4e905
+    - bytes: 139042
       name: threads-cpu-batch-kdenlive_render-r09.json.gz
       phases:
         job: 16633558
       repeat: 9
-      sha256: fbc3748bd7714909f97852b13961169e06a1a6ce19ea8dad7fdf6f9f9c564908
-    - bytes: 139991
+      sha256: 5bde3e90cf2129b0158041a2d7ba817e8c2cb13439b47182c22ae7883d23d633
+    - bytes: 140001
       name: threads-cpu-batch-kdenlive_render-r10.json.gz
       phases:
         job: 16180936
       repeat: 10
-      sha256: 75f19470f8bbc6af6bdadb8e39e7a28c8e28f9b8c7a66c26f79cfe465a8bbfdd
-    - bytes: 140259
+      sha256: 5dc0b3fa7ac8d6d1c685faab9be83f1561c9105f168aa8ce992010e143b828b9
+    - bytes: 140268
       name: threads-cpu-batch-kdenlive_render-r11.json.gz
       phases:
         job: 16593681
       repeat: 11
-      sha256: f49badde18b14bae0e446765ad0c97e785ba2954d4d6f98218700c4afc1f0f21
-    - bytes: 140420
+      sha256: f402d133545f4f8f6bfcec7dd1a3c979532a48c010c79cb0d353634915670ed1
+    - bytes: 140432
       name: threads-cpu-batch-kdenlive_render-r12.json.gz
       phases:
         job: 17184517
       repeat: 12
-      sha256: 401775a50dc81298058bdaeadcedbb6117ed24efb472dc902d7dc8646eaf0e39
-    - bytes: 138847
+      sha256: 58ecbbdbfd3ac4f91a5b9fdd1427bf67f6cd5c9fe9de8eb386ee0fcc6dfd7cb9
+    - bytes: 138856
       name: threads-cpu-batch-kdenlive_render-r13.json.gz
       phases:
         job: 16204148
       repeat: 13
-      sha256: 5f96892c2926c53c75d86cf79ef1afd467e9c61c2eafe9810c99d28ef54fe043
-    - bytes: 140256
+      sha256: 692a2531a29a4b36f9205a8abdc136f5b66636b1db7a4bc2aa03c65c66cd1da0
+    - bytes: 140264
       name: threads-cpu-batch-kdenlive_render-r14.json.gz
       phases:
         job: 17427220
       repeat: 14
-      sha256: 9c16b9afa92e2c01068417c3a7800dbc75340334bf684f02c6a52c3ca264fdf1
-    - bytes: 140207
+      sha256: 5e565a4a5b0cb5c7c3778e41686f30545dba36004c8fba5136391c6644a39de6
+    - bytes: 140217
       name: threads-cpu-batch-kdenlive_render-r15.json.gz
       phases:
         job: 16695044
       repeat: 15
-      sha256: e5bd5b97fcec72c0b82ff00ac0e86eda48e1d7b31de3096d1bfd78e3b29987d5
-    - bytes: 137965
+      sha256: 6da81ea82314f76f987746db425a659ea91b109c1a289d20a3f5e994d03b0208
+    - bytes: 137976
       name: threads-cpu-batch-kdenlive_render-r16.json.gz
       phases:
         job: 16241498
       repeat: 16
-      sha256: 53702d6efe2bf482d0f1e548d93816a0e0d04d4c679e6eaf6ea6b9ffabf93501
-    - bytes: 139417
+      sha256: 8a74bae48120032e3fa9c4a001de731d7b3c5ad26c5045ed7f62fe00dbccb107
+    - bytes: 139426
       name: threads-cpu-batch-kdenlive_render-r17.json.gz
       phases:
         job: 16540560
       repeat: 17
-      sha256: c1160ba2639518e7e20140183158b081f9db3dda244fb7b17b7813f041ff1ae0
-    - bytes: 140312
+      sha256: 9aaaa42ee20ea96d71093f99ea2eed8a83346554c087f2e7337b39240041ccc5
+    - bytes: 140322
       name: threads-cpu-batch-kdenlive_render-r18.json.gz
       phases:
         job: 16371203
       repeat: 18
-      sha256: 1df15fa87677cb649f274b92aab3a12c9a00a4867145b0d606cd9606dec1dc5e
-    - bytes: 139483
+      sha256: bba3d2edd4577e1bd442a6bbc678310b19286b49d7c5dbb41c61adcb27fe728e
+    - bytes: 139493
       name: threads-cpu-batch-kdenlive_render-r19.json.gz
       phases:
         job: 16294574
       repeat: 19
-      sha256: ec8a504f16d59207054e399c6f8d9f290e3e3ad2ba89b8e7128183cd091d6541
-    - bytes: 140410
+      sha256: 6ce7b1fdb3013f2612813620a2d4bfea2936a20b6e21e3d97c5dadfc695c8a51
+    - bytes: 140421
       name: threads-cpu-batch-kdenlive_render-r20.json.gz
       phases:
         job: 16281242
       repeat: 20
-      sha256: 9e95112dfbfdacd23ccfc98191d46ff6b47226ac755a00b40b76bb5730af9ad9
-    - bytes: 140562
+      sha256: 3f56e6f95976e20842facf142fc97918a6d1b8cb367d90d7119b3626fd3f5175
+    - bytes: 140572
       name: threads-cpu-batch-kdenlive_render-r21.json.gz
       phases:
         job: 17363238
       repeat: 21
-      sha256: a3d98d24ad46fe38cd161f92836431a066c8df2b2565774be7e905db7a43b8fa
-    - bytes: 141547
+      sha256: f6c77180c9c629e7304a000f6fdeab772da05e8282ea27fae6254aba809d2769
+    - bytes: 141559
       name: threads-cpu-batch-kdenlive_render-r22.json.gz
       phases:
         job: 17048553
       repeat: 22
-      sha256: 6ab6e6aebf8e93c872bd4011e480c7a5b8934dffea0da638d35c2e6b68e50140
-    - bytes: 140932
+      sha256: b32d17aa349549420e1904d9f6c1801d373de26b8d2b7eecf964c08c9b2c948b
+    - bytes: 140941
       name: threads-cpu-batch-kdenlive_render-r23.json.gz
       phases:
         job: 17162242
       repeat: 23
-      sha256: c7d4c12c00d7a613b3cd2a1616ac475b5f77ffb7f7bc4aa860236e1de126384d
-    - bytes: 139840
+      sha256: 53a6ba5e6301346e036964790ed5843f801359eb7fa550db1e7fe5d0f4be0220
+    - bytes: 139852
       name: threads-cpu-batch-kdenlive_render-r24.json.gz
       phases:
         job: 17220881
       repeat: 24
-      sha256: aee33a8210b4d08644205574ed6648595888e87a498ad5762a94cb21a8454720
-    - bytes: 138426
+      sha256: 999bcf235ed10d452e13e0b1fdd99cec916fc57bc1f6c930b643d92d96cebcfe
+    - bytes: 138435
       name: threads-cpu-batch-kdenlive_render-r25.json.gz
       phases:
         job: 16370240
       repeat: 25
-      sha256: 50cce76fd67c13b0854960347abe17d84c9f24a5c9f200c8860d47e67c2b47c0
-    - bytes: 140191
+      sha256: 604e9cf1a57d9ab2000553cb564b281fd068636f6c1058b4a7c3636330a41c8c
+    - bytes: 140201
       name: threads-cpu-batch-kdenlive_render-r26.json.gz
       phases:
         job: 16772658
       repeat: 26
-      sha256: 6561aaeaad392344e9d6bf23d8568bfeb5974da26cdb02ae3ed489315a65b37f
-    - bytes: 139452
+      sha256: 4f6235856679542dc6d8883ab5f8cb197492d890296c0c005ca9dacf64bd6fcc
+    - bytes: 139461
       name: threads-cpu-batch-kdenlive_render-r27.json.gz
       phases:
         job: 16938994
       repeat: 27
-      sha256: 96af658d14e54b886a97b5e1820d3d52eb7b41087911af3f79b3c6653d180b63
-    - bytes: 138904
+      sha256: 1dea85f4a11a31f1d4ea6f09e5402b447dda1b35bcb6255e92b07db3360c2d52
+    - bytes: 138914
       name: threads-cpu-batch-kdenlive_render-r28.json.gz
       phases:
         job: 16599818
       repeat: 28
-      sha256: a24dca5a74a652cc22b14e6a687bb73971a3d3e01fb5d0566c5b295510e71ea5
-    - bytes: 139772
+      sha256: 277bd11e71865b38d7227373340f405e549d4eab896c48589f97255abe3aae82
+    - bytes: 139784
       name: threads-cpu-batch-kdenlive_render-r29.json.gz
       phases:
         job: 16547360
       repeat: 29
-      sha256: 8ee951c7befb0eceb69498a7a9795adcedecbe4757bd9b6413e2c0bac7867c5b
-    - bytes: 139047
+      sha256: 885e64e966542f5d03032b81acec46ac5cb7d494b0aa5adde298688112370554
+    - bytes: 139055
       name: threads-cpu-batch-kdenlive_render-r30.json.gz
       phases:
         job: 16231192
       repeat: 30
-      sha256: 452a65b1aede20d021c7a9e2a180e8b57262d94b5203eb9ad4cb5a658ca8bada
+      sha256: 5497b182bd7e086fcc5c9835a9c4e3249ef22e52c5fd996c4ce59d79ed72ffb0
     keys:
     - - kdenlive_render
       - 0
@@ -2098,7 +2098,7 @@ entries:
       - 0
       - melt-7
       - 7
-    release: threads-cpu-batch-kdenlive_render-2026-12-02
+    release: threads-cpu-batch-kdenlive_render-2026-12-02b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:background:2026-10-03c
   file-archiver:

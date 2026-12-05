@@ -2176,6 +2176,9 @@ archetypes:
       chain_length:
         {dist: constant, value: 16, sampling: per-instance,
          source: "lavd-ossna24:s12"}
+      fan_width:                   # the members wineserver wakes at once; the one after them joins them
+        {dist: constant, value: 4, sampling: per-instance,
+         source: "lavd-ossna24:s16"}
     lifetime: segment-bound
     binding_params: [lane_share, member_names]   # 9.10 D26: the members' names, after the head and wineserver
     scalable:
@@ -2200,16 +2203,26 @@ archetypes:
       60 Hz; 16667 us is 1/60 s arithmetic) — design, ours.
       The only entry whose topology is a parameter: the compiler's chain
       constructor expands it into chain_length members plus the wineserver
-      member, chain_length + 1 ordinary tasks, with WAIT/WAKE channels wired
-      from the head to the last member, standing in for the
-      source's "from a user input to display update" (s17); no intermediate
-      stage is named by the source. The linearization of the s16-s17
-      waker-waiter graph into one chain, and every field name, are ours:
-      the source's graphs are a fan-in (four task workers -> dxvk-cs), a
-      two-step chain (dxvk-cs -> dxvk-submit), 2-cycles among the audio
-      threads and a hub around wineserver (s11, s16), and s17 says the
-      majority of game tasks are individually periodic, whereas here only
-      the head is timer-driven. per_schedule_run: the anchors are the source's two named
+      member, chain_length + 1 ordinary tasks, wired from the head to the
+      last member, standing in for the source's "from a user input to
+      display update" (s17), which names no intermediate stage. The fan and
+      its join are s16's: four Task worker thr threads each wake dxvk-cs,
+      which wakes dxvk-submit (process 7781: 10,438, 9,404, 10,354 and
+      10,202 wakes from the four workers, 30,970 from dxvk-cs; no edge into
+      the workers is drawn); fan_width is their count. Wineserver wakes the
+      fan_width members after it at once, each of them wakes the member after
+      the fan on that member's event: channel named for it, and that member
+      waits for one wake on each before it runs (the frame's join); the
+      members after it relay one to the next, ending at the last member.
+      Ours: wineserver as the fan's waker, the relay after the join, the
+      join's one wake per worker per frame (s16's ~40,400 wakes into dxvk-cs
+      are not one for each of its 30,970 out), and every field name. Not
+      modelled: the 2-cycles among the audio threads and pipewire-pulse
+      (s16), the hub around wineserver of another process tree's dispatcher
+      threads (s11, process 6340), and s17's statement that the majority of
+      game tasks are individually periodic, whereas here only the head is
+      timer-driven. Neither slide states which threads are runnable together
+      within a frame; the fan's are by the wiring, ours. per_schedule_run: the anchors are the source's two named
       per-schedule runtimes, a coordination task (wineserver, 260 us) and a
       work task (a task worker, 1.65 ms), spanning its stated "a few 100s
       usec on average to a few msec maximum" (s13); the statistic behind the
@@ -2258,10 +2271,9 @@ archetypes:
       gives its edges to and from the game process the largest counts in the
       s16 graph (epoll from wineserver to the game, pipe_read from the game
       to wineserver). Those edges are a request/reply round trip (each Wine
-      call is a request write and a blocking reply read); a linear relay
-      cannot return to a node, so the relay passes the wake on to the next
-      member instead — the same linearization applied to the whole graph,
-      ours. Its RUN scales with the chain in -single mode (design). The
+      call is a request write and a blocking reply read); the constructed
+      members do not return to a node, so wineserver passes the wake on to
+      the fan instead, ours. Its RUN scales with the chain in -single mode (design). The
       timelines' member_names are slide 16's thread names, but six members
       carry the process name Troy.exe: slide 16 shows one Troy.exe node, and
       a Wine thread that sets no name of its own keeps its process's comm

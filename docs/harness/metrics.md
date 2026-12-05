@@ -1,6 +1,6 @@
 # Metrics — primitives, records, and the aggregates the research reads
 
-> Status: normative · Created 2026-09-08 · Updated 2026-12-02
+> Status: normative · Created 2026-09-08 · Updated 2026-12-05
 
 Every number the project reports is defined here. The document fixes three things: the **primitives** — the raw observations the harness computes from a trace or a recognition log; the **records** file they land in; and the **aggregates** — the statistics, the normalisation rule, and the constants that turn records into the figures the research questions ask for. Per-file weights are not here; they are data, in the scoring spec (`harness/scoring/scoring-spec.yaml`, §2). The code that implements the trace primitives lives in `harness/`; the grader that implements the recognition primitives is built in Phase 8 to the definitions below.
 
@@ -41,7 +41,7 @@ The first function is Phase 5's harness lower half. The second is Phase 8's grad
 | fact | how it is read |
 |---|---|
 | `T_end` | the largest pinned time in the file: arrival times, pinned departs, and wake events |
-| chain topology | a **chain** is the WAKE path starting at a task whose program contains a TIMER: the head, then each task the previous stage's WAKE targets, until a stage wakes no one (the tail). A TIMER task that wakes no one is a chain of length one. |
+| chain topology | a **chain** is the WAKE path starting at a task whose program contains a TIMER: the head, then each task the stages before it WAKE, breadth first — every member of a fan before the task that joins it (the game chain's, 2026-12-05, `../simulator/interpretation-contract.md` §6; pending 인경민's and 박이안's sign-off) — until a stage wakes no one (the tail). A TIMER task that wakes no one is a chain of length one. |
 | `demand` | a task's total RUN work, summed over its program; defined only when the program has no unbounded LOOP |
 | channels | each task's WAITs in program order, a LOOP's body repeated, with the **kind** of the channel each names: the channel's name before its colon (`input`, `timer`, `event`, `chain`, `job`, `children`); and, per task, the wake events on an `input` channel — its stimuli — and on its `timer` and `event` channels, its own measured wakes |
 
@@ -126,7 +126,7 @@ Each primitive states what it measures, which trace lines produce it, and what t
 
 One row per `ready` line inside the window. `t` = the `ready` time. `value` = the task's next `run_start` minus `t`; **zero when the `ready` falls inside the task's own occupancy** (at or after a `run_start` and before its `run_end`), which is how a blocking primitive that completed without blocking appears. A `ready` line followed by its task's next `ready` line at a later instant, with no `run_start` between, is a zero wait too: no RUN lay between the two, so the task went on to its next blocking primitive at once. `cause` carried on the row.
 
-A `ready` line with `cause = wake` completes the task's next WAIT in program order (§11, items 1–2), so its row also carries that WAIT's `channel` kind, read from the run file (§3). A keystroke is `input`; a measured program's own wake is `timer` where its measured chain starts at a timer and `event` where it starts elsewhere; a chain stage's hand-off, a job member's hand-off, and an orchestrator's wait for its children are `chain`, `job`, and `children`. A wake line past the last WAIT of its task's program is a guard, and its row carries no channel.
+A `ready` line with `cause = wake` completes the task's next WAIT in program order (§11, items 1–2), so its row also carries that WAIT's `channel` kind, read from the run file (§3). A keystroke is `input`; a measured program's own wake is `timer` where its measured chain starts at a timer and `event` where it starts elsewhere; a chain stage's hand-off, a job member's hand-off, and an orchestrator's wait for its children are `chain`, `job`, and `children`; the game chain's join waits on one `event:` channel per member of its fan, named for that member, and reads `edge`, as a replayed thread's wake from another thread does (2026-12-05, pending the same sign-off). A wake line past the last WAIT of its task's program is a guard, and its row carries no channel.
 
 The proposal's named metrics are filters and aggregates over it:
 

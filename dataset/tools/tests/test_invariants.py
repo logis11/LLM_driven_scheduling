@@ -120,8 +120,22 @@ def test_chain_population(fixture_path, library):
                      "dxvk-cs", "dxvk-submit", "winepulse_mainl", "winepulse_timer", "FAudio_AudioCli"] + \
         ["Troy.exe"] * 6   # 9.10 D26: the head is the task's name, the members the bound member_names
     assert arrivals[wine[0]]["name"] == "wineserver"
-    # wake order: head -> wineserver -> chain.2
-    head_body = arrivals[f"{chain[0].rsplit('.', 2)[0]}.chain.1"]["program"][0]["body"]
-    assert head_body[-1] == {"op": "WAKE", "target": wine[0]}
-    wine_body = arrivals[wine[0]]["program"][0]["body"]
-    assert wine_body[-1]["op"] == "WAKE" and wine_body[-1]["target"].endswith(".chain.2")
+    # 13.3 spec, decision 2 (lavd-ossna24 slide 16): head -> wineserver -> the four task workers at once -> each on
+    # its own event: channel of dxvk-cs, which waits for all four before it runs -> dxvk-submit -> ... -> chain.16
+    def body(i):
+        return arrivals[f"game.{i}"]["program"][0]["body"]
+    assert body("chain.1") == [{"op": "TIMER", "period_us": 16667}, body("chain.1")[1],
+                               {"op": "WAKE", "target": "game.wineserver"}]
+    fan = [f"game.chain.{k}" for k in (2, 3, 4, 5)]
+    assert [op for op in body("wineserver") if op["op"] == "WAKE"] == [{"op": "WAKE", "target": f} for f in fan]
+    for f in fan:
+        ops = body(f.split(".", 1)[1])
+        assert ops[0] == {"op": "WAIT", "channel": f"chain:{f}"} and ops[1]["op"] == "RUN"
+        assert ops[2:] == [{"op": "WAKE", "target": "game.chain.6", "channel": f"event:game.chain.6@{f}"}]
+    join = body("chain.6")
+    assert join[:4] == [{"op": "WAIT", "channel": f"event:game.chain.6@{f}"} for f in fan]
+    assert [op["op"] for op in join[4:]] == ["RUN", "WAKE"] and join[5] == {"op": "WAKE", "target": "game.chain.7"}
+    for k in range(7, 16):
+        assert body(f"chain.{k}")[0] == {"op": "WAIT", "channel": f"chain:game.chain.{k}"}
+        assert body(f"chain.{k}")[-1] == {"op": "WAKE", "target": f"game.chain.{k + 1}"}
+    assert [op["op"] for op in body("chain.16")] == ["WAIT", "RUN"]   # the tail wakes no one

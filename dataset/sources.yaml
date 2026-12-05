@@ -71,10 +71,11 @@ sources:
       execution time "very stable and is predictable using its average"
       (s13); 70-75% of scheduling events initiated by waiting system calls
       (s14); tasks tightly linked in waiter-waker graphs, with the thread
-      names of s16; a sequence of tasks serving a single job, e.g. from a
+      names of s16, four Task worker thr threads each waking dxvk-cs and
+      dxvk-cs waking dxvk-submit (s16); a sequence of tasks serving a single job, e.g. from a
       user input to display update (s17). The slides state no frame period
       or frame budget. LAVD defines no spec format: any schema encoding of
-      these figures (topology/chain fields, linearizing the s16 graph) is
+      these figures (topology/chain fields, the fan and join read off s16) is
       our modeling and lives in archetypes.yaml modeling_notes. Talk slides,
       footnote tier: every number is stated as Min's report, with the
       talk's date.

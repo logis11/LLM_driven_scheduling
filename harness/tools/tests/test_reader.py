@@ -148,6 +148,31 @@ def test_chain_topology_follows_wake_targets(fixture_dir):
         assert read_run_file(fixture_dir(mock) / "run.json").chains == []
 
 
+def test_a_chain_holds_every_member_of_a_fan_before_its_join_and_the_tail_last(tmp_path):
+    """Metrics doc §3 (13.3 spec, decision 2): the game chain's wineserver wakes a fan, each member wakes the join on
+    its own `event:` channel of the join's; the chain is the head and every task its stages wake, breadth first, and
+    the join's WAITs read `edge`."""
+    def task(tid, body):
+        return {"op": "arrive", "t": 0, "id": tid, "name": tid, "declared_class": "normal", "depart": 1000,
+                "program": [{"op": "LOOP", "count": "unbounded", "body": body}]}
+    fan = ["g.f1", "g.f2"]
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        task("g.head", [{"op": "TIMER", "period_us": 100}, {"op": "RUN", "us": 1}, {"op": "WAKE", "target": "g.ws"}]),
+        task("g.ws", [{"op": "WAIT", "channel": "chain:g.ws"}, {"op": "RUN", "us": 1}] +
+             [{"op": "WAKE", "target": f} for f in fan]),
+        *[task(f, [{"op": "WAIT", "channel": f"chain:{f}"}, {"op": "RUN", "us": 1},
+                   {"op": "WAKE", "target": "g.join", "channel": f"event:g.join@{f}"}]) for f in fan],
+        task("g.join", [{"op": "WAIT", "channel": f"event:g.join@{f}"} for f in fan] +
+             [{"op": "RUN", "us": 1}, {"op": "WAKE", "target": "g.tail"}]),
+        task("g.tail", [{"op": "WAIT", "channel": "chain:g.tail"}, {"op": "RUN", "us": 1}])]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.chains == [["g.head", "g.ws", "g.f1", "g.f2", "g.join", "g.tail"]]
+    assert list(itertools.islice(run.tasks["g.join"].wait_channels(), 3)) == ["edge", "edge", "edge"]
+    assert run.event_wakes == {}
+
+
 def test_periods_are_read_for_chain_heads(fixture_dir):
     run = read_run_file(fixture_dir("mock-media") / "run.json")
     assert run.tasks["video"].period_us == 16667

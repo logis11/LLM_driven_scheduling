@@ -206,7 +206,9 @@ def channel_kind(channel) -> str:
     """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's channel named for
     its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`), a recorded
     wake between two threads (`event:<task>@<waker>` → `edge`), or a hop or a seed off the input-serving thread of
-    an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` → `apphop`, D17): none is a serving channel."""
+    an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` → `apphop`, D17): none is a serving channel.
+    The game chain's join waits on `event:<task>@<waker>` too, one channel per member of the fan (13.3 spec,
+    decision 2): `edge`."""
     kind, _, rest = str(channel).partition(":")
     if "@" in rest:
         return {"input": "hop", "event": "edge", "app": "apphop"}.get(kind, kind)
@@ -370,14 +372,16 @@ def read_run_file(path) -> RunFile:
     for tid, info in tasks.items():
         if info.period_us is None or tid in threads:   # a replayed thread's WAKEs are its record's, not a chain's
             continue
-        chain = [tid]
-        cur = info
-        while cur.wake_targets:
-            nxt = cur.wake_targets[0]
-            if nxt in chain or nxt not in tasks:
-                break
-            chain.append(nxt)
-            cur = tasks[nxt]
+        # metrics doc §3: the head, then each task the stages before it wake, breadth first — every member of a fan
+        # (the game chain's four task workers, 13.3 spec decision 2) before the member that joins it — until a stage
+        # wakes no one, the tail, last
+        chain, seen, k = [tid], {tid}, 0
+        while k < len(chain):
+            for nxt in tasks[chain[k]].wake_targets:
+                if nxt in tasks and nxt not in seen:
+                    chain.append(nxt)
+                    seen.add(nxt)
+            k += 1
         chains.append(chain)
     return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
                    tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,

@@ -416,3 +416,69 @@ def test_the_bound_forms():
     assert threads.batch_bound("0.2109 whole") == ("fraction", 0.2109) and threads.batch_bound("6s") == ("us", 6_000_000)
     with pytest.raises(ValueError):
         threads.batch_bound("1.5 whole")
+
+
+@pytest.fixture
+def pooled(tmp_path, monkeypatch):
+    """Two steady recordings, two launch recordings and two jobs: an entry's pool of recorded repeats."""
+    (tmp_path / "threads").mkdir()
+    docs = {f"s{k}.json.gz": {"repeat": k, "phases": {"idle": _phase(5000, [[100, 200]], [[100, 100, 50, "x", []]])}}
+            for k in (1, 2)}
+    docs.update({f"l{k}.json.gz": {"repeat": k, "phases": {"launch": _phase(800, [[0, 300]], [[0, 0, 300, "x", []]])}}
+                 for k in (1, 2)})
+    docs.update({f"j{k}.json.gz": _job() for k in (1, 2)})
+    for name, doc in docs.items():
+        with gzip.open(tmp_path / "threads" / name, "wt") as f:
+            json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {
+        "e": {"assets": [{"name": f"s{k}.json.gz", "repeat": k, "phases": {"idle": 5000}} for k in (1, 2)] +
+                        [{"name": f"l{k}.json.gz", "repeat": k, "phases": {"launch": 800}} for k in (1, 2)]},
+        "j": {"assets": [{"name": f"j{k}.json.gz", "repeat": k, "phases": {"job": 1000}} for k in (1, 2)]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def test_a_set_s_side_of_the_pool_is_all_its_draws_pick_from(pooled):
+    """13.3 spec, decisions 11 and 12: with a side given, every draw — a steady slice, a launch, a batch job — picks
+    from its repeats alone, under any seed; with none, from every repeat."""
+    side = {"e": ["s2.json.gz", "l2.json.gz"], "j": ["j2.json.gz"]}
+    tl = types.SimpleNamespace(seed=0, duration_us=5000, input=[])
+    task = {"id": "b", "name": "enc", "archetype": "x", "arrive": 0, "depart": None, "count": 1,
+            "bind": {"total_work": "whole"}}
+    spec = {"threads": {"entry": "j", "sampling": "per-task", "source": "t"}}
+    seen, every = set(), set()
+    for seed in range(1, 30):
+        seen |= {s["asset"] for s in threads.draw_slices("e", seed, "e", 1000, 9000, [], pool=side)}
+        every |= {s["asset"] for s in threads.draw_slices("e", seed, "e", 1000, 9000, [])}
+        tl.seed = seed
+        seen |= {s["asset"] for s in threads.unroll_batch(tl, task, "b", spec, [], pool=side)[2]["slices"]}
+    assert seen == {"s2.json.gz", "l2.json.gz", "j2.json.gz"}
+    assert every == {"s1.json.gz", "s2.json.gz", "l1.json.gz", "l2.json.gz"}
+
+
+def test_a_side_that_leaves_a_draw_nothing_is_refused_and_one_it_need_not_make_is_not(pooled):
+    """Decision 11: an entry with nothing left on the set's side comes back as its own question — the compile refuses
+    it. A task at 0 s draws no launch, so a side without one is no refusal there."""
+    with pytest.raises(ValueError, match="side of the pool"):
+        threads.draw_slices("e", 1, "e", 1000, 4000, [], pool={"e": ["s1.json.gz"]})
+    assert {s["asset"] for s in threads.draw_slices("e", 1, "e", 0, 4000, [], pool={"e": ["s1.json.gz"]})} == \
+        {"s1.json.gz"}
+    with pytest.raises(ValueError, match="side of the pool"):
+        threads.draw_slices("e", 1, "e", 0, 4000, [], pool={})
+
+
+def test_the_core_side_is_every_repeat_a_core_or_variant_file_replays_and_the_tuning_side_the_rest(pooled):
+    report = {"replay": {"e.t000": {"entry": "e", "slices": [{"asset": "s1.json.gz"}, {"asset": "l1.json.gz"},
+                                                             {"asset": "s1.json.gz"}]},
+                         "b.t000": {"entry": "j", "slices": [{"asset": "j2.json.gz"}]}}}
+    assert threads.drawn(report) == {"e": ["l1.json.gz", "s1.json.gz"], "j": ["j2.json.gz"]}
+    assert threads.drawn({"replay": {}}) == {} and threads.drawn({}) == {}
+    # a trace-replay variant's stream record (an entry still on tables, 13.3 spec, decision 18) is no recorded repeat
+    mixed = {"replay": {**report["replay"], "browser": {"stream": "replay-web-browser", "offset_us": 1000}}}
+    assert threads.drawn(mixed) == threads.drawn(report)
+    core = threads.core_side({"draws": {"a.workload.json": threads.drawn(report)}},
+                             {"draws": {"a@x.workload.json": {"e": ["s2.json.gz"]}}})
+    assert core == {"e": {"s1.json.gz", "s2.json.gz", "l1.json.gz"}, "j": {"j2.json.gz"}}
+    assert threads.tuning_side(core) == {"e": {"l2.json.gz"}, "j": {"j1.json.gz"}}

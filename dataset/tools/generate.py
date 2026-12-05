@@ -16,6 +16,11 @@ the compile report beside the artifact — into `dataset/build/<set>-<mode>/`. T
 timelines by content, every artifact and report by hash, the demand per file, and under `grid` each file's
 coordinates and split (decisions 4–6) with its placements and its segments' labels (9.21 decisions 1 and 4). The compile mirrors `compile.compile_one` over a different root so the core
 compiler and the core set's manifest stay as they are (spec invariant).
+
+A replayed entry draws only the recorded repeats a core or variant file replays — the core side of its pool, read
+from the `draws` of `dataset/build.manifest.json` and `dataset/build.variants.manifest.json`, which the set's
+`inputs` pin (13.3 spec, decision 12). The manifest's `draws` name, per artifact, the repeats each replayed entry
+replays.
 """
 
 import argparse
@@ -34,6 +39,7 @@ from gen import c1_sets, cells, lint_grids, load_definition, modes_of  # noqa: E
 from gen.compose import compose_full, grid_record, render_bytes  # noqa: E402
 from wlc import Timeline, TimelineError, compile_timeline  # noqa: E402
 from wlc.compiler import MODES, canonical_bytes  # noqa: E402
+from wlc.threads import core_side, drawn  # noqa: E402
 from wlc.linter import lint_bound_sources, lint_canonical  # noqa: E402
 
 sha256 = compile_tool.sha256
@@ -53,7 +59,16 @@ def generator_inputs(root):
     files = [dataset / "grids.yaml", dataset / "tools" / "generate.py"]
     files += sorted((dataset / "tools" / "gen").glob("*.py"))
     files += sorted((dataset / "timelines" / "coreset").glob("c1-*.timeline.yaml"))
+    files += [dataset / "build.manifest.json", dataset / "build.variants.manifest.json"]   # the pool's core side
     return files
+
+
+def pool_of(root):
+    """{entry: [asset, …]} — the core side of each replayed entry's pool, the generated sets' draws (decision 12)."""
+    dataset = pathlib.Path(root) / "dataset"
+    manifests = [json.loads((dataset / name).read_text(encoding="utf-8"))
+                 for name in ("build.manifest.json", "build.variants.manifest.json")]
+    return {entry: sorted(assets) for entry, assets in sorted(core_side(*manifests).items())}
 
 
 def write_timelines(root, defn, by_set):
@@ -81,8 +96,9 @@ def write_timelines(root, defn, by_set):
     return out
 
 
-def compile_generated_one(root, set_name, path):
-    """One generated timeline in every mode — `compile.compile_one` over the generated root."""
+def compile_generated_one(root, set_name, path, pool):
+    """One generated timeline in every mode — `compile.compile_one` over the generated root, its replayed entries
+    drawn from `pool`."""
     root, path = pathlib.Path(root), pathlib.Path(path)
     library, schema = compile_tool._tools(root)
     rel_path = path.relative_to(root).as_posix()
@@ -92,7 +108,10 @@ def compile_generated_one(root, set_name, path):
         return [str(err)], []
     errors, built = [], []
     for mode in MODES:
-        canonical, report = compile_timeline(timeline, library, mode, rel_path=rel_path)
+        try:
+            canonical, report = compile_timeline(timeline, library, mode, rel_path=rel_path, pool=pool)
+        except ValueError as err:
+            return [str(err)], []
         errors.extend(lint_canonical(canonical, schema, report=report, mode=mode, name=f"{timeline.id}[{mode}]"))
         out = f"{set_name}-{mode}/{timeline.id}.workload.json"
         demand = {"utilization": round(report["utilization"], 4),
@@ -112,12 +131,13 @@ def build_set(root, set_name, placed, jobs=None):
     """Returns (manifest, artifacts {relpath: bytes}, errors, reports) for one set."""
     root = pathlib.Path(root)
     jobs = min(jobs or compile_tool.default_jobs(), max(1, len(placed)))
-    args = [(root, set_name, path) for _, path, _ in placed]
+    pool = pool_of(root)
+    args = [(root, set_name, path, pool) for _, path, _ in placed]
     if jobs == 1:
         results = [_job(a) for a in args]
     else:
-        with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
-            results = list(pool.map(_job, args, chunksize=8))
+        with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as executor:
+            results = list(executor.map(_job, args, chunksize=8))
     artifacts, demand, errors, reports, report_of, grid = {}, {}, [], [], {}, {}
     for (cell, _, record), (cell_errors, built) in zip(placed, results):
         errors.extend(cell_errors)
@@ -140,7 +160,13 @@ def build_set(root, set_name, placed, jobs=None):
         "reports": {compile_tool.report_path(rel): sha256(compile_tool.report_bytes(report))
                     for rel, report in sorted(report_of.items())},
         "grid": {rel: grid[rel] for rel in sorted(grid)},
+        "draws": {rel: drawn(report) for rel, report in sorted(report_of.items()) if drawn(report)},
     }
+    for rel, per_entry in manifest["draws"].items():   # decision 12, held by the draw itself and checked here
+        for entry, assets in per_entry.items():
+            off = sorted(set(assets) - set(pool.get(entry, ())))
+            if off:
+                errors.append(f"{rel}: {entry} replays {off}, off the core side of its pool (13.3 spec, decision 12)")
     return manifest, artifacts, errors, reports
 
 

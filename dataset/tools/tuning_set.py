@@ -19,6 +19,12 @@ under `tuning` each file's cell, core file, draw, seed and its length's derivati
 hash with the core set's manifest or the variants manifest, and no draw's seed may equal a core timeline's. The
 compile mirrors `compile.compile_one` over the generated root, so the core compiler and the core set's manifest
 stay as they are.
+
+A replayed entry draws only the recorded repeats no core or variant file replays — the tuning set's side of its
+pool, read from the `draws` of `dataset/build.manifest.json` and `dataset/build.variants.manifest.json`, which the
+set's `inputs` pin (13.3 spec, decision 11). The manifest's `draws` name, per artifact, the repeats each replayed
+entry replays, and `pools` each entry the set draws: the repeats on its side, their count per phase, and the
+phases where fewer than five are left, whose tuning draws share repeats at different offsets.
 """
 
 import argparse
@@ -34,14 +40,16 @@ import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import compile as compile_tool  # noqa: E402
-from end_bound import releases  # noqa: E402
+from end_bound import members, releases  # noqa: E402
 from wlc import Timeline, TimelineError, compile_timeline  # noqa: E402
 from wlc.compiler import MODES, canonical_bytes  # noqa: E402
 from wlc.deriver import DeriveError, apply_ops  # noqa: E402
 from wlc.linter import lint_bound_sources, lint_canonical  # noqa: E402
+from wlc.threads import core_side, drawn, registry, tuning_side  # noqa: E402
 from wlc.units import parse_us  # noqa: E402
 
 SET = "tuning-set"
+SHARED_BELOW = 5          # decision 11: an entry's side with fewer distinct repeats is shared, stated in the manifest
 RULES = ("end-bound", "ends-inside", "job-cpu", "measured")
 SECOND = 1_000_000
 MAX_STEPS = 20
@@ -145,7 +153,37 @@ def input_files(root):
     files = [dataset / "tuning-set.yaml", dataset / "tools" / "tuning_set.py", dataset / "tools" / "end_bound.py",
              coreset_dir(root) / "c7.variant.yaml", scoring_spec_path(root)]
     files += sorted(coreset_dir(root).glob("c1-*.timeline.yaml"))
+    files += [dataset / "build.manifest.json", dataset / "build.variants.manifest.json"]   # the pool's core side
     return compile_tool.input_files(pathlib.Path(root)) + files
+
+
+_POOLS = {}
+
+
+def pools(root):
+    """(core side, tuning side): {entry: {asset, …}} each — the recorded repeats a core or variant file replays, from
+    the two manifests' `draws`, and every other one (decision 11)."""
+    key = str(pathlib.Path(root).resolve())
+    if key not in _POOLS:
+        manifests = [json.loads((dataset_dir(root) / name).read_text(encoding="utf-8"))
+                     for name in ("build.manifest.json", "build.variants.manifest.json")]
+        core = core_side(*manifests)
+        _POOLS[key] = (core, tuning_side(core))
+    return _POOLS[key]
+
+
+def pool_statement(side, drawn_entries):
+    """{entry: {repeats, phases, fewer_than_five}} for each entry the set draws (decision 11)."""
+    out = {}
+    for entry in sorted(drawn_entries):
+        assets = [a for a in registry()[entry]["assets"] if a["name"] in side.get(entry, ())]
+        phases = {}
+        for a in assets:
+            for phase in a.get("phases", {}):
+                phases[phase] = phases.get(phase, 0) + 1
+        out[entry] = {"repeats": sorted(a["name"] for a in assets), "phases": dict(sorted(phases.items())),
+                      "fewer_than_five": sorted(p for p, n in phases.items() if n < SHARED_BELOW)}
+    return out
 
 
 # ------------------------------------------------------------------ lengths
@@ -214,16 +252,23 @@ def relength(doc, old_us, new_us):
 
 def job_figures(canonical, job_id, with_others=True):
     """The job's arrival, its CPU and blocks (its spawn table's with it) and, with `with_others`, the other tasks'
-    CPU released at or after its arrival (`end_bound.releases`: each RUN at the wake its WAIT consumes) and the
-    bound, all in µs, as compiled."""
+    CPU released at or after its arrival and the bound, all in µs, as compiled. A replayed batch job is named by its
+    instance id, its thread tasks the job (13.3 D31): its arrival their first, its CPU and blocks summed over them,
+    and where they hold blocks ending at their recorded times the latest of those, `until_us`, starts the bound in
+    place of the arrival (D37). The other tasks release each RUN as `end_bound.releases` does: at the wake its WAIT
+    consumes, a RUN after a hand-off or a sleep at the job's arrival (D34)."""
     tasks = [e for e in canonical["events"] if e["op"] == "arrive"]
-    job = next((t for t in tasks if t["id"] == job_id), None)
-    if job is None:
-        raise TuningSetError(f"{canonical['meta']['id']}: no task {job_id!r}")
-    programs = [job["program"]] + [s["program"] for s in job.get("spawn_table") or []]
-    out = {"a_us": int(job["t"]),
+    job = members(tasks, job_id)
+    if not job:
+        raise TuningSetError(f"{canonical['meta']['id']}: no task or replayed job {job_id!r}")
+    programs = [p for t in job for p in [t["program"]] + [s["program"] for s in t.get("spawn_table") or []]]
+    a = min(int(t["t"]) for t in job)
+    out = {"a_us": a,
            "cpu_us": sum(o["us"] for p in programs for o in p if o["op"] == "RUN"),
            "blocks_us": sum(o["us"] for p in programs for o in p if o["op"] == "SLEEP")}
+    until = max([a] + [o["t"] for p in programs for o in p if o["op"] == "WAIT_UNTIL"])
+    if until > a:
+        out["until_us"] = until
     if with_others:
         wakes = {}
         for e in canonical["events"]:
@@ -231,12 +276,15 @@ def job_figures(canonical, job_id, with_others=True):
                 wakes.setdefault((e["target"], e["channel"]), []).append(e["t"])
         for v in wakes.values():
             v.sort()
+        ids = {t["id"] for t in job}
+        handed = {o["channel"] for t in tasks for o in t["program"] if o["op"] == "WAKE"}
         try:
-            after = sum(us for t in tasks if t["id"] != job_id for rt, us in releases(t, wakes) if rt >= job["t"])
+            after = sum(us for t in tasks if t["id"] not in ids for rt, us in releases(t, wakes, handed, a)
+                        if rt >= a)
         except SystemExit as exc:          # end_bound's refusal: a program whose RUNs have no release time
             raise TuningSetError(f"{canonical['meta']['id']}: {exc}") from None
         out["others_after_us"] = after
-        out["bound_us"] = out["a_us"] + out["cpu_us"] + out["blocks_us"] + after
+        out["bound_us"] = until + out["cpu_us"] + out["blocks_us"] + after
     return out
 
 
@@ -257,7 +305,8 @@ def compile_doc(root, path, doc, what):
     rel = path.relative_to(root).as_posix()
     out, errors = [], []
     for mode in MODES:
-        canonical, report = compile_timeline(timeline, library, mode, rel_path=rel)
+        canonical, report = compile_timeline(timeline, library, mode, rel_path=rel,
+                                             pool={e: sorted(a) for e, a in pools(root)[1].items()})
         errors.extend(lint_canonical(canonical, schema, report=report, mode=mode, name=f"{timeline.id}[{mode}]"))
         out.append((mode, canonical, report))
     if errors:
@@ -351,8 +400,11 @@ def keystroke_entities(root):
 
 
 def keystrokes(canonical, entity) -> int:
-    """The keystrokes a compiled file gives `entity`: its wakes on `input:<entity>`."""
-    return sum(1 for e in canonical["events"] if e["op"] == "wake" and e.get("channel") == f"input:{entity}")
+    """The keystrokes a compiled file gives `entity`: its wakes on `input:<entity>`, or for a replayed application,
+    named by its instance id, the wakes on its thread tasks' own `input:` channels (13.3 spec, decision 14)."""
+    ids = {t["id"] for t in members([e for e in canonical["events"] if e["op"] == "arrive"], entity)}
+    return sum(1 for e in canonical["events"]
+               if e["op"] == "wake" and e.get("target") in ids and e.get("channel") == f"input:{e['target']}")
 
 
 def _no_keystroke(compiled, core, wanted):
@@ -450,7 +502,8 @@ def build_draw(root, mode, draw, defn, write=True):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
             (dataset_dir(root) / "build" / compile_tool.report_path(rel)).write_bytes(compile_tool.report_bytes(report))
-        light.append((rel, digest, demand, sha256(compile_tool.report_bytes(report)), timeline_id, cmode, record))
+        light.append((rel, digest, demand, sha256(compile_tool.report_bytes(report)), timeline_id, cmode, record,
+                      drawn(report)))
     return errors, light
 
 
@@ -487,14 +540,23 @@ def build_set(root, jobs=None, write=True):
     else:
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
             results = list(pool.map(_job, args))
-    artifacts, demand, reports, tuning = {}, {}, {}, {}
+    artifacts, demand, reports, tuning, draws = {}, {}, {}, {}, {}
     for errs, entries in results:
         errors.extend(errs)
-        for rel, digest, entry, report_digest, _tid, _mode, record in entries:
+        for rel, digest, entry, report_digest, _tid, _mode, record, own in entries:
             artifacts[rel] = digest
             demand[rel] = entry
             reports[compile_tool.report_path(rel)] = report_digest
             tuning[rel] = record
+            if own:
+                draws[rel] = own
+    core, side = pools(root)
+    for rel, per_entry in sorted(draws.items()):   # decision 11, held by the draw itself and checked here
+        for entry, assets in per_entry.items():
+            shared = sorted(set(assets) & core.get(entry, set()))
+            if shared:
+                errors.append(f"{rel}: {entry} replays {shared}, which a core or variant file replays "
+                              f"(13.3 spec, decision 11)")
     seeds = {(r["cell"]["mode"], r["draw"]): r["seed"] for r in tuning.values()}
     if len(set(seeds.values())) != len(seeds):
         errors.append("two draws share a seed")
@@ -525,6 +587,8 @@ def build_set(root, jobs=None, write=True):
         "demand": dict(sorted(demand.items())),
         "reports": dict(sorted(reports.items())),
         "tuning": dict(sorted(tuning.items())),
+        "draws": dict(sorted(draws.items())),
+        "pools": pool_statement(side, {e for per_entry in draws.values() for e in per_entry}),
     }
     return manifest, []
 

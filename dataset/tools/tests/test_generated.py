@@ -281,9 +281,15 @@ def test_the_committed_manifests_pin_the_generator_and_record_each_cells_coordin
         if not path.is_file():
             pytest.skip(f"{path.name} not built")
         manifest = json.loads(path.read_text())
-        assert set(manifest) == {"inputs", "artifacts", "demand", "reports", "grid"}
+        assert set(manifest) == {"inputs", "artifacts", "demand", "reports", "grid", "draws"}
         assert set(manifest["grid"]) == set(manifest["artifacts"]) == set(manifest["demand"])
         assert generator_inputs <= set(manifest["inputs"])
+        # 13.3 spec, decision 12: every replayed entry drawn from the repeats a core or variant file replays
+        pool = generate.pool_of(repo_root)
+        assert set(manifest["draws"]) <= set(manifest["artifacts"])
+        for rel, per_entry in manifest["draws"].items():
+            for entry, assets in per_entry.items():
+                assert set(assets) <= set(pool.get(entry, ())), (rel, entry)
         for rel, digest in manifest["inputs"].items():
             assert hashlib.sha256((repo_root / rel).read_bytes()).hexdigest() == digest, rel
         for cell in set_cells:

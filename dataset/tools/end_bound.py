@@ -46,6 +46,12 @@ def releases(task, wakes, handed=frozenset(), unknown=None):
     return out
 
 
+def members(tasks, job_id):
+    """The arrive events that are the job `job_id`: the task of that id, or a replayed application's thread tasks,
+    whose `process` is `<instance>:<role>#<rank>` (13.3 D31; docs/data-contracts.md §4)."""
+    return [t for t in tasks if t["id"] == job_id or str(t.get("process", "")).split(":", 1)[0] == job_id]
+
+
 def end_bound(artifact, job_id):
     """{a, U, C, S, B, others_after, bound, fixed_point} in µs for the job `job_id` of a compiled artifact. A replayed
     batch job (13.3 D29–D31) is named by its instance id: its thread tasks are the job, C their RUNs and S their
@@ -59,14 +65,14 @@ def end_bound(artifact, job_id):
     for v in wakes.values():
         v.sort()
     tasks = [e for e in artifact["events"] if e["op"] == "arrive"]
-    members = [t for t in tasks if t["id"] == job_id or str(t.get("process", "")).split(":", 1)[0] == job_id]
-    if not members:
+    job_tasks = members(tasks, job_id)
+    if not job_tasks:
         raise SystemExit(f"no task or replayed job {job_id!r} in the artifact")
-    ids = {t["id"] for t in members}
-    a = min(t["t"] for t in members)
-    C = sum(o["us"] for t in members for o in t["program"] if o["op"] == "RUN")
-    S = sum(o["us"] for t in members for o in t["program"] if o["op"] == "SLEEP")
-    U = max([a] + [o["t"] for t in members for o in t["program"] if o["op"] == "WAIT_UNTIL"])
+    ids = {t["id"] for t in job_tasks}
+    a = min(t["t"] for t in job_tasks)
+    C = sum(o["us"] for t in job_tasks for o in t["program"] if o["op"] == "RUN")
+    S = sum(o["us"] for t in job_tasks for o in t["program"] if o["op"] == "SLEEP")
+    U = max([a] + [o["t"] for t in job_tasks for o in t["program"] if o["op"] == "WAIT_UNTIL"])
     handed = {o["channel"] for t in tasks for o in t["program"] if o["op"] == "WAKE"}
     rel = sorted(r for t in tasks if t["id"] not in ids for r in releases(t, wakes, handed, a))
     ts = [t for t, _ in rel]

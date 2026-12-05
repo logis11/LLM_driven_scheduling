@@ -66,6 +66,53 @@ def registry():
     return _REGISTRY
 
 
+def _records(entry, phase):
+    return any(phase in x.get("phases", {}) for x in registry()[entry]["assets"])
+
+
+def _holding(entry, phase, pool, iid):
+    """The recorded repeats — the entry's assets — holding `phase` that a draw picks from: every one, or with `pool`
+    ({entry: asset names}) those on the compiled set's side of the entry's pool (13.3 spec, decisions 11 and 12).
+    Called where a draw is made; a side that leaves none is refused, as is an entry that records no such phase."""
+    holding = [x for x in registry()[entry]["assets"] if phase in x.get("phases", {})]
+    if not holding:
+        raise ValueError(f"{iid}: no {entry} stream holds a {phase} phase")
+    if pool is not None:
+        side = pool.get(entry, ())
+        holding = [x for x in holding if x["name"] in side]
+        if not holding:
+            raise ValueError(f"{iid}: no {entry} repeat holding a {phase} phase is on this set's side of the pool "
+                             f"(13.3 spec, decisions 11 and 12)")
+    return holding
+
+
+def drawn(report):
+    """{entry: [asset, …]} — the recorded repeats a compiled file's replayed tasks replay, from its report; a
+    trace-replay variant's stream record (an entry still on tables, 13.3 spec, decision 18) is no recorded repeat."""
+    out = collections.defaultdict(set)
+    for rep in (report.get("replay") or {}).values():
+        if "entry" not in rep:
+            continue
+        out[rep["entry"]].update(s["asset"] for s in rep["slices"])
+    return {e: sorted(a) for e, a in sorted(out.items())}
+
+
+def core_side(*manifests):
+    """{entry: {asset, …}} — every recorded repeat a file of the given manifests' `draws` replays: of the core set's
+    and its variants' manifests, everything but the tuning set's side of each pool (13.3 spec, decisions 11, 12)."""
+    out = collections.defaultdict(set)
+    for manifest in manifests:
+        for per_file in (manifest.get("draws") or {}).values():
+            for entry, assets in per_file.items():
+                out[entry].update(assets)
+    return dict(out)
+
+
+def tuning_side(core):
+    """{entry: {asset, …}} — each replayed entry's recorded repeats no core or variant file replays (decision 11)."""
+    return {entry: {a["name"] for a in e["assets"]} - core.get(entry, set()) for entry, e in registry().items()}
+
+
 def _load(name):
     if name in _DOCS:
         _DOCS.move_to_end(name)
@@ -117,11 +164,9 @@ def segments(t0, t1, windows):
     return out
 
 
-def _draw(entry, seed, iid, phase, lo, hi, key):
+def _draw(entry, seed, iid, phase, lo, hi, key, pool=None):
     """The slices covering the file span [lo, hi) of one draw, each placed at its file start."""
-    holding = [x for x in registry()[entry]["assets"] if phase in x.get("phases", {})]
-    if not holding:
-        raise ValueError(f"{iid}: no {entry} stream holds a {phase} phase")
+    holding = _holding(entry, phase, pool, iid)
     out, t, k = [], lo, 0
     while t < hi:
         asset = holding[int(sampling.uniform(seed, iid, "threads", *key, k, "repeat") * len(holding))]
@@ -140,13 +185,13 @@ def _draw(entry, seed, iid, phase, lo, hi, key):
     return out
 
 
-def _launch_slice(entry, seed, iid, t0, t1):
+def _launch_slice(entry, seed, iid, t0, t1, pool=None):
     """D13: a task the file starts mid-file — arriving after 0 s; one at 0 s is already steady (9.10 D21) — replays one
     seed-drawn launch repeat from the application's exec, its own recorded start, for the launch's length; None for a
     task at 0 s or an entry with no launch streams."""
-    holding = [x for x in registry()[entry]["assets"] if "launch" in x.get("phases", {})]
-    if t0 <= 0 or not holding:
+    if t0 <= 0 or not _records(entry, "launch"):
         return None
+    holding = _holding(entry, "launch", pool, iid)
     asset = holding[min(int(sampling.uniform(seed, iid, "threads", "launch", "repeat") * len(holding)), len(holding) - 1)]
     take = min(asset["phases"]["launch"], t1 - t0)
     busy = _load(asset["name"])["phases"]["launch"]["busy"]
@@ -154,18 +199,18 @@ def _launch_slice(entry, seed, iid, t0, t1):
             "q": 0, "end": _next_quiescent(busy, take)}
 
 
-def _op_slices(entry, seed, iid, ops, t0, t1):
+def _op_slices(entry, seed, iid, ops, t0, t1, pool=None):
     """D15: each of the task's operations replays one seed-drawn recorded operation of its name — a repeat's operation
     phase, one of its operations — from its trigger, the driver's action, to its completion (D2); a later operation
     starts no earlier than the one before it ends."""
-    holding = [x for x in registry()[entry]["assets"] if "op" in x.get("phases", {})]
+    holding = None
     out, free = [], t0
     for j, op in enumerate(ops):
         at = max(op["at"], free)
         if at >= t1:
             break
-        if not holding:
-            raise ValueError(f"{iid}: no {entry} stream holds an operation phase")
+        if holding is None:
+            holding = _holding(entry, "op", pool, iid)
         asset = holding[min(int(sampling.uniform(seed, iid, "threads", "op", j, "repeat") * len(holding)), len(holding) - 1)]
         ph = _load(asset["name"])["phases"]["op"]
         named = [o for o in ph.get("ops", []) if o[2] == op["name"]]
@@ -194,7 +239,7 @@ def _minus(a, b, cuts):
     return out
 
 
-def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
+def draw_slices(entry, seed, iid, t0, t1, windows, ops=(), pool=None):
     """The slices a task replays: [{file_from, take, asset, phase, q, end}] — q the slice's quiescent start in the
     record, `take` the file time it covers before the next slice, `end` where its leaving recording stops (D2). A
     segment drawn over a longer span keeps the part of that draw it covers; where its start falls inside a slice, it
@@ -202,11 +247,11 @@ def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
     arriving mid-file replays its launch first, its steady segments from the launch's end (D13); an operation cuts
     its span out of the segment it falls in, which re-enters its own draw past it (D15)."""
     slices = []
-    launch = _launch_slice(entry, seed, iid, t0, t1)
+    launch = _launch_slice(entry, seed, iid, t0, t1, pool)
     if launch is not None:
         slices.append(launch)
         t0 += launch["take"]
-    op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1)
+    op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1, pool)
     cuts = [(o["file_from"], o["file_from"] + o["take"]) for o in op_slices]
     # an entry whose record carries one phase — a periodic entry's `play` (D22), a desktop client's idle, shown or
     # steady phase (D27) — plays it over its whole lifetime, its input windows aside, as its pooled tables did
@@ -215,7 +260,7 @@ def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
     spans = [(t0, t1, one, (t0, t1, (one, 0)))] if one and t1 > t0 else segments(t0, t1, windows)
     for a0, b0, phase, (lo, hi, key) in spans:
         for a, b in _minus(a0, b0, cuts):
-            for s in _draw(entry, seed, iid, phase, lo, hi, key):
+            for s in _draw(entry, seed, iid, phase, lo, hi, key, pool):
                 f0, f1 = max(a, s["file_from"]), min(b, s["file_from"] + s["take"])
                 if f1 <= f0:
                     continue
@@ -348,9 +393,10 @@ def _channel(kind, me, waker_id):
     return f"{kind}:{me}" if waker_id is None else f"{kind}:{me}@{waker_id}"
 
 
-def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
+def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, pool=None):
     """The entry's thread tasks for this instance: ([_Thread], head id, report, processes). `slices`, when given,
     replaces the seeded draw — the alone-on-the-lane check replays a chosen repeat's phase whole (decision 21).
+    `pool` restricts the draw to the compiled set's side of each entry's recorded repeats (`_holding`).
     `closed_edges` (the check's comparison only, not a compile mode): every recorded wake between two threads a WAKE,
     the form D10 replaced."""
     spec = params["threads"]
@@ -360,7 +406,7 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
     windows = [w for w in timeline.input if w["task"] == task["id"]]
     if slices is None:
         ops = [o for o in getattr(timeline, "operations", []) if o["task"] == task["id"]]
-        slices = draw_slices(entry, seed, iid, t0, t1, windows, ops)
+        slices = draw_slices(entry, seed, iid, t0, t1, windows, ops, pool)
     keys, procs = set(), {}
     for s in slices:
         ph = _load(s["asset"])["phases"][s["phase"]]
@@ -479,7 +525,7 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
               "timers_marked": timers_marked, "cycles_marked": cycles_marked,
               "operations": [{"name": s["operation"], "at_us": s["file_from"], "duration_us": s["take"]}
                              for s in slices if s.get("operation")],
-              "slices": [{k: s[k] for k in ("file_from", "take", "repeat", "phase", "q", "end")} for s in slices],
+              "slices": [{k: s[k] for k in ("file_from", "take", "asset", "repeat", "phase", "q", "end")} for s in slices],
               "serve": threads[serve_key].id if serve_key in threads else None, "deliver": head}
     missing = sorted({key[:2] for key in ordered} - set(procs))
     if missing:
@@ -525,23 +571,22 @@ def _batch_cut(th, total):
     return out
 
 
-def unroll_batch(timeline, task, iid, params, wakes, asset_name=None):
+def unroll_batch(timeline, task, iid, params, wakes, asset_name=None, pool=None):
     """A replayed batch job (D29–D31): one seed-drawn repeat of the job, from its start, whole or cut at its bound
     (D30, D33). Each thread with a run in it is a task, named by its comm, carrying its process, arriving with the
     job. A run woken by another thread of the job on an edge waits on `event:<self>@<waker>`, the waker's run making
     the `WAKE` at its recorded offset; every other run sleeps its recorded block first (decision 9) — or, where the
     binding's `blocks` is `recorded-time` (D37), waits until its recorded ready from the job's arrival. Each thread exits
     after its last run (D31). `asset_name`, when given, replaces the seeded draw — the alone-on-the-lane check
-    replays a chosen repeat (decision 21). Returns (threads, head id, report, processes) as unroll does."""
+    replays a chosen repeat (decision 21); `pool` restricts the draw as unroll's does. Returns (threads, head id,
+    report, processes) as unroll does."""
     spec = params["threads"]
     entry = spec["entry"]
     blocks = spec.get("blocks", "recorded-length")
     if blocks not in ("recorded-length", "recorded-time"):
         raise ValueError(f"{iid}: the threads binding's blocks is {blocks!r}, not recorded-length or recorded-time")
     at_time = blocks == "recorded-time"
-    holding = [x for x in registry()[entry]["assets"] if "job" in x.get("phases", {})]
-    if not holding:
-        raise ValueError(f"{iid}: no {entry} stream holds a job")
+    holding = _holding(entry, "job", None if asset_name else pool, iid)
     asset = next(x for x in holding if x["name"] == asset_name) if asset_name else \
         holding[min(int(sampling.uniform(timeline.seed, iid, "threads", "job", "repeat") * len(holding)), len(holding) - 1)]
     ph = _load(asset["name"])["phases"]["job"]

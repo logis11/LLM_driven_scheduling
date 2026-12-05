@@ -14,7 +14,10 @@ Every variant lands beside the blessed artifacts as
 dataset/build/coreset-single/<base>@<set>.workload.json, lints clean against the
 workload schema and the canonical invariants, and the manifest records its
 SHA-256, its base's artifact hash from dataset/build.manifest.json, the set's
-transform and parameters, and the inputs' hashes.
+transform and parameters, and the inputs' hashes. Its `draws` name, per variant,
+the recorded repeats each replayed entry replays — a recompiled variant's own, a
+variant of the blessed artifact its base's — the core side of each entry's pool
+with the core set's (13.3 spec, decisions 11 and 12).
 """
 
 import argparse
@@ -28,6 +31,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from wlc.compiler import canonical_bytes  # noqa: E402
+from wlc.threads import drawn  # noqa: E402
 from wlc.linter import lint_canonical, load_schema  # noqa: E402
 from wlc.variants import VariantError, build_job, jobs_of, load_spec, variant_id  # noqa: E402
 
@@ -62,7 +66,7 @@ def build(root, only=None, jobs=None):
     spec = load_spec(dataset / "variants.yaml")
     schema = load_schema(dataset / "schema" / "workload.schema.json")
     base_manifest = json.loads((dataset / "build.manifest.json").read_text(encoding="utf-8"))
-    artifacts, records, errors = {}, {}, []
+    artifacts, records, errors, draws = {}, {}, [], {}
     try:
         for set_spec, base_id, canonical, report in build_results(spec, root, build_dir, only=only, jobs=jobs):
             vid = variant_id(base_id, set_spec["name"])
@@ -75,6 +79,9 @@ def build(root, only=None, jobs=None):
             records[rel] = {"set": set_spec["name"], "base": base_rel,
                             "base_sha256": base_manifest["artifacts"].get(base_rel),
                             "transform": params, "sha256": sha256(data)}
+            own = drawn(report) if report is not None else (base_manifest.get("draws") or {}).get(base_rel, {})
+            if own:
+                draws[rel] = own
             if report is not None:
                 records[rel]["utilization"] = round(report["utilization"], 4)
                 if report.get("replay"):   # the trace-replay set: per task, the stream and the window's offset
@@ -88,6 +95,7 @@ def build(root, only=None, jobs=None):
             "dataset/build.manifest.json": sha256((dataset / "build.manifest.json").read_bytes()),
         },
         "artifacts": {rel: records[rel] for rel in sorted(records)},
+        "draws": {rel: draws[rel] for rel in sorted(draws)},
     }
     return manifest, artifacts, errors
 

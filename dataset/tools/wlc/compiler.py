@@ -56,8 +56,10 @@ class _TaskBuild:
         self.head = False    # 13.3: the thread task the focus track names (decision 23's process, its delivering thread)
 
 
-def compile_timeline(timeline, library, mode, rel_path=None):
-    """Returns (canonical_dict, demand_report)."""
+def compile_timeline(timeline, library, mode, rel_path=None, pool=None):
+    """Returns (canonical_dict, demand_report). `pool` ({entry: asset names}), when given, is the compiled set's side
+    of each replayed entry's recorded repeats, the only ones its draws pick from: the tuning set's, the repeats no core
+    or variant file replays, and the generated sets', the ones they replay (13.3 spec, decisions 11 and 12)."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     builds, wakes, heads, processes = [], [], {}, []
@@ -65,7 +67,7 @@ def compile_timeline(timeline, library, mode, rel_path=None):
         instance_ids = ([task["id"]] if task["count"] == 1 else
                         [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)])
         for iid in instance_ids:
-            own = _compile_instance(timeline, library, task, iid, mode, wakes)
+            own = _compile_instance(timeline, library, task, iid, mode, wakes, pool)
             builds.extend(own)
             head = next((b for b in own if b.head), None)
             if head is not None:   # 13.3 D9: a replayed entry's processes, the focus on the one input reaches
@@ -148,7 +150,7 @@ def _arrive_event(build):
 
 # ---- per-instance synthesis -------------------------------------------------
 
-def _compile_instance(timeline, library, task, iid, mode, wakes):
+def _compile_instance(timeline, library, task, iid, mode, wakes, pool=None):
     entry = library.entry(task["archetype"])
     constructor = entry["pattern"].get("constructor")
     if constructor == "chain":
@@ -162,7 +164,7 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
         if "replay" in params:   # 13.3 spec, decision 18: the trace-replay set swaps only the entries still on tables
             raise ValueError(f"{iid}: {task['archetype']} replays its recorded threads; the trace-replay set does not "
                              "swap it (13.3 spec, decision 18)")
-        return _thread_tasks(timeline, task, iid, entry, params, wakes)
+        return _thread_tasks(timeline, task, iid, entry, params, wakes, pool)
     build = _TaskBuild(iid, task["name"], entry["declared_class"])
     build.arrive = task["arrive"]
     build.depart = task["depart"]
@@ -183,13 +185,13 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
     return [build]
 
 
-def _thread_tasks(timeline, task, iid, entry, params, wakes):
+def _thread_tasks(timeline, task, iid, entry, params, wakes, pool=None):
     """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py); a batch job one
     drawn repeat of its recorded job (D29–D31, D33)."""
     if (entry.get("pattern") or {}).get("constructor") == "batch-loop":
-        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes)
+        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes, pool=pool)
     else:
-        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
+        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes, pool=pool)
     # a task the timeline names otherwise than its record (9.20 decision 8, the familiarity tiers): the process its
     # focus names takes the name, as an exec under that name sets it, with each of its threads recorded under the
     # process's own comm; the threads the program names itself keep theirs

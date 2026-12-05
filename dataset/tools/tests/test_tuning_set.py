@@ -47,12 +47,47 @@ def test_the_keystroke_scored_entities_are_the_scoring_specs_input_latency_terms
     wanted = ts.keystroke_entities(REPO)
     assert wanted["c1-indexing"] == wanted["c7-indexing"] == ["editor"]
     assert wanted["c7-browsing"] == ["browser"] and "c1-render" not in wanted and "c1-idle" not in wanted
-    canonical = {"events": [{"op": "wake", "channel": "input:editor", "target": "editor", "t": 1},
+    canonical = {"events": [{"op": "arrive", "id": "editor", "t": 0, "program": []},
+                            {"op": "wake", "channel": "input:editor", "target": "editor", "t": 1},
                             {"op": "wake", "channel": "timer:editor", "target": "editor", "t": 2}]}
     assert ts.keystrokes(canonical, "editor") == 1 and ts.keystrokes(canonical, "browser") == 0
     compiled = [("single", dict(canonical, meta={"id": "tune-c1-x-1"}), {})]
     assert ts._no_keystroke(compiled, "c1-indexing", wanted) == []
     assert ts._no_keystroke(compiled, "c7-browsing", wanted) == ["tune-c1-x-1: browser"]
+
+
+def test_a_replayed_applications_keystrokes_are_the_wakes_on_its_thread_tasks_own_input_channels():
+    """13.3 spec, decision 14: a replayed application is its term's entity by its instance id; its keystrokes wake
+    its delivering thread task on that task's own `input:` channel."""
+    canonical = {"events": [
+        {"op": "arrive", "id": "browser.t193", "process": "browser:main#0", "t": 0, "program": []},
+        {"op": "arrive", "id": "browser.t200", "process": "browser:renderer#1", "t": 0, "program": []},
+        {"op": "arrive", "id": "other", "t": 0, "program": []},
+        {"op": "wake", "channel": "input:browser.t193", "target": "browser.t193", "t": 1},
+        {"op": "wake", "channel": "input:browser.t193", "target": "browser.t193", "t": 2},
+        {"op": "wake", "channel": "timer:browser.t200", "target": "browser.t200", "t": 3},
+        {"op": "wake", "channel": "input:other", "target": "other", "t": 4}]}
+    assert ts.keystrokes(canonical, "browser") == 2 and ts.keystrokes(canonical, "other") == 1
+
+
+def test_a_replayed_batch_jobs_figures_are_its_thread_tasks_summed_and_its_neighbours_released_as_end_bound_does():
+    """13.3 D31, D34, D37: the job is its instance's thread tasks; a RUN beside it after a hand-off or a sleep counts
+    from the job's arrival; a block ending at its recorded time starts the bound."""
+    canonical = {"meta": {"id": "x"}, "events": [
+        {"op": "arrive", "id": "bulk.t001", "process": "bulk:main#0", "t": 2_000,
+         "program": [{"op": "RUN", "us": 100}, {"op": "SLEEP", "us": 50}, {"op": "WAKE", "target": "bulk.t002",
+                     "channel": "event:bulk.t002@bulk.t001"}, {"op": "EXIT"}]},
+        {"op": "arrive", "id": "bulk.t002", "process": "bulk:worker#1", "t": 3_000,
+         "program": [{"op": "WAIT", "channel": "event:bulk.t002@bulk.t001"}, {"op": "RUN", "us": 200},
+                     {"op": "WAIT_UNTIL", "t": 9_000}, {"op": "RUN", "us": 10}, {"op": "EXIT"}]},
+        {"op": "arrive", "id": "editor.t018", "process": "editor:main#0", "t": 0,
+         "program": [{"op": "RUN", "us": 7}, {"op": "SLEEP", "us": 1_000}, {"op": "RUN", "us": 30}]}]}
+    figs = ts.job_figures(canonical, "bulk")
+    assert (figs["a_us"], figs["until_us"], figs["cpu_us"], figs["blocks_us"]) == (2_000, 9_000, 310, 50)
+    assert figs["others_after_us"] == 30 and figs["bound_us"] == 9_000 + 310 + 50 + 30
+    assert ts.job_figures(canonical, "bulk", with_others=False)["cpu_us"] == 310
+    with pytest.raises(ts.TuningSetError, match="no task or replayed job 'hog'"):
+        ts.job_figures(canonical, "hog")
 
 
 def test_the_definition_is_clean_and_names_its_source():
@@ -155,8 +190,8 @@ def test_every_length_meets_its_rule():
         if rule == "end-bound":
             assert length["bound_us"] <= end and length["one_second_less_bound_us"] > end - 1_000_000, rel
             assert end % 1_000_000 == 0
-            assert length["bound_us"] == length["a_us"] + length["cpu_us"] + length["blocks_us"] + \
-                length["others_after_us"]
+            assert length["bound_us"] == length.get("until_us", length["a_us"]) + length["cpu_us"] + \
+                length["blocks_us"] + length["others_after_us"]
         elif rule == "ends-inside":
             assert length["bound_us"] <= end and end >= length["core_us"], rel
             if end > length["core_us"]:                    # grown: the smallest whole second by which the job ends
@@ -192,3 +227,25 @@ def test_each_file_is_its_core_file_under_its_seed_and_its_lengths():
             want = ts.relength(want, ts.segment_end(want), r["length"]["length_us"])
             got = _timeline(f"tune-c7-{mode}-{draw}")
             assert got == want and got["meta"]["seed"] == base["meta"]["seed"] == r["seed"], rel
+
+
+@built
+def test_no_tuning_file_replays_a_repeat_a_core_or_variant_file_replays_and_the_remainder_is_stated_per_entry():
+    """13.3 spec, decision 11: each replayed entry's tuning draws pick from the recorded repeats no core or variant
+    file replays — the committed manifests' `draws` — and `pools` states each entry's remainder, its count per phase
+    and the phases holding fewer than five, whose draws share repeats at different offsets."""
+    from wlc.threads import core_side, registry
+    m = _manifest()
+    core = core_side(*(json.loads((REPO / "dataset" / n).read_text())
+                       for n in ("build.manifest.json", "build.variants.manifest.json")))
+    assert set(m["draws"]) <= set(m["artifacts"])
+    entries = {e for per_entry in m["draws"].values() for e in per_entry}
+    assert set(m["pools"]) == entries
+    for rel, per_entry in m["draws"].items():
+        for entry, assets in per_entry.items():
+            assert not set(assets) & core.get(entry, set()), (rel, entry)
+            assert set(assets) <= set(m["pools"][entry]["repeats"]), (rel, entry)
+    for entry, stated in m["pools"].items():
+        side = {a["name"] for a in registry()[entry]["assets"]} - core.get(entry, set())
+        assert set(stated["repeats"]) == side
+        assert stated["fewer_than_five"] == sorted(p for p, n in stated["phases"].items() if n < 5)

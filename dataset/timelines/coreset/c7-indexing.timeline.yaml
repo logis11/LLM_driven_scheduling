@@ -9,7 +9,7 @@ input:
   slice_of:
     from: 2s
     index: 0
-    to: 58s
+    to: 67s
   task: editor
   to: 37.435s
 meta:

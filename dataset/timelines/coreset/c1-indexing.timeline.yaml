@@ -3,7 +3,8 @@
 # from an empty database after the user's own reset (9.10 D5): `file-indexer`
 # (meas-ci:background:2026-10-02b), shown as `tracker-miner-f`, bound whole at
 # its measured CPU total C = 39.435 s (D17, D70, D74); arriving at 2 s beside the
-# editor it ends inside the 60 s segment under every policy (D78). The label
+# editor it ends by 68.713 s under every policy, past 60 s, so the segment is the
+# smallest whole second by which it ends (D78's arithmetic, D90's form; 13.3 D40). The label
 # differs from the unwanted case by intent alone, which names and behaviour
 # cannot show — a pre-committed miss.
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
@@ -13,19 +14,19 @@ meta:
   demand: calibration
 
 segments:
-  - {from: 0s, to: 60s, mode: indexing,
+  - {from: 0s, to: 69s, mode: indexing,
      attributes: {background_wanted: true, initiated: user, pre_committed_miss: true},
      scenario: [S11, S14]}
 
 tasks:
   - {id: editor, name: code, archetype: code-editor,
-     arrive: 0s, depart: 60s}
+     arrive: 0s, depart: 69s}
   - {id: hog, name: tracker-miner-f, archetype: file-indexer, arrive: 2s,
      bind: {total_work: 39.435s},
      source: {total_work: "meas-ci:background:2026-10-02b"}}
 
 input:
-  - {from: 2s, to: 58s, task: editor}
+  - {from: 2s, to: 67s, task: editor}
 
 focus:
-  - {from: 0s, to: 60s, task: editor}
+  - {from: 0s, to: 69s, task: editor}

@@ -277,7 +277,7 @@ def test_c7_indexing_is_its_bases_first_c_seconds(coreset):
 
 
 ML_C_US = 1_389_885_000   # 9.10 D85, D88: the training run's CPU total, meas-ci:background:2026-10-03, total_work as compiled
-ML_BASE_US = 1_612_000_000   # c1-ml-train: the smallest whole second by which the run ends under every policy (D17, D78)
+ML_BASE_US = 1_982_000_000   # c1-ml-train: the smallest whole second by which the run ends under every policy (D17, D78; 13.3 D40)
 
 
 def test_c7_ml_train_is_its_bases_first_c_seconds(coreset):

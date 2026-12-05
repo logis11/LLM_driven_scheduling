@@ -4,8 +4,8 @@
 # shown as `python`, bound whole at its measured CPU total (9.10 D12, D17, D85).
 # The segment is the smallest whole second by which the run ends under every
 # policy — 2 s + the job's CPU and blocks + the editor's CPU as compiled under
-# the file's seed, 1,611.161 s — so the turnaround term reads a finished job
-# (D78's arithmetic); focus keeps the 2 s margins.
+# the file's seed, 1,981.579 s — so the turnaround term reads a finished job
+# (D78's arithmetic; 13.3 D40); focus keeps the 2 s margins.
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
 meta:
   id: c1-ml-train
@@ -13,18 +13,18 @@ meta:
   demand: calibration
 
 segments:
-  - {from: 0s, to: 1612s, mode: ml-train, attributes: {background_wanted: true},
+  - {from: 0s, to: 1982s, mode: ml-train, attributes: {background_wanted: true},
      scenario: [S11, S12]}
 
 tasks:
   - {id: editor, name: code, archetype: code-editor,
-     arrive: 0s, depart: 1612s}
+     arrive: 0s, depart: 1982s}
   - {id: hog, name: python, archetype: cpu-batch, arrive: 2s,
      bind: {total_work: 1389.885s, program: python3},
      source: {total_work: "meas-ci:background:2026-10-03", program: [pytorch-examples, "meas-ci:background:2026-10-03"]}}
 
 input:
-  - {from: 2s, to: 1610s, task: editor}
+  - {from: 2s, to: 1980s, task: editor}
 
 focus:
-  - {from: 0s, to: 1612s, task: editor}
+  - {from: 0s, to: 1982s, task: editor}

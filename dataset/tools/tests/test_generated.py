@@ -67,7 +67,8 @@ def test_departs_form_moves_every_task_at_the_boundary_and_scales_the_batch_job(
     editor, build = task(data, "editor-s0"), task(data, "build-s0")
     assert (editor["arrive"], editor["depart"]) == ("0s", "60s")
     assert build["arrive"] == "2s" and "depart" not in build
-    assert build["bind"] == {"spawn_count": round(2908 * 58 / 1592), "parallelism_cap": 8, "child_name": "cc1"}
+    # the C1 build alive 2–1,717 s (13.3 D40)
+    assert build["bind"] == {"spawn_count": round(2908 * 58 / 1715), "parallelism_cap": 8, "child_name": "cc1"}
     assert build["source"] == {"spawn_count": "design", "parallelism_cap": "convention",
                                "child_name": "meas-ci:build:2026-09-18"}
     for tid in ("writer-s1", "browser-s1", "renderers-s1", "mail-s1"):
@@ -88,7 +89,7 @@ def test_focus_form_keeps_a_alive_to_the_end_and_moves_the_input_with_the_focus(
     batch job is sized to the 118 s it is alive in."""
     departs, focus = composed(layer, "tr-compile-to-office-departs"), composed(layer, "tr-compile-to-office-focus")
     assert task(focus, "editor-s0")["depart"] == "120s"
-    assert task(focus, "build-s0")["bind"]["spawn_count"] == round(2908 * 118 / 1592)
+    assert task(focus, "build-s0")["bind"]["spawn_count"] == round(2908 * 118 / 1715)
     assert [(w["task"], w["from"], w["to"]) for w in focus["input"]] == [(w["task"], w["from"], w["to"])
                                                                          for w in departs["input"]]
     assert [(f["task"], f["from"], f["to"]) for f in focus["focus"]] == [(f["task"], f["from"], f["to"])
@@ -156,18 +157,25 @@ def test_a_two_second_segment_has_no_input_window_and_its_batch_job_arrives_at_i
     assert (task(data, "browser-s1")["arrive"], task(data, "browser-s1")["depart"]) == ("60s", "62s")
     assert [(f["task"], f["from"], f["to"]) for f in data["focus"]][1] == ("browser-s1", "60s", "62s")
     hog = task(data, "hog-s2")
-    assert hog["arrive"] == "64s" and hog["bind"] == {"total_work": "50.070s", "program": "python3"}
+    # the C1 run alive 2–1,982 s (13.3 D40)
+    assert hog["arrive"] == "64s" and hog["bind"] == {"total_work": f"{round(1389.885 * 58 / 1980, 3):.3f}s",
+                                                      "program": "python3"}
     assert hog["source"] == {"total_work": "design", "program": ["pytorch-examples", "meas-ci:background:2026-10-03"]}
     short = composed(layer, "rt-browsing-to-ml-train-2s")
     hog = task(short, "hog-s1")
-    assert hog["arrive"] == "60s" and hog["bind"]["total_work"] == f"{round(1389.885 * 2 / 1610, 3):.3f}s"
+    assert hog["arrive"] == "60s" and hog["bind"]["total_work"] == f"{round(1389.885 * 2 / 1980, 3):.3f}s"
 
 
 def test_an_unscaled_bound_value_keeps_its_source_tag(layer):
-    """A 60 s segment from a 60 s C1 file: the index's work is the C1's and so is its tag (spec invariant)."""
-    data = composed(layer, "tr-indexing-to-dev-departs")
-    hog = task(data, "hog-s0")
-    assert hog["bind"] == {"total_work": "39.435s"} and hog["source"] == {"total_work": "meas-ci:background:2026-10-02b"}
+    """A 60 s segment from a 60 s C1 file: the export's work is the C1's and so is its tag (spec invariant). The index's
+    C1 file runs 69 s (13.3 D40), so a 60 s segment scales it, labelled design."""
+    data = composed(layer, "tr-render-to-dev-departs")
+    bulk = task(data, "bulk-s0")
+    assert bulk["bind"] == {"total_work": "whole", "program": "kdenlive_render"}
+    assert bulk["source"] == {"total_work": "meas-ci:background:2026-10-03c",
+                              "program": ["kdenlive", "meas-ci:background:2026-10-03c"]}
+    hog = task(composed(layer, "tr-indexing-to-dev-departs"), "hog-s0")
+    assert hog["bind"] == {"total_work": f"{round(39.435 * 58 / 67, 3):.3f}s"} and hog["source"] == {"total_work": "design"}
     game = task(composed(layer, "tr-gaming-to-dev-departs"), "game-s0")
     assert game["bind"]["lane_share"] == 0.9 and game["source"] == {"lane_share": "design",
                                                                      "member_names": "lavd-ossna24:s16"}
@@ -360,7 +368,8 @@ def test_a_cross_mode_cell_is_the_focus_form_with_the_focus_kept_on_a(layer):
     cell = composed(layer, "dx-office-with-compile")
     twin = composed(layer, "tr-office-to-compile-focus")
     assert cell["tasks"] == twin["tasks"]
-    assert task(cell, "build-s1")["bind"]["spawn_count"] == 106 and task(cell, "build-s1")["source"]["spawn_count"] == "design"
+    assert task(cell, "build-s1")["bind"]["spawn_count"] == round(2908 * 58 / 1715)
+    assert task(cell, "build-s1")["source"]["spawn_count"] == "design"
     assert spans(cell["segments"]) == [(0, 60 * S), (60 * S, 120 * S)]
     assert [s["mode"] for s in cell["segments"]] == ["office", "office"]
     assert cell["segments"][0]["scenario"] == ["S1", "S2", "S4"]

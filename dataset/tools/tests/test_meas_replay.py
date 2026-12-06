@@ -67,5 +67,6 @@ def test_the_document_carries_the_landing_and_encodes_byte_stable():
     assert rep["phase_us"] == 700_000_000 and rep["comms"] == ["chrome"] and rep["streams"] == [[[0, 1, 0]]]
     assert rf.encode(doc) == rf.encode(dict(reversed(list(doc.items()))))
     assert rf.SOURCES["cpu-batch"]["program"] == "python3" and rf.SOURCES["cpu-batch"]["repeat"] == "6"
-    assert {s["kind"] for s in rf.SOURCES.values()} == {"wakes", "cycles", "runs"}
-    assert set(rf.SOURCES) == {"web-browser", "renderer-hidden", "video-call", "package-upgrade", "cpu-batch"}
+    # the entries still compiled from tables (13.3 spec, decision 18): web-browser and video-call replay their threads
+    assert {s["kind"] for s in rf.SOURCES.values()} == {"wakes", "runs"}
+    assert set(rf.SOURCES) == {"renderer-hidden", "package-upgrade", "cpu-batch"}

@@ -1,6 +1,6 @@
 # 7권 · Build gate, manifest, CI, tests: 같은 바이트를 보장하는 장치
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **아무도 commit하지 않는 `build/`가 어떻게 모두에게 같은 파일임이 보장되고, 무엇이 그것을 지키나.**
 
@@ -344,7 +344,7 @@ core manifest의 `inputs`는 33개입니다. 2026-10-17의 목록은 다음과 �
 | `dataset/replay/replay-video-call.json.gz` | `fbf0b9e9833b` |
 | `dataset/replay/replay-web-browser.json.gz` | `c433285bdea5` |
 
-여기 나온 세 종류의 stream을 정리합니다. `stimulus stream`은 SWELL-KW 연구의 실제 키 입력 기록에서 뽑은 키 입력 시각열로, 편집기 같은 interactive task의 `input` 창에 재생됩니다(`dataset/stimulus/`). `launch stream`은 application이 파일 중간에 시작될 때 그 시작 단계의 wake들을 관찰된 그대로 재생하는 데 쓰입니다(`dataset/launch/`, entry 열 개에 하나씩, 측정 campaign 권). `replay stream`은 측정 campaign의 반복 하나에서 관찰한 stream으로, `trace-replay` variant가 sampling 대신 그대로 재생합니다(`dataset/replay/`, entry 여섯 개에 하나씩). 파일의 `kind`가 행의 모양을 정하며, 셋입니다. `code-editor`, `web-browser`, `renderer-hidden`은 wake 순서와 각 wake의 run(`wakes`), batch job인 `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`), 영상 통화 `video-call`은 매 cycle의 시작, work, 길이(`cycles`)입니다. compiler의 `_replay_window`는 entry가 요구하는 종류와 파일의 `kind`가 다르면 build를 실패시킵니다. variants manifest의 `replay` 항목을 보면 네 replay variant 파일은 모두 batch job 하나의 run을 재생하고(`c7-dev`, `c7-browsing`, `c7-meeting`은 upgrade, `c2-p1a`는 `python3`), 그 옆에서 `c7-dev`와 `c2-p1a`는 편집기의 wake를, `c7-browsing`은 browser와 renderer 네 개의 wake를, `c7-meeting`은 통화의 cycle을 재생합니다.
+여기 나온 세 종류의 stream을 정리합니다. `stimulus stream`은 SWELL-KW 연구의 실제 키 입력 기록에서 뽑은 키 입력 시각열로, 편집기 같은 interactive task의 `input` 창에 재생됩니다(`dataset/stimulus/`). `launch stream`은 application이 파일 중간에 시작될 때 그 시작 단계의 wake들을 관찰된 그대로 재생하는 데 쓰입니다(`dataset/launch/`, entry 열 개에 하나씩, 측정 campaign 권). `replay stream`은 측정 campaign의 반복 하나에서 관찰한 stream으로, `trace-replay` variant가 sampling 대신 그대로 재생합니다(`dataset/replay/`, 아직 표로 compile하는 entry 셋에 하나씩; 13.3 spec 결정 18). 파일의 `kind`가 행의 모양을 정합니다. `renderer-hidden`은 wake 순서와 각 wake의 run(`wakes`), batch job인 `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`)입니다. 주기 entry의 cycle(`cycles`)도 compiler가 읽을 수 있지만, 그 kind의 유일한 흐름이던 `video-call`의 것은 `web-browser`의 것과 함께 13.3에서 지워졌고(13.3 changelog D44), `code-editor`의 것은 13.3의 첫 step에서 지워졌습니다. 세 entry가 기록된 thread를 재생하게 되었기 때문입니다. compiler의 `_replay_window`는 entry가 요구하는 종류와 파일의 `kind`가 다르면 build를 실패시킵니다. variants manifest의 `replay` 항목을 보면 네 replay variant 파일은 모두 batch job 하나의 run을 재생하고(`c7-dev`, `c7-browsing`, `c7-meeting`은 upgrade, `c2-p1a`는 `python3`), 그 옆에서 `c7-browsing`은 숨은 탭 renderer 네 개의 wake를 재생합니다. 편집기, browser, 통화는 trace-replay set에서도 기록된 thread를 재생하고, 그 재생은 `replay` 항목에 thread 재생의 기록으로 남습니다.
 
 목록은 `compile.py`의 `input_files` 함수가 만듭니다. library, schema, `compile.py`, `wlc/*.py`(정렬), `stimulus/*.jsonl`(정렬), `launch/*.json.gz`(정렬), `replay/*.json.gz`(정렬)입니다. timeline 파일은 이 목록에 없습니다. timeline은 각 artifact의 `meta.derived_from`에 git blob hash로 이미 들어가 있어서, timeline을 고치면 그 timeline의 artifact hash가 바뀌기 때문입니다. docstring이 "The files the compile reads besides the timelines, pinned by content in the manifest's `inputs`"라고 적는 이유입니다.
 
@@ -435,7 +435,7 @@ variants manifest는 구조가 다릅니다. `inputs` 세 개와 `artifacts` 78�
 
 "coreset-single/c2-p1a@replay.workload.json":
   {"base": "coreset-single/c2-p1a.workload.json", "base_sha256": "0b65a6ee…",
-   "replay": {"editor": {"offset_us": 243964687, "stream": "replay-code-editor"},
+   "replay": {"editor.t018": {"entry": "code-editor", "slices": […], …},
               "hog": {"offset_us": 0, "stream": "replay-cpu-batch-python3"}},
    "set": "replay", "sha256": "2f726c9e…",
    "transform": {"streams": {…}, "transform": "trace-replay"}, "utilization": 14.5036}
@@ -1502,7 +1502,8 @@ def test_the_definition_names_the_sixteen_modes_the_240_pairs_and_the_five_sets(
 
 | 파일 | test 수 | 무엇을 확인하나 |
 |---|---|---|
-| `test_variants_replay.py` | 2 | trace-replay set의 library 사본이 각 entry를 그 stream으로 가리키는지, replay variant의 report가 task별 재생 내용을 적는지. compiled core가 없으면 skip |
+| `test_variants_replay.py` | 3 | trace-replay set의 library 사본이 각 entry를 그 stream으로 가리키는지, replay variant의 report가 task별 재생 내용을 적는지, 기록된 thread를 재생하는 entry는 바꾸지 않는지(13.3 spec 결정 18). compiled core가 없으면 skip |
+| `test_variants_corners.py` | 2 | corner set이 표로 compile하는 entry는 표를, 기록된 thread를 재생하는 entry는 이름 붙은 thread의 run이나 바깥 wake 사이 간격을 재생 흐름에서 키우거나 줄이는지, thread 이름이 없는 값은 거부하는지(13.3 changelog D44) |
 | `test_replay_compile.py` | 12 | replay stream으로 compile하는 규칙: seed로 정한 연속 구간, operation이 replay보다 우선, task group이 서로 다른 stream을 받음, stream이 task보다 짧으면 build 실패, kind가 틀리면 build 실패, linter가 stream 파일을 요구 |
 | `test_launch_compile.py` | 6 | 파일 중간에 시작한 task가 launch 단계를 재생한 뒤 정상 상태로 감, 0초에 시작한 task는 그대로, linter가 launch stream 파일을 요구 |
 
@@ -1751,7 +1752,7 @@ C7 그룹의 interactive counterpart는 C1 base의 처음 C초를 잘라 원하�
 - `deriver` — variant recipe를 실행하는 `wlc/deriver.py`. (4.3)
 - `slice_of` — 파생 파일의 input 창이 base의 어느 창을 잘라 낸 것인지 적는 field. compiler는 base 창 기준으로 stimulus offset을 뽑습니다. (8.7)
 - `stimulus stream` — 실제 키 입력 기록(SWELL-KW)에서 뽑은 키 입력 시각열, `dataset/stimulus/`. (2.4)
-- `replay stream` — 측정의 반복 하나에서 관찰한 stream을 `trace-replay` variant의 재생용으로 담은 파일, `dataset/replay/`. `kind`에 따라 wake 순서(`wakes`), batch job의 run과 그 뒤의 block(`runs`), 주기 task의 cycle(`cycles`)을 담습니다. (2.4)
+- `replay stream` — 측정의 반복 하나에서 관찰한 stream을 `trace-replay` variant의 재생용으로 담은 파일, `dataset/replay/`, 아직 표로 compile하는 entry 셋의 것. `kind`에 따라 wake 순서(`wakes`)나 batch job의 run과 그 뒤의 block(`runs`)을 담습니다. compiler는 주기 task의 cycle(`cycles`)도 읽지만 그 kind의 흐름은 이제 없습니다. (2.4)
 - `launch stream` — application이 파일 중간에 시작될 때의 시작 단계 wake를 담은 파일, `dataset/launch/`. compiler가 읽고, 2026-10-15부터 manifest의 `inputs`에 있습니다(9.23 D11). (2.4)
 - `build product` — 입력에서 언제든 다시 만들 수 있어 commit하지 않는 산출물. `build/`와 `generated/`가 그렇습니다. (1.5)
 

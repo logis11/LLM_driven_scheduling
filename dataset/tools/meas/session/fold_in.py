@@ -22,13 +22,14 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 from meas.distribution import yaml_table  # noqa: E402
+from meas import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 16, 26)
 
 TAG = "meas-ci:session:2026-09-24"
 PHASE = "steady"
 CONTROL = {}   # archetype id -> the untraced control's reading for its notes
-# 13.3: what the per-thread replay states of the entry (decision 19)
+# 13.3: what the per-thread replay states of the entry beside meas/corrected.py's statement (decision 19)
 THREAD_NOTES = {
-    "compositor-shell": "13.3: the entry replays its recorded threads, each a task — the main thread, `gmain` and the four `JS Helper` threads — the main thread's wakes of its helpers among the wakes replayed (changelog D27). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 9): how often the main thread wakes its helpers in a session in use is not measured. The records hold the locked, blanked session alone, where the main thread wakes the `JS Helper` threads 412 to 432 times in a 1800 s phase (13.2's audit).",
+    "compositor-shell": "Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 9): how often the main thread wakes its helpers in a session in use is not measured. The records hold the locked, blanked session alone, where the main thread wakes the `JS Helper` threads 412 to 432 times in a 1800 s phase (13.2's audit).",
 }
 IDS = {"gnome-shell": "compositor-shell", "pipewire": "audio-server", "systemd": "service-manager",
        "dbus-daemon": "message-bus"}
@@ -326,6 +327,8 @@ def entry(prog, e, run, within):
     if prog in WINDOWS_STATED:
         scope += WINDOWS_STATED[prog] + " "
     scope += "Values are this software on this machine, not desktop truth (9.5 D10)."
+    if IDS[prog] in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(IDS[prog])
     out += ["      scope: >-", "        " + scope]
 
     woke = {c.split("/", 1)[0] for c in e["threads"]}
@@ -354,10 +357,11 @@ def entry(prog, e, run, within):
             + (", the repeats that met the cron session" if set(s["repeats"]) == cron else "")
             + f"), {s['wakes_per_s']} wakes/s over the pool"
             for s in spor for c in s.get("comms", [s["comm"]])) + "."
-    if IDS[prog] in THREAD_NOTES:   # before the control reading, which closes the notes
-        notes += " " + THREAD_NOTES[IDS[prog]]
     if IDS[prog] in CONTROL:   # the untraced control's reading (its record's `notes`)
         notes += " " + CONTROL[IDS[prog]]
+    if IDS[prog] in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions
+        #                                    16, 19, 26)
+        notes = corrected.notes(IDS[prog], THREAD_NOTES.get(IDS[prog], "")) + " " + notes
     out += ["    modeling_notes: >-", "      " + notes]
     return "\n".join(out)
 

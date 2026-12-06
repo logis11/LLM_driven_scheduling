@@ -463,6 +463,10 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
     for entry in arrivals:
         if entry.get("process") is not None and entry["process"] not in by_proc:
             errors.append(f"{prefix}{entry['id']}: process {entry['process']!r} is not in the processes list")
+    # 13.3 D41: a child is counted under a listed entry, one with pinned times, never under another child
+    for p in processes:
+        if "parent" in p and "t_arrive" not in by_proc.get(p["parent"], {}):
+            errors.append(f"{prefix}process {p['id']!r}: its parent {p['parent']!r} is not a listed entry")
 
     # 9.17: the focus track names top-level tasks within their pinned lifetimes, in time order, never overlapping;
     # 13.3 D9: or a listed process within its pinned lifetime
@@ -471,8 +475,9 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
     for win in focus:
         if "process" in win:
             what, held = win["process"], by_proc.get(win["process"])
+            held = held if held and "t_arrive" in held else None   # a child has no pinned lifetime to hold it in
             life = (held["t_arrive"], held.get("t_depart")) if held else None
-            missing = f"{prefix}focus names {what!r}, not a listed process"
+            missing = f"{prefix}focus names {what!r}, not a listed process with pinned times"
         else:
             what, held = win["task"], by_id.get(win["task"])
             life = (held["t"], held.get("depart")) if held else None

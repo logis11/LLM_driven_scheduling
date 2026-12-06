@@ -1,6 +1,7 @@
 # dataset/thread-streams.yaml — where the per-thread streams of the replayed entries are kept (13.3 spec,
 # decision 13): for each entry the GitHub release holding its streams, the raw campaign they are folded from
-# (`source`, a dataset/meas-releases.yaml tag) and each asset's name, SHA-256 and size. Written by
+# (`source`, a dataset/meas-releases.yaml tag) and each asset's name, SHA-256 and size, with every thread key of
+# the entry's repeats (`keys`) and the processes its steady phases list (`lasting`, 13.3 D41). Written by
 # `dataset/tools/fetch_streams.py --register` from dataset/tools/meas/thread_fold_in.py's output; read by the same
 # tool, which fetches each asset into dataset/threads/ and verifies it, and by the compiler, which pins each stream
 # it reads by content in the manifest.
@@ -308,6 +309,9 @@ entries:
     - - mpv
       - 0
       - worker
+      - 0
+    lasting:
+    - - mpv
       - 0
     release: threads-audio-player-2026-11-30
     repo: logis11/LLM_driven_shceduling
@@ -925,6 +929,21 @@ entries:
       - 1
       - element-desktop
       - 0
+    lasting:
+    - - gpu-process
+      - 0
+    - - main
+      - 0
+    - - renderer
+      - 0
+    - - utility:audio.mojom.AudioService
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+    - - zygote
+      - 0
+    - - zygote
+      - 1
     release: threads-chat-client-2026-12-01
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:desktop:2026-09-20
@@ -1678,6 +1697,37 @@ entries:
       - 3
       - code
       - 1
+    lasting:
+    - - gpu-process
+      - 0
+    - - main
+      - 0
+    - - main:copilot-linux-x64/index.js
+      - 0
+    - - main:jsonServerMain
+      - 0
+    - - main:tsse
+      - 0
+    - - main:tsse
+      - 1
+    - - main:typingsInstaller.js
+      - 0
+    - - renderer
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+    - - utility:node.mojom.NodeService
+      - 2
+    - - utility:node.mojom.NodeService
+      - 3
+    - - zygote
+      - 0
+    - - zygote
+      - 1
     release: threads-code-editor-2026-11-29
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-25
@@ -1855,6 +1905,9 @@ entries:
     - - gnome-shell
       - 0
       - gnome-shell
+      - 0
+    lasting:
+    - - gnome-shell
       - 0
     release: threads-compositor-shell-2026-12-01
     repo: logis11/LLM_driven_shceduling
@@ -5004,6 +5057,35 @@ entries:
       - 31
       - x86_64-linux-gn
       - 0
+    lasting:
+    - - pv-adverb
+      - 0
+    - - srt-bwrap
+      - 0
+    - - srt-logger
+      - 0
+    - - srt-logger
+      - 1
+    - - steam
+      - 0
+    - - steam-runtime-l
+      - 0
+    - - steamwebhelper
+      - 0
+    - - steamwebhelper
+      - 1
+    - - steamwebhelper
+      - 2
+    - - steamwebhelper
+      - 3
+    - - steamwebhelper
+      - 4
+    - - steamwebhelper
+      - 5
+    - - steamwebhelper
+      - 6
+    - - steamwebhelper
+      - 7
     release: threads-game-client-2026-12-01
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:desktop:2026-09-20
@@ -5616,6 +5698,15 @@ entries:
       - 0
       - script-fu
       - 0
+    lasting:
+    - - gimp
+      - 0
+    - - script-fu
+      - 0
+    - - script-fu
+      - 1
+    - - script-fu
+      - 2
     release: threads-image-editor-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
@@ -10036,6 +10127,15 @@ entries:
       - 0
       - xdg-user-dirs-u
       - 0
+    lasting:
+    - - RDD Process
+      - 0
+    - - WebExtensions
+      - 0
+    - - crashhelper
+      - 0
+    - - thunderbird-bin
+      - 0
     release: threads-mail-client-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-27
@@ -10345,6 +10445,11 @@ entries:
     - - uname
       - 0
       - uname
+      - 0
+    lasting:
+    - - oosplash
+      - 0
+    - - soffice.bin
       - 0
     release: threads-office-writer-2026-11-30c
     repo: logis11/LLM_driven_shceduling
@@ -11336,6 +11441,33 @@ entries:
       - 1
       - chrome
       - 0
+    lasting:
+    - - gpu-process
+      - 0
+    - - main
+      - 0
+    - - renderer
+      - 0
+    - - renderer
+      - 1
+    - - renderer
+      - 2
+    - - renderer
+      - 3
+    - - utility:audio.mojom.AudioService
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+    - - utility:video_capture.mojom.VideoCaptureService
+      - 0
+    - - zygote
+      - 0
+    - - zygote
+      - 1
     release: threads-video-call-2026-11-30
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:playback:2026-09-20
@@ -12016,6 +12148,9 @@ entries:
       - 0
       - kdenlive_render
       - 54
+    lasting:
+    - - kdenlive
+      - 0
     release: threads-video-editor-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
@@ -12243,6 +12378,9 @@ entries:
     - - mpv
       - 0
       - worker
+      - 0
+    lasting:
+    - - mpv
       - 0
     release: threads-video-player-2026-11-30
     repo: logis11/LLM_driven_shceduling
@@ -13964,6 +14102,31 @@ entries:
       - 1
       - chrome
       - 0
+    lasting:
+    - - gpu-process
+      - 0
+    - - main:page.html
+      - 0
+    - - renderer
+      - 0
+    - - renderer
+      - 1
+    - - renderer
+      - 2
+    - - renderer
+      - 3
+    - - renderer
+      - 4
+    - - utility:network.mojom.NetworkService
+      - 0
+    - - utility:on_device_model.mojom.OnDeviceModelService
+      - 0
+    - - utility:storage.mojom.StorageService
+      - 0
+    - - zygote
+      - 0
+    - - zygote
+      - 1
     release: threads-web-browser-2026-11-30b
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-20

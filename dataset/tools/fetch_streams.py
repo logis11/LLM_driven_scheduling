@@ -76,11 +76,16 @@ def fetch(entries, only=None, source=None, cache=CACHE, check=False):
     return out
 
 
+# a launch, an operation and a batch job: the phases whose processes start partway through a file (13.3 spec,
+# decision 22); every other phase is the application's steady state
+PASSING = ("launch", "op", "job")
+
+
 def register(entries, entry, folded, release, repo, source):
     names = sorted(f for f in os.listdir(folded) if f.startswith(f"threads-{entry}-") and f.endswith(".json.gz"))
     if not names:
         raise SystemExit(f"no threads-{entry}-*.json.gz under {folded}")
-    assets, keys = [], set()
+    assets, keys, lasting = [], set(), set()
     for n in names:
         p = os.path.join(folded, n)
         asset = {"name": n, "sha256": sha256(p), "bytes": os.path.getsize(p)}
@@ -90,19 +95,24 @@ def register(entries, entry, folded, release, repo, source):
             asset["repeat"] = doc["repeat"]
             asset["phases"] = {k: v["span_us"] for k, v in sorted(doc["phases"].items())}
             keys.update(tuple(t["key"]) for ph in doc["phases"].values() for t in ph["threads"])
+            lasting.update((p["kind"], p["rank"]) for k, ph in doc["phases"].items() if k not in PASSING
+                           for p in ph["procs"])
         except (OSError, ValueError, KeyError):
             pass
         assets.append(asset)
     entries[entry] = {"release": release, "repo": repo, "source": source, "assets": assets}
     if keys:   # every thread key of the entry's repeats (D1), in order: a thread task's id is its index here
         entries[entry]["keys"] = [list(k) for k in sorted(keys)]
+    if lasting:   # the processes its steady phases' snapshots list, the application's lasting ones (13.3 D41)
+        entries[entry]["lasting"] = [list(k) for k in sorted(lasting)]
     return entries
 
 
 HEADER = """\
 # dataset/thread-streams.yaml — where the per-thread streams of the replayed entries are kept (13.3 spec,
 # decision 13): for each entry the GitHub release holding its streams, the raw campaign they are folded from
-# (`source`, a dataset/meas-releases.yaml tag) and each asset's name, SHA-256 and size. Written by
+# (`source`, a dataset/meas-releases.yaml tag) and each asset's name, SHA-256 and size, with every thread key of
+# the entry's repeats (`keys`) and the processes its steady phases list (`lasting`, 13.3 D41). Written by
 # `dataset/tools/fetch_streams.py --register` from dataset/tools/meas/thread_fold_in.py's output; read by the same
 # tool, which fetches each asset into dataset/threads/ and verifies it, and by the compiler, which pins each stream
 # it reads by content in the manifest.

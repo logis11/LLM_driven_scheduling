@@ -36,3 +36,21 @@ def test_a_stream_is_fetched_verified_kept_and_a_differing_one_refused(tmp_path)
     with pytest.raises(SystemExit):
         fs.fetch(entries, source=str(folded), cache=cache)
     assert not (tmp_path / "cache" / "threads-code-editor-r02.json.gz").exists()
+
+
+def test_an_entry_s_lasting_processes_are_those_its_steady_phases_list(tmp_path):
+    """13.3 D41: the processes the steady phases' snapshots list, not a launch's, an operation's or a job's."""
+    import gzip
+    import json
+    d = tmp_path / "folded"
+    d.mkdir()
+    proc = lambda kind, rank: {"pid": rank, "kind": kind, "rank": rank, "comm": kind}
+    doc = {"repeat": 1, "phases": {
+        "idle": {"span_us": 10, "procs": [proc("main", 0), proc("zygote", 0)], "threads": []},
+        "op": {"span_us": 10, "procs": [proc("main", 0), proc("render", 0)], "threads": []}}}
+    launch = {"repeat": 1, "phases": {"launch": {"span_us": 10, "procs": [proc("main", 0), proc("sh", 0)], "threads": []}}}
+    for name, body in (("threads-e-r01.json.gz", doc), ("threads-e-launch-r01.json.gz", launch)):
+        with gzip.open(d / name, "wt") as f:
+            json.dump(body, f)
+    entries = fs.register({}, "e", str(d), "t", "o/r", "c")
+    assert entries["e"]["lasting"] == [["main", 0], ["zygote", 0]]

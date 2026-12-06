@@ -23,6 +23,7 @@ if TOOLS not in sys.path:
 from meas.distribution import quantile_table, yaml_table  # noqa: E402
 from meas.desktop.pool import _cp  # noqa: E402  — campaign/pool.py, for its build census (9.5 D69)
 from meas.control_report import fold_reading  # noqa: E402  — the reading scoped to the phases the control ran
+from meas import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 16, 26)
 
 TAG = "meas-ci:desktop:2026-09-20"
 # the campaigns an entry may be folded from: 9.8's, and 9.10 D152's for the hidden renderer past its page thread's
@@ -435,6 +436,8 @@ def entry(app, e):
     if new and IDS[app] in SPAN_1005B:
         scope += SPAN_1005B[IDS[app]] + " "
     scope += "Values are this software on this machine, not desktop truth (9.5 D10)."
+    if IDS[app] in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(IDS[app])
     out += ["      scope: >-", "        " + scope]
 
     notes = ("Per-application archetype (9.5 D2): one task carries the "
@@ -455,6 +458,9 @@ def entry(app, e):
         notes += " " + APPROX[app]
     if IDS[app] in CONTROL:   # the untraced control's reading (its record's `notes`)
         notes += " " + CONTROL[IDS[app]]
+    if IDS[app] in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions
+        #                                   16, 26)
+        notes = corrected.notes(IDS[app]) + " " + notes
     out += ["    modeling_notes: >-", "      " + notes]
     return "\n".join(out)
 

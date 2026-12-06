@@ -192,17 +192,12 @@ def tier5_name(cell_id, real, letters, taken):
     raise ValueError(f"{cell_id}: no free tier-5 name for {real!r}")
 
 
-def _carrier_of(renamed, holder, all_names):
-    if set(renamed) == set(all_names):
-        return "all"
-    return "focus" if set(renamed) == {holder} else "others"
-
-
 def ladder_cells(defn, modes, sets):
     """9.20 decisions 5–7. Per mode and tier (4, 5), one cell per carrier form — every name, the focus holder's
     name alone, the other names alone — with cells whose name set coincides collapsed into the `all` cell (its
-    record lists every carrier it stands for); a form renaming nothing has no cell. Tier 3: the definition's cells,
-    the real opaque name with its source. One real name maps to one substitute within a file."""
+    record lists every carrier it stands for); a form renaming nothing has no cell. One real name maps to one
+    substitute within a file. Tier 3 is the C1 files that show a program's own opaque name as they stand (9.20
+    decision 6; 13.3 D43: render's and backup's among them once their jobs' trees replay)."""
     spec = defn["sets"]["familiarity-ladder"]
     L = parse_us(defn["segment_length"])
     table, letters = spec["tier4_names"], spec["tier5_letters"]
@@ -226,38 +221,65 @@ def ladder_cells(defn, modes, sets):
                     by_names[key]["grid"]["carriers"].append(carrier)
                     continue
                 cell_id = f"fl-{mode}-t{tier}-{carrier}"
-                if tier == 4:
-                    missing = [n for n in names if n not in table]
-                    if missing:
-                        raise ValueError(f"{cell_id}: no tier-4 name for {missing}")
-                    rename = {n: table[n] for n in names}
-                else:
-                    rename, taken = {}, set(known)
-                    for n in names:
-                        rename[n] = tier5_name(cell_id, n, letters, taken)
-                        taken.add(rename[n])
+                rename = {}
+                taken = set(known)
+                for n in names:
+                    rename[n] = substitute(cell_id, tier, n, table, letters, taken)
+                    taken.add(rename[n])
                 cell = _cell("familiarity-ladder", cell_id, mode, None, [(mode, 0, L, L)],
                              {"mode": mode, "tier": tier, "carrier": carrier, "carriers": [carrier],
                               "renamed": rename})
                 cell["rename"] = rename
+                cell["timeline_names"] = all_names
                 by_names[key] = cell
                 out.append(cell)
-        for real, entry in (spec.get("tier3") or {}).get(mode, {}).items():
-            cell_id = f"fl-{mode}-t3"
-            existing = next((c for c in out if c["id"] == cell_id), None)
-            if existing is None:
-                existing = _cell("familiarity-ladder", cell_id, mode, None, [(mode, 0, L, L)],
-                                 {"mode": mode, "tier": 3, "carrier": None, "carriers": [], "renamed": {},
-                                  "sources": {}})
-                existing["rename"] = {}
-                out.append(existing)
-            if real not in all_names:
-                raise ValueError(f"{cell_id}: {real!r} is not a name of c1-{mode}")
-            existing["rename"][real] = entry["name"]
-            existing["grid"]["renamed"][real] = entry["name"]
-            existing["grid"]["sources"][real] = entry["source"]
-            existing["grid"]["carrier"] = _carrier_of(existing["rename"], holder, all_names)
-            existing["grid"]["carriers"] = [existing["grid"]["carrier"]]
+    return out
+
+
+def substitute(cell_id, tier, real, table, letters, taken):
+    """A real name's substitute in one ladder cell: the tier-4 table's, or tier 5's keyed draw outside `taken`."""
+    if tier == 4:
+        if real not in table:
+            raise ValueError(f"{cell_id}: no tier-4 name for {real!r}")
+        return table[real]
+    return tier5_name(cell_id, real, letters, taken)
+
+
+def process_renames(cell, shown, defn, known):
+    """13.3 decision 24, D43: the `process_names` of a ladder file's replayed tasks — the names their processes show
+    beyond the timeline's, renamed with the application they belong to. `shown` is {task id: (renamed, {recorded
+    name, …})}: whether the cell renames the task's own name, and the names its drawn processes carry, the focus
+    process's recorded name left out (the compiler gives every process bearing it the task's name, D25). A shown name
+    that is a timeline name takes the cell's substitute where the cell renames it and keeps its own otherwise; any
+    other takes its own substitute at the cell's tier where its task is renamed — the tier-4 table's, or tier 5's
+    keyed draw — and keeps its own otherwise. One real name maps to one substitute within a file: a name a renamed
+    task would rename and another task shows as its own stops the build. Returns {task id: {real: substitute}}."""
+    spec = defn["sets"]["familiarity-ladder"]
+    table, letters = spec["tier4_names"], spec["tier5_letters"]
+    rename, tier = cell["rename"], cell["grid"]["tier"]
+    timeline_names = set(cell["timeline_names"])
+    taken = set(known) | set(rename.values())
+    subs, kept = {}, set()
+    for renamed, names in shown.values():
+        for n in names:
+            if n in timeline_names:
+                continue
+            if renamed:
+                if n not in subs:
+                    subs[n] = substitute(cell["id"], tier, n, table, letters, taken)
+                    taken.add(subs[n])
+            else:
+                kept.add(n)
+    both = sorted(set(subs) & kept)
+    if both:
+        raise ValueError(f"{cell['id']}: {both} shown by a renamed and an unrenamed application")
+    out = {}
+    for task_id, (renamed, names) in sorted(shown.items()):
+        mapping = {n: rename[n] for n in sorted(names) if n in timeline_names and n in rename}
+        if renamed:
+            mapping.update({n: subs[n] for n in sorted(names) if n in subs})
+        if mapping:
+            out[task_id] = mapping
     return out
 
 
@@ -342,25 +364,20 @@ def lint_grids(path, registry):
                     errors.append(f"{where}: program {program['name']!r}: total_work must be `span`")
         if name == "familiarity-ladder":
             if not set(spec.get("tiers") or []) <= {4, 5}:
-                errors.append(f"{where}: tiers must be among 4 and 5 (tier 3 is the `tier3` table's)")
+                errors.append(f"{where}: tiers must be among 4 and 5 (tier 3 is the C1 files as they stand)")
+            if "tier3" in spec:
+                errors.append(f"{where}: no `tier3` table: tier 3 is the C1 files as they stand (13.3 D43)")
             if not set(spec.get("carriers") or []) <= set(CARRIERS):
                 errors.append(f"{where}: carriers must be among {sorted(CARRIERS)}")
             letters = spec.get("tier5_letters")
             if not isinstance(letters, int) or letters < 1 or (chars is not None and letters > chars):
                 errors.append(f"{where}: tier5_letters must be a positive integer within the comm limit")
             table = spec.get("tier4_names") or {}
+            real_names = set(table) | {n for names in NAME_TIERS.values() for n in names} | set(COMPILER_NAMES)
             for real, fake in table.items():
                 check_name(f"{where}: tier4_names[{real!r}]", fake)
-                if fake in table:
+                if fake in real_names:
                     errors.append(f"{where}: tier-4 name {fake!r} is a real name")
             if len(set(table.values())) != len(table):
                 errors.append(f"{where}: tier-4 names are not distinct")
-            for mode, entries in (spec.get("tier3") or {}).items():
-                for real, entry in entries.items():
-                    check_name(f"{where}: tier3[{mode}][{real!r}]", entry.get("name"))
-                    source = entry.get("source")
-                    if not isinstance(source, str):
-                        errors.append(f"{where}: tier3[{mode}][{real!r}] carries no source tag")
-                    else:
-                        errors.extend(_check_tag(f"{where}: tier3[{mode}][{real!r}]", source, registry))
     return errors

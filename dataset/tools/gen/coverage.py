@@ -73,17 +73,18 @@ def render_generated(generated):
     return "\n".join(lines)
 
 
-def build(timelines_dir, manifest_paths):
-    """The whole coverage artifact: the core set's grid plus `generated`, one table per manifest."""
-    coverage = build_grid(timelines_dir)
+def build(timelines_dir, manifest_paths, library=None):
+    """The whole coverage artifact: the core set's grid plus `generated`, one table per manifest; `library`, the core
+    grid's replayed process names (`wlc.grid.build_grid`)."""
+    coverage = build_grid(timelines_dir, library)
     coverage["generated"] = build_generated_grid(manifest_paths)
     return coverage
 
 
-def write(timelines_dir, manifest_paths, out_path, check=False):
+def write(timelines_dir, manifest_paths, out_path, check=False, library=None):
     """Writes the artifact, or with `check` compares it with the committed one and writes nothing. Error strings."""
     try:
-        coverage = build(timelines_dir, manifest_paths)
+        coverage = build(timelines_dir, manifest_paths, library)
     except GridError as error:
         return [str(error)]
     content = (json.dumps(coverage, indent=2, sort_keys=True) + "\n").encode()

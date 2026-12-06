@@ -1,6 +1,6 @@
 # Docs index
 
-> Status: normative · Created 2026-08-27 · Updated 2026-11-29
+> Status: normative · Created 2026-08-27 · Updated 2026-12-06
 
 Prose only, organized by domain — one `##` section per area below, the full index table at the bottom. Statuses: **normative** (states what is; kept current) · **draft** (content real, form not final) · **record** (append-only history; never rewritten) · **memo** (a point-in-time note; never rewritten, a later fact appended as a dated correction). The research guidebook (`guidebook/vol-*`) carries no status header; its rows in the full index give the state its README lists for each volume (완성 complete, 초고 draft). Decision history lives in `_dev/archive/`; machine-read files live outside `docs/` (see the placement rule in `CLAUDE.md`).
 
@@ -28,7 +28,7 @@ Eight volumes on the workload dataset alone, end to end, in Korean with English 
 - [guidebook/dataset/05-the-generated-layer.md](guidebook/dataset/05-the-generated-layer.md) — 공부용 (Korean): why a generated layer, `grids.yaml` and the generator, the five sets cell by cell, the manifests' grid records, how a generated file is scored
 - [guidebook/dataset/06-grounding-measurement-verification.md](guidebook/dataset/06-grounding-measurement-verification.md) — 공부용 (Korean): citations and tags, the verification standard, the `meas-ci` campaigns and the stability rule, the 2026-09-13 findings, the audits, the slices as research
 - [guidebook/dataset/07-build-gate-manifests-ci-tests.md](guidebook/dataset/07-build-gate-manifests-ci-tests.md) — 공부용 (Korean): the seven manifests, blessing and pins, `make check` and the `--check` flags with worked failures, the `make` targets, CI and the runner, the test suites
-- [guidebook/dataset/08-decision-chronicle.md](guidebook/dataset/08-decision-chronicle.md) — 공부용 (Korean): the decisions from the 2026-08-23 design meeting to 9.23 with their recorded reasons, the reversals, what is open
+- [guidebook/dataset/08-decision-chronicle.md](guidebook/dataset/08-decision-chronicle.md) — 공부용 (Korean): the decisions from the 2026-08-23 design meeting to 9.23, Phase 10's open items and 11.3's re-measurement and second bless, with their recorded reasons, the reversals, what is open
 
 ## Research
 

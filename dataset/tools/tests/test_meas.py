@@ -761,6 +761,34 @@ def test_every_measured_scope_states_the_stability_rule_over_its_repeats(fold_95
         assert "a table read by the mean it carries, over every repeat's samples" in scope, aid
 
 
+def test_every_corrected_entry_states_the_correction_and_the_audit_verdict_it_answers(repo_root):
+    # the 13.3 spec, decisions 9, 16 and 26: each entry 13.3 corrected opens its notes with what the compiler reads in
+    # place of its tables, the 13.2 audit's verdict and the 13.3 changelog's numbers, and closes its scope with them; an
+    # interactive entry states the limit on a reply from outside the tree; its per-keystroke table says it is the tree's
+    import yaml
+    from meas import corrected
+    text = (repo_root / "dataset" / "archetypes.yaml").read_text()
+    lib = yaml.safe_load(text)["archetypes"]
+    replayed = {e["params"]["threads"]["entry"].split("-kdenlive_render")[0]
+                for e in lib.values() if (e.get("params") or {}).get("threads")}
+    assert replayed | {"game-download-idle"} == set(corrected.CORRECTED)   # every replayed entry, and no other
+    for aid in corrected.CORRECTED:
+        notes = lib[aid]["modeling_notes"]
+        if aid == "game-download-idle":   # its notes are its own class's; the statement closes them
+            assert notes.endswith(corrected.notes(aid, closing=False)), aid
+        else:   # the verdict first, then what the compiler reads with the changelog's numbers
+            verdict, reads = corrected.notes(aid, "").split(": the compiler reads", 1)
+            assert notes.startswith(verdict) and reads.split(" (13.3 changelog")[0] in notes, aid
+        assert ("13.2's audit" in notes and "13.3 changelog D" in notes
+                and (corrected.LIMIT in notes) == (aid in corrected.INTERACTIVE)), aid
+        assert lib[aid]["validation_stats"]["scope"].endswith(corrected.scope(
+            "game-download" if aid == "game-download-idle" else aid)), aid
+    assert lib["game-task-chain"]["modeling_notes"].startswith(corrected.GAME_CHAIN)
+    for aid in ("code-editor", "office-writer", "mail-client", "web-browser"):
+        block = text[text.index(f"\n  {aid}:\n"):]
+        assert corrected.INPUT_RUN + "\n      input_run:" in block[:block.index("\n    lifetime:")], aid
+
+
 def test_each_operation_carries_its_largest_run_on_its_origin_s_channel(fold_95):
     # timer wakes by origin, decision 17: the four measured operations' largest runs, one per window at its start;
     # every one's largest runs mostly wake on input, so on the event channel

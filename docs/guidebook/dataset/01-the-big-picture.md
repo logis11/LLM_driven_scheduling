@@ -1,6 +1,6 @@
 # 1권 · 데이터셋의 큰 그림
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **이 데이터셋은 무엇이고, 연구에서 어떤 일을 맡으며, 왜 이런 모양인가.**
 
@@ -417,7 +417,7 @@ task가 어떻게 끝나는지에 따라 수명은 세 가지로 나뉩니다(`d
 
 archetype마다 수명 class가 하나씩 정해져 있습니다. 2026-10-14 현재 `dataset/archetypes.yaml`의 29개 항목 가운데 17개가 `segment-bound`, 10개가 `finite`, 2개가 `spawned`입니다(tree에서 센 값).
 
-finite task에는 데이터셋 설계에서 자주 나오는 주의점이 하나 있습니다. 끝나는 시각이 scheduler에 달려 있으므로, 파일 길이가 짧으면 어떤 scheduler 아래에서는 작업이 파일 안에서 끝나지 못합니다. 그래서 batch 작업을 담은 C1 calibration group의 파일들은 "어떤 work-conserving 정책 아래서도 작업이 끝나는 가장 작은 정수 초"로 길이를 정했습니다(9.10 D78의 산술, `dataset/tools/end_bound.py`). `c1-compile`이 1,594초, `c1-transcode`가 4,762초나 되는 이유입니다. C2 intent pair group처럼 반대로 작업이 파일 끝을 넘어서까지 살아 있도록 설계한 파일도 있습니다(5장).
+finite task에는 데이터셋 설계에서 자주 나오는 주의점이 하나 있습니다. 끝나는 시각이 scheduler에 달려 있으므로, 파일 길이가 짧으면 어떤 scheduler 아래에서는 작업이 파일 안에서 끝나지 못합니다. 그래서 batch 작업을 담은 C1 calibration group의 파일들은 "어떤 work-conserving 정책 아래서도 작업이 끝나는 가장 작은 정수 초"로 길이를 정했습니다(9.10 D78의 산술, `dataset/tools/end_bound.py`). `c1-compile`이 1,717초, `c1-transcode`가 4,836초나 되는 이유입니다(13.3 changelog D34, D40). C2 intent pair group처럼 반대로 작업이 파일 끝을 넘어서까지 살아 있도록 설계한 파일도 있습니다(5장).
 
 ## 2.9 task가 스스로 선언하는 class: `declared_class`와 nice
 
@@ -948,7 +948,7 @@ core set의 파일은 일곱 group으로 나뉘고, 파일 이름의 앞자리 `
 
 각 group을 한두 문단으로 봅니다.
 
-**C1 calibration group.** mode마다 파일 하나, 열여섯 개입니다. 각 파일은 그 mode의 `true` 칸 하나를 담습니다. interactive와 periodic mode의 파일은 60초이고(`c1-office`, `c1-dev`, `c1-media` 등), batch 작업을 담은 파일은 그 작업이 어떤 정책에서도 끝나는 길이로 늘어나 있습니다(`c1-compile` 1,594초, `c1-ml-train` 1,612초, `c1-transcode` 4,762초, `c1-backup` 277초). 모두 `demand: calibration`이고 seed는 101–116입니다. building plan은 이 group의 역할을 "인식의 바닥, executor 대응의 확인, 그리고 정직한 기준선 — 가장 강한 이름 표(`strongest_name_table`)가 완벽한 점수를 받을 것으로 예상되는 곳"이라고 적습니다. 배포판의 catalogue를 재현한 `shipped_catalogue`는 그렇지 않습니다. ananicy-cpp가 대조하는 key로 세어 보면, 그 catalogue는 센 때의 core 파일 50개 가운데 7개에서만 파일이 묶는 모든 이름을 찾습니다(9.12 D109). generated layer 전체가 이 열여섯 파일의 task 묶음만으로 만들어지므로, C1 calibration group은 데이터셋 전체의 재료 상자이기도 합니다.
+**C1 calibration group.** mode마다 파일 하나, 열여섯 개입니다. 각 파일은 그 mode의 `true` 칸 하나를 담습니다. interactive와 periodic mode의 파일은 60초이고(`c1-office`, `c1-dev`, `c1-media` 등), batch 작업을 담은 파일은 그 작업이 어떤 정책에서도 끝나는 길이로 늘어나 있습니다(`c1-compile` 1,717초, `c1-ml-train` 1,982초, `c1-transcode` 4,836초, `c1-backup` 746초, `c1-indexing` 69초; 13.3 changelog D34, D40). 모두 `demand: calibration`이고 seed는 101–116입니다. building plan은 이 group의 역할을 "인식의 바닥, executor 대응의 확인, 그리고 정직한 기준선 — 가장 강한 이름 표(`strongest_name_table`)가 완벽한 점수를 받을 것으로 예상되는 곳"이라고 적습니다. 배포판의 catalogue를 재현한 `shipped_catalogue`는 그렇지 않습니다. ananicy-cpp가 대조하는 key로 세어 보면, 그 catalogue는 센 때의 core 파일 50개 가운데 7개에서만 파일이 묶는 모든 이름을 찾습니다(9.12 D109). generated layer 전체가 이 열여섯 파일의 task 묶음만으로 만들어지므로, C1 calibration group은 데이터셋 전체의 재료 상자이기도 합니다.
 
 **C2 intent pair group.** 세 쌍과 한 개입니다. 쌍의 두 파일은 첫 구간을 공유하고 두 번째 구간에서만 다릅니다. P1은 editor 옆의 training(`python`)과 editor 옆의 Tracker indexing(`tracker-miner-f`)입니다. 연구의 무게가 실리는 쌍이고(1.5), 두 번째 구간은 indexing의 측정된 CPU 총량인 39.435초입니다. P2는 게임 옆의 Steam download(`steam`, 원함)와 게임 옆의 자동 업데이트(`unattended-upgr`, 원치 않음)입니다. P3는 Kdenlive 옆의 export(`kdenlive_render`, mode `render`)와 Kdenlive 옆의 정기 backup(`deja-dup`, mode `backup`)입니다. 일곱 번째 파일 `c2-p2a-idle`은 `c2-p2a`의 download를 `idle` class로 바꾼 것으로, 판정 집합 밖에서 RQ0 gate spec의 "bounding check"만 읽습니다. 기록된 목적은 "일반 desktop이 download의 nice-10 작업을 다루는 방식을 위아래로 묶는 것"입니다(`dataset/README.md`).
 
@@ -1279,8 +1279,10 @@ daemon의 loader는 recognizer가 볼 자격이 있는 것만 남깁니다. `doc
 ```jsonc
 { "workload_id": "c1-compile",
   "tasks": [
-    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1594000000,
-      "focus": [ { "t_start": 0, "t_end": 1594000000 } ] },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000 },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000,
+      "focus": [ { "t_start": 0, "t_end": 1717000000 } ] },
+    /* 첫 항목과 같은 `code` 항목 13개 더: VS Code의 process, 이 파일에서 15개 */
     { "name": "make", "declared_class": "normal", "t_arrive": 2000000,
       "children": [ { "name": "as",     "declared_class": "normal", "count": 2908 },
                     { "name": "cc1",    "declared_class": "normal", "count": 2908 },
@@ -1290,7 +1292,7 @@ daemon의 loader는 recognizer가 볼 자격이 있는 것만 남깁니다. `doc
                     { "name": "sh",     "declared_class": "normal", "count": 2908 } ] } ] }
 ```
 
-`code`는 떠나는 시각이 고정되어 있으므로 projection이 그것을 압니다. `make`는 finite이므로 끝나는 시각이 없습니다. 언제 끝날지는 scheduling의 결과라 projection이 알 수 **없습니다**. spawn table의 자식들은 "어떤 자식이 생길지"가 compile 때 정해진 지식이므로 이름과 개수로 보이고, 부모의 수명에 붙어 있습니다. 각 자식이 언제 시작하고 끝나는지는 드러나는 시각이므로 없습니다.
+VS Code는 process마다 항목 하나이고(13.3 changelog D9), 그 가운데 main process가 focus를 쥡니다. `code`는 떠나는 시각이 고정되어 있으므로 projection이 그것을 압니다. `make`는 finite이므로 끝나는 시각이 없습니다. 언제 끝날지는 scheduling의 결과라 projection이 알 수 **없습니다**. spawn table의 자식들은 "어떤 자식이 생길지"가 compile 때 정해진 지식이므로 이름과 개수로 보이고, 부모의 수명에 붙어 있습니다. 각 자식이 언제 시작하고 끝나는지는 드러나는 시각이므로 없습니다.
 
 daemon은 이 projection에서 **telemetry**를 만듭니다. 고정된 사건(도착, 고정된 떠남, focus 구간의 경계)을 시각 순으로 걸으면서, 살아 있는 process 이름과 개수의 묶음, 그리고 focus를 쥔 process의 이름을 유지합니다. 그 묶음이 바뀔 때마다 snapshot 하나를 냅니다. snapshot 하나가 recognizer에게 묻는 한 번, 곧 **query point** 하나입니다.
 

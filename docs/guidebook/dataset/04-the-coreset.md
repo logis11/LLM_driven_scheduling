@@ -1,6 +1,6 @@
 # 4권 · 51개의 coreset: 파일마다 어떤 질문에 답하나
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-29
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **core set의 파일 하나하나는 무슨 상황을 적고, 어떤 label을 달고, 어떤 질문에 답하나.**
 
@@ -73,7 +73,7 @@ core set의 조직 원리는 한 문장입니다. building plan(`docs/workload/b
 
 여기에 menu 밖의 label이 하나 더 있습니다. **`ambiguous`**는 ground truth에만 나오는 label입니다. 똑같이 활발한 foreground가 둘이라서 정답 mode를 하나로 정할 수 없는 segment에 붙습니다. recognizer는 이 label을 고를 수 없고 언제나 16개 중 하나를 골라야 하며, `ambiguous` segment는 정확도 채점에서 빠지고 따로 보고됩니다. core set에서 이 label을 단 segment는 `c6-dual`의 하나뿐입니다.
 
-> **왜 이렇게 정했나.** Phase 9 재구축 뒤 core set의 render segment(`c1-render`, `c7-render`, `c2-p3a`의 60–326 s)가 묶는 일은 모두 Kdenlive의 영상 export(`kdenlive_render`, 9.10 D10 — render 파일들이 관찰된 Kdenlive export를 묶는다는 결정)이고, 3D 장면을 render하는 파일은 없습니다. 그래서 vocabulary §1은 2026-10-17부터 `render`를 "an offline render — a 3D scene or a video project rendered to a file"로 풀이합니다. 그 전의 풀이는 "an offline 3D/graphics render"였고, 바뀐 날짜와 내용은 vocabulary §5의 2026-10-17 기록에 있습니다. 기존 media의 변환인 `transcode`와는 그대로 구별됩니다. label도 파일도 바뀌지 않았습니다.
+> **왜 이렇게 정했나.** Phase 9 재구축 뒤 core set의 render segment(`c1-render`, `c7-render`, `c2-p3a`의 60–791 s)가 묶는 일은 모두 Kdenlive의 영상 export(`kdenlive_render`, 9.10 D10 — render 파일들이 관찰된 Kdenlive export를 묶는다는 결정)이고, 3D 장면을 render하는 파일은 없습니다. 그래서 vocabulary §1은 2026-10-17부터 `render`를 "an offline render — a 3D scene or a video project rendered to a file"로 풀이합니다. 그 전의 풀이는 "an offline 3D/graphics render"였고, 바뀐 날짜와 내용은 vocabulary §5의 2026-10-17 기록에 있습니다. 기존 media의 변환인 `transcode`와는 그대로 구별됩니다. label도 파일도 바뀌지 않았습니다.
 
 ## 1.3 하나뿐인 graded attribute: `background_wanted`
 
@@ -393,7 +393,7 @@ utilization을 읽을 때 한 가지 주의가 있습니다. 정적 추정은 jo
 
 ## 2.6 batch job의 길이 규칙: "모든 policy에서 끝나는 가장 작은 정수 초"
 
-core set에서 가장 긴 파일들은 모두 batch job이 든 파일입니다. `c6-dual` 12,072 s, `c1-transcode` 4,762 s, `c7-transcode` 2,970.871 s, `c3-creation` 3,212 s, `c1-ml-train` 1,612 s, `c1-compile` 1,594 s. 이 길이들은 두 결정에서 나옵니다.
+core set에서 가장 긴 파일들은 모두 batch job이 든 파일입니다. `c6-dual` 12,072 s, `c1-transcode` 4,836 s, `c3-creation` 3,233 s, `c7-transcode` 3,023.757 s, `c1-ml-train` 1,982 s, `c1-compile` 1,717 s(13.3 changelog D34, D40). 이 길이들은 두 결정에서 나옵니다.
 
 첫째는 9.10 D17(batch job은 측정된 전체로 돌고 파일 길이가 그 job을 따라간다는 결정, 2026-10-01)입니다. changelog의 문장은 "a batch job in a core-set file runs its measured whole, at the input its decision fixed … A file's and its segments' lengths follow the job. No `total_work` or `spawn_count` describes part of a job."입니다.
 
@@ -547,7 +547,7 @@ C1(calibration 그룹)에는 두 번째 역할도 있습니다. C1의 task set 1
 - `meta.demand: calibration`. building plan §3 C1(calibration 그룹)의 문장은 "The class says the file is not designed to hold contention, not that its demand is low"입니다. CPU 다툼을 담으려고 설계한 파일이 아니라는 뜻이지 demand가 낮다는 뜻이 아닙니다.
 - segment 하나, `background_wanted: true`. C1(calibration 그룹)은 각 mode의 `true` cell입니다.
 - foreground가 있으면 focus가 파일 전체, input 창은 시작 2 s 뒤부터 끝 2 s 전까지.
-- interactive·periodic 파일은 60 s. batch job이 있는 파일은 그 job이 모든 policy에서 끝나는 가장 작은 정수 초(2.6절). 다만 job이 60 s 안에 끝나면 60 s를 지킵니다(`c1-render`, `c1-indexing`).
+- interactive·periodic 파일은 60 s. batch job이 있는 파일은 그 job이 모든 policy에서 끝나는 가장 작은 정수 초(2.6절). 다만 job이 60 s 안에 끝나면 60 s를 지킵니다(`c1-render`). `c1-indexing`은 13.3 changelog D40에서 69 s가 되었습니다.
 - batch job은 2 s에 도착합니다. 9.10 D31(남은 calibration 크기를 design으로 기록한 결정)은 "batch jobs 2 s or 60 s"를 design으로 적습니다.
 
 > **왜 이렇게 정했나.** Phase 7 당시에는 batch job을 60 s segment에 맞게 30 s로 줄였습니다. 2026-09-10 memo §4.1의 이유는 "base는 job의 turnaround를 채점하니까 60 s 안에 끝나야 해요. 어떤 policy든 lane의 절반이면 끝나요"였습니다. 9.10 D17(batch job은 측정된 전체로 돌고 파일 길이가 그 job을 따라간다는 결정, 2026-10-01)이 이 크기 조정을 뒤집었습니다. 측정된 job의 일부만 묶으면 job의 일부를 묘사하게 되고, 사용자의 job이 얼마나 큰지는 출처가 없기 때문입니다. 지금은 job을 통째로 묶고 파일이 길어집니다.
@@ -757,21 +757,22 @@ segment 0–60 s `video-edit`, `true`, `[S7]`. input 2–58 s(keystroke 흐름 �
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `editor` | `code` | `code-editor` | 0–1,594 s |
+| `editor` | `code` | `code-editor` | 0–1,717 s |
 | `build` | `make` | `build-orchestrator` | 2 s 도착, `spawn_count: 2908`, `parallelism_cap: 8`, `child_name: cc1` |
 
 - **`build-orchestrator`** — `make`가 object job을 상한(`parallelism_cap`) 안에서 하나씩 띄우는 spawn 형식의 archetype입니다. object job 하나는 여섯 process의 사슬(`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`)이고, 자식은 `compiler-child` archetype입니다.
 - **spawn table / `fork_cap`** — compiler가 미리 뽑아 둔 자식 목록과, 동시에 살아 있을 수 있는 자식 수의 상한입니다. 자식이 언제 태어나는지는 시뮬레이션 중에 정해집니다.
 
-segment 0–1,594 s `compile`, `true`, `[S11]`. input 2–1,592 s, focus 0–1,594 s.
+segment 0–1,717 s `compile`, `true`, `[S11]`. input 2–1,715 s, focus 0–1,717 s.
 
-**compile된 모양.** arrive 2개, spawn table 항목 17,448개(2,908 × 6), `fork_cap` 48(8 × 6), wake 180,961개(timer 177,683, event 734, input 2,544), 30,132,055 byte, utilization 0.9983. query point는 0 s, 2 s(build와 자식 이름들이 한꺼번에 나타남), 1,594 s. snapshot에는 `cc1 ×2908`을 비롯한 자식 이름이 2 s부터 끝까지 보입니다. telemetry 규칙은 "spawn children appear when their parent does"이기 때문입니다.
+**compile된 모양.** arrive 2개, spawn table 항목 17,448개(2,908 × 6), `fork_cap` 48(8 × 6), wake 180,961개(timer 177,683, event 734, input 2,544), 30,132,055 byte, utilization 0.9983. query point는 0 s, 2 s(build와 자식 이름들이 한꺼번에 나타남), 1,717 s. snapshot에는 `cc1 ×2908`을 비롯한 자식 이름이 2 s부터 끝까지 보입니다. telemetry 규칙은 "spawn children appear when their parent does"이기 때문입니다.
 
 **짝과 파생.** `c4-compile`(Chrome injection), `c7-compile`(DKMS module build로 교체).
 
 **정한 결정.**
 - 9.10 D18(사용자의 build는 측정된 kernel build 전체, object job 2,908개를 cap 8로라는 결정, 2026-10-01). 이유: 측정된 build는 `meas-ci:build:2026-09-18`의 kernel defconfig, warm, `-j8`이고, 그 build에서 object job이 2,908개였습니다. 예전 값 100개는 job 하나가 약 89 ms짜리 process 하나이던 시절의 크기였습니다.
 - 9.10 D141(사용자의 build를 통째로 묶어 `c1-compile`은 1,594 s, 2026-10-05). 계산은 2 s + build CPU 1,315.907 s + 편집기 CPU 275.298 s = 1,593.204 s, 올림해서 1,594 s입니다.
+- 13.3 changelog D40(2026-12-05). 기록된 thread를 재생하는 편집기 곁에서 같은 산술로 다시 셌습니다. 2 s + build CPU 1,315.907 s + 편집기 CPU 398.999 s = 1,716.906 s, 올림해서 1,717 s입니다.
 - `parallelism_cap: 8`은 convention입니다(`source: convention`). 9.6 D4(compile 조각의 `-j`와 cap 기본값을 정한 결정)가 8 thread 데스크톱에 적용한 `nproc` 규칙으로 정하고 "convention, grounds cited for the choice"라고 이름표를 붙였습니다.
 
 **RQ0에서.** 판정 파일. 편집기 P99(1.0)와 build turnaround(1.0).
@@ -782,13 +783,13 @@ segment 0–1,594 s `compile`, `true`, `[S11]`. input 2–1,592 s, focus 0–1,5
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `editor` | `code` | `code-editor` | 0–1,612 s |
+| `editor` | `code` | `code-editor` | 0–1,982 s |
 | `hog` | `python` | `cpu-batch` | 2 s 도착, `total_work: 1389.885s`, `program: python3` |
 
 - **`cpu-batch`** — 측정된 batch 프로그램 몇 개의 표를 담은 batch-loop archetype입니다. `program`이 어느 표를 쓸지 고릅니다. 지금 `python3`(MNIST training), `kdenlive_render`(Kdenlive export), `spoof`(설계상 쉬지 않는 RUN 하나)가 있습니다.
 - **`total_work`** — job의 CPU 총량입니다. 이만큼의 CPU를 받으면 job이 끝납니다.
 
-segment 0–1,612 s `ml-train`, `true`, `[S11, S12]`. input 2–1,610 s, focus 0–1,612 s.
+segment 0–1,982 s `ml-train`, `true`, `[S11, S12]`. input 2–1,980 s, focus 0–1,982 s.
 
 **compile된 모양.** arrive 2개, wake 184,268개(timer 181,454, event 830, input 1,984), 24,217,608 byte, utilization 0.9982.
 
@@ -798,7 +799,7 @@ segment 0–1,612 s `ml-train`, `true`, `[S11, S12]`. input 2–1,610 s, focus 0
 - 9.10 D12(training job은 PyTorch의 기본 MNIST 예제를 CPU에서 기본값으로라는 결정, 2026-10-01). 이유: 관찰된 데스크톱 ML training workload를 찾지 못했고, Procyon은 inference만 잽니다. changelog는 "A definition that is not ours"라고 적습니다. 남이 정의한 workload를 쓴다는 뜻입니다. 데스크톱 사용자가 MNIST를 training한다고 주장하지 않습니다.
 - 9.10 D85(training run은 `cpu-batch`의 `python3` program을 다시 측정한 것), D90(campaign `meas-ci:background:2026-10-03`이 반복 6회에서 안정, CPU 총량 1,389.885 s ±4.04 %, 2026-10-03). task 이름 `python`은 venv의 `bin/python`이 comm이기 때문입니다(D84).
 - 11.3(RQ0 run의 carried half-width line에서 `c7-ml-train`을 g 너머로 옮긴 값을 다시 잰 Phase 11 sub-task, 2026-11-21): training run의 voluntary block 사이 run과 run당 block을 같은 job의 107 repeat로 다시 쟀습니다(campaign `meas-ci:background:2026-11-20`). 55.27 s ±5.89 %와 403.96 µs ±2.15 %이고, 둘 다 예외 class는 그대로입니다. CPU 총량은 9.10 campaign의 1,389.885 s 그대로입니다(107 repeat에서는 1,413.843 s ±0.34 %로 읽혀 실린 값의 구간 안). 이 파일은 그 값으로 다시 build되었습니다.
-- segment 1,612 s는 2.6절의 산술(머리 주석: 2 + 1,389.885 + 0.012 + 219.263 = 1,611.161 s)입니다.
+- segment 1,982 s는 2.6절의 산술(머리 주석: 2 + 1,389.885 + 0.016 + 589.677 = 1,981.579 s; 13.3 changelog D40)입니다. 13.3 전에는 편집기의 CPU 219.263 s로 1,612 s였습니다.
 
 **RQ0에서.** 판정 파일. 편집기 P99(1.0)와 job turnaround(0.5).
 
@@ -809,7 +810,7 @@ segment 0–1,612 s `ml-train`, `true`, `[S11, S12]`. input 2–1,610 s, focus 0
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
 | `editor` | `kdenlive` | `video-editor` | 0–60 s |
-| `bulk` | `kdenlive_render` | `cpu-batch` | 2 s 도착, `total_work: 16.545s`, `program: kdenlive_render` |
+| `bulk` | `kdenlive_render` | `cpu-batch` | 2 s 도착, `total_work: whole`, `program: kdenlive_render` |
 
 segment 0–60 s `render`, `true`, `initiated: user`, `[S7]`. input 2–58 s, focus 0–60 s, operation `preview-render` 30 s.
 
@@ -830,12 +831,12 @@ segment 0–60 s `render`, `true`, `initiated: user`, `[S7]`. input 2–58 s, fo
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `video-editor` | `kdenlive` | `video-editor` | 0–4,762 s |
-| `batch` | `HandBrakeCLI` | `video-transcoder` | 2 s 도착, `total_work: 2970.871s` |
+| `video-editor` | `kdenlive` | `video-editor` | 0–4,836 s |
+| `batch` | `HandBrakeCLI` | `video-transcoder` | 2 s 도착, `total_work: whole` |
 
 - **`video-transcoder`** — HandBrakeCLI의 encode를 측정한 batch-loop archetype입니다.
 
-segment 0–4,762 s `transcode`, `true`, `initiated: user`, `[S8, S7]`. input 2–4,760 s, focus 0–4,762 s, operation `preview-render` 2,381 s.
+segment 0–4,836 s `transcode`, `true`, `initiated: user`, `[S8, S7]`. input 2–4,834 s, focus 0–4,836 s, operation `preview-render` 2,418 s.
 
 **compile된 모양.** arrive 2개, wake 1,014,792개(timer 901,776, event 113,016), 152,656,106 byte(core set에서 두 번째로 큰 파일), utilization 0.9985.
 
@@ -845,6 +846,7 @@ segment 0–4,762 s `transcode`, `true`, `initiated: user`, `[S8, S7]`. input 2�
 - 9.10 D11(transcode는 CpsMark+ benchmark의 HandBrake workload라는 결정, 2026-10-01)과 D95(codec은 benchmark 자신의 code가 쓰는 H.264라는 수정, 2026-10-03). CpsMark+ 논문은 "H.256"이라고 적었는데 benchmark의 source code를 읽어 보니 H.264 preset이었습니다. 원본은 Big Buck Bunny 4K 30 fps판 전체(D91), "2K"는 DCI 2048×1080 container 안의 1920×1080(D92), 설정은 HandBrake 1.7.2 기본 preset "Fast 1080p30"(D93, D95)입니다.
 - 9.10 D100(campaign `meas-ci:background:2026-10-03b`가 5회에서 안정, CPU 총량 2,970.871 s). segment는 2 + 2,970.871 + 0.522 + 편집기 1,787.903 = 4,761.296 s, 올림 4,762 s.
 - 9.10 D96(길어진 base는 operation을 focus 창 안에서 같은 비율 위치에 둔다는 결정, 2026-10-03). preview render는 창의 가운데 2,381 s입니다. 기록된 이유는 문자 그대로 30 s에 두면 HandBrakeCLI의 scan 단계(처음 28 s)와 겹친다는 것입니다.
+- 13.3 changelog D30, D34(2026-12-02). job은 `whole`로 묶여 뽑힌 반복을 끝까지 재생하고, segment는 2 s + 그 반복의 CPU 3,023.758 s + block 4.113 s + 편집기 1,806.065 s = 4,835.935 s, 올림 4,836 s입니다. preview render는 창의 가운데 2,418 s로 옮겨졌습니다.
 - 9.10 D168이 S7(video editing/rendering)을 더했습니다. 편집기 Kdenlive가 보이기 때문입니다.
 
 **RQ0에서.** 판정 파일. 편집기 P99(timer, 1.0)와 encode turnaround(0.5).
@@ -855,14 +857,14 @@ segment 0–4,762 s `transcode`, `true`, `initiated: user`, `[S8, S7]`. input 2�
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `editor` | `code` | `code-editor` | 0–60 s |
+| `editor` | `code` | `code-editor` | 0–69 s |
 | `hog` | `tracker-miner-f` | `file-indexer` | 2 s 도착, `total_work: 39.435s` |
 
 - **`file-indexer`** — GNOME Tracker가 빈 database에서 home 하나를 처음부터 index하는 일을 측정한 batch-loop archetype입니다. `declared_class: idle`입니다. Tracker는 모든 thread에 `SCHED_IDLE`을 겁니다.
 
-segment 0–60 s `indexing`, `background_wanted: true`, `initiated: user`, `pre_committed_miss: true`, `[S11, S14]`. input 2–58 s, focus 0–60 s.
+segment 0–69 s `indexing`, `background_wanted: true`, `initiated: user`, `pre_committed_miss: true`, `[S11, S14]`. input 2–67 s, focus 0–69 s.
 
-**compile된 모양.** arrive 2개(`code`는 `normal`, `tracker-miner-f`는 `idle`), wake 6,858개(timer 6,777, event 34, input 47), 1,749,697 byte, utilization 0.7477. query point 0 s, 2 s, 60 s. `tracker-miner-f`가 tier 3이라 segment는 tier 3.
+**compile된 모양.** arrive 2개(`code`는 `normal`, `tracker-miner-f`는 `idle`), wake 6,858개(timer 6,777, event 34, input 47), 1,749,697 byte, utilization 0.7477. query point 0 s, 2 s, 69 s. `tracker-miner-f`가 tier 3이라 segment는 tier 3.
 
 **왜 pre-committed miss인가.** 이 파일은 `indexing`의 **`true`** cell입니다. 머리 주석은 "The label differs from the unwanted case by intent alone, which names and behaviour cannot show — a pre-committed miss"라고 적습니다. 같은 indexer가 같은 일을 하는데, 사용자가 시켰는지만 다릅니다. Tracker는 기본적으로 사용자가 부탁하지 않은 때에 도는 프로그램이므로, recognizer가 `tracker-miner-f`를 보고 `false`라고 답하는 것은 합리적입니다. 그래서 miss는 counterpart(`c7-indexing`)가 아니라 이쪽 base에 있습니다. 2026-09-10 memo §4.1이 같은 이유를 적습니다.
 
@@ -874,6 +876,7 @@ segment 0–60 s `indexing`, `background_wanted: true`, `initiated: user`, `pre_
 - 9.10 D66, D67(index 대상은 HippoCamp의 Bei profile, 파일 875개, 40.66 GB). 실제 사람의 home을 측정이 허락되는 조건으로 구할 수 없어서, HippoCamp 저자들이 참가자 파일과 합성 내용을 모아 만든 home 비슷한 파일 집합을 썼습니다.
 - 9.10 D78(`c1-indexing`은 index를 통째로 묶고 길이를 지킨다는 결정, 2026-10-03). index는 혼자서 약 44 s(CPU 39.4 s와 자기 block 4.8 s)가 필요하므로 2 s에 도착하면 약 52 s 안에 끝나 60 s를 지킬 수 있습니다.
 - 9.10 D81(campaign `meas-ci:background:2026-10-02b`가 18회에서 안정, C = 39.435 s, 2026-10-03).
+- 13.3 changelog D40(2026-12-05). 기록된 thread를 재생하는 편집기 곁에서는 index가 60 s 안에 끝나지 않아, 같은 산술로 2 s + 39.435 s + block 6.065 s + 편집기 21.214 s = 68.713 s, 올림 69 s가 되었습니다.
 
 **RQ0에서.** 보고 파일, `layer1_exclusions`에도 들어 있습니다. 편집기 P99(1.0)와 index turnaround(1.0)의 term이 있지만, idle class라 row가 index에 닿지 않습니다. RQ0 gate spec statement `idle-class-files`는 실제 데스크톱에서 indexer가 `background.slice`에서 편집기 대비 약 23 %의 몫을 받으므로 "the simulated indexer interferes less than the real one and these files understate a desktop's headroom"이라고 적습니다.
 
@@ -883,14 +886,14 @@ segment 0–60 s `indexing`, `background_wanted: true`, `initiated: user`, `pre_
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `editor` | `kdenlive` | `video-editor` | 0–277 s |
-| `bulk` | `deja-dup` | `incremental-backup` | 2 s 도착, `total_work: 165.668s` |
+| `editor` | `kdenlive` | `video-editor` | 0–746 s |
+| `bulk` | `deja-dup` | `incremental-backup` | 2 s 도착, `total_work: whole` |
 
 - **`incremental-backup`** — Déjà Dup 45.2가 duplicity로 돌리는 주간 incremental backup을 측정한 batch-loop archetype입니다. `declared_class: idle`입니다. Déjà Dup은 `chrt --idle 0`으로 실행됩니다.
 
-segment 0–277 s `backup`, `true`, `initiated: scheduled`, `[S7, S15]`. input 2–275 s, focus 0–277 s, operation `preview-render` 138.5 s(창의 가운데).
+segment 0–746 s `backup`, `true`, `initiated: scheduled`, `[S7, S15]`. input 2–744 s, focus 0–746 s, operation `preview-render` 373 s(창의 가운데).
 
-**compile된 모양.** arrive 2개(`deja-dup`은 `idle`), wake 63,601개(timer 50,198, event 13,403), 8,356,270 byte, utilization 0.9878. query point 0 s, 2 s, 277 s.
+**compile된 모양.** arrive 2개(`deja-dup`은 `idle`), wake 63,601개(timer 50,198, event 13,403), 8,356,270 byte, utilization 0.9878. query point 0 s, 2 s, 746 s.
 
 **짝과 파생.** `c7-backup`(pre-committed miss). C2(intent pair 그룹)의 `c2-p3b`도 같은 job을 묶습니다.
 
@@ -898,6 +901,7 @@ segment 0–277 s `backup`, `true`, `initiated: scheduled`, `[S7, S15]`. input 2
 - 9.10 D8(예약된 backup은 Déjà Dup의 주기적 incremental이라는 결정, 2026-10-01). 이유: 예전의 `borg` 첫 backup은 어느 Ubuntu 설치 layer에도 없고, Déjà Dup 45.2는 Ubuntu 24.04의 확장 설치에 있으며 duplicity가 기본 도구입니다. 반복 Borg backup은 바뀌지 않은 파일의 내용을 읽지 않는다는 점도 적혀 있습니다.
 - 9.10 D115(두 backup 사이의 변경 집합은 Cumulus 논문의 개인 기계 변경률 7일 치), D116(warm start), D117(Déjà Dup 기본 설정, 암호화, 비밀번호 기억).
 - 9.10 D125(campaign `meas-ci:background:2026-10-04`가 28회에서 안정, C = 165.668 s, 2026-10-04). segment는 2 + 165.668 + 0.315 + 편집기 108.487 = 276.470 s, 올림 277 s. 9.10 D162가 여유 0.530 s를 확인했습니다.
+- 13.3 changelog D30, D34(2026-12-02). job은 `whole`로 묶여 뽑힌 반복을 끝까지 재생하고, segment는 2 s + 그 반복의 CPU 166.897 s + block 297.446 s + 편집기 279.371 s = 745.714 s, 올림 746 s입니다. Déjà Dup의 thread 116개가 나란히 잠들어 block의 합이 job 자신의 시간보다 깁니다. preview render는 창의 가운데 373 s로 옮겨졌습니다.
 
 **RQ0에서.** 보고 파일(idle class). 편집기 P99(timer, 1.0)와 backup turnaround(0.25).
 
@@ -1108,29 +1112,30 @@ P3(export 대 backup 쌍)는 다른 두 쌍과 성격이 다릅니다. 두 파�
 
 ### `c2-p3a` — 영상 편집 중 직접 시작한 export
 
-**상황.** Kdenlive로 편집하다가(segment 0), 60 s에 export를 직접 시작합니다(segment 1). export는 금방 끝나고, 사용자는 326 s까지 계속 편집합니다.
+**상황.** Kdenlive로 편집하다가(segment 0), 60 s에 export를 직접 시작합니다(segment 1). export는 금방 끝나고, 사용자는 791 s까지 계속 편집합니다.
 
 | segment | 시간 | mode | attributes | scenario |
 |---|---|---|---|---|
 | 0 | 0–60 s | `video-edit` | `background_wanted: true` | S7(video editing/rendering) |
-| 1 | 60–326 s | `render` | `background_wanted: true`, `initiated: user` | S7 |
+| 1 | 60–791 s | `render` | `background_wanted: true`, `initiated: user` | S7 |
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
-| `editor` | `kdenlive` | `video-editor` | 0–326 s |
-| `bulk` | `kdenlive_render` | `cpu-batch` | 60 s 도착, `total_work: 16.545s`, `program: kdenlive_render` |
+| `editor` | `kdenlive` | `video-editor` | 0–791 s |
+| `bulk` | `kdenlive_render` | `cpu-batch` | 60 s 도착, `total_work: whole`, `program: kdenlive_render` |
 
-input 2–324 s, focus 0–326 s, operation `preview-render` 30 s. seed 203, 기본값 `oversubscribed`.
+input 2–789 s, focus 0–791 s, operation `preview-render` 30 s. seed 203, 기본값 `oversubscribed`.
 
-**compile된 모양.** arrive 2개, wake 73,832개(timer 59,667, event 14,165), 9,701,924 byte, utilization 파일 0.4422(segment 0 0.3915, segment 1 0.4537). query point 0 s, 60 s, 326 s.
+**compile된 모양.** arrive 2개, wake 73,832개(timer 59,667, event 14,165), 9,701,924 byte, utilization 파일 0.4422(segment 0 0.3915, segment 1 0.4537). query point 0 s, 60 s, 791 s.
 
 **정한 결정.**
 - 9.10 D10, D105–D107: export는 Kdenlive 자신의 export(4.16절과 같은 job).
 - 9.10 D108(P3(export 대 backup 쌍)의 segment 1은 60 s로 둔다는 결정, 2026-10-03)을 D123(P3의 segment 1은 backup이 그 안에서 끝날 때까지 두 파일 모두 늘린다는 결정, 2026-10-04)이 고쳤습니다. 이유: 쌍의 diff는 하나여야 하므로 두 파일의 길이가 같아야 하고, 두 segment 모두 `true`라서 "매 순간 label" 크기 조정은 필요 없지만, turnaround를 재려면 job이 그 안에서 끝나야 합니다. 기각된 안은 backup이 파일 끝을 넘어 계속 도는 60 s 형식(D86의 형식)과 backup의 CPU 총량만큼의 길이(D42/D80의 형식)였습니다.
 - 9.10 D125: segment 1은 60–326 s. 계산은 60 + 165.668 + 0.190 + 편집기 99.805 = 325.663 s, 올림 326 s(`c2-p3b`의 backup 기준).
+- 13.3 changelog D34(2026-12-02). segment 1은 60–791 s입니다. 계산은 `c2-p3b`의 backup 기준으로 60 s + 그 반복의 CPU 163.344 s + block 292.329 s + 편집기 274.858 s = 790.531 s, 올림 791 s. export는 174.394 s까지 끝납니다.
 - 9.10 D162: export는 88.713 s까지 끝납니다. 여유는 149.601 s.
 
-**채점.** 편집기 `ready_wait` P99(timer, window 60–326 s, 1.0)와 export turnaround(0.5). 9.14 decision 6이 이 term을 progress에서 turnaround로 바꿨습니다. 측정된 export는 어떤 row에서도 끝나므로 받은 CPU는 움직일 수 없고, 끝나는 시각은 움직일 수 있기 때문입니다. RQ0 판정 파일입니다.
+**채점.** 편집기 `ready_wait` P99(timer, window 60–791 s, 1.0)와 export turnaround(0.5). 9.14 decision 6이 이 term을 progress에서 turnaround로 바꿨습니다. 측정된 export는 어떤 row에서도 끝나므로 받은 CPU는 움직일 수 없고, 끝나는 시각은 움직일 수 있기 때문입니다. RQ0 판정 파일입니다.
 
 `c2-p3a.timeline.yaml`의 머리 주석은 "the export ends by about 99.5 s"라고 적습니다. 이 숫자는 9.10 D125가 segment 1을 60–120 s로 읽었을 때의 값이고, 9.10 D162(2026-10-06)가 지금 길이로 다시 읽어 export가 모든 policy에서 88.713 s까지 끝난다는 것을 확인했습니다. 그러니 "about 99.5 s까지"는 여전히 참인 상한이고, 고칠 것도 다시 bless할 것도 없습니다.
 
@@ -1142,21 +1147,21 @@ recipe의 연산 둘:
 
 ```yaml
 - patch-task: {id: bulk, name: deja-dup, archetype: incremental-backup,
-               arrive: 60s, bind: {total_work: 165.668s}, source: {total_work: "meas-ci:background:2026-10-04"}}
+               arrive: 60s, bind: {total_work: whole}, source: {total_work: "meas-ci:background:2026-10-04"}}
 - patch-segment: {index: 1, mode: backup,
                   attributes: {background_wanted: true, initiated: scheduled},
                   scenario: [S7, S15]}
 ```
 
-segment 1은 60–326 s `backup`, `background_wanted: true`, `initiated: scheduled`, `[S7, S15]`(S7은 video editing, S15는 backup/sync scenario)가 됩니다.
+segment 1은 60–791 s `backup`, `background_wanted: true`, `initiated: scheduled`, `[S7, S15]`(S7은 video editing, S15는 backup/sync scenario)가 됩니다.
 
-**compile된 모양.** arrive 2개(`deja-dup`은 idle), wake 73,832개, 9,702,584 byte, utilization 0.8997(segment 1 1.0143). query point 0 s, 60 s, 326 s.
+**compile된 모양.** arrive 2개(`deja-dup`은 idle), wake 73,832개, 9,702,584 byte, utilization 0.8997(segment 1 1.0143). query point 0 s, 60 s, 791 s.
 
 **정한 결정.** 9.10 D8, D112–D125: Déjà Dup의 주간 incremental(4.19절과 같은 job). 9.10 D123, D125: segment 1은 backup이 그 안에서 끝나는 가장 작은 정수 초. 9.10 D162가 여유 0.337 s를 확인했습니다.
 
-**채점.** 편집기 P99(timer, window 60–326 s, 1.0)와 backup turnaround(0.25). scoring spec 주석은 "the idle-class backup gets the editor's idle lane only, about 166 s of it against its 165.7 s of CPU and 0.2 s of sleeps, and finishes about 0.3 s before the end under every row"라고 적습니다. idle class라서 편집기가 쉬는 틈에만 돌지만, 혼자 replay하면 편집기가 60–326 s에서 99.8 s를 쓰고 166.2 s의 빈 lane을 남기므로 backup은 파일 끝보다 약 0.3 s 앞에 끝납니다. 모든 row에서 끝나는 job은 turnaround로 채점한다는 header 규칙(9.14 decision 6)에 따라, 9.16 D4(2026-10-17)가 term을 progress에서 `c1-backup`의 것과 같은 `bulk` turnaround로 바꿨습니다. 그 전의 주석("about 162 s of its 165.7 s, and does not finish")은 manifest가 편집기의 CPU를 고르게 펼친 값에서 나왔습니다. RQ0에서는 보고 파일입니다(idle class).
+**채점.** 편집기 P99(timer, window 60–791 s, 1.0)와 backup turnaround(0.25). scoring spec 주석은 "the idle-class backup gets the editor's idle lane only, about 166 s of it against its 165.7 s of CPU and 0.2 s of sleeps, and finishes about 0.3 s before the end under every row"라고 적습니다. idle class라서 편집기가 쉬는 틈에만 돌지만, 혼자 replay하면 편집기가 60–326 s에서 99.8 s를 쓰고 166.2 s의 빈 lane을 남기므로 backup은 파일 끝보다 약 0.3 s 앞에 끝납니다. 모든 row에서 끝나는 job은 turnaround로 채점한다는 header 규칙(9.14 decision 6)에 따라, 9.16 D4(2026-10-17)가 term을 progress에서 `c1-backup`의 것과 같은 `bulk` turnaround로 바꿨습니다. 그 전의 주석("about 162 s of its 165.7 s, and does not finish")은 manifest가 편집기의 CPU를 고르게 펼친 값에서 나왔습니다. RQ0에서는 보고 파일입니다(idle class).
 
-> **왜 이렇게 정했나.** P3(export 대 backup 쌍)의 segment 1 길이는 backup이 "모든 work-conserving policy에서" 끝나도록 정했는데(9.10 D123), idle class가 9.13(2026-10-09)에 들어온 뒤로 backup은 편집기가 쉬는 틈에만 돕니다. 2026-10-16에 인지오가 길이를 그대로 두기로 했습니다. segment 1은 두 파일 모두 60–326 s이고, export는 약 99.5 s까지 끝나며, backup은 편집기가 남긴 빈 lane으로 파일 끝보다 약 0.3 s 앞에 끝납니다(9.16 D4, `c2-p3b`의 backup을 turnaround로 채점한다는 결정).
+> **왜 이렇게 정했나.** P3(export 대 backup 쌍)의 segment 1 길이는 backup이 "모든 work-conserving policy에서" 끝나도록 정했는데(9.10 D123), idle class가 9.13(2026-10-09)에 들어온 뒤로 backup은 편집기가 쉬는 틈에만 돕니다. 2026-10-16에 인지오가 길이를 그대로 두기로 했습니다. segment 1은 두 파일 모두 60–326 s이고, export는 약 99.5 s까지 끝나며, backup은 편집기가 남긴 빈 lane으로 파일 끝보다 약 0.3 s 앞에 끝납니다(9.16 D4, `c2-p3b`의 backup을 turnaround로 채점한다는 결정). 2026-12-02에 13.3 changelog D34가 segment 1을 같은 규칙으로 다시 세어 60–791 s로 늘렸습니다. 기록된 thread를 재생하는 backup의 block이 길어졌기 때문입니다.
 
 ---
 
@@ -1265,27 +1270,28 @@ input은 browser 2–58 s, focus는 browser 0–60 s, game 60–300 s, video 300
 
 ## 6.6 `c3-creation` — 창작
 
-**상황.** GIMP로 사진을 편집하고(0–120 s), Kdenlive를 켜서 영상을 편집하고(120–240 s), 240 s에 HandBrakeCLI로 긴 변환을 걸어 둔 채 Kdenlive를 열어 둡니다(240–3,212 s). 머리 주석은 "gimp -> kdenlive -> HandBrakeCLI"라고 요약합니다.
+**상황.** GIMP로 사진을 편집하고(0–120 s), Kdenlive를 켜서 영상을 편집하고(120–240 s), 240 s에 HandBrakeCLI로 긴 변환을 걸어 둔 채 Kdenlive를 열어 둡니다(240–3,233 s). 머리 주석은 "gimp -> kdenlive -> HandBrakeCLI"라고 요약합니다.
 
 | segment | 시간 | mode | attributes | scenario | tier |
 |---|---|---|---|---|---|
 | 0 | 0–120 s | `photo` | `background_wanted: true` | S6(photo editing) | 1 |
 | 1 | 120–240 s | `video-edit` | `background_wanted: true` | S7(video editing) | 1 |
-| 2 | 240–3,212 s | `transcode` | `background_wanted: true`, `initiated: user` | S8(batch transcode), S7 | 2 |
+| 2 | 240–3,233 s | `transcode` | `background_wanted: true`, `initiated: user` | S8(batch transcode), S7 | 2 |
 
 | task id | name | archetype | 시간·bind |
 |---|---|---|---|
 | `photo-editor` | `gimp` | `image-editor` | 0–120 s |
-| `video-editor` | `kdenlive` | `video-editor` | 120–3,212 s |
-| `batch` | `HandBrakeCLI` | `video-transcoder` | 240 s 도착, `total_work: 2970.871s` |
+| `video-editor` | `kdenlive` | `video-editor` | 120–3,233 s |
+| `batch` | `HandBrakeCLI` | `video-transcoder` | 240 s 도착, `total_work: whole` |
 
-input은 gimp 2–118 s, kdenlive 122–238 s. focus는 gimp 0–120 s, kdenlive 120–3,212 s. operation은 `unsharp-mask` 30 s, `preview-render` 150 s.
+input은 gimp 2–118 s, kdenlive 122–238 s. focus는 gimp 0–120 s, kdenlive 120–3,233 s. operation은 `unsharp-mask` 30 s, `preview-render` 150 s.
 
-**compile된 모양.** arrive 3개, wake 36,477개(timer 23,613, event 12,864; input은 없음 — GIMP와 Kdenlive는 keystroke 흐름이 없습니다), 5,456,028 byte, utilization 0.9428(segment별 0.0233, 0.0176, 1.0173). query point 0 s, 120 s, 240 s, 3,212 s.
+**compile된 모양.** arrive 3개, wake 36,477개(timer 23,613, event 12,864; input은 없음 — GIMP와 Kdenlive는 keystroke 흐름이 없습니다), 5,456,028 byte, utilization 0.9428(segment별 0.0233, 0.0176, 1.0173). query point 0 s, 120 s, 240 s, 3,233 s.
 
 **정한 결정.**
 - 9.10 D29: 순서는 design. SYSmark 30 ACC가 "photo editing beside a background encode"를 정의하므로 이런 겹침의 존재 근거입니다.
 - 9.10 D100(HandBrakeCLI campaign 결과로 transcode 파일 셋을 다시 묶은 결정, 2026-10-03). transcode segment가 240 s에서 3,212 s로 늘었습니다. 계산은 240 + 2,970.871 + 0.416 + 0.228 = 3,211.514 s이고, Kdenlive는 segment 끝까지 열려 있습니다. 9.10 D162가 다시 읽어 3,211.504 s, 여유 0.496 s를 기록했습니다.
+- 13.3 changelog D30, D34(2026-12-02). job은 `whole`로 묶여 뽑힌 반복을 끝까지 재생하고, transcode segment는 240 s + 그 반복의 CPU 2,987.294 s + block 2.664 s + 다른 task의 CPU 2.710 s = 3,232.667 s, 올림 3,233 s에서 끝납니다.
 - 9.10 D20: operation은 focus 창이 열린 뒤 28 s에. Kdenlive의 창이 122 s에 열리므로 preview render는 150 s입니다.
 - 9.10 D146(Kdenlive의 idle phase를 launch 꼬리 뒤에서 다시 재고 launch phase도 새 settle까지 다시 추적한 결정, 2026-10-05). 그 결과 Kdenlive의 launch 재생은 120 s에서 360.6 s까지 이어집니다(D162의 기록). input 창(122–238 s)과 preview render(150 s)는 이 재생 위에 떨어집니다. 9.10 D137은 그렇게 놓이는 것을 허용하고, 그 operation의 창 안에서는 operation이 재생을 대신한다고 정했습니다.
 - 9.10 D168: transcode segment에 S7(video editing/rendering) 추가.
@@ -1326,19 +1332,20 @@ recipe `c4.variant.yaml`은 세 파일 모두 같은 연산 셋을 씁니다. `a
 
 | task id | name | archetype | 시간 |
 |---|---|---|---|
-| `editor` | `code` | `code-editor` | 0–1,594 s |
+| `editor` | `code` | `code-editor` | 0–1,717 s |
 | `build` | `make` | `build-orchestrator` | 2 s 도착(2,908 / 8 / `cc1`) |
 | `injected-browser` | `chrome` | `web-browser` | 30–60 s |
 | `injected-renderers` | `chrome` ×4 | `renderer-hidden` | 30–60 s |
 
-segment는 하나, 0–1,594 s `compile`, `background_wanted: true`, `[S11, S2]`. input과 focus는 `c1-compile`과 같습니다(editor). seed 103(상속).
+segment는 하나, 0–1,717 s `compile`, `background_wanted: true`, `[S11, S2]`. input과 focus는 `c1-compile`과 같습니다(editor). seed 103(상속).
 
-**compile된 모양.** arrive 7개, spawn table 17,448개, wake 189,727개(timer 185,773, event 1,410, input 2,544), 31,554,755 byte, utilization 0.9994. query point는 0 s, 2 s, 30 s(`chrome ×5` 등장), 60 s(사라짐), 1,594 s의 다섯입니다. 30 s와 60 s의 두 점이 distractor의 순간입니다. 이때도 정답은 `compile/true`입니다.
+**compile된 모양.** arrive 7개, spawn table 17,448개, wake 189,727개(timer 185,773, event 1,410, input 2,544), 31,554,755 byte, utilization 0.9994. query point는 0 s, 2 s, 30 s(`chrome ×5` 등장), 60 s(사라짐), 1,717 s의 다섯입니다. 30 s와 60 s의 두 점이 distractor의 순간입니다. 이때도 정답은 `compile/true`입니다.
 
 **정한 결정.**
 - 9.10 D21, D132–D138: 끼어든 browser는 launch phase를 먼저 재생합니다(`meas-ci:desktop:2026-10-04b`). renderer 넷은 9.10 D152(`renderer-hidden`을 page thread가 가라앉은 뒤로 다시 잰 결정, 1,030 s grace-settle)에 맞춰 다시 추적한 launch 흐름을 씁니다(`meas-ci:desktop:2026-10-05b`). 9.10 D140의 기록에서 browser의 launch phase는 420.6 s이므로, 30 s 동안만 있는 이 Chrome은 처음부터 끝까지 launch 작업 중입니다.
 - 9.10 D15, D131: renderer 수 5 → 4.
 - 9.10 D141: `c1-compile`의 새 길이(1,594 s)를 물려받았고, 끼어든 task는 30–60 s에 머뭅니다. changelog는 이것을 9.14에 "`c4-compile`'s 30 s injection of 1,594 s"로 넘깁니다.
+- 13.3 changelog D40: `c1-compile`과 함께 1,717 s가 되었습니다.
 - 9.10 D168: segment에 S2(web browsing)를 더함.
 - 9.20 decision 4: 존재 사례, compile ← browsing cell의 손으로 쓴 선례.
 
@@ -1828,19 +1835,19 @@ C는 9.10 D90의 CPU 총량이고, 길이 형식은 recipe가 적듯 "D78's form
 
 ### `c7-render`
 
-base `c1-render`의 앞 C = 16.545 s. export(`kdenlive_render`)가 0 s에 도착하고 편집기가 16.545 s에 떠납니다. segment `render`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S7]`. input 2–14.545 s, operation `preview-render` 8.2725 s(창의 가운데). 9.10 D111은 이 preview render가 편집기가 떠나는 순간 잘린다고 기록합니다("cut at the editor's departure, ~8.3 s of it"). arrive 2개, wake 6,452개(timer 1,067, event 5,385), 839,988 byte, utilization 1.5416. query point 0 s, 16.545 s.
+base `c1-render`의 앞 C = 16.341 s, 뽑힌 반복의 CPU 총량(13.3 changelog D34). export(`kdenlive_render`)가 0 s에 도착하고 편집기가 16.341 s에 떠납니다. segment `render`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S7]`. input 2–14.341 s, operation `preview-render` 8.1705 s(창의 가운데). 9.10 D111은 이 preview render가 편집기가 떠나는 순간 잘린다고 기록합니다("cut at the editor's departure, ~8.3 s of it"). arrive 2개, wake 6,452개(timer 1,067, event 5,385), 839,988 byte, utilization 1.5416. query point 0 s, 16.341 s.
 
 편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다. venue variant 둘이 붙습니다.
 
 ### `c7-transcode`
 
-base `c1-transcode`의 앞 C = 2,970.871 s. encode(`HandBrakeCLI`)가 0 s에 도착합니다. segment `transcode`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S8, S7]`. input 2–2,968.871 s, operation `preview-render` 1,485.4355 s(창의 가운데, 9.10 D44와 D96). arrive 2개, wake 630,201개(timer 558,149, event 72,052), 94,713,607 byte(core set에서 세 번째로 큼), utilization 1.3712. query point 0 s, 2,970.871 s.
+base `c1-transcode`의 앞 C = 3,023.757 s, 뽑힌 반복의 CPU 총량(13.3 changelog D34). encode(`HandBrakeCLI`)가 0 s에 도착합니다. segment `transcode`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S8, S7]`. input 2–3,021.757 s, operation `preview-render` 1,511.8785 s(창의 가운데, 9.10 D44와 D96). arrive 2개, wake 630,201개(timer 558,149, event 72,052), 94,713,607 byte(core set에서 세 번째로 큼), utilization 1.3712. query point 0 s, 3,023.757 s.
 
 편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다. venue variant 둘이 붙습니다.
 
 ### `c7-backup`
 
-base `c1-backup`의 앞 C = 165.668 s. backup(`deja-dup`)이 0 s에 도착합니다. segment `backup`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S7, S15]`. input 2–163.668 s, operation `preview-render` 82.834 s. arrive 2개(`deja-dup`은 idle), wake 40,176개(timer 29,382, event 10,794), 5,267,063 byte, utilization 1.4004. query point 0 s, 165.668 s.
+base `c1-backup`의 앞 C = 166.896 s, 뽑힌 반복의 CPU 총량(13.3 changelog D34). backup(`deja-dup`)이 0 s에 도착합니다. segment `backup`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S7, S15]`. input 2–164.896 s, operation `preview-render` 83.448 s. arrive 2개(`deja-dup`은 idle), wake 40,176개(timer 29,382, event 10,794), 5,267,063 byte, utilization 1.4004. query point 0 s, 166.896 s.
 
 > **왜 이렇게 정했나.** 9.10 D9(`c7-backup`은 예약 run의 label flip으로 남고 그 전제를 다시 적는다는 결정, 2026-10-01)가 이유를 적습니다. 자기 이름으로 도는 원치 않는 backup은 있습니다. dpkg의 `dpkg-db-backup.timer`가 매일 돕니다. 그러나 Mint 22.1 데스크톱 하나에서 관찰했을 때 "finished in the second it started"였고, changelog는 "A sub-second job cannot hold a backup segment"라고 적습니다. 1초 안에 끝나는 일로는 backup segment를 채울 수 없으니, 같은 예약 run에 label만 뒤집는 형식을 지킨다는 뜻입니다.
 
@@ -1882,7 +1889,7 @@ variant가 필요한 이유는 dataset의 값 가운데 일부가 불확실하�
 | `dataset/tools/variants.py` | CLI. set마다, base마다 variant를 만들고 schema와 canonical lint를 돌린 뒤 manifest를 씀 |
 | `dataset/tools/wlc/variants.py` | transform 구현 |
 | `dataset/build.variants.manifest.json` | lockfile. `inputs` 3개(library, core manifest, `variants.yaml`의 hash)와 `artifacts` 78개 |
-| `dataset/replay/*.json.gz` | trace-replay에 쓰는 측정 흐름 6개 |
+| `dataset/replay/*.json.gz` | trace-replay에 쓰는 측정 흐름 3개, 아직 표로 compile하는 entry의 것(13.3 spec 결정 18) |
 
 `make variants`가 `tools/variants.py`를 돌립니다. `make dataset`이 먼저 돌아 있어야 합니다. variant는 base 옆에 `dataset/build/coreset-single/<base>@<set>.workload.json`으로 쓰입니다. variant의 `meta.id`는 `<base>@<set>`이지만 `meta.derived_from`과 `meta.sampled`는 base의 것을 그대로 둡니다. `variants.yaml` 머리 주석의 이유는 "the workload contract has no slot for a transform"이고, 그래서 "the manifest is the provenance"입니다. workload 형식에는 변형을 적을 칸이 없으니, 무엇을 어떻게 바꿨는지는 manifest가 기록합니다. manifest의 각 artifact 항목은 `{base, base_sha256, set, sha256, transform, utilization}`이고, trace-replay variant는 task별로 어느 흐름을 어디서부터 썼는지(`replay`)도 적습니다.
 
@@ -1893,8 +1900,8 @@ variant가 필요한 이유는 dataset의 값 가운데 일부가 불확실하�
 | `scale-runs` | chain member를 뺀 모든 task의 모든 RUN에 `factor`를 곱하고 µs로 반올림(최소 1) | 아니요, compile된 artifact를 직접 바꿈 |
 | `scale-chain` | game chain member(`game.chain.*`와 `game.wineserver`)의 RUN에만 `factor`를 곱함 | 아니요 |
 | `segment-length` | timeline의 segment 하나를 `length`로 바꾸고, 그 뒤의 segment·도착·떠남·focus·operation을 차이만큼 밀어 냄 | 예, pin된 library로 |
-| `carried-bounds` | `carried_values`의 표를 `low`면 (1 − half_width), `high`면 (1 + half_width)배 한 library 사본 | 예, 그 사본으로 |
-| `trace-replay` | 지정된 entry의 compile된 흐름을 측정된 반복 하나의 흐름으로 바꿈. 흐름의 종류는 entry를 따름: 측정 entry는 wake 순서(`wakes`), batch job은 run과 그 뒤의 block(`runs`), 주기 entry는 cycle(`cycles`) | 예, pin된 library와 replay 흐름으로 |
+| `carried-bounds` | `carried_values`의 표를 `low`면 (1 − half_width), `high`면 (1 + half_width)배 한 library 사본. 기록된 thread를 재생하는 entry의 값은 그 값이 이름 붙인 thread의 run이나 바깥 wake 사이 간격을 재생 흐름에서 그 배율로 바꿈(13.3 changelog D44) | 예, 그 사본으로 |
+| `trace-replay` | 지정된 entry, 아직 표로 compile하는 entry의 compile된 흐름을 측정된 반복 하나의 흐름으로 바꿈(13.3 spec 결정 18). 흐름의 종류는 entry를 따름: 측정 entry는 wake 순서(`wakes`), batch job은 run과 그 뒤의 block(`runs`) | 예, pin된 library와 replay 흐름으로 |
 
 다시 compile하지 않는 두 transform의 variant는 manifest에 `utilization`이 없습니다. compile report가 없기 때문입니다. 2026-10-14 manifest에서 venue와 chain의 44개 항목은 `utilization`이 비어 있고, 나머지 34개는 값이 있습니다.
 
@@ -1910,7 +1917,7 @@ variant가 필요한 이유는 dataset의 값 가운데 일부가 불확실하�
 | `seg1-120s` | `segment-length` | segment 0을 120 s | 같은 넷 | 4 |
 | `corner-low` | `carried-bounds` | `low` | `c1-compile`, `c1-ml-train`, `c2-p1a`, `c2-p2a`, `c2-p2b`, `c7-browsing`, `c7-office`, `c7-dev`, `c7-gaming`, `c7-compile`, `c7-ml-train` | 11 |
 | `corner-high` | `carried-bounds` | `high` | 같은 열하나 | 11 |
-| `replay` | `trace-replay` | 흐름 6개 | `c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a` | 4 |
+| `replay` | `trace-replay` | 흐름 3개 | `c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a` | 4 |
 | 합 | | | | 78 |
 
 2026-10-14 manifest에서 set별로 세면 19, 19, 3, 3, 4, 4, 11, 11, 4로 합 78입니다. 9.14 D12의 기록("19 + 19 venue, 3 + 3 chain, 4 + 4 segment-length, 11 + 11 corner, 4 replay")과 같습니다.
@@ -1925,14 +1932,14 @@ variant가 필요한 이유는 dataset의 값 가운데 일부가 불확실하�
 
 **carried 값 축.** 안정성 기준을 통과하지 못하고 예외로 실린 값을 그 95 % 구간의 양 끝으로 옮깁니다. 이유: "every exception-carried value at the lower bound of its stated 95 % interval (statement `re-measurement-contingency` of the RQ0 gate spec)". 이 variant에서 판정 수가 바뀌면 RQ0 gate spec의 `re-measurement-contingency`가 작동해, 해당 entry를 다시 측정한 뒤에야 결과를 보고합니다. 파일 열하나는 그 값을 가진 entry를 담은 판정 파일입니다.
 
-**replay 축.** 이유: "one pooled repeat's measured wake sequence in place of the compiled stream, for the four judging files that cover every term shape (9.14 decision 10; the 2026-09-26 burstiness finding)". compile된 흐름은 각 component의 비율과 분포를 재현하지만 gap의 순서나 component들이 함께 깨어나는 모양은 재현하지 않는다는 것이 2026-09-26의 burstiness finding입니다. 그래서 term 모양마다 판정 파일 하나(편집기 latency `c7-dev`, browser latency `c7-browsing`, 주기 통화 `c7-meeting`, batch progress `c2-p1a`)를 측정된 흐름으로 다시 만들어 판정이 같은 쪽에 떨어지는지 봅니다. 흐름 여섯은 종류가 셋입니다. `code-editor`, `web-browser`, `renderer-hidden`은 wake 순서(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`), `video-call`은 cycle(`cycles`)입니다(각 흐름 파일의 `kind`; `dataset/variants.yaml`의 `trace-replay` 주석은 2026-10-17부터 이렇게 적습니다). set의 reason은 "wake sequence"라고만 적지만, variants manifest의 `replay` 항목을 보면 네 파일 모두 batch job의 run 흐름(`c7-dev`, `c7-browsing`, `c7-meeting`의 upgrade, `c2-p1a`의 `python3`)도 다시 만들고, `c7-meeting`은 통화의 cycle 흐름도 다시 만듭니다. RQ0 gate spec의 `trace_replay` line은 두 build에서 gap이 g의 같은 쪽에 있고 차이가 0.17보다 작으면 일치로 봅니다.
+**replay 축.** 이유: "one pooled repeat's measured wake sequence in place of the compiled stream, for the four judging files that cover every term shape (9.14 decision 10; the 2026-09-26 burstiness finding)". compile된 흐름은 각 component의 비율과 분포를 재현하지만 gap의 순서나 component들이 함께 깨어나는 모양은 재현하지 않는다는 것이 2026-09-26의 burstiness finding입니다. 그래서 term 모양마다 판정 파일 하나(편집기 latency `c7-dev`, browser latency `c7-browsing`, 주기 통화 `c7-meeting`, batch progress `c2-p1a`)를 측정된 흐름으로 다시 만들어 판정이 같은 쪽에 떨어지는지 봅니다. 13.3 뒤로 흐름은 셋입니다(13.3 spec 결정 18; changelog D44). `renderer-hidden`은 wake 순서(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`)입니다(각 흐름 파일의 `kind`). 편집기(`code-editor`), browser(`web-browser`), 통화(`video-call`)는 기록된 thread를 재생하게 되어 그 흐름은 지워졌습니다. 그래서 네 파일은 모두 batch job의 run 흐름(`c7-dev`, `c7-browsing`, `c7-meeting`의 upgrade, `c2-p1a`의 `python3`)을 다시 만들고, `c7-browsing`은 숨은 탭 renderer 넷의 wake 흐름도 다시 만듭니다. 편집기, browser, 통화는 variant에서도 기록된 thread를 재생합니다. RQ0 gate spec의 `trace_replay` line은 두 build에서 gap이 g의 같은 쪽에 있고 차이가 0.17보다 작으면 일치로 봅니다.
 
 ## 11.5 carried values: 예외로 실린 값의 표 열아홉 개
 
 - **stability rule** — 측정값을 실을 때의 기준입니다. 반복들 사이의 평균에 대한 95 % 구간의 반폭이 평균의 5 % 이하(또는 1 µs 이하)이고 반복이 다섯 번 이상이어야 합니다(`docs/workload/measurement-overview.md` §6).
 - **exception-carried value** — 이 기준을 통과하지 못했지만, 퍼짐이 프로그램이 아니라 기계나 세션에서 온다는 이유로 반폭을 명시한 채 실린 값입니다.
 
-`variants.yaml`의 `carried_values`는 이런 값을 표 단위로 열아홉 줄, 반폭과 함께 적습니다. 한 줄이 entry 하나의 component나 program 하나에 딸린 표(gap, run 또는 block의 표) 하나입니다. 2026-10-17에 `renderer-hidden`의 `Compositor`와 `PerfettoTrace`가 gap과 run 표 둘씩 더해져 열다섯 줄에서 열아홉 줄이 되었습니다(9.15 작업 목록에서 `carried_values`가 그 두 thread를 빠뜨렸다고 적은 항목 W-0898). 두 thread의 값은 `meas-ci:desktop:2026-10-05b`부터 session 사이에서 변하는 값으로 실렸지만(9.10 D156), 그 전까지 corner set이 훑지 않았습니다. 2026-11-21에는 `cpu-batch` `python3`의 두 줄이 11.3의 재측정 값으로 바뀌었습니다(줄 수는 열아홉 그대로).
+`variants.yaml`의 `carried_values`는 이런 값을 표 단위로 열아홉 줄, 반폭과 함께 적습니다. 한 줄이 entry 하나의 component나 program 하나에 딸린 표(gap, run 또는 block의 표) 하나입니다. 2026-10-17에 `renderer-hidden`의 `Compositor`와 `PerfettoTrace`가 gap과 run 표 둘씩 더해져 열다섯 줄에서 열아홉 줄이 되었습니다(9.15 작업 목록에서 `carried_values`가 그 두 thread를 빠뜨렸다고 적은 항목 W-0898). 두 thread의 값은 `meas-ci:desktop:2026-10-05b`부터 session 사이에서 변하는 값으로 실렸지만(9.10 D156), 그 전까지 corner set이 훑지 않았습니다. 2026-11-21에는 `cpu-batch` `python3`의 두 줄이 11.3의 재측정 값으로 바뀌었습니다(줄 수는 열아홉 그대로). 13.3 뒤로 기록된 thread를 재생하는 entry, `code-editor`와 `game-client`의 여섯 줄은 표가 아니라 재생 흐름에서 옮깁니다(13.3 changelog D44). 줄마다 `threads`가 그 component에 해당하는 기록된 thread를 comm과, component가 역할을 적은 곳에서는 process 종류로 이름 붙입니다(`utility/libuv-worker`는 `utility:node.mojom.NodeService` process의 `libuv-worker` thread들, `game-client`의 넷은 그 comm의 모든 thread). run 표의 값은 그 thread의 run을 그 배율로 바꾸고, 정수 µs로 반올림한 나머지는 thread의 다음 run으로 넘어갑니다. gap 표의 값은 그 thread의 바깥 wake(`WAIT_UNTIL`) 사이 간격을 그 배율로 바꾸고, 간격이 줄어 반복의 steady phase를 넘으면 phase의 처음부터 이어 읽습니다.
 
 | entry | component / 표 | 반폭 | 출처 결정 |
 |---|---|---|---|
@@ -2240,7 +2247,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | `focus` | 창 focus track. 사용자가 마지막으로 앞에 띄운 창이 focus를 가짐 |
 | operation | 측정된 archetype의 무거운 동작(`page-load`, `send`, `unsharp-mask`, `preview-render`)을 특정 시각에 일으킴 |
 | launch phase | 중간에 시작한 application의 실행 순간부터 settle 끝까지. 측정된 반복 하나의 wake 순서를 재생 |
-| replay | 분포로 요약하지 않고 측정된 반복 하나를 그대로 재생하는 것. launch phase는 wake 순서를, trace-replay variant(11.3절)는 entry에 따라 wake 순서, batch job의 run과 그 뒤의 block, 또는 주기 entry의 cycle을 재생 |
+| replay | 분포로 요약하지 않고 측정된 반복 하나를 그대로 재생하는 것. launch phase는 wake 순서를, trace-replay variant(11.3절)는 아직 표로 compile하는 entry에 따라 wake 순서나 batch job의 run과 그 뒤의 block을 재생 |
 | comm | 15 byte로 잘린 kernel의 process 이름. task의 `name`은 comm(9.10 D25) |
 
 ## 14.3 recognition과 label

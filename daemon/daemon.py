@@ -77,22 +77,34 @@ def projection(doc) -> dict:
     and it reads it from the document itself.
 
     A replayed application (13.3, changelog D9) is its listed processes: one
-    entry per `processes` entry, a process none of whose threads runs among
-    them, and none for its thread tasks — the threads are scheduled, the
-    processes are what a recognizer sees. A focus interval names a task or a
-    process.
+    entry per `processes` entry with pinned times, a process none of whose
+    threads runs among them, and none for its thread tasks — the threads are
+    scheduled, the processes are what a recognizer sees. A process the
+    program's progress starts (D41) is a child: folded by name and class under
+    the entry it names as its parent, as a spawn table's children are. A focus
+    interval names a task or a process.
     """
     focus = defaultdict(list)
     for win in doc.get("focus") or []:
         held = ("process", win["process"]) if "process" in win else ("task", win["task"])
         focus[held].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
     tasks = []
-    for p in doc.get("processes") or []:
+    listed = doc.get("processes") or []
+    under = defaultdict(Counter)   # 13.3 D41: a child process, counted by name and class under its parent entry
+    for p in listed:
+        if p.get("parent") is not None:
+            under[p["parent"]][(p["name"], p["declared_class"])] += 1
+    for p in listed:
+        if p.get("parent") is not None:
+            continue
         entry = {"name": p["name"], "declared_class": p["declared_class"], "t_arrive": int(p["t_arrive"])}
         if p.get("t_depart") is not None:
             entry["t_depart"] = int(p["t_depart"])
         if ("process", p["id"]) in focus:
             entry["focus"] = sorted(focus[("process", p["id"])], key=lambda w: w["t_start"])
+        if under[p["id"]]:
+            entry["children"] = [{"name": n, "declared_class": k, "count": c}
+                                 for (n, k), c in sorted(under[p["id"]].items())]
         tasks.append(entry)
     for ev in doc.get("events", []):
         if ev.get("op") != "arrive" or ev.get("process") is not None:

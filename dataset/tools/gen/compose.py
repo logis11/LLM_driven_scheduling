@@ -23,8 +23,8 @@ tracks, or one program — lands at the boundary and stays; the second segment i
 tags of the programs alive in it under 9.10 D168's rule — A's staying programs and the arrival's, A's batch job (no
 `depart`) counting in the first segment only — and `pre_committed_miss` where the two focus holders share a name.
 A ladder cell (decisions 5–7): the mode's C1 file as it stands, the cell's rename map applied to task names, an
-orchestrator's child name and a chain's member names (their `source` entries becoming `design`), the segment
-carrying the tier.
+orchestrator's child name and a chain's member names (their `source` entries becoming `design`), a replayed task's
+other process names renamed with it (13.3 D43, its `process_names`), the segment carrying the tier.
 """
 
 import copy
@@ -221,7 +221,8 @@ def _compose_distractor(cell, sets, defn):
 def _compose_ladder(cell, sets, defn):
     """9.20 decisions 5–7: the mode's C1 task set in one segment of `segment_length` by the composition rules (a
     batch job scaled to the span, 9.19 decision 1), the cell's rename map applied — task names, an orchestrator's
-    child name, a chain's member names — and the tier on the segment."""
+    child name, a chain's member names, and a replayed task's `process_names` where the cell carries them (13.3 D43,
+    `cells.process_renames`) — and the tier on the segment."""
     no_input_below = parse_us(defn["no_input_below"])
     L = parse_us(defn["segment_length"])
     seg, tasks, windows, focus, operations = _place(sets[cell["a"]], 0, 0, L, L, no_input_below)
@@ -239,6 +240,8 @@ def _compose_ladder(cell, sets, defn):
             source["member_names"] = "design"
         if source:
             task["source"] = source
+        if task["id"] in (cell.get("process_names") or {}):
+            task["process_names"] = dict(cell["process_names"][task["id"]])
     seg["familiarity"] = cell["grid"]["tier"]
     data = {"meta": _meta(cell), "segments": [seg], "tasks": tasks, "input": windows, "focus": focus}
     if operations:
@@ -294,11 +297,10 @@ def describe(cell):
     if cell["set"] == "familiarity-ladder":
         names = ", ".join(f"{real} -> {new}" for real, new in sorted(g["renamed"].items()))
         wording = {"all": "every name", "focus": "the focus holder's name", "others": "the other names"}
-        if g["tier"] == 3:
-            carrier = "the job's own opaque real name"
-        else:
-            carrier = " = ".join(wording[c] for c in g["carriers"])
-        return f"{g['mode']} at familiarity tier {g['tier']}, {carrier} substituted ({names})"
+        carrier = " = ".join(wording[c] for c in g["carriers"])
+        with_app = ", ".join(f"{real} -> {new}" for real, new in sorted((g.get("renamed_processes") or {}).items()))
+        with_app = f"; with their applications, {with_app}" if with_app else ""
+        return f"{g['mode']} at familiarity tier {g['tier']}, {carrier} substituted ({names}{with_app})"
     if cell["set"] == "transition-grid":
         return (f"{g['a']} -> {g['b']}, form {g['form']} ("
                 f"{'A departs and B arrives' if g['form'] == 'departs' else 'A stays and the focus moves to B'})")

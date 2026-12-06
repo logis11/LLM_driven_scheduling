@@ -42,19 +42,31 @@ def projection(doc) -> dict:
     `declared_class` (§4, contract 3b, 2026-10-09) and, when the focus track
     names it, its pinned focus intervals (2026-10-11, 9.17); a spawn table's
     children folded by name and class under their parent. A replayed
-    application is one entry per listed process and none for its thread tasks
-    (13.3, changelog D9); a focus interval names a task or a process."""
+    application is one entry per listed process with pinned times and none for
+    its thread tasks (13.3, changelog D9), a child process folded by name and
+    class under its parent entry (D41); a focus interval names a task or a
+    process."""
     focus = defaultdict(list)
     for win in doc.get("focus") or []:
         held = ("process", win["process"]) if "process" in win else ("task", win["task"])
         focus[held].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
     tasks = []
-    for p in doc.get("processes") or []:
+    listed = doc.get("processes") or []
+    under = defaultdict(Counter)   # 13.3 D41: a child process, counted by name and class under its parent entry
+    for p in listed:
+        if p.get("parent") is not None:
+            under[p["parent"]][(p["name"], p["declared_class"])] += 1
+    for p in listed:
+        if p.get("parent") is not None:
+            continue
         entry = {"name": p["name"], "declared_class": p["declared_class"], "t_arrive": int(p["t_arrive"])}
         if p.get("t_depart") is not None:
             entry["t_depart"] = int(p["t_depart"])
         if ("process", p["id"]) in focus:
             entry["focus"] = sorted(focus[("process", p["id"])], key=lambda w: w["t_start"])
+        if under[p["id"]]:
+            entry["children"] = [{"name": n, "declared_class": k, "count": c}
+                                 for (n, k), c in sorted(under[p["id"]].items())]
         tasks.append(entry)
     for ev in doc.get("events", []):
         if ev.get("op") != "arrive" or ev.get("process") is not None:

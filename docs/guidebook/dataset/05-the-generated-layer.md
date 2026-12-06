@@ -1,6 +1,6 @@
 # 5권 · Generated layer: 열여섯 task set으로 만든 1,562개 파일
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-29
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **왜 손으로 쓴 core set 옆에 생성한 층이 있고, 그 파일들은 어떤 규칙으로 만들어지며 어떻게 점수를 받나.**
 
@@ -203,9 +203,9 @@ C1(single-situation calibration)은 한 파일에 한 mode만 담은 열여섯 �
 
 | mode | task (`id`: `name` / archetype) | batch 작업 | 길이 | `input` | `focus` | `operations` |
 |---|---|---|---|---|---|---|
-| `backup` | `editor`: `kdenlive` / `video-editor` | `bulk`: `deja-dup` / `incremental-backup`, 2 s 도착, `total_work: 165.668s` | 277 s | 2–275 s (`editor`) | `editor` | `preview-render` 138.5 s |
+| `backup` | `editor`: `kdenlive` / `video-editor` | `bulk`: `deja-dup` / `incremental-backup`, 2 s 도착, `total_work: whole` | 746 s | 2–744 s (`editor`) | `editor` | `preview-render` 373 s |
 | `browsing` | `browser`: `chrome` / `web-browser`; `renderers`: `chrome` / `renderer-hidden` × 4 | — | 60 s | 2–58 s (`browser`) | `browser` | `page-load` 30 s |
-| `compile` | `editor`: `code` / `code-editor` | `build`: `make` / `build-orchestrator`, 2 s, `spawn_count: 2908, parallelism_cap: 8, child_name: cc1` | 1594 s | 2–1592 s | `editor` | — |
+| `compile` | `editor`: `code` / `code-editor` | `build`: `make` / `build-orchestrator`, 2 s, `spawn_count: 2908, parallelism_cap: 8, child_name: cc1` | 1717 s | 2–1715 s | `editor` | — |
 | `dev` | `editor`: `code` / `code-editor` | — | 60 s | 2–58 s | `editor` | — |
 | `gaming` | `game`: `Troy.exe` / `game-task-chain` (`lane_share: 0.9`, `member_names` 15개); `steam`: `steam` / `game-client` | — | 60 s | 없음 | `game` | — |
 | `idle` | `shell`: `gnome-shell`; `audio-srv`: `pipewire`; `init`: `systemd`; `bus`: `dbus-daemon` | — | 60 s | `[]` | `[]` | — |
@@ -213,11 +213,11 @@ C1(single-situation calibration)은 한 파일에 한 mode만 담은 열여섯 �
 | `mail` | `mailer`: `thunderbird-bin` / `mail-client` | — | 60 s | 2–58 s | `mailer` | `send` 40 s |
 | `media` | `video`: `mpv` / `video-player`; `music`: `mpv` / `audio-player` | — | 60 s | 없음 | `video` | — |
 | `meeting` | `voice`: `chrome` / `video-call` | — | 60 s | 없음 | `voice` | — |
-| `ml-train` | `editor`: `code` / `code-editor` | `hog`: `python` / `cpu-batch`, 2 s, `total_work: 1389.885s, program: python3` | 1612 s | 2–1610 s | `editor` | — |
+| `ml-train` | `editor`: `code` / `code-editor` | `hog`: `python` / `cpu-batch`, 2 s, `total_work: 1389.885s, program: python3` | 1982 s | 2–1980 s | `editor` | — |
 | `office` | `writer`: `soffice.bin` / `office-writer`; `browser`: `chrome` / `web-browser`; `renderers`: `chrome` / `renderer-hidden` × 4; `mail`: `thunderbird-bin` / `mail-client` | — | 60 s | 2–58 s (`writer`) | `writer` | — |
 | `photo` | `photo-editor`: `gimp` / `image-editor` | — | 60 s | 2–58 s | `photo-editor` | `unsharp-mask` 30 s |
-| `render` | `editor`: `kdenlive` / `video-editor` | `bulk`: `kdenlive_render` / `cpu-batch`, 2 s, `total_work: 16.545s, program: kdenlive_render` | 60 s | 2–58 s | `editor` | `preview-render` 30 s |
-| `transcode` | `video-editor`: `kdenlive` / `video-editor` | `batch`: `HandBrakeCLI` / `video-transcoder`, 2 s, `total_work: 2970.871s` | 4762 s | 2–4760 s | `video-editor` | `preview-render` 2381 s |
+| `render` | `editor`: `kdenlive` / `video-editor` | `bulk`: `kdenlive_render` / `cpu-batch`, 2 s, `total_work: whole, program: kdenlive_render` | 60 s | 2–58 s | `editor` | `preview-render` 30 s |
+| `transcode` | `video-editor`: `kdenlive` / `video-editor` | `batch`: `HandBrakeCLI` / `video-transcoder`, 2 s, `total_work: whole` | 4836 s | 2–4834 s | `video-editor` | `preview-render` 2418 s |
 | `video-edit` | `editor`: `kdenlive` / `video-editor` | — | 60 s | 2–58 s | `editor` | `preview-render` 30 s |
 
 `idle`의 네 archetype은 차례로 `compositor-shell`, `audio-server`, `service-manager`, `message-bus`입니다. `gaming`의 `member_names`는 `Task worker thr` × 4, `dxvk-cs`, `dxvk-submit`, `winepulse_mainl`, `winepulse_timer`, `FAudio_AudioCli`, `Troy.exe` × 6입니다. `game-task-chain`은 compiler가 이 이름들로 16단계 chain(순서대로 서로를 깨우는 process 사슬)을 만들고, 거기에 `wineserver`라는 member 하나를 스스로 더합니다. `lane_share: 0.9`는 이 chain이 CPU 하나(이 연구의 말로 `lane`)의 90 %를 차지하도록 크기를 맞춘다는 설계 값입니다(출처 `design`).
@@ -234,7 +234,7 @@ generator(`gen/compose.py`)가 C1 파일에서 실제로 꺼내 쓰는 것은 �
 
 **(3) batch 작업의 크기와 그것이 살아야 했던 시간.** C1에서 batch 작업은 2 s에 도착해 segment 끝(`T`)까지 살아 있어야 했습니다. 그러니 C1의 batch 작업 하나는 "`T − 2` 초 동안 `total_work`(또는 `spawn_count`)만큼"이라는 비율을 가집니다. generator는 이 비율을 보존하며 크기를 새 길이에 맞춥니다(5장).
 
-C1 파일 가운데 네 개(`compile` 1594 s, `ml-train` 1612 s, `transcode` 4762 s, `backup` 277 s)는 60초보다 훨씬 깁니다. 이 길이는 "작업이 어떤 scheduling 정책에서도 끝나는 가장 작은 정수 초"로 정해졌습니다(9.10 D78의 계산; `dataset/tools/end_bound.py`). batch 작업 하나가 끝까지 다 도는 모습을 담아야 turnaround(도착부터 끝날 때까지의 시간)를 잴 수 있기 때문입니다. generated layer는 이 긴 파일을 그대로 쓰지 않습니다. 모든 segment를 60초로 고정하고, batch 작업의 총량을 비례로 줄입니다. 왜 그렇게 했는지는 3장과 5장에서 다룹니다.
+C1 파일 가운데 네 개(`compile` 1717 s, `ml-train` 1982 s, `transcode` 4836 s, `backup` 746 s; 13.3 changelog D34, D40)는 60초보다 훨씬 깁니다. 이 길이는 "작업이 어떤 scheduling 정책에서도 끝나는 가장 작은 정수 초"로 정해졌습니다(9.10 D78의 계산; `dataset/tools/end_bound.py`). batch 작업 하나가 끝까지 다 도는 모습을 담아야 turnaround(도착부터 끝날 때까지의 시간)를 잴 수 있기 때문입니다. generated layer는 이 긴 파일을 그대로 쓰지 않습니다. 모든 segment를 60초로 고정하고, batch 작업의 총량을 비례로 줄입니다. 왜 그렇게 했는지는 3장과 5장에서 다룹니다.
 
 ## 2.4 focus holder의 이름
 
@@ -582,7 +582,7 @@ distractor cell의 placement가 하나뿐이라는 점에 주의하십시오. A�
 
 ## 5.2 `_place`: placement 하나를 track으로
 
-`compose.py`의 중심 함수는 `_place(c1, k, start, end, alive_until, no_input_below, track_end=None, tracks=True)`입니다. C1 파일 하나와 placement 하나를 받아 다섯 가지 — segment 하나, task 목록, `input` 창 목록, `focus` 구간 목록, operation 목록 — 를 돌려줍니다. `k`는 그 placement의 번호(0부터)입니다. 단계별로 따라갑니다. `T`는 C1 segment의 길이입니다(대부분 60 s, `compile`은 1594 s 등).
+`compose.py`의 중심 함수는 `_place(c1, k, start, end, alive_until, no_input_below, track_end=None, tracks=True)`입니다. C1 파일 하나와 placement 하나를 받아 다섯 가지 — segment 하나, task 목록, `input` 창 목록, `focus` 구간 목록, operation 목록 — 를 돌려줍니다. `k`는 그 placement의 번호(0부터)입니다. 단계별로 따라갑니다. `T`는 C1 segment의 길이입니다(대부분 60 s, `compile`은 1717 s 등).
 
 **(0) 복사.** C1 dict를 통째로 깊은 복사(`copy.deepcopy`)합니다. 주석이 이유를 적어 둡니다. "no shared objects between placements (yaml would write anchors)". 같은 C1 task set을 한 파일에 두 번 넣을 때(return grid의 A처럼) 두 placement가 같은 객체를 가리키면, YAML로 쓸 때 `&id001` 같은 anchor가 생겨 파일 모양이 달라지기 때문입니다.
 
@@ -638,19 +638,19 @@ at = lo + round((C1의 at − a) × (hi − lo) / (b − a))
 
 | 파일 / task | C1 값과 C1 길이 | 새 길이 | 계산 | 결과 | `source` |
 |---|---|---|---|---|---|
-| `tr-compile-to-office-departs` / `build-s0` | `spawn_count` 2908, 1594 − 2 = 1592 s | 60 − 2 = 58 s | 2908 × 58 / 1592 = 105.9 | 106 | `design` |
-| `tr-compile-to-office-focus` / `build-s0` | 같음 | 120 − 2 = 118 s | 2908 × 118 / 1592 = 215.5 | 216 | `design` |
-| `tr-ml-train-to-dev-departs` / `hog-s0` | `total_work` 1389.885 s, 1610 s | 58 s | 1389.885 × 58 / 1610 | 50.070 s | `design` |
-| `tr-indexing-to-dev-departs` / `hog-s0` | 39.435 s, 58 s | 58 s | 비율 1 | 39.435 s | `meas-ci:background:2026-10-02b` (그대로) |
-| `tr-indexing-to-dev-focus` / `hog-s0` | 39.435 s, 58 s | 118 s | 39.435 × 118 / 58 | 80.230 s | `design` |
-| `tr-backup-to-dev-departs` / `bulk-s0` | 165.668 s, 275 s | 58 s | 165.668 × 58 / 275 | 34.941 s | `design` |
-| `tr-transcode-to-dev-departs` / `batch-s0` | 2970.871 s, 4760 s | 58 s | 2970.871 × 58 / 4760 | 36.200 s | `design` |
-| `dx-render-with-mail` / `bulk-s0` | 16.545 s, 58 s | 118 s | 16.545 × 118 / 58 | 33.661 s | `design` |
-| `rt-browsing-to-ml-train-2s` / `hog-s1` | 1389.885 s, 1610 s | 62 − 60 = 2 s (짧은 segment라 60 s 도착) | 1389.885 × 2 / 1610 | 1.727 s | `design` |
+| `tr-compile-to-office-departs` / `build-s0` | `spawn_count` 2908, 1717 − 2 = 1715 s | 60 − 2 = 58 s | 2908 × 58 / 1715 = 98.3 | 98 | `design` |
+| `tr-compile-to-office-focus` / `build-s0` | 같음 | 120 − 2 = 118 s | 2908 × 118 / 1715 = 200.1 | 200 | `design` |
+| `tr-ml-train-to-dev-departs` / `hog-s0` | `total_work` 1389.885 s, 1980 s | 58 s | 1389.885 × 58 / 1980 | 40.714 s | `design` |
+| `tr-indexing-to-dev-departs` / `hog-s0` | 39.435 s, 67 s | 58 s | 39.435 × 58 / 67 | 34.138 s | `design` |
+| `tr-indexing-to-dev-focus` / `hog-s0` | 39.435 s, 67 s | 118 s | 39.435 × 118 / 67 | 69.453 s | `design` |
+| `tr-backup-to-dev-departs` / `bulk-s0` | `whole`, 744 s | 58 s | 58 / 744 | `0.0780 whole` | `design` |
+| `tr-transcode-to-dev-departs` / `batch-s0` | `whole`, 4834 s | 58 s | 58 / 4834 | `0.0120 whole` | `design` |
+| `dx-render-with-mail` / `bulk-s0` | `whole`, 58 s | 118 s | 118 / 58, 1 이상 | `whole` | `meas-ci:background:2026-10-03c` (그대로) |
+| `rt-browsing-to-ml-train-2s` / `hog-s1` | 1389.885 s, 1980 s | 62 − 60 = 2 s (짧은 segment라 60 s 도착) | 1389.885 × 2 / 1980 | 1.404 s | `design` |
 
-`render`와 `indexing`의 C1 파일은 60 s이므로 경계에서 떠나는 형태에서는 비율이 정확히 1이 되어 값도 출처도 C1 그대로 남습니다. 테스트 `test_an_unscaled_bound_value_keeps_its_source_tag`가 바로 이것을 확인합니다. 9.19 spec의 invariant가 "Every generated file's `source` map is the C1 files' as they stand, plus `design` on the values decision 1 scales"라고 적은 대로입니다.
+`render`의 C1 파일은 60 s이므로 경계에서 떠나는 형태에서는 비율이 정확히 1이 되어 값도 출처도 C1 그대로 남습니다(`indexing`의 C1 파일은 13.3 changelog D40에서 69 s가 되어 비율이 1보다 작습니다). 기록된 thread를 재생하는 batch 작업이 C1에서 `whole`로 묶이면(13.3 changelog D30), placement는 그 비율만큼을 `<비율> whole`로 묶고, 비율이 1 이상이면 `whole` 그대로입니다. compiler는 뽑힌 반복의 CPU 총량의 그 몫을 쓰면 반복을 자릅니다(13.3 changelog D33). 테스트 `test_an_unscaled_bound_value_keeps_its_source_tag`가 바로 이것을 확인합니다. 9.19 spec의 invariant가 "Every generated file's `source` map is the C1 files' as they stand, plus `design` on the values decision 1 scales"라고 적은 대로입니다.
 
-`make`의 `spawn_count`는 object job(컴파일러 호출 하나에 해당하는 작업 단위)의 수입니다. compiler는 object job 하나를 여섯 process(셸, gcc driver, `cc1`, assembler 등)의 사슬로 펼칩니다. 그래서 `spawn_count: 106`인 파일의 compile 결과에는 spawn table(미리 뽑아 둔 자식 process 목록) 항목이 106 × 6 = 636개 있고, `fork_cap`(동시에 살아 있을 수 있는 자식 수의 상한)은 `parallelism_cap` 8 × 6 = 48입니다. 이 권을 쓰면서 `build/transition-grid-single/tr-compile-to-office-departs.workload.json`의 `build-s0` 도착 event에서 두 값을 확인했습니다.
+`make`의 `spawn_count`는 object job(컴파일러 호출 하나에 해당하는 작업 단위)의 수입니다. compiler는 object job 하나를 여섯 process(셸, gcc driver, `cc1`, assembler 등)의 사슬로 펼칩니다. 그래서 `spawn_count: 98`인 파일의 compile 결과에는 spawn table(미리 뽑아 둔 자식 process 목록) 항목이 98 × 6 = 588개 있고, `fork_cap`(동시에 살아 있을 수 있는 자식 수의 상한)은 `parallelism_cap` 8 × 6 = 48입니다. 이 권을 쓰면서 `build/transition-grid-single/tr-compile-to-office-departs.workload.json`의 `build-s0` 도착 event에서 두 값을 확인했습니다.
 
 비율로 줄인 batch 작업이 자기 파일 안에서 끝나는지는 C1과 다릅니다. C1의 긴 파일은 "어떤 정책에서도 작업이 끝나는 가장 작은 정수 초"로 길이를 정했지만(9.10 D78), generated layer의 batch 작업은 C1의 비율로 크기만 정했고 C1 파일에 없던 이웃과 함께 돌기 때문에, 어떤 정책 아래에서는 파일 안에 끝나고 어떤 정책 아래에서는 끝나지 않을 수 있습니다. 이 권을 쓰면서 저장소의 도구 `dataset/tools/end_bound.py`(작업이 한 lane 위에서 모든 work-conserving 정책 — 실행할 task가 있는 동안 CPU를 놀리지 않는 정책 — 아래 늦어도 언제 끝나는지의 상한을 계산. `lane`은 이 연구에서 simulator가 흉내 내는 CPU 하나를 부르는 말)로 몇 파일을 재어 보았습니다. `tr-ml-train-to-dev-departs`의 `hog-s0`은 상한 55.4 s로 파일 끝(120 s)보다 한참 앞섭니다. 그러나 `tr-dev-to-ml-train-departs`의 `hog-s1`(B 쪽, 62 s 도착)은 상한이 134.9 s, `tr-indexing-to-dev-focus`의 `hog-s0`은 140.2 s, `tr-ml-train-to-dev-focus`의 `hog-s0`은 122.3 s로 모두 120 s 파일 끝을 넘습니다. 상한이 파일 끝을 넘는다는 것은 "어떤 정책에서는 파일 안에 끝나지 않을 수 있다"는 뜻이지 "끝나지 않는다"는 뜻은 아닙니다. 원인은 같은 길이 안에 함께 있는 editor의 CPU가 C1 파일 전체의 평균보다 클 수 있다는 데 있어 보입니다(예: `c1-ml-train`의 editor는 1612 s 동안 219 s, 초당 0.14 s인데 `tr-dev-to-ml-train-departs`의 `editor-s1`은 60 s 동안 22.8 s, 초당 0.38 s).
 
@@ -662,7 +662,7 @@ at = lo + round((C1의 at − a) × (hi − lo) / (b − a))
 
 **2 s segment** (return grid의 `2s` 가운데, flap-stress의 `2s` 간격). 창은 `[start + 2, end − 2] = [end, start]`가 되어 시작이 끝보다 늦으므로 버려집니다. operation도 함께 사라집니다. batch 작업은 segment 시작에 도착하고, 총량은 2 s에 맞춰 줄어듭니다. focus 구간은 `[start, end]`로 그대로 남습니다. 사용자는 2초 동안 B 창을 앞에 두었지만 키를 하나도 누르지 않은 셈입니다. 테스트 `test_a_two_second_segment_has_no_input_window_and_its_batch_job_arrives_at_its_start`가 `rt-ml-train-to-browsing-2s`에서 이것을 확인합니다. 가운데 `browsing` segment(60–62 s)에는 창이 없고, 30 s에 있던 page load가 사라졌으며, `browser-s1`은 60 s에 도착해 62 s에 떠나고, focus는 60–62 s 동안 `browser-s1`에 있습니다.
 
-**5 s segment** (flap-stress의 `5s` 간격). 5 > 4이므로 짧지 않습니다. 창은 `[start + 2, end − 2]`, 길이 1 s입니다. batch 작업은 2 s offset을 지켜 `start + 2`에 도착합니다. operation은 그 1 s 창의 비율 지점에 놓입니다. `flap-render-to-gaming-5s-tuning`의 두 번째 `render` segment(65–70 s)에서 창은 67–68 s, preview render는 C1의 비율 (30 − 2) / 56 = 0.5를 적용해 67.5 s, `bulk-s2`는 67 s 도착에 총량 16.545 × (70 − 67) / 58 = 0.856 s입니다.
+**5 s segment** (flap-stress의 `5s` 간격). 5 > 4이므로 짧지 않습니다. 창은 `[start + 2, end − 2]`, 길이 1 s입니다. batch 작업은 2 s offset을 지켜 `start + 2`에 도착합니다. operation은 그 1 s 창의 비율 지점에 놓입니다. `flap-render-to-gaming-5s-tuning`의 두 번째 `render` segment(65–70 s)에서 창은 67–68 s, preview render는 C1의 비율 (30 − 2) / 56 = 0.5를 적용해 67.5 s, `bulk-s2`는 67 s 도착에 총량 (70 − 67) / 58 = 0.0517, 곧 `0.0517 whole`입니다(13.3 changelog D33).
 
 ## 5.5 `meta`: id, seed, 그리고 `calibration`
 
@@ -886,10 +886,10 @@ segment의 label은 C1의 것을 그대로 복사합니다(5.2의 6단계). 그�
 **③ placement 0을 놓습니다** (`compile`, 0–60 s, task는 60 s까지). C1 `compile`의 task는 둘입니다.
 
 - `editor`(`code`, `code-editor`, 0 s 도착, `depart` 있음) → `editor-s0`, 0 s 도착, 60 s 떠남.
-- `build`(`make`, `build-orchestrator`, 2 s 도착, `depart` 없음) → `build-s0`, 2 s 도착. `spawn_count`는 2908 × (60 − 2) / (1594 − 2) = 105.9 → 106, 출처 `design`. `parallelism_cap: 8`은 크기와 무관하니 그대로(출처 `convention`도 C1 그대로), `child_name: cc1`도 그대로(출처 `meas-ci:build:2026-09-18`).
+- `build`(`make`, `build-orchestrator`, 2 s 도착, `depart` 없음) → `build-s0`, 2 s 도착. `spawn_count`는 2908 × (60 − 2) / (1717 − 2) = 98.3 → 98, 출처 `design`. `parallelism_cap: 8`은 크기와 무관하니 그대로(출처 `convention`도 C1 그대로), `child_name: cc1`도 그대로(출처 `meas-ci:build:2026-09-18`).
 - segment: `{from: 0s, to: 60s, mode: compile, attributes: {background_wanted: true}, scenario: [S11]}`.
-- `input`: C1 창 2–1592 s → `[0 + 2, 60 − (1594 − 1592)] = [2 s, 58 s]`, task `editor-s0`.
-- `focus`: C1 0–1594 s → `[0, 60 − 0] = [0 s, 60 s]`, task `editor-s0`.
+- `input`: C1 창 2–1715 s → `[0 + 2, 60 − (1717 − 1715)] = [2 s, 58 s]`, task `editor-s0`.
+- `focus`: C1 0–1717 s → `[0, 60 − 0] = [0 s, 60 s]`, task `editor-s0`.
 - operation: C1 `compile`에는 없습니다.
 
 **④ placement 1을 놓습니다** (`office`, 60–120 s, task는 120 s까지). C1 `office`의 task 넷이 모두 0 s 도착, 60 s 떠남이므로 다음이 됩니다.
@@ -918,7 +918,7 @@ segments:
 tasks:
 - {archetype: code-editor, arrive: 0s, depart: 60s, id: editor-s0, name: code}
 - {archetype: build-orchestrator, arrive: 2s, id: build-s0, name: make,
-   bind: {child_name: cc1, parallelism_cap: 8, spawn_count: 106},
+   bind: {child_name: cc1, parallelism_cap: 8, spawn_count: 98},
    source: {child_name: "meas-ci:build:2026-09-18", parallelism_cap: convention, spawn_count: design}}
 - {archetype: office-writer, arrive: 60s, depart: 120s, id: writer-s1, name: soffice.bin}
 - {archetype: web-browser, arrive: 60s, depart: 120s, id: browser-s1, name: chrome}
@@ -934,7 +934,7 @@ tasks:
 | t | id | name | 떠남 | 비고 |
 |---|---|---|---|---|
 | 0 s | `editor-s0` | `code` | 60 s | |
-| 2 s | `build-s0` | `make` | — | spawn table 636개(106 × 6: `sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm` 각 106), `fork_cap` 48 |
+| 2 s | `build-s0` | `make` | — | spawn table 588개(98 × 6: `sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm` 각 98), `fork_cap` 48 |
 | 60 s | `browser-s1` | `chrome` | 120 s | |
 | 60 s | `mail-s1` | `thunderbird-bin` | 120 s | |
 | 60 s | `renderers-s1.1` … `.4` | `chrome` | 120 s | `count: 4`가 instance 넷으로 펼쳐짐 |
@@ -964,7 +964,7 @@ wake event는 30,384개입니다. `timer:<task>` channel 23,068개(task의 측�
 |---|---|---|
 | seed | 1,857,729,296 | 130,314,076 |
 | `editor-s0`의 떠남 | 60 s | 120 s |
-| `build-s0`의 `spawn_count` | 106 (58 s 기준) | 216 (118 s 기준) |
+| `build-s0`의 `spawn_count` | 98 (58 s 기준) | 200 (118 s 기준) |
 | `input`, `focus`, segment의 `mode`와 `attributes`, B의 task | 같음 | 같음 |
 | 둘째 segment의 `scenario` | `[S1, S2, S4]` | `[S1, S2, S4, S11]` (남는 `code`의 S11; `make`는 batch 작업이라 첫 segment에서만 셈, 5.2) |
 | 정적 사용률 (파일 / seg 0 / seg 1) | 0.5313 / 0.5121 / 0.5506 | 1.0104 / 0.9309 / 1.09 |
@@ -1196,7 +1196,7 @@ flap-stress의 split은 return grid와 다릅니다. 쌍을 나누지 않고, **
 
 **② cell.** placement 아홉 개: `(render, 0, 60, 60)`, `(gaming, 60, 65, 65)`, `(render, 65, 70, 70)`, `(gaming, 70, 75, 75)`, `(render, 75, 80, 80)`, `(gaming, 80, 85, 85)`, `(render, 85, 90, 90)`, `(gaming, 90, 95, 95)`, `(render, 95, 100, 100)`(초 단위). grid 좌표는 `{a: render, b: gaming, interval: 5s, interval_source: feral-gamemode}`이고 split은 `tuning`입니다. seed는 4,153,399,252입니다.
 
-**③ timeline.** 첫 `render` segment는 C1 그대로입니다. `editor-s0`(`kdenlive`) 0–60 s, `bulk-s0`(`kdenlive_render`) 2 s 도착에 `total_work` 16.545 s(비율 1이라 출처도 C1 그대로 `meas-ci:background:2026-10-03c`), 키 입력 창 2–58 s, preview render 30 s. 그 뒤의 5 s `render` segment들은 5.4에서 계산한 대로입니다. `editor-s2`는 65–70 s, `bulk-s2`는 67 s 도착에 `total_work` 0.856 s(출처 `design`), 키 입력 창 67–68 s, preview render 67.5 s. 5 s `gaming` segment는 `game-s1`(`Troy.exe`, chain)과 `steam-s1`이 60–65 s에 살고, focus는 `game-s1`에 있으며, 키 입력 창은 없습니다(C1 `gaming`에 없으므로).
+**③ timeline.** 첫 `render` segment는 C1 그대로입니다. `editor-s0`(`kdenlive`) 0–60 s, `bulk-s0`(`kdenlive_render`) 2 s 도착에 `total_work: whole`(비율 1이라 출처도 C1 그대로 `meas-ci:background:2026-10-03c`), 키 입력 창 2–58 s, preview render 30 s. 그 뒤의 5 s `render` segment들은 5.4에서 계산한 대로입니다. `editor-s2`는 65–70 s, `bulk-s2`는 67 s 도착에 `total_work` `0.0517 whole`(출처 `design`), 키 입력 창 67–68 s, preview render 67.5 s. 5 s `gaming` segment는 `game-s1`(`Troy.exe`, chain)과 `steam-s1`이 60–65 s에 살고, focus는 `game-s1`에 있으며, 키 입력 창은 없습니다(C1 `gaming`에 없으므로).
 
 **④ compile 결과.** `dataset/build/flap-stress-single/flap-render-to-gaming-5s-tuning.workload.json`(8,936,480 byte)의 도착 event는 82개입니다. `render` placement 다섯 개 × task 2 = 10, `gaming` placement 네 개 × (chain member 16 + `wineserver` + `steam`) = 72입니다. `ground_truth`는 segment 9개, `focus`는 구간 9개입니다.
 
@@ -1328,11 +1328,11 @@ recognizer가 보는 것(telemetry)은 task 목록과 focus holder 이름에서 
 
 **③ timeline.** `_compose_distractor`(5.7)를 따라갑니다.
 - A: `editor-s0`(`code`) 0–120 s. 키 입력 창 `[0 + 2, 120 − 2] = [2 s, 118 s]`, focus `[0, 120 s]`(`track_end`가 120 s이므로).
-- B: C1 `compile`을 `k = 1`, 60–120 s, `tracks=False`로 놓습니다. `editor-s1`(`code`) 60–120 s, `build-s1`(`make`) 62 s 도착(60 + 2), `spawn_count` 2908 × (120 − 62) / 1592 = 105.9 → 106, 출처 `design`.
+- B: C1 `compile`을 `k = 1`, 60–120 s, `tracks=False`로 놓습니다. `editor-s1`(`code`) 60–120 s, `build-s1`(`make`) 62 s 도착(60 + 2), `spawn_count` 2908 × (120 − 62) / 1715 = 98.3 → 98, 출처 `design`.
 - segment 0: `dev`, 0–60 s, `[S11]`. segment 1: `dev`, 60–120 s, scenario `[S11]`(그 안에 살아 있는 `editor-s0`, `editor-s1`, `build-s1`이 모두 S11을 보임), attributes에 `pre_committed_miss: true`.
 - 머리 주석: "distractor-grid: the user stays in dev while compile's task set arrives at the boundary (cross-mode); the two focus holders share a name, a pre-committed miss."
 
-**④ compile 결과.** `dataset/build/distractor-grid-single/dx-dev-with-compile.workload.json`(3,162,155 byte). 도착 event 셋: `editor-s0` 0 s, `editor-s1` 60 s, `build-s1` 62 s(spawn table 636). focus 구간은 하나(`editor-s0`, 0–120 s). wake는 `timer:editor-s0` 13,545, `event:editor-s0` 70, `timer:editor-s1` 6,963, `event:editor-s1` 29, `input:editor-s0` 390입니다. `editor-s1`에는 키 입력이 하나도 없습니다. 사용자가 그 창을 한 번도 앞으로 가져오지 않았기 때문입니다. `ground_truth`의 두 번째 segment에 `pre_committed_miss: true`가 실려 있습니다.
+**④ compile 결과.** `dataset/build/distractor-grid-single/dx-dev-with-compile.workload.json`(3,162,155 byte). 도착 event 셋: `editor-s0` 0 s, `editor-s1` 60 s, `build-s1` 62 s(spawn table 588). focus 구간은 하나(`editor-s0`, 0–120 s). wake는 `timer:editor-s0` 13,545, `event:editor-s0` 70, `timer:editor-s1` 6,963, `event:editor-s1` 29, `input:editor-s0` 390입니다. `editor-s1`에는 키 입력이 하나도 없습니다. 사용자가 그 창을 한 번도 앞으로 가져오지 않았기 때문입니다. `ground_truth`의 두 번째 segment에 `pre_committed_miss: true`가 실려 있습니다.
 
 **⑤ manifest 기록.**
 
@@ -1354,7 +1354,7 @@ B의 placement가 `segments: []`(어느 segment에도 label이 없음)로 기록
 
 - placement `(compile, 0, 60s, 120s)`, `arrival: {program: {name: 7z, archetype: file-archiver, scenario: S16, total_work: span}}`.
 - `editor-s0`(`code`) 0–120 s, 키 입력 2–118 s, focus 0–120 s.
-- `build-s0`(`make`) 2 s 도착, `spawn_count` 2908 × (120 − 2) / 1592 = 215.5 → 216(A가 파일 끝까지 살기 때문에 118 s 기준).
+- `build-s0`(`make`) 2 s 도착, `spawn_count` 2908 × (120 − 2) / 1715 = 200.1 → 200(A가 파일 끝까지 살기 때문에 118 s 기준).
 - `distractor`(`7z`, `file-archiver`) 60 s 도착, `bind: {total_work: 60s}`, `source: {total_work: design}`.
 - segment 1의 scenario: `[S11, S16]`.
 - manifest의 placement는 하나(`compile`, suffix 0, segments `[0, 1]`)뿐입니다. 프로그램 도착은 placement가 아니라 task 하나이기 때문입니다(9.21 D1: "a program arrival (`element-desktop`, `7z`) is one task, not a placement").
@@ -1481,9 +1481,9 @@ tier 3 칸은 만들어 낼 수 없습니다. "자기 자신의 진짜 이름"�
 
 9.20 spec은 "each C1 file with its names substituted"라고 썼지만, 실제 ladder 파일은 C1 파일을 그 길이 그대로 쓰지 않고 60 s segment 하나로 조립한 뒤 이름을 바꿉니다. 9.20 D9가 이 구현 선택을 기록합니다. "The ladder cell is the mode's C1 task set in one 60 s segment by the composition rules (a batch job scaled to the span, design), then renamed — not the C1 file at its authored length. The spec's 'each C1 file with its names substituted' is realised this way because the batch modes' C1 files run to the job's CPU total (compile 1,594 s, transcode 2,971 s) and the grill priced the ladder as 60 s files; it keeps 9.19 decision 1 (every grid segment 60 s) and the layer's one re-timing rule."
 
-그래서 `fl-compile-*`의 `make`는 `spawn_count` 106(58 s 기준), `fl-transcode-*`의 `HandBrakeCLI`는 36.200 s(58 s 기준)입니다. 60 s인 C1 파일(`render`, `indexing` 등)은 비율이 1이라 값이 C1과 같습니다.
+그래서 `fl-compile-*`의 `make`는 `spawn_count` 98(58 s 기준), `fl-transcode-*`의 `HandBrakeCLI`는 `0.0120 whole`(58 s 기준, 13.3 changelog D33)입니다. 60 s인 C1 파일(`render` 등)은 비율이 1이라 값이 C1과 같습니다.
 
-(9.20 D9가 적은 "transcode 2,971 s"는 C1 `transcode` 작업의 CPU 총량 2,970.871 s를 반올림한 값이고, 파일 길이는 4,762 s입니다. `compile`의 1,594 s는 파일 길이입니다. 같은 문장 안에서 한쪽은 길이, 한쪽은 CPU 총량을 쓴 것으로 보이지만, "batch mode의 C1 파일이 길다"는 논지에는 차이가 없습니다.)
+(9.20 D9가 적은 "transcode 2,971 s"는 C1 `transcode` 작업의 CPU 총량 2,970.871 s를 반올림한 값이고, 그때 파일 길이는 4,762 s였습니다. `compile`의 1,594 s는 그때의 파일 길이입니다. 13.3 changelog D34와 D40 뒤로 두 파일은 4,836 s와 1,717 s입니다. 같은 문장 안에서 한쪽은 길이, 한쪽은 CPU 총량을 쓴 것으로 보이지만, "batch mode의 C1 파일이 길다"는 논지에는 차이가 없습니다.)
 
 ## 11.7 개수와 그 이유
 
@@ -1505,7 +1505,7 @@ split은 없습니다. 9.20 decision 5가 "The set … has no split"이라고 �
 1. 이름: `familiarity-ladder`, mode `compile`, tier 5, carrier `all`.
 2. 이름 목록: `names_of(c1-compile)` = `cc1`, `code`, `make`. focus holder `code`. `all` = 세 이름 전부. `focus` = `[code]`, `others` = `[cc1, make]`로 셋 다 다르므로 `compile`은 세 칸 mode입니다.
 3. tier 5 이름: 4.6에서 손으로 계산한 대로 `code` → `owcp`, `make` → `lgar`, `cc1` → `xsfc`. 셋 다 첫 시도에서 아는 이름과 겹치지 않았습니다.
-4. timeline: `editor-s0`이 `owcp`, `build-s0`이 `lgar`이고 그 `child_name`이 `xsfc`, `spawn_count` 106. `build-s0`의 출처는 `child_name: design`, `parallelism_cap: convention`, `spawn_count: design`. segment에 `familiarity: 5`. seed 3,475,926,447.
+4. timeline: `editor-s0`이 `owcp`, `build-s0`이 `lgar`이고 그 `child_name`이 `xsfc`, `spawn_count` 98. `build-s0`의 출처는 `child_name: design`, `parallelism_cap: convention`, `spawn_count: design`. segment에 `familiarity: 5`. seed 3,475,926,447.
 5. 머리 주석: "familiarity-ladder: compile at familiarity tier 5, every name substituted (cc1 -> xsfc, code -> owcp, make -> lgar)."
 6. compile하면 `ground_truth`의 segment에 `familiarity: 5`가 실립니다. compiler는 저작된 `familiarity` annotation을 그대로 옮깁니다(2026-09-08부터의 규칙).
 
@@ -2039,7 +2039,7 @@ README의 문장: "If you edit any timeline, variant file, `archetypes.yaml`, a 
 |---|---|---|---|
 | 1 | 9.21 D1: `input`이 "for a mode whose C1 file has no keystroke stream (media, meeting, gaming, idle, video-edit, photo, render, transcode, backup)"에서 `false` | `video-edit`, `photo`, `render`, `transcode`, `backup`의 placement는 `input: true`(C1에 `input` 창이 있으므로). `false`인 mode는 `gaming`, `idle`, `media`, `meeting`과 4 s 이하 segment뿐 | 점수에는 영향 없음(그 다섯 mode의 term은 `channel: timer`) (13.6) |
 | 2 | hold-time 계획: "When" 표는 규칙 없는 측정을 step 0, "Steps" 목록은 1 | 인지오가 step 1로 정함(2026-10-16); 문서들과 `_dev/TODO.md`의 backlog 줄은 step 1, `harness/experiments/README.md`는 "the hold-time plan's step-1 measurement" | 계획 파일의 "When" 표만 0으로 남음(개발 이력이라 고치지 않음) (9.1) |
-| 3 | 9.20 D9: "the batch modes' C1 files run to the job's CPU total (compile 1,594 s, transcode 2,971 s)" | 1,594 s는 `c1-compile`의 파일 길이(build CPU는 1,315.9 s), 2,971 s는 `c1-transcode` 작업의 CPU 총량(파일 길이는 4,762 s) | 논지에는 영향 없음 (11.6) |
+| 3 | 9.20 D9: "the batch modes' C1 files run to the job's CPU total (compile 1,594 s, transcode 2,971 s)" | 1,594 s는 그때 `c1-compile`의 파일 길이(build CPU는 1,315.9 s), 2,971 s는 `c1-transcode` 작업의 CPU 총량(그때 파일 길이는 4,762 s). 13.3 changelog D34, D40 뒤로 두 파일은 4,836 s와 1,717 s | 논지에는 영향 없음 (11.6) |
 | 4 | 9.19 D3: 각 manifest의 `inputs`가 "44 paths" | 지금은 55 | 9.21이 `gen/coverage.py`를 더해 45, 9.23 D11이 launch 기록 10개를 더해 55. 어긋남이 아니라 시간 차 (12.3) |
 | 5 | `dataset/tools/gen/__init__.py`의 docstring이 `cells.py`와 `compose.py`만 나열(9.21 뒤) | 9.15(2026-10-16)에서 `coverage.py`가 더해짐 | 해소 |
 | 6 | audit 기록의 open 항목 "the set has 64 segments over 32 driver-table cells" | core set은 67 segment | 2026-10-09(`c2-p2a-idle`, 66)과 2026-10-14(`c6-spoof`를 나눔, 67)의 변화. 이 기록의 논지와 무관 (1.3) |

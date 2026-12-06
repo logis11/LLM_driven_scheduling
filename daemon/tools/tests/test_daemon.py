@@ -101,6 +101,34 @@ def test_a_replayed_application_is_its_processes_and_not_its_threads():
     assert first["focus"] == "code"
 
 
+def test_a_process_the_program_starts_is_a_child_and_one_an_operation_starts_arrives_with_it():
+    """13.3 spec, decision 22 (changelog D41): a launch's processes that do not last are children, counted by name
+    and class under the entry they name, and enter with it; an operation's process arrives at the operation's start
+    and has no departure; the lasting processes keep the application's pinned times."""
+    doc = {"meta": {"id": "launch"}, "ground_truth": [],
+           "focus": [{"t_start": 5_000_000, "t_end": 20_000_000, "process": "w:soffice.bin#0"}],
+           "processes": [{"id": "w:sh#0", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
+                         {"id": "w:sh#1", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
+                         {"id": "w:sed#0", "name": "sed", "declared_class": "normal", "parent": "w:soffice.bin#0"},
+                         {"id": "w:soffice.bin#0", "name": "soffice.bin", "declared_class": "normal",
+                          "t_arrive": 5_000_000, "t_depart": 20_000_000},
+                         {"id": "w:render#0", "name": "render", "declared_class": "normal", "t_arrive": 12_000_000}],
+           "events": []}
+    proj = projection(doc)
+    office = next(t for t in proj["tasks"] if t["name"] == "soffice.bin")
+    assert office["children"] == [{"name": "sed", "declared_class": "normal", "count": 1},
+                                  {"name": "sh", "declared_class": "normal", "count": 2}]
+    assert [t["name"] for t in proj["tasks"]] == ["soffice.bin", "render"]
+    snaps = snapshots(proj, "focus")
+    assert [s["t_us"] for s in snaps] == [5_000_000, 12_000_000, 20_000_000]
+    assert snaps[0]["processes"] == [{"name": "sed", "count": 1}, {"name": "sh", "count": 2},
+                                     {"name": "soffice.bin", "count": 1}]
+    assert snaps[1]["processes"] == [{"name": "render", "count": 1}, {"name": "sed", "count": 1},
+                                     {"name": "sh", "count": 2}, {"name": "soffice.bin", "count": 1}]
+    assert snaps[2]["processes"] == [{"name": "render", "count": 1}, {"name": "sed", "count": 1},
+                                     {"name": "sh", "count": 2}] and snaps[2]["focus"] is None
+
+
 def test_processes_are_sorted_and_counts_are_kept():
     """Rules 1 and 3: the multiset, by name, so two editors of one name are a
     count of two and reruns are byte-identical."""

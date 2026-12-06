@@ -540,7 +540,7 @@ def build_set(root, jobs=None, write=True):
     else:
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
             results = list(pool.map(_job, args))
-    artifacts, demand, reports, tuning, draws = {}, {}, {}, {}, {}
+    artifacts, demand, reports, tuning, replayed = {}, {}, {}, {}, {}
     for errs, entries in results:
         errors.extend(errs)
         for rel, digest, entry, report_digest, _tid, _mode, record, own in entries:
@@ -549,9 +549,9 @@ def build_set(root, jobs=None, write=True):
             reports[compile_tool.report_path(rel)] = report_digest
             tuning[rel] = record
             if own:
-                draws[rel] = own
+                replayed[rel] = own
     core, side = pools(root)
-    for rel, per_entry in sorted(draws.items()):   # decision 11, held by the draw itself and checked here
+    for rel, per_entry in sorted(replayed.items()):   # decision 11, held by the draw itself and checked here
         for entry, assets in per_entry.items():
             shared = sorted(set(assets) & core.get(entry, set()))
             if shared:
@@ -587,8 +587,8 @@ def build_set(root, jobs=None, write=True):
         "demand": dict(sorted(demand.items())),
         "reports": dict(sorted(reports.items())),
         "tuning": dict(sorted(tuning.items())),
-        "draws": dict(sorted(draws.items())),
-        "pools": pool_statement(side, {e for per_entry in draws.values() for e in per_entry}),
+        "draws": dict(sorted(replayed.items())),
+        "pools": pool_statement(side, {e for per_entry in replayed.values() for e in per_entry}),
     }
     return manifest, []
 

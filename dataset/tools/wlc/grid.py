@@ -45,13 +45,31 @@ NAME_TIERS = {
         "evince", "darktable", "ollama", "unattended-upgr",   # unattended-upgr: 9.10 D43
         "python",   # python: the training run's comm, python3's program and tier (9.10 D27, D84)
         "kdenlive_render",   # kdenlive_render: the export's comm, a new program at tier 1 (9.10 D106, D107)
-        "deja-dup"},   # deja-dup: the scheduled backup's comm, a new program at tier 1 (9.10 D120, D121)
+        "deja-dup",   # deja-dup: the scheduled backup's comm, a new program at tier 1 (9.10 D120, D121)
+        # 13.3 D42 (decision 24, 9.10 D27's rule): the replayed applications' processes the correction makes visible.
+        # The same program's other processes, at its tier: Thunderbird's, Chrome's, GIMP's, Déjà Dup's
+        "RDD Process", "WebExtensions", "crashhelper", "crashreporter", "Chroot Helper", "gfxtest",
+        "thunderbird.lau", "dconf worker", "chrome_crashpad", "script-fu", "deja-dup-monito",
+        # new programs whose names say what they are: SteamCMD, the common tools a launch script or a job runs,
+        # GnuPG, snapd's own command
+        "steamcmd", "sh", "bash", "sed", "grep", "awk", "cat", "cut", "head", "tail", "tr", "true", "which",
+        "ls", "ln", "rm", "rmdir", "mkdir", "readlink", "realpath", "dirname", "basename", "uname", "id",
+        "date", "chmod", "getent", "getopt", "lsof", "lspci", "ldd", "ldconfig.real", "ld-linux.so.2",
+        "lsb_release", "xdg-user-dir", "xdg-user-dirs-u", "gpg", "gpg-agent", "gpgconf", "gpgsm", "snap"},
     2: {"soffice.bin", "gamescope", "wineserver", "steamwebhelper",
         "HandBrakeCLI", "freshclam", "gnome-shell", "Xorg", "pipewire",
-        "systemd", "dbus-daemon", "element-desktop", "Troy.exe"},
+        "systemd", "dbus-daemon", "element-desktop", "Troy.exe",
+        # 13.3 D42: LibreOffice's other processes at soffice.bin's tier; `steamwebhelper.sh` cut to the comm limit
+        "oosplash", "soffice", "osl_executeProc", "steamwebhelper."},
     3: {"tracker-miner-f", "cc1", "baloo_file", "updatedb", "ld", "cc1plus",
         "dkms", "Task worker thr", "dxvk-cs", "dxvk-submit", "winepulse_mainl",
-        "winepulse_timer", "FAudio_AudioCli"},
+        "winepulse_timer", "FAudio_AudioCli",
+        # 13.3 D42: the Steam Runtime's container internals; the render's and the backup's opaque names of their own
+        # trees, `melt-7` and `duplicity` (9.20 decision 6); snapd's internals
+        "pv-adverb", "pv-locale-gen", "pv-try-setlocal", "srt-bwrap", "srt-logger", "steam-runtime-l",
+        "steam-runtime-c", "steam-runtime-i", "steamsysinfo", "gldriverquery", "vulkandriverque",
+        "i386-linux-gnu-", "x86_64-linux-gn", "run.sh", "setup.sh", "duplicity", "melt-7",
+        "snap-confine", "snap-seccomp", "snap-update-ns", "snapctl", "desktop-launch", "gpu-2404-wrappe"},
 }
 _TIER_BY_NAME = {name: tier for tier, names in NAME_TIERS.items()
                  for name in names}
@@ -71,11 +89,63 @@ def cell_name(mode, wanted):
     return f"{mode}/{str(wanted).lower()}"
 
 
-def segment_tier(segment, tasks):
+def shown_in(processes):
+    """[(name, t_from, t_to or None)] of a compiled file's listed processes (13.3 D41): an entry over its pinned
+    times, a child over its parent's."""
+    by_id = {p["id"]: p for p in processes}
+    out = []
+    for p in processes:
+        host = by_id[p["parent"]] if "parent" in p else p
+        out.append((p["name"], host["t_arrive"], host.get("t_depart")))
+    return out
+
+
+def shown_tiers(canonical):
+    """Per ground-truth segment of a compiled file, the tier of the most opaque replayed process name present in it
+    (13.3 decision 24, D42); None where the segment carries its own `familiarity` or none is present."""
+    shown = shown_in(canonical.get("processes") or [])
+    out = []
+    for seg in canonical["ground_truth"]:
+        tiers = [_TIER_BY_NAME.get(n, 5) for n, a, b in shown
+                 if a < seg["t_end"] and (b is None or b > seg["t_start"])]
+        out.append(None if "familiarity" in seg or not tiers else max(tiers))
+    return out
+
+
+_DRAWN = {}
+
+
+def drawn_processes(path, library):
+    """`shown_in`'s form for a timeline's replayed tasks, from their seeded draws, named and timed as the compile
+    lists them (13.3 D41, D42) — the processes a recognizer is shown, without compiling the threads."""
+    from . import threads
+    from .compiler import listed_process, named_processes, replay_spec
+    from .timeline import Timeline
+    path = pathlib.Path(path)
+    key = (str(path.resolve()), path.read_bytes())
+    if key not in _DRAWN:
+        timeline = Timeline(path, library)
+        listed = []
+        for task in timeline.tasks:
+            spec = replay_spec(library, task)
+            if spec is None:
+                continue
+            iids = [task["id"]] if task["count"] == 1 else [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)]
+            for iid in iids:
+                processes, focus = threads.instance_processes(timeline, task, iid, spec[0], spec[1])
+                listed += [listed_process(p, "normal", task) for p in named_processes(processes, focus, task)]
+        _DRAWN[key] = shown_in(listed)
+    return _DRAWN[key]
+
+
+def segment_tier(segment, tasks, shown=()):
+    """The segment's `familiarity` annotation, or the most opaque tier among the names present: the tasks alive in
+    it, an orchestrator's bound child, a constructor's and a chain's member names, and — 13.3 decision 24 (D42) —
+    `shown`, the replayed applications' processes, `(name, t_from, t_to or None)`, alive in it."""
     if "familiarity" in segment:
         return segment["familiarity"]
     t_start, t_end = parse_us(segment["from"]), parse_us(segment["to"])
-    tiers = []
+    tiers = [_TIER_BY_NAME.get(name, 5) for name, a, b in shown if a < t_end and (b is None or b > t_start)]
     for task in tasks:
         arrive = parse_us(task["arrive"])
         depart = parse_us(task["depart"]) if "depart" in task else None
@@ -98,7 +168,9 @@ def _new_cell(mode, wanted):
             "tiers": {t: 0 for t in TIERS}, "segments": 0, MISS_KEY: 0}
 
 
-def build_grid(timelines_dir):
+def build_grid(timelines_dir, library=None):
+    """The core set's grid. With `library`, each segment's tier counts the names its replayed tasks' processes show
+    (`drawn_processes`, 13.3 D42); without, the timeline's names alone."""
     cells = {(m, w): _new_cell(m, w) for m in MODES for w in (True, False)}
     outside, files, total = [], {}, 0
     for path in sorted(pathlib.Path(timelines_dir).glob(
@@ -106,11 +178,12 @@ def build_grid(timelines_dir):
         data = yaml.safe_load(path.read_text())
         wid = data["meta"]["id"]
         rows = []
+        shown = drawn_processes(path, library) if library is not None else ()
         for index, segment in enumerate(data["segments"]):
             total += 1
             mode = segment["mode"]
             attributes = segment.get("attributes") or {}
-            tier = segment_tier(segment, data["tasks"])
+            tier = segment_tier(segment, data["tasks"], shown)
             row = {"mode": mode, "tier": tier,
                    "scenario": segment.get("scenario", [])}
             if mode == "ambiguous":
@@ -175,9 +248,9 @@ def render(coverage):
     return "\n".join(lines)
 
 
-def write(timelines_dir, out_path, check=False):
+def write(timelines_dir, out_path, check=False, library=None):
     try:
-        coverage = build_grid(timelines_dir)
+        coverage = build_grid(timelines_dir, library)
     except GridError as error:
         return [str(error)]
     content = (json.dumps(coverage, indent=2, sort_keys=True) + "\n").encode()

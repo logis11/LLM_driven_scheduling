@@ -26,6 +26,7 @@ from pool import EVENT_SUFFIX, build_census, stimulus_check  # noqa: E402  — D
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from distribution import quantile_table, yaml_table  # noqa: E402
 from control_report import fold_reading  # noqa: E402  — the reading scoped to the phases the control ran
+import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 9, 16, 26)
 
 RUN_TAG = {"interactive": "meas-ci:interactive:3", "playback": "meas-ci:playback:3"}  # the D3 campaign; --tag overrides
 # D79: a run whose idle phase comes from another campaign — the pool it is read from and that campaign's tag
@@ -131,8 +132,8 @@ THREADS = {
 }
 
 THREAD_NOTES = {
-    "image-editor": "13.3: `script-fu`, a process of the tree and a telemetry entry (the 13.3 spec, decision 17), is the measurement's own driver channel, the Script-Fu server through which the driver sends each unsharp-mask request; its own wakes are not rows of `app_latency`, and a request's chain through it to the main thread is one row a filter (changelog D17). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 2): whether GIMP's main thread serves a pointer event that arrives during the filter is not measured. The operation phase drove no pointer event, and the 2 to 4 sub-millisecond sleeps a repeat's filters hold, each ended by the X server, show the main thread touching its X connection, not what it does with an input event. A pointer event the X server delivers while the main thread runs makes no wakeup and is not in the record, so the entry's `app_latency` rows hold only the pointer events that found the main thread blocked (changelog D18).",
-    "video-call": "13.3: the call's play and its launch are two Chrome builds — the play recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch, the call opened in the running browser (9.10 D134), under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`) — and the call's renderer does its media work on a thread pool each names otherwise: `ThreadPoolForeg` in the play, `ThreadPoolPrese` in the launch, 21 threads and 79 % to 83 % of each launch's CPU. A launch's thread continues into the play by its D1 key (changelog D13, D24): 68 threads, 16 % to 20 % of each launch's CPU, continue; the launch's `ThreadPoolPrese` threads end with the launch and the play's `ThreadPoolForeg` threads start with the play (changelog D26).",
+    "image-editor": "`script-fu`, a process of the tree and a telemetry entry (the 13.3 spec, decision 17), is the measurement's own driver channel, the Script-Fu server through which the driver sends each unsharp-mask request; its own wakes are not rows of `app_latency`, and a request's chain through it to the main thread is one row a filter (13.3 changelog D17). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 2): whether GIMP's main thread serves a pointer event that arrives during the filter is not measured. The operation phase drove no pointer event, and the 2 to 4 sub-millisecond sleeps a repeat's filters hold, each ended by the X server, show the main thread touching its X connection, not what it does with an input event. A pointer event the X server delivers while the main thread runs makes no wakeup and is not in the record, so the entry's `app_latency` rows hold only the pointer events that found the main thread blocked (13.3 changelog D18).",
+    "video-call": "The call's play and its launch are two Chrome builds — the play recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch, the call opened in the running browser (9.10 D134), under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`) — and the call's renderer does its media work on a thread pool each names otherwise: `ThreadPoolForeg` in the play, `ThreadPoolPrese` in the launch, 21 threads and 79 % to 83 % of each launch's CPU. A launch's thread continues into the play by its D1 key (13.3 changelog D13, D24): 68 threads, 16 % to 20 % of each launch's CPU, continue; the launch's `ThreadPoolPrese` threads end with the launch and the play's `ThreadPoolForeg` threads start with the play (13.3 changelog D26).",
 }
 
 VENUE_BOUND = {
@@ -655,6 +656,8 @@ def entry(aid, spec, d):
     ph_idle = d["phases"].get("idle") or d["phases"].get("play")
     if kind == "input":
         pi = d["phases"]["driven"]["per_input"]
+        if aid in corrected.CORRECTED:   # 13.3: the table is the tree's, not the input-serving thread's (decision 16)
+            out.append(corrected.INPUT_RUN)
         out.append("      input_run:")
         out.append(f"        {dist(pi['window']['run_ms_minus_idle'], tag)}")
         out.append("      stimulus:")
@@ -785,6 +788,8 @@ def entry(aid, spec, d):
         scope += " " + BUILD_BOUND[aid]
     if aid in VENUE_BOUND:  # D24: the direction of the venue's error, from the toolkits' own sources (search log S8)
         scope += " " + VENUE_BOUND[aid]
+    if aid in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(aid)
     out += ["        " + scope]
     out.append("    modeling_notes: >-")
     notes = (f"Per-application archetype (D2): one task carries the whole process tree merged (D14)")
@@ -829,8 +834,9 @@ def entry(aid, spec, d):
             + f" in the {pn} phase, repeats {sp['repeats']} of {reps}, {sp['wakes_per_s']} wakes/s" for pn, reps, sp in sporadic) + "."
     if aid in CONTROL:
         notes += " " + CONTROL[aid]
-    if aid in THREAD_NOTES:   # 13.3: what the per-thread replay states of the entry (decisions 17, 19)
-        notes += " " + THREAD_NOTES[aid]
+    if aid in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions 9, 16,
+        #                               17, 19, 26)
+        notes = corrected.notes(aid, THREAD_NOTES.get(aid, "")) + " " + notes
     out += ["      " + notes]
     return "\n".join(out)
 

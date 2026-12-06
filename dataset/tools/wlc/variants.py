@@ -11,8 +11,11 @@ Transforms on the blessed artifact (no recompile): `scale-runs` multiplies every
 RUN of every task but the frame chain's members by a factor; `scale-chain` the
 chain members' RUNs alone. Transforms that recompile with the pinned library:
 `segment-length` edits the base timeline's segment bounds and shifts what
-follows; `carried-bounds` scales the named tables in a copy of the library;
-`trace-replay` points the named entries at observed streams (dataset/replay/) —
+follows; `carried-bounds` scales the named tables in a copy of the library, and
+on an entry that replays its recorded threads the named threads' runs or the gaps
+between their outside wakes in the replayed stream (13.3 spec, decision 18);
+`trace-replay` points the named entries still compiled from tables at observed
+streams (dataset/replay/) —
 `wakes` for a measured entry, `runs` and the block after each for a batch
 entry, `cycles` for a periodic one, the kind compiler.py's `_replay_window`
 checks — and recompiles.
@@ -155,9 +158,16 @@ def _scale_table(table, factor):
     raise VariantError(f"cannot scale a table of dist {t.get('dist')!r}")
 
 
+SCALED = {"run": "runs", "gap": "gaps"}   # a replayed entry's carried table -> what it scales in the stream
+
+
 def scaled_library(lib_doc, carried_values, side):
     """A copy of the library document with every carried value's table scaled by
-    (1 − h) on the low side and (1 + h) on the high side."""
+    (1 − h) on the low side and (1 + h) on the high side. A value on an entry that
+    replays its recorded threads (13.3 spec, decision 18) scales, in the replayed
+    stream, the threads its `threads` names: their runs (a `run` table) or the gaps
+    between their outside wakes (a `gap` table), an item of the entry's
+    `threads.scale` (wlc/threads.py, `scale_factors`)."""
     doc = copy.deepcopy(lib_doc)
     entries = doc.get("archetypes") or doc
     for cv in carried_values:
@@ -165,7 +175,14 @@ def scaled_library(lib_doc, carried_values, side):
         factor = 1 - h if side == "low" else 1 + h
         entry = entries[cv["entry"]]
         params = entry["params"]
-        if "component" in cv:
+        replayed = params.get("threads")
+        if replayed and replayed.get("program") in (None, cv.get("program")):   # cpu-batch's python3 stays on tables
+            if not cv.get("threads") or cv["table"] not in SCALED:
+                raise VariantError(f"{cv['entry']}: a replayed entry's carried value names its recorded threads "
+                                   f"(`threads`) and scales a run or gap table (13.3 spec, decision 18)")
+            params["threads"].setdefault("scale", []).append(
+                {**cv["threads"], SCALED[cv["table"]]: round(factor, 6)})
+        elif "component" in cv:
             comps = [c for c in params["components"] if c.get("comm") == cv["component"]]
             if not comps:
                 raise VariantError(f"{cv['entry']}: no component {cv['component']!r}")

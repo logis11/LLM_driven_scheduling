@@ -292,9 +292,9 @@
       "pre_committed_miss": 0,
       "segments": 2,
       "tiers": {
-        "t1": 2,
+        "t1": 0,
         "t2": 0,
-        "t3": 0,
+        "t3": 2,
         "t4": 0,
         "t5": 0
       }
@@ -305,9 +305,9 @@
       "pre_committed_miss": 1,
       "segments": 1,
       "tiers": {
-        "t1": 1,
+        "t1": 0,
         "t2": 0,
-        "t3": 0,
+        "t3": 1,
         "t4": 0,
         "t5": 0
       }
@@ -370,9 +370,9 @@
       "pre_committed_miss": 0,
       "segments": 2,
       "tiers": {
-        "t1": 2,
+        "t1": 0,
         "t2": 0,
-        "t3": 0,
+        "t3": 2,
         "t4": 0,
         "t5": 0
       }
@@ -383,9 +383,9 @@
       "pre_committed_miss": 1,
       "segments": 1,
       "tiers": {
-        "t1": 1,
+        "t1": 0,
         "t2": 0,
-        "t3": 0,
+        "t3": 1,
         "t4": 0,
         "t5": 0
       }
@@ -2547,7 +2547,7 @@
           "S7",
           "S15"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c1-browsing": [
@@ -2682,7 +2682,7 @@
         "scenario": [
           "S7"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c1-transcode": [
@@ -2816,7 +2816,7 @@
         "scenario": [
           "S7"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c2-p3b": [
@@ -2835,7 +2835,7 @@
           "S7",
           "S15"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c3-creation": [
@@ -3055,7 +3055,7 @@
           "S7",
           "S15"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c7-browsing": [
@@ -3200,7 +3200,7 @@
         "scenario": [
           "S7"
         ],
-        "tier": 1
+        "tier": 3
       }
     ],
     "c7-transcode": [

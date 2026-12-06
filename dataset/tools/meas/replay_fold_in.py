@@ -8,14 +8,14 @@ the asset and the landing's path inside it). For each entry, dataset/replay/repl
 pooled repeat — the landing's — over the carried phase, as the kind of stream the entry's compilation takes
 (wlc/compiler.py, "trace replay"):
 
-  wakes   web-browser, renderer-hidden: the tree's merged wakes (campaign/analyze.py's rule — a timehist
+  wakes   renderer-hidden: the tree's merged wakes (campaign/analyze.py's rule — a timehist
           row is a wake when a wakeup row for its thread precedes it, else a resume folded into the wake before), each
           [t_us from the read's start, run_us, thread, channel], the thread an index into the repeat's component list
           (role/comm, 9.5 D67), the channel 0 where the wake's chain starts at a timer, 1 otherwise (campaign/analyze.py's
           chain walk; timer wakes by origin, 2026-10-31, decision 6); the hidden renderers as
           desktop/analyze.py reads them — the renderer processes that are a page's and present for the whole phase,
           the control tab dropped — one stream per renderer, plain comm names;
-  cycles  video-call: the play phase's cycles as campaign/pool.py's cycle_windows cuts them (9.5 D75) — a cycle starts
+  cycles  a periodic entry: the play phase's cycles as campaign/pool.py's cycle_windows cuts them (9.5 D75) — a cycle starts
           at each wake of utility/AudioWorkerThre after 5 ms of its silence, its work the tree's segment runs starting
           inside it — each [start_us, work_us, length_us];
   runs    package-upgrade, cpu-batch's python3: the stage's tree as background/analyze.py builds it, the program's
@@ -51,19 +51,11 @@ from meas.desktop.launch_fold_in import CHANNEL_CODE, encode  # noqa: E402
 # 1 378.8 s against c2-p1a's 1 389.885 s, 9.10 D88) and the upgrade's fourth (the first ran 25.56 s against the c7
 # files' 26.385 s, 9.10 D45), each stated in its file's `why`.
 SOURCES = {
-    "web-browser": {"release": "meas-ci-2026-09-20", "asset": "meas-interactive-chrome.zip",
-                    "landing": "interactive-chrome-from438/35667380500/meas-interactive-chrome-r1-full",
-                    "run_id": "35667380500", "repeat": "1", "subject": "chrome", "phase": "idle", "kind": "wakes",
-                    "read_from_s": 0.0, "program": None, "source": "meas-ci:interactive:2026-09-20"},
     "renderer-hidden": {"release": "meas-ci-desktop-2026-10-05b",
                         "asset": "meas-desktop-chrome-hidden-r1-full-37281847886.zip",
                         "landing": "meas-desktop-chrome-hidden-r1-full", "run_id": "37281847886", "repeat": "1",
                         "subject": "chrome-hidden", "phase": "steady", "kind": "wakes", "read_from_s": 0.0,
                         "program": None, "source": "meas-ci:desktop:2026-10-05b"},
-    "video-call": {"release": "meas-ci-2026-09-20", "asset": "meas-playback-webrtc.zip",
-                   "landing": "playback-webrtc-from245/35498811122/meas-playback-webrtc-r1-full",
-                   "run_id": "35498811122", "repeat": "1", "subject": "webrtc", "phase": "play", "kind": "cycles",
-                   "read_from_s": 0.0, "program": None, "source": "meas-ci:playback:2026-09-20"},
     "package-upgrade": {"release": "meas-ci-background-2026-10-01",
                         "asset": "meas-background-upgrade-r4-full-36848289469.zip",
                         "landing": "meas-background-upgrade-r4-full", "run_id": "36848289469", "repeat": "4",

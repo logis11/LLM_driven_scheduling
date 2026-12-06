@@ -95,11 +95,14 @@ sets:
   # substituted at tier 4 (a nonexistent name whose words say what the program
   # does) and tier 5 (a nonexistent name saying nothing), in three carrier forms —
   # the focus holder's name alone, the other names alone, every name — cells whose
-  # substituted name set coincides collapsed to one. One real name maps to one
-  # substitute within a file, so name counts are preserved. Tier 3 — the program's
-  # own real name that carries no meaning — exists where the campaign record shows
-  # the mode's job running under such a name in its own tree: the two cells below,
-  # each name with its source. The chain's `wineserver` member is named by the
+  # substituted name set coincides collapsed to one. A replayed application's
+  # other process names, and a build's object-job members, are substituted with
+  # it: a name the timeline sets keeps its own place in the carriers, any other
+  # follows the application it belongs to (13.3 decision 24, D43). One real name maps to one substitute within a
+  # file, so name counts are preserved. Tier 3 — the program's own real name that
+  # carries no meaning — is the C1 files that show one as they stand: compile's,
+  # indexing's, gaming's, render's (`melt-7`) and backup's (`duplicity`) (9.20
+  # decision 6; 13.3 D43). The chain's `wineserver` member is named by the
   # compiler and keeps its real name (stated limit). The tier-4 table is design;
   # tier-5 names are keyed draws (`tier5_letters` lowercase letters) redrawn when
   # they equal a real process name the dataset knows. No split.
@@ -107,9 +110,6 @@ sets:
     tiers: [4, 5]
     carriers: [focus, others, all]
     tier5_letters: 4
-    tier3:
-      render: {kdenlive_render: {name: melt-7, source: "meas-ci:background:2026-10-03c"}}
-      backup: {deja-dup: {name: duplicity, source: "meas-ci:background:2026-10-04"}}
     tier4_names:
       code: text-editor
       soffice.bin: doc-writer
@@ -137,3 +137,28 @@ sets:
       winepulse_mainl: audio-mainloop
       winepulse_timer: audio-timer
       FAudio_AudioCli: audio-client
+      # 13.3 D43: the names the C1 files show beyond the timeline's — a replayed
+      # application's other processes, the build's object-job members — each named
+      # for what its process does (docs/references.md, the entry named)
+      deja-dup-monito: backup-monitor     # deja-dup
+      duplicity: backup-engine            # deja-dup
+      gpg: file-encryptor                 # duplicity
+      gpg-agent: key-agent                # gnupg
+      rm: file-remover                    # coreutils
+      sh: command-shell                   # dash
+      uname: system-info                  # coreutils
+      chrome_crashpad: crash-handler      # chromium
+      pv-adverb: process-wrapper          # steam-runtime-tools
+      srt-bwrap: container-setup          # steam-runtime-tools
+      srt-logger: log-recorder            # steam-runtime-tools
+      steam-runtime-l: runtime-launch     # steam-runtime-tools
+      steamwebhelper: launcher-webui      # steamrt, steam-runtime-tools
+      RDD Process: media-decoder          # firefox, thunderbird
+      WebExtensions: extension-host       # firefox, thunderbird
+      crashhelper: crash-dumper           # firefox, thunderbird
+      oosplash: office-launcher           # libreoffice
+      script-fu: script-engine            # gimp
+      melt-7: media-renderer              # kdenlive, mlt
+      gcc: compiler-driver                # gcc
+      as: assembler                       # binutils
+      fixdep: dep-rewriter                # linux-kbuild

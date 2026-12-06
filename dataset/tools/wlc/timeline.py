@@ -131,6 +131,16 @@ class Timeline:
             if not isinstance(count, int) or count < 1:
                 self._err(f"task {tid!r}: count must be a positive integer")
 
+            # 13.3 D43: the names a task's processes show in place of their own, real -> shown — a replayed task's
+            # recorded processes, a build's spawned members (a familiarity-ladder file's, 9.20 decisions 5–7); a
+            # replayed task's process the focus names takes the task's name (D25)
+            process_names = task.get("process_names") or {}
+            if not isinstance(process_names, dict) or not all(
+                    isinstance(k, str) and k and isinstance(v, str) and v for k, v in process_names.items()):
+                self._err(f"task {tid!r}: process_names must map recorded names to shown names")
+            if len(set(process_names.values())) != len(process_names):
+                self._err(f"task {tid!r}: process_names gives two recorded names one shown name")
+
             entry = {
                 "id": tid,
                 "name": task["name"],
@@ -140,6 +150,7 @@ class Timeline:
                 "bind": bind,
                 "count": count,
                 "source": task.get("source") or {},   # the bound values' provenance (9.18); checked by the linter
+                "process_names": process_names,
             }
             if entry["depart"] is not None and entry["depart"] <= entry["arrive"]:
                 self._err(f"task {tid!r}: depart <= arrive")
@@ -190,10 +201,12 @@ class Timeline:
 
     def _load_focus(self, raw):
         """focus: [{from, to, task}] — the window-focus track (9.17 spec, decisions 1, 2, 4). Required on every
-        timeline, empty when no window exists. An interval names a top-level task of count 1 (the projection shows the
-        holder by name; a spawn child has no pinned times, a counted task no single id), lies within its lifetime, and
-        overlaps no other: one user, one attention track. Every input window lies inside a focus interval of its own
-        task — the user types into the window in front."""
+        timeline, empty when no window exists. An interval names one application: a top-level task of count 1 (the
+        projection shows the holder by name; a spawn child has no pinned times, a counted task no single id), which
+        for a replayed application compiles to one process of it — the one the X server delivers input to, or for an
+        application with no input in its record its window's owner (13.3 spec, decision 23; changelog D9, D28, D41).
+        It lies within the task's lifetime and overlaps no other: one user, one attention track. Every input window
+        lies inside a focus interval of its own task — the user types into the window in front."""
         if "focus" not in raw:
             self._err("missing focus track (an empty list when no window holds the focus)")
         self.focus = []
@@ -208,7 +221,7 @@ class Timeline:
             task = self.task_by_id.get(entry["task"]) or self._err(
                 f"focus targets unknown task {win['task']!r}")
             if task["count"] != 1:
-                self._err(f"focus targets {task['id']!r}, a counted task — the holder is one top-level task")
+                self._err(f"focus targets {task['id']!r}, a counted task — the holder is one application")
             if entry["from"] < task["arrive"] or (
                     task["depart"] is not None and entry["to"] > task["depart"]):
                 self._err(f"focus interval outside task {task['id']!r} lifetime")

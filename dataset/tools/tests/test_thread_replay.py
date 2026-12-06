@@ -109,7 +109,7 @@ def test_a_thread_s_outside_waits_take_its_wake_times_in_order_across_a_seam(str
 
 def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
     wakes = []
-    builds = compiler._thread_tasks(TIMELINE, TASK, "e", {"declared_class": "normal"}, PARAMS, wakes)
+    builds, inst = compiler._thread_tasks(TIMELINE, TASK, "e", {"declared_class": "normal"}, PARAMS, wakes)
     assert {b.process for b in builds} == {"e:main#0", "e:renderer#0", "e:utility#0"} and sum(b.head for b in builds) == 1
     events = [compiler._arrive_event(b) for b in builds] + \
         [{"t": t, "op": "wake", "target": target, "channel": ch} for t, target, ch in wakes]
@@ -118,7 +118,7 @@ def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
                     "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
            "ground_truth": [], "focus": [{"t_start": 0, "t_end": 3000, "process": "e:main#0"}], "events": events,
            "processes": [{**p, "declared_class": "normal", "t_arrive": 0, "t_depart": 3000}
-                         for p in next(b for b in builds if b.head).processes]}
+                         for p in inst["processes"]]}
     assert lint_canonical(doc, schema) == []
     # a thread task naming a process the list lacks, a process listed twice, a focus on an unknown process
     bad = json.loads(json.dumps(doc))
@@ -311,6 +311,66 @@ def test_an_entry_whose_record_carries_one_phase_plays_it_over_its_lifetime(tmp_
     assert [s["phase"] for s in sl] == ["launch", "shown"] and sl[1]["file_from"] == 1800 and sl[1]["take"] == 2200
 
 
+# ---- a corner set's scaling of named threads (13.3 spec, decision 18; Q50)
+
+W = ["utility", 0, "libuv-worker", 0]
+
+
+@pytest.fixture
+def scaled(tmp_path, monkeypatch):
+    """One steady phase replayed whole over a 1000 µs task: a worker woken every 200 µs and the main thread."""
+    (tmp_path / "threads").mkdir()
+    phase = _phase(1000, [[100, 110]], [[50, 50, 5, "x", []]])
+    phase["procs"].append({"pid": 30, "kind": "utility", "rank": 0, "comm": "code"})
+    phase["threads"].append({"key": W, "runs": [[t, t, 10, "swapper", []] for t in (100, 300, 500, 700, 900)]})
+    with gzip.open(tmp_path / "threads" / "s.json.gz", "wt") as f:
+        json.dump({"repeat": 1, "phases": {"shown": phase}}, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"w": {"keys": [D, W], "assets": [
+        {"name": "s.json.gz", "repeat": 1, "phases": {"shown": 1000}}]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def _scaled_unroll(scale):
+    timeline = types.SimpleNamespace(seed=1, duration_us=1000, input=[])
+    task = {"id": "w", "name": "code", "archetype": "x", "arrive": 0, "depart": 1000, "count": 1}
+    params = {"threads": {"entry": "w", "deliver": D, "sampling": "per-task", "source": "t", "scale": scale}}
+    built, _head, _report, _procs = threads.unroll(timeline, task, "w", params, [])
+    return {t.name: t.program for t in built}
+
+
+def test_a_corner_set_scales_the_named_threads_runs_carrying_the_rounding_to_the_next(scaled):
+    """`runs`: each run's CPU in whole µs, the remainder carried so the thread's CPU moves by the factor (5 × 10 µs ×
+    1.02 = 51 µs, where rounding each run alone keeps 50); the other threads and every wait untouched."""
+    plain = _scaled_unroll(None)
+    out = _scaled_unroll([{"process": "utility", "comm": "libuv-worker", "runs": 1.02}])
+    runs = [s["us"] for s in out["libuv-worker"] if s["op"] == "RUN"]
+    assert sum(runs) == 51 and runs == [10, 10, 11, 10, 10]
+    assert [s for s in out["libuv-worker"] if s["op"] != "RUN"] == [s for s in plain["libuv-worker"] if s["op"] != "RUN"]
+    assert out["code"] == plain["code"]
+
+
+def test_shorter_gaps_read_on_from_the_phases_start_where_the_phase_ends_first(scaled):
+    """`gaps` 0.5 over a slice replaying the phase whole: the worker's five wakes at half their offsets, then the phase
+    again from its start, so its wake rate doubles over the slice (Q50, C); longer gaps drop the wakes past its end."""
+    out = _scaled_unroll([{"comm": "libuv-worker", "gaps": 0.5}])
+    assert [s["t"] for s in out["libuv-worker"] if s["op"] == "WAIT_UNTIL"] == [50, 150, 250, 350, 450, 550, 650, 750,
+                                                                                850, 950]
+    assert sum(s["us"] for s in out["libuv-worker"] if s["op"] == "RUN") == 100
+    longer = _scaled_unroll([{"comm": "libuv-worker", "gaps": 2.0}])
+    assert [s["t"] for s in longer["libuv-worker"] if s["op"] == "WAIT_UNTIL"] == [200, 600]
+    assert longer["code"] == out["code"] == _scaled_unroll(None)["code"]
+
+
+def test_a_scale_naming_no_recorded_thread_is_refused(scaled):
+    with pytest.raises(ValueError, match="no recorded thread renderer/libuv-worker"):
+        threads.scale_factors("w", [{"process": "renderer", "comm": "libuv-worker", "runs": 1.1}])
+    assert threads.scale_factors("w", [{"comm": "libuv-worker", "runs": 1.5}, {"comm": "libuv-worker", "gaps": 0.5},
+                                       {"comm": "libuv-worker", "runs": 2.0}]) == {tuple(W): (3.0, 0.5)}
+
+
 # ---- a replayed batch job (D29–D31, D33)
 
 def _job():
@@ -476,9 +536,160 @@ def test_the_core_side_is_every_repeat_a_core_or_variant_file_replays_and_the_tu
     assert threads.drawn(report) == {"e": ["l1.json.gz", "s1.json.gz"], "j": ["j2.json.gz"]}
     assert threads.drawn({"replay": {}}) == {} and threads.drawn({}) == {}
     # a trace-replay variant's stream record (an entry still on tables, 13.3 spec, decision 18) is no recorded repeat
-    mixed = {"replay": {**report["replay"], "browser": {"stream": "replay-web-browser", "offset_us": 1000}}}
+    mixed = {"replay": {**report["replay"], "upgrade": {"stream": "replay-package-upgrade", "offset_us": 0}}}
     assert threads.drawn(mixed) == threads.drawn(report)
     core = threads.core_side({"draws": {"a.workload.json": threads.drawn(report)}},
                              {"draws": {"a@x.workload.json": {"e": ["s2.json.gz"]}}})
     assert core == {"e": {"s1.json.gz", "s2.json.gz", "l1.json.gz"}, "j": {"j2.json.gz"}}
     assert threads.tuning_side(core) == {"e": {"l2.json.gz"}, "j": {"j1.json.gz"}}
+
+
+def _doc(phase, span, procs, threads_, **extra):
+    return {"repeat": 1, "phases": {phase: {"span_us": span, "busy": [], "procs": procs, "threads": threads_, **extra}}}
+
+
+@pytest.fixture
+def forms(tmp_path, monkeypatch):
+    """A steady stream, a launch that starts two short-lived `sh`, and an operation phase of two recorded renders, each
+    its own `render` process, and a `crash` process that runs between them (13.3 spec, decision 22; D41)."""
+    (tmp_path / "threads").mkdir()
+    lasting = [{"pid": 10, "kind": "main", "rank": 0, "comm": "code"}, {"pid": 20, "kind": "renderer", "rank": 0, "comm": "code"}]
+    docs = {
+        "s.json.gz": _doc("idle", 1000, lasting, [{"key": D, "proc": 0, "runs": [[100, 100, 50, "x", []]]}]),
+        "l.json.gz": _doc("launch", 800, lasting + [{"pid": 50, "kind": "sh", "rank": 0, "comm": "sh"},
+                                                   {"pid": 51, "kind": "sh", "rank": 1, "comm": "sh"}],
+                          [{"key": D, "proc": 0, "runs": [[0, 0, 300, "x", []]]},
+                           {"key": ["sh", 0, "sh", 0], "proc": 2, "runs": [[10, 10, 5, "x", []]]},
+                           {"key": ["sh", 1, "sh", 0], "proc": 3, "runs": [[20, 20, 5, "x", []]]}]),
+        "o.json.gz": _doc("op", 4000, lasting + [{"pid": 60, "kind": "render", "rank": 0, "comm": "render"},
+                                                 {"pid": 61, "kind": "render", "rank": 0, "comm": "render"},
+                                                 {"pid": 70, "kind": "crash", "rank": 0, "comm": "crash"}],
+                          [{"key": D, "proc": 0, "runs": [[1000, 1000, 50, "x", []], [3000, 3000, 50, "x", []]]},
+                           {"key": ["render", 0, "render", 0], "proc": 2, "runs": [[1010, 1010, 100, "x", []]]},
+                           {"key": ["render", 0, "render", 0], "proc": 3, "runs": [[3010, 3010, 100, "x", []]]},
+                           {"key": ["crash", 0, "crash", 0], "proc": 4, "runs": [[2500, 2500, 10, "x", []]]}],
+                          ops=[[1000, 1300, "render"], [3000, 3500, "render"]])}
+    for name, doc in docs.items():
+        with gzip.open(tmp_path / "threads" / name, "wt") as f:
+            json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"e": {"assets": [
+        {"name": "s.json.gz", "repeat": 1, "phases": {"idle": 1000}},
+        {"name": "l.json.gz", "repeat": 1, "phases": {"launch": 800}},
+        {"name": "o.json.gz", "repeat": 1, "phases": {"op": 4000}}], "lasting": [["main", 0], ["renderer", 0]]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def test_a_process_that_starts_partway_is_a_child_of_its_launch_or_an_entry_from_its_operation(forms):
+    """Decision 22 (D41): the lasting processes keep the application's times; a launch's processes that do not last
+    are children under the focus process; an operation's process arrives at the operation's start, one entry for each
+    recorded process the file's operations run — a render drawn twice is one — and a key none of whose processes runs
+    in them one entry at its first operation."""
+    slices = [{"file_from": 1000, "take": 800, "asset": "l.json.gz", "phase": "launch", "q": 0, "end": 800},
+              {"file_from": 1800, "take": 1000, "asset": "s.json.gz", "phase": "idle", "q": 0, "end": 1000},
+              {"file_from": 2800, "take": 300, "asset": "o.json.gz", "phase": "op", "q": 1000, "end": 1300},
+              {"file_from": 5000, "take": 500, "asset": "o.json.gz", "phase": "op", "q": 3000, "end": 3500},
+              {"file_from": 7000, "take": 300, "asset": "o.json.gz", "phase": "op", "q": 1000, "end": 1300}]
+    assert threads.process_list("e", slices, "e", 10_000, "e:main#0") == [
+        {"id": "e:crash#0", "name": "crash", "t_arrive": 2800},
+        {"id": "e:main#0", "name": "code"},
+        {"id": "e:render#0", "name": "render", "t_arrive": 2800},
+        {"id": "e:render#0/2", "name": "render", "t_arrive": 5000},
+        {"id": "e:renderer#0", "name": "code"},
+        {"id": "e:sh#0", "name": "sh", "parent": "e:main#0"},
+        {"id": "e:sh#1", "name": "sh", "parent": "e:main#0"}]
+    # a steady file is the application's lasting processes alone, as before
+    assert threads.process_list("e", slices[1:2], "e", 10_000, "e:main#0") == [
+        {"id": "e:main#0", "name": "code"}, {"id": "e:renderer#0", "name": "code"}]
+    with pytest.raises(ValueError, match="no focus process to be counted under"):
+        threads.process_list("e", slices[:1], "e", 10_000, None)
+    with pytest.raises(ValueError, match="not one of the application's lasting processes"):
+        threads.process_list("e", slices[:1], "e", 10_000, "e:sh#0")
+
+
+def test_a_batch_jobs_root_is_an_entry_and_its_other_processes_children_under_it(tmp_path, monkeypatch):
+    """Decision 22 (D41): the script starts the job's root, with the job's arrival; the job's progress starts the rest."""
+    (tmp_path / "threads").mkdir()
+    procs = [{"pid": 7, "kind": "enc", "rank": 0, "comm": "enc"}, {"pid": 8, "kind": "gpg", "rank": 0, "comm": "gpg"},
+             {"pid": 9, "kind": "gpg", "rank": 1, "comm": "gpg"}]
+    doc = _doc("job", 1000, procs, [{"key": ["enc", 0, "enc", 0], "runs": [[0, 0, 100, None, [], 0]]},
+                                    {"key": ["gpg", 0, "gpg", 0], "runs": [[200, 200, 50, "swapper", [], 100]]},
+                                    {"key": ["gpg", 1, "gpg", 0], "runs": [[300, 300, 50, "swapper", [], 100]]}],
+               root=0, batch=True)
+    with gzip.open(tmp_path / "threads" / "j.json.gz", "wt") as f:
+        json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"j": {"assets": [{"name": "j.json.gz", "repeat": 1, "phases": {"job": 1000}}]}})
+    threads._DOCS.clear()
+    _ths, _head, report, processes = _batch("whole")
+    threads._DOCS.clear()
+    assert processes == [{"id": "b:enc#0", "name": "enc"}, {"id": "b:gpg#0", "name": "gpg", "parent": "b:enc#0"},
+                         {"id": "b:gpg#1", "name": "gpg", "parent": "b:enc#0"}]
+    assert report["focus_process"] == "b:enc#0"
+
+
+def test_a_placement_none_of_whose_threads_runs_lists_its_processes_and_holds_the_focus(tmp_path, monkeypatch,
+                                                                                         library, schema):
+    """Decision 23 (D41): GIMP's idle phase runs no thread; placed with no input and no operation it compiles to no
+    task, its processes listed with its times, the focus on the process input reaches, its draw in the report."""
+    import yaml
+    from wlc import Timeline, compile_timeline
+    (tmp_path / "threads").mkdir()
+    procs = [{"pid": 1, "kind": "gimp", "rank": 0, "comm": "gimp"}, {"pid": 2, "kind": "script-fu", "rank": 0, "comm": "script-fu"}]
+    with gzip.open(tmp_path / "threads" / "g.json.gz", "wt") as f:
+        json.dump(_doc("idle", 30_000_000, procs, []), f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"image-editor": {
+        "assets": [{"name": "g.json.gz", "repeat": 1, "phases": {"idle": 30_000_000}}],
+        "lasting": [["gimp", 0], ["script-fu", 0]]}})
+    threads._DOCS.clear()
+    path = tmp_path / "x-photo.timeline.yaml"
+    path.write_text(yaml.safe_dump({
+        "meta": {"id": "x-photo", "seed": 3, "demand": "calibration"},
+        "segments": [{"from": "0s", "to": "10s", "mode": "photo", "attributes": {"background_wanted": True}}],
+        "tasks": [{"id": "photo", "name": "gimp", "archetype": "image-editor", "arrive": "0s", "depart": "10s"}],
+        "input": [], "focus": [{"from": "0s", "to": "10s", "task": "photo"}]}))
+    canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
+    threads._DOCS.clear()
+    assert [e for e in canonical["events"] if e["op"] == "arrive"] == []
+    assert canonical["processes"] == [
+        {"id": "photo:gimp#0", "name": "gimp", "declared_class": "normal", "t_arrive": 0, "t_depart": 10_000_000},
+        {"id": "photo:script-fu#0", "name": "script-fu", "declared_class": "normal", "t_arrive": 0,
+         "t_depart": 10_000_000}]
+    assert canonical["focus"] == [{"t_start": 0, "t_end": 10_000_000, "process": "photo:gimp#0"}]
+    assert threads.drawn(report) == {"image-editor": ["g.json.gz"]}
+    assert lint_canonical(canonical, schema) == []
+
+
+def test_a_child_is_counted_under_a_listed_entry_and_the_focus_holds_no_child(schema):
+    doc = {"meta": {"id": "t", "derived_from": "t.timeline.yaml@abcdef1",
+                    "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
+           "ground_truth": [], "events": [],
+           "focus": [{"t_start": 0, "t_end": 10, "process": "w:sh#0"}],
+           "processes": [{"id": "w:main#0", "name": "soffice.bin", "declared_class": "normal", "t_arrive": 0},
+                         {"id": "w:sh#0", "name": "sh", "declared_class": "normal", "parent": "w:main#0"},
+                         {"id": "w:sed#0", "name": "sed", "declared_class": "normal", "parent": "w:sh#0"},
+                         {"id": "w:grep#0", "name": "grep", "declared_class": "normal", "parent": "w:nobody#0"}]}
+    errors = lint_canonical(doc, schema)
+    assert any("'w:sed#0': its parent 'w:sh#0' is not a listed entry" in e for e in errors)
+    assert any("'w:grep#0': its parent 'w:nobody#0' is not a listed entry" in e for e in errors)
+    assert any("focus names 'w:sh#0', not a listed process with pinned times" in e for e in errors)
+    assert not any("w:sh#0': its parent" in e for e in errors)
+    timed = json.loads(json.dumps(doc))
+    timed["processes"][1]["t_arrive"] = 0   # a child carries no times (the schema's two forms)
+    assert any("processes" in e for e in lint_canonical(timed, schema))
+
+
+def test_a_renamed_task_shows_its_name_on_every_process_bearing_the_focus_name_and_its_process_names():
+    """D25, 13.3 D43: where the timeline names a task otherwise than its record, every process bearing the focus
+    process's recorded name shows the task's name — one real name, one shown name (9.20 decisions 5–7) — and the
+    task's `process_names` names its other processes; a task named as its record changes nothing."""
+    from wlc.compiler import named_processes
+    procs = [{"id": "e:code#0", "name": "code"}, {"id": "e:code#1", "name": "code"},
+             {"id": "e:crashpad#0", "name": "chrome_crashpad"}, {"id": "e:render#0", "name": "kdenlive_render"}]
+    task = {"name": "text-editor", "process_names": {"chrome_crashpad": "crash-handler"}}
+    assert [p["name"] for p in named_processes(procs, "e:code#1", task)] == [
+        "text-editor", "text-editor", "crash-handler", "kdenlive_render"]
+    assert named_processes(procs, "e:code#0", {"name": "code"}) == procs

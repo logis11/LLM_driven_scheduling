@@ -1,6 +1,6 @@
 # Harness와 records 이해하기 — trace에서 논문의 숫자까지
 
-> Status: draft · Created 2026-09-08 · Updated 2026-11-21
+> Status: draft · Created 2026-09-08 · Updated 2026-12-06
 
 이 문서는 **공부용 문서**예요. Phase 5(primitive metrics and the records pipeline)를 직접 수행하기 위해, harness가 무엇을 읽고 무엇을 쓰는지, `records`의 row 하나가 무슨 뜻인지, 그리고 그 위에 어떤 score가 올라가는지를 OS/시스템 지식이 거의 없는 사람 기준으로 바닥부터 풀어 쓴 거예요. 규범적(normative)인 정의는 `docs/harness/metrics.md`(metrics doc)가 갖고, 이 문서는 그 문서를 읽을 수 있게 만드는 다리예요. 둘이 다르면 metrics doc이 맞아요.
 
@@ -1298,7 +1298,7 @@ interaction latency term은 keystroke stream이 있는 task면 `input_latency`�
 | `c2-p1a` / `c2-p1b` | editor P99 (`input`, 60–99.435 s) 1.0 · hog progress 0.5 / 없음 |
 | `c2-p2a` / `c2-p2b` | `game.chain.1` miss rate (60–86.385 s) 1.0 · download progress 0.5 / 없음 |
 | `c2-p2a-idle` | `c2-p2a`와 같음 |
-| `c2-p3a` / `c2-p3b` | editor P99 (`app`, 60–326 s) 1.0 · bulk turnaround 0.5 (export가 모든 row에서 끝나요) / bulk turnaround **0.25** (예약된 backup. idle class라 editor가 남긴 lane만 받지만, 그 lane이 약 166초라 모든 row에서 파일 끝 약 0.3초 전에 끝나요) |
+| `c2-p3a` / `c2-p3b` | editor P99 (`app`, 60–791 s) 1.0 · bulk turnaround 0.5 (export가 모든 row에서 끝나요) / bulk turnaround **0.25** (예약된 backup. idle class라 editor가 남긴 lane만 받지만, segment 1이 backup이 모든 policy에서 끝나는 790.531 s 뒤의 첫 정수 초까지라 모든 row에서 끝나요. 13.3 changelog D34) |
 | `c3-workday` | browser · writer · mailer P99 (`input`) 각 1.0 · build progress 0.5 |
 | `c3-evening` | browser P99 (`input`) 1.0 · chain miss rate 1.0 · music miss rate 1.0 · video miss rate 0.5 |
 | `c3-creation` | photo-editor · video-editor P99 (`app`) 각 1.0 · batch progress 0.5 |

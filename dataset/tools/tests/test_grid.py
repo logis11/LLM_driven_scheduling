@@ -30,8 +30,8 @@ MISS_CELLS = {("indexing", True), ("ml-train", False), ("render", False),
 
 
 @pytest.fixture(scope="module")
-def coverage(repo_root):
-    return grid.build_grid(repo_root / "dataset" / "timelines")
+def coverage(repo_root, library):
+    return grid.build_grid(repo_root / "dataset" / "timelines", library)   # 13.3 D42: with the replayed processes
 
 
 def cell_keys(coverage):
@@ -95,9 +95,9 @@ def generated_manifests(repo_root):
     return [repo_root / "dataset" / f"build.{name}.manifest.json" for name in sets]
 
 
-def test_committed_grid_matches_the_timelines_and_the_generated_manifests(repo_root):
+def test_committed_grid_matches_the_timelines_and_the_generated_manifests(repo_root, library):
     assert gen_coverage.write(repo_root / "dataset" / "timelines", generated_manifests(repo_root),
-                          repo_root / "dataset" / "coverage-grid.json", check=True) == []
+                              repo_root / "dataset" / "coverage-grid.json", check=True, library=library) == []
 
 
 # --- 9.21: the generated layer's tables ---------------------------------
@@ -109,10 +109,11 @@ def generated(repo_root):
 
 def test_generated_tables_one_per_set_over_the_true_cells_alone(generated):
     """Every C1 file is the `true` side of its mode, so every generated segment lands in a `true` cell; the file
-    and segment counts are the sets' (480 × 2, 720 × 3, 24 × 9, 272 × 2, 66 × 1)."""
+    and segment counts are the sets' (480 × 2, 720 × 3, 24 × 9, 272 × 2, 64 × 1; the ladder's two tier-3 cells retired,
+    13.3 D43)."""
     assert {s: (t["files"], t["segments_total"]) for s, t in generated.items()} == {
         "transition-grid": (480, 960), "return-grid": (720, 2160), "flap-stress": (24, 216),
-        "distractor-grid": (272, 544), "familiarity-ladder": (66, 66)}
+        "distractor-grid": (272, 544), "familiarity-ladder": (64, 64)}
     for table in generated.values():
         assert [(c["mode"], c["background_wanted"]) for c in table["cells"]] == [(m, w) for m in MODES for w in (True, False)]
         for cell in table["cells"]:
@@ -121,13 +122,14 @@ def test_generated_tables_one_per_set_over_the_true_cells_alone(generated):
                 assert cell["segments"] == 0
 
 
-def test_the_ladder_fills_tiers_4_and_5_for_every_mode_and_tier_3_where_the_definition_names_one(generated):
+def test_the_ladder_fills_tiers_4_and_5_for_every_mode_and_no_other(generated):
+    """9.20 decisions 5–6; 13.3 D43: tier 3 is the C1 files as they stand, so no ladder segment is at tier 3."""
     by_mode = {c["mode"]: c for c in generated["familiarity-ladder"]["cells"] if c["background_wanted"]}
     for mode in MODES:
         assert by_mode[mode]["tiers"]["t4"] >= 1 and by_mode[mode]["tiers"]["t5"] >= 1, mode
         assert by_mode[mode]["tiers"]["t4"] == by_mode[mode]["tiers"]["t5"]
         assert by_mode[mode]["tiers"]["t1"] == by_mode[mode]["tiers"]["t2"] == 0
-    assert {m for m, c in by_mode.items() if c["tiers"]["t3"]} == {"render", "backup"}
+    assert not any(c["tiers"]["t3"] for c in by_mode.values())
     assert sum(c["tiers"]["t4"] for c in by_mode.values()) == sum(c["tiers"]["t5"] for c in by_mode.values()) == 32
 
 
@@ -210,6 +212,45 @@ def test_constructor_emitted_names_count_toward_the_tier(tmp_path):
           "arrive": "0s", "depart": "60s", "bind": {"lane_share": 0.9}}])
     coverage = grid.build_grid(tmp_path)
     assert coverage["per_file"]["x-game"][0]["tier"] == 2
+
+
+def test_a_replayed_process_name_counts_toward_the_tier_while_it_is_alive():
+    """13.3 decision 24 (D42): the segment's tier is the most opaque name present, the replayed applications'
+    processes among them — an entry over its pinned times, a child over its parent's; an annotation still wins."""
+    seg = {"from": "60s", "to": "120s", "mode": "backup", "attributes": {"background_wanted": True}}
+    tasks = [{"id": "b", "name": "deja-dup", "archetype": "incremental-backup", "arrive": "60s"}]
+    processes = [{"id": "b:deja-dup#0", "name": "deja-dup", "t_arrive": 60_000_000},
+                 {"id": "b:duplicity#0", "name": "duplicity", "parent": "b:deja-dup#0"},
+                 {"id": "w:render#0", "name": "melt-7", "t_arrive": 0, "t_depart": 60_000_000}]
+    shown = grid.shown_in(processes)
+    assert shown == [("deja-dup", 60_000_000, None), ("duplicity", 60_000_000, None), ("melt-7", 0, 60_000_000)]
+    assert grid.segment_tier(seg, tasks) == 1
+    assert grid.segment_tier(seg, tasks, shown) == 3          # duplicity, tier 3, under the job's root
+    assert grid.segment_tier(seg, tasks, shown[2:]) == 1      # melt-7 is gone by 60 s
+    assert grid.segment_tier({**seg, "familiarity": 2}, tasks, shown) == 2
+    canonical = {"processes": processes, "ground_truth": [{"t_start": 0, "t_end": 60_000_000},
+                                                          {"t_start": 60_000_000, "t_end": 120_000_000},
+                                                          {"t_start": 60_000_000, "t_end": 120_000_000,
+                                                           "familiarity": 4}]}
+    assert grid.shown_tiers(canonical) == [3, 3, None]
+
+
+def test_the_grid_reads_each_replayed_task_s_processes_as_the_compile_lists_them(repo_root, library):
+    """D42: the draw alone gives the names and times the compiled file lists, so the grid needs no build."""
+    from wlc import Timeline, compile_timeline
+    path = repo_root / "dataset" / "timelines" / "coreset" / "c1-render.timeline.yaml"
+    canonical, _report = compile_timeline(Timeline(path, library), library, "single")
+    assert sorted(grid.drawn_processes(path, library)) == sorted(grid.shown_in(canonical["processes"]))
+    assert {"kdenlive_render", "melt-7"} <= {n for n, _a, _b in grid.drawn_processes(path, library)}
+
+
+def test_the_core_backup_and_render_segments_show_their_tier_3_workers(coverage):
+    """D42: Déjà Dup's `duplicity` and the export's `melt-7` (tier 3, dataset/grids.yaml's tier-3 table) run in the
+    core files' trees, so their segments are tier 3; the office segments keep `soffice.bin`'s tier 2."""
+    for fid in ("c1-backup", "c7-backup", "c1-render", "c7-render"):
+        assert coverage["per_file"][fid][0]["tier"] == 3, fid
+    assert coverage["per_file"]["c2-p3a"][1]["tier"] == coverage["per_file"]["c2-p3b"][1]["tier"] == 3
+    assert coverage["per_file"]["c1-office"][0]["tier"] == 2
 
 
 def test_full_coverage_has_no_errors(tmp_path):

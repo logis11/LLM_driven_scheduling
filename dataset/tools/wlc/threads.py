@@ -40,6 +40,11 @@ keystroke chains it carries at their recorded offsets (decision 6 as amended, D1
 
 A run whose file time falls at or past the task's end is not compiled; every thread waits on `event:<self>` at the
 end of its program until the entry departs.
+
+A corner set of the sensitivity variants (decision 18) gives the entry's `threads` a `scale` list, each item naming
+recorded threads by process kind and comm (`scale_factors`): `runs` multiplies each of their runs' CPU and the offsets
+inside it, `gaps` every gap between their outside wakes (D14's `WAIT_UNTIL` times), the thread reading the record
+over the slice's span over the factor and, where a steady phase ends first, on from the phase's start (13.3 Q50).
 """
 
 import collections
@@ -277,6 +282,7 @@ class _Thread:
     def __init__(self, key, tid, name, process):
         self.key, self.id, self.name, self.process = key, tid, name, process
         self.program, self.demand_us = [], 0
+        self.scaled = [0.0, 0]  # a corner set's run scaling (decision 18): the exact scaled CPU so far, and the whole µs
         self.wait_record = []   # per WAIT in program order: the file time the record shows its run ready, or None
         #                         for a placed hop's WAIT and the closing one (the alone-on-the-lane check reads it)
 
@@ -284,6 +290,16 @@ class _Thread:
         if us > 0:
             self.program.append({"op": "RUN", "us": int(us)})
             self.demand_us += int(us)
+
+    def scale(self, cpu, factor):
+        """(CPU, offset map) of a run a corner set scales by `factor` (decision 18): whole µs, the remainder carried to
+        the thread's next run so that its CPU moves by the factor; an offset inside the run in proportion."""
+        if factor == 1.0:
+            return cpu, (lambda off: off)
+        self.scaled[0] += cpu * factor
+        whole = int(round(self.scaled[0])) - self.scaled[1]
+        self.scaled[1] += whole
+        return whole, (lambda off: min(whole, int(round(off * whole / cpu))) if cpu else 0)
 
 
 def _keystroke_marks(ph, q, cut):
@@ -393,6 +409,23 @@ def _channel(kind, me, waker_id):
     return f"{kind}:{me}" if waker_id is None else f"{kind}:{me}@{waker_id}"
 
 
+def scale_factors(entry, scale):
+    """{thread key: (run factor, gap factor)} for the threads a corner set names (13.3 spec, decision 18): each item
+    of `scale` names threads by their process kind (optional) and comm, and scales their runs (`runs`) or the gaps
+    between their outside wakes (`gaps`); two items on one thread multiply. An item naming no thread of the entry's
+    repeats is refused."""
+    out = {}
+    keys = [tuple(k) for k in registry()[entry].get("keys") or ()]
+    for item in scale or ():
+        hit = [k for k in keys if k[2] == item["comm"] and item.get("process") in (None, k[0])]
+        if not hit:
+            raise ValueError(f"{entry}: no recorded thread {item.get('process') or '*'}/{item['comm']} to scale")
+        for k in hit:
+            r, g = out.get(k, (1.0, 1.0))
+            out[k] = (r * float(item.get("runs", 1.0)), g * float(item.get("gaps", 1.0)))
+    return out
+
+
 def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, pool=None):
     """The entry's thread tasks for this instance: ([_Thread], head id, report, processes). `slices`, when given,
     replaces the seeded draw — the alone-on-the-lane check replays a chosen repeat's phase whole (decision 21).
@@ -427,6 +460,8 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
         threads[key] = _Thread(key, f"{iid}.t{listed[key]:03d}", comm, f"{iid}:{kind}#{prank}")
     serve_key = tuple(spec["serve"]) if spec.get("serve") else None
     deliver_key = tuple(spec["deliver"]) if spec.get("deliver") else None
+    factors = scale_factors(entry, spec.get("scale"))
+    spans = {a["name"]: a["phases"] for a in registry()[entry]["assets"]}
     marked = events_marked = timers_marked = cycles_marked = 0
     for s in slices:
         ph = _load(s["asset"])["phases"][s["phase"]]
@@ -434,6 +469,8 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
         q, end, base = s["q"], s["end"], s["file_from"]
         cut = q + s["take"]
         ids = [threads[tuple(t["key"])].id for t in th]
+        runf = [factors.get(tuple(t["key"]), (1.0, 1.0))[0] for t in th]
+        gapf = [factors.get(tuple(t["key"]), (1.0, 1.0))[1] for t in th]
         wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], {}, 0) if s["phase"] != "driven" \
             else _keystroke_marks(ph, q, cut)
         marked += n
@@ -460,18 +497,29 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
         for rt, rr, roff, wspec in placed_waits:
             placed_at[(rt, rr)].append((roff, wspec))
 
-        def compiled(i, j, q=q, end=end, base=base, th=th):
-            ready = th[i]["runs"][j][0]
-            return q <= ready < end and base + (ready - q) < t1
+        def placed(i, ready, q=q, end=end, base=base, gapf=gapf):
+            """The run's file time, None where the slice does not replay it. A thread whose gaps a corner set scales
+            (decision 18) replays the record from the slice's start for the slice's span over the factor, each wake
+            at the slice's start plus the factor times its offset — every gap between its outside wakes scaled."""
+            g = gapf[i]
+            if g == 1.0:
+                return base + (ready - q) if q <= ready < end else None
+            return base + int(round(g * (ready - q))) if q <= ready < q + (end - q) / g else None
+
+        def compiled(i, j, th=th):
+            ft = placed(i, th[i]["runs"][j][0])
+            return ft is not None and ft < t1
         for i, t in enumerate(th):
             me = threads[tuple(t["key"])]
+            rf = runf[i]
             for j, r in enumerate(t["runs"]):
                 ready, _t_in, cpu, frm, sends = r
-                if not (q <= ready < end):
+                ft = placed(i, ready)
+                if ft is None or ft >= t1:
                     continue
-                ft = base + (ready - q)
-                if ft >= t1:
-                    continue
+                cpu, scaled = me.scale(cpu, rf)
+                if rf != 1.0:
+                    sends = [(scaled(off), rt, rr) for off, rt, rr in sends]
                 # the wait that ends the block before the run
                 if (i, j) in seeds:   # the outside event's own wake: on the seed's channel, `@in` off the serving thread
                     kind = seeds[(i, j)]
@@ -499,10 +547,10 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
                     points.append((off, 1, {"op": "WAKE", "target": ids[rt], "channel": wch}))
                 for off, rt, (kind, sender) in extra_wakes.get((i, j), []):
                     wch = _channel(kind, ids[rt], None if sender is None else ids[sender])
-                    points.append((min(off, cpu), 2, {"op": "WAKE", "target": ids[rt], "channel": wch}))
+                    points.append((min(scaled(off), cpu), 2, {"op": "WAKE", "target": ids[rt], "channel": wch}))
                 for roff, (kind, sender) in placed_at.get((i, j), []):
                     wch = _channel(kind, me.id, None if sender is None else ids[sender])
-                    points.append((min(roff, cpu), 0, {"op": "WAIT", "channel": wch}))
+                    points.append((min(scaled(roff), cpu), 0, {"op": "WAIT", "channel": wch}))
                 at = 0
                 for off, _order, op in sorted(points, key=lambda p: (p[0], p[1])):
                     me.run(off - at)
@@ -511,6 +559,25 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
                     if op["op"] == "WAIT":
                         me.wait_record.append(None)
                 me.run(cpu - at)
+            # decision 18 (13.3 Q50): a thread whose shorter gaps need more of the record than its repeat's steady phase
+            # holds past the slice's start continues from the phase's start, its runs timed waits at their scaled
+            # offsets; a launch or an operation reads on in its own record alone
+            g, span = gapf[i], spans[s["asset"]][s["phase"]]
+            want = (end - q) / g if g < 1.0 else 0
+            if s["phase"] in ("launch", "op") or q + want <= span or not t["runs"]:
+                continue
+            lap = span - q   # the offset from the slice's start at which the phase's start replays again
+            while lap < want:
+                for ready, _t_in, cpu, _frm, _sends in t["runs"]:
+                    ft = base + int(round(g * (lap + ready)))
+                    if lap + ready >= want or ft >= t1:
+                        lap = want
+                        break
+                    me.program.append({"op": "WAIT_UNTIL", "t": ft})
+                    me.wait_record.append(ft)
+                    me.run(me.scale(cpu, rf)[0])
+                else:
+                    lap += span
     head = threads[deliver_key].id if deliver_key in threads else None
     for me in threads.values():
         # D14: the k-th outside wait ends at the k-th of the thread's outside wake times — their pairing as the
@@ -530,9 +597,102 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False, 
     missing = sorted({key[:2] for key in ordered} - set(procs))
     if missing:
         raise ValueError(f"{iid}: threads of processes no snapshot lists: {missing}")
-    processes =[{"id": f"{iid}:{kind}#{rank}", "name": comm} for (kind, rank), comm in sorted(procs.items())]
-    report["focus_process"] = threads[deliver_key].process if deliver_key in threads else None
-    return [threads[k] for k in ordered], head, report, processes
+    focus = _focus_of(spec, slices, iid)
+    report["focus_process"] = focus
+    return [threads[k] for k in ordered], head, report, process_list(entry, slices, iid, t1, focus)
+
+
+def _focus_of(spec, slices, iid):
+    """Decision 23: the focus holder is the delivering thread's process, whether or not that thread runs in the
+    draws — None where the entry names no delivering thread or no slice lists its process."""
+    deliver = spec.get("deliver")
+    if not deliver:
+        return None
+    key = tuple(deliver[:2])
+    listed = any((p["kind"], p["rank"]) == key for s in slices for p in _load(s["asset"])["phases"][s["phase"]]["procs"])
+    return f"{iid}:{deliver[0]}#{deliver[1]}" if listed else None
+
+
+def instance_processes(timeline, task, iid, params, batch, pool=None):
+    """(processes, focus process) as the compile lists them for this instance (`process_list`, or a batch job's
+    root and children), from its seeded draw alone: what the coverage grid reads of a replayed task without compiling
+    it (decision 24, D42)."""
+    if batch:
+        _asset, ph, total, keep, _whole = _batch_draw(timeline, task, iid, params, pool)
+        return _batch_processes(ph, keep, total, iid)
+    spec = params["threads"]
+    t0, t1 = task["arrive"], task["depart"] or timeline.duration_us
+    windows = [w for w in timeline.input if w["task"] == task["id"]]
+    ops = [o for o in getattr(timeline, "operations", []) if o["task"] == task["id"]]
+    slices = draw_slices(spec["entry"], timeline.seed, iid, t0, t1, windows, ops, pool)
+    focus = _focus_of(spec, slices, iid)
+    return process_list(spec["entry"], slices, iid, t1, focus), focus
+
+
+# a launch, an operation and a batch job: the phases whose processes start partway through a file (decision 22);
+# every other phase is the application's steady state, its processes the snapshots list
+PASSING = ("launch", "op", "job")
+
+
+def _proc_of(t, ph):
+    """The recorded process a stream thread belongs to: its `proc` index, or the first of its key's processes."""
+    if "proc" in t:
+        return ph["procs"][t["proc"]]
+    return next(p for p in ph["procs"] if (p["kind"], p["rank"]) == tuple(t["key"][:2]))
+
+
+def process_list(entry, slices, iid, t1, focus):
+    """The instance's processes, `[{id, name, …}]` in their key order, each in one of decision 22's forms (D41):
+
+      - a lasting process — one the entry's steady phases list (dataset/thread-streams.yaml's `lasting`, or a steady
+        slice drawn here) — carries no times of its own: the application's arrival and departure (D9);
+      - a process a launch starts that does not last starts by the program's progress: a child, `parent` the focus
+        process, counted under it by the projection;
+      - a process an operation starts arrives at the operation's start, with no departure — one entry for each
+        recorded process of the key that runs in the file's operations, at the first that runs it, the first under
+        the key's id and the thread tasks', each later one under `<id>/<n>`; a key none of whose processes runs in
+        them, one entry at its first operation.
+    """
+    lasting = {tuple(k) for k in registry()[entry].get("lasting") or ()}
+    for s in slices:
+        if s["phase"] not in PASSING:
+            lasting |= {(p["kind"], p["rank"]) for p in _load(s["asset"])["phases"][s["phase"]]["procs"]}
+    names, seen = {}, collections.defaultdict(list)   # key -> [(file time, form, recorded process or None)]
+    for s in slices:
+        ph = _load(s["asset"])["phases"][s["phase"]]
+        q, end, base = s["q"], s["end"], s["file_from"]
+        running = {(s["asset"], _proc_of(t, ph)["pid"]) for t in ph["threads"]
+                   if any(q <= r[0] < end and base + (r[0] - q) < t1 for r in t["runs"])}
+        for p in ph["procs"]:
+            key = (p["kind"], p["rank"])
+            names.setdefault(key, p["comm"])
+            rec = (s["asset"], p["pid"])
+            if key in lasting:
+                continue
+            if s["phase"] == "launch":
+                seen[key].append((base, "child", rec))
+            elif s["phase"] == "op":
+                seen[key].append((base, "op", rec if rec in running else None))
+    out = []
+    for key in sorted(names):
+        pid = f"{iid}:{key[0]}#{key[1]}"
+        if key in lasting:
+            out.append({"id": pid, "name": names[key]})
+            continue
+        rows, taken = [], set()
+        for t, form, rec in sorted(seen[key], key=lambda x: x[0]):
+            if rec is None or rec not in taken:
+                taken.add(rec)
+                rows.append((t, form, rec))
+        rows = [r for r in rows if r[2] is not None] or rows[:1]
+        for n, (t, form, _rec) in enumerate(rows):
+            if form == "child" and focus is None:
+                raise ValueError(f"{iid}: a launch's process {names[key]!r} has no focus process to be counted under")
+            out.append({"id": pid if n == 0 else f"{pid}/{n + 1}", "name": names[key],
+                        **({"parent": focus} if form == "child" else {"t_arrive": t})})
+    if focus is not None and any(p["id"] == focus and len(p) > 2 for p in out):
+        raise ValueError(f"{iid}: the focus process {focus!r} is not one of the application's lasting processes")
+    return out
 
 
 # ---- the batch entries (D29–D31, D33) ---------------------------------------------------------------------------
@@ -571,6 +731,38 @@ def _batch_cut(th, total):
     return out
 
 
+def _batch_draw(timeline, task, iid, params, pool=None, asset_name=None):
+    """A batch job's draw: (asset, its job phase, the bound's total or None for whole, the kept runs, the whole's CPU)."""
+    entry = params["threads"]["entry"]
+    holding = _holding(entry, "job", None if asset_name else pool, iid)
+    asset = next(x for x in holding if x["name"] == asset_name) if asset_name else \
+        holding[min(int(sampling.uniform(timeline.seed, iid, "threads", "job", "repeat") * len(holding)), len(holding) - 1)]
+    ph = _load(asset["name"])["phases"]["job"]
+    whole = sum(r[2] for t in ph["threads"] for r in t["runs"])
+    kind, value = batch_bound(task["bind"]["total_work"])
+    total = None if kind == "whole" else value if kind == "us" else int(round(whole * value))
+    return asset, ph, total, _batch_cut(ph["threads"], total), whole
+
+
+def _batch_processes(ph, keep, total, iid):
+    """(processes, focus process) of a batch job: decision 22 (D41) — the job's root starts by the script, with the
+    job's arrival; every other process of the job starts by its progress, a child counted under the root. A cut job
+    lists the processes a kept thread runs in. The root is the root thread's process, or where the cut leaves it
+    out the first kept thread's."""
+    th = ph["threads"]
+    root = ph.get("root")
+    head = root if root is not None and root in keep else min(keep)
+    proc = lambda t: f"{iid}:{t['key'][0]}#{t['key'][1]}"
+    focus = proc(th[head])
+    running = {proc(th[i]) for i in keep}
+    procs = {}
+    for p in ph["procs"]:
+        procs.setdefault((p["kind"], p["rank"]), p["comm"])
+    processes = [{"id": f"{iid}:{k}#{r}", "name": c, **({} if f"{iid}:{k}#{r}" == focus else {"parent": focus})}
+                 for (k, r), c in sorted(procs.items()) if total is None or f"{iid}:{k}#{r}" in running]
+    return processes, focus
+
+
 def unroll_batch(timeline, task, iid, params, wakes, asset_name=None, pool=None):
     """A replayed batch job (D29–D31): one seed-drawn repeat of the job, from its start, whole or cut at its bound
     (D30, D33). Each thread with a run in it is a task, named by its comm, carrying its process, arriving with the
@@ -586,15 +778,8 @@ def unroll_batch(timeline, task, iid, params, wakes, asset_name=None, pool=None)
     if blocks not in ("recorded-length", "recorded-time"):
         raise ValueError(f"{iid}: the threads binding's blocks is {blocks!r}, not recorded-length or recorded-time")
     at_time = blocks == "recorded-time"
-    holding = _holding(entry, "job", None if asset_name else pool, iid)
-    asset = next(x for x in holding if x["name"] == asset_name) if asset_name else \
-        holding[min(int(sampling.uniform(timeline.seed, iid, "threads", "job", "repeat") * len(holding)), len(holding) - 1)]
-    ph = _load(asset["name"])["phases"]["job"]
+    asset, ph, total, keep, whole = _batch_draw(timeline, task, iid, params, pool, asset_name)
     th = ph["threads"]
-    whole = sum(r[2] for t in th for r in t["runs"])
-    kind, value = batch_bound(task["bind"]["total_work"])
-    total = None if kind == "whole" else value if kind == "us" else int(round(whole * value))
-    keep = _batch_cut(th, total)
     listed = {tuple(k): n for n, k in enumerate(registry()[entry].get("keys") or sorted(tuple(t["key"]) for t in th))}
     unlisted = [tuple(t["key"]) for t in th if tuple(t["key"]) not in listed]
     if unlisted:
@@ -635,13 +820,7 @@ def unroll_batch(timeline, task, iid, params, wakes, asset_name=None, pool=None)
         out.append(me)
     root = ph.get("root")
     head = ids[root] if root is not None and root in keep else out[0].id
-    procs = {}
-    for p in ph["procs"]:
-        procs.setdefault((p["kind"], p["rank"]), p["comm"])
-    running = {th_.process for th_ in out}
-    processes = [{"id": f"{iid}:{k}#{r}", "name": c} for (k, r), c in sorted(procs.items())
-                 if total is None or f"{iid}:{k}#{r}" in running]
-    focus = next(th_.process for th_ in out if th_.id == head)
+    processes, focus = _batch_processes(ph, keep, total, iid)
     report = {"entry": entry, "slices": [{"repeat": asset.get("repeat"), "phase": "job", "asset": asset["name"]}],
               "bound": task["bind"]["total_work"], "job_us": whole, "replayed_us": sum(t.demand_us for t in out),
               "deliver": head, "serve": None, "focus_process": focus, "operations": []}

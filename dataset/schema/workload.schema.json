@@ -90,18 +90,22 @@
       }
     },
     "processes": {
-      "description": "The recorded processes of the replayed applications (13.3 spec, decisions 5 and 8; changelog D9): every process of each replayed tree, a process whose threads never run among them, each named as the records carry it. A thread task's `arrive` names its process by `process`. The visible projection shows one entry per process and none for its threads; the simulator does not read this list.",
+      "description": "The recorded processes of the replayed applications (13.3 spec, decisions 5, 8 and 22; changelog D9, D41): every process of each replayed tree, a process whose threads never run among them, each named as the records carry it. A thread task's `arrive` names its process by `process`. A process is an entry with its pinned times — the application's, or for one an operation starts the operation's start with no departure — or, where the program's progress starts it (a launch's process that does not last, a batch job's process other than its root), a child naming its `parent`, with no times. The visible projection shows one entry per entry, each child counted by name and class under its parent, and none for the threads; the simulator does not read this list.",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "declared_class", "t_arrive"],
+        "required": ["id", "name", "declared_class"],
+        "oneOf": [{"required": ["t_arrive"], "not": {"required": ["parent"]}},
+                  {"required": ["parent"], "not": {"anyOf": [{"required": ["t_arrive"]}, {"required": ["t_depart"]}]}}],
         "additionalProperties": false,
         "properties": {
           "id": {"type": "string", "minLength": 1},
           "name": {"type": "string", "minLength": 1, "description": "The process name as the records carry it."},
           "declared_class": {"$ref": "#/$defs/declared_class"},
           "t_arrive": {"$ref": "#/$defs/time_us"},
-          "t_depart": {"$ref": "#/$defs/time_us"}
+          "t_depart": {"$ref": "#/$defs/time_us"},
+          "parent": {"type": "string", "minLength": 1,
+                     "description": "A child's parent: the id of an entry of this list, not a child (13.3 spec, decision 22; changelog D41)."}
         }
       }
     },

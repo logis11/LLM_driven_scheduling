@@ -11,7 +11,7 @@ import pytest
 import yaml
 
 from gen import c1_sets, cells, compose, compose_full, grid_record, lint_grids, load_definition, modes_of, ordered_pairs, seed_of
-from gen.cells import COMPILER_NAMES, focus_name, known_names, names_of, ranked_pairs
+from gen.cells import COMPILER_NAMES, focus_name, known_names, names_of, process_renames, ranked_pairs
 from wlc.grid import NAME_TIERS
 from gen.compose import timeline_bytes
 from wlc import Timeline
@@ -53,8 +53,8 @@ def test_the_definition_names_the_sixteen_modes_the_240_pairs_and_the_five_sets(
     assert len(ordered_pairs(layer["modes"])) == 240 == len({p for p in ordered_pairs(layer["modes"])})
     assert {k: len(v) for k, v in layer["by_set"].items()} == {"transition-grid": 480, "return-grid": 720,
                                                               "flap-stress": 24, "distractor-grid": 272,
-                                                              "familiarity-ladder": 66}
-    assert len(layer["by_id"]) == 1562
+                                                              "familiarity-ladder": 64}
+    assert len(layer["by_id"]) == 1560
 
 
 def test_departs_form_moves_every_task_at_the_boundary_and_scales_the_batch_job(layer):
@@ -227,7 +227,7 @@ def test_seeds_are_keyed_draws_from_the_cell_id_and_distinct(layer):
     cell_id = "tr-browsing-to-office-departs"
     expected = int.from_bytes(hashlib.sha256(f"seed|transition-grid|{cell_id}".encode()).digest()[:4], "big")
     assert layer["by_id"][cell_id]["seed"] == seed_of("transition-grid", cell_id) == expected
-    assert len({c["seed"] for c in layer["by_id"].values()}) == 1562
+    assert len({c["seed"] for c in layer["by_id"].values()}) == 1560
 
 
 def test_every_cell_loads_as_a_timeline_with_sourced_bound_values(layer, library, repo_root, tmp_path):
@@ -262,15 +262,17 @@ def test_the_grid_definition_lint(repo_root, tmp_path):
     ladder = bad["sets"]["familiarity-ladder"]
     ladder["tier4_names"]["code"] = "a-name-longer-than-fifteen"
     ladder["tier4_names"]["make"] = "chrome"
-    ladder["tier3"]["render"]["kdenlive_render"]["source"] = "no-such-source"
+    ladder["tier4_names"]["rm"] = "steamcmd"   # a real name the coverage tool knows, not a table key
+    ladder["tier3"] = {"render": {"kdenlive_render": {"name": "melt-7", "source": "meas-ci:background:2026-10-03c"}}}
     bad["sets"]["distractor-grid"]["relations"].append("by-smell")
     bad["sets"]["distractor-grid"]["programs"][1]["total_work"] = "6s"
     bad["comm_limit"].pop("source")
     path.write_text(yaml.safe_dump(bad))
     errors = lint_grids(path, registry)
     assert any("exceeds the 15-character comm limit" in e for e in errors)
-    assert any("is a real name" in e for e in errors)
-    assert any("tier3[render]" in e and "not in registry" in e for e in errors)
+    assert any("tier-4 name 'chrome' is a real name" in e for e in errors)
+    assert any("tier-4 name 'steamcmd' is a real name" in e for e in errors)
+    assert any("no `tier3` table" in e for e in errors)
     assert any("unknown relations" in e for e in errors)
     assert any("total_work must be `span`" in e for e in errors)
     assert any("comm_limit carries no source tag" in e for e in errors)
@@ -306,7 +308,17 @@ def test_the_committed_manifests_pin_the_generator_and_record_each_cells_coordin
             if "split" in cell:
                 coords["split"] = cell["split"]
             coords.update(grid_record(*compose_full(cell, layer["sets"], layer["defn"])))   # 9.21 decisions 1, 4
-            assert manifest["grid"][rel] == coords
+            got = dict(manifest["grid"][rel])
+            # 13.3 D43: a ladder file also lists the names its replayed tasks' processes show renamed with their
+            # application, drawn at generation (`generate.ladder_process_names`), none of them a timeline name it renames
+            extra = got.pop("renamed_processes", {})
+            assert not extra or set_name == "familiarity-ladder", rel
+            assert not set(extra) & set(coords.get("renamed") or {}), rel
+            # 13.3 D42: a segment's tier also counts the replayed processes the compiled file shows, never below the
+            # timeline's names (gen.compose.grid_record); every other label as composed
+            assert {**got, "segments": None} == {**coords, "segments": None}
+            for seg, composed in zip(got["segments"], coords["segments"]):
+                assert {**seg, "tier": None} == {**composed, "tier": None} and seg["tier"] >= composed["tier"], rel
 
 
 # ---- 9.21: the manifest's record of each file — its placements and its segments' labels ------------------------------
@@ -350,7 +362,7 @@ def test_segment_labels_carry_mode_attribute_tier_and_miss(layer):
     segment a pre-committed miss where the focus holders share a name, indexing/true inheriting c1-indexing's miss."""
     assert record(layer, "fl-compile-t4-focus")["segments"] == [
         {"mode": "compile", "background_wanted": True, "tier": 4, "pre_committed_miss": False}]
-    assert record(layer, "fl-render-t3")["segments"][0]["tier"] == 3
+    assert record(layer, "fl-render-t5-all")["segments"][0]["tier"] == 5
     shared = record(layer, "dx-dev-with-compile")["segments"]
     assert [s["pre_committed_miss"] for s in shared] == [False, True] and [s["mode"] for s in shared] == ["dev", "dev"]
     assert all(s["pre_committed_miss"] for s in record(layer, "tr-office-to-indexing-departs")["segments"][1:])
@@ -447,24 +459,21 @@ def test_the_26_cells_whose_focus_holders_share_a_name_are_pre_committed_misses(
 # ---- 9.20: the familiarity ladder ----------------------------------------------------------------------------------
 
 
-def test_the_ladder_has_one_cell_per_distinct_name_set_and_two_tier_3_cells(layer):
+def test_the_ladder_has_one_cell_per_distinct_name_set_and_no_generated_tier_3_cell(layer):
     """9.20 decisions 5–6: tiers 4 and 5 over the sixteen modes in the carrier forms that rename something, forms
-    with the same name set collapsed into `all`; tier 3 where the job ran under its own opaque name."""
+    with the same name set collapsed into `all`; tier 3 is the C1 files as they stand, render's and backup's among
+    them since their jobs' trees replay (13.3 D43): 64 cells."""
     ladder = layer["by_set"]["familiarity-ladder"]
     by_tier = {}
     for c in ladder:
         by_tier.setdefault(c["grid"]["tier"], []).append(c)
-    assert {t: len(v) for t, v in by_tier.items()} == {3: 2, 4: 32, 5: 32}
+    assert {t: len(v) for t, v in by_tier.items()} == {4: 32, 5: 32}
     grid = {c["id"]: c["grid"] for c in ladder}
     assert grid["fl-dev-t4-all"]["carriers"] == ["all", "focus"] and "fl-dev-t4-others" not in grid
     assert grid["fl-idle-t4-all"]["carriers"] == ["all", "others"] and "fl-idle-t4-focus" not in grid
     assert grid["fl-browsing-t5-all"]["carriers"] == ["all", "focus"]   # every browsing name is `chrome`
     assert {grid[f"fl-office-t4-{c}"]["carrier"] for c in ("all", "focus", "others")} == {"all", "focus", "others"}
-    assert grid["fl-render-t3"] == {"mode": "render", "tier": 3, "carrier": "others", "carriers": ["others"],
-                                    "renamed": {"kdenlive_render": "melt-7"},
-                                    "sources": {"kdenlive_render": "meas-ci:background:2026-10-03c"}}
-    assert grid["fl-backup-t3"]["renamed"] == {"deja-dup": "duplicity"}
-    assert grid["fl-backup-t3"]["sources"] == {"deja-dup": "meas-ci:background:2026-10-04"}
+    assert grid["fl-render-t4-others"]["renamed"] == {"kdenlive_render": "clip-exporter"}
 
 
 def test_ladder_names_follow_the_table_the_keyed_draws_and_the_comm_limit(layer):
@@ -510,10 +519,90 @@ def test_ladder_names_follow_the_table_the_keyed_draws_and_the_comm_limit(layer)
     assert (build["name"], build["bind"]["child_name"]) == ("build-runner", "c-compiler")
     assert build["source"]["child_name"] == "design" and build["source"]["spawn_count"] == "design"
     assert task(compile_others, "editor-s0")["name"] == "code"
-    render_t3 = composed(layer, "fl-render-t3")
-    bulk = task(render_t3, "bulk-s0")
-    assert bulk["name"] == "melt-7" and bulk["bind"]["program"] == "kdenlive_render"
-    assert bulk["bind"]["total_work"] == "whole" and bulk["source"]["total_work"] == "meas-ci:background:2026-10-03c"
+
+
+def _ladder_cell(layer, cell_id):
+    return next(c for c in layer["by_set"]["familiarity-ladder"] if c["id"] == cell_id)
+
+
+def test_a_replayed_applications_other_names_are_renamed_with_it(layer):
+    """13.3 decision 24, D43: a shown name the timeline sets takes the cell's substitute where the cell renames it and
+    keeps its own otherwise; any other follows its application — the tier-4 table's name, or tier 5's keyed draw,
+    where the task is renamed, its own where not; one real name, one substitute within a file."""
+    defn, known = layer["defn"], known_names(layer["defn"], layer["sets"])
+    others = _ladder_cell(layer, "fl-render-t4-others")   # renames kdenlive_render, the export job's name, alone
+    shown = {"editor-s0": (False, {"kdenlive_render"}), "bulk-s0": (True, {"melt-7"})}
+    assert process_renames(others, shown, defn, known) == {
+        "editor-s0": {"kdenlive_render": "clip-exporter"},   # Kdenlive's render process bears the job's name
+        "bulk-s0": {"melt-7": "media-renderer"}}
+    focus = _ladder_cell(layer, "fl-render-t4-focus")     # renames kdenlive alone
+    shown = {"editor-s0": (True, {"kdenlive_render"}), "bulk-s0": (False, {"melt-7"})}
+    assert process_renames(focus, shown, defn, known) == {}
+    five = _ladder_cell(layer, "fl-photo-t5-all")
+    (names,) = process_renames(five, {"photo-editor-s0": (True, {"script-fu"})}, defn, known).values()
+    assert set(names) == {"script-fu"} and len(names["script-fu"]) == 4 and names["script-fu"] not in known
+    assert names["script-fu"] not in five["rename"].values()
+    with pytest.raises(ValueError, match="no tier-4 name for 'no-such-helper'"):
+        process_renames(_ladder_cell(layer, "fl-photo-t4-all"), {"p": (True, {"no-such-helper"})}, defn, known)
+    with pytest.raises(ValueError, match="shown by a renamed and an unrenamed application"):
+        process_renames(_ladder_cell(layer, "fl-office-t4-focus"),
+                        {"writer-s0": (True, {"crashhelper"}), "mail-s0": (False, {"crashhelper"})}, defn, known)
+
+
+def test_the_ladder_composition_carries_each_tasks_process_names(layer):
+    """13.3 D43: a cell's `process_names` land on its tasks; the compiler applies them (test_thread_replay)."""
+    cell = dict(_ladder_cell(layer, "fl-mail-t4-all"))
+    cell["process_names"] = {"mailer-s0": {"crashhelper": "crash-dumper"}}
+    data, _ = compose_full(cell, layer["sets"], layer["defn"])
+    assert task(data, "mailer-s0")["process_names"] == {"crashhelper": "crash-dumper"}
+    assert "process_names" not in task(composed(layer, "fl-mail-t4-all"), "mailer-s0")
+
+
+def test_a_ladder_file_draws_its_processes_and_shows_no_real_name_its_cell_renames(layer, library, tmp_path):
+    """13.3 D43, end to end: the generator draws a ladder file's replayed processes from the file's own seed, writes
+    each renamed task's `process_names`, and the compiled file's projection shows none of the real names its cell
+    renames — GIMP's `script-fu` renamed with `gimp`."""
+    from gen.compose import render_bytes
+    from wlc import compile_timeline
+    cell = dict(_ladder_cell(layer, "fl-photo-t4-all"))
+    cell["grid"] = dict(cell["grid"])
+    first, _ = compose_full(cell, layer["sets"], layer["defn"])
+    names = generate.ladder_process_names(cell, first, library, None, layer["defn"],
+                                          known_names(layer["defn"], layer["sets"]))
+    assert names == {"photo-editor-s0": {"script-fu": "script-engine"}}
+    cell["process_names"] = names
+    data, _ = compose_full(cell, layer["sets"], layer["defn"])
+    path = tmp_path / "fl-photo-t4-all.timeline.yaml"
+    path.write_bytes(render_bytes(cell, data))
+    canonical, _ = compile_timeline(Timeline(path, library), library, "single")
+    shown = generate.shown_names(canonical)
+    assert not shown & {"gimp", "script-fu"} and {"image-editor", "script-engine"} <= shown
+
+
+def test_a_ladder_file_renames_the_builds_object_job_members_with_make(layer, library, tmp_path):
+    """13.3 D43 (Q49): a cell renaming `make` renames its spawn table's members with it — the bound child by the
+    composition, the other five by the task's `process_names`; a cell keeping `make` keeps them."""
+    from gen.compose import render_bytes
+    from wlc import compile_timeline
+    known = known_names(layer["defn"], layer["sets"])
+    keep = _ladder_cell(layer, "fl-compile-t4-focus")
+    first, _ = compose_full(keep, layer["sets"], layer["defn"])
+    assert generate.ladder_process_names(keep, first, library, None, layer["defn"], known) == {}
+    cell = dict(_ladder_cell(layer, "fl-compile-t4-others"))
+    cell["grid"] = dict(cell["grid"])
+    first, _ = compose_full(cell, layer["sets"], layer["defn"])
+    names = generate.ladder_process_names(cell, first, library, None, layer["defn"], known)
+    assert names == {"build-s0": {"sh": "command-shell", "gcc": "compiler-driver", "as": "assembler",
+                                  "fixdep": "dep-rewriter", "rm": "file-remover"}}
+    cell["process_names"] = names
+    data, _ = compose_full(cell, layer["sets"], layer["defn"])
+    path = tmp_path / "fl-compile-t4-others.timeline.yaml"
+    path.write_bytes(render_bytes(cell, data))
+    canonical, _ = compile_timeline(Timeline(path, library), library, "single")
+    shown = generate.shown_names(canonical)
+    assert not shown & {"make", "cc1", "sh", "gcc", "as", "fixdep", "rm"}
+    assert {"build-runner", "c-compiler", "command-shell", "compiler-driver", "assembler", "dep-rewriter",
+            "file-remover", "code"} <= shown
 
 
 def test_a_whole_bound_job_is_scaled_as_a_fraction_of_its_drawn_repeat():

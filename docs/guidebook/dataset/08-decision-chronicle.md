@@ -1,6 +1,6 @@
 # 8권 · 의사결정 연대기: 2026-08-23부터 지금까지
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-29
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **이 데이터셋의 모양을 정한 결정들은 언제, 왜, 무엇을 대신해서 내려졌고, 무엇이 아직 열려 있나.**
 
@@ -1109,7 +1109,7 @@ slice의 작업 방식은 9.4를 시작하면서 2026-09-13에 정해졌습니�
 
 이 결정으로 9.6 D7과 9.7 D13의 "`total_work` stays timeline design"이 물러났습니다.
 
-**9.10 D18과 D141(사용자의 kernel build를 통째로 묶은 결정).** D18은 사용자의 build를 9.6이 측정한 kernel build 전체로 정했습니다. 2,908개 object job, cap 8입니다. D141은 2026-10-05에 그 길이를 적용했습니다. 각 파일은 "the smallest whole second by which the build ends under every policy"로 길어졌습니다. `c1-compile`은 1,594 s, `c3-workday`의 compile segment는 120–1,485 s, `c6-dual`은 12,072 s가 되었습니다. Phase 2의 `c1-compile`이 60 s에 `cc1` 자식 100개였던 것과 비교하면 모양이 완전히 바뀌었습니다.
+**9.10 D18과 D141(사용자의 kernel build를 통째로 묶은 결정).** D18은 사용자의 build를 9.6이 측정한 kernel build 전체로 정했습니다. 2,908개 object job, cap 8입니다. D141은 2026-10-05에 그 길이를 적용했습니다. 각 파일은 "the smallest whole second by which the build ends under every policy"로 길어졌습니다. `c1-compile`은 1,594 s, `c3-workday`의 compile segment는 120–1,485 s, `c6-dual`은 12,072 s가 되었습니다. `c1-compile`은 2026-12-05에 13.3 changelog D40이 같은 규칙으로 1,717 s로 고쳤습니다. 스레드별로 재생하는 편집기의 CPU가 커졌기 때문입니다. Phase 2의 `c1-compile`이 60 s에 `cc1` 자식 100개였던 것과 비교하면 모양이 완전히 바뀌었습니다.
 
 **9.10 D41(interactive counterpart는 job의 CPU 총량만큼 긴 segment 하나라는 결정).** 열 개의 interactive counterpart는 base의 처음 C초가 되고, C는 `package-upgrade` job의 CPU 총량입니다. 이유는 "On one lane a job of C seconds of CPU is alive for at least C seconds under every policy, so the job is present throughout a segment of length C." 60 s 파일에 job을 넣으면 "some policies end it 13–34 s before the segment ends in nine of the ten files"가 되어 label이 틀린 구간이 생깁니다. C는 fold-in 때 26.385 s로 정해졌습니다(D45).
 
@@ -1876,7 +1876,21 @@ Phase 10의 TODO 줄은 "Swap mocks for the real simulator and daemon, end-to-en
 
 Phase 10은 2026-11-01에 열렸고, RQ0 run은 mock daemon 대신 저장소의 `daemon/daemon.py`로 돌았습니다(Phase 10 spec 결정 2, 3). 통합 gate(2026-11-14), 비용 대응(2026-11-15), RQ0 run(2026-11-16 → 11-18)을 거쳐, Phase 10은 판정 fail(판정 파일 19개 중 6개, K = 10), provisional로 끝났습니다(`docs/rq0-run-record.md`의 "The outcome"). 2026-11-21에 sub-task 11.3의 재측정 뒤 판정은 final이 되었습니다. fail, 판정 파일 19개 중 5개가 g를 넘고 K = 10입니다(RQ0 run의 programs 위에서; 같은 기록의 "Corrections", 2026-11-21). 고친 programs 위의 post hoc reading은 19개 중 4개이고, 판정이 아닙니다. 같은 날 failure procedure의 configuration search가 이름 붙인 route는 table rewrite입니다. 10개 파일 중 8개가 finding 3, 곧 prior table이 놓친 spread이고, `c7-transcode`와 `c7-gaming`은 finding 2, 곧 row가 잡는 spread입니다(같은 기록의 "The failure procedure"). route의 고침(table rewrite), 두 번째 RQ0 gate spec, 두 번째 RQ0 run은 Phase 12의 것입니다(`_dev/docs/spec/jioh/phase-11-rq0-failure-procedure-diagnosis.md` 결정 1).
 
-## 12.5 Backlog
+## 12.5 Phase 11의 재측정과 두 번째 bless (2026-11-20 → 11-21)
+
+Phase 10의 RQ0 run이 fail, provisional로 끝나자(판정 파일 19개 중 6개, K = 10) RQ0 gate spec의 statement `re-measurement-contingency`가 발동했습니다. 판정 파일을 g 너머로 옮긴 carried value가 있으면 그 entry를 다시 재고, 두 번째 bless 위에서 첫 판정의 provisional을 닫는다는 statement입니다. Phase 11 spec 결정 6이 이 일을 sub-task 11.3에 맡겼고, 11.3 spec은 2026-11-20에 정해졌습니다(`_dev/docs/spec/jioh/task-11.3-the-re-measurement.md`). 기록은 `_dev/research/jioh/task-11.3-the-re-measurement/`에 있습니다.
+
+**찾기(11.3 결정 1–4).** `c7-ml-train`은 library의 entry 둘, 편집기(`code-editor`)와 학습 run(`cpu-batch`의 `python3`)을 담고, `dataset/variants.yaml`의 `carried_values` 가운데 넷을 담습니다. `utility/libuv-worker`의 gap 표(±5.63 %)와 run 표(±2.36 %), `python3`의 run between voluntary blocks(±27.3 %)와 block per run(±10.8 %)입니다. 11.3은 넷 가운데 하나만 구간의 아래 끝에 둔 `c7-ml-train`을 넷 짓고, 판정이 읽는 102 run(`fixed`, `oracle`, `random` seed 100개)을 RQ0 run의 simulator `simulator@0d323c84470a`로 돌렸습니다. 아무것도 옮기지 않은 build와 넷을 다 옮긴 build가 대조군이고, 둘 다 RQ0 run의 점수 행과 gap 행을 끝자리까지 재현했습니다. gap이 g = 0.5 아래로 떨어진 build는 `python3`의 run between voluntary blocks를 −27.3 %로 옮긴 것 하나였습니다. gap이 0이 되었고, `fixed`의 P99가 `oracle`의 25.44 µs 안으로 들어와 term에 headroom이 남지 않았습니다. 나머지 셋의 gap은 2.496–2.509로, 대조군의 2.512 곁에 머물렀습니다(`docs/rq0-run-record.md`의 "Corrections", 2026-11-21).
+
+**재측정(11.3 결정 5–9).** 횟수는 지금의 pool에서 stability rule이 투영하는 수입니다. 9.10 campaign의 6 repeats에서 run between voluntary blocks가 107, block per run이 19를 투영해 큰 쪽 107을 택했고, 모든 repeat를 새로 쟀습니다. campaign `meas-ci:background:2026-11-20`은 원래 campaign `meas-ci:background:2026-10-03`의 방법을 그대로 따르고, venue가 강제한 차이를 기록했습니다. 2026-11-20부터 runner의 image는 kernel `7.0.0-1017-azure`(원래는 `6.17.0-1022-azure`)를 돌리고, transparent huge pages의 기본값이 `madvise`입니다. campaign은 첫 두 repeat에서 멈췄습니다(the stop). 두 repeat의 block은 거의 모두 runner의 agent `provjobd`의 wakeup이 끝냈는데, 원래 campaign에서는 `khugepaged`였습니다. 인지오의 결정으로 probe를 돌린 뒤 두 가지가 정해졌습니다. job이 warm start 뒤 huge page 모드를 `always`로 쓰고, `provjobd`의 wakeup이 끝낸 학습 process의 기다림은 preemption처럼 그것이 끊은 run에 접어 넣습니다(the fold; 기록의 `campaign/method.md` §5).
+
+107 repeats에서 run between voluntary blocks는 55.27 s ±5.89 %, block per run은 403.96 µs ±2.15 %로, 9.10 campaign의 69.49 s ±27.3 %와 311.5 µs ±10.8 %를 대신했습니다. 두 값은 exception class를 지키고(runner의 `khugepaged`를 따르는 spread, 9.6 D29), `cpu-batch`의 scope가 두 campaign을 함께 적으며, `carried_values`가 새 half-width를 받았습니다. 학습 job의 CPU 합 1,413.843 s ±0.34 %는 library가 적은 구간 안이었습니다.
+
+**두 번째 bless(11.3 결정 10).** 2026-11-21, 재측정된 library 위에서 core set, variant 78개, generated set 다섯이 다시 지어지고 bless되었습니다. library의 hash 밖에서 바뀐 artifact는 core set 51개 중 3개, variant 78개 중 14개, transition grid 480개 중 49개, return grid 720개 중 70개, distractor grid 272개 중 22개, familiarity ladder 66개 중 5개, flap-stress 24개 중 0개였습니다. 모두 `python3`를 담은 파일이었고, 어느 파일의 demand도 움직이지 않았습니다(기록의 `bless-report.json`). RQ0 gate spec은 고치지 않았습니다. 그 dataset pin은 첫 bless를 가리킨 채이고, Phase 12의 두 번째 RQ0 gate spec이 두 번째 bless를 pin합니다.
+
+**닫기(11.3 결정 11, 12).** `python3`를 담은 판정 파일 셋(`c2-p1a`, `c1-ml-train`, `c7-ml-train`)을 다시 지어 102 run씩 돌렸습니다. RQ0 run의 programs와 그때의 scorer 위에서 `c2-p1a`는 0.377 → 0.417, `c1-ml-train`은 0.610 → 0.527, `c7-ml-train`은 2.512 → 0.000이었습니다. 나머지 판정 파일 열여섯의 행은 RQ0 run의 것을 그대로 가져왔습니다. 19개 중 5개가 g를 넘어 K = 10에 못 미치므로 fail이고, 판정은 final이 되었습니다. 고친 programs 위의 post hoc reading은 19개 중 4개이고, 판정이 아닙니다.
+
+## 12.6 Backlog
 
 Backlog의 데이터셋 관련 줄은 다섯입니다.
 
@@ -1892,7 +1906,7 @@ Backlog의 데이터셋 관련 줄은 다섯입니다.
 
 > **열린 자리.** 다섯 backlog 항목은 모두 정할 자리가 정해져 있습니다. naturalistic set은 출처가 생길 때, hold time의 규칙 없는 측정(step 1)은 세 번째 RQ0 gate run 뒤에 고친 foreground model 위에서, 나머지 hold time steps와 form-2 return grid는 RQ4 실험 spec session에서, 원치 않는 job의 개수는 RQ1 실험 spec session에서, held-out-rows arm은 calibrated table이 생긴 뒤입니다. 모두 인지오가 정합니다.
 
-## 12.6 executor 질문들 — 두 방향
+## 12.7 executor 질문들 — 두 방향
 
 "세 개의 executor 질문"은 기록에 두 묶음이 있습니다. 하나는 인지오가 인경민에게 물은 것이고(2026-09-13), 다른 하나는 인경민이 인지오에게 물은 것입니다(2026-10-10).
 
@@ -1910,16 +1924,16 @@ Backlog의 데이터셋 관련 줄은 다섯입니다.
 
 audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to 경민 now on the loader refusal (blocker 1) with the counts and the contract reading; answer his three open questions"를 적었습니다. 2026-10-14에 이 권은 그 heads-up과 답을 보냈는지를 열린 자리로 적었습니다. 인지오의 답은 "보내지 않았다"입니다(2026-10-16, 9.15 작업 목록 W-0735). 2026-10-17의 최종 memo(`docs/memos/2026-10-17-workload-dataset-rebuild.md`)가 loader의 child-targeted WAKE 거부를 인경민에게 처음 알렸고, 위의 답들(인지오가 물은 셋이 모두 답해졌다는 것과 인경민이 물은 셋의 답)을 전했습니다(12.1).
 
-## 12.7 spec과 handoff에 남은 작은 열린 항목들
+## 12.8 spec과 handoff에 남은 작은 열린 항목들
 
 - **driver table의 tuning set.** Phase 7 spec의 열린 항목. "The driver table tuning set … the calibrated table is tuned on is undefined in every document … *Phase 8 (8.8) renamed it and deferred its composition past Phase 9.*" held-out-rows arm의 전제 조건이기도 합니다. 정할 사람은 인지오입니다.
 - **9.7 handoff의 두 항목.** "The block per run is a marginal value. It has sat between ±10.4 % and ±12.5 % against its 1 µs floor for a dozen repeats …. Whether it belongs under the rule's machine-spread exception (9.6 D29) was never put to 인지오." 그리고 "The unshaped phase's `perf.data` truncation is undiagnosed (repeat 33)." 정할 사람은 인지오입니다.
 - **9.5 handoff의 두 항목.** "`dataset/tools/meas/desktop/run.sh` line 162 still reads `app.affinity` at launch", 그리고 `.github/workflows/meas-gui.yml`이 은퇴해야 한다는 것입니다.
 - **Phase 8 handoff.** "Layer 1 is underpowered for the whitelist comparison at 44 to 49 independent units"와, run 간 일관성이 "blocked on the recognition log's missing repeat index"라는 것입니다. 후자는 박이안의 recognition log 형식과 관계됩니다.
 - **9.10 D35.** "Hub-and-spoke switching: unsourced, left to the naturalistic generator's own search."
-- **사전 등록된 조건부 재측정.** 9.14 결정 3의 "The re-measurement of the exception-carried values (pid 1's run mean and the system bus's three values, 9.9 D48; the editor's `utility/libuv-worker` wake rate and gap mean, 9.5 D99; the desktop slice's machine-speed exceptions, 9.8 D28) is a pre-registered contingency." 조건이 맞을 때만 실행되는데, RQ0 run에서 조건이 맞았습니다. carried-half-width line의 lower bound가 `c7-ml-train`을 g 너머로 옮겨, 그 축 위의 count가 5에서 6 사이였습니다(fail; `docs/rq0-run-record.md`의 "The outcome"). sub-task 11.3이 `c7-ml-train`의 실린 값 넷을 하나씩 lower bound로 옮겨, 그 값이 `cpu-batch`의 `python3`의 run between voluntary blocks(−27.3 %)임을 찾았습니다. 그 값 하나로 gap이 2.512에서 0.000이 됩니다. 이 값은 RQ0 gate spec의 statement `re-measurement-contingency`가 적은 실린 값의 목록에 있고("the training run's runs between blocks and block per run"), 위 9.14 결정 3의 인용에는 없습니다. 2026-11-21에 campaign `meas-ci:background:2026-11-20`이 107 repeats로 두 값을 다시 재었습니다. run between voluntary blocks는 55.27 s ±5.89 %, block per run은 403.96 µs ±2.15 %이고, 두 값 모두 예외 class를 유지합니다. 같은 날의 second bless 뒤 판정은 final이 되었습니다(fail, 판정 파일 19개 중 5개; 같은 기록의 "Corrections", 2026-11-21; `harness/CHANGELOG.md`의 2026-11-21 항목).
+- **사전 등록된 조건부 재측정.** 9.14 결정 3의 "The re-measurement of the exception-carried values (pid 1's run mean and the system bus's three values, 9.9 D48; the editor's `utility/libuv-worker` wake rate and gap mean, 9.5 D99; the desktop slice's machine-speed exceptions, 9.8 D28) is a pre-registered contingency." 조건이 맞을 때만 실행되는데, RQ0 run에서 조건이 맞았습니다. carried-half-width line의 lower bound가 `c7-ml-train`을 g 너머로 옮겨, 그 축 위의 count가 5에서 6 사이였습니다(fail; `docs/rq0-run-record.md`의 "The outcome"). sub-task 11.3이 `c7-ml-train`의 실린 값 넷을 하나씩 lower bound로 옮겨, 그 값이 `cpu-batch`의 `python3`의 run between voluntary blocks(−27.3 %)임을 찾았습니다. 그 값 하나로 gap이 2.512에서 0.000이 됩니다. 이 값은 RQ0 gate spec의 statement `re-measurement-contingency`가 적은 실린 값의 목록에 있고("the training run's runs between blocks and block per run"), 위 9.14 결정 3의 인용에는 없습니다. 2026-11-21에 campaign `meas-ci:background:2026-11-20`이 107 repeats로 두 값을 다시 재었습니다. run between voluntary blocks는 55.27 s ±5.89 %, block per run은 403.96 µs ±2.15 %이고, 두 값 모두 예외 class를 유지합니다. 같은 날의 second bless 뒤 판정은 final이 되었습니다(fail, 판정 파일 19개 중 5개; 같은 기록의 "Corrections", 2026-11-21; `harness/CHANGELOG.md`의 2026-11-21 항목). 재측정과 second bless의 경과는 12.5에 있습니다.
 
-## 12.8 문서와 tree의 불일치 (2026-10-14 현재)
+## 12.9 문서와 tree의 불일치 (2026-10-14 현재)
 
 마지막으로, 2026-10-14에 공개 문서가 그때의 데이터셋과 다르게 말하던 곳을 적습니다. 이것들은 모두 9.15의 작업 목록에 있거나 들어갈 항목이었고, 9.15 spec 결정 3에 따라 code와 data가 이깁니다. 이 시리즈의 각 권은 이 경우 tree의 값을 씁니다. 앞의 세 열은 2026-10-14의 표이고, 마지막 열은 2026-10-17에 다시 읽은 상태입니다(guidebook과 memo 밖의 공개 문서. TIMER 행은 guidebook의 상태도 적습니다).
 

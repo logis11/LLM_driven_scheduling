@@ -3,11 +3,11 @@
 focus:
 - from: 0s
   task: editor
-  to: 1594s
+  to: 1717s
 input:
 - from: 2s
   task: editor
-  to: 1592s
+  to: 1715s
 meta:
   demand: calibration
   id: c4-compile
@@ -20,11 +20,11 @@ segments:
   scenario:
   - S11
   - S2
-  to: 1594s
+  to: 1717s
 tasks:
 - archetype: code-editor
   arrive: 0s
-  depart: 1594s
+  depart: 1717s
   id: editor
   name: code
 - archetype: build-orchestrator

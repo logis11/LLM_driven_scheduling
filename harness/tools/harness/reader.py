@@ -189,11 +189,56 @@ class RunFile:
     input_wakes: Dict[str, List[int]]   # times of the exogenous wake events on an input channel, per target task, ascending
     timer_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on a timer channel
     event_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on an event channel (decision 4)
+    # 13.3 D17: the same on an `app:` channel — a replayed application's outside events other than keystrokes and its
+    # input-serving thread's timer wakes, per thread task they wake (`app:<task>` or `app:<task>@in`)
+    app_wakes: Dict[str, List[int]] = field(default_factory=dict)
+    # 13.3 D22: the same on a `cycle:` channel — a periodic entry's reference thread's cycle starts, at their recorded
+    # times, per thread task
+    cycle_wakes: Dict[str, List[int]] = field(default_factory=dict)
+    # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
+    # thread whose `serve` lines start their service, "app_serve": the thread whose `app:<own>` lines start its
+    # outside events' service (D17), "threads": its thread tasks, "job": every thread task ends in its EXIT, a
+    # replayed batch job (D31)} (metrics doc §6.3–§6.6, §6.12, §6.13)
+    apps: Dict[str, dict] = field(default_factory=dict)
 
 
 def channel_kind(channel) -> str:
-    """A channel's kind: its name before the colon (`input:editor` → `input`)."""
-    return str(channel).split(":", 1)[0]
+    """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's channel named for
+    its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`), a recorded
+    wake between two threads (`event:<task>@<waker>` → `edge`), or a hop or a seed off the input-serving thread of
+    an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` → `apphop`, D17): none is a serving channel.
+    The game chain's join waits on `event:<task>@<waker>` too, one channel per member of the fan (13.3 spec,
+    decision 2): `edge`."""
+    kind, _, rest = str(channel).partition(":")
+    if "@" in rest:
+        return {"input": "hop", "event": "edge", "app": "apphop"}.get(kind, kind)
+    return kind
+
+
+def _replayed_apps(threads, input_wakes, tasks):
+    """13.3: the replayed applications of the file, by instance id — a thread task's `process` is
+    `<instance>:<role>#<rank>` (docs/data-contracts.md §4). An application's delivering thread is the one its
+    keystrokes wake; its input-serving thread waits on its own `input:` channel with no keystroke of its own, and its
+    WAITs there are relabelled `serve`."""
+    apps: Dict[str, dict] = {}
+    for tid, (process, program) in threads.items():
+        app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "app_serve": None,
+                                                         "threads": [], "job": True})
+        app["threads"].append(tid)
+        # D31: a replayed batch job — every thread task ends in its EXIT — has its lifetime rows under its instance
+        app["job"] = app["job"] and bool(program) and program[-1].get("op") == "EXIT"
+        if any(op.get("op") == "WAIT" and op.get("channel") == f"app:{tid}" for op in _walk(program)):
+            if app["app_serve"] is not None:
+                raise RunFileError(f"replayed application has two app-serving threads: {app['app_serve']}, {tid}")
+            app["app_serve"] = tid
+        if tid in input_wakes:
+            app["deliver"] = tid
+        elif any(op.get("op") == "WAIT" and op.get("channel") == f"input:{tid}" for op in _walk(program)):
+            if app["serve"] is not None:
+                raise RunFileError(f"replayed application has two input-serving threads: {app['serve']}, {tid}")
+            app["serve"] = tid
+            tasks[tid].waits = ["serve" if w == "input" else w for w in tasks[tid].waits]
+    return apps
 
 
 def _walk(program):
@@ -258,6 +303,22 @@ def _task_info(tid, name, program, arrive=None, depart=None):
                     first_op=program[0].get("op") if program else None)
 
 
+def wait_until_as_wakes(tid, program):
+    """13.3 D14: a top-level program with its `WAIT_UNTIL(t)` steps read as what each stands for, a WAIT on
+    `event:<tid>` and an exogenous wake on it at t (the simulator's stage AH): (program, [t, …]). A program with
+    none is returned as it is."""
+    if not any(op.get("op") == "WAIT_UNTIL" for op in program):
+        return program, []
+    times, out = [], []
+    for op in program:
+        if op.get("op") == "WAIT_UNTIL":
+            times.append(int(op["t"]))
+            out.append({"op": "WAIT", "channel": f"event:{tid}"})
+        else:
+            out.append(op)
+    return out, times
+
+
 def read_run_file(path) -> RunFile:
     with open(path, "r", encoding="utf-8") as f:
         doc = json.load(f)
@@ -267,6 +328,9 @@ def read_run_file(path) -> RunFile:
     input_wakes: Dict[str, List[int]] = {}
     timer_wakes: Dict[str, List[int]] = {}
     event_wakes: Dict[str, List[int]] = {}
+    app_wakes: Dict[str, List[int]] = {}
+    cycle_wakes: Dict[str, List[int]] = {}
+    threads: Dict[str, tuple] = {}   # 13.3: a replayed application's thread tasks, (process, program)
     pinned = [0]
     for ev in doc["events"]:
         op = ev.get("op")
@@ -274,8 +338,14 @@ def read_run_file(path) -> RunFile:
             tid = ev["id"]
             if tid in tasks:
                 raise RunFileError(f"duplicate task id {tid!r}")
-            tasks[tid] = _task_info(tid, ev["name"], ev["program"],
+            program, until = wait_until_as_wakes(tid, ev["program"])
+            tasks[tid] = _task_info(tid, ev["name"], program,
                                     arrive=int(ev["t"]), depart=ev.get("depart"))
+            if ev.get("process") is not None:
+                threads[tid] = (ev["process"], program)
+            if until:
+                event_wakes.setdefault(tid, []).extend(until)
+                pinned.extend(until)
             pinned.append(int(ev["t"]))
             if ev.get("depart") is not None:
                 pinned.append(int(ev["depart"]))
@@ -287,29 +357,35 @@ def read_run_file(path) -> RunFile:
         elif op == "wake":
             pinned.append(int(ev["t"]))
             kind = channel_kind(ev["channel"])
-            by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes}
-            if kind in by_kind:
+            by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes, "cycle": cycle_wakes}
+            if str(ev["channel"]).startswith("app:"):   # D17: the serving channel or a seed off it, one family
+                app_wakes.setdefault(ev["target"], []).append(int(ev["t"]))
+            elif kind in by_kind:
                 by_kind[kind].setdefault(ev["target"], []).append(int(ev["t"]))
         else:
             raise RunFileError(f"unknown event op {op!r}")
-    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values()):
+    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values(), *app_wakes.values(),
+                  *cycle_wakes.values()):
         times.sort()
+    apps = _replayed_apps(threads, input_wakes, tasks)
     chains = []
     for tid, info in tasks.items():
-        if info.period_us is None:
+        if info.period_us is None or tid in threads:   # a replayed thread's WAKEs are its record's, not a chain's
             continue
-        chain = [tid]
-        cur = info
-        while cur.wake_targets:
-            nxt = cur.wake_targets[0]
-            if nxt in chain or nxt not in tasks:
-                break
-            chain.append(nxt)
-            cur = tasks[nxt]
+        # metrics doc §3: the head, then each task the stages before it wake, breadth first — every member of a fan
+        # (the game chain's four task workers, 13.3 spec decision 2) before the member that joins it — until a stage
+        # wakes no one, the tail, last
+        chain, seen, k = [tid], {tid}, 0
+        while k < len(chain):
+            for nxt in tasks[chain[k]].wake_targets:
+                if nxt in tasks and nxt not in seen:
+                    chain.append(nxt)
+                    seen.add(nxt)
+            k += 1
         chains.append(chain)
     return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
                    tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,
-                   event_wakes=event_wakes)
+                   event_wakes=event_wakes, app_wakes=app_wakes, cycle_wakes=cycle_wakes, apps=apps)
 
 
 # ---------------------------------------------------------- config schedule

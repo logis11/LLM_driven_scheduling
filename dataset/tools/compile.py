@@ -10,7 +10,10 @@ Usage: compile.py [--check] [--jobs N] [--repo ROOT]
 Every artifact is written with its compile report beside it (`<id>.report.json`);
 the manifest pins both, and its `inputs` pin by content everything the compile
 reads besides the timelines: the library, the schema, the compiler's sources and
-the stimulus and replay streams (9.18 spec, decisions 5 and 8).
+the stimulus and replay streams (9.18 spec, decisions 5 and 8). Its `draws` name,
+per artifact, the recorded repeats each replayed entry replays: with the variants
+manifest's, the core side of each entry's pool, which the tuning set draws apart
+from and the generated sets draw from (13.3 spec, decisions 11 and 12).
 """
 
 import argparse
@@ -25,6 +28,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from wlc import Library, Timeline, TimelineError, compile_timeline  # noqa: E402
 from wlc.compiler import MODES, canonical_bytes  # noqa: E402
+from wlc.threads import drawn  # noqa: E402
 from wlc.linter import lint_canonical, load_schema  # noqa: E402
 
 
@@ -55,10 +59,13 @@ def report_bytes(report):
 def input_files(root):
     """The files the compile reads besides the timelines, pinned by content in the manifest's `inputs` (9.18 spec,
     decision 5): the library, the schema, the compiler's sources, the stimulus, launch and replay streams (the launch
-    streams 9.23 B1)."""
+    streams 9.23 B1), and the per-thread streams' registry, which pins each stream by its SHA-256 (13.3 spec, decision
+    13; the streams themselves are fetched into dataset/threads/ and verified against it)."""
     dataset = root / "dataset"
     files = [dataset / "archetypes.yaml", dataset / "schema" / "workload.schema.json",
              dataset / "tools" / "compile.py"]
+    if (dataset / "thread-streams.yaml").exists():
+        files.append(dataset / "thread-streams.yaml")
     files += sorted((dataset / "tools" / "wlc").glob("*.py"))
     files += sorted((dataset / "stimulus").glob("*.jsonl"))
     files += sorted((dataset / "launch").glob("*.json.gz"))
@@ -137,6 +144,7 @@ def build_all(root, jobs=None):
                       for rel, data in sorted(artifacts.items())},
         "demand": {rel: demand[rel] for rel in sorted(demand)},
         "reports": {report_path(rel): sha256(report_bytes(report)) for rel, report in sorted(report_of.items())},
+        "draws": {rel: drawn(report) for rel, report in sorted(report_of.items()) if drawn(report)},
     }
     return manifest, artifacts, errors, reports
 

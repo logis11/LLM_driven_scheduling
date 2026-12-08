@@ -1,5 +1,5 @@
 # Daemon Guide — what to build, what's fixed, what's yours
-> Status: normative · Created 2026-08-28 · Updated 2026-11-29
+> Status: normative · Created 2026-08-28 · Updated 2026-12-06
 
 The second half of the daemon builder's onboarding (read `../background-guide.md` first — this one assumes it, and only it). It's a spec, but a deliberately breathing one: the **contract surface** (inputs, outputs, the information rules, determinism) is fixed and stated here in full; the **inside of the machine** (language details, prompt engineering, code layout, model hosting choices) is yours. Fixed things say "must." Everything else is a suggestion you may overrule in your own tree.
 
@@ -63,8 +63,10 @@ The visible projection: the slice of a canonical workload file a recognizer is e
 ```jsonc
 { "workload_id": "c1-compile",
   "tasks": [
-    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1594000000,
-      "focus": [ { "t_start": 0, "t_end": 1594000000 } ] },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000 },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000,
+      "focus": [ { "t_start": 0, "t_end": 1717000000 } ] },
+    /* 13 more `code` entries as the first: VS Code's processes, 15 in this file */
     { "name": "make", "declared_class": "normal", "t_arrive": 2000000,
       "children": [ { "name": "as",     "declared_class": "normal", "count": 2908 },
                     { "name": "cc1",    "declared_class": "normal", "count": 2908 },
@@ -75,21 +77,21 @@ The visible projection: the slice of a canonical workload file a recognizer is e
   ] }
 ```
 
-In sentences: a process named `code` (the editor) exists from time 0 to the 1,594-second mark and holds the window focus throughout — its closing time and its focus intervals are pinned, because "the user closes the app" and "the user turns to a window" are scripted user behavior, so the projection is allowed to know them. A process named `make` appears at the 2-second mark with **no known end**: it's a job that ends whenever it finishes, and *when* it finishes depends on how the scheduler treats it — that's a result of the experiment, not an input — so the projection cannot contain it; treat the task as present through the end. The `children` list handles a subtlety: `make` will launch compiler worker processes as it runs. *Which* workers — 2,908 object jobs of six processes each, named `sh`, `gcc`, `cc1`, `as`, `fixdep` and `rm` — is fixed in the workload ahead of time, so they are visible here, grouped by name and class with their counts and attached to their parent's lifetime; *when* each individual worker starts and stops is emergent, so no times are given. Every task, and every child group, carries its `declared_class`: the scheduling class the program declares for itself, `normal` or `idle` (a program that sets SCHED_IDLE on itself), as public on a real machine as the process name. Counts are real signal, not noise — `chrome × 5` reads as a browser with tabs open, thousands of `sh`, `gcc`, `cc1` and `as` beside `make` as a parallel build, `Troy.exe × 7` as a game's threads — and duplicated names are the normal state of this data, exactly as a real process list shows a dozen identical `chrome` entries.
+In sentences: fifteen processes named `code` (the editor's, one entry per process) exist from time 0 to the 1,717-second mark, its main process holding the window focus throughout — its closing time and its focus intervals are pinned, because "the user closes the app" and "the user turns to a window" are scripted user behavior, so the projection is allowed to know them. A process named `make` appears at the 2-second mark with **no known end**: it's a job that ends whenever it finishes, and *when* it finishes depends on how the scheduler treats it — that's a result of the experiment, not an input — so the projection cannot contain it; treat the task as present through the end. The `children` list handles a subtlety: `make` will launch compiler worker processes as it runs. *Which* workers — 2,908 object jobs of six processes each, named `sh`, `gcc`, `cc1`, `as`, `fixdep` and `rm` — is fixed in the workload ahead of time, so they are visible here, grouped by name and class with their counts and attached to their parent's lifetime; *when* each individual worker starts and stops is emergent, so no times are given. Every task, and every child group, carries its `declared_class`: the scheduling class the program declares for itself, `normal` or `idle` (a program that sets SCHED_IDLE on itself), as public on a real machine as the process name. Counts are real signal, not noise — `chrome × 5` reads as a browser with tabs open, thousands of `sh`, `gcc`, `cc1` and `as` beside `make` as a parallel build, `Troy.exe × 7` as a game's threads — and duplicated names are the normal state of this data, exactly as a real process list shows a dozen identical `chrome` entries.
 
 The **telemetry builder** walks those pinned times in order and maintains the set of live names with counts, together with the name of the process holding the window focus (`null` when no window holds it). Every time the set changes, it emits one **snapshot** — and each snapshot is one **query point**, a moment the recognizer must answer. For `c1-compile` there are three:
 
 ```jsonc
-{ "t_us": 0,          "processes": [ { "name": "code",   "count": 1 } ], "focus": "code" }
+{ "t_us": 0,          "processes": [ { "name": "code",   "count": 15 } ], "focus": "code" }
 { "t_us": 2000000,    "processes": [ { "name": "as",     "count": 2908 },
                                      { "name": "cc1",    "count": 2908 },
-                                     { "name": "code",   "count": 1 },
+                                     { "name": "code",   "count": 15 },
                                      { "name": "fixdep", "count": 2908 },
                                      { "name": "gcc",    "count": 2908 },
                                      { "name": "make",   "count": 1 },
                                      { "name": "rm",     "count": 2908 },
                                      { "name": "sh",     "count": 2908 } ], "focus": "code" }
-{ "t_us": 1594000000, "processes": [ /* the same, without code */ ], "focus": null }
+{ "t_us": 1717000000, "processes": [ /* the same, without code */ ], "focus": null }
 ```
 
 The third is the terminal snapshot at the file's end: the editor departs and the focus with it, while the finite build, whose end the projection cannot know, is still present (`../data-contracts.md` §5, rule 4). Under the `names` shape the same three snapshots carry no `focus` field.

@@ -14,7 +14,7 @@ from fractions import Fraction
 import pytest
 import yaml
 
-from conftest import REPO
+from conftest import REPO, at_tree, moved_pins
 from harness import scoring, search, tuning
 from harness.runner import Machine, load_machine
 
@@ -136,8 +136,11 @@ def test_the_committed_procedure_pins_the_second_gate_spec_at_its_first_pin_and_
 
 
 @pytest.mark.skipif(not MANIFEST.exists(), reason="the tuning set's manifest absent")
-def test_the_committed_procedure_lints_clean_on_its_tuning_set():
-    p = tuning.plan(_procedure(), REPO)
+def test_the_committed_procedure_lints_clean_but_for_the_pins_the_third_bless_moved_and_expands_on_its_tuning_set():
+    """The tuning run is recorded beside the procedure: its tuning set and scoring spec pins name the tree it read,
+    which the third bless moved; at the tree as it stands it expands to the 160 files of its 32 cells."""
+    assert moved_pins(tuning.lint_procedure(_procedure(), REPO)) == {"pins/tuning_set", "pins/scoring_spec"}
+    p = tuning.plan(at_tree(_procedure()), REPO)
     assert len(p.workloads) == 160 and len(p.cells) == 32 and {len(v) for v in p.cells.values()} == {5}
     assert p.boot == BOOT_ID
     assert not p.scored(("idle", True)) and not p.scored(("idle", False))
@@ -443,7 +446,7 @@ def _toy_set(tmp_path):
                                        "core": "c7-mail" if mode == "mail" else "c1-idle", "draw": 1, "seed": 1}
     path = tmp_path / "build.tuning-set.manifest.json"
     path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    proc = copy.deepcopy(_procedure())
+    proc = at_tree(_procedure())
     proc["grid"] = copy.deepcopy(TOY_GRID)
     proc["pins"]["tuning_set"] = {"path": str(path), "sha256": search._sha256(path)}
     m = load_machine(EXAMPLE, REPO)
@@ -522,3 +525,18 @@ def test_a_workload_outside_the_manifest_is_refused():
     plan = _toy_plan()
     with pytest.raises(tuning.TuningError, match="not a file of the tuning set's manifest"):
         tuning.refuse_outside(plan, CORESET / "c1-office.workload.json")
+
+
+def test_a_procedure_whose_record_is_committed_gzipped_is_linted_as_executed(tmp_path):
+    """13.3: the committed copy of the tuning record is `record.json.gz` (`tools/tune.py --out-dir`); the experiment
+    lint reads a procedure with it beside it as executed, its moved pins notes."""
+    sys.path.insert(0, str(REPO / "harness" / "tools"))
+    import experiment_lint
+    spec = tmp_path / "proc.yaml"
+    proc = {"tuning": "proc"}
+    assert experiment_lint.run_record(spec, proc) is None
+    (tmp_path / "proc").mkdir()
+    (tmp_path / "proc" / "record.json.gz").write_bytes(b"")
+    assert experiment_lint.run_record(spec, proc) == tmp_path / "proc" / "record.json.gz"
+    assert experiment_lint.run_record(REPO / "harness" / "experiments" / "calibrated-table-tuning.yaml",
+                                      _procedure()) is not None

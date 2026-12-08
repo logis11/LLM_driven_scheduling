@@ -8,8 +8,9 @@ weighted sum of its terms' normalised shares (metrics doc §9). The file carries
 terms only — which files judge, report, or are excluded is the RQ0 gate spec's.
 
 `lint_spec` checks the file against its JSON schema and against the compiled
-coreset: every entity is a task id in that file's compiled workload or a
-reserved name; metric and aggregate form a scored pair; the direction is the
+coreset: every entity is a task id in that file's compiled workload, a replayed
+application's instance id (13.3; metrics doc §6.12), or a reserved name; metric
+and aggregate form a scored pair; the direction is the
 pair's; weights are positive; windows lie inside [0, T_end] and on the compiled
 file's ground-truth segment boundaries (a window is a segment by design, 9.14
 decision 5); a file that
@@ -135,7 +136,8 @@ def lint_terms(wid, entry, compiled):
         if not isinstance(t, dict) or any(k not in t for k in _TERM_KEYS):
             continue                      # the schema already said what is missing
         where = f"{wid}: term {i} ({t['entity']}/{t['metric']}): "
-        if t["entity"] not in run.tasks and t["entity"] not in RESERVED_ENTITIES:
+        # 13.3 (decision 14): a replayed application is an entity by its instance id, its rows its own
+        if t["entity"] not in run.tasks and t["entity"] not in run.apps and t["entity"] not in RESERVED_ENTITIES:
             errors.append(f"{where}no task with that id in the compiled workload")
         pair = (t["metric"], t["aggregate"])
         if pair not in LEGAL:
@@ -317,13 +319,27 @@ def suffixed(entity, k):
     return f"{entity}-s{k}"
 
 
-def generated_entries(spec, manifest, only=None):
+def _threadless(path):
+    """The replayed applications' instance ids a compiled file lists processes for and runs no thread task of (13.3
+    decision 8: only a thread that runs is a task; D41: the placement still lists its processes)."""
+    with open(path, "r", encoding="utf-8") as f:
+        doc = json.load(f)
+    listed = {str(p["id"]).split(":", 1)[0] for p in doc.get("processes") or []}
+    running = {str(ev["process"]).split(":", 1)[0] for ev in doc["events"]
+               if ev.get("op") == "arrive" and ev.get("process") is not None}
+    return listed - running
+
+
+def generated_entries(spec, manifest, only=None, compiled=None):
     """{workload id: entry} the generated-layer rule derives (9.21 decisions 1–3) for the manifest's files, or for the
     ids in `only`. Per placement the manifest records: the `c1-<mode>` entry's terms, the entity suffixed `-s<k>`,
     the latency and periodic terms windowed to the placement's labelled segments (no window when they span the
     file), the batch terms unwindowed; nothing from a placement labelled in no segment, from one whose mode has no
-    entry (idle), nor the `input_latency` terms of one without an input window. A file deriving no term has no
-    entry. A manifest without placements predates the record and is an error."""
+    entry (idle), nor the `input_latency` terms of one without an input window. `compiled` ({workload id: path}),
+    when given, is read for a placement without an input window: no term on a replayed application's instance none
+    of whose threads runs in the compiled file (13.3, 인지오's answer to Q53 — GIMP's recorded idle phase runs no
+    thread, so a photo segment with no input window has no row to score). A file deriving no term has no entry. A
+    manifest without placements predates the record and is an error."""
     out = {}
     demand = manifest.get("demand") or {}
     for wid, record in manifests.records(manifest).items():
@@ -347,11 +363,17 @@ def generated_entries(spec, manifest, only=None):
                                  "which are not contiguous; the rule windows one span")
             start, end = segments[labelled[0]][0], segments[labelled[-1]][1]
             whole = start == 0 and end == t_end
+            idle = None
             for term in entry.get("terms") or []:
                 if term["metric"] == "input_latency" and not placement["input"]:
                     continue                                   # decision 3: no keystroke to read
                 t = {k: v for k, v in term.items() if k != "window"}
                 t["entity"] = suffixed(term["entity"], placement["suffix"])
+                if compiled is not None and not placement["input"] and pathlib.Path(compiled.get(wid, "")).is_file():
+                    if idle is None:
+                        idle = _threadless(compiled[wid])
+                    if t["entity"] in idle:
+                        continue                               # 13.3 Q53: no thread of the instance runs
                 if term["metric"] not in BATCH_METRICS and not whole:
                     t["window"] = {"start_us": start, "end_us": end}
                 terms.append(t)
@@ -360,11 +382,12 @@ def generated_entries(spec, manifest, only=None):
     return out
 
 
-def with_generated(spec, manifest, only=None):
+def with_generated(spec, manifest, only=None, compiled=None):
     """A copy of the scoring spec with the generated-layer rule's entries added for the manifest's files (or the ids
-    in `only`); a generated file that already has an entry is an error — the rule, not an entry, scores it."""
+    in `only`), `compiled` as `generated_entries` reads it; a generated file that already has an entry is an error —
+    the rule, not an entry, scores it."""
     out = dict(spec, files=dict(spec["files"]))
-    for wid, entry in generated_entries(spec, manifest, only).items():
+    for wid, entry in generated_entries(spec, manifest, only, compiled).items():
         if wid in out["files"]:
             raise ValueError(f"{wid}: a generated file is scored by the rule and cannot also have an entry")
         out["files"][wid] = entry
@@ -402,6 +425,9 @@ def lint_generated(spec, manifest_path):
     except ValueError as err:
         return [f"{manifest_path.name}: {err}"]
     paths = manifests.artifact_paths(manifest_path, manifest)
+    missing = [wid for wid, path in sorted(paths.items()) if not path.is_file()]
+    if not missing:
+        entries = generated_entries(spec, manifest, compiled=paths)
     errors = []
     for wid, entry in sorted(entries.items()):
         compiled = paths[wid]

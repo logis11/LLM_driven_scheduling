@@ -69,13 +69,15 @@ class _TaskState:
     iter_ends: List[int] = field(default_factory=list)          # completion t per iteration
     deadlines: List[dict] = field(default_factory=list)
     blocked_wait: bool = False      # blocked on a WAIT: its arrival step or a run_end(block, wait), no line since
-    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": []})   # service start per input-, timer- and event-channel ready line, in order
-    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0})   # ready(wake) lines on those channels
+    served: Dict[str, List[int]] = field(default_factory=lambda: {"input": [], "timer": [], "event": [], "serve": [], "app": []})   # service start per input-, timer-, event-, serve- and app-channel ready line, in order
+    ready_on: Dict[str, int] = field(default_factory=lambda: {"timer": 0, "event": 0, "serve": 0, "app": 0})   # ready(wake) lines on those channels
     timer_waits: int = 0                                        # timer-channel WAITs of the program reached so far
     dropped: set = field(default_factory=set)                   # indices of its timer wakes a wake_drop line names
     dropped_sorted: List[int] = field(default_factory=list)     # the same indices, ascending, for drop_wake's count
     drop_guards: List[str] = field(default_factory=list)        # wake_drop lines the run file or the held wake contradicts
     after_end: Optional[tuple] = None                           # (kind,) of the WAIT next in program order at the end, read once
+    last_block: Optional[int] = None                            # 13.3 D22: the last run_end(block, wait)
+    cycle_reached: List[int] = field(default_factory=list)      # 13.3 D22: when the task reached each cycle WAIT
 
 
 @dataclass
@@ -177,10 +179,14 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
                 st.pending_ready = []
                 if st.iter_open is not None:
                     close_iteration(st, st.iter_open)
+            was_blocked = st.blocked_wait
             st.blocked_wait = False
             channel = None
             if ev["cause"] == "wake":
                 channel = next_wait(st)
+                if channel == "cycle":   # D22: reached at its block, or at once where its wake was held
+                    st.cycle_reached.append(st.last_block if st.running_since is None and was_blocked
+                                            and st.last_block is not None else t)
                 if channel is None:
                     st.unmatched.append(t)
                 elif channel == "input":
@@ -216,6 +222,8 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
                     st.occupancy.append((start, min(t, t_end)))
                 st.running_since = None
             st.blocked_wait = ev["reason"] == "block" and ev.get("blocked_on") == "wait"
+            if st.blocked_wait:
+                st.last_block = t
             if t <= t_end:
                 st.run_ends.append((t, ev["reason"]))
             if ev["reason"] == "preempt" and t <= t_end:
@@ -264,6 +272,26 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
         else:
             rows.append(_row(tid, "completed", t_end, 0))
         rows.append(_row(tid, "preempt_count", t_end, st.preempts))
+    # 13.3 D31: a replayed batch job's lifetime rows under its instance id — its arrival the earliest of its thread
+    # tasks', its CPU and demand their sums, complete when the last of them exits (metrics doc §6.3–§6.6)
+    for iid, app in sorted(run.apps.items()):
+        members = [tasks[t] for t in app["threads"] if t in tasks and tasks[t].arrive_t is not None]
+        if not app.get("job") or not members or min(st.arrive_t for st in members) > t_end:
+            continue
+        arrive = min(st.arrive_t for st in members)
+        rows.append(_row(iid, "arrival", t_end, arrive))
+        rows.append(_row(iid, "cpu_delivered", t_end, sum(st.cpu for st in members)))
+        demands = [run.tasks[t].demand for t in app["threads"] if t in run.tasks]
+        if demands and all(d is not None for d in demands):
+            rows.append(_row(iid, "demand", t_end, sum(demands)))
+        ends = [st.end for st in members]
+        if len(members) == len(app["threads"]) and all(e is not None and e[1] == "exit" and e[0] <= t_end
+                                                       for e in ends):
+            done = max(e[0] for e in ends)
+            rows.append(_row(iid, "completed", done, 1))
+            rows.append(_row(iid, "turnaround", done, done - arrive))
+        else:
+            rows.append(_row(iid, "completed", t_end, 0))
     rows.append(_row("lane", "busy", t_end, busy))
 
     # ---- schedule rows
@@ -432,11 +460,14 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
     # channel the k-th line served the k-th wake no wake_drop line names, and a dropped wake's row
     # runs to the service of the wake held when it arrived, marked skipped (2026-10-31, decisions
     # 2, 3, 11); a wake served by no line inside the window is censored at its task's end or T_end
-    def latency_rows(tid, kind, metric, times, noun, dropped=frozenset()):
+    def latency_rows(tid, kind, metric, times, noun, dropped=frozenset(), entity=None):
         st = tasks.get(tid)
         served = st.served[kind] if st is not None else []
         end = min(st.end[0], t_end) if st is not None and st.end is not None else t_end
-        extra = {} if kind == "input" else {"channel": kind, "skipped": 0}
+        extra = {} if kind in ("input", "serve") else {"channel": kind, "skipped": 0}
+
+        def _row(_tid, *a, **k):   # a replayed application's rows are its own, under its instance id
+            return _plain_row(entity or _tid, *a, **k)
         kept = [j for j in range(len(times)) if j not in dropped]
         service = {j: (served[k] if k < len(served) else None) for k, j in enumerate(kept)}
         for j, wt in enumerate(times):
@@ -458,13 +489,67 @@ def compute(run, events: Iterable[dict], schedule=None) -> Result:
             elif wt < end:
                 rows.append(_row(tid, metric, wt, end - wt, censored=1, **extra))
 
+    # 13.3 (decision 14; changelog D3): a replayed application's keystroke is a wake on its delivering thread, and the
+    # k-th one is served by the k-th `serve` line of its input-serving thread — the row the application's, under its
+    # instance id; its threads' own wakes, from outside the tree, are not rows
+    # where the delivering thread serves its keystrokes itself (Writer's main thread), the row is its input line's
+    deliver_of = {a["deliver"]: (iid, a) for iid, a in run.apps.items() if a["deliver"]}
+    thread_tasks = {t for a in run.apps.values() for t in a["threads"]}
     for tid, times in run.input_wakes.items():
-        latency_rows(tid, "input", "input_latency", times, "keystroke")
+        if tid in deliver_of and deliver_of[tid][1]["serve"]:
+            iid, app = deliver_of[tid]
+            latency_rows(app["serve"], "serve", "input_latency", times, "keystroke", entity=iid)
+        elif tid in deliver_of:
+            latency_rows(tid, "input", "input_latency", times, "keystroke", entity=deliver_of[tid][0])
+        else:
+            latency_rows(tid, "input", "input_latency", times, "keystroke")
     for tid, times in run.event_wakes.items():
-        latency_rows(tid, "event", "app_latency", times, "event wake")
+        if tid not in thread_tasks:
+            latency_rows(tid, "event", "app_latency", times, "event wake")
     for tid, times in run.timer_wakes.items():
+        if tid in thread_tasks:
+            continue
         st = tasks.get(tid)
         latency_rows(tid, "timer", "app_latency", times, "timer wake", st.dropped if st is not None else frozenset())
+    # 13.3 D17: a replayed application's other outside events — `xdotool`'s clicks and drags, the driver's requests —
+    # and its input-serving thread's timer wakes, each an exogenous wake on an `app:` channel of the thread it
+    # wakes: the k-th of the application's, in time order, is served by the k-th `app` line of its input-serving
+    # thread, the row `app_latency`'s under the instance id, a wait at any hop of its chain inside it (§6.13)
+    for iid, app in run.apps.items():
+        times = sorted(t for tid in app["threads"] for t in run.app_wakes.get(tid, []))
+        if not times:
+            continue
+        if app["app_serve"] is None:
+            guards.append(f"{iid}: {len(times)} app: wake event(s) and no thread waiting on its own app: channel")
+            continue
+        latency_rows(app["app_serve"], "app", "app_latency", times, "outside event", entity=iid)
+        st = tasks.get(app["app_serve"])
+        if st is not None and st.ready_on["app"] > len(times):
+            guards.append(f"{iid}: {st.ready_on['app']} app ready(wake) line(s) on {app['app_serve']} for "
+                          f"{len(times)} app: wake event(s) in the run file")
+    # 13.3 D22: a periodic entry's job — one cycle of its reference thread: job k starts at the k-th cycle wake, is
+    # due at the (k+1)-th, and completes when the thread reaches its (k+1)-th cycle WAIT, its own work of the cycle
+    # done (metrics doc §6.2); the row the entry's, under its instance id; a cycle with no next start has no row
+    iid_of = {t: iid for iid, a in run.apps.items() for t in a["threads"]}
+    for tid, starts in run.cycle_wakes.items():
+        st = tasks.get(tid)
+        reached = st.cycle_reached if st is not None else []
+        for k in range(len(starts) - 1):
+            if k + 1 >= len(reached) or reached[k + 1] > t_end:
+                continue
+            done = reached[k + 1]
+            if done < starts[k]:
+                guards.append(f"task {tid}: cycle {k} completed at t={done}, before its start at t={starts[k]}")
+                continue
+            rows.append(_row(iid_of.get(tid, tid), "job", starts[k], done - starts[k],
+                             period_us=starts[k + 1] - starts[k], skipped=0))
+        if st is not None and len(st.cycle_reached) > len(starts):
+            guards.append(f"task {tid}: {len(st.cycle_reached)} cycle WAIT(s) completed for {len(starts)} cycle wake(s)")
+    for tid, (iid, app) in deliver_of.items():   # the stimulus guard on the serving side: one service per keystroke
+        st = tasks.get(app["serve"])
+        if st is not None and st.ready_on["serve"] > len(run.input_wakes.get(tid, [])):
+            guards.append(f"{iid}: {st.ready_on['serve']} serve ready(wake) line(s) on {app['serve']} for "
+                          f"{len(run.input_wakes.get(tid, []))} keystroke(s) in the run file")
 
     # ---- stimulus guard (§8), and wake lines the run file has no WAIT for. A task that
     # ends with input it has not reached, behind its program, is no guard; one that ends
@@ -575,3 +660,6 @@ def _row(entity, metric, t, value, **attrs):
     r = {"entity": entity, "metric": metric, "t": t, "value": value}
     r.update(attrs)
     return r
+
+
+_plain_row = _row   # latency_rows' name for it, its own `_row` placing a replayed application's rows under its id

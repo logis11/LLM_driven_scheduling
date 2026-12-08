@@ -898,3 +898,141 @@ def test_drop_wake_matches_the_reference_count_on_generated_sequences():
             import bisect
             bisect.insort(dropped_sorted, got[0])
     assert seen == {None, "unnamed", "none_held"}            # both guard branches were reached
+
+
+def test_a_replayed_applications_keystroke_runs_to_its_input_serving_threads_service():
+    """13.3 (decision 14; changelog D3): the keystroke wakes the delivering thread `e.t000`; the chain hops through
+    `e.t001` to the input-serving thread `e.t002`, whose k-th `serve` line starts the k-th keystroke's service. The
+    row is the application's, under its instance id, and runs to that service; a thread's own outside wake (on its
+    event channel) is not a row."""
+    tasks = [task("e.t000", waits=["input", "event"]), task("e.t001", waits=["hop", "event"]),
+             task("e.t002", waits=["serve", "event"])]
+    run = runfile(1000, tasks, input_wakes={"e.t000": [100]}, event_wakes={"e.t002": [600]})
+    run.apps = {"e": {"deliver": "e.t000", "serve": "e.t002", "threads": ["e.t000", "e.t001", "e.t002"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("e.t000", "e.t001", "e.t002")]
+    events += [
+        {"event": "ready", "t": 100, "task": "e.t000", "cause": "wake"},
+        {"event": "run_start", "t": 100, "task": "e.t000"},
+        {"event": "ready", "t": 140, "task": "e.t001", "cause": "wake"},
+        {"event": "run_end", "t": 150, "task": "e.t000", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 150, "task": "e.t001"},
+        {"event": "ready", "t": 180, "task": "e.t002", "cause": "wake"},
+        {"event": "run_end", "t": 200, "task": "e.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 300, "task": "e.t002"},
+        {"event": "run_end", "t": 340, "task": "e.t002", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 600, "task": "e.t002", "cause": "wake"},
+        {"event": "run_start", "t": 600, "task": "e.t002"},
+        {"event": "run_end", "t": 610, "task": "e.t002", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("e", 100, 200, 0)]
+    assert rows_of(r, "app_latency") == []
+    assert r.guards == []
+
+
+def test_a_replayed_application_whose_delivering_thread_serves_has_its_rows_under_its_instance_id():
+    """13.3: Writer's main thread is woken by the keystroke and serves it itself — no other thread waits on an
+    `input:` channel — so the row is the delivering thread's input line, under the application's instance id."""
+    tasks = [task("w.t000", waits=["input", "event"]), task("w.t001", waits=["event"])]
+    run = runfile(1000, tasks, input_wakes={"w.t000": [100]})
+    run.apps = {"w": {"deliver": "w.t000", "serve": None, "threads": ["w.t000", "w.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("w.t000", "w.t001")]
+    events += [
+        {"event": "ready", "t": 100, "task": "w.t000", "cause": "wake"},
+        {"event": "run_start", "t": 130, "task": "w.t000"},
+        {"event": "run_end", "t": 160, "task": "w.t000", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"]) for x in rows_of(r, "input_latency")] == [("w", 100, 30, 0)]
+    assert r.guards == []
+
+
+def test_a_replayed_applications_outside_events_and_timer_wakes_are_its_app_latency_rows():
+    """13.3 (decision 14; changelog D17): a pointer event wakes the X reader `k.t000` (`app:k.t000@in`) and reaches the
+    input-serving thread `k.t001` through one hop, on `app:k.t001`; a timer wakes `k.t001` itself (`app:k.t001`). In time order the
+    k-th of them is served by `k.t001`'s k-th `app` line: each row runs to that service, a wait at the hop inside
+    it, under the application's instance id; the thread's other outside wakes (its event channel) are not rows."""
+    tasks = [task("k.t000", waits=["apphop", "event"]), task("k.t001", waits=["app", "app", "event"])]
+    run = runfile(1000, tasks, event_wakes={"k.t001": [700]})
+    run.app_wakes = {"k.t000": [100], "k.t001": [50]}
+    run.apps = {"k": {"deliver": None, "serve": None, "app_serve": "k.t001", "threads": ["k.t000", "k.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": t, "source": "file"} for t in ("k.t000", "k.t001")]
+    events += [
+        {"event": "ready", "t": 50, "task": "k.t001", "cause": "wake"},
+        {"event": "run_start", "t": 60, "task": "k.t001"},
+        {"event": "run_end", "t": 70, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 100, "task": "k.t000", "cause": "wake"},
+        {"event": "run_start", "t": 100, "task": "k.t000"},
+        {"event": "ready", "t": 110, "task": "k.t001", "cause": "wake"},
+        {"event": "run_end", "t": 120, "task": "k.t000", "reason": "block", "blocked_on": "wait"},
+        {"event": "run_start", "t": 400, "task": "k.t001"},
+        {"event": "run_end", "t": 420, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+        {"event": "ready", "t": 700, "task": "k.t001", "cause": "wake"},
+        {"event": "run_start", "t": 700, "task": "k.t001"},
+        {"event": "run_end", "t": 710, "task": "k.t001", "reason": "block", "blocked_on": "wait"},
+    ]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["censored"], x["channel"]) for x in rows_of(r, "app_latency")] == \
+        [("k", 50, 10, 0, "app"), ("k", 100, 300, 0, "app")]
+    assert r.guards == []
+
+
+def test_a_periodic_entry_s_job_is_one_cycle_of_its_reference_thread():
+    """13.3 (decision 15; changelog D22): job k starts at the reference thread's k-th cycle wake, is due at the
+    (k+1)-th, and completes when the thread reaches its (k+1)-th cycle WAIT — at its block there, or at once where the
+    next cycle's wake came while it still worked: the row the entry's, under its instance id."""
+    tasks = [task("v.t001", waits=["cycle", "event", "cycle", "cycle"])]
+    run = runfile(100000, tasks)
+    run.cycle_wakes = {"v.t001": [0, 1000, 2000]}
+    run.apps = {"v": {"deliver": None, "serve": None, "app_serve": None, "threads": ["v.t001"]}}
+    events = [{"event": "task_arrive", "t": 0, "task": "v.t001", "source": "file"},
+              {"event": "ready", "t": 0, "task": "v.t001", "cause": "wake"},          # cycle 0 starts
+              {"event": "run_start", "t": 0, "task": "v.t001"},
+              {"event": "run_end", "t": 300, "task": "v.t001", "reason": "block", "blocked_on": "wait"},
+              {"event": "ready", "t": 400, "task": "v.t001", "cause": "wake"},        # a recorded wake inside it
+              {"event": "run_start", "t": 400, "task": "v.t001"},
+              {"event": "run_end", "t": 600, "task": "v.t001", "reason": "block", "blocked_on": "wait"},  # done at 600
+              {"event": "ready", "t": 1000, "task": "v.t001", "cause": "wake"},       # cycle 1 starts
+              {"event": "run_start", "t": 1000, "task": "v.t001"},
+              {"event": "ready", "t": 2300, "task": "v.t001", "cause": "wake"},       # cycle 2's wake held: reached at 2300
+              {"event": "run_end", "t": 2400, "task": "v.t001", "reason": "block", "blocked_on": "wait"}]
+    r = compute(run, events)
+    assert [(x["entity"], x["t"], x["value"], x["period_us"]) for x in rows_of(r, "job")] == \
+        [("v", 0, 600, 1000), ("v", 1000, 1300, 1000)]
+    assert r.guards == []
+
+
+def test_a_replayed_batch_job_s_lifetime_rows_are_its_instance_s():
+    """13.3 D31: a batch job's thread tasks each exit; the job's arrival is the earliest of theirs, its CPU and demand
+    their sums, and it completes when the last exits — its turnaround to that exit, under its instance id. A job
+    with a thread still alive at T_end is not completed."""
+    tasks = [task("b.t000", arrive=100, demand=300, waits=[]), task("b.t001", arrive=100, demand=200, waits=["edge"])]
+    run = runfile(10000, tasks)
+    run.apps = {"b": {"deliver": None, "serve": None, "app_serve": None, "threads": ["b.t000", "b.t001"], "job": True}}
+    events = [{"event": "task_arrive", "t": 100, "task": t, "source": "file"} for t in ("b.t000", "b.t001")]
+    events += [
+        {"event": "ready", "t": 100, "task": "b.t000", "cause": "arrive"},
+        {"event": "run_start", "t": 100, "task": "b.t000"},
+        {"event": "run_end", "t": 400, "task": "b.t000", "reason": "exit"},
+        {"event": "task_end", "t": 400, "task": "b.t000", "reason": "exit"},
+        {"event": "ready", "t": 400, "task": "b.t001", "cause": "wake"},
+        {"event": "run_start", "t": 400, "task": "b.t001"},
+        {"event": "run_end", "t": 600, "task": "b.t001", "reason": "exit"},
+        {"event": "task_end", "t": 600, "task": "b.t001", "reason": "exit"},
+    ]
+    r = compute(run, events)
+    got = {x["metric"]: (x["t"], x["value"]) for x in r.rows if x["entity"] == "b"}
+    assert got == {"arrival": (10000, 100), "cpu_delivered": (10000, 500), "demand": (10000, 500),
+                   "completed": (600, 1), "turnaround": (600, 500)}
+    r = compute(run, events[:-2])
+    got = {x["metric"]: (x["t"], x["value"]) for x in r.rows if x["entity"] == "b"}
+    assert got["completed"] == (10000, 0) and "turnaround" not in got
+
+
+def test_a_replayed_application_whose_threads_park_has_no_instance_lifetime_rows():
+    """13.3 D31: an application whose thread tasks end parked (not every one in EXIT) is no batch job: no instance
+    lifetime rows."""
+    run = runfile(1000, [task("e.t000", waits=["event"])])
+    run.apps = {"e": {"deliver": None, "serve": None, "app_serve": None, "threads": ["e.t000"], "job": False}}
+    events = [{"event": "task_arrive", "t": 0, "task": "e.t000", "source": "file"}]
+    assert [x for x in compute(run, events).rows if x["entity"] == "e"] == []

@@ -174,7 +174,8 @@ def _stream_path(name):
 
 def test_a_heavy_event_is_compiled_at_its_rate(tmp_path, repo_root):
     from wlc import Library
-    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    from conftest import without_threads
+    data = without_threads(yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text()))
     run = {"dist": "quantiles", "p": [123457] * 10, "min": 123457, "max": 123457, "means": [123457] * 11,
            "sampling": "per-iteration", "source": "meas-ci:interactive:2026-09-20"}
     data["archetypes"]["web-browser"]["params"]["heavy_events"] = [

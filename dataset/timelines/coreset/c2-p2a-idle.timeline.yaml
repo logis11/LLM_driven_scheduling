@@ -61,7 +61,7 @@ tasks:
 - archetype: game-download-idle
   arrive: 60s
   bind:
-    total_work: 727.170s
+    total_work: whole
   id: download
   name: steam
   source:

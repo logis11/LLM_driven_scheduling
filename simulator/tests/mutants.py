@@ -44,6 +44,23 @@ MUTANTS = [
      "a WAIT children:<id> reached with no child live blocks instead of completing at once (stage AA)",
      [("            if (t.live_children == 0) { t.chain_dl = -1; ++t.pc;   // none live → zero-wait line\n",
        "            if (false) { t.chain_dl = -1; ++t.pc;   // none live → zero-wait line\n")]),
+    ("channel-wake-task-addressed", "test_channel_wake.py",
+     "a WAKE naming a channel ends its target's WAIT on any channel, as stage M's does (stage AG)",
+     [("        case Op::WAKE: if (t.prog[t.pc].chan >= 0) deliver_on(id, t.prog[t.pc].target, t.prog[t.pc].chan);\n",
+       "        case Op::WAKE: if (false) deliver_on(id, t.prog[t.pc].target, t.prog[t.pc].chan);\n")]),
+    ("channel-wake-dropped", "test_channel_wake.py",
+     "a WAKE naming a channel its target is not waiting on is dropped, not held in that channel's mailbox (stage AG)",
+     [("    } else { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(dl); }\n", "    }\n")]),
+    ("wake-app-refused", "test_channel_wake.py",
+     "the loader admits a WAKE on an input: or event: channel only, refusing app: (13.3 changelog D17, stage AG)",
+     [('                                if (kind != "input" && kind != "event" && kind != "app")\n',
+       '                                if (kind != "input" && kind != "event")\n')]),
+    ("wait-until-never-woken", "test_wait_until.py",
+     "the loader writes no wake for a WAIT_UNTIL: the task blocks for good at its first one (stage AH)",
+     [("      until->push_back({t, owner, i.chan});\n", "")]),
+    ("wait-until-out-of-order", "test_wait_until.py",
+     "WAIT_UNTIL's wakes at one instant are queued by target backwards, not in the compiler's order (stage AH)",
+     [("    return a.t != b.t ? a.t < b.t : a.sid < b.sid; });\n", "    return a.t != b.t ? a.t < b.t : a.sid > b.sid; });\n")]),
 ]
 
 

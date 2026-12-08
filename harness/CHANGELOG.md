@@ -2,6 +2,58 @@
 
 The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
 
+## 2026-12-07 — the correction's third bless: the scoring spec's C2-P3 windows, a generated placement no thread of which runs, the mock simulator's walk (jioh 13.3)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`, decisions 20, 21 and 26; the sub-task's changelog, `_dev/research/jioh/task-13.3-the-correction/changelog.md`, D34 and D46). In force since 인경민 and 박이안 signed off in person (2026-12-08; decision 20). The third bless rebuilt every set on the archetype library v0.3 (`docs/data-contracts.md` §14, 2026-12-07; `docs/rq0-run-record.md`, 2026-12-07). No executed spec is re-pinned: the RQ0 gate spec, the second RQ0 gate spec, the configuration search and the tuning procedure keep the pins of the trees their runs read, and the experiment lint reads each moved pin as a note.
+
+- **The scoring spec** (`scoring/scoring-spec.yaml`), the term definitions' change: `c2-p3a`'s and `c2-p3b`'s editor `app_latency` terms are windowed to 60–791 s in place of 60–326 s, the files ending where the replayed render's and backup's segments end by D78's arithmetic over their thread tasks (13.3 changelog, D34). SHA-256 `4f3e34c180b26f932b1583ba16e3e928e31dd56806f3032fb1cbb214d159bb68` → `913b69b43f90ea37a5d17c81077564a2d4106024c7e7b56252ff17a6582bf32d`. The guard spec 1.4 is unchanged.
+- **The generated-layer rule** (`tools/harness/scoring.py`, `generated_entries`; 9.21 decisions 1–3), 인지오's answer to the sub-task's question 53: a placement without an input window whose replayed application lists its processes and runs no thread task in the compiled file derives no term on its instance. GIMP's recorded idle phase runs no thread in any of its 5 pooled repeats, 120 s each, so the 2 s photo segment of 15 return-grid files and the four of the two `flap-meeting-to-photo-2s` files have no row to score: 23 terms are not derived. The rule reads the compiled file only for such a placement, from the paths its callers pass — the scoring lint (`tools/scoring_lint.py`, `lint_generated`) and the runner (`tools/harness/runner.py`) from the set's manifest.
+- **The mock simulator** (`tools/tests/mocks/simulator.py`), `mock-simulator@3` → `mock-simulator@4` (`runner.example.yaml`, `tools/tests/test_runner.py`): a replayed thread, a task with a `process`, is walked through its program under the generator's one rule — each wake ending the WAIT it is blocked on readies it and it runs 1 µs to its next block; one mailbox per channel holds a wake that comes while it waits elsewhere, with depth; a WAIT_UNTIL is a WAIT woken at its time; a WAKE reaches its target's channel at the run's end; a SLEEP readies it its duration after the run's end; EXIT or the program's end ends it. Every other task is generated as before. `c1-photo`'s `photo-editor.t001` no longer ends a wait behind with a lost wake, and the pipeline test runs to its report.
+- **The experiment lint** (`tools/experiment_lint.py`): a tuning procedure's record committed as `record.json.gz`, the copy `tools/tune.py --out-dir` writes, makes the procedure executed, as `record.json` does; `calibrated-table-tuning.yaml`'s two moved pins, the tuning set's manifest and the scoring spec, are notes.
+- **The blessed manifests' SHA-256**: the core set `1d06abd5a1b3d3a36361ae5a64ffac7f3956ce4d3e9d41c57a4c6fb97291ab7a`, the variants `b0042ede5b9b5c81e29c8f34ef0dba4f0abf13e0e718b65fb77d5b9cadf0ec14`, the tuning set `955fbde26ae3a66f32c6afb7bad80eb8997221dd732177152e4d25c4e4dcdc70`, the transition grid `990d5626b333d926b9ca3581b28adb07143329bcff494dc7beb7025271a51856`, the return grid `18d0348f4e2d45aa906517f3873c96982209b7526a10fc0d546b65b7036dcd4a`, the flap-stress set `eb46017b379e324f84fbc958a6f54081f02d86dca0099b8e09af006fa515996f`, the distractor grid `cb1bb9d6e4e1a31018bcf136d322c57ea2677fa94dd1d28fbeda09bc85f3367a`, the familiarity ladder `302570635e699549218388202c8316aca3626680afc40554c595faa449497091`.
+- **The tests reading an executed spec** read it as the experiment lint does: its lint names moved pins alone, and its structure expands on a copy pinned to the working tree's bytes (`tools/tests/conftest.py`, `moved_pins` and `at_tree`). The configuration search (`test_search.py`) moves its dataset and scoring spec pins; the second RQ0 gate spec (`test_second_gate.py`) its scoring spec, dataset and variants pins; the tuning procedure (`test_tuning.py`, and its expansion under the audit's reruns spec, `test_reruns.py`) its tuning set and scoring spec pins. The tuning tool's end-to-end test on the mocks pins its toy procedure to the working tree's scoring spec.
+- Tests: `test_mock_simulator.py` (a replayed thread walked), `test_scoring.py` (a placement no thread of which runs; the ladder's 62 files with terms of its 64, 13.3 D43), `test_tuning.py` (a record committed gzipped), `test_manifests.py` (the ladder with no tier-3 segment, 13.3 D43).
+
+## 2026-11-30 — a replayed periodic entry's job, one cycle of its reference thread (jioh 13.3)
+
+Decided by 인지오 (the 13.3 spec, decision 15; the sub-task's changelog, D22). In force since 인경민 and 박이안 signed off in person (2026-12-08; decision 20). The scoring spec's and the guard spec's bytes are unchanged: the call's, the video player's and the audio player's job terms keep their entities, the instance ids.
+
+- **The run-file reader** (`tools/harness/reader.py`): an exogenous wake on a `cycle:` channel is gathered in `RunFile.cycle_wakes` by the thread it wakes; a WAIT on one reads channel kind `cycle`.
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.2): job k of a thread with `cycle:` wakes starts at its k-th, is due at its (k+1)-th, and completes when the thread reaches its (k+1)-th `cycle:` WAIT — at its block there, or at once where that wake was held — the row `job`'s under the instance id; a guard when the `cycle:` WAITs completed outnumber the wakes.
+- Tests: `test_primitives.py`, one.
+
+## 2026-11-30 — a replayed application's outside events and timer wakes as its `app_latency` rows (jioh 13.3)
+
+Decided by 인지오 (the 13.3 spec, decision 14; the sub-task's changelog, D17). In force since 인경민 and 박이안 signed off in person (2026-12-08; decision 20). The scoring spec's and the guard spec's bytes are unchanged: GIMP's and Kdenlive's terms keep their entities, the instance ids `photo-editor`, `video-editor` and `editor`.
+
+- **The run-file reader** (`tools/harness/reader.py`): an exogenous wake on an `app:` channel is gathered in `RunFile.app_wakes` by the thread it wakes; `RunFile.apps` names each application's `app_serve`, the thread waiting on its own `app:` channel; a channel `app:<task>@<waker>` or `app:<task>@in` reads `apphop`.
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.13): an application's k-th `app:` wake, in time order, is served by its `app_serve` thread's k-th `app` line, the row `app_latency`'s under the instance id, `channel` `app`; a guard when the `app` lines outnumber the wakes.
+- Tests: `test_reader.py` and `test_primitives.py`, one each.
+
+## 2026-11-30 — a replayed application whose delivering thread serves its keystrokes (jioh 13.3)
+
+Decided by 인지오 (the sub-task's changelog, D16). The scoring spec's and the guard spec's bytes are unchanged.
+
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.12): an application with a delivering thread and no input-serving thread of its own — Writer's and Thunderbird's main threads serve the keystrokes they are woken by — has its keystroke rows from that thread's `input` lines, under the application's instance id.
+- Tests: `test_primitives.py`, one.
+
+## 2026-11-30 — a replayed thread's wake from outside as one step, `WAIT_UNTIL` (jioh 13.3)
+
+Decided by 인지오 (the sub-task's changelog, D14). In force since 인경민 and 박이안 agreed to it in person (2026-11-30; decision 20). The scoring spec's and the guard spec's bytes are unchanged, and so is every row: the trace is the one the two-part form gives.
+
+- **The run-file reader** (`tools/harness/reader.py`, `wait_until_as_wakes`): a top-level program's `WAIT_UNTIL(t)` reads as what it stands for, a WAIT on `event:<task>` and an event wake on it at t, so the wait plan, the event wakes and every guard that reads them see the file as before (`docs/data-contracts.md` §14).
+- **The mock simulator** (`tools/tests/mocks/simulator.py`) takes the same reading.
+- Tests: `test_reader.py`, one.
+
+## 2026-11-29 — a replayed application's keystrokes run to its input-serving thread (jioh 13.3)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`, decisions 5 and 14; the sub-task's changelog, D3, D7 and D9). In force since 인경민 and 박이안 signed off in person (2026-12-08; decision 20). The scoring spec's and the guard spec's bytes are unchanged: a replayed application keeps the entity a timeline names it by, its instance id, and its rows are its own.
+
+- **The run-file reader** (`tools/harness/reader.py`): a task whose `arrive` carries `process` is a replayed application's thread, its application the process id's instance (`<instance>:<role>#<rank>`); `RunFile.apps` names each application's delivering thread (the one its keystrokes wake) and its input-serving thread (the one waiting on its own `input:` channel with no keystroke of its own), whose WAITs there read as channel kind `serve`; a channel named for its waker reads `hop` (`input:<task>@<waker>`) or `edge` (`event:<task>@<waker>`); a replayed thread heads no chain.
+- **The primitives** (`tools/harness/primitives.py`, metrics doc §6.12): an application's k-th keystroke is served by its input-serving thread's k-th `serve` line, the row under the application's instance id, censored at that thread's end or `T_end`; its threads' own wakes from outside the tree give no `app_latency` row; a guard when the `serve` lines outnumber the keystrokes.
+- **The scoring lint** (`tools/harness/scoring.py`) takes an application's instance id as an entity. **The mock daemon** (`tools/tests/mocks/daemon.py`) shows one entry per listed process, as the daemon does (`docs/data-contracts.md` §4).
+- Tests: `test_primitives.py` and `test_reader.py`, one each.
+
 ## 2026-11-29 — the audit's tuning-set reruns: a reruns spec and its tool (jioh)
 
 Decided by 인지오 (`_dev/docs/spec/jioh/task-13.2-the-audit.md`, decision 7: the 160 tuning files run under `oracle`, the boot default and each configuration the calibrated table picks, by a spec committed before the runs, the traces kept until the audit is done; the form, the tuning run's own runs reproduced, decided in 13.2's session). **A new spec kind and its tool**, for the trace diagnostics' runs on the driver table tuning set; nothing the tuning procedure, the second RQ0 gate spec or any gate run executes changes.

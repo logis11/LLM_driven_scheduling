@@ -20,12 +20,16 @@
 #   carried-bounds   every table listed under `carried_values` multiplied by
 #                    (1 − half_width) on the `low` side and (1 + half_width) on the
 #                    `high` side — shorter gaps, runs and blocks on the low side, longer
-#                    on the high — in a copy of the library; the files recompiled with it
+#                    on the high — in a copy of the library; the files recompiled with it.
+#                    A value on an entry that replays its recorded threads scales, in the
+#                    replayed stream, the threads its `threads` names (process kind and
+#                    comm): their runs for a `run` table, the gaps between their outside
+#                    wakes for a `gap` one (13.3 spec, decision 18)
 #   trace-replay     the named entries' streams replaced by one pooled repeat's observed
 #                    stream over the carried phase, of the kind the file carries: its
-#                    wakes (`wakes`: code-editor, web-browser, renderer-hidden), its runs
-#                    and the block after each (`runs`: package-upgrade, cpu-batch's
-#                    python3) or its medium cycles (`cycles`: video-call)
+#                    wakes (`wakes`: renderer-hidden) or its runs and the block after
+#                    each (`runs`: package-upgrade, cpu-batch's python3) — the entries
+#                    still compiled from tables (13.3 spec, decision 18)
 #                    (dataset/replay/, built by dataset/tools/meas/replay_fold_in.py from
 #                    the raw releases); the files recompiled with the pinned library and
 #                    those streams
@@ -81,11 +85,8 @@ sets:
   - name: replay
     transform: trace-replay
     files: [c7-dev, c7-browsing, c7-meeting, c2-p1a]
-    streams:
-      code-editor: replay-code-editor
-      web-browser: replay-web-browser
+    streams:   # the entries still compiled from tables alone (13.3 spec, decision 18)
       renderer-hidden: replay-renderer-hidden
-      video-call: replay-video-call
       package-upgrade: replay-package-upgrade
       cpu-batch: replay-cpu-batch-python3
     reason: "one pooled repeat's measured wake sequence in place of the compiled stream, for the four judging files that cover every term shape (9.14 decision 10; the 2026-09-26 burstiness finding)"
@@ -94,12 +95,15 @@ sets:
 # follows the machine or the session rather than the program — with the 95 % half-width
 # each entry's scope states, as the corner sets read them. `table` names the parameter
 # (a component's `gap` or `run` table, or a program's run or block table) the half-width
-# scales. Values on entries no judging file holds (the session daemons' pid 1 and
-# system bus, 9.9 D48) are not swept: the files holding them are reporting-only.
+# scales. On an entry that replays its recorded threads, `threads` names the recorded
+# threads the component is — its comm, and its process kind where the component names a
+# role (9.5 D67) — whose stream the half-width scales. Values on entries no judging file
+# holds (the session daemons' pid 1 and system bus, 9.9 D48) are not swept: the files
+# holding them are reporting-only.
 carried_values:
-  - {entry: code-editor, component: "utility/libuv-worker", table: gap, half_width: 0.0563,
+  - {entry: code-editor, component: "utility/libuv-worker", threads: {process: "utility:node.mojom.NodeService", comm: libuv-worker}, table: gap, half_width: 0.0563,
      source: "9.5 D57, D99: gap mean 185.8 ms ±5.63 % (wake rate 5.382/s ±5.63 %); across repeats the rate spreads ±39.0 %, the sessions' own, inside the pooled table"}
-  - {entry: code-editor, component: "utility/libuv-worker", table: run, half_width: 0.0236,
+  - {entry: code-editor, component: "utility/libuv-worker", threads: {process: "utility:node.mojom.NodeService", comm: libuv-worker}, table: run, half_width: 0.0236,
      source: "9.5 D57, D99: run mean 0.0102 ms ±2.36 %"}
   - {entry: renderer-hidden, component: "residual", table: gap, half_width: 0.202,
      source: "9.8 D27 (9.10 D156): the sparse residual (ThreadPoolServi, MemoryInfra), wake rate 0.0096/s and gap mean 104.3 s, ±20.2 %"}
@@ -121,13 +125,13 @@ carried_values:
      source: "9.8 D21, D24, D26 (9.10 D156): wake rate 0.0083/s and gap mean 120.0 s, ±17.6 %, a rate that varies between sessions"}
   - {entry: renderer-hidden, component: "PerfettoTrace", table: run, half_width: 0.093,
      source: "9.8 D21, D24, D26 (9.10 D156): run mean 0.0209 ms ±9.3 %"}
-  - {entry: game-client, component: "steamwebhelper", table: run, half_width: 0.053,
+  - {entry: game-client, component: "steamwebhelper", threads: {comm: steamwebhelper}, table: run, half_width: 0.053,
      source: "9.8 D17, D18: run mean 0.0695 ms ±5.3 %, the runner's speed"}
-  - {entry: game-client, component: "steam", table: run, half_width: 0.101,
+  - {entry: game-client, component: "steam", threads: {comm: steam}, table: run, half_width: 0.101,
      source: "9.8 D17, D18: run mean 0.0554 ms ±10.1 %"}
-  - {entry: game-client, component: "IPC:CSteamEngin", table: run, half_width: 0.088,
+  - {entry: game-client, component: "IPC:CSteamEngin", threads: {comm: "IPC:CSteamEngin"}, table: run, half_width: 0.088,
      source: "9.8 D17, D18: run mean 0.0574 ms ±8.8 %"}
-  - {entry: game-client, component: "VizCompositorTh", table: run, half_width: 0.056,
+  - {entry: game-client, component: "VizCompositorTh", threads: {comm: VizCompositorTh}, table: run, half_width: 0.056,
      source: "9.8 D17, D18: run mean 0.0818 ms ±5.6 %"}
   - {entry: cpu-batch, program: python3, table: python3_run, half_width: 0.0589,
      source: "11.3's re-measurement (meas-ci:background:2026-11-20; 9.10 D87, D88, 9.6 D29's exception): runs between voluntary blocks 55.27 s ±5.89 % over 107 repeats, the runner's khugepaged"}

@@ -62,6 +62,11 @@ def test_manifest_records_demand_per_artifact(built):
             assert seg["utilization"] == round(rep["utilization"], 4) >= 0
     # 9.18 spec, decision 8: the compile report beside each artifact, pinned by hash
     assert set(manifest["reports"]) == {compile_tool.report_path(rel) for rel in artifacts}
+    # 13.3 spec, decisions 11 and 12: per artifact, the recorded repeats each replayed entry replays
+    from wlc.threads import drawn
+    for timeline_id, mode, report in reports:
+        rel = next(k for k in artifacts if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
+        assert manifest["draws"].get(rel, {}) == drawn(report)
     for timeline_id, mode, report in reports:
         rel = next(k for k in artifacts if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
         digest = compile_tool.sha256(compile_tool.report_bytes(report))

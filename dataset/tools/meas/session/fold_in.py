@@ -22,12 +22,28 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 if TOOLS not in sys.path:
     sys.path.insert(0, TOOLS)
 from meas.distribution import yaml_table  # noqa: E402
+from meas import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 16, 26)
 
 TAG = "meas-ci:session:2026-09-24"
 PHASE = "steady"
 CONTROL = {}   # archetype id -> the untraced control's reading for its notes
+# 13.3: what the per-thread replay states of the entry beside meas/corrected.py's statement (decision 19)
+THREAD_NOTES = {
+    "compositor-shell": "Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 9): how often the main thread wakes its helpers in a session in use is not measured. The records hold the locked, blanked session alone, where the main thread wakes the `JS Helper` threads 412 to 432 times in a 1800 s phase (13.2's audit).",
+}
 IDS = {"gnome-shell": "compositor-shell", "pipewire": "audio-server", "systemd": "service-manager",
        "dbus-daemon": "message-bus"}
+# 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
+# `threads` param ahead of its pooled tables
+THREADS = {
+    "compositor-shell": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 24 pooled repeats, its steady phase over its lifetime; the main thread is the one the focus names',
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decisions 9 and 23; changelog D1, D27)',
+        '      threads:',
+        '        {entry: compositor-shell, deliver: [gnome-shell, 0, gnome-shell, 0], sampling: per-task, source: "meas-ci:session:2026-09-24"}',
+    ],
+}
 LABEL = {"wakes/s": "wake rate", "gap mean (ms)": "gap mean", "run mean (ms)": "run mean"}
 
 OBSERVED = ("an Ubuntu 24.04 desktop session — ubuntu-desktop-minimal from the runner's own archive, a dedicated user "
@@ -261,7 +277,8 @@ def entry(prog, e, run, within):
     k = len(e["repeats"])
     out = [f"  {IDS[prog]}:", "    category_source: meas", "    declared_class: normal", "    pattern:", "      program:",
            "        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)",
-           "            - WAIT: timer", "            - RUN: event", "    params:", "      components:"]
+           "            - WAIT: timer", "            - RUN: event", "    params:",
+           *THREADS.get(IDS[prog], []), "      components:"]   # 13.3: the per-thread replay, ahead of the tables
     suffix = " [event]"   # campaign/analyze.py's EVENT_SUFFIX: a component's event part (timer wakes by origin, decision 10)
     timer = [c for c in comp["selected"] if not c.endswith(suffix)]
     event = [c for c in comp["selected"] if c.endswith(suffix)]
@@ -310,6 +327,8 @@ def entry(prog, e, run, within):
     if prog in WINDOWS_STATED:
         scope += WINDOWS_STATED[prog] + " "
     scope += "Values are this software on this machine, not desktop truth (9.5 D10)."
+    if IDS[prog] in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(IDS[prog])
     out += ["      scope: >-", "        " + scope]
 
     woke = {c.split("/", 1)[0] for c in e["threads"]}
@@ -340,6 +359,9 @@ def entry(prog, e, run, within):
             for s in spor for c in s.get("comms", [s["comm"]])) + "."
     if IDS[prog] in CONTROL:   # the untraced control's reading (its record's `notes`)
         notes += " " + CONTROL[IDS[prog]]
+    if IDS[prog] in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions
+        #                                    16, 19, 26)
+        notes = corrected.notes(IDS[prog], THREAD_NOTES.get(IDS[prog], "")) + " " + notes
     out += ["    modeling_notes: >-", "      " + notes]
     return "\n".join(out)
 

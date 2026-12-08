@@ -26,6 +26,7 @@ from pool import EVENT_SUFFIX, build_census, stimulus_check  # noqa: E402  — D
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from distribution import quantile_table, yaml_table  # noqa: E402
 from control_report import fold_reading  # noqa: E402  — the reading scoped to the phases the control ran
+import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 9, 16, 26)
 
 RUN_TAG = {"interactive": "meas-ci:interactive:3", "playback": "meas-ci:playback:3"}  # the D3 campaign; --tag overrides
 # D79: a run whose idle phase comes from another campaign — the pool it is read from and that campaign's tag
@@ -52,6 +53,87 @@ ARCHETYPES = {
     "video-player": ("mpv-video", "{version}, --vo=x11 --ao=null, a 1280×720 30 fps H.264 file with AAC audio, looped", "play", None, None, []),
     "audio-player": ("mpv-audio", "{version}, --no-video --ao=null, the same file's AAC audio, looped", "play", None, None, []),
     "video-call": ("webrtc", "{version}, a loopback WebRTC call in one page with a synthetic 1280×720 30 fps camera and microphone (--use-fake-device-for-media-stream); encode and decode at ~20 fps", "play", None, None, []),
+}
+
+# 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
+# param's lines as the library carries them — the pooled tables below stay beside them as stated statistics
+THREADS = {
+    "code-editor": [
+        "      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from",
+        "      # the 44 pooled repeats (dataset/thread-streams.yaml); the delivering thread the X server wakes, the input-serving",
+        "      # thread the renderer's main thread (changelog D1, D3, D4)",
+        "      threads:",
+        '        {entry: code-editor, deliver: [main, 0, code, 0], serve: [renderer, 0, code, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-25"}',
+    ],
+    "web-browser": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 38 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches, a page load one',
+        "      # recorded page load (dataset/thread-streams.yaml); the browser's main thread delivers the keystrokes, the",
+        "      # typed-into page's renderer main thread serves them (changelog D1, D3, D4, D13)",
+        '      threads:',
+        '        {entry: web-browser, deliver: ["main:page.html", 0, chrome, 0], serve: [renderer, 1, chrome, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-20"}',
+    ],
+    "mail-client": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 8 pooled repeats of the driven phase and the send and the 77 of the idle phase, a task arriving mid-file',
+        '      # first replaying one of the 5 pooled launches, a send one recorded send (dataset/thread-streams.yaml); the main',
+        '      # thread delivers and serves the keystrokes (changelog D1, D12, D13)',
+        '      threads:',
+        '        {entry: mail-client, deliver: [thunderbird-bin, 0, thunderbird-bin, 0], serve: [thunderbird-bin, 0, thunderbird-bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-27"}',
+    ],
+    "office-writer": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 14 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches',
+        '      # (dataset/thread-streams.yaml); the main thread delivers and serves the keystrokes (changelog D1, D12, D13)',
+        '      threads:',
+        '        {entry: office-writer, deliver: [soffice.bin, 0, soffice.bin, 0], serve: [soffice.bin, 0, soffice.bin, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}',
+    ],
+    "video-call": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 45 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        "      # cycle of the audio service's `AudioWorkerThre`, the reference thread, from each recorded start to the next",
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D22)',
+        '      threads:',
+        '        {entry: video-call, deliver: [main, 0, chrome, 0], cycle: ["utility:audio.mojom.AudioService", 0, AudioWorkerThre, 0], sampling: per-task, source: "meas-ci:playback:2026-09-20"}',
+    ],
+    "video-player": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 24 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        "      # cycle of the video output thread `vo`, the reference thread, from each frame's timer wake to the next",
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21–D23)',
+        '      threads:',
+        '        {entry: video-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, vo, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}',
+    ],
+    "audio-player": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 31 pooled repeats, a task arriving mid-file first replaying one of the 5 pooled launches; the job one',
+        '      # cycle of the audio output thread `ao`, the reference thread, from each recorded start to the next',
+        '      # (dataset/thread-streams.yaml; the 13.3 spec, decision 15; changelog D1, D13, D21, D22)',
+        '      threads:',
+        '        {entry: audio-player, deliver: [mpv, 0, mpv, 0], cycle: [mpv, 0, ao, 0], sampling: per-task, source: "meas-ci:playback:2026-09-18"}',
+    ],
+    "image-editor": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 5 pooled repeats, an unsharp mask one recorded filter (dataset/thread-streams.yaml); the main thread',
+        "      # delivers and serves the pointer events and runs the filter, the driver's requests reaching it through",
+        "      # `script-fu`, the measurement's own driver channel (changelog D1, D12, D17; the 13.3 spec, decision 17)",
+        '      threads:',
+        '        {entry: image-editor, deliver: [gimp, 0, gimp, 0], serve: [gimp, 0, gimp, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}',
+    ],
+    "video-editor": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 20 pooled repeats of the scrub and the preview render and the 16 of the idle phase, a task arriving mid-file',
+        '      # first replaying one of the 5 pooled launches, a preview render one recorded render, `kdenlive_render` its own',
+        "      # process (dataset/thread-streams.yaml); Qt's X-event reader delivers the pointer events and the keys, the GUI's",
+        '      # main thread serves them (changelog D1, D12, D13, D17)',
+        '      threads:',
+        '        {entry: video-editor, deliver: [kdenlive, 0, QXcbEventQueue, 0], serve: [kdenlive, 0, kdenlive, 0], sampling: per-task, source: "meas-ci:interactive:2026-09-18"}',
+    ],
+}
+
+THREAD_NOTES = {
+    "image-editor": "`script-fu`, a process of the tree and a telemetry entry (the 13.3 spec, decision 17), is the measurement's own driver channel, the Script-Fu server through which the driver sends each unsharp-mask request; its own wakes are not rows of `app_latency`, and a request's chain through it to the main thread is one row a filter (13.3 changelog D17). Limit (the 13.3 spec, decision 19; 13.2's audit, open measurement 2): whether GIMP's main thread serves a pointer event that arrives during the filter is not measured. The operation phase drove no pointer event, and the 2 to 4 sub-millisecond sleeps a repeat's filters hold, each ended by the X server, show the main thread touching its X connection, not what it does with an input event. A pointer event the X server delivers while the main thread runs makes no wakeup and is not in the record, so the entry's `app_latency` rows hold only the pointer events that found the main thread blocked (13.3 changelog D18).",
+    "video-call": "The call's play and its launch are two Chrome builds — the play recorded under Google Chrome 152.0.7977.82 (`meas-ci:playback:2026-09-20`), the launch, the call opened in the running browser (9.10 D134), under Google Chrome 154.0.8037.57 (`meas-ci:desktop:2026-10-04b`) — and the call's renderer does its media work on a thread pool each names otherwise: `ThreadPoolForeg` in the play, `ThreadPoolPrese` in the launch, 21 threads and 79 % to 83 % of each launch's CPU. A launch's thread continues into the play by its D1 key (13.3 changelog D13, D24): 68 threads, 16 % to 20 % of each launch's CPU, continue; the launch's `ThreadPoolPrese` threads end with the launch and the play's `ThreadPoolForeg` threads start with the play (13.3 changelog D26).",
 }
 
 VENUE_BOUND = {
@@ -172,17 +254,21 @@ SPAN_STATED = {
                       "at the placement every repeat takes reads −7.5 % against the level, −8.8 % at the worst; the "
                       "carried CPU share lies within 3.7 % of the level."),
     "video-editor": ("The idle phase opens 240 s after the window, past the work Kdenlive does after launch, and runs "
-                     "180 s (9.10 D146). Read over 2,851 s, the span `c3-creation` holds it (2,860 s in whole 10 s "
-                     "slices), in one long-phase probe held 2,890 s past that settle (`kdenlive` 13 of the `long-probe` "
-                     "family, run 38976976741 of 2026-10-17, release `meas-ci-probes-2026-10-17`), on 9.10 D143's 5 % "
-                     "test: a 180 s phase at the placement every repeat takes reads CPU −0.3 % and wakes +2.9 % against "
-                     "the probe's level, +4.5 % and +3.8 % at the worst. Read over 4,758 s, the span `c1-transcode` "
-                     "holds it "
-                     "focused, in two long-phase probes of the pointer loop (9.10 D145, D150, D153): averaged, the 600 s "
-                     "driven phase at the placement every repeat takes reads CPU −2.8 % and wakes +4.8 % against their "
-                     "level; some 20 minutes into the input both probes enter a state of fewer, longer main-thread "
-                     "wakes, 126 a second at 3.06 ms against 135–153 at 2.3–2.8 ms, which one of them kept to its end, "
-                     "the CPU then 9 % above the carried phase and the wakes 14 % below."),
+                     "180 s (9.10 D146). Read over 2,872.4 s, the span `c3-creation` holds it (13.3 D34; 2,870 s in "
+                     "whole 10 s slices), in one long-phase probe held 2,890 s past that settle (`kdenlive` 13 of the "
+                     "`long-probe` family, run 38976976741 of 2026-10-17, release `meas-ci-probes-2026-10-17`), on 9.10 "
+                     "D143's 5 % test: a 180 s phase at the placement every repeat takes reads CPU −0.3 % and wakes "
+                     "+2.9 % against the probe's level, +4.5 % and +3.8 % at the worst. Read over 4,832 s, the span "
+                     "`c1-transcode` holds it focused (13.3 D34), in a long-phase probe of the pointer loop of nine 600 s "
+                     "windows (`kdenlive` 14, run 46863042415 of 2026-12-02, release `meas-ci-probes-2026-12-02`; 13.3 "
+                     "D35, D36): the 600 s driven phase at the placement every repeat takes reads CPU −0.4 % and wakes "
+                     "−0.5 % against the probe's level, +2.2 % and −2.8 % at the worst; over 3,020 s, the span "
+                     "`c7-transcode` holds it, −0.7 % and +0.1 %. Two earlier probes of eight windows (9.10 D145, D150, "
+                     "D153), averaged over 4,758 s, read −2.8 % and +4.8 %; some 20 minutes into the input both enter a "
+                     "state of fewer, longer main-thread wakes, 126 a second at 3.06 ms against 135–153 at 2.3–2.8 ms, "
+                     "which one of them kept to its end, the CPU then 9 % above the carried phase and the wakes 14 % "
+                     "below. The third does not: its main thread runs 142–148 wakes a second at 2.3–2.5 ms in every "
+                     "window."),
     "code-editor": ("Read over 12,068 s, the span `c6-dual` held it focused before its focus alternated with the game "
                     "every 688 s (9.17 D1), in two long-phase probes of the replayed typing (9.10 D144, D154, D158): with the committed file restored before each 600 s window, the "
                     "per-input run mean against 9.5's repeat of the same window is 1.00 (95 % interval 0.97–1.03) over "
@@ -566,9 +652,12 @@ def entry(aid, spec, d):
         out += ["        - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)",
                 "            - WAIT: input", "            - RUN: event"]
     out.append("    params:")
+    out += THREADS.get(aid, [])   # 13.3: the per-thread replay the entry compiles from, ahead of its pooled tables
     ph_idle = d["phases"].get("idle") or d["phases"].get("play")
     if kind == "input":
         pi = d["phases"]["driven"]["per_input"]
+        if aid in corrected.CORRECTED:   # 13.3: the table is the tree's, not the input-serving thread's (decision 16)
+            out.append(corrected.INPUT_RUN)
         out.append("      input_run:")
         out.append(f"        {dist(pi['window']['run_ms_minus_idle'], tag)}")
         out.append("      stimulus:")
@@ -699,6 +788,8 @@ def entry(aid, spec, d):
         scope += " " + BUILD_BOUND[aid]
     if aid in VENUE_BOUND:  # D24: the direction of the venue's error, from the toolkits' own sources (search log S8)
         scope += " " + VENUE_BOUND[aid]
+    if aid in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(aid)
     out += ["        " + scope]
     out.append("    modeling_notes: >-")
     notes = (f"Per-application archetype (D2): one task carries the whole process tree merged (D14)")
@@ -743,6 +834,9 @@ def entry(aid, spec, d):
             + f" in the {pn} phase, repeats {sp['repeats']} of {reps}, {sp['wakes_per_s']} wakes/s" for pn, reps, sp in sporadic) + "."
     if aid in CONTROL:
         notes += " " + CONTROL[aid]
+    if aid in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions 9, 16,
+        #                               17, 19, 26)
+        notes = corrected.notes(aid, THREAD_NOTES.get(aid, "")) + " " + notes
     out += ["      " + notes]
     return "\n".join(out)
 

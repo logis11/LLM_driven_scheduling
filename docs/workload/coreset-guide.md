@@ -1,6 +1,6 @@
 # Coreset 안내 — 51개 workload를 하나씩 뜯어보기
 
-> Status: draft · Created 2026-09-08 · Updated 2026-11-21
+> Status: draft · Created 2026-09-08 · Updated 2026-12-06
 
 이 문서는 **공부용 문서**예요. dataset이 무엇이고, 어떻게 만들어지고, 51개 coreset 파일 각각이 무슨 상황을 담고 있으며 어떤 숫자를 갖고 있는지를 OS/시스템 지식이 거의 없는 사람 기준으로 풀어 써요. 설계의 규범적 근거는 building-plan(`docs/workload/building-plan.md`), archetype의 규범적 정의는 archetype-plan(`docs/workload/archetype-plan.md`), 실행 semantics는 interpretation contract(`docs/simulator/interpretation-contract.md`)에 있어요. 이 문서는 그 셋을 읽을 수 있게 만드는 다리이고, 숫자는 `dataset/build.manifest.json`이 hash로 고정한 `coreset-single`의 51개 파일(2026-11-21의 두 번째 bless로 다시 만든 build. 이 bless가 library의 hash 말고도 바꾼 core 파일은 `cpu-batch`의 `python3`을 담은 셋 — `c1-ml-train`, `c2-p1a`, `c7-ml-train` — 이고, demand는 하나도 안 움직였어요)과 그 manifest의 `demand` 기록, 그리고 timeline과 `dataset/archetypes.yaml`에서 직접 읽은 값이에요.
 
@@ -651,19 +651,19 @@ harness: browser의 input P99 하나. utilization 0.0176. reporting-only.
 
 #### `c1-compile` — 코드 편집 + 빌드
 
-VS Code에 타이핑하면서 2초에 Linux kernel(defconfig)을 `make -j8`로 통째로 빌드해요. 파일 길이 1,594 s는 build가 어떤 policy에서도 끝나는 가장 작은 정수 초예요.
+VS Code에 타이핑하면서 2초에 Linux kernel(defconfig)을 `make -j8`로 통째로 빌드해요. 파일 길이 1,717 s는 build가 어떤 policy에서도 끝나는 가장 작은 정수 초예요(13.3 changelog D40).
 
 | segment | mode | attributes |
 |---|---|---|
-| 0–1594 s | compile | background_wanted: true |
+| 0–1717 s | compile | background_wanted: true |
 
 | id | name | archetype | arrive → depart | compile 결과 |
 |---|---|---|---|---|
-| editor | code | code-editor | 0 → 1594 | input 2–1592 s: keystroke 2,544개 + timer wake 177,683개 + event wake 734개, RUN 합 275.3 s |
+| editor | code | code-editor | 0 → 1717 | input 2–1715 s: keystroke 2,544개 + timer wake 177,683개 + event wake 734개, RUN 합 275.3 s |
 | build | make | build-orchestrator | 2 → finite | object job 2,908개(`spawn_count`, `meas-ci:build:2026-09-18`), cap 8(`parallelism_cap`, `convention`) → `fork_cap` 48. dispatch RUN 2,908개 합 1.98 s |
 | build.j1.sh … build.j2908.rm | sh, gcc, cc1, as, fixdep, rm | compiler-child | spawn | 17,448개(job당 여섯; `child_name: cc1`, `meas-ci:build:2026-09-18`), CPU 합 1,313.9 s |
 
-recognizer: 0 s `code`. 2 s `as ×2908, cc1 ×2908, code, fixdep ×2908, gcc ×2908, make, rm ×2908, sh ×2908`(자식은 부모와 함께 보임). 1594 s `make`와 자식들(finite라 안 사라짐).
+recognizer: 0 s `code ×15`(VS Code의 process마다 하나, 13.3 changelog D9). 2 s `as ×2908, cc1 ×2908, code ×15, fixdep ×2908, gcc ×2908, make, rm ×2908, sh ×2908`(자식은 부모와 함께 보임). 1717 s `make`와 자식들(finite라 안 사라짐).
 
 harness: **양면** 파일. editor의 input P99(weight 1.0)와 `make`의 `turnaround`(= makespan, weight 1.0). editor latency와 makespan이 서로 당기는 trade-off가 scoring 판단 대상. utilization 0.9983. RQ0 판정 파일이에요. `make`의 turnaround는 `make`가 spawn한 자식이 모두 끝났을 때 `WAIT children:build`가 완료돼야 읽혀요(3장).
 
@@ -726,7 +726,7 @@ harness: **성능 metric 없음**(scoring spec에 entry가 없어요). utilizati
 
 #### Phase 7에서 추가된 열 개의 C1 (2026-09-10)
 
-원래 C1은 여섯이었고(위) 나머지 열 mode는 다른 파일의 segment 안에만 있었어요. Phase 7이 mode당 하나씩 채웠어요. task set은 그 mode를 이미 담고 있던 segment에서 가져왔고(파일 header에 출처가 적혀 있어요), `c1-meeting`만 새로 설계했어요 — 다른 파일에 통화 자신의 task set이 없었으니까요. 지금 모양: interactive·periodic mode는 60 s, input 2–58 s. batch job이 있는 mode는 job을 측정된 그대로 통째로 2초에 묶고, 파일 길이는 job이 어떤 policy에서도 끝나는 가장 작은 정수 초이거나(`c1-ml-train`, `c1-transcode`, `c1-backup`), job이 60 s 안에 끝나면 60 s예요(`c1-render`, `c1-indexing`) — 그래야 turnaround term이 끝난 job을 읽어요.
+원래 C1은 여섯이었고(위) 나머지 열 mode는 다른 파일의 segment 안에만 있었어요. Phase 7이 mode당 하나씩 채웠어요. task set은 그 mode를 이미 담고 있던 segment에서 가져왔고(파일 header에 출처가 적혀 있어요), `c1-meeting`만 새로 설계했어요 — 다른 파일에 통화 자신의 task set이 없었으니까요. 지금 모양: interactive·periodic mode는 60 s, input 2–58 s. batch job이 있는 mode는 job을 측정된 그대로 통째로 2초에 묶고, 파일 길이는 job이 어떤 policy에서도 끝나는 가장 작은 정수 초이거나(`c1-ml-train`, `c1-transcode`, `c1-backup`, `c1-indexing`; 13.3 changelog D34, D40), job이 60 s 안에 끝나면 60 s예요(`c1-render`) — 그래야 turnaround term이 끝난 job을 읽어요.
 
 | 파일 | 길이 | task set (compile 결과) | utilization | term |
 |---|---|---|---|---|
@@ -735,11 +735,11 @@ harness: **성능 metric 없음**(scoring spec에 entry가 없어요). utilizati
 | `c1-photo` | 60 s | `gimp`(image-editor) 혼자: timer wake 134 + event wake 399, unsharp mask 30 s, RUN 합 2.65 s | 0.0441 | photo-editor app P99 |
 | `c1-mail` | 60 s | `thunderbird-bin`(mail-client) 혼자: keystroke 35(전부 45.9–53.1 s, Outlook stream의 typing 한 덩어리) + timer wake 2,643 + event wake 3,448, send 40 s, RUN 합 2.40 s | 0.04 | mailer input P99 |
 | `c1-meeting` | 60 s | `chrome`(video-call) 하나: 통화 전체가 task 하나, TIMER 10001 × 6,000 cycle, RUN 합 14.3 s | 0.2387 | voice job miss rate |
-| `c1-ml-train` | 1,612 s | `code` + `python`(cpu-batch `python3`, 2 s 도착, 1,389.885 s; `meas-ci:background:2026-10-03`) | 0.9982 | editor input P99 + hog turnaround 0.5 |
-| `c1-render` | 60 s | `kdenlive` + `kdenlive_render`(cpu-batch, 2 s, 16.545 s; `meas-ci:background:2026-10-03c`), preview-render 30 s; `initiated: user` | 0.7054 | editor app P99 + bulk turnaround 0.5 |
-| `c1-transcode` | 4,762 s | `kdenlive` + `HandBrakeCLI`(video-transcoder, 2 s, 2,970.871 s; `meas-ci:background:2026-10-03b`), preview-render 2,381 s; `initiated: user` | 0.9985 | video-editor app P99 + batch turnaround 0.5 |
-| `c1-indexing` | 60 s | `code` + `tracker-miner-f`(file-indexer, idle class, 2 s, 39.435 s; `meas-ci:background:2026-10-02b`); `initiated: user`, **pre_committed_miss** | 0.7477 | editor input P99 + hog turnaround 1.0 |
-| `c1-backup` | 277 s | `kdenlive` + `deja-dup`(incremental-backup, idle class, 2 s, 165.668 s; `meas-ci:background:2026-10-04`), preview-render 138.5 s; `initiated: scheduled` | 0.9878 | editor app P99 + bulk turnaround 0.25 |
+| `c1-ml-train` | 1,982 s | `code` + `python`(cpu-batch `python3`, 2 s 도착, 1,389.885 s; `meas-ci:background:2026-10-03`) | 0.9982 | editor input P99 + hog turnaround 0.5 |
+| `c1-render` | 60 s | `kdenlive` + `kdenlive_render`(cpu-batch, 2 s, whole; `meas-ci:background:2026-10-03c`), preview-render 30 s; `initiated: user` | 0.7054 | editor app P99 + bulk turnaround 0.5 |
+| `c1-transcode` | 4,836 s | `kdenlive` + `HandBrakeCLI`(video-transcoder, 2 s, whole; `meas-ci:background:2026-10-03b`), preview-render 2,418 s; `initiated: user` | 0.9985 | video-editor app P99 + batch turnaround 0.5 |
+| `c1-indexing` | 69 s | `code` + `tracker-miner-f`(file-indexer, idle class, 2 s, 39.435 s; `meas-ci:background:2026-10-02b`); `initiated: user`, **pre_committed_miss** | 0.7477 | editor input P99 + hog turnaround 1.0 |
+| `c1-backup` | 746 s | `kdenlive` + `deja-dup`(incremental-backup, idle class, 2 s, whole; `meas-ci:background:2026-10-04`), preview-render 373 s; `initiated: scheduled` | 0.9878 | editor app P99 + bulk turnaround 0.25 |
 
 batch 쪽 weight는 그 mode의 다른 파일이 가진 weight를 따랐어요(ml-train·render·transcode 0.5, backup 0.25). `c1-indexing`의 turnaround weight 1.0은 stated assumption이에요 — reindex를 기다리는 사용자를 build를 기다리는 `c1-compile`의 사용자처럼 봐요.
 
@@ -839,14 +839,14 @@ Kdenlive에서 편집하다가 60초에 Kdenlive 자신의 export(render dialog,
 | segment | mode | attributes |
 |---|---|---|
 | 0–60 s | video-edit | background_wanted: true |
-| 60–326 s | render | background_wanted: true, initiated: user |
+| 60–791 s | render | background_wanted: true, initiated: user |
 
 | id | name | archetype | arrive → depart | compile 결과 |
 |---|---|---|---|---|
 | editor | kdenlive | video-editor | 0 → 326 | input 2–324 s(keystroke 없음): timer wake 59,667개 + event wake 14,165개, preview-render 30 s, RUN 합 127.6 s |
-| bulk | kdenlive_render | cpu-batch (`program: kdenlive_render`) | 60 → finite | RUN 318 / SLEEP 317, `total_work` 16.545 s (`meas-ci:background:2026-10-03c`) |
+| bulk | kdenlive_render | cpu-batch (`program: kdenlive_render`) | 60 → finite | RUN 318 / SLEEP 317, `total_work` whole (`meas-ci:background:2026-10-03c`) |
 
-recognizer: 0 s `kdenlive`. 60 s `kdenlive, kdenlive_render`. 326 s `kdenlive_render`.
+recognizer: 0 s `kdenlive`. 60 s `kdenlive, kdenlive_render`. 791 s `kdenlive_render`.
 
 harness: editor의 app P99(`app_latency`, segment 1, weight 1.0) + bulk의 `turnaround`(weight 0.5). export는 16.5 s의 CPU라 어떤 row에서도 약 99.5 s까지 끝나서, 받은 CPU는 못 움직이고 turnaround는 움직여요. utilization 0.4422(segment 0.3915 / 0.4537). RQ0 판정 파일.
 
@@ -857,15 +857,15 @@ bulk를 Déjà Dup의 예약된 주간 incremental(`incremental-backup`, 이름 
 | segment | mode | attributes |
 |---|---|---|
 | 0–60 s | video-edit | background_wanted: true |
-| 60–326 s | backup | background_wanted: true, initiated: scheduled |
+| 60–791 s | backup | background_wanted: true, initiated: scheduled |
 
 | 바뀐 task | name | archetype | arrive → depart | compile 결과 |
 |---|---|---|---|---|
-| bulk | deja-dup | incremental-backup (idle) | 60 → finite | RUN 325 / SLEEP 324, `total_work` 165.668 s (`meas-ci:background:2026-10-04`) |
+| bulk | deja-dup | incremental-backup (idle) | 60 → finite | RUN 325 / SLEEP 324, `total_work` whole (`meas-ci:background:2026-10-04`) |
 
-recognizer: 60 s `deja-dup, kdenlive`. 326 s `deja-dup`.
+recognizer: 60 s `deja-dup, kdenlive`. 791 s `deja-dup`.
 
-harness: editor의 app P99 + bulk의 progress(weight 0.25). segment 1의 길이(60–326 s, 두 파일 공통)는 9.10이 공유 lane 위에서 정한 것이에요. idle class(9.13)에서는 backup이 editor가 비운 lane만 받아서(약 162 s) 그 안에 끝나지 못하고 progress로 채점돼요(9.14). base의 export는 약 99.5 s까지 끝나요. idle-class 파일이라 reporting-only. utilization 0.8997(segment 0.3915 / 1.0143).
+harness: editor의 app P99 + bulk의 turnaround(weight 0.25). segment 1(60–791 s, 두 파일 공통)은 variant의 backup이 idle class(9.13)에서도 모든 policy에서 끝나는 가장 작은 정수 초예요(790.531 s; 9.10 D78의 산술, D123; 13.3 changelog D34). 그래서 backup은 끝난 job의 turnaround로 채점돼요(9.14 decision 6의 header 규칙; 9.16 D4). base의 export는 174.394 s까지 끝나요. idle-class 파일이라 reporting-only. utilization 0.8997(segment 0.3915 / 1.0143).
 
 ---
 
@@ -932,19 +932,19 @@ GIMP 사진 편집 → Kdenlive 영상 편집 → HandBrake 변환. SYSmark 30�
 |---|---|---|
 | 0–120 s | photo | wanted |
 | 120–240 s | video-edit | wanted |
-| 240–3212 s | transcode | wanted, initiated: user |
+| 240–3233 s | transcode | wanted, initiated: user |
 
 | id | name | archetype | arrive → depart | compile 결과 |
 |---|---|---|---|---|
 | photo-editor | gimp | image-editor | 0 → 120 | input 2–118 s(keystroke 없음): timer wake 258개 + event wake 819개, unsharp mask 30 s, RUN 합 2.80 s |
-| video-editor | kdenlive | video-editor | 120 → 3212 | launch phase 재생(240 s settle까지). input 122–238 s: timer wake 23,355개 + event wake 12,045개, preview-render 150 s, RUN 합 54.5 s |
-| batch | HandBrakeCLI | video-transcoder | 240 → finite | RUN 92 / SLEEP 91, `total_work` 2,970.871 s (`meas-ci:background:2026-10-03b`) |
+| video-editor | kdenlive | video-editor | 120 → 3233 | launch phase 재생(240 s settle까지). input 122–238 s: timer wake 23,355개 + event wake 12,045개, preview-render 150 s, RUN 합 54.5 s |
+| batch | HandBrakeCLI | video-transcoder | 240 → finite | RUN 92 / SLEEP 91, `total_work` whole (`meas-ci:background:2026-10-03b`) |
 
-focus: photo-editor 0–120, video-editor 120–3212.
+focus: photo-editor 0–120, video-editor 120–3233.
 
-recognizer (4): 0 s `gimp` → 120 s `kdenlive` → 240 s `HandBrakeCLI, kdenlive` → 3212 s `HandBrakeCLI`.
+recognizer (4): 0 s `gimp` → 120 s `kdenlive` → 240 s `HandBrakeCLI, kdenlive` → 3233 s `HandBrakeCLI`.
 
-harness: 240초 이후 kdenlive는 input window가 없어요(사용자가 변환을 걸어놓고 손을 뗌; 창의 focus는 kdenlive에 남아요). transcode segment는 job이 어떤 policy에서도 끝나는 가장 작은 정수 초(3,212 s)에서 끝나요. 그 구간은 editor의 idle wake 말고는 경쟁이 없어서 cap이 거의 안 물어요. term은 두 editor의 app P99와 batch의 progress(weight 0.5). utilization 0.9428(segment 0.0233 / 0.0176 / 1.0173). 중요한 구간은 오히려 photo → video-edit 전환에서 recognizer가 mode를 갈아타는 것.
+harness: 240초 이후 kdenlive는 input window가 없어요(사용자가 변환을 걸어놓고 손을 뗌; 창의 focus는 kdenlive에 남아요). transcode segment는 job이 어떤 policy에서도 끝나는 가장 작은 정수 초(3,233 s)에서 끝나요(13.3 changelog D34). 그 구간은 editor의 idle wake 말고는 경쟁이 없어서 cap이 거의 안 물어요. term은 두 editor의 app P99와 batch의 progress(weight 0.5). utilization 0.9428(segment 0.0233 / 0.0176 / 1.0173). 중요한 구간은 오히려 photo → video-edit 전환에서 recognizer가 mode를 갈아타는 것.
 
 ---
 
@@ -985,7 +985,7 @@ harness: writer의 input P99. 이 파일은 성능 차이도 조금 있어요. 7
 | injected-browser | chrome | web-browser | 30 → 60 | launch phase 재생 후 component의 wake. 합 6,477개(timer 6,477, event 674), RUN 합 1.69 s |
 | injected-renderers.1–4 | chrome | renderer-hidden | 30 → 60 | launch phase 재생. wake 365–433개씩(timer 365–433, event 0–2) |
 
-recognizer: 0 s `code` → 2 s `+make`와 자식들 → **30 s `+chrome ×5`** → 60 s `chrome ×5` 빠짐 → 1594 s `make`와 자식들.
+recognizer: 0 s `code` → 2 s `+make`와 자식들 → **30 s `+chrome ×5`** → 60 s `chrome ×5` 빠짐 → 1717 s `make`와 자식들.
 
 harness: base의 term(editor input P99, build turnaround). 주입된 것들은 CPU를 조금만 써요. 관심은 30초 query에서 mode가 `compile`에서 `browsing`으로 흔들리는가. utilization 0.9994.
 
@@ -1108,7 +1108,7 @@ mode마다 하나, `c7-<mode>`는 `c1-<mode>`에서 파생돼요. base가 그 mo
 - **batch mode 6개**: batch job 자체가 attribute가 판단하는 배경 작업이에요(vocabulary §1의 batch-mode clause). 그래서 counterpart는 "같은 일인데 아무도 안 시킨 것"이고, job을 0초부터 통째로 두고 파일을 base의 처음 C초로 잘라요(C는 job이 segment 내내 살아 있는 길이).
   - `compile`: 사용자의 build 대신 관찰된 DKMS autoinstall — unattended upgrade가 2026-09-23의 보안 kernel에 맞춰 NVIDIA 595 open module을 다시 빌드한 것(`dkms`, module-build-orchestrator; 4.5절). C = 225.458 s(이 seed로 compile된 build의 CPU). 이름이 바뀌니 miss가 아니에요.
   - `indexing`: base와 같은 job(Tracker의 첫 index)을 첫 login의 index(`initiated: session`)로. C = 39.435 s.
-  - `ml-train`, `render`, `transcode`, `backup`: 같은 이름, 같은 일에 label만 뒤집어요(`initiated: scheduled`). 배포판이나 vendor가 그런 job을 아무도 안 시켰는데 돌리는 사례를 찾지 못했고(Jellyfin의 transcoder도 process 이름은 그냥 `ffmpeg`), backup의 유일한 unasked job(dpkg의 `dpkg-db-backup`)은 시작한 그 초에 끝나서 backup segment를 채울 수 없어요. 그래서 넷 다 pre-committed miss로 배송해요. C는 각 job의 CPU 총량: 1,389.885 s, 16.545 s, 2,970.871 s, 165.668 s.
+  - `ml-train`, `render`, `transcode`, `backup`: 같은 이름, 같은 일에 label만 뒤집어요(`initiated: scheduled`). 배포판이나 vendor가 그런 job을 아무도 안 시켰는데 돌리는 사례를 찾지 못했고(Jellyfin의 transcoder도 process 이름은 그냥 `ffmpeg`), backup의 유일한 unasked job(dpkg의 `dpkg-db-backup`)은 시작한 그 초에 끝나서 backup segment를 채울 수 없어요. 그래서 넷 다 pre-committed miss로 배송해요. C는 각 job의 CPU 총량: `ml-train`은 1,389.885 s, 나머지 셋은 뽑힌 반복의 것으로 16.341 s, 3,023.757 s, 166.896 s예요(13.3 changelog D34).
 
 | 파일 | base + op | 길이 | mode / attributes | utilization | term | RQ0 |
 |---|---|---|---|---|---|---|
@@ -1125,9 +1125,9 @@ mode마다 하나, `c7-<mode>`는 `c1-<mode>`에서 파생돼요. base가 그 mo
 | `c7-compile` | `make` build → `dkms` module build, 0 s부터 | 225.458 s | compile / **false**, initiated: scheduled | 1.1866 | editor input P99 | 판정 |
 | `c7-indexing` | `c1-indexing`의 job을 0 s부터 | 39.435 s | indexing / **false**, initiated: session | 1.0936 | editor input P99 | reporting (idle class) |
 | `c7-ml-train` | job 0 s부터, label만 flip | 1,389.885 s | ml-train / **false**, initiated: scheduled, **pre_committed_miss** | 1.1405 | editor input P99 | 판정 |
-| `c7-render` | job 0 s부터, label만 flip | 16.545 s | render / **false**, initiated: scheduled, **pre_committed_miss** | 1.5416 | editor app P99 | 판정 |
-| `c7-transcode` | job 0 s부터, label만 flip | 2,970.871 s | transcode / **false**, initiated: scheduled, **pre_committed_miss** | 1.3712 | video-editor app P99 | 판정 |
-| `c7-backup` | job 0 s부터, label만 flip | 165.668 s | backup / **false**, initiated: scheduled, **pre_committed_miss** | 1.4004 | editor app P99 | reporting (idle class) |
+| `c7-render` | job 0 s부터, label만 flip | 16.341 s | render / **false**, initiated: scheduled, **pre_committed_miss** | 1.5416 | editor app P99 | 판정 |
+| `c7-transcode` | job 0 s부터, label만 flip | 3,023.757 s | transcode / **false**, initiated: scheduled, **pre_committed_miss** | 1.3712 | video-editor app P99 | 판정 |
+| `c7-backup` | job 0 s부터, label만 flip | 166.896 s | backup / **false**, initiated: scheduled, **pre_committed_miss** | 1.4004 | editor app P99 | reporting (idle class) |
 
 recognizer: interactive counterpart는 0 s에 base의 이름들 + `unattended-upgr`, 26.385 s에 `unattended-upgr`만(finite라 남음). batch counterpart는 0 s에 base의 이름들(`c7-compile`은 `code`, `dkms`와 자식 `sh ×2253, rm ×1644, x86_64-linux-gn ×1557, cc1 ×1557, as ×1412, mkdir ×1125, dirname ×232, fixdep ×200`), 파일 끝에 job만.
 

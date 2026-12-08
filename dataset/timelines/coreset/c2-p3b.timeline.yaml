@@ -3,11 +3,11 @@
 focus:
 - from: 0s
   task: editor
-  to: 326s
+  to: 791s
 input:
 - from: 2s
   task: editor
-  to: 324s
+  to: 789s
 meta:
   id: c2-p3b
   seed: 203
@@ -31,17 +31,17 @@ segments:
   scenario:
   - S7
   - S15
-  to: 326s
+  to: 791s
 tasks:
 - archetype: video-editor
   arrive: 0s
-  depart: 326s
+  depart: 791s
   id: editor
   name: kdenlive
 - archetype: incremental-backup
   arrive: 60s
   bind:
-    total_work: 165.668s
+    total_work: whole
   id: bulk
   name: deja-dup
   source:

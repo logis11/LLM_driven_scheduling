@@ -167,19 +167,40 @@ def test_the_log_names_the_shape_shown(table, boot):
         daemon.run(FOCUSED, "oracle", table, boot, telemetry="everything")
 
 
+def test_a_child_process_is_counted_under_its_parent_and_an_operations_arrives_with_it():
+    """13.3 D41, as the daemon reads it: a child process folded by name and class under the entry it names, entering
+    with it; an operation's process from the operation's start, with no departure."""
+    doc = {"meta": {"id": "launch"}, "ground_truth": [], "events": [],
+           "focus": [{"t_start": 5_000_000, "t_end": 20_000_000, "process": "w:soffice.bin#0"}],
+           "processes": [{"id": "w:sh#0", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
+                         {"id": "w:sh#1", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
+                         {"id": "w:soffice.bin#0", "name": "soffice.bin", "declared_class": "normal",
+                          "t_arrive": 5_000_000, "t_depart": 20_000_000},
+                         {"id": "w:render#0", "name": "render", "declared_class": "normal", "t_arrive": 12_000_000}]}
+    proj = daemon.projection(doc)
+    assert proj["tasks"][0]["children"] == [{"name": "sh", "declared_class": "normal", "count": 2}]
+    snaps = daemon.snapshots(proj)
+    assert [(s["t_us"], s["processes"]) for s in snaps] == [
+        (5_000_000, [{"name": "sh", "count": 2}, {"name": "soffice.bin", "count": 1}]),
+        (12_000_000, [{"name": "render", "count": 1}, {"name": "sh", "count": 2}, {"name": "soffice.bin", "count": 1}]),
+        (20_000_000, [{"name": "render", "count": 1}, {"name": "sh", "count": 2}])]
+
+
 @needs_build
 def test_c1_compile_opens_with_the_editor_then_the_whole_build():
-    """The rebuilt c1-compile (9.10 D141, 9.6 D19): the editor at 0, then at 2 s `make` with its
-    2,908 object jobs, six members each, folded by name; the terminal snapshot at the file's end
-    (rule 4) with the editor gone and the finite build still present."""
+    """The rebuilt c1-compile (9.10 D141, 9.6 D19): the editor at 0, its 15 processes one entry each (13.3 D9), then at
+    2 s `make` with its 2,908 object jobs, six members each, folded by name; the terminal snapshot at the file's end,
+    1,717 s (13.3 D40; rule 4), with the editor gone and the finite build still present."""
     doc = json.loads((BUILD / "c1-compile.workload.json").read_text())
     snaps = daemon.snapshots(daemon.projection(doc))
-    assert snaps[0] == {"t_us": 0, "processes": [{"name": "code", "count": 1}], "focus": "code"}
-    members = [{"name": n, "count": 2908} for n in ("as", "cc1")] + [{"name": "code", "count": 1}] + \
+    editor = sum(1 for p in doc["processes"] if p["name"] == "code")
+    assert editor == 15
+    assert snaps[0] == {"t_us": 0, "processes": [{"name": "code", "count": editor}], "focus": "code"}
+    members = [{"name": n, "count": 2908} for n in ("as", "cc1")] + [{"name": "code", "count": editor}] + \
               [{"name": n, "count": 2908} for n in ("fixdep", "gcc")] + [{"name": "make", "count": 1}] + \
               [{"name": n, "count": 2908} for n in ("rm", "sh")]
     assert snaps[1] == {"t_us": 2000000, "processes": members, "focus": "code"}  # the editor keeps the focus (9.17)
-    assert snaps[2]["t_us"] == 1594000000 and snaps[2]["focus"] is None and len(snaps) == 3   # rule 4
+    assert snaps[2]["t_us"] == 1717000000 and snaps[2]["focus"] is None and len(snaps) == 3   # rule 4
 
 
 # -------------------------------------------------------------- conditions

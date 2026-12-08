@@ -7,7 +7,8 @@ is refused:
 
 - The chain constructor (contract §6) expands game-task-chain at compile
   time into chain_length members plus the wineserver member, chain_length + 1
-  tasks, each an unbounded LOOP.
+  tasks, each an unbounded LOOP: wineserver wakes a fan of fan_width members,
+  the member after them joins the fan, and the rest relay one to the next.
 - The module build (`constructor: module-build`, module-build-orchestrator):
   the measured build's jobs in the order it ran them, each a spawn-table job
   tree after one dispatch run, then the build's serial tail as a batch loop.
@@ -33,6 +34,7 @@ import math
 import pathlib
 
 from . import sampling
+from . import threads as thread_replay
 from .estimate import per_segment
 from .units import parse_us
 
@@ -50,22 +52,36 @@ class _TaskBuild:
         self.depart = None
         self.replay = None   # 9.14 decision 12: what the trace-replay variant did for this task, if anything
         self.demand_us = 0  # exact static CPU demand, accumulated in-context
+        self.process = None  # 13.3 decision 5: the recorded process a thread task belongs to
+        self.head = False    # 13.3: the thread task the focus track names (decision 23's process, its delivering thread)
 
 
-def compile_timeline(timeline, library, mode, rel_path=None):
-    """Returns (canonical_dict, demand_report)."""
+def compile_timeline(timeline, library, mode, rel_path=None, pool=None):
+    """Returns (canonical_dict, demand_report). `pool` ({entry: asset names}), when given, is the compiled set's side
+    of each replayed entry's recorded repeats, the only ones its draws pick from: the tuning set's, the repeats no core
+    or variant file replays, and the generated sets', the ones they replay (13.3 spec, decisions 11 and 12)."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
-    builds, wakes, heads = [], [], {}
+    builds, wakes, heads, processes, unheaded = [], [], {}, [], {}
     for task in timeline.tasks:
         instance_ids = ([task["id"]] if task["count"] == 1 else
                         [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)])
         for iid in instance_ids:
-            own = _compile_instance(timeline, library, task, iid, mode, wakes)
+            own, inst = _compile_instance(timeline, library, task, iid, mode, wakes, pool)
             builds.extend(own)
+            if inst is not None:   # 13.3 D9, D41: a replayed entry's processes, the focus on the one input reaches
+                processes.extend(listed_process(p, inst["declared_class"], task) for p in inst["processes"])
+                if inst["focus_process"] is not None:
+                    heads.setdefault(task["id"], ("process", inst["focus_process"]))
+                if not any(b.head for b in own):   # no thread of it runs in its draws: its record under its id
+                    unheaded[iid] = inst["report"]
             # 9.17: the task's top-level record the focus track names — the task itself, or for a constructor the
             # first member carrying the task's display name (the chain's head)
-            heads.setdefault(task["id"], next((b.id for b in own if b.name == task["name"]), own[0].id))
+            if task["id"] not in heads and own:
+                heads[task["id"]] = ("task", next((b.id for b in own if b.name == task["name"]), own[0].id))
+    for w in timeline.focus:
+        if w["task"] not in heads:
+            raise ValueError(f"the focus names {w['task']!r}, which compiles to no task and no process")
 
     events = [_arrive_event(b) for b in builds]
     events += [{"t": t, "op": "wake", "target": target, "channel": channel}
@@ -82,9 +98,12 @@ def compile_timeline(timeline, library, mode, rel_path=None):
                         "archetypes": f"archetypes.yaml@{library.blob_hex}"},
         },
         "ground_truth": [_ground_truth_segment(s) for s in timeline.segments],
-        "focus": [{"t_start": w["from"], "t_end": w["to"], "task": heads[w["task"]]} for w in timeline.focus],
+        "focus": [{"t_start": w["from"], "t_end": w["to"], heads[w["task"]][0]: heads[w["task"]][1]}
+                  for w in timeline.focus],
         "events": events,
     }
+    if processes:   # 13.3 D9: present only where a replayed entry is, so every other file's bytes stay as they are
+        canonical["processes"] = processes
     duration = timeline.duration_us
     per_task = {b.id: b.demand_us for b in builds}
     report = {
@@ -96,10 +115,25 @@ def compile_timeline(timeline, library, mode, rel_path=None):
         "operations": {b.id: b.operations for b in builds if getattr(b, "operations", None)},
         "demand_class": timeline.demand_class,
     }
-    replay = {b.id: b.replay for b in builds if b.replay}
+    replay = {**{b.id: b.replay for b in builds if b.replay}, **unheaded}
     if replay:   # 9.14 decision 12: the trace-replay variant's provenance per task
         report["replay"] = replay
     return canonical, report
+
+
+def listed_process(p, declared_class, task):
+    """A `processes` entry (13.3 D9, D41): a child under its parent, with no times; an operation's process from its
+    operation's start, with no departure; any other the application's, with its arrival and departure."""
+    rec = {"id": p["id"], "name": p["name"], "declared_class": declared_class}
+    if "parent" in p:
+        rec["parent"] = p["parent"]
+    elif "t_arrive" in p:
+        rec["t_arrive"] = p["t_arrive"]
+    else:
+        rec["t_arrive"] = task["arrive"]
+        if task["depart"] is not None:
+            rec["t_depart"] = task["depart"]
+    return rec
 
 
 def canonical_bytes(canonical):
@@ -125,6 +159,8 @@ def _arrive_event(build):
              "program": build.program}
     if build.depart is not None:
         event["depart"] = build.depart
+    if build.process is not None:
+        event["process"] = build.process
     if build.spawn_table is not None:
         event["spawn_table"] = build.spawn_table
         event["fork_cap"] = build.fork_cap
@@ -133,17 +169,22 @@ def _arrive_event(build):
 
 # ---- per-instance synthesis -------------------------------------------------
 
-def _compile_instance(timeline, library, task, iid, mode, wakes):
+def _compile_instance(timeline, library, task, iid, mode, wakes, pool=None):
     entry = library.entry(task["archetype"])
     constructor = entry["pattern"].get("constructor")
     if constructor == "chain":
-        return _chain_constructor(timeline, task, iid, entry, mode)
+        return _chain_constructor(timeline, task, iid, entry, mode), None
 
+    params = entry.get("params") or {}
+    if replay_spec(library, task) is not None:   # 13.3: a replayed entry is its recorded threads, one task each
+        if "replay" in params:   # 13.3 spec, decision 18: the trace-replay set swaps only the entries still on tables
+            raise ValueError(f"{iid}: {task['archetype']} replays its recorded threads; the trace-replay set does not "
+                             "swap it (13.3 spec, decision 18)")
+        return _thread_tasks(timeline, task, iid, entry, params, wakes, pool)
     build = _TaskBuild(iid, task["name"], entry["declared_class"])
     build.arrive = task["arrive"]
     build.depart = task["depart"]
     seed = timeline.seed
-    params = entry.get("params") or {}
     program = entry["pattern"]["program"]
 
     if constructor == "module-build":
@@ -157,7 +198,81 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
     else:
         raise ValueError(f"{iid}: archetype {task['archetype']!r} matches no compile path — it is not the chain or "
                          "module-build constructor, not a measured entry, not a fork loop and not a batch loop")
-    return [build]
+    shown = task.get("process_names") or {}
+    for child in build.spawn_table or ():   # 13.3 D43: a spawned member shows the name the task's map gives it
+        child["name"] = shown.get(child["name"], child["name"])
+    return [build], None
+
+
+def spawned_names(library, task):
+    """The names a task's spawn table carries (13.3 D43): a fork loop's object-job roles, a module build's job trees'
+    members by its `names` map, `cc1` the bound child's name in both; none for any other task."""
+    entry = library.entry(task["archetype"])
+    pattern = entry["pattern"]
+    if pattern.get("constructor") == "module-build":
+        child = library.entry(entry["spawns"])
+        names = dict(child["pattern"].get("names") or {})
+        names["cc1"] = task["bind"].get("child_name", names.get("cc1", "cc1"))
+        return {names.get(mid, mid) for tree in child["pattern"]["trees"].values() for mid, _p, _k in _tree_nodes(tree)}
+    if pattern.get("constructor") is None and not library.is_measured(task["archetype"]) and \
+            _is_fork_loop(pattern.get("program") or []):
+        return {role for role, _ in OBJECT_JOB if role != "cc1"} | {task["bind"].get("child_name", "cc1")}
+    return set()
+
+
+def named_processes(processes, focus, task):
+    """D25, 13.3 D43: where the timeline names a task otherwise than its record (9.20 decision 8, the familiarity
+    tiers), the process the focus names shows the task's name, and so does every other process bearing that process's
+    recorded name — one real name, one shown name within a file (9.20 decisions 5–7); the task's `process_names`
+    gives its other recorded names theirs."""
+    recorded = next((p["name"] for p in processes if p["id"] == focus), None)
+    shown = dict(task.get("process_names") or {})
+    if recorded is not None:
+        shown[recorded] = task["name"]
+    return [{**p, "name": shown.get(p["name"], p["name"])} for p in processes]
+
+
+def replay_spec(library, task):
+    """13.3: (params, batch) where the task compiles to its recorded threads — `batch` for a replayed batch job
+    (D29–D31) — None where it compiles otherwise. D29: `cpu-batch` replays its `kdenlive_render` binding alone, its
+    `python3` binding stays on tables."""
+    entry = library.entry(task["archetype"])
+    pattern = entry.get("pattern") or {}
+    params = entry.get("params") or {}
+    replayed = params.get("threads")
+    if pattern.get("constructor") == "chain" or not replayed or \
+            replayed.get("program") not in (None, (task.get("bind") or {}).get("program")):
+        return None
+    return params, pattern.get("constructor") == "batch-loop"
+
+
+def _thread_tasks(timeline, task, iid, entry, params, wakes, pool=None):
+    """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py); a batch job one
+    drawn repeat of its recorded job (D29–D31, D33). Returns (builds, the instance's processes, focus process, report
+    and class): a placement none of whose threads runs in its draws is no task, its processes still listed (D41)."""
+    if (entry.get("pattern") or {}).get("constructor") == "batch-loop":
+        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes, pool=pool)
+    else:
+        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes, pool=pool)
+    # a process shown under another name than its record's (D25, D43: `named_processes`) takes it as an exec under
+    # that name sets it, with each of its threads recorded under the process's own comm; the threads the program
+    # names itself keep theirs
+    named = named_processes(processes, report["focus_process"], task)
+    rename = {p["id"]: (p["name"], q["name"]) for p, q in zip(processes, named) if p["name"] != q["name"]}
+    processes = named
+    builds = []
+    for th in threads:
+        old, new = rename.get(th.process, (None, None))
+        b = _TaskBuild(th.id, new if th.name == old else th.name, entry["declared_class"])
+        b.arrive, b.depart = task["arrive"], task["depart"]
+        b.program, b.demand_us, b.process = th.program, th.demand_us, th.process
+        b.head = th.id == head
+        if b.head:
+            b.replay = report
+            b.operations = report["operations"]   # D15: each operation's window, as the compile report states one
+        builds.append(b)
+    return builds, {"processes": processes, "focus_process": report["focus_process"], "report": report,
+                    "declared_class": entry["declared_class"]}
 
 
 def _is_fork_loop(program):
@@ -733,8 +848,8 @@ def _chain_constructor(timeline, task, iid, entry, mode):
 
     # Members in wake order: the game head, then wineserver (the source's
     # coordination hop, fixed RUN), then the remaining game-specific members.
-    # The relay stands in for the request/reply round trip the source draws
-    # (archetypes.yaml modeling_notes).
+    # Wineserver's wake on to the members after it stands in for the
+    # request/reply round trip the source draws (archetypes.yaml modeling_notes).
     member_ids = [f"{iid}.chain.1", f"{iid}.wineserver"] + \
         [f"{iid}.chain.{k + 1}" for k in range(1, chain_len)]
     # the members after the head and wineserver are named in the timeline (9.10 D26: the names the
@@ -755,14 +870,32 @@ def _chain_constructor(timeline, task, iid, entry, mode):
         factor = lane_share * frame / sum(runs)
         runs = [max(1, round(r * factor)) for r in runs]
 
+    # The fan and its join (13.3 spec, decision 2; lavd-ossna24 slide 16): wineserver wakes the fan_width members
+    # after it at once, each of them wakes the member after the fan on that member's `event:` channel named for it,
+    # and that member waits for one wake on each before it runs — the frame's join; the members after it relay one
+    # to the next.
+    fan = int(sampling.sample(params["fan_width"], seed, iid, "fan_width", 0))
+    if not 1 <= fan < len(member_ids) - 2:
+        raise ValueError(f"{iid}: fan_width {fan} leaves no joining member among {len(member_ids)} members")
+    fan_ids = member_ids[2:2 + fan]
+    join_id = member_ids[2 + fan]
+
     builds = []
     for k, member_id in enumerate(member_ids):
         member = _TaskBuild(member_id, names[k], entry["declared_class"])
         member.arrive, member.depart = task["arrive"], task["depart"]
-        body = ([{"op": "TIMER", "period_us": frame}] if k == 0 else
-                [{"op": "WAIT", "channel": f"chain:{member_id}"}])
+        if k == 0:
+            body = [{"op": "TIMER", "period_us": frame}]
+        elif member_id == join_id:
+            body = [{"op": "WAIT", "channel": f"event:{join_id}@{f}"} for f in fan_ids]
+        else:
+            body = [{"op": "WAIT", "channel": f"chain:{member_id}"}]
         body.append({"op": "RUN", "us": runs[k]})
-        if k + 1 < len(member_ids):
+        if k == 1:
+            body += [{"op": "WAKE", "target": f} for f in fan_ids]
+        elif member_id in fan_ids:
+            body.append({"op": "WAKE", "target": join_id, "channel": f"event:{join_id}@{member_id}"})
+        elif k + 1 < len(member_ids):
             body.append({"op": "WAKE", "target": member_ids[k + 1]})
         member.program = [{"op": "LOOP", "count": "unbounded", "body": body}]
         member.demand_us = round(runs[k] / frame * lifespan)

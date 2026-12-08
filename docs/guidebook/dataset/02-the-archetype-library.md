@@ -1,6 +1,6 @@
 # 2권 · Archetype library: 프로그램 한 종류를 scheduler의 눈으로 적기
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **`archetypes.yaml`의 29개 항목은 각각 무엇을 어떻게 흉내 내고, 그 숫자들은 어디서 왔나.**
 
@@ -956,7 +956,7 @@ program:
 
 `dispatch_overhead`는 "make 자신이 fork 사이에 쓴 CPU"이고, build의 모든 make process를 모아 잰 것입니다(9.6 D8 iv). timeline이 `spawn_count`(object job 수)와 `parallelism_cap`(동시 job 수)을 주면, compiler는 job마다 `RUN dispatch` + `FORK`×6을 펼치고, `fork_cap`을 `parallelism_cap` × 6으로 둡니다.
 
-`c1-compile`(C1 그룹의 compile 상황 파일)은 `spawn_count: 2908, parallelism_cap: 8, child_name: cc1`을 줍니다. 측정한 kernel build의 object job 전부입니다. compile된 `build` task는 spawn table 17,448개(2,908 × 6)와 `fork_cap` 48을 가지고, program은 `RUN 229, FORK×6, RUN 1564, FORK×6, …`로 20,358개 명령입니다(compile된 파일을 열어 셈). 이 파일의 editor는 1,594초 동안 머무는데, build가 혼자 끝까지 갈 수 있도록 파일 길이를 job에 맞춘 것입니다(9.10 D17, D141).
+`c1-compile`(C1 그룹의 compile 상황 파일)은 `spawn_count: 2908, parallelism_cap: 8, child_name: cc1`을 줍니다. 측정한 kernel build의 object job 전부입니다. compile된 `build` task는 spawn table 17,448개(2,908 × 6)와 `fork_cap` 48을 가지고, program은 `RUN 229, FORK×6, RUN 1564, FORK×6, …`로 20,358개 명령입니다(compile된 파일을 열어 셈). 이 파일의 editor는 1,717초 동안 머무는데(13.3 changelog D40), build가 혼자 끝까지 갈 수 있도록 파일 길이를 job에 맞춘 것입니다(9.10 D17, D141).
 
 > **왜 이렇게 정했나 — `-j8`와 cap 8(9.6 D4, 2026-09-17).** cap의 기본값은 8로 유지하되, 근거를 바꿨습니다. 예전 근거는 "between interbench's documented -j4 and desktop nproc conventions"였는데, 9.6 D4가 기록한 바로는 interbench의 `-j4`는 make를 실제로 돌리지도 않는 emulation의 이름표였고 뒤쪽 절반은 출처가 없었습니다. 새 근거는 build 도구들의 기본값입니다. "every vendor default found is `nproc` or a memory-capped variant"(make, ninja, cargo, dpkg, Debian kernel handbook, rpm, Gentoo, dkms, Phoronix Test Suite). 이 `nproc` 규칙을 8-thread desktop에 적용하면 8입니다. 이름표는 "convention, grounds cited", binding 때 바꿀 수 있습니다. 문헌에서 관측된 desktop build 하나(O'Callahan 등의 rr 논문, Dell XPS15 8-thread laptop)도 `-j8`이었습니다. CPU 하나에 묶으면 `nproc`이 1이 되므로 workflow는 `-j8`을 명시합니다.
 

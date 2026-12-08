@@ -1,6 +1,6 @@
 # 3권 · Timeline에서 canonical workload로: 포맷과 compiler
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-12-06
 
 **사람이 쓴 timeline 파일 하나가 어떤 규칙으로 simulator가 읽는 workload JSON이 되나.**
 
@@ -409,7 +409,7 @@ tree의 library에서 `binding_params`가 비어 있지 않은 archetype은 이�
 
 > **왜 이렇게 정했나.** "행동의 숫자는 archetype에만"이라는 규칙은 세 층 구조의 핵심입니다. `docs/workload/building-plan.md` §1은 층을 archetype library → scenario catalog → timeline으로 나누고(층은 번호가 아니라 이름으로 부릅니다. 이 프로젝트의 문서에서 "Layer 1", "Layer 2"는 평가의 두 층만 가리킵니다, 8.2절), "behaviour parameters live in the archetype library", 즉 행동의 숫자는 맨 아래 층에만 둔다고 정합니다. task 2.3의 결정 2(2026-08-27)가 이것을 포맷 규칙으로 만들었습니다. "`bind:` restricted to keys the archetype declares in `binding_params` (any other numeric is the inline-numerics lint violation)." 이 규칙이 있어야 모든 숫자가 측정이나 문헌으로 거슬러 올라가는 출처를 가집니다. timeline 저자가 "이 편집기는 좀 더 무겁게"라고 숫자를 슬쩍 바꿀 길이 없습니다.
 
-`bind`의 값을 어떻게 정하는지에도 규칙이 있습니다. 9.10 D17은 "each batch job runs whole, at the input its decision fixed; files lengthen to hold it"이라고 정했습니다(2026-10-01, `_dev/research/jioh/task-9.10-scenarios-timelines/changelog.md`). batch job은 측정한 전체 크기로 묶고, 파일 길이를 job에 맞춰 늘린다는 뜻입니다. "No `total_work` or `spawn_count` describes part of a job." 기록된 이유는 "how large a user's job is has no source", 즉 사용자의 job이 얼마나 큰지에 대한 출처가 없으므로, 측정한 job을 통째로 쓰는 것 말고는 근거 있는 값이 없다는 것입니다. 그래서 `c1-compile`은 1,594 s, `c1-transcode`는 4,762 s, `c6-dual`은 12,072 s(3시간 21분)나 됩니다.
+`bind`의 값을 어떻게 정하는지에도 규칙이 있습니다. 9.10 D17은 "each batch job runs whole, at the input its decision fixed; files lengthen to hold it"이라고 정했습니다(2026-10-01, `_dev/research/jioh/task-9.10-scenarios-timelines/changelog.md`). batch job은 측정한 전체 크기로 묶고, 파일 길이를 job에 맞춰 늘린다는 뜻입니다. "No `total_work` or `spawn_count` describes part of a job." 기록된 이유는 "how large a user's job is has no source", 즉 사용자의 job이 얼마나 큰지에 대한 출처가 없으므로, 측정한 job을 통째로 쓰는 것 말고는 근거 있는 값이 없다는 것입니다. 그래서 `c1-compile`은 1,717 s, `c1-transcode`는 4,836 s(13.3 changelog D34, D40), `c6-dual`은 12,072 s(3시간 21분)나 됩니다.
 
 `9.10` — Phase 9(workload dataset 재건)의 sub-task 9.10, "Scenarios and timelines" 연구 slice입니다. timeline의 내용(어떤 task를 어떤 값으로 묶는가)을 2026-10-01부터 결정했습니다. `D17` 같은 번호는 그 slice의 changelog에 적힌 결정 번호입니다.
 
@@ -597,7 +597,7 @@ loader의 규칙(`_load_focus`)은 여섯 가지입니다.
 | `c1-idle`, `c7-idle` | 없음(`focus: []`). 세션 daemon만 있고 창이 없습니다 |
 | `c2-p2a` 가족 | 게임이 내내. 다운로드를 시작한 행동은 focus 이동이 아니라 segment의 `initiated` attribute로 적습니다 |
 | `c3-workday` | 브라우저(0–60 s) → writer(60–1,485 s, compile 구간 내내 유지) → 메일(1,485–1,545 s) |
-| `c3-creation` | GIMP(0–120 s) → Kdenlive(120–3,212 s, transcode 구간 내내 유지) |
+| `c3-creation` | GIMP(0–120 s) → Kdenlive(120–3,233 s, transcode 구간 내내 유지) |
 | `c3-evening` | 브라우저 → 게임 → `mpv`, segment 경계에서 이동 |
 | C4(끼어들기 묶음) 파일 | 원래 mode의 프로그램에 머묾. 끼어드는 프로그램은 뒤에서 등장 |
 | `c6-spoof`, `c6-fold` | base의 규칙 |
@@ -640,7 +640,7 @@ timeline이 적는 것은 **시작 시각뿐**입니다. 동작이 얼마나 걸
 
 loader의 규칙(`_load_operations`)은 셋입니다. `at`, `task`, `name`이 있어야 하고, `name`이 그 task archetype의 operation 이름 중 하나여야 하며, `at`이 task의 수명 안(`arrive ≤ at < depart`)이어야 합니다. operation이 그 task의 입력 창 안에서, 창 하나에 하나씩 시작해야 한다는 9.10 D20의 규칙(아래)은 loader가 보지 않습니다. 2026-10-17부터 loader의 docstring이 이것을 적고("the loader checks the task's lifetime alone, and tests/test_coreset.py holds the core set to the rule"), `test_every_operation_starts_inside_an_input_window_of_its_task_one_per_window`가 commit된 core set에 대해 지킵니다. 그날 core set의 operation 23개가 모두 규칙을 지켰습니다(9.15 기록 `logs/B1-data-rebuild.md`).
 
-> **왜 이렇게 정했나.** operation을 timeline에 놓는 형식은 9.5 follow-up spec의 결정 8–9입니다(loader docstring이 "9.5 follow-ups spec, decisions 8–9"를 가리킵니다). 시각을 정하는 규칙은 9.10 D20(2026-10-01)입니다. "every focus window on a task whose entry carries an operation holds one of it, starting 28 s after the window opens", 즉 operation을 가진 앱의 입력 창마다 하나씩, 창이 열리고 28 s 뒤(2 s에 열리는 창이면 30 s)에 놓습니다. 이 값은 design입니다. 길이를 늘인 base 파일은 창의 비율을 지킵니다. 9.10 D96은 `c1-transcode`의 미리보기 렌더를 창의 한가운데에 두었습니다. 기록된 이유는 "at the literal 30 s the render would meet the encode's first 28 s (HandBrakeCLI's scan)", 30 s에 두면 인코딩 job이 처음 28 s 동안 하는 파일 스캔과 겹치기 때문입니다. 그래서 `c1-transcode`의 operation은 2,381 s, `c1-backup`의 것은 138.5 s에 있습니다. 길이를 줄인 counterpart도 같은 비율 규칙(9.10 D44)을 따라, `c7-mail`의 전송은 22.385 s 창의 38/56 지점인 17.189821 s에 있습니다.
+> **왜 이렇게 정했나.** operation을 timeline에 놓는 형식은 9.5 follow-up spec의 결정 8–9입니다(loader docstring이 "9.5 follow-ups spec, decisions 8–9"를 가리킵니다). 시각을 정하는 규칙은 9.10 D20(2026-10-01)입니다. "every focus window on a task whose entry carries an operation holds one of it, starting 28 s after the window opens", 즉 operation을 가진 앱의 입력 창마다 하나씩, 창이 열리고 28 s 뒤(2 s에 열리는 창이면 30 s)에 놓습니다. 이 값은 design입니다. 길이를 늘인 base 파일은 창의 비율을 지킵니다. 9.10 D96은 `c1-transcode`의 미리보기 렌더를 창의 한가운데에 두었습니다. 기록된 이유는 "at the literal 30 s the render would meet the encode's first 28 s (HandBrakeCLI's scan)", 30 s에 두면 인코딩 job이 처음 28 s 동안 하는 파일 스캔과 겹치기 때문입니다. 그래서 `c1-transcode`의 operation은 2,418 s, `c1-backup`의 것은 373 s에 있습니다(13.3 changelog D34가 두 파일을 늘린 뒤). 길이를 줄인 counterpart도 같은 비율 규칙(9.10 D44)을 따라, `c7-mail`의 전송은 22.385 s 창의 38/56 지점인 17.189821 s에 있습니다.
 
 ## 4.6 세 track의 규칙 한눈에
 
@@ -1288,15 +1288,17 @@ canonical 파일 하나에는 정답과 문제가 함께 들어 있습니다. �
 ```jsonc
 { "workload_id": "c1-compile",
   "tasks": [
-    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1594000000,
-      "focus": [ { "t_start": 0, "t_end": 1594000000 } ] },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000 },
+    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000,
+      "focus": [ { "t_start": 0, "t_end": 1717000000 } ] },
+    /* 첫 항목과 같은 `code` 항목 13개 더: VS Code의 process, 이 파일에서 15개 */
     { "name": "make", "declared_class": "normal", "t_arrive": 2000000,
       "children": [ { "name": "as", "declared_class": "normal", "count": 2908 },
                     { "name": "cc1", "declared_class": "normal", "count": 2908 }, … ] }
   ] }
 ```
 
-이것은 contract의 규칙을 tree의 `c1-compile`에 적용한 모양입니다. 자식은 job마다 여섯 이름(`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`)이므로 각 이름이 2,908개씩 셉니다. data-contracts §4의 예제도 2026-10-16부터 이 build의 여섯 자식 이름을 2,908개씩 보여 줍니다. `make`에는 `t_depart`가 없습니다. finite task라서 끝나는 시각이 run time의 결과이고, projection이 그것을 알 수 없습니다.
+이것은 contract의 규칙을 tree의 `c1-compile`에 적용한 모양입니다. VS Code는 process마다 항목 하나이고(13.3 changelog D9), main process가 focus를 쥡니다. 자식은 job마다 여섯 이름(`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`)이므로 각 이름이 2,908개씩 셉니다. data-contracts §4의 예제도 2026-10-16부터 이 build의 여섯 자식 이름을 2,908개씩 보여 줍니다. `make`에는 `t_depart`가 없습니다. finite task라서 끝나는 시각이 run time의 결과이고, projection이 그것을 알 수 없습니다.
 
 projection의 규칙 몇 가지가 recognizer가 보는 세계를 정합니다.
 
@@ -1690,7 +1692,7 @@ TIMER의 의미는 contract §3의 절대 격자입니다. task의 t₀(첫 TIME
 3. 각 구성원의 program은 고정된 각본입니다. `sh`가 먼저 돌아 `gcc`를 깨우고, `gcc`가 `cc1`을 깨우고, … 하는 순서가 WAIT/WAKE로 짜여 있습니다. 일을 마친 구성원은 자기 channel에서 다시 기다리고, 마지막에 `sh`가 모든 구성원을 깨워 함께 `EXIT`합니다.
 4. `make` 자신의 program은 job마다 `RUN(dispatch_overhead)` 하나와 `FORK` 여섯 개, 끝에 `WAIT children:<iid>`와 `EXIT`입니다.
 
-`c1-compile`에서 첫 job의 `cc1` 단계는 476,877 µs(약 0.48 s)이고, `sh`의 첫 단계는 848 µs입니다. 컴파일러 본체가 일의 대부분을 합니다. 빌드 전체의 CPU는 compile report에서 1,315,906,652 µs(약 22분)이고, 편집기가 275,297,827 µs를 더해 utilization이 0.9983입니다. 9.10 D78/D90의 규칙이 파일 길이를 "어떤 정책 아래에서도 빌드가 끝나는 가장 작은 정수 초"로 정해서 1,594 s가 되었습니다.
+`c1-compile`에서 첫 job의 `cc1` 단계는 476,877 µs(약 0.48 s)이고, `sh`의 첫 단계는 848 µs입니다. 컴파일러 본체가 일의 대부분을 합니다. 빌드 전체의 CPU는 compile report에서 1,315,906,652 µs(약 22분)입니다. 9.10 D78/D90의 규칙이 파일 길이를 "어떤 정책 아래에서도 빌드가 끝나는 가장 작은 정수 초"로 정해서, 2 s + 빌드 1,315.907 s + 편집기 398.999 s = 1,716.906 s, 1,717 s가 되었습니다(13.3 changelog D40).
 
 > **왜 이렇게 정했나.** 단계별 CPU를 역할 하나의 표가 아니라 `(역할, 단계)`마다 따로 뽑는 것은 9.6 D20입니다. 기록된 이유는 측정된 2,857개 job에서 `cc1`은 99.3 %가 한 번만 깨어나는데 `sh`는 5–7번, `gcc`는 4–7번 깨어나고, 첫 run이 크고(중앙값 0.72 ms, 1.70 ms) 나중 run이 작아서(0.01–0.34 ms) "one table per role describes neither"였기 때문입니다.
 

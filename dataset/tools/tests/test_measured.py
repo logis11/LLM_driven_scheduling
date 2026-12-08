@@ -8,6 +8,8 @@ import json
 import pytest
 import yaml
 
+from conftest import without_threads
+
 from wlc import Timeline, compile_timeline, sampling
 from wlc.compiler import canonical_bytes
 from wlc.linter import lint_repo
@@ -40,7 +42,8 @@ def _timeline(tmp_path, tasks, windows, seed=3):
     return path
 
 
-def test_measured_task_is_one_explicit_stream(tmp_path, library):
+def test_measured_task_is_one_explicit_stream(tmp_path, tables_library):
+    library = tables_library
     path = _timeline(tmp_path, [{"id": "ed", "name": "soffice.bin", "archetype": "office-writer",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "2s", "to": "12s", "task": "ed"}])
@@ -62,7 +65,8 @@ def test_measured_task_is_one_explicit_stream(tmp_path, library):
     assert report["per_task"]["ed"] == sum(s["us"] for s in arrive["program"] if s["op"] == "RUN")
 
 
-def test_stimulus_slice_preserves_recorded_gaps(tmp_path, library):
+def test_stimulus_slice_preserves_recorded_gaps(tmp_path, tables_library):
+    library = tables_library
     # mail-client replays its stream's keys alone, as office-writer, web-browser and code-editor do (9.5 D71, D72, D79):
     # every simulated gap is a gap between two consecutive keys of the recording (a contiguous slice of its keys)
     path = _timeline(tmp_path, [{"id": "ed", "name": "thunderbird", "archetype": "mail-client",
@@ -86,7 +90,8 @@ def test_measured_stream_is_deterministic_and_seed_dependent(tmp_path, library):
     assert canonical_bytes(a) == canonical_bytes(b) != canonical_bytes(c)
 
 
-def test_cadence_archetype_swaps_components_in_focus(tmp_path, library):
+def test_cadence_archetype_swaps_components_in_focus(tmp_path, tables_library):
+    library = tables_library   # the pooled tables' path: GIMP replays its recorded threads since 13.3 (changelog D17)
     path = _timeline(tmp_path, [{"id": "px", "name": "gimp", "archetype": "image-editor",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "5s", "to": "15s", "task": "px"}])
@@ -96,7 +101,8 @@ def test_cadence_archetype_swaps_components_in_focus(tmp_path, library):
     assert wakes and all(5_000_000 <= w["t"] < 15_000_000 for w in wakes)  # GIMP idles silently outside focus
 
 
-def test_playback_archetype_runs_the_whole_lifetime(tmp_path, library):
+def test_playback_archetype_runs_the_whole_lifetime(tmp_path, tables_library):
+    library = tables_library   # the pooled tables' path: mpv replays its recorded threads since 13.3 (changelog D22)
     path = _timeline(tmp_path, [{"id": "v", "name": "mpv", "archetype": "video-player",
                                  "arrive": "0s", "depart": "20s"}], [])
     canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
@@ -112,7 +118,7 @@ def test_playback_archetype_runs_the_whole_lifetime(tmp_path, library):
 
 
 def test_linter_checks_components_and_stimulus(tmp_path, repo_root):
-    lib = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    lib = without_threads(yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text()))
     entry = lib["archetypes"]["office-writer"]
     entry["params"]["stimulus"]["stream"] = "nonesuch"
     entry["params"]["components"][0]["gap"]["p"][3] = 10 ** 9  # not non-decreasing
@@ -141,7 +147,7 @@ OP_LIB_PATCH = {"unsharp-mask": {
 
 def _library_with_operation(tmp_path, repo_root):
     from wlc import Library
-    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    data = without_threads(yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text()))
     data["archetypes"]["image-editor"]["params"]["operations"] = OP_LIB_PATCH
     path = tmp_path / "archetypes.yaml"
     path.write_text(yaml.safe_dump(data))

@@ -4,7 +4,7 @@
 # steam-for-linux #8821). The variant swaps in an unwanted job and flips
 # the label (c2-pairs.variant.yaml). Segment 1 is as long as the variant's
 # unwanted job's measured CPU total, 26.385 s (9.10 D42). The download is the
-# measured fresh install bound whole at its CPU total, 727.170 s
+# measured fresh install bound whole, its drawn repeat replayed (13.3 D30)
 # (meas-ci:background:2026-09-19; 9.10 D17, D142); the file ends while it runs
 # (D86's form).
 # The game's threads beyond the chain and `wineserver` are omitted: the source
@@ -32,7 +32,7 @@ tasks:
   - {id: steam, name: steam, archetype: game-client,
      arrive: 0s, depart: 86.385s}
   - {id: download, name: steam, archetype: game-download, arrive: 60s,
-     bind: {total_work: 727.170s},
+     bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-09-19"}}
 
 input: []

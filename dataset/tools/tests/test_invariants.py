@@ -56,7 +56,9 @@ def test_keyed_isolation_unrelated_task(fixture_path, library, tmp_path):
 
 
 def test_one_entry_diff(fixture_path, library, tmp_path):
-    """C2 discipline: a one-field edit changes exactly that task's event."""
+    """C2 discipline: a one-field edit changes exactly that task's event — for a replayed job (the fixture's
+    `kdenlive_render` export, 13.3 D29–D31) its thread tasks, the name on those that carry the recorded process's own
+    comm, and its process's name (`dataset/tools/wlc/compiler.py`, `_thread_tasks`)."""
     base_path = fixture_path("fx-mixed.timeline.yaml")
     base, _ = compile_fixture(base_path, library, "single")
 
@@ -69,13 +71,18 @@ def test_one_entry_diff(fixture_path, library, tmp_path):
 
     base_arrivals, variant_arrivals = arrivals_by_id(base), arrivals_by_id(variant)
     assert set(base_arrivals) == set(variant_arrivals)
+    job = lambda task_id: task_id == "transcode" or task_id.startswith("transcode.")
     for task_id in base_arrivals:
-        if task_id == "transcode":
-            assert variant_arrivals[task_id]["name"] == "HandBrakeCLI"
-            trimmed = {**variant_arrivals[task_id], "name": "ffmpeg"}
-            assert trimmed == base_arrivals[task_id]
+        if job(task_id):
+            was = base_arrivals[task_id]["name"]
+            assert variant_arrivals[task_id]["name"] == ("HandBrakeCLI" if was == "ffmpeg" else was)
+            assert {**variant_arrivals[task_id], "name": was} == base_arrivals[task_id]
         else:
             assert variant_arrivals[task_id] == base_arrivals[task_id]
+    assert any(job(t) and a["name"] == "HandBrakeCLI" for t, a in variant_arrivals.items())
+    named = lambda c: [{**q, "name": None} if q["id"].startswith("transcode:") else q for q in c.get("processes") or []]
+    assert named(variant) == named(base)
+    assert {q["name"] for q in variant["processes"] if q["id"].startswith("transcode:")} >= {"HandBrakeCLI"}
     assert wakes(variant) == wakes(base)
     assert variant["ground_truth"] == base["ground_truth"]
 
@@ -113,8 +120,22 @@ def test_chain_population(fixture_path, library):
                      "dxvk-cs", "dxvk-submit", "winepulse_mainl", "winepulse_timer", "FAudio_AudioCli"] + \
         ["Troy.exe"] * 6   # 9.10 D26: the head is the task's name, the members the bound member_names
     assert arrivals[wine[0]]["name"] == "wineserver"
-    # wake order: head -> wineserver -> chain.2
-    head_body = arrivals[f"{chain[0].rsplit('.', 2)[0]}.chain.1"]["program"][0]["body"]
-    assert head_body[-1] == {"op": "WAKE", "target": wine[0]}
-    wine_body = arrivals[wine[0]]["program"][0]["body"]
-    assert wine_body[-1]["op"] == "WAKE" and wine_body[-1]["target"].endswith(".chain.2")
+    # 13.3 spec, decision 2 (lavd-ossna24 slide 16): head -> wineserver -> the four task workers at once -> each on
+    # its own event: channel of dxvk-cs, which waits for all four before it runs -> dxvk-submit -> ... -> chain.16
+    def body(i):
+        return arrivals[f"game.{i}"]["program"][0]["body"]
+    assert body("chain.1") == [{"op": "TIMER", "period_us": 16667}, body("chain.1")[1],
+                               {"op": "WAKE", "target": "game.wineserver"}]
+    fan = [f"game.chain.{k}" for k in (2, 3, 4, 5)]
+    assert [op for op in body("wineserver") if op["op"] == "WAKE"] == [{"op": "WAKE", "target": f} for f in fan]
+    for f in fan:
+        ops = body(f.split(".", 1)[1])
+        assert ops[0] == {"op": "WAIT", "channel": f"chain:{f}"} and ops[1]["op"] == "RUN"
+        assert ops[2:] == [{"op": "WAKE", "target": "game.chain.6", "channel": f"event:game.chain.6@{f}"}]
+    join = body("chain.6")
+    assert join[:4] == [{"op": "WAIT", "channel": f"event:game.chain.6@{f}"} for f in fan]
+    assert [op["op"] for op in join[4:]] == ["RUN", "WAKE"] and join[5] == {"op": "WAKE", "target": "game.chain.7"}
+    for k in range(7, 16):
+        assert body(f"chain.{k}")[0] == {"op": "WAIT", "channel": f"chain:game.chain.{k}"}
+        assert body(f"chain.{k}")[-1] == {"op": "WAKE", "target": f"game.chain.{k + 1}"}
+    assert [op["op"] for op in body("chain.16")] == ["WAIT", "RUN"]   # the tail wakes no one

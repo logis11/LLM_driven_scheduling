@@ -1,6 +1,6 @@
 # The RQ0 run
 
-> Status: record · Created 2026-11-18 · Updated 2026-11-29
+> Status: record · Created 2026-11-18 · Updated 2026-12-07
 
 The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening, the route change after it, the gate asked a third time, and where the audit placed the cause.
 
@@ -423,3 +423,24 @@ The audit the route change names as to come (`_dev/docs/spec/jioh/task-13.2-the-
 - **The calibrated table's pair review** read the batch class as the background job's, which the merged foregrounds' batch-class share contradicts; the tuning procedure's structure does not rely on the merge.
 
 Every judging file rests on a merge defect, a window-rule defect or an unsettled verdict — `game-task-chain`, beneath `c2-p2a`, `c2-p2b` and `c7-gaming`, is valued from the literature and has no record to audit. The trace diagnostics on the 129 core files and the 160 tuning files trace every foreground's latency behind its own work and its CPU in the batch class to these causes; the tuning set's 240 runs, re-run with their traces kept, each reproduced the trace the tuning run recorded (`harness/CHANGELOG.md`, 2026-11-29).
+
+### 2026-12-07 — the correction and the third bless (sub-task 13.3)
+
+The correction the audit's verdicts ask for (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`; the sub-task's changelog, `_dev/research/jioh/task-13.3-the-correction/changelog.md`, D1–D46), built and blessed; no score on a corrected model read.
+
+**The correction.** The 18 library entries that replay their recorded threads — the interactive, playback and desktop applications, GNOME Shell, and the batch jobs of HandBrake, 7-Zip, Déjà Dup, SteamCMD and the Kdenlive export — compile to one task per recorded thread of a seed-drawn repeat, its waits and wakes as recorded, in place of the merged tables (the archetype library v0.3; `docs/data-contracts.md` §14, 2026-11-29 to 2026-12-07). The game chain, with no measured tree, gains its fan and its join, no value changed. Twelve core files change length. The scoring spec's windows on pair P3's editor end at 791 s, and a generated placement none of whose threads runs derives no term (`harness/CHANGELOG.md`, 2026-12-07).
+
+**The third bless** rebuilt every set on the library v0.3; every artifact moves beyond the library's hash (`_dev/research/jioh/task-13.3-the-correction/bless/bless-report.json`).
+
+| set | files | moved beyond the library's hash | segment utilizations that move |
+|---|---|---|---|
+| core set | 51 | 51 | 50 |
+| sensitivity variants | 78 | 78 | — (the manifest records none) |
+| tuning set | 160 | 160 | 154 |
+| transition grid | 480 | 480 | 478 |
+| return grid | 720 | 720 | 715 |
+| flap-stress set | 24 | 24 | 24 |
+| distractor grid | 272 | 272 | 269 |
+| familiarity ladder | 64, its two tier-3 files retired | 64 | 62 |
+
+**The checks** (decision 21). Each of the 520 published per-thread streams of the 17 replayed bindings is what the fold-in gives from its raw release, and each release asset is the bytes its GitHub digest names. Each of the 560,120 thread tasks of the 1,849 compiled files is its record's: its CPU is the CPU of the recorded runs it replays, each timed wait ends at one of their placed readies, and on every channel it waits on it is sent as many wakes as it has waits there, less the last wait on its own `event:` channel, which nothing ends; a sensitivity variant, whose corner values scale its runs and gaps, is read for its wakes alone. Each replayed application ran alone on the lane at the step that corrected it. The largest core file, `c2-p2a` (586 MB), ran once on the simulator: exit 0, 19.06 s, its trace deleted unread.

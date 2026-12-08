@@ -21,6 +21,9 @@ def _doc(entry, kind, phase_us, streams, program=None):
 def _lib(tmp_path, repo_root, monkeypatch, entries, doc, name="fx-replay"):
     data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
     for e in entries:
+        # the entry's pooled tables stand for a table-compiled measured entry: a per-thread replay (13.3) is not the
+        # trace-replay set's (13.3 spec, decision 18), so the copy drops it
+        data["archetypes"][e]["params"].pop("threads", None)
         data["archetypes"][e]["params"]["replay"] = {"stream": name, "sampling": "per-task", "source": SOURCE}
     path = tmp_path / "archetypes.yaml"
     path.write_text(yaml.safe_dump(data))
@@ -89,7 +92,11 @@ def test_the_window_is_a_seeded_contiguous_slice_of_a_longer_stream(tmp_path, re
 
 def test_the_keystroke_replay_stays_as_compiled_over_the_replayed_stream(tmp_path, repo_root, monkeypatch):
     focus = [{"from": "2s", "to": "18s", "task": "w"}]
-    plain, _ = _compile(tmp_path, Library(repo_root / "dataset" / "archetypes.yaml"), EDITOR, focus=focus)
+    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    data["archetypes"]["code-editor"]["params"].pop("threads", None)   # the table-compiled entry, as _lib's copy is
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "plain" / "archetypes.yaml").write_text(yaml.safe_dump(data))
+    plain, _ = _compile(tmp_path, Library(tmp_path / "plain" / "archetypes.yaml"), EDITOR, focus=focus)
     lib = _lib(tmp_path, repo_root, monkeypatch, ["code-editor"], _doc("code-editor", "wakes", 20_000_000, [GRID]))
     replayed, _ = _compile(tmp_path, lib, EDITOR, focus=focus)
     assert _wakes(replayed, "w", "input") == _wakes(plain, "w", "input") != []
@@ -177,7 +184,11 @@ def test_a_batch_stream_applies_to_the_program_it_names_alone(tmp_path, repo_roo
     canonical, report = _compile(tmp_path, lib, HOG)
     assert _program(canonical, "h")[0] == {"op": "RUN", "us": 3000} and report["replay"]["h"]["offset_us"] == 0
     other = [dict(HOG[0], name="kdenlive_rende", bind={"total_work": "10ms", "program": "kdenlive_render"})]
-    plain, _ = _compile(tmp_path, Library(repo_root / "dataset" / "archetypes.yaml"), other)
+    # the same table-compiled copy without the stream: the library's own `cpu-batch` replays `kdenlive_render`'s threads
+    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    data["archetypes"]["cpu-batch"]["params"].pop("threads", None)
+    (tmp_path / "plain.yaml").write_text(yaml.safe_dump(data))
+    plain, _ = _compile(tmp_path, Library(tmp_path / "plain.yaml"), other)
     replayed, report = _compile(tmp_path, lib, other)
     assert _program(replayed, "h") == _program(plain, "h")
     assert report["replay"]["h"] == {"stream": "fx-replay", "applied": False, "program": "kdenlive_render"}

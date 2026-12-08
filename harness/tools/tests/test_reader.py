@@ -148,6 +148,31 @@ def test_chain_topology_follows_wake_targets(fixture_dir):
         assert read_run_file(fixture_dir(mock) / "run.json").chains == []
 
 
+def test_a_chain_holds_every_member_of_a_fan_before_its_join_and_the_tail_last(tmp_path):
+    """Metrics doc §3 (13.3 spec, decision 2): the game chain's wineserver wakes a fan, each member wakes the join on
+    its own `event:` channel of the join's; the chain is the head and every task its stages wake, breadth first, and
+    the join's WAITs read `edge`."""
+    def task(tid, body):
+        return {"op": "arrive", "t": 0, "id": tid, "name": tid, "declared_class": "normal", "depart": 1000,
+                "program": [{"op": "LOOP", "count": "unbounded", "body": body}]}
+    fan = ["g.f1", "g.f2"]
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        task("g.head", [{"op": "TIMER", "period_us": 100}, {"op": "RUN", "us": 1}, {"op": "WAKE", "target": "g.ws"}]),
+        task("g.ws", [{"op": "WAIT", "channel": "chain:g.ws"}, {"op": "RUN", "us": 1}] +
+             [{"op": "WAKE", "target": f} for f in fan]),
+        *[task(f, [{"op": "WAIT", "channel": f"chain:{f}"}, {"op": "RUN", "us": 1},
+                   {"op": "WAKE", "target": "g.join", "channel": f"event:g.join@{f}"}]) for f in fan],
+        task("g.join", [{"op": "WAIT", "channel": f"event:g.join@{f}"} for f in fan] +
+             [{"op": "RUN", "us": 1}, {"op": "WAKE", "target": "g.tail"}]),
+        task("g.tail", [{"op": "WAIT", "channel": "chain:g.tail"}, {"op": "RUN", "us": 1}])]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.chains == [["g.head", "g.ws", "g.f1", "g.f2", "g.join", "g.tail"]]
+    assert list(itertools.islice(run.tasks["g.join"].wait_channels(), 3)) == ["edge", "edge", "edge"]
+    assert run.event_wakes == {}
+
+
 def test_periods_are_read_for_chain_heads(fixture_dir):
     run = read_run_file(fixture_dir("mock-media") / "run.json")
     assert run.tasks["video"].period_us == 16667
@@ -333,3 +358,82 @@ def test_recognition_log_missing_t_set_change_is_refused(tmp_path):
          "validation": "held", "latency_us": 0}]}))
     with pytest.raises(LogError, match="query 0.*t_set_change"):
         read_recognition_log(p)
+
+
+def test_a_replayed_application_is_read_with_its_delivering_and_serving_threads(tmp_path):
+    """13.3 (changelog D3, D9): thread tasks carry `process`, `<instance>:<role>#<rank>`; the thread the keystrokes
+    wake delivers, the one waiting on its own input channel with none serves and its WAITs there read `serve`; a
+    channel named for its waker is a hop (`input:`) or an edge (`event:`)."""
+    wait = lambda ch: {"op": "WAIT", "channel": ch}
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "e.t000", "name": "code", "declared_class": "normal", "process": "e:main#0",
+         "program": [wait("input:e.t000"), {"op": "WAKE", "target": "e.t001", "channel": "input:e.t001@e.t000"},
+                     wait("event:e.t000")]},
+        {"op": "arrive", "t": 0, "id": "e.t001", "name": "Compositor", "declared_class": "normal",
+         "process": "e:renderer#0", "program": [wait("input:e.t001@e.t000"), wait("event:e.t001@e.t002"),
+                                                 wait("event:e.t001")]},
+        {"op": "arrive", "t": 0, "id": "e.t002", "name": "code", "declared_class": "normal", "process": "e:renderer#0",
+         "program": [wait("input:e.t002"), wait("event:e.t002")]},
+        {"op": "wake", "t": 100, "target": "e.t000", "channel": "input:e.t000"}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.apps == {"e": {"deliver": "e.t000", "serve": "e.t002", "app_serve": None,
+                              "threads": ["e.t000", "e.t001", "e.t002"], "job": False}}
+    assert list(run.tasks["e.t001"].wait_channels()) == ["hop", "edge", "event"]
+    assert list(run.tasks["e.t002"].wait_channels()) == ["serve", "event"]
+    assert list(run.tasks["e.t000"].wait_channels()) == ["input", "event"] and run.chains == []
+
+
+def test_a_replayed_applications_app_channels_are_read_as_one_family(tmp_path):
+    """13.3 changelog D17: an outside event other than a keystroke, and the input-serving thread's timer wake, is an
+    exogenous wake on an `app:` channel — `app:<task>@in` off the input-serving thread, `app:<task>` on it — each
+    gathered in `app_wakes` by the thread it wakes; the thread waiting on its own `app:` channel serves them, the hop
+    into its served run on that channel too, and a hop or a seed off it reads `apphop`."""
+    wait = lambda ch: {"op": "WAIT", "channel": ch}
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "k.t000", "name": "QXcbEventQueue", "declared_class": "normal",
+         "process": "k:kdenlive#0", "program": [wait("app:k.t000@in"),
+                                                {"op": "WAKE", "target": "k.t001", "channel": "app:k.t001"},
+                                                wait("event:k.t000")]},
+        {"op": "arrive", "t": 0, "id": "k.t001", "name": "kdenlive", "declared_class": "normal",
+         "process": "k:kdenlive#0", "program": [wait("app:k.t001"), wait("app:k.t001"), wait("event:k.t001")]},
+        {"op": "wake", "t": 50, "target": "k.t001", "channel": "app:k.t001"},
+        {"op": "wake", "t": 100, "target": "k.t000", "channel": "app:k.t000@in"}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.app_wakes == {"k.t001": [50], "k.t000": [100]} and run.event_wakes == {} and run.input_wakes == {}
+    assert run.apps["k"]["app_serve"] == "k.t001" and run.apps["k"]["serve"] is None
+    assert list(run.tasks["k.t000"].wait_channels()) == ["apphop", "event"]
+    assert list(run.tasks["k.t001"].wait_channels()) == ["app", "app", "event"]
+
+
+def test_a_wait_until_reads_as_a_wait_on_its_event_channel_and_a_wake_at_t(tmp_path):
+    """13.3 changelog D14: a WAIT_UNTIL(t) is what it stands for, a WAIT on `event:<task>` and an exogenous wake on
+    it at t (the simulator's stage AH), so every term and guard reads it as before."""
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "e.t000", "name": "code", "declared_class": "normal", "process": "e:main#0",
+         "depart": 1000, "program": [{"op": "WAIT_UNTIL", "t": 100}, {"op": "RUN", "us": 5},
+                                     {"op": "WAIT_UNTIL", "t": 300}, {"op": "RUN", "us": 5},
+                                     {"op": "WAIT", "channel": "event:e.t000"}]}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    run = read_run_file(path)
+    assert run.event_wakes == {"e.t000": [100, 300]}
+    assert list(run.tasks["e.t000"].wait_channels()) == ["event", "event", "event"]
+    assert run.tasks["e.t000"].first_op == "WAIT"
+
+
+def test_a_replayed_application_whose_every_thread_exits_is_a_batch_job(tmp_path):
+    """13.3 D31: every thread task's program ends in EXIT — a replayed batch job, its lifetime rows its instance's."""
+    doc = {"meta": {"id": "w"}, "ground_truth": [], "focus": [], "events": [
+        {"op": "arrive", "t": 0, "id": "b.t000", "name": "enc", "declared_class": "normal", "process": "b:enc#0",
+         "program": [{"op": "RUN", "us": 10}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+                     {"op": "EXIT"}]},
+        {"op": "arrive", "t": 0, "id": "b.t001", "name": "worker", "declared_class": "normal", "process": "b:enc#0",
+         "program": [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 10}, {"op": "SLEEP", "us": 5},
+                     {"op": "RUN", "us": 10}, {"op": "EXIT"}]}]}
+    path = tmp_path / "w.json"
+    path.write_text(json.dumps(doc))
+    assert read_run_file(path).apps["b"]["job"] is True

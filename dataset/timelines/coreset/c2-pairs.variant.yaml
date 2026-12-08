@@ -56,19 +56,18 @@ variants:
       - patch-task: {id: download, archetype: game-download-idle}
 
   # P3b — user-initiated bulk -> scheduled bulk (S15): Déjà Dup's scheduled
-  # weekly incremental, `incremental-backup` shown as `deja-dup`, bound whole at
-  # its measured CPU total (meas-ci:background:2026-10-04; 9.10 D17, D119, D120).
-  # Segment 1 runs 60–326 s in both files; the length is 9.10 D123's, set on a
-  # shared lane; under the idle class (9.13) the backup, 165.7 s of CPU in the
-  # about 166 s of lane the editor leaves, finishes about 0.3 s before the
-  # segment's end and is scored by its turnaround (9.14 decision 6's header rule;
-  # 9.16 decision D4); the base's export ends by about 99.5 s.
+  # weekly incremental, `incremental-backup` shown as `deja-dup`, bound whole, its
+  # drawn repeat replayed to its exit (meas-ci:background:2026-10-04; 13.3 D30; 9.10 D17, D119, D120).
+  # Segment 1 runs 60–791 s in both files: the smallest whole second by which
+  # the backup ends under every policy, 790.531 s (9.10 D78's arithmetic, D123;
+  # 13.3 D34), so it is scored by its turnaround (9.14 decision 6's header rule;
+  # 9.16 decision D4); the base's export ends by 174.394 s.
   # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
   - id: c2-p3b
     from: c2-p3a.timeline.yaml
     ops:
       - patch-task: {id: bulk, name: deja-dup, archetype: incremental-backup,
-                     arrive: 60s, bind: {total_work: 165.668s}, source: {total_work: "meas-ci:background:2026-10-04"}}
+                     arrive: 60s, bind: {total_work: whole}, source: {total_work: "meas-ci:background:2026-10-04"}}
       - patch-segment: {index: 1, mode: backup,
                         attributes: {background_wanted: true, initiated: scheduled},
                         scenario: [S7, S15]}

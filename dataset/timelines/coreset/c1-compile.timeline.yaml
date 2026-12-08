@@ -2,8 +2,8 @@
 # editor and the user's build: the Linux kernel's defconfig built whole, warm,
 # `-j8` — 2,908 object jobs at cap 8 on `build-orchestrator`
 # (meas-ci:build:2026-09-18; 9.6 D5, D30, D31; 9.10 D17, D18). The segment is
-# the smallest whole second by which the build ends under every policy (9.10
-# D78's arithmetic, D90's form).
+# the smallest whole second by which the build ends under every policy,
+# 1,716.906 s (9.10 D78's arithmetic, D90's form; 13.3 D40).
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
 meta:
   id: c1-compile
@@ -11,18 +11,18 @@ meta:
   demand: calibration
 
 segments:
-  - {from: 0s, to: 1594s, mode: compile, attributes: {background_wanted: true},
+  - {from: 0s, to: 1717s, mode: compile, attributes: {background_wanted: true},
      scenario: [S11]}
 
 tasks:
   - {id: editor, name: code, archetype: code-editor,
-     arrive: 0s, depart: 1594s}
+     arrive: 0s, depart: 1717s}
   - {id: build, name: make, archetype: build-orchestrator, arrive: 2s,
      bind: {spawn_count: 2908, parallelism_cap: 8, child_name: cc1},
      source: {spawn_count: "meas-ci:build:2026-09-18", parallelism_cap: convention, child_name: "meas-ci:build:2026-09-18"}}
 
 input:
-  - {from: 2s, to: 1592s, task: editor}
+  - {from: 2s, to: 1715s, task: editor}
 
 focus:
-  - {from: 0s, to: 1594s, task: editor}
+  - {from: 0s, to: 1717s, task: editor}

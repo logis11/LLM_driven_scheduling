@@ -3,21 +3,21 @@
 focus:
 - from: 0s
   task: video-editor
-  to: 2970.871s
+  to: 3023.757s
 input:
 - from: 2s
   slice_of:
     from: 2s
     index: 0
-    to: 4760s
+    to: 4834s
   task: video-editor
-  to: 2968.871s
+  to: 3021.757s
 meta:
   demand: calibration
   id: c7-transcode
   seed: 114
 operations:
-- at: 1485.4355s
+- at: 1511.8785s
   name: preview-render
   task: video-editor
 segments:
@@ -30,17 +30,17 @@ segments:
   scenario:
   - S8
   - S7
-  to: 2970.871s
+  to: 3023.757s
 tasks:
 - archetype: video-editor
   arrive: 0s
-  depart: 2970.871s
+  depart: 3023.757s
   id: video-editor
   name: kdenlive
 - archetype: video-transcoder
   arrive: 0s
   bind:
-    total_work: 2970.871s
+    total_work: whole
   id: batch
   name: HandBrakeCLI
   source:

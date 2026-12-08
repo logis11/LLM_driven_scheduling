@@ -25,6 +25,11 @@
 //   AD a schedule entry at or after the workload's end is ignored (data-contracts §7, End)
 //   AE an idle-class task does not turn the cap on (recognition-vocabulary §2, 2026-11-13)
 //   AF a fork-slot wait is a voluntary block — B1's counter resets (batch-class memo §3, 2026-11-19)
+//   AG a WAKE naming a channel ends only a WAIT on that channel of its target, else waits in that
+//      channel's mailbox with its deadline (13.3 changelog D3); a WAKE with no channel is M's
+//   AH WAIT_UNTIL(t) — a WAIT ended by an exogenous wake at t on a channel of its own task's that
+//      nothing else names (13.3 changelog D14): the loader writes the wake, so the step is M's WAIT
+//      and its mailbox, the trace the same as for a WAIT on `event:<task>` with a run-file wake at t
 //
 // Design notes worth carrying:
 //   · gen (F): a preempted Lane reservation cannot be removed from a priority_queue, so
@@ -118,7 +123,7 @@
 //     waiter, a timer: wake is held if none is held, else dropped and written as wake_drop at its
 //     time. The k-th timer WAIT pairs with the k-th timer wake: a held one is met at zero wait with
 //     its ready line; a dropped one's WAIT, and the RUN after it, pass with no block, no work and no
-//     line. event:, input: and the task channels keep M's mailbox with depth.
+//     line. event:, input:, app: and the task channels keep M's mailbox with depth.
 //   · the End rule (AD; data-contracts §7, End; mock-guards' entry 4): a schedule entry stamped
 //     at or after the workload's end is not applied and writes no config_applied line. The end is
 //     T_end, the latest time the run file writes — an arrival, a depart or a wake event — and such
@@ -574,6 +579,7 @@ class Sim : public Trace, public Clock, public TaskView {
     chan_id_.emplace(name, c);
     chan_waiters_.emplace_back();
     chan_pending_.push_back(0);
+    chan_dl_.emplace_back();
     chan_name_.push_back(name);                                      // AC: the wake_drop line's
     chan_timer_.push_back(name.compare(0, 6, "timer:") == 0 ? 1 : 0); // channel and task (after ':')
     chan_fate_.emplace_back();
@@ -882,6 +888,7 @@ class Sim : public Trace, public Clock, public TaskView {
   std::map<std::string, int> chan_id_;
   std::vector<std::deque<int>> chan_waiters_;
   std::vector<int> chan_pending_;               // channel mailboxes (input:, event:, and the rest)
+  std::vector<std::deque<i64>> chan_dl_;        // AG: each pending wake's deadline, in order (-1 external)
   // AC (j): a timer: channel's mailbox holds one wake, the first, and drops a later one while it
   // is held. The k-th timer WAIT of the task pairs with the k-th timer wake of the run file, so the
   // fate of each wake that came with no waiter is kept in order until its WAIT is reached —
@@ -1080,7 +1087,8 @@ class Sim : public Trace, public Clock, public TaskView {
           }
           if (!chan_timer_[(std::size_t)c] && chan_pending_[(std::size_t)c] > 0) {
                                                    --chan_pending_[(std::size_t)c];
-                                                   t.chain_dl = -1; ++t.pc;
+                                                   auto& q = chan_dl_[(std::size_t)c];   // AG
+                                                   t.chain_dl = q.front(); q.pop_front(); ++t.pc;
                                                    ready_line(id, "wake"); break; }   // X
           if (t.mailbox > 0) { --t.mailbox; t.chain_dl = t.mail_dl.front(); t.mail_dl.pop_front();
                                ++t.pc; ready_line(id, "wake"); break; }            // X
@@ -1088,7 +1096,9 @@ class Sim : public Trace, public Clock, public TaskView {
           chan_waiters_[(std::size_t)c].push_back(id);
           return;
         }
-        case Op::WAKE: deliver(id, t.prog[t.pc].target); ++t.pc; break;
+        case Op::WAKE: if (t.prog[t.pc].chan >= 0) deliver_on(id, t.prog[t.pc].target, t.prog[t.pc].chan);
+                       else deliver(id, t.prog[t.pc].target);
+                       ++t.pc; break;
         case Op::FORK:
           if (t.spawn_next >= t.spawn_table.size()) { ++t.pc; break; }   // table exhausted
           if (t.live_children >= t.fork_cap) {   // cap >= 1, the loader checks
@@ -1220,7 +1230,7 @@ class Sim : public Trace, public Clock, public TaskView {
       }
       return;
     }
-    if (w.empty()) { ++chan_pending_[(std::size_t)c]; return; }  // mailbox (D2)
+    if (w.empty()) { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(-1); return; }  // mailbox (D2)
     // a waiter on a timer channel has met every earlier wake of it, so its WAIT is this one's
     assert(!chan_timer_[(std::size_t)c] || chan_fate_[(std::size_t)c].empty());
     const int id = w.front(); w.pop_front();
@@ -1248,6 +1258,26 @@ class Sim : public Trace, public Clock, public TaskView {
       t.chain_dl = dl;
       on_unblock(target);                       // recursion — a brigade unwinds here
     } else { ++t.mailbox; t.mail_dl.push_back(dl); }
+  }
+
+  // AG: a WAKE naming a channel (13.3 changelog D3) — channel-addressed, as an external wake is, and
+  // carrying the waker's deadline, as M's WAKE does. It ends the target's WAIT only on that channel;
+  // a target waiting elsewhere, running or not yet there leaves it in that channel's mailbox, which
+  // the target's next WAIT on that channel takes. The loader admits only the target's own input:,
+  // event: or app: channels (app: the chain of an outside event scored as app_latency, 13.3
+  // changelog D17) — `<kind>:<target>`, or `<kind>:<target>@<waker>`, one per waker, so only that
+  // waker ends the WAIT — and the timer: mailbox's depth-one rule (AC) never meets it
+  void deliver_on(int waker, int target, int c) {
+    Task& t = T(target);
+    if (t.st == State::Done) return;
+    const i64 dl = deadline(waker);   // the waker's, as M's WAKE carries it
+    if (t.st == State::Blocked && t.wait_chan == c) {
+      auto& w = chan_waiters_[(std::size_t)c];
+      w.erase(std::remove(w.begin(), w.end(), target), w.end());
+      t.wait_chan = -1;
+      t.chain_dl = dl;
+      on_unblock(target);
+    } else { ++chan_pending_[(std::size_t)c]; chan_dl_[(std::size_t)c].push_back(dl); }
   }
 
   void on_unblock(int id) {                     // shared by external wake and SLEEP/TIMER expiry
@@ -1322,8 +1352,13 @@ using IdMap = std::map<std::string, int>;
 // another task's children has no rule, so it is refused, as is a run-file wake on that name
 static bool is_children(const std::string& ch) { return ch.compare(0, 9, "children:") == 0; }
 
+// AH: a WAIT_UNTIL's wake, written by the loader once every program is read (load_workload)
+struct UntilWake { i64 t; std::string sid; int chan; };
+static bool is_until(const std::string& ch) { return ch.compare(0, 6, "until:") == 0; }
+
 static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& spawn,
-                         const std::string& owner, std::vector<Instr>& out) {
+                         const std::string& owner, std::vector<Instr>& out,
+                         std::vector<UntilWake>* until = nullptr) {
   for (const Json& in : a.arr) {
     const std::string& op = in.at("op").as_str("op");
     if      (op == "RUN")   out.push_back({Op::RUN,   in.at("us").as_int("RUN.us")});
@@ -1336,8 +1371,20 @@ static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& s
       if (i.period_us <= 0) die("TIMER.period_us must be > 0");
       out.push_back(i);
     }
+    else if (op == "WAIT_UNTIL") {                  // AH
+      if (!until) die("WAIT_UNTIL outside a top-level task's own program (a LOOP body or a spawn-table "
+                      "entry): " + owner);
+      const i64 t = in.at("t").as_int("WAIT_UNTIL.t");
+      if (t < 0) die("WAIT_UNTIL.t must be >= 0: " + owner);
+      if (!until->empty() && until->back().sid == owner && t < until->back().t)
+        die("WAIT_UNTIL times go back in " + owner);  // the k-th wake is the k-th WAIT's only in order
+      Instr i{Op::WAIT}; i.chan = s.channel("until:" + owner);
+      out.push_back(i);
+      until->push_back({t, owner, i.chan});
+    }
     else if (op == "WAIT")  { Instr i{Op::WAIT};
                               const std::string& ch = in.at("channel").as_str("ch");
+                              if (is_until(ch)) die("WAIT on " + ch + ": an until: channel is WAIT_UNTIL's own");   // AH
                               if (is_children(ch)) {                       // AA (g)
                                 if (ch.substr(9) != owner)
                                   die("WAIT " + ch + " outside its own task: " + owner);
@@ -1352,6 +1399,18 @@ static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& s
                                 auto st = spawn.find(tg);
                                 if (st == spawn.end()) die("WAKE target is not a known task: " + tg);
                                 i.target = -st->second - 1;                 // resolved at its birth
+                              }
+                              if (in.has("channel")) {                      // AG: the target's own channel
+                                const std::string& ch = in.at("channel").as_str("WAKE.channel");
+                                const auto colon = ch.find(':');
+                                const std::string kind = colon == std::string::npos ? "" : ch.substr(0, colon);
+                                if (i.target < 0) die("WAKE " + tg + " on " + ch + ": a spawn-table target has no channel WAKE");
+                                if (kind != "input" && kind != "event" && kind != "app")
+                                  die("WAKE on " + ch + ": only an input:, event: or app: channel");
+                                const std::string who = ch.substr(colon + 1);   // <target> or <target>@<waker>
+                                if (who != tg && who.compare(0, tg.size() + 1, tg + "@") != 0)
+                                  die("WAKE " + tg + " on " + ch + ": not the target's own channel");
+                                i.chan = s.channel(ch);
                               }
                               out.push_back(i); }
     else if (op == "LOOP")  {
@@ -1403,13 +1462,14 @@ static void load_workload(const std::string& path, Sim& s) {
       spawn[cid] = s.spawn_slot(cid);
     }
   }
+  std::vector<UntilWake> file_wakes, until;     // AH: the run file's wakes and WAIT_UNTIL's, merged below
   for (const Json& e : evs.arr) {               // pass 2 — programs and wakes
     const std::string& op = e.at("op").as_str("op");
     if (op == "arrive") {
       const std::string& sid = e.at("id").as_str("id");
       const int id = ids.at(sid);
       std::vector<Instr> prog;
-      compile_prog(e.at("program"), s, ids, spawn, sid, prog);
+      compile_prog(e.at("program"), s, ids, spawn, sid, prog, &until);
       s.set_prog(id, std::move(prog));
       s.set_idle(id, decl_idle(e));                  // Z (e)
       if (e.has("spawn_table")) {
@@ -1430,8 +1490,22 @@ static void load_workload(const std::string& path, Sim& s) {
     } else if (op == "wake") {
       const std::string& ch = e.at("channel").as_str("channel");
       if (is_children(ch)) die("a wake event on " + ch + ": the executor completes that WAIT");  // AA
-      s.wake(e.at("t").as_int("t"), s.channel(ch));
+      if (is_until(ch)) die("a wake event on " + ch + ": the loader writes a WAIT_UNTIL's wake");   // AH
+      file_wakes.push_back({e.at("t").as_int("t"), e.has("target") ? e.at("target").as_str("target") : "",
+                            s.channel(ch)});
     } else die("unknown event op: " + op);
+  }
+  // AH: the wakes are queued in the compiler's order, by time then target (dataset/tools/wlc/compiler.py),
+  // a WAIT_UNTIL's merged into the run file's as its top-level wake would have stood; with none, the run
+  // file's go in file order as before
+  std::stable_sort(until.begin(), until.end(), [](const UntilWake& a, const UntilWake& b) {
+    return a.t != b.t ? a.t < b.t : a.sid < b.sid; });
+  std::size_t fi = 0, ui = 0;
+  while (fi < file_wakes.size() || ui < until.size()) {
+    const bool take_until = ui < until.size() && (fi == file_wakes.size() || until[ui].t < file_wakes[fi].t ||
+                            (until[ui].t == file_wakes[fi].t && until[ui].sid < file_wakes[fi].sid));
+    const UntilWake& w = take_until ? until[ui++] : file_wakes[fi++];
+    s.wake(w.t, w.chan);
   }
   s.classify_periodic();
 }

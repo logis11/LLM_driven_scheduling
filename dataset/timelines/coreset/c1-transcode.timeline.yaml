@@ -3,11 +3,11 @@
 # (kdenlive + HandBrakeCLI batch). The transcode is CpsMark+'s HandBrake
 # workload as `video-transcoder` measured it (meas-ci:background:2026-10-03b):
 # HandBrake's default preset on Big Buck Bunny's 4K H.264 edition, shown as
-# `HandBrakeCLI`, bound whole at its measured CPU total (9.10 D11, D17,
+# `HandBrakeCLI`, bound whole, its drawn repeat replayed to its exit (13.3 D30; 9.10 D11, D17,
 # D91–D98). The segment is the smallest whole second by which the job ends
 # under every policy — 2 s + the job's CPU and blocks + the editor's CPU as
-# compiled under the file's seed, 4,761.296 s — so the turnaround term reads a
-# finished job (D78's arithmetic); focus keeps the 2 s margins and the preview
+# compiled under the file's seed, 4,835.935 s — so the turnaround term reads a
+# finished job (D78's arithmetic; 13.3 D34); focus keeps the 2 s margins and the preview
 # render sits at the window's middle, as the base's 30 s in 2–58 s (D96).
 # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
 meta:
@@ -16,21 +16,21 @@ meta:
   demand: calibration
 
 segments:
-  - {from: 0s, to: 4762s, mode: transcode,
+  - {from: 0s, to: 4836s, mode: transcode,
      attributes: {background_wanted: true, initiated: user}, scenario: [S8, S7]}
 
 tasks:
   - {id: video-editor, name: kdenlive, archetype: video-editor,
-     arrive: 0s, depart: 4762s}
+     arrive: 0s, depart: 4836s}
   - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, arrive: 2s,
-     bind: {total_work: 2970.871s},
+     bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-03b"}}
 
 input:
-  - {from: 2s, to: 4760s, task: video-editor}
+  - {from: 2s, to: 4834s, task: video-editor}
 
 focus:
-  - {from: 0s, to: 4762s, task: video-editor}
+  - {from: 0s, to: 4836s, task: video-editor}
 
 operations:
-  - {at: 2381s, task: video-editor, name: preview-render}
+  - {at: 2418s, task: video-editor, name: preview-render}

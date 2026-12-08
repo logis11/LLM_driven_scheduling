@@ -23,6 +23,7 @@ if TOOLS not in sys.path:
 from meas.distribution import quantile_table, yaml_table  # noqa: E402
 from meas.desktop.pool import _cp  # noqa: E402  — campaign/pool.py, for its build census (9.5 D69)
 from meas.control_report import fold_reading  # noqa: E402  — the reading scoped to the phases the control ran
+from meas import corrected  # noqa: E402  — what the library states of each entry 13.3 corrected (decisions 16, 26)
 
 TAG = "meas-ci:desktop:2026-09-20"
 # the campaigns an entry may be folded from: 9.8's, and 9.10 D152's for the hidden renderer past its page thread's
@@ -37,6 +38,26 @@ CONTROL = {}   # archetype id -> the untraced control's reading for its notes
 FOLDED = ("chrome-hidden", "element", "steam")
 IDS = {"chrome-hidden": "renderer-hidden", "chrome-visible": "renderer-visible", "element": "chat-client",
        "steam": "game-client"}
+# 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
+# `threads` param ahead of its pooled tables
+THREADS = {
+    "chat-client": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 18 pooled repeats, its idle phase over its lifetime, a task arriving mid-file first replaying one of the 5',
+        "      # pooled launches; the browser process's main thread is the one the focus names (dataset/thread-streams.yaml;",
+        '      # the 13.3 spec, decisions 9 and 23; changelog D1, D13, D27)',
+        '      threads:',
+        '        {entry: chat-client, deliver: [main, 0, element-desktop, 0], sampling: per-task, source: "meas-ci:desktop:2026-09-20"}',
+    ],
+    "game-client": [
+        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
+        '      # the 12 pooled repeats, its shown phase over its lifetime, a task arriving mid-file first replaying one of the 5',
+        "      # pooled launches; the `steam` client's main thread is the one the focus names (dataset/thread-streams.yaml;",
+        '      # the 13.3 spec, decisions 9 and 23; changelog D1, D13, D27, D28)',
+        '      threads:',
+        '        {entry: game-client, deliver: [steam, 0, steam, 0], sampling: per-task, source: "meas-ci:desktop:2026-09-20"}',
+    ],
+}
 LABEL = {"wakes/s": "wake rate", "gap mean (ms)": "gap mean", "run mean (ms)": "run mean"}
 
 MACHINE = ("a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 6.17.0-1022-azure), the subject pinned "
@@ -281,7 +302,8 @@ def entry(app, e):
     renderer = app.startswith("chrome")
     out = [f"  {IDS[app]}:", "    category_source: meas", "    declared_class: normal", "    pattern:", "      program:",
            "        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)",
-           "            - WAIT: timer", "            - RUN: event", "    params:", "      components:"]
+           "            - WAIT: timer", "            - RUN: event", "    params:",
+           *THREADS.get(IDS[app], []), "      components:"]   # 13.3: the per-thread replay, ahead of the tables
     suffix = _cp.EVENT_SUFFIX
     timer = [c for c in comp["selected"] if not c.endswith(suffix)]
     event = [c for c in comp["selected"] if c.endswith(suffix)]
@@ -414,6 +436,8 @@ def entry(app, e):
     if new and IDS[app] in SPAN_1005B:
         scope += SPAN_1005B[IDS[app]] + " "
     scope += "Values are this software on this machine, not desktop truth (9.5 D10)."
+    if IDS[app] in corrected.CORRECTED:   # 13.3: the correction and the audit's verdict it answers (decision 26)
+        scope += " " + corrected.scope(IDS[app])
     out += ["      scope: >-", "        " + scope]
 
     notes = ("Per-application archetype (9.5 D2): one task carries the "
@@ -434,6 +458,9 @@ def entry(app, e):
         notes += " " + APPROX[app]
     if IDS[app] in CONTROL:   # the untraced control's reading (its record's `notes`)
         notes += " " + CONTROL[IDS[app]]
+    if IDS[app] in corrected.CORRECTED:   # 13.3: the correction opens the notes, the pooled model after it (decisions
+        #                                   16, 26)
+        notes = corrected.notes(IDS[app]) + " " + notes
     out += ["    modeling_notes: >-", "      " + notes]
     return "\n".join(out)
 

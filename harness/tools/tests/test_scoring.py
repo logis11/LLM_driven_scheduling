@@ -18,7 +18,7 @@ RECIPES = REPO / "dataset" / "timelines" / "coreset"
 
 C2_WINDOWS = {"c2-p1a": (60000000, 99435000), "c2-p1b": (60000000, 99435000),
               "c2-p2a": (60000000, 86385000), "c2-p2a-idle": (60000000, 86385000), "c2-p2b": (60000000, 86385000),
-              "c2-p3a": (60000000, 326000000), "c2-p3b": (60000000, 326000000)}   # each file's second segment (9.14 decision 5)
+              "c2-p3a": (60000000, 791000000), "c2-p3b": (60000000, 791000000)}   # each file's second segment (9.14 decision 5; P3's 13.3 D34)
 
 
 @pytest.fixture(scope="module")
@@ -470,5 +470,36 @@ def test_the_committed_spec_derives_terms_for_the_toy_set_and_lints_clean_on_the
     assert lint_generated(spec, ladder) == []
     derived = generated_entries(spec, manifests.load(ladder))
     assert "fl-idle-t4-all" not in derived and "fl-idle-t5-all" not in derived
-    assert len(derived) == 64 and all("-s0" in t["entity"] for e in derived.values() for t in e["terms"])
+    # 13.3 D43: 64 files, the two idle ones deriving no term
+    assert len(derived) == 62 and all("-s0" in t["entity"] for e in derived.values() for t in e["terms"])
     assert [t["entity"] for t in derived["fl-gaming-t5-all"]["terms"]] == ["game-s0.chain.1"]
+
+
+def test_a_placement_none_of_whose_threads_runs_derives_no_term_on_its_instance(tmp_path):
+    """13.3 (Q53): a placement without an input window whose replayed application lists its processes and runs no
+    thread task in the compiled file — GIMP's recorded idle phase — derives no term on its instance; the same
+    placement with a thread task keeps it."""
+    from harness.scoring import generated_entries
+    S = 1_000_000
+    rel = "return-grid-single/rt-idle-to-photo-2s.workload.json"
+    manifest = {"artifacts": {rel: "0" * 64},
+                "demand": {rel: {"segments": [
+                    {"index": 0, "t_start_us": 0, "t_end_us": 60 * S},
+                    {"index": 1, "t_start_us": 60 * S, "t_end_us": 62 * S},
+                    {"index": 2, "t_start_us": 62 * S, "t_end_us": 122 * S}]}},
+                "grid": {rel: {"segments": [], "placements": [
+                    {"mode": "idle", "suffix": 0, "segments": [0], "input": False},
+                    {"mode": "photo", "suffix": 1, "segments": [1], "input": False},
+                    {"mode": "idle", "suffix": 2, "segments": [2], "input": False}]}}}
+    spec = {"files": {"c1-photo": {"terms": [{"entity": "photo-editor", "metric": "app_latency", "aggregate": "p99",
+                                              "direction": "lower", "weight": 1.0}]}}}
+    wid = "rt-idle-to-photo-2s"
+    path = tmp_path / "w.json"
+    procs = [{"id": "photo-editor-s1:gimp#0", "name": "gimp"}]
+    path.write_text(json.dumps({"events": [], "processes": procs}))
+    assert generated_entries(spec, manifest)[wid]["terms"][0]["entity"] == "photo-editor-s1"   # nothing read
+    assert generated_entries(spec, manifest, compiled={wid: path}) == {}
+    path.write_text(json.dumps({"processes": procs, "events": [
+        {"op": "arrive", "id": "photo-editor-s1.t001", "process": "photo-editor-s1:gimp#0", "t": 60 * S}]}))
+    assert [t["entity"] for t in generated_entries(spec, manifest, compiled={wid: path})[wid]["terms"]] == \
+        ["photo-editor-s1"]

@@ -2,6 +2,8 @@
 
 import yaml
 
+from conftest import without_threads
+
 from wlc import Library, Timeline, compile_timeline
 from wlc import compiler
 from wlc.linter import lint_repo
@@ -25,7 +27,7 @@ GROUP = {"repeats": [
 
 
 def _lib(tmp_path, repo_root, monkeypatch, entries, streams=DATA):
-    data = yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text())
+    data = without_threads(yaml.safe_load((repo_root / "dataset" / "archetypes.yaml").read_text()))
     for e in entries:
         data["archetypes"][e]["params"]["launch"] = dict(SPEC)
     path = tmp_path / "archetypes.yaml"
@@ -66,7 +68,8 @@ def test_a_task_started_mid_file_replays_one_repeat_then_runs_steady(tmp_path, r
 
 def test_a_task_at_zero_seconds_is_steady_and_unchanged(tmp_path, repo_root, monkeypatch):
     task = [{"id": "w", "name": "soffice.bin", "archetype": "office-writer", "arrive": "0s", "depart": "20s"}]
-    plain = Library(repo_root / "dataset" / "archetypes.yaml")
+    (tmp_path / "plain").mkdir()
+    plain = _lib(tmp_path / "plain", repo_root, monkeypatch, [])
     a, _ = _compile(tmp_path, plain, task)
     lib = _lib(tmp_path, repo_root, monkeypatch, ["office-writer"])
     b, _ = _compile(tmp_path, lib, task)

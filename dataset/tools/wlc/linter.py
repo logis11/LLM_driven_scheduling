@@ -397,12 +397,44 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
                           f"awaited by {target!r}")
 
     known = set(waits)
+    top = {entry["id"] for entry in arrivals}
     for entry in arrivals:   # 9.23 B4: a spawned child's WAKE resolves as a top-level task's does
         for record in [entry] + list(entry.get("spawn_table") or []):
             for target in _wake_targets(record["program"]):
                 if target not in known:
                     errors.append(f"{prefix}{record['id']}: WAKE targets unknown "
                                   f"task {target!r}")
+            # 13.3 D3: a WAKE naming a channel names its top-level target's own channel, one it waits on
+            for target, channel in _channel_wakes(record["program"]):
+                if target not in top:
+                    errors.append(f"{prefix}{record['id']}: WAKE on {channel!r} targets {target!r}, "
+                                  f"not a top-level task")
+                elif channel.split(":", 1)[1].split("@", 1)[0] != target:   # <target> or <target>@<waker>
+                    errors.append(f"{prefix}{record['id']}: WAKE on {channel!r} is not {target!r}'s own channel")
+                elif channel not in waits[target]:
+                    errors.append(f"{prefix}{record['id']}: WAKE channel {channel!r} never awaited by {target!r}")
+
+    # 13.3 D14: a WAIT_UNTIL stands in a top-level program, outside a LOOP, its times in program order from the
+    # arrival on; no step or wake names an `until:` channel, the simulator's own for it (stage AH)
+    for entry in arrivals:
+        last = entry["t"]
+        for op in entry["program"]:
+            if op["op"] == "WAIT_UNTIL":
+                if op["t"] < last:
+                    errors.append(f"{prefix}{entry['id']}: WAIT_UNTIL at {op['t']} before "
+                                  f"{'its arrival' if last == entry['t'] else 'the one before it'} ({last})")
+                last = max(last, op["t"])
+        nested = [op for top_op in entry["program"] if top_op["op"] == "LOOP" for op in _walk(top_op["body"])]
+        for record, ops in [(entry, nested)] + [(spawn, list(_walk(spawn["program"])))
+                                                for spawn in entry.get("spawn_table") or []]:
+            if any(op["op"] == "WAIT_UNTIL" for op in ops):
+                errors.append(f"{prefix}{record['id']}: WAIT_UNTIL inside a LOOP or a spawn-table program")
+    for event in events:
+        if event["op"] == "wake" and str(event["channel"]).startswith("until:"):
+            errors.append(f"{prefix}wake on {event['channel']!r}: an until: channel is WAIT_UNTIL's own")
+    for chans in waits.values():
+        for ch in sorted(c for c in chans if c.startswith("until:")):
+            errors.append(f"{prefix}WAIT on {ch!r}: an until: channel is WAIT_UNTIL's own")
 
     # 9.23 B4: a name within the kernel's comm limit, 15 characters and the terminator (linux-sched-h)
     for entry in arrivals:
@@ -422,18 +454,41 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
                 errors.append(f"{prefix}{record['id']}: the program ends with {ends_with}, so it runs out "
                               + ("before its depart" if bound else "without EXIT"))
 
-    # 9.17: the focus track names top-level tasks within their pinned lifetimes, in time order, never overlapping
+    # 13.3 D9: the processes listed once each; a thread task names one of them; no thread task without the list
+    processes = canonical.get("processes") or []
+    proc_ids = [p["id"] for p in processes]
+    for pid in sorted({p for p in proc_ids if proc_ids.count(p) > 1}):
+        errors.append(f"{prefix}process {pid!r} listed more than once")
+    by_proc = {p["id"]: p for p in processes}
+    for entry in arrivals:
+        if entry.get("process") is not None and entry["process"] not in by_proc:
+            errors.append(f"{prefix}{entry['id']}: process {entry['process']!r} is not in the processes list")
+    # 13.3 D41: a child is counted under a listed entry, one with pinned times, never under another child
+    for p in processes:
+        if "parent" in p and "t_arrive" not in by_proc.get(p["parent"], {}):
+            errors.append(f"{prefix}process {p['id']!r}: its parent {p['parent']!r} is not a listed entry")
+
+    # 9.17: the focus track names top-level tasks within their pinned lifetimes, in time order, never overlapping;
+    # 13.3 D9: or a listed process within its pinned lifetime
     by_id = {e["id"]: e for e in arrivals}
     focus = canonical.get("focus") or []
     for win in focus:
-        task = by_id.get(win["task"])
-        if task is None:
-            errors.append(f"{prefix}focus names {win['task']!r}, not a top-level task")
+        if "process" in win:
+            what, held = win["process"], by_proc.get(win["process"])
+            held = held if held and "t_arrive" in held else None   # a child has no pinned lifetime to hold it in
+            life = (held["t_arrive"], held.get("t_depart")) if held else None
+            missing = f"{prefix}focus names {what!r}, not a listed process with pinned times"
+        else:
+            what, held = win["task"], by_id.get(win["task"])
+            life = (held["t"], held.get("depart")) if held else None
+            missing = f"{prefix}focus names {what!r}, not a top-level task"
+        if held is None:
+            errors.append(missing)
             continue
         if win["t_start"] >= win["t_end"]:
-            errors.append(f"{prefix}focus interval of {win['task']!r}: t_start >= t_end")
-        if win["t_start"] < task["t"] or (task.get("depart") is not None and win["t_end"] > task["depart"]):
-            errors.append(f"{prefix}focus interval of {win['task']!r} lies outside its pinned lifetime")
+            errors.append(f"{prefix}focus interval of {what!r}: t_start >= t_end")
+        if win["t_start"] < life[0] or (life[1] is not None and win["t_end"] > life[1]):
+            errors.append(f"{prefix}focus interval of {what!r} lies outside its pinned lifetime")
     starts = [w["t_start"] for w in focus]
     if starts != sorted(starts):
         errors.append(f"{prefix}focus intervals not sorted by t_start")
@@ -481,7 +536,7 @@ def _end_violation(program, bound):
     """None when the program ends as its lifetime requires; otherwise what it ends with instead."""
     last = program[-1] if program else None
     if bound:
-        if last is not None and (last["op"] in ("WAIT", "TIMER")
+        if last is not None and (last["op"] in ("WAIT", "WAIT_UNTIL", "TIMER")
                                  or (last["op"] == "LOOP" and last.get("count") == "unbounded")):
             return None
     elif last is not None and last["op"] == "EXIT":
@@ -495,3 +550,7 @@ def _wait_channels(program):
 
 def _wake_targets(program):
     return {i["target"] for i in _walk(program) if i["op"] == "WAKE"}
+
+
+def _channel_wakes(program):
+    return {(i["target"], i["channel"]) for i in _walk(program) if i["op"] == "WAKE" and "channel" in i}

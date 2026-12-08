@@ -75,20 +75,46 @@ def projection(doc) -> dict:
     name and class under their parent — they enter telemetry with the parent and
     never leave. `ground_truth` is not read here: only the oracle may read it,
     and it reads it from the document itself.
+
+    A replayed application (13.3, changelog D9) is its listed processes: one
+    entry per `processes` entry with pinned times, a process none of whose
+    threads runs among them, and none for its thread tasks — the threads are
+    scheduled, the processes are what a recognizer sees. A process the
+    program's progress starts (D41) is a child: folded by name and class under
+    the entry it names as its parent, as a spawn table's children are. A focus
+    interval names a task or a process.
     """
     focus = defaultdict(list)
     for win in doc.get("focus") or []:
-        focus[win["task"]].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
+        held = ("process", win["process"]) if "process" in win else ("task", win["task"])
+        focus[held].append({"t_start": int(win["t_start"]), "t_end": int(win["t_end"])})
     tasks = []
+    listed = doc.get("processes") or []
+    under = defaultdict(Counter)   # 13.3 D41: a child process, counted by name and class under its parent entry
+    for p in listed:
+        if p.get("parent") is not None:
+            under[p["parent"]][(p["name"], p["declared_class"])] += 1
+    for p in listed:
+        if p.get("parent") is not None:
+            continue
+        entry = {"name": p["name"], "declared_class": p["declared_class"], "t_arrive": int(p["t_arrive"])}
+        if p.get("t_depart") is not None:
+            entry["t_depart"] = int(p["t_depart"])
+        if ("process", p["id"]) in focus:
+            entry["focus"] = sorted(focus[("process", p["id"])], key=lambda w: w["t_start"])
+        if under[p["id"]]:
+            entry["children"] = [{"name": n, "declared_class": k, "count": c}
+                                 for (n, k), c in sorted(under[p["id"]].items())]
+        tasks.append(entry)
     for ev in doc.get("events", []):
-        if ev.get("op") != "arrive":
+        if ev.get("op") != "arrive" or ev.get("process") is not None:
             continue
         task = {"name": ev["name"], "declared_class": ev["declared_class"],
                 "t_arrive": int(ev["t"])}
         if ev.get("depart") is not None:
             task["t_depart"] = int(ev["depart"])
-        if ev["id"] in focus:
-            task["focus"] = sorted(focus[ev["id"]], key=lambda w: w["t_start"])
+        if ("task", ev["id"]) in focus:
+            task["focus"] = sorted(focus[("task", ev["id"])], key=lambda w: w["t_start"])
         if ev.get("spawn_table"):
             counts = Counter((c["name"], c["declared_class"]) for c in ev["spawn_table"])
             task["children"] = [{"name": n, "declared_class": k, "count": c}

@@ -35,12 +35,14 @@ draws: {count: 5, source: kalibera-ismm13}
 #   end-bound    the segment ends at the smallest whole second by which `job` ends under every policy: its
 #                arrival, plus its CPU and blocks (its spawn table's with it), plus the other tasks' CPU released
 #                after its arrival, as compiled under the file's seed (9.10 D78's arithmetic, D90's and D141's
-#                forms; `tools/end_bound.py`)
+#                forms; `tools/end_bound.py`); a replayed batch job's CPU and blocks summed over its thread tasks,
+#                from the latest of its blocks that end at their recorded times where it has one (13.3 D34, D37)
 #   ends-inside  the segment keeps its length while `job` ends inside it under every policy by the same bound (D78);
 #                where it does not, the smallest whole second by which it does, never shorter than the core file's
 #                segment (D90's form), so the turnaround term reads a finished job (decided by 인지오, 2026-11-22)
-#   job-cpu      the counterpart is its base's first C seconds, C the CPU of `job` and its spawn table as compiled
-#                under the file's seed, rounded down to the millisecond (D56)
+#   job-cpu      the counterpart is its base's first C seconds, C the CPU of `job` and its spawn table, or of a
+#                replayed batch job's thread tasks, its drawn repeat's whole (13.3 D30, D34), as compiled under the
+#                file's seed, rounded down to the millisecond (D56)
 #   measured     the counterpart is its base's first C seconds, C the measured CPU total the recipe binds `job`
 #                to, which the compile holds exactly, so the job is alive at every instant (D41, D78)
 lengths:
@@ -53,9 +55,9 @@ lengths:
   c7-compile:    {rule: job-cpu, job: build}
   c7-indexing:   {rule: measured, job: hog}
   c7-ml-train:   {rule: measured, job: hog}
-  c7-transcode:  {rule: measured, job: batch}
-  c7-render:     {rule: measured, job: bulk}
-  c7-backup:     {rule: measured, job: bulk}
+  c7-transcode:  {rule: job-cpu, job: batch}
+  c7-render:     {rule: job-cpu, job: bulk}
+  c7-backup:     {rule: job-cpu, job: bulk}
   c7-browsing:   {rule: measured, job: upgrade}
   c7-office:     {rule: measured, job: upgrade}
   c7-mail:       {rule: measured, job: upgrade}

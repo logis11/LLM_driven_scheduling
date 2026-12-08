@@ -77,12 +77,35 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["t_start", "t_end", "task"],
+        "required": ["t_start", "t_end"],
+        "oneOf": [{"required": ["task"]}, {"required": ["process"]}],
         "additionalProperties": false,
         "properties": {
           "t_start": {"$ref": "#/$defs/time_us"},
           "t_end": {"$ref": "#/$defs/time_us"},
-          "task": {"$ref": "#/$defs/task_id", "description": "A top-level `arrive` event's id."}
+          "task": {"$ref": "#/$defs/task_id", "description": "A top-level `arrive` event's id."},
+          "process": {"type": "string", "minLength": 1,
+                      "description": "A `processes` entry's id: for a replayed application, the process the X server delivers input to (13.3 spec, decision 23; changelog D9)."}
+        }
+      }
+    },
+    "processes": {
+      "description": "The recorded processes of the replayed applications (13.3 spec, decisions 5, 8 and 22; changelog D9, D41): every process of each replayed tree, a process whose threads never run among them, each named as the records carry it. A thread task's `arrive` names its process by `process`. A process is an entry with its pinned times — the application's, or for one an operation starts the operation's start with no departure — or, where the program's progress starts it (a launch's process that does not last, a batch job's process other than its root), a child naming its `parent`, with no times. The visible projection shows one entry per entry, each child counted by name and class under its parent, and none for the threads; the simulator does not read this list.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "declared_class"],
+        "oneOf": [{"required": ["t_arrive"], "not": {"required": ["parent"]}},
+                  {"required": ["parent"], "not": {"anyOf": [{"required": ["t_arrive"]}, {"required": ["t_depart"]}]}}],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1, "description": "The process name as the records carry it."},
+          "declared_class": {"$ref": "#/$defs/declared_class"},
+          "t_arrive": {"$ref": "#/$defs/time_us"},
+          "t_depart": {"$ref": "#/$defs/time_us"},
+          "parent": {"type": "string", "minLength": 1,
+                     "description": "A child's parent: the id of an entry of this list, not a child (13.3 spec, decision 22; changelog D41)."}
         }
       }
     },
@@ -129,6 +152,11 @@
         },
         "declared_class": {"$ref": "#/$defs/declared_class"},
         "program": {"$ref": "#/$defs/program"},
+        "process": {
+          "description": "The recorded process this task, one thread of a replayed application, belongs to (13.3 spec, decision 5): a `processes` entry's id (changelog D9).",
+          "type": "string",
+          "minLength": 1
+        },
         "depart": {
           "description": "Pinned exogenous depart time (the user closing the app). Present iff segment-bound.",
           "$ref": "#/$defs/time_us"
@@ -146,7 +174,7 @@
       }
     },
     "wake_event": {
-      "description": "Exogenous wake at a pinned absolute time, pre-sampled at compile time: a replayed input event (keystrokes, on `input:<task>`), or a measured entry's component wake — on `timer:<task>` when its wake chain starts at a timer, on `event:<task>` when it starts at input, another thread or another process (contract §3, the WAIT row). The target task blocks on WAIT(channel) (contract §4).",
+      "description": "Exogenous wake at a pinned absolute time, pre-sampled at compile time: a replayed input event (keystrokes, on `input:<task>`; a replayed application's other outside events and its input-serving thread's timer wakes, on `app:<task>` or `app:<task>@in`, 13.3 changelog D17), or a measured entry's component wake — on `timer:<task>` when its wake chain starts at a timer, on `event:<task>` when it starts at input, another thread or another process (contract §3, the WAIT row). The target task blocks on WAIT(channel) (contract §4).",
       "type": "object",
       "required": ["t", "op", "target", "channel"],
       "additionalProperties": false,
@@ -209,11 +237,19 @@
           "properties": {"op": {"const": "WAIT"}, "channel": {"type": "string", "minLength": 1}}
         },
         {
-          "description": "Make the target task runnable (waker–waiter edges).",
+          "description": "Block until the absolute time t, or pass at once if t has passed: a WAIT on a channel of its own task's that nothing else names, ended by an exogenous wake at t — a replayed thread's wake from outside at its recorded time (13.3 changelog D14; the simulator's stage AH). In a top-level program only, outside a LOOP, its times in program order (contract §3).",
+          "type": "object",
+          "required": ["op", "t"],
+          "additionalProperties": false,
+          "properties": {"op": {"const": "WAIT_UNTIL"}, "t": {"$ref": "#/$defs/time_us"}}
+        },
+        {
+          "description": "Make the target task runnable (waker–waiter edges), carrying the waker's deadline. Without `channel` it ends the target's WAIT on any channel, or waits in the target's mailbox for its next WAIT. With `channel` — the target's own `input:`, `event:` or `app:` channel, `<kind>:<target>` or `<kind>:<target>@<waker>` (one per waker, so only that waker ends the WAIT), a top-level target — it ends only a WAIT on that channel, or waits in that channel's mailbox (13.3 changelog D3; the simulator's stage AG).",
           "type": "object",
           "required": ["op", "target"],
           "additionalProperties": false,
-          "properties": {"op": {"const": "WAKE"}, "target": {"$ref": "#/$defs/task_id"}}
+          "properties": {"op": {"const": "WAKE"}, "target": {"$ref": "#/$defs/task_id"},
+                         "channel": {"type": "string", "pattern": "^(input|event|app):.+$"}}
         },
         {
           "description": "Create the next child from the spawn table, blocking on wait-for-slot at fork_cap.",

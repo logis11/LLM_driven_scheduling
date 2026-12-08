@@ -20,8 +20,8 @@ is committed beside it (`<search>/report.json`), its pins are read as an execute
 
 A tuning procedure (a top-level `tuning` key; `harness/tools/harness/tuning.py`) is linted by the tuning's own lint —
 its schema, the pins, the second RQ0 gate spec at its pinned commit, the grid, the tuning set's files against their
-manifest — and, once its record is committed beside it (`<tuning>/record.json`), its pins are read as an executed
-spec's are."""
+manifest — and, once its record is committed beside it (`<tuning>/record.json`, or `record.json.gz`, the committed
+copy `tune.py --out-dir` writes), its pins are read as an executed spec's are."""
 import argparse
 import pathlib
 import sys
@@ -36,12 +36,14 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 
 def run_record(spec_path, spec):
     """The committed record of the spec's run, `<the spec's directory>/<experiment>/runs.sha256.csv` — for a search
-    spec `<search>/report.json` — or None."""
+    spec `<search>/report.json`, for a tuning procedure `<tuning>/record.json` or its gzipped copy — or None."""
     spec = spec or {}
     if search.is_search_spec(spec):
         path = pathlib.Path(spec_path).parent / str(spec.get("search")) / "report.json"
     elif tuning.is_tuning_procedure(spec):
         path = pathlib.Path(spec_path).parent / str(spec.get("tuning")) / "record.json"
+        if not path.is_file():   # the committed copy, gzipped (tools/tune.py)
+            path = path.with_name("record.json.gz")
     else:
         path = pathlib.Path(spec_path).parent / str(spec.get("experiment")) / "runs.sha256.csv"
     return path if path.is_file() else None

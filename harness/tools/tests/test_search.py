@@ -9,7 +9,7 @@ from fractions import Fraction
 import pytest
 import yaml
 
-from conftest import REPO
+from conftest import REPO, at_tree, moved_pins
 from harness import search
 from harness.drivertable import compose_row
 
@@ -64,10 +64,12 @@ def test_point_ids_name_the_configuration():
 
 
 @needs_build
-def test_the_committed_spec_lints_clean_and_holds_the_points_it_names():
+def test_the_committed_spec_lints_clean_but_for_the_pins_the_third_bless_moved_and_holds_the_points_it_names():
+    """The search ran (its report beside it): its dataset and scoring spec pins name the tree it read, which the
+    third bless moved; at the tree as it stands it expands to the points it names."""
     spec = _spec()
-    assert search.lint_spec(spec, REPO, BUILD) == []
-    plan = search.plan(spec, REPO, BUILD)
+    assert moved_pins(search.lint_spec(spec, REPO, BUILD)) == {"pins/dataset", "pins/scoring_spec"}
+    plan = search.plan(at_tree(spec), REPO, BUILD)
     assert plan.fixed == "mlfq-s10000-b100000-q3-x2-cnone"
     assert plan.alternatives["ostep-slice-500us"] == "mlfq-s500-b100000-q3-x2-cnone"
     assert len(plan.prior) == 8 and len(set(plan.prior)) == 8

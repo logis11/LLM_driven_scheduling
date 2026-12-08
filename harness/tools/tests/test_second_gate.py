@@ -12,7 +12,7 @@ import sys
 import pytest
 import yaml
 
-from conftest import FIXTURES, REPO, TOOLS
+from conftest import FIXTURES, REPO, TOOLS, moved_pins
 from harness import drivertable, evaluator, pindiff, runner
 from harness.evaluator import (SPEC_SCHEMA, GateError, _shed_errors, at_first_pin, evaluate, label_pair_rows,
                                line_table_structure, lint_spec, load_spec, not_run_line, render, scored_segment,
@@ -77,13 +77,16 @@ def test_the_runner_refuses_a_spec_at_its_first_pin_before_reading_its_table(tmp
 
 
 @pytest.mark.skipif(not CORESET.is_dir(), reason="the compiled core set is not built")
-def test_the_committed_second_spec_lints_clean_at_its_final_pin():
+def test_the_committed_second_spec_lints_clean_at_its_final_pin_but_for_the_pins_the_third_bless_moved():
+    """The second gate ran (its run record beside it): its scoring spec, dataset and variants pins name the tree
+    its run read, which the third bless moved."""
     spec = load_spec(SECOND)
     assert not at_first_pin(spec)
     table = spec["pins"]["driver_table"]
     assert table["path"] == "daemon/driver-table/calibrated.yaml"
     assert table["sha256"] == hashlib.sha256((REPO / table["path"]).read_bytes()).hexdigest()
-    assert lint_spec(SECOND, SPEC_SCHEMA, CORESET, REPO) == []
+    assert moved_pins(lint_spec(SECOND, SPEC_SCHEMA, CORESET, REPO)) == {"pins/scoring_spec", "pins/dataset",
+                                                                         "pins/variants/all"}
 
 
 def test_the_second_spec_carries_the_first_gates_files_and_criterion():

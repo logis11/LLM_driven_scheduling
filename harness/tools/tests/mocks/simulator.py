@@ -31,18 +31,33 @@ lines; a third or later gets a `wake_drop` line at its time in place of a
 first, which is stored. Same-instant lines: config entries in list order, then arrivals
 in file order, then the rest, a run closing before a run opening.
 
+A replayed thread (a task with a `process`, 13.3; its program RUN, WAIT on its
+`input:`, `event:`, `app:` and `cycle:` channels, WAIT_UNTIL, WAKE, SLEEP and
+EXIT) is walked through its program under the same rule: each wake that ends
+the WAIT it is blocked on readies it, it runs for exactly 1 µs, and in that run
+it goes through its program to its next block. One mailbox per channel holds a
+wake that comes while the task is not blocked on that channel, with depth, and
+the WAIT that reaches it completes at once in the run, its `ready(wake)` line at
+the run's start; a WAIT_UNTIL is a WAIT on a channel of the task's own woken at
+its time; a WAKE delivers to its target's channel at the run's end; a SLEEP
+readies the task, `ready(sleep_end)`, its duration after the run's end; EXIT or
+the program's end ends the task, and a segment-bound task that has not ended
+departs at its depart, nothing of it written past it (the interpretation
+contract's §3; 13.3 changelog, the step-12 entry).
+
 The replay copies a hand-written fixture trace after checking that it belongs
 to the workload named. Both paths validate every input before writing.
 """
 
 import gzip
+import heapq
 import json
 import pathlib
-from collections import defaultdict
+from collections import defaultdict, deque
 
 from harness.reader import RunFileError, read_run_file, wait_until_as_wakes
 
-SIM = "mock-simulator@3"
+SIM = "mock-simulator@4"
 _RANK = {"config_applied": 0, "task_arrive": 1, "run_end": 2, "deadline": 3,
          "wake_drop": 4, "ready": 4, "run_start": 5, "task_end": 6}
 
@@ -144,6 +159,119 @@ def _first_op(program):
     return None
 
 
+_WALKED_OPS = {"RUN", "WAIT", "WAIT_UNTIL", "WAKE", "SLEEP", "EXIT"}
+_WALKED_KINDS = {"input", "event", "app", "cycle"}
+
+
+def _walked(ev):
+    """A replayed thread the generator walks through its program: a top-level task with a `process` whose program
+    holds only the replayed form's steps."""
+    if ev.get("process") is None or ev.get("spawn_table"):
+        return False
+    for op in ev["program"]:
+        if op.get("op") not in _WALKED_OPS:
+            return False
+        if op["op"] in ("WAIT", "WAKE") and "channel" in op and str(op["channel"]).split(":")[0] not in _WALKED_KINDS:
+            return False
+        if op["op"] == "WAKE" and "channel" not in op:
+            return False
+    return True
+
+
+def _walk(doc, walked, emit, legacy_wake):
+    """The walked threads' lines: per instant, every wake, arrival and sleep's end at it first, then each task
+    readied at it runs, in file order. A WAKE to a task not walked is handed to `legacy_wake(target, t)`."""
+    events = {ev["id"]: ev for ev in doc["events"] if ev.get("op") == "arrive" and ev["id"] in walked}
+    rank = {tid: i for i, tid in enumerate(events)}
+    q, seq = [], [0]
+
+    def push(t, kind, tid, channel=None):
+        heapq.heappush(q, (t, seq[0], kind, tid, channel))
+        seq[0] += 1
+
+    st = {}
+    for tid, ev in events.items():
+        st[tid] = {"pc": 0, "mail": defaultdict(deque), "on": None, "arrived": False, "done": False,
+                   "depart": ev.get("depart")}
+        push(int(ev["t"]), "arrive", tid)
+        for op in ev["program"]:
+            if op.get("op") == "WAIT_UNTIL":
+                push(int(op["t"]), "wake", tid, f"until:{tid}")
+    for ev in doc["events"]:
+        if ev.get("op") == "wake" and ev["target"] in walked:
+            push(int(ev["t"]), "wake", ev["target"], ev["channel"])
+
+    def channel(tid, op):
+        return f"until:{tid}" if op["op"] == "WAIT_UNTIL" else op["channel"]
+
+    def gone(s, t):
+        return s["done"] or (s["depart"] is not None and t >= s["depart"])
+
+    def run(tid, t):
+        s, prog = st[tid], events[tid]["program"]
+        emit(t, {"event": "run_start", "t": t, "task": tid})
+        while s["pc"] < len(prog):
+            op = prog[s["pc"]]
+            s["pc"] += 1
+            kind = op["op"]
+            if kind == "WAKE":
+                if op["target"] in walked:
+                    push(t + 1, "wake", op["target"], op["channel"])
+                else:
+                    legacy_wake(op["target"], t + 1)
+            elif kind in ("WAIT", "WAIT_UNTIL"):
+                box = s["mail"][channel(tid, op)]
+                if box:
+                    box.popleft()
+                    emit(t, {"event": "ready", "t": t, "task": tid, "cause": "wake"})
+                    continue
+                s["on"] = channel(tid, op)
+                emit(t + 1, {"event": "run_end", "t": t + 1, "task": tid, "reason": "block", "blocked_on": "wait"})
+                return
+            elif kind == "SLEEP":
+                s["on"] = "sleep"
+                emit(t + 1, {"event": "run_end", "t": t + 1, "task": tid, "reason": "block", "blocked_on": "sleep"})
+                push(t + 1 + int(op["us"]), "sleep_end", tid)
+                return
+            elif kind == "EXIT":
+                break
+        s["done"] = True
+        emit(t + 1, {"event": "run_end", "t": t + 1, "task": tid, "reason": "exit"})
+        emit(t + 1, {"event": "task_end", "t": t + 1, "task": tid, "reason": "exit"})
+
+    while q:
+        t = q[0][0]
+        readied = {}
+        while q and q[0][0] == t:
+            _, _, kind, tid, ch = heapq.heappop(q)
+            s = st[tid]
+            if gone(s, t):
+                continue
+            if kind == "arrive":
+                s["arrived"] = True
+                emit(t, {"event": "task_arrive", "t": t, "task": tid, "source": "file"})
+                first = events[tid]["program"][0] if events[tid]["program"] else None
+                if first is not None and first["op"] in ("WAIT", "WAIT_UNTIL") and not s["mail"][channel(tid, first)]:
+                    s["on"], s["pc"] = channel(tid, first), 1   # blocked in its arrival step until a wake on it
+                    continue
+                readied.setdefault(tid, []).append("arrive")
+            elif kind == "sleep_end":
+                s["on"] = None
+                readied.setdefault(tid, []).append("sleep_end")
+            elif s["arrived"] and s["on"] == ch and tid not in readied:
+                s["on"] = None                        # the WAIT it was blocked on completes on this wake
+                readied.setdefault(tid, []).append("wake")
+            else:
+                s["mail"][ch].append(t)
+        for tid in sorted(readied, key=rank.get):
+            for cause in readied[tid]:
+                emit(t, {"event": "ready", "t": t, "task": tid, "cause": cause})
+            run(tid, t)
+    for tid, s in st.items():
+        if s["depart"] is not None and not s["done"]:
+            emit(s["depart"], {"event": "task_end", "t": s["depart"], "task": tid, "reason": "depart"})
+
+
 def _lines(doc, run, sched):
     t_end = run.t_end
     entries = sched["schedule"]
@@ -158,10 +286,15 @@ def _lines(doc, run, sched):
             emit(t, {"event": "config_applied", "t": t, "index": i,
                      "algorithm": e["config"]["algorithm"], "provenance": e["provenance"]})
 
-    # stimuli per task, in file order of first appearance
+    # stimuli per task, in file order of first appearance; the replayed threads walked first, a WAKE of theirs to
+    # a task not walked a stimulus of that task's
     stimuli = defaultdict(list)
+    walked = {ev["id"] for ev in doc["events"] if ev.get("op") == "arrive" and _walked(ev)}
+    _walk(doc, walked, emit, lambda target, t: stimuli[target].append((t, "wake")))
     order, parent_of, wait_first = [], {}, set()
     for ev in doc["events"]:
+        if ev.get("op") == "arrive" and ev["id"] in walked:
+            continue
         if ev.get("op") == "arrive":
             order.append(ev["id"])
             stimuli[ev["id"]].append((int(ev["t"]), "arrive"))
@@ -175,7 +308,7 @@ def _lines(doc, run, sched):
                 stimuli[child["id"]].append((int(ev["t"]), "arrive"))
                 if _first_op(child["program"]) == "WAIT":
                     wait_first.add(child["id"])
-        elif ev.get("op") == "wake":
+        elif ev.get("op") == "wake" and ev["target"] not in walked:
             stimuli[ev["target"]].append((int(ev["t"]), "timer" if str(ev["channel"]).startswith("timer:") else "wake"))
     ticks = {}
     for chain in run.chains:

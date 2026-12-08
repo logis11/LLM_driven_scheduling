@@ -1,5 +1,5 @@
 # Workload Dataset Building Plan
-> Status: normative · Created 2026-08-25 · Updated 2026-12-06
+> Status: normative · Created 2026-08-25 · Updated 2026-12-07
 
 > Consolidates the dataset methodology decided across Q7 (segments, canonicalization, caches), source-vetting (per-source verdicts and extracted parameters), the scenario catalog (`docs/workload/scenario-catalog.md`: S1–S18, names-only schema, the existence-only source column), the archetype plan (`docs/workload/archetype-plan.md`, the archetype library), docs/references.md + dataset/sources.yaml (citation index and machine registry), and docs/simulator/interpretation-contract.md (simulator-facing semantics). Those documents are normative for their own content; this plan defines how their pieces compose into the dataset and in what order it gets built. Decision record: `_dev/archive/2026-08-26-workload-generation-grill.md`.
 
@@ -53,7 +53,7 @@ An archetype is a named, sourced behavior specification for one kind of program.
 
 ### 2.1 Archetype inventory (29 entries)
 
-`dataset/archetypes.yaml` (v0.2). Every entry but `game-task-chain` is measured (`category_source: meas`), its values this software on one pinned core of the campaign's runner (§7); `game-task-chain` is grounded on `lavd-ossna24`. Three entries declare the `idle` class: `file-indexer`, `incremental-backup`, `game-download-idle`. The entries are grouped by how each compiles (`dataset/tools/wlc/compiler.py`), as the archetype plan's §4 groups them.
+`dataset/archetypes.yaml` (v0.3). Every entry but `game-task-chain` is measured (`category_source: meas`), its values this software on one pinned core of the campaign's runner (§7); `game-task-chain` is grounded on `lavd-ossna24`. Three entries declare the `idle` class: `file-indexer`, `incremental-backup`, `game-download-idle`. The entries are grouped by how each compiles (`dataset/tools/wlc/compiler.py`), as the archetype plan's §4 groups them.
 
 **Measured applications and session processes — one merged event stream (16)**
 
@@ -215,7 +215,7 @@ Role: ecological validity, and the **query-economics numbers** — novel canonic
 
 ```
 (0) docs/references.md + dataset/sources.yaml      [done]
-(1) archetypes.yaml                                    [done: v0.2, 29 entries, none meas-pending]
+(1) archetypes.yaml                                    [done: v0.3, 29 entries, none meas-pending]
 (2) INTERPRETATION_CONTRACT + canonical JSON Schema    [contract done]
 (3) compiler: timeline → canonical                     scaling pass, linter, invariant tests [done]
 (4) core timelines                                     23 novel designs + derivation scripts → 51 files [done]

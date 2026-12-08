@@ -8,7 +8,7 @@ import copy
 import pytest
 import yaml
 
-from conftest import REPO
+from conftest import REPO, at_tree
 from harness import reruns
 
 SPEC = REPO / "harness" / "experiments" / "audit-tuning-reruns.yaml"
@@ -43,7 +43,10 @@ def test_a_moved_pin_is_refused():
 
 
 @pytest.mark.skipif(not TUNING_BUILD.is_dir(), reason="the tuning set is not built (make -C dataset tuning-set)")
-def test_the_plan_is_the_boot_point_everywhere_and_the_row_point_where_the_row_moved():
+def test_the_plan_is_the_boot_point_everywhere_and_the_row_point_where_the_row_moved(monkeypatch):
+    # the tuning procedure's pins name the tree its run read, which the third bless moved: it expands at the tree
+    load = reruns.tuning.load_procedure
+    monkeypatch.setattr(reruns.tuning, "load_procedure", lambda path: at_tree(load(path)))
     plan_, runs = reruns.plan(spec(), REPO)
     moved = {k for k, p in spec()["cells"].items() if p != plan_.boot}
     assert len(moved) == 16

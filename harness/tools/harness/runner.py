@@ -752,8 +752,10 @@ def run_experiment(spec_path, machine: Machine, root,
     for wid, (set_name, _record) in axes.items():
         selected_by_set.setdefault(set_name, set()).add(wid)
     for set_name, wids in sorted(selected_by_set.items()):
-        manifest = manifests.load(root / pins["generated"][set_name]["path"])
-        scoring_spec = scoring.with_generated(scoring_spec, manifest, only=wids)
+        manifest_path = root / pins["generated"][set_name]["path"]
+        manifest = manifests.load(manifest_path)
+        scoring_spec = scoring.with_generated(scoring_spec, manifest, only=wids,
+                                              compiled=manifests.artifact_paths(manifest_path, manifest))
 
     # identity -> {run, dir, entry, messages, grade_rows}: a run's aggregates stay in its results-cache entry, read
     # back a run at a time by each end stage (10.4 decision 14: the experiment's aggregates are never held whole)

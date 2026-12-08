@@ -5,7 +5,7 @@ The **workload dataset**: everything that produces the canonical workload files 
 ## Layout
 
 ```
-archetypes.yaml        # behavior library (v0.2) — 29 entries, one per program kind, each with its declared scheduling class: 28 measured in our CI campaigns (category_source: meas), game-task-chain from the LAVD talk's figures (lavd-ossna24); no meas-pending value
+archetypes.yaml        # behavior library (v0.3) — 29 entries, one per program kind, each with its declared scheduling class: 28 measured in our CI campaigns (category_source: meas), game-task-chain from the LAVD talk's figures (lavd-ossna24); no meas-pending value
 sources.yaml           # machine registry of citation sources (subset of docs/references.md)
 meas-releases.yaml     # the release map: every meas-ci campaign the data cites -> the GitHub release(s) holding its raw records, each asset's sha256 (make lint checks it)
 grids.yaml             # the generated layer's grid definition: the sets, their forms, lengths, intervals (with sources), splits, the distractor programs and the ladder's name tables

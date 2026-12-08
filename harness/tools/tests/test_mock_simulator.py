@@ -281,6 +281,34 @@ def test_a_timer_wake_coming_while_one_is_held_is_dropped(tmp_path):
                        ("late", 50, 50, 0), ("late", 60, 40, 1)]
 
 
+def test_a_replayed_thread_is_walked_through_its_program_with_one_mailbox_per_channel(tmp_path):
+    """13.3: a replayed thread's WAKE reaches its target's channel at the run's end; a wake on a channel the task is
+    not blocked on is held there and completes the WAIT that reaches it, at once in the run; a SLEEP readies the
+    task its duration after the run's end; the program's end ends the task before its depart."""
+    doc = {"meta": {"id": "tiny"}, "ground_truth": [], "events": [
+        {"op": "arrive", "t": 0, "id": "app.t000", "name": "app", "process": "app:app#0",
+         "program": [{"op": "RUN", "us": 5}, {"op": "WAKE", "target": "app.t001", "channel": "app:app.t001"},
+                     {"op": "WAIT_UNTIL", "t": 300}, {"op": "RUN", "us": 5}, {"op": "SLEEP", "us": 50},
+                     {"op": "RUN", "us": 5}, {"op": "EXIT"}]},
+        {"op": "arrive", "t": 0, "id": "app.t001", "name": "app", "process": "app:app#0", "depart": 1000,
+         "program": [{"op": "WAIT", "channel": "app:app.t001"}, {"op": "RUN", "us": 5},
+                     {"op": "WAIT_UNTIL", "t": 100}, {"op": "RUN", "us": 5},
+                     {"op": "WAIT", "channel": "app:app.t001"}, {"op": "RUN", "us": 5}]},
+        {"op": "wake", "t": 50, "channel": "app:app.t001", "target": "app.t001"},
+    ]}
+    _, lines = _lines(tmp_path, doc, {**SCHEDULE, "schedule": SCHEDULE["schedule"][:1]})
+    assert [(l["t"], l["cause"]) for l in _of(lines, "app.t000", "ready")] == \
+        [(0, "arrive"), (300, "wake"), (351, "sleep_end")]
+    assert [(l["t"], l["reason"], l.get("blocked_on")) for l in _of(lines, "app.t000", "run_end")] == \
+        [(1, "block", "wait"), (301, "block", "sleep"), (352, "exit", None)]
+    # blocked in its arrival step; woken by the WAKE at 1; the wake at 50 held until the WAIT at 100's run reaches it
+    assert [(l["t"], l["cause"]) for l in _of(lines, "app.t001", "ready")] == \
+        [(1, "wake"), (100, "wake"), (100, "wake")]
+    assert [l["t"] for l in _of(lines, "app.t001", "run_start")] == [1, 100]
+    assert _of(lines, "app.t001", "task_end") == [{"event": "task_end", "t": 101, "task": "app.t001",
+                                                   "reason": "exit"}]
+
+
 def test_generation_is_byte_identical_across_reruns(tmp_path):
     (tmp_path / "a").mkdir()
     (tmp_path / "b").mkdir()

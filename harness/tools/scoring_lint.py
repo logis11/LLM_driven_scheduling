@@ -55,7 +55,9 @@ def main():
             set_errors = lint_generated(spec, manifest_path)
             errors.extend(set_errors)
             if not set_errors:
-                entries = generated_entries(spec, manifests.load(manifest_path))
+                manifest = manifests.load(manifest_path)
+                entries = generated_entries(spec, manifest,
+                                            compiled=manifests.artifact_paths(manifest_path, manifest))
                 n_terms = sum(len(e["terms"]) for e in entries.values())
                 print(f"generated {manifest_path.name[len('build.'):-len('.manifest.json')]}: "
                       f"{len(entries)} files with terms, {n_terms} terms by the rule")

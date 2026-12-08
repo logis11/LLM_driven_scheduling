@@ -1,4 +1,4 @@
-# dataset/archetypes.yaml — the archetype library (v0.2)
+# dataset/archetypes.yaml — the archetype library (v0.3)
 #
 # One entry per process behavior kind: the rule-plus-parameters bundle that
 # emits a task's event stream. Normative writing plan: docs/workload/

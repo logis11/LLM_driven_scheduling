@@ -100,4 +100,4 @@ def test_the_committed_manifests_carry_the_record_and_split_as_the_specs_will_re
             assert len(manifests.select(m, {"focus_name_shared": True})) == 26
         else:
             assert len(manifests.select(m, {"tier": 5, "carrier": "all"})) == 16
-            assert manifests.select(m, {"tier": 3}) == ["fl-backup-t3", "fl-render-t3"]
+            assert manifests.select(m, {"tier": 3}) == []        # tier 3 is the C1 files as they stand (13.3, D43)

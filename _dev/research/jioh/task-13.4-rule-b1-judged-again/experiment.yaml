@@ -1,0 +1,104 @@
+# 13.4's whole-file runs (_dev/docs/spec/jioh/task-13.4-rule-b1-judged-again.md, decisions 5, 6, 9 and 13): rule B1 and
+# rule B2 judged on the dataset as 13.3 corrected and blessed it. Committed on main before any run, with the
+# diagnostics script it pins; `runs.py` runs it, `diagnose.py` reads its traces.
+#
+# The runs (decision 6): every core file — the 51 base files and the 78 sensitivity variants — under the boot default
+# (`fixed`) and under `oracle` with the calibrated table; every one of the 160 tuning files under the boot default's
+# point and, where its cell's row composes another, under the row's point — each the oracle condition under a table
+# whose every row is the point, as the tuning run ran it (the tuning procedure's decision 6). The five generated sets
+# are not run. Each run is the daemon and the simulator through the invocation contract, twice and byte-identical, and
+# nothing more: no records, no aggregates, no score (decision 5).
+#
+# What is read (decision 5): `diagnose.py`'s two class quantities — each task's CPU and batch-class share, and per
+# scored term the count of wakes that met a batch-class thread on their path, by cause (`own`, `behind`, `parked`, the
+# script's docstring). No latency value, no miss count, no P99, no record or score derived from the traces.
+#
+# After 인경민's change (decision 9): this spec and the script are run again unchanged, the simulator's pin moved to
+# the new simulator by a recorded re-pin under `repins`.
+
+experiment: task-13.4-class-runs
+telemetry: focus
+
+core:
+  manifests: [core_set, variants]
+  conditions: [fixed, oracle]
+
+tuning:
+  # each cell's point: the configuration its row in the pinned table composes; the lint holds each against the row
+  cells:
+    browsing/true:    mlfq-s10000-b100000-q3-x2-cnone
+    browsing/false:   mlfq-s20000-b1000000-q3-x2-c0.05
+    office/true:      mlfq-s10000-b100000-q3-x2-cnone
+    office/false:     mlfq-s10000-b500000-q3-x2-c0.05
+    mail/true:        mlfq-s10000-b100000-q3-x2-cnone
+    mail/false:       lottery-s100000-w0.9-cnone
+    dev/true:         mlfq-s10000-b100000-q3-x2-cnone
+    dev/false:        lottery-s100000-w0.01-cnone
+    photo/true:       mlfq-s10000-b100000-q3-x2-cnone
+    photo/false:      lottery-s50000-w0.9-cnone
+    meeting/true:     mlfq-s10000-b100000-q3-x2-cnone
+    meeting/false:    edf-s500-cnone
+    gaming/true:      mlfq-s10000-b100000-q3-x2-cnone
+    gaming/false:     edf-s500-cnone
+    media/true:       mlfq-s10000-b100000-q3-x2-cnone
+    media/false:      mlfq-s10000-b100000-q3-x2-cnone
+    video-edit/true:  mlfq-s10000-b100000-q3-x2-cnone
+    video-edit/false: lottery-s100000-w0.9-cnone
+    compile/true:     lottery-s100000-w0.9-cnone
+    compile/false:    lottery-s100000-w0.9-cnone
+    ml-train/true:    mlfq-s100000-b5000000-q3-x2-c0.275
+    ml-train/false:   mlfq-s100000-b5000000-q3-x2-c0.725
+    render/true:      lottery-s50000-w0.6775-cnone
+    render/false:     lottery-s100000-w0.9-c0.95
+    transcode/true:   mlfq-s50000-b200000-q3-x2-c0.275
+    transcode/false:  mlfq-s50000-b200000-q3-x2-c0.5
+    indexing/true:    mlfq-s10000-b100000-q3-x2-cnone
+    indexing/false:   mlfq-s10000-b100000-q3-x2-cnone
+    backup/true:      mlfq-s10000-b100000-q3-x2-cnone
+    backup/false:     mlfq-s10000-b100000-q3-x2-cnone
+    idle/true:        mlfq-s10000-b100000-q3-x2-cnone
+    idle/false:       mlfq-s10000-b100000-q3-x2-cnone
+
+statements:
+  - id: the-path
+    text: >
+      A scored wake's path is the threads that held it and the stretch each held it: a keystroke from its wake on the
+      delivering thread, through each hop of its recorded chain, to the start of its service on the input-serving
+      thread (docs/harness/metrics.md §6.12); an outside event the same way to its service on `app:` (§6.13); a
+      replayed periodic entry's cycle from its start to its reference thread's next `cycle:` WAIT (§6.2, 13.3
+      changelog D22); a game frame from its tick to the next tick, every member of the chain on it. A wake meets a
+      batch-class thread on its path when a thread holding it is in the batch class, running or runnable (`own`), or
+      waits runnable while another task in the batch class holds the lane (`behind`).
+  - id: the-class
+    text: >
+      Rule B1 and rule B2 are rebuilt from each trace as the simulator applies them (simulator/src/sim.cpp `batch()`,
+      `classify_periodic`): the counter of CPU since the last voluntary block against the running configuration's
+      slice, a task with a TIMER and every task its WAKEs reach never in the class. Under the boot default and every
+      configuration with no cap and an algorithm other than LOTTERY, nothing acts on the class, and the counts are
+      the class quantity alone.
+  - id: before-the-commit
+    text: >
+      Before this file's commit the scripts were tested on a hand-made fixture with a known answer and on the
+      simulator's own trace of it (`test_diagnose.py`); no run of a corrected file was made.
+  - id: limits
+    text: >
+      The verdict holds at the points run: the boot default, the calibrated table's rows on the core files, and the
+      boot default's and each row's point on the tuning files. Queueing at the tuning grid's other points is not run;
+      the static reading reads every slice of the grid with nothing else on the machine.
+
+# Decision 9: each re-pin after 인경민's change — the date, the pin moved, its new value, the change it follows.
+repins: []
+
+pins:
+  bless:         {commit: eccd8326}
+  core_set:      {path: dataset/build.manifest.json, sha256: 1d06abd5a1b3d3a36361ae5a64ffac7f3956ce4d3e9d41c57a4c6fb97291ab7a}
+  variants:      {path: dataset/build.variants.manifest.json, sha256: b0042ede5b9b5c81e29c8f34ef0dba4f0abf13e0e718b65fb77d5b9cadf0ec14}
+  tuning_set:    {path: dataset/build.tuning-set.manifest.json, sha256: 955fbde26ae3a66f32c6afb7bad80eb8997221dd732177152e4d25c4e4dcdc70}
+  table:         {path: daemon/driver-table/calibrated.yaml, sha256: c99e1f674c01e6aaee4c052e8bc4091cb39321e4ab9cb953a57070160bdee320}
+  boot_default:  {path: harness/boot-defaults/ostep.json, sha256: 82136e22967c575ae00dd9acaea9e509538a69f927f95c394d444ee17abbf771}
+  procedure:     {path: harness/experiments/calibrated-table-tuning.yaml, sha256: 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236}
+  scoring_spec:  {path: harness/scoring/scoring-spec.yaml, sha256: 913b69b43f90ea37a5d17c81077564a2d4106024c7e7b56252ff17a6582bf32d}
+  diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: 6a0e7484b89db1beb51202cb8c93ac1f0c8ab8a0b769a9c418507e4d8fbe7cf1}
+  paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 216b7bb33224c39d08d775f1098bd0fa5fc647ec88266f0de5fa95805646d4f6}
+  simulator:     {version: simulator@1a750f1a7585}
+  daemon:        {version: daemon@4bb5b6821745}

@@ -31,7 +31,7 @@ Spec: `_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-aske
 - [ ] **13.6** The tuning run and the freeze — the calibrated table tuned again on the rebuilt tuning set by the committed tuning procedure, a change only on evidence that reads no judging-file score, as a recorded deviation (decision 5)
 - [ ] **13.7** The pre-run smoke and the final pin of the third gate spec
 - [ ] **13.8** The third RQ0 gate run — the second gate's outputs deleted before it on 인지오's word, the runs the finding after the opening cites kept apart (decision 8); the run, the blind reading, the verdict, the record, a memo to the team (decision 1)
-- [ ] **13.9** Docs sweep — the docs 13.3's correction leaves describing the merged model: the dataset guidebook's account of the merged compile (volumes 1–3 and 5–7) and volume 4's per-file compiled shapes, written from 13.3's blessed build; the docs index and the TODO (13.3 changelog D45)
+- [ ] **13.9** Docs sweep — the docs 13.3's correction leaves describing the merged model: the dataset guidebook's account of the merged compile (volumes 1–3 and 5–7) and volume 4's per-file compiled shapes, written from 13.3's blessed build; the library's version v0.3 where the archetype plan and the guidebook's volumes 1 and 8 state v0.2; the docs index and the TODO (13.3 changelog D45, D46)
 
 ### Backlog
 - Naturalistic generator + generalset + full condition matrix — its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find (audit record 2026-10-11)

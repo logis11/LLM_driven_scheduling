@@ -1,0 +1,785 @@
+{
+ "files": 129,
+ "placements": 84,
+ "thread_tasks": 13625,
+ "cpu_us": 18531310031,
+ "outside_waits": 17360662,
+ "waits_paired": 32710625,
+ "problems": [],
+ "per_file": {
+  "c1-backup": {
+   "report": true,
+   "thread_tasks": 187,
+   "cpu_us": 446268160,
+   "problems": 0
+  },
+  "c1-browsing": {
+   "report": true,
+   "thread_tasks": 90,
+   "cpu_us": 800911,
+   "problems": 0
+  },
+  "c1-compile": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 399031089,
+   "problems": 0
+  },
+  "c1-compile@corner-high": {
+   "report": false,
+   "thread_tasks": 107,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-compile@corner-low": {
+   "report": false,
+   "thread_tasks": 107,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-compile@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 107,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-compile@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 107,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-dev": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 17150572,
+   "problems": 0
+  },
+  "c1-gaming": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 895817,
+   "problems": 0
+  },
+  "c1-idle": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 12278,
+   "problems": 0
+  },
+  "c1-indexing": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 21239961,
+   "problems": 0
+  },
+  "c1-mail": {
+   "report": true,
+   "thread_tasks": 406,
+   "cpu_us": 2744896,
+   "problems": 0
+  },
+  "c1-media": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7813692,
+   "problems": 0
+  },
+  "c1-meeting": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 7683258,
+   "problems": 0
+  },
+  "c1-ml-train": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 589702724,
+   "problems": 0
+  },
+  "c1-ml-train@corner-high": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-ml-train@corner-low": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-ml-train@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-ml-train@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-office": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 606599,
+   "problems": 0
+  },
+  "c1-photo": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2650530,
+   "problems": 0
+  },
+  "c1-render": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 44234979,
+   "problems": 0
+  },
+  "c1-render@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 84,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-render@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 84,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-transcode": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 4829822447,
+   "problems": 0
+  },
+  "c1-transcode@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 96,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-transcode@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 96,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c1-video-edit": {
+   "report": true,
+   "thread_tasks": 72,
+   "cpu_us": 28563963,
+   "problems": 0
+  },
+  "c2-p1a": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 23910489,
+   "problems": 0
+  },
+  "c2-p1a@corner-high": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@corner-low": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@replay": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@seg1-120s": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@seg1-30s": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1a@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p1b": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 23910489,
+   "problems": 0
+  },
+  "c2-p2a-idle": {
+   "report": true,
+   "thread_tasks": 140,
+   "cpu_us": 717779593,
+   "problems": 0
+  },
+  "c2-p2a": {
+   "report": true,
+   "thread_tasks": 140,
+   "cpu_us": 717779593,
+   "problems": 0
+  },
+  "c2-p2a@chain-x1.2": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@chain-x1.4": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@corner-high": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@corner-low": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@seg1-120s": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@seg1-30s": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2a@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 140,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 1155514,
+   "problems": 0
+  },
+  "c2-p2b@chain-x1.2": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@chain-x1.4": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@corner-high": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@corner-low": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@seg1-120s": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@seg1-30s": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p2b@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 51,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p3a": {
+   "report": true,
+   "thread_tasks": 85,
+   "cpu_us": 315320081,
+   "problems": 0
+  },
+  "c2-p3a@seg1-120s": {
+   "report": false,
+   "thread_tasks": 85,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p3a@seg1-30s": {
+   "report": false,
+   "thread_tasks": 85,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p3a@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 85,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p3a@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 85,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c2-p3b": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 462574169,
+   "problems": 0
+  },
+  "c3-creation": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 2992470632,
+   "problems": 0
+  },
+  "c3-evening": {
+   "report": true,
+   "thread_tasks": 837,
+   "cpu_us": 31336969,
+   "problems": 0
+  },
+  "c3-workday": {
+   "report": true,
+   "thread_tasks": 387,
+   "cpu_us": 10625352,
+   "problems": 0
+  },
+  "c4-compile": {
+   "report": true,
+   "thread_tasks": 315,
+   "cpu_us": 400794722,
+   "problems": 0
+  },
+  "c4-gaming": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 3823844,
+   "problems": 0
+  },
+  "c4-office": {
+   "report": true,
+   "thread_tasks": 116,
+   "cpu_us": 6606599,
+   "problems": 0
+  },
+  "c5-t4": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7813692,
+   "problems": 0
+  },
+  "c5-t5": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7813692,
+   "problems": 0
+  },
+  "c6-alias": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7813692,
+   "problems": 0
+  },
+  "c6-dual": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 1474391918,
+   "problems": 0
+  },
+  "c6-fold": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 18981959,
+   "problems": 0
+  },
+  "c6-spoof": {
+   "report": true,
+   "thread_tasks": 90,
+   "cpu_us": 800911,
+   "problems": 0
+  },
+  "c7-backup": {
+   "report": true,
+   "thread_tasks": 184,
+   "cpu_us": 234591958,
+   "problems": 0
+  },
+  "c7-browsing": {
+   "report": true,
+   "thread_tasks": 90,
+   "cpu_us": 569723,
+   "problems": 0
+  },
+  "c7-browsing@corner-high": {
+   "report": false,
+   "thread_tasks": 90,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-browsing@corner-low": {
+   "report": false,
+   "thread_tasks": 90,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-browsing@replay": {
+   "report": false,
+   "thread_tasks": 90,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-browsing@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 90,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-browsing@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 90,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-compile": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 28149985,
+   "problems": 0
+  },
+  "c7-compile@corner-high": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-compile@corner-low": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-compile@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-compile@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 106,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-dev": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 6513825,
+   "problems": 0
+  },
+  "c7-dev@corner-high": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-dev@corner-low": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-dev@replay": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-dev@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-dev@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 104,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 395243,
+   "problems": 0
+  },
+  "c7-gaming@chain-x1.2": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming@chain-x1.4": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming@corner-high": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming@corner-low": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-gaming@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 64,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-idle": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 2276,
+   "problems": 0
+  },
+  "c7-indexing": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 11026419,
+   "problems": 0
+  },
+  "c7-mail": {
+   "report": true,
+   "thread_tasks": 406,
+   "cpu_us": 2360547,
+   "problems": 0
+  },
+  "c7-media": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3399249,
+   "problems": 0
+  },
+  "c7-meeting": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 3361646,
+   "problems": 0
+  },
+  "c7-meeting@replay": {
+   "report": false,
+   "thread_tasks": 89,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-meeting@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 89,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-meeting@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 89,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-ml-train": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 428378977,
+   "problems": 0
+  },
+  "c7-ml-train@corner-high": {
+   "report": false,
+   "thread_tasks": 105,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-ml-train@corner-low": {
+   "report": false,
+   "thread_tasks": 105,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-ml-train@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 105,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-ml-train@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 105,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-office": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 263355,
+   "problems": 0
+  },
+  "c7-office@corner-high": {
+   "report": false,
+   "thread_tasks": 103,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-office@corner-low": {
+   "report": false,
+   "thread_tasks": 103,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-office@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 103,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-office@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 103,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-photo": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2543627,
+   "problems": 0
+  },
+  "c7-photo@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 3,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-photo@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 3,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-render": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 26976433,
+   "problems": 0
+  },
+  "c7-render@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 84,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-render@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 84,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-transcode": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 4142084532,
+   "problems": 0
+  },
+  "c7-transcode@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 95,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-transcode@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 95,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-video-edit": {
+   "report": true,
+   "thread_tasks": 72,
+   "cpu_us": 15766450,
+   "problems": 0
+  },
+  "c7-video-edit@venue-x0.8": {
+   "report": false,
+   "thread_tasks": 72,
+   "cpu_us": 0,
+   "problems": 0
+  },
+  "c7-video-edit@venue-x1.25": {
+   "report": false,
+   "thread_tasks": 72,
+   "cpu_us": 0,
+   "problems": 0
+  }
+ }
+}

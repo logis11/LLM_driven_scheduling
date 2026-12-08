@@ -1,0 +1,1643 @@
+{
+ "files": 272,
+ "placements": 736,
+ "thread_tasks": 63044,
+ "cpu_us": 11387533595,
+ "outside_waits": 17532123,
+ "waits_paired": 2400267,
+ "problems": [],
+ "per_file": {
+  "dx-backup-with-7z": {
+   "report": true,
+   "thread_tasks": 143,
+   "cpu_us": 137614497,
+   "problems": 0
+  },
+  "dx-backup-with-browsing": {
+   "report": true,
+   "thread_tasks": 337,
+   "cpu_us": 77075898,
+   "problems": 0
+  },
+  "dx-backup-with-compile": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 79574988,
+   "problems": 0
+  },
+  "dx-backup-with-dev": {
+   "report": true,
+   "thread_tasks": 206,
+   "cpu_us": 77541092,
+   "problems": 0
+  },
+  "dx-backup-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 246,
+   "cpu_us": 78685583,
+   "problems": 0
+  },
+  "dx-backup-with-gaming": {
+   "report": true,
+   "thread_tasks": 739,
+   "cpu_us": 86362230,
+   "problems": 0
+  },
+  "dx-backup-with-idle": {
+   "report": true,
+   "thread_tasks": 135,
+   "cpu_us": 76600164,
+   "problems": 0
+  },
+  "dx-backup-with-indexing": {
+   "report": true,
+   "thread_tasks": 208,
+   "cpu_us": 76048897,
+   "problems": 0
+  },
+  "dx-backup-with-mail": {
+   "report": true,
+   "thread_tasks": 375,
+   "cpu_us": 81298753,
+   "problems": 0
+  },
+  "dx-backup-with-media": {
+   "report": true,
+   "thread_tasks": 162,
+   "cpu_us": 84696177,
+   "problems": 0
+  },
+  "dx-backup-with-meeting": {
+   "report": true,
+   "thread_tasks": 249,
+   "cpu_us": 126126791,
+   "problems": 0
+  },
+  "dx-backup-with-ml-train": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 77742429,
+   "problems": 0
+  },
+  "dx-backup-with-office": {
+   "report": true,
+   "thread_tasks": 624,
+   "cpu_us": 81675907,
+   "problems": 0
+  },
+  "dx-backup-with-photo": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 77246995,
+   "problems": 0
+  },
+  "dx-backup-with-render": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 95828512,
+   "problems": 0
+  },
+  "dx-backup-with-transcode": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 115743308,
+   "problems": 0
+  },
+  "dx-backup-with-video-edit": {
+   "report": true,
+   "thread_tasks": 173,
+   "cpu_us": 80142947,
+   "problems": 0
+  },
+  "dx-browsing-with-7z": {
+   "report": true,
+   "thread_tasks": 101,
+   "cpu_us": 61537427,
+   "problems": 0
+  },
+  "dx-browsing-with-backup": {
+   "report": true,
+   "thread_tasks": 192,
+   "cpu_us": 16110743,
+   "problems": 0
+  },
+  "dx-browsing-with-compile": {
+   "report": true,
+   "thread_tasks": 177,
+   "cpu_us": 1437237,
+   "problems": 0
+  },
+  "dx-browsing-with-dev": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 1573019,
+   "problems": 0
+  },
+  "dx-browsing-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 203,
+   "cpu_us": 4380289,
+   "problems": 0
+  },
+  "dx-browsing-with-gaming": {
+   "report": true,
+   "thread_tasks": 706,
+   "cpu_us": 8465676,
+   "problems": 0
+  },
+  "dx-browsing-with-idle": {
+   "report": true,
+   "thread_tasks": 97,
+   "cpu_us": 772484,
+   "problems": 0
+  },
+  "dx-browsing-with-indexing": {
+   "report": true,
+   "thread_tasks": 174,
+   "cpu_us": 1458337,
+   "problems": 0
+  },
+  "dx-browsing-with-mail": {
+   "report": true,
+   "thread_tasks": 332,
+   "cpu_us": 4580347,
+   "problems": 0
+  },
+  "dx-browsing-with-media": {
+   "report": true,
+   "thread_tasks": 113,
+   "cpu_us": 8735465,
+   "problems": 0
+  },
+  "dx-browsing-with-meeting": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 49157119,
+   "problems": 0
+  },
+  "dx-browsing-with-ml-train": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 2645250,
+   "problems": 0
+  },
+  "dx-browsing-with-office": {
+   "report": true,
+   "thread_tasks": 575,
+   "cpu_us": 7473772,
+   "problems": 0
+  },
+  "dx-browsing-with-photo": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 759486,
+   "problems": 0
+  },
+  "dx-browsing-with-render": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 19190727,
+   "problems": 0
+  },
+  "dx-browsing-with-transcode": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 39310867,
+   "problems": 0
+  },
+  "dx-browsing-with-video-edit": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 3736170,
+   "problems": 0
+  },
+  "dx-compile-with-7z": {
+   "report": true,
+   "thread_tasks": 117,
+   "cpu_us": 102744768,
+   "problems": 0
+  },
+  "dx-compile-with-backup": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 37196222,
+   "problems": 0
+  },
+  "dx-compile-with-browsing": {
+   "report": true,
+   "thread_tasks": 314,
+   "cpu_us": 27034151,
+   "problems": 0
+  },
+  "dx-compile-with-dev": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 21522121,
+   "problems": 0
+  },
+  "dx-compile-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 222,
+   "cpu_us": 13886223,
+   "problems": 0
+  },
+  "dx-compile-with-gaming": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 22876605,
+   "problems": 0
+  },
+  "dx-compile-with-idle": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 35474070,
+   "problems": 0
+  },
+  "dx-compile-with-indexing": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 30250234,
+   "problems": 0
+  },
+  "dx-compile-with-mail": {
+   "report": true,
+   "thread_tasks": 350,
+   "cpu_us": 42076608,
+   "problems": 0
+  },
+  "dx-compile-with-media": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 41740176,
+   "problems": 0
+  },
+  "dx-compile-with-meeting": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 89855447,
+   "problems": 0
+  },
+  "dx-compile-with-ml-train": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 9114894,
+   "problems": 0
+  },
+  "dx-compile-with-office": {
+   "report": true,
+   "thread_tasks": 599,
+   "cpu_us": 43581873,
+   "problems": 0
+  },
+  "dx-compile-with-photo": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 32970244,
+   "problems": 0
+  },
+  "dx-compile-with-render": {
+   "report": true,
+   "thread_tasks": 159,
+   "cpu_us": 27369511,
+   "problems": 0
+  },
+  "dx-compile-with-transcode": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 68721438,
+   "problems": 0
+  },
+  "dx-compile-with-video-edit": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 36443397,
+   "problems": 0
+  },
+  "dx-dev-with-7z": {
+   "report": true,
+   "thread_tasks": 117,
+   "cpu_us": 87971407,
+   "problems": 0
+  },
+  "dx-dev-with-backup": {
+   "report": true,
+   "thread_tasks": 206,
+   "cpu_us": 40224828,
+   "problems": 0
+  },
+  "dx-dev-with-browsing": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 35622703,
+   "problems": 0
+  },
+  "dx-dev-with-compile": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 11032052,
+   "problems": 0
+  },
+  "dx-dev-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 220,
+   "cpu_us": 16562467,
+   "problems": 0
+  },
+  "dx-dev-with-gaming": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 21012240,
+   "problems": 0
+  },
+  "dx-dev-with-idle": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 41392111,
+   "problems": 0
+  },
+  "dx-dev-with-indexing": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 23591796,
+   "problems": 0
+  },
+  "dx-dev-with-mail": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 24052658,
+   "problems": 0
+  },
+  "dx-dev-with-media": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 47374336,
+   "problems": 0
+  },
+  "dx-dev-with-meeting": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 69744192,
+   "problems": 0
+  },
+  "dx-dev-with-ml-train": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 26217397,
+   "problems": 0
+  },
+  "dx-dev-with-office": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 31757502,
+   "problems": 0
+  },
+  "dx-dev-with-photo": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 31081497,
+   "problems": 0
+  },
+  "dx-dev-with-render": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 54751013,
+   "problems": 0
+  },
+  "dx-dev-with-transcode": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 70574372,
+   "problems": 0
+  },
+  "dx-dev-with-video-edit": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 30063503,
+   "problems": 0
+  },
+  "dx-gaming-with-7z": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 61600456,
+   "problems": 0
+  },
+  "dx-gaming-with-backup": {
+   "report": true,
+   "thread_tasks": 165,
+   "cpu_us": 17301450,
+   "problems": 0
+  },
+  "dx-gaming-with-browsing": {
+   "report": true,
+   "thread_tasks": 259,
+   "cpu_us": 3565569,
+   "problems": 0
+  },
+  "dx-gaming-with-compile": {
+   "report": true,
+   "thread_tasks": 128,
+   "cpu_us": 2452250,
+   "problems": 0
+  },
+  "dx-gaming-with-dev": {
+   "report": true,
+   "thread_tasks": 141,
+   "cpu_us": 2883293,
+   "problems": 0
+  },
+  "dx-gaming-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 167,
+   "cpu_us": 4747824,
+   "problems": 0
+  },
+  "dx-gaming-with-idle": {
+   "report": true,
+   "thread_tasks": 57,
+   "cpu_us": 1612856,
+   "problems": 0
+  },
+  "dx-gaming-with-indexing": {
+   "report": true,
+   "thread_tasks": 129,
+   "cpu_us": 2535682,
+   "problems": 0
+  },
+  "dx-gaming-with-mail": {
+   "report": true,
+   "thread_tasks": 294,
+   "cpu_us": 4575511,
+   "problems": 0
+  },
+  "dx-gaming-with-media": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 10029392,
+   "problems": 0
+  },
+  "dx-gaming-with-meeting": {
+   "report": true,
+   "thread_tasks": 172,
+   "cpu_us": 49770234,
+   "problems": 0
+  },
+  "dx-gaming-with-ml-train": {
+   "report": true,
+   "thread_tasks": 141,
+   "cpu_us": 2924759,
+   "problems": 0
+  },
+  "dx-gaming-with-office": {
+   "report": true,
+   "thread_tasks": 546,
+   "cpu_us": 8186916,
+   "problems": 0
+  },
+  "dx-gaming-with-photo": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 1598700,
+   "problems": 0
+  },
+  "dx-gaming-with-render": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 20150833,
+   "problems": 0
+  },
+  "dx-gaming-with-transcode": {
+   "report": true,
+   "thread_tasks": 115,
+   "cpu_us": 39656685,
+   "problems": 0
+  },
+  "dx-gaming-with-video-edit": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 4003751,
+   "problems": 0
+  },
+  "dx-idle-with-7z": {
+   "report": true,
+   "thread_tasks": 19,
+   "cpu_us": 60024560,
+   "problems": 0
+  },
+  "dx-idle-with-backup": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 14973135,
+   "problems": 0
+  },
+  "dx-idle-with-browsing": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 1936985,
+   "problems": 0
+  },
+  "dx-idle-with-compile": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 935512,
+   "problems": 0
+  },
+  "dx-idle-with-dev": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 855121,
+   "problems": 0
+  },
+  "dx-idle-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 3126370,
+   "problems": 0
+  },
+  "dx-idle-with-gaming": {
+   "report": true,
+   "thread_tasks": 615,
+   "cpu_us": 7885394,
+   "problems": 0
+  },
+  "dx-idle-with-indexing": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 849349,
+   "problems": 0
+  },
+  "dx-idle-with-mail": {
+   "report": true,
+   "thread_tasks": 249,
+   "cpu_us": 2987093,
+   "problems": 0
+  },
+  "dx-idle-with-media": {
+   "report": true,
+   "thread_tasks": 38,
+   "cpu_us": 7969000,
+   "problems": 0
+  },
+  "dx-idle-with-meeting": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 48194565,
+   "problems": 0
+  },
+  "dx-idle-with-ml-train": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 872242,
+   "problems": 0
+  },
+  "dx-idle-with-office": {
+   "report": true,
+   "thread_tasks": 501,
+   "cpu_us": 6577642,
+   "problems": 0
+  },
+  "dx-idle-with-photo": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 24653,
+   "problems": 0
+  },
+  "dx-idle-with-render": {
+   "report": true,
+   "thread_tasks": 61,
+   "cpu_us": 18573053,
+   "problems": 0
+  },
+  "dx-idle-with-transcode": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 38079110,
+   "problems": 0
+  },
+  "dx-idle-with-video-edit": {
+   "report": true,
+   "thread_tasks": 47,
+   "cpu_us": 2232049,
+   "problems": 0
+  },
+  "dx-indexing-with-7z": {
+   "report": true,
+   "thread_tasks": 117,
+   "cpu_us": 81677619,
+   "problems": 0
+  },
+  "dx-indexing-with-backup": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 36936560,
+   "problems": 0
+  },
+  "dx-indexing-with-browsing": {
+   "report": true,
+   "thread_tasks": 312,
+   "cpu_us": 27981903,
+   "problems": 0
+  },
+  "dx-indexing-with-compile": {
+   "report": true,
+   "thread_tasks": 183,
+   "cpu_us": 21586080,
+   "problems": 0
+  },
+  "dx-indexing-with-dev": {
+   "report": true,
+   "thread_tasks": 182,
+   "cpu_us": 44437115,
+   "problems": 0
+  },
+  "dx-indexing-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 222,
+   "cpu_us": 25679213,
+   "problems": 0
+  },
+  "dx-indexing-with-gaming": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 39683798,
+   "problems": 0
+  },
+  "dx-indexing-with-idle": {
+   "report": true,
+   "thread_tasks": 114,
+   "cpu_us": 24190013,
+   "problems": 0
+  },
+  "dx-indexing-with-mail": {
+   "report": true,
+   "thread_tasks": 348,
+   "cpu_us": 34389618,
+   "problems": 0
+  },
+  "dx-indexing-with-media": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 28010385,
+   "problems": 0
+  },
+  "dx-indexing-with-meeting": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 89008947,
+   "problems": 0
+  },
+  "dx-indexing-with-ml-train": {
+   "report": true,
+   "thread_tasks": 183,
+   "cpu_us": 40940252,
+   "problems": 0
+  },
+  "dx-indexing-with-office": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 44499412,
+   "problems": 0
+  },
+  "dx-indexing-with-photo": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 17430731,
+   "problems": 0
+  },
+  "dx-indexing-with-render": {
+   "report": true,
+   "thread_tasks": 161,
+   "cpu_us": 49169914,
+   "problems": 0
+  },
+  "dx-indexing-with-transcode": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 54884217,
+   "problems": 0
+  },
+  "dx-indexing-with-video-edit": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 13100907,
+   "problems": 0
+  },
+  "dx-mail-with-7z": {
+   "report": true,
+   "thread_tasks": 423,
+   "cpu_us": 63587175,
+   "problems": 0
+  },
+  "dx-mail-with-backup": {
+   "report": true,
+   "thread_tasks": 515,
+   "cpu_us": 18054350,
+   "problems": 0
+  },
+  "dx-mail-with-browsing": {
+   "report": true,
+   "thread_tasks": 616,
+   "cpu_us": 5629561,
+   "problems": 0
+  },
+  "dx-mail-with-compile": {
+   "report": true,
+   "thread_tasks": 481,
+   "cpu_us": 3519199,
+   "problems": 0
+  },
+  "dx-mail-with-dev": {
+   "report": true,
+   "thread_tasks": 482,
+   "cpu_us": 4189009,
+   "problems": 0
+  },
+  "dx-mail-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 527,
+   "cpu_us": 6056400,
+   "problems": 0
+  },
+  "dx-mail-with-gaming": {
+   "report": true,
+   "thread_tasks": 1010,
+   "cpu_us": 10655892,
+   "problems": 0
+  },
+  "dx-mail-with-idle": {
+   "report": true,
+   "thread_tasks": 407,
+   "cpu_us": 3138811,
+   "problems": 0
+  },
+  "dx-mail-with-indexing": {
+   "report": true,
+   "thread_tasks": 478,
+   "cpu_us": 3791759,
+   "problems": 0
+  },
+  "dx-mail-with-media": {
+   "report": true,
+   "thread_tasks": 440,
+   "cpu_us": 11036606,
+   "problems": 0
+  },
+  "dx-mail-with-meeting": {
+   "report": true,
+   "thread_tasks": 539,
+   "cpu_us": 50914082,
+   "problems": 0
+  },
+  "dx-mail-with-ml-train": {
+   "report": true,
+   "thread_tasks": 486,
+   "cpu_us": 3678265,
+   "problems": 0
+  },
+  "dx-mail-with-office": {
+   "report": true,
+   "thread_tasks": 898,
+   "cpu_us": 9276180,
+   "problems": 0
+  },
+  "dx-mail-with-photo": {
+   "report": true,
+   "thread_tasks": 414,
+   "cpu_us": 3096837,
+   "problems": 0
+  },
+  "dx-mail-with-render": {
+   "report": true,
+   "thread_tasks": 466,
+   "cpu_us": 21255061,
+   "problems": 0
+  },
+  "dx-mail-with-transcode": {
+   "report": true,
+   "thread_tasks": 466,
+   "cpu_us": 41727306,
+   "problems": 0
+  },
+  "dx-mail-with-video-edit": {
+   "report": true,
+   "thread_tasks": 455,
+   "cpu_us": 4728707,
+   "problems": 0
+  },
+  "dx-media-with-7z": {
+   "report": true,
+   "thread_tasks": 31,
+   "cpu_us": 75074505,
+   "problems": 0
+  },
+  "dx-media-with-backup": {
+   "report": true,
+   "thread_tasks": 118,
+   "cpu_us": 30173180,
+   "problems": 0
+  },
+  "dx-media-with-browsing": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 17264021,
+   "problems": 0
+  },
+  "dx-media-with-compile": {
+   "report": true,
+   "thread_tasks": 98,
+   "cpu_us": 16344543,
+   "problems": 0
+  },
+  "dx-media-with-dev": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 15940066,
+   "problems": 0
+  },
+  "dx-media-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 134,
+   "cpu_us": 18619393,
+   "problems": 0
+  },
+  "dx-media-with-gaming": {
+   "report": true,
+   "thread_tasks": 627,
+   "cpu_us": 23366760,
+   "problems": 0
+  },
+  "dx-media-with-idle": {
+   "report": true,
+   "thread_tasks": 24,
+   "cpu_us": 15536070,
+   "problems": 0
+  },
+  "dx-media-with-indexing": {
+   "report": true,
+   "thread_tasks": 98,
+   "cpu_us": 16301846,
+   "problems": 0
+  },
+  "dx-media-with-mail": {
+   "report": true,
+   "thread_tasks": 261,
+   "cpu_us": 18317235,
+   "problems": 0
+  },
+  "dx-media-with-meeting": {
+   "report": true,
+   "thread_tasks": 139,
+   "cpu_us": 63712166,
+   "problems": 0
+  },
+  "dx-media-with-ml-train": {
+   "report": true,
+   "thread_tasks": 98,
+   "cpu_us": 16432314,
+   "problems": 0
+  },
+  "dx-media-with-office": {
+   "report": true,
+   "thread_tasks": 513,
+   "cpu_us": 22112839,
+   "problems": 0
+  },
+  "dx-media-with-photo": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 15406609,
+   "problems": 0
+  },
+  "dx-media-with-render": {
+   "report": true,
+   "thread_tasks": 73,
+   "cpu_us": 33735619,
+   "problems": 0
+  },
+  "dx-media-with-transcode": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 53978868,
+   "problems": 0
+  },
+  "dx-media-with-video-edit": {
+   "report": true,
+   "thread_tasks": 59,
+   "cpu_us": 17436036,
+   "problems": 0
+  },
+  "dx-meeting-with-7z": {
+   "report": true,
+   "thread_tasks": 102,
+   "cpu_us": 97186095,
+   "problems": 0
+  },
+  "dx-meeting-with-backup": {
+   "report": true,
+   "thread_tasks": 189,
+   "cpu_us": 52144454,
+   "problems": 0
+  },
+  "dx-meeting-with-browsing": {
+   "report": true,
+   "thread_tasks": 297,
+   "cpu_us": 18266602,
+   "problems": 0
+  },
+  "dx-meeting-with-compile": {
+   "report": true,
+   "thread_tasks": 166,
+   "cpu_us": 38022085,
+   "problems": 0
+  },
+  "dx-meeting-with-dev": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 16079379,
+   "problems": 0
+  },
+  "dx-meeting-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 31068479,
+   "problems": 0
+  },
+  "dx-meeting-with-gaming": {
+   "report": true,
+   "thread_tasks": 698,
+   "cpu_us": 23176609,
+   "problems": 0
+  },
+  "dx-meeting-with-idle": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 37339225,
+   "problems": 0
+  },
+  "dx-meeting-with-indexing": {
+   "report": true,
+   "thread_tasks": 166,
+   "cpu_us": 16194790,
+   "problems": 0
+  },
+  "dx-meeting-with-mail": {
+   "report": true,
+   "thread_tasks": 332,
+   "cpu_us": 18147716,
+   "problems": 0
+  },
+  "dx-meeting-with-media": {
+   "report": true,
+   "thread_tasks": 121,
+   "cpu_us": 32501453,
+   "problems": 0
+  },
+  "dx-meeting-with-ml-train": {
+   "report": true,
+   "thread_tasks": 166,
+   "cpu_us": 16141356,
+   "problems": 0
+  },
+  "dx-meeting-with-office": {
+   "report": true,
+   "thread_tasks": 584,
+   "cpu_us": 32500874,
+   "problems": 0
+  },
+  "dx-meeting-with-photo": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 15247692,
+   "problems": 0
+  },
+  "dx-meeting-with-render": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 55451417,
+   "problems": 0
+  },
+  "dx-meeting-with-transcode": {
+   "report": true,
+   "thread_tasks": 153,
+   "cpu_us": 53239719,
+   "problems": 0
+  },
+  "dx-meeting-with-video-edit": {
+   "report": true,
+   "thread_tasks": 130,
+   "cpu_us": 17392197,
+   "problems": 0
+  },
+  "dx-ml-train-with-7z": {
+   "report": true,
+   "thread_tasks": 117,
+   "cpu_us": 88480553,
+   "problems": 0
+  },
+  "dx-ml-train-with-backup": {
+   "report": true,
+   "thread_tasks": 204,
+   "cpu_us": 29696494,
+   "problems": 0
+  },
+  "dx-ml-train-with-browsing": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 44311239,
+   "problems": 0
+  },
+  "dx-ml-train-with-compile": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 33204391,
+   "problems": 0
+  },
+  "dx-ml-train-with-dev": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 28221678,
+   "problems": 0
+  },
+  "dx-ml-train-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 223,
+   "cpu_us": 32758949,
+   "problems": 0
+  },
+  "dx-ml-train-with-gaming": {
+   "report": true,
+   "thread_tasks": 714,
+   "cpu_us": 22279778,
+   "problems": 0
+  },
+  "dx-ml-train-with-idle": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 31148572,
+   "problems": 0
+  },
+  "dx-ml-train-with-indexing": {
+   "report": true,
+   "thread_tasks": 182,
+   "cpu_us": 13969970,
+   "problems": 0
+  },
+  "dx-ml-train-with-mail": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 27224715,
+   "problems": 0
+  },
+  "dx-ml-train-with-media": {
+   "report": true,
+   "thread_tasks": 138,
+   "cpu_us": 34228305,
+   "problems": 0
+  },
+  "dx-ml-train-with-meeting": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 84910751,
+   "problems": 0
+  },
+  "dx-ml-train-with-office": {
+   "report": true,
+   "thread_tasks": 602,
+   "cpu_us": 29419960,
+   "problems": 0
+  },
+  "dx-ml-train-with-photo": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 44003505,
+   "problems": 0
+  },
+  "dx-ml-train-with-render": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 54606901,
+   "problems": 0
+  },
+  "dx-ml-train-with-transcode": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 65541012,
+   "problems": 0
+  },
+  "dx-ml-train-with-video-edit": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 31939273,
+   "problems": 0
+  },
+  "dx-office-with-7z": {
+   "report": true,
+   "thread_tasks": 118,
+   "cpu_us": 62491757,
+   "problems": 0
+  },
+  "dx-office-with-backup": {
+   "report": true,
+   "thread_tasks": 204,
+   "cpu_us": 16783257,
+   "problems": 0
+  },
+  "dx-office-with-browsing": {
+   "report": true,
+   "thread_tasks": 328,
+   "cpu_us": 3413337,
+   "problems": 0
+  },
+  "dx-office-with-compile": {
+   "report": true,
+   "thread_tasks": 180,
+   "cpu_us": 2994063,
+   "problems": 0
+  },
+  "dx-office-with-dev": {
+   "report": true,
+   "thread_tasks": 183,
+   "cpu_us": 3311415,
+   "problems": 0
+  },
+  "dx-office-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 219,
+   "cpu_us": 3704909,
+   "problems": 0
+  },
+  "dx-office-with-gaming": {
+   "report": true,
+   "thread_tasks": 712,
+   "cpu_us": 8844681,
+   "problems": 0
+  },
+  "dx-office-with-idle": {
+   "report": true,
+   "thread_tasks": 126,
+   "cpu_us": 2149362,
+   "problems": 0
+  },
+  "dx-office-with-indexing": {
+   "report": true,
+   "thread_tasks": 181,
+   "cpu_us": 2089059,
+   "problems": 0
+  },
+  "dx-office-with-mail": {
+   "report": true,
+   "thread_tasks": 348,
+   "cpu_us": 4822968,
+   "problems": 0
+  },
+  "dx-office-with-media": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 10510462,
+   "problems": 0
+  },
+  "dx-office-with-meeting": {
+   "report": true,
+   "thread_tasks": 233,
+   "cpu_us": 48699893,
+   "problems": 0
+  },
+  "dx-office-with-ml-train": {
+   "report": true,
+   "thread_tasks": 182,
+   "cpu_us": 2285420,
+   "problems": 0
+  },
+  "dx-office-with-photo": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 1950226,
+   "problems": 0
+  },
+  "dx-office-with-render": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 19836198,
+   "problems": 0
+  },
+  "dx-office-with-transcode": {
+   "report": true,
+   "thread_tasks": 167,
+   "cpu_us": 40465077,
+   "problems": 0
+  },
+  "dx-office-with-video-edit": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 2869748,
+   "problems": 0
+  },
+  "dx-photo-with-7z": {
+   "report": true,
+   "thread_tasks": 16,
+   "cpu_us": 62767972,
+   "problems": 0
+  },
+  "dx-photo-with-backup": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 17762214,
+   "problems": 0
+  },
+  "dx-photo-with-browsing": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 4563302,
+   "problems": 0
+  },
+  "dx-photo-with-compile": {
+   "report": true,
+   "thread_tasks": 80,
+   "cpu_us": 3549276,
+   "problems": 0
+  },
+  "dx-photo-with-dev": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 3854552,
+   "problems": 0
+  },
+  "dx-photo-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 119,
+   "cpu_us": 5822309,
+   "problems": 0
+  },
+  "dx-photo-with-gaming": {
+   "report": true,
+   "thread_tasks": 612,
+   "cpu_us": 10685724,
+   "problems": 0
+  },
+  "dx-photo-with-idle": {
+   "report": true,
+   "thread_tasks": 9,
+   "cpu_us": 2764425,
+   "problems": 0
+  },
+  "dx-photo-with-indexing": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 3695038,
+   "problems": 0
+  },
+  "dx-photo-with-mail": {
+   "report": true,
+   "thread_tasks": 246,
+   "cpu_us": 5701278,
+   "problems": 0
+  },
+  "dx-photo-with-media": {
+   "report": true,
+   "thread_tasks": 35,
+   "cpu_us": 10662197,
+   "problems": 0
+  },
+  "dx-photo-with-meeting": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 50996642,
+   "problems": 0
+  },
+  "dx-photo-with-ml-train": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 3792417,
+   "problems": 0
+  },
+  "dx-photo-with-office": {
+   "report": true,
+   "thread_tasks": 498,
+   "cpu_us": 9328184,
+   "problems": 0
+  },
+  "dx-photo-with-render": {
+   "report": true,
+   "thread_tasks": 58,
+   "cpu_us": 21283413,
+   "problems": 0
+  },
+  "dx-photo-with-transcode": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 41304124,
+   "problems": 0
+  },
+  "dx-photo-with-video-edit": {
+   "report": true,
+   "thread_tasks": 44,
+   "cpu_us": 4945613,
+   "problems": 0
+  },
+  "dx-render-with-7z": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 127437166,
+   "problems": 0
+  },
+  "dx-render-with-backup": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 81408295,
+   "problems": 0
+  },
+  "dx-render-with-browsing": {
+   "report": true,
+   "thread_tasks": 294,
+   "cpu_us": 70563518,
+   "problems": 0
+  },
+  "dx-render-with-compile": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 65916151,
+   "problems": 0
+  },
+  "dx-render-with-dev": {
+   "report": true,
+   "thread_tasks": 163,
+   "cpu_us": 67405235,
+   "problems": 0
+  },
+  "dx-render-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 200,
+   "cpu_us": 71417341,
+   "problems": 0
+  },
+  "dx-render-with-gaming": {
+   "report": true,
+   "thread_tasks": 694,
+   "cpu_us": 72871618,
+   "problems": 0
+  },
+  "dx-render-with-idle": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 64262802,
+   "problems": 0
+  },
+  "dx-render-with-indexing": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 65747485,
+   "problems": 0
+  },
+  "dx-render-with-mail": {
+   "report": true,
+   "thread_tasks": 329,
+   "cpu_us": 70805084,
+   "problems": 0
+  },
+  "dx-render-with-media": {
+   "report": true,
+   "thread_tasks": 114,
+   "cpu_us": 73249806,
+   "problems": 0
+  },
+  "dx-render-with-meeting": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 114147080,
+   "problems": 0
+  },
+  "dx-render-with-ml-train": {
+   "report": true,
+   "thread_tasks": 158,
+   "cpu_us": 67886140,
+   "problems": 0
+  },
+  "dx-render-with-office": {
+   "report": true,
+   "thread_tasks": 576,
+   "cpu_us": 73416011,
+   "problems": 0
+  },
+  "dx-render-with-photo": {
+   "report": true,
+   "thread_tasks": 85,
+   "cpu_us": 66955822,
+   "problems": 0
+  },
+  "dx-render-with-transcode": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 105049544,
+   "problems": 0
+  },
+  "dx-render-with-video-edit": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 67017786,
+   "problems": 0
+  },
+  "dx-transcode-with-7z": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 185213613,
+   "problems": 0
+  },
+  "dx-transcode-with-backup": {
+   "report": true,
+   "thread_tasks": 192,
+   "cpu_us": 140502268,
+   "problems": 0
+  },
+  "dx-transcode-with-browsing": {
+   "report": true,
+   "thread_tasks": 299,
+   "cpu_us": 126346821,
+   "problems": 0
+  },
+  "dx-transcode-with-compile": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 121880894,
+   "problems": 0
+  },
+  "dx-transcode-with-dev": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 124352249,
+   "problems": 0
+  },
+  "dx-transcode-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 125066510,
+   "problems": 0
+  },
+  "dx-transcode-with-gaming": {
+   "report": true,
+   "thread_tasks": 700,
+   "cpu_us": 132079268,
+   "problems": 0
+  },
+  "dx-transcode-with-idle": {
+   "report": true,
+   "thread_tasks": 100,
+   "cpu_us": 123570155,
+   "problems": 0
+  },
+  "dx-transcode-with-indexing": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 124982292,
+   "problems": 0
+  },
+  "dx-transcode-with-mail": {
+   "report": true,
+   "thread_tasks": 337,
+   "cpu_us": 128309209,
+   "problems": 0
+  },
+  "dx-transcode-with-media": {
+   "report": true,
+   "thread_tasks": 126,
+   "cpu_us": 131302959,
+   "problems": 0
+  },
+  "dx-transcode-with-meeting": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 171493059,
+   "problems": 0
+  },
+  "dx-transcode-with-ml-train": {
+   "report": true,
+   "thread_tasks": 172,
+   "cpu_us": 125084399,
+   "problems": 0
+  },
+  "dx-transcode-with-office": {
+   "report": true,
+   "thread_tasks": 586,
+   "cpu_us": 129589313,
+   "problems": 0
+  },
+  "dx-transcode-with-photo": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 122461321,
+   "problems": 0
+  },
+  "dx-transcode-with-render": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 140379868,
+   "problems": 0
+  },
+  "dx-transcode-with-video-edit": {
+   "report": true,
+   "thread_tasks": 134,
+   "cpu_us": 127172283,
+   "problems": 0
+  },
+  "dx-video-edit-with-7z": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 112132437,
+   "problems": 0
+  },
+  "dx-video-edit-with-backup": {
+   "report": true,
+   "thread_tasks": 167,
+   "cpu_us": 65650731,
+   "problems": 0
+  },
+  "dx-video-edit-with-browsing": {
+   "report": true,
+   "thread_tasks": 280,
+   "cpu_us": 53610606,
+   "problems": 0
+  },
+  "dx-video-edit-with-compile": {
+   "report": true,
+   "thread_tasks": 149,
+   "cpu_us": 49799128,
+   "problems": 0
+  },
+  "dx-video-edit-with-dev": {
+   "report": true,
+   "thread_tasks": 152,
+   "cpu_us": 51294304,
+   "problems": 0
+  },
+  "dx-video-edit-with-element-desktop": {
+   "report": true,
+   "thread_tasks": 183,
+   "cpu_us": 54123453,
+   "problems": 0
+  },
+  "dx-video-edit-with-gaming": {
+   "report": true,
+   "thread_tasks": 679,
+   "cpu_us": 57639714,
+   "problems": 0
+  },
+  "dx-video-edit-with-idle": {
+   "report": true,
+   "thread_tasks": 75,
+   "cpu_us": 50594258,
+   "problems": 0
+  },
+  "dx-video-edit-with-indexing": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 49732920,
+   "problems": 0
+  },
+  "dx-video-edit-with-mail": {
+   "report": true,
+   "thread_tasks": 314,
+   "cpu_us": 54510161,
+   "problems": 0
+  },
+  "dx-video-edit-with-media": {
+   "report": true,
+   "thread_tasks": 102,
+   "cpu_us": 56587848,
+   "problems": 0
+  },
+  "dx-video-edit-with-meeting": {
+   "report": true,
+   "thread_tasks": 191,
+   "cpu_us": 98258585,
+   "problems": 0
+  },
+  "dx-video-edit-with-ml-train": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 52382125,
+   "problems": 0
+  },
+  "dx-video-edit-with-office": {
+   "report": true,
+   "thread_tasks": 567,
+   "cpu_us": 57246946,
+   "problems": 0
+  },
+  "dx-video-edit-with-photo": {
+   "report": true,
+   "thread_tasks": 68,
+   "cpu_us": 49629886,
+   "problems": 0
+  },
+  "dx-video-edit-with-render": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 67446284,
+   "problems": 0
+  },
+  "dx-video-edit-with-transcode": {
+   "report": true,
+   "thread_tasks": 134,
+   "cpu_us": 86204557,
+   "problems": 0
+  }
+ }
+}

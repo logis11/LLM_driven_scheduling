@@ -1,0 +1,395 @@
+{
+ "files": 64,
+ "placements": 96,
+ "thread_tasks": 6250,
+ "cpu_us": 1260625056,
+ "outside_waits": 1424432,
+ "waits_paired": 274959,
+ "problems": [],
+ "per_file": {
+  "fl-backup-t4-all": {
+   "report": true,
+   "thread_tasks": 130,
+   "cpu_us": 39918644,
+   "problems": 0
+  },
+  "fl-backup-t4-focus": {
+   "report": true,
+   "thread_tasks": 130,
+   "cpu_us": 41068674,
+   "problems": 0
+  },
+  "fl-backup-t4-others": {
+   "report": true,
+   "thread_tasks": 129,
+   "cpu_us": 41878971,
+   "problems": 0
+  },
+  "fl-backup-t5-all": {
+   "report": true,
+   "thread_tasks": 131,
+   "cpu_us": 40816708,
+   "problems": 0
+  },
+  "fl-backup-t5-focus": {
+   "report": true,
+   "thread_tasks": 128,
+   "cpu_us": 39917599,
+   "problems": 0
+  },
+  "fl-backup-t5-others": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 41318381,
+   "problems": 0
+  },
+  "fl-browsing-t4-all": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 534262,
+   "problems": 0
+  },
+  "fl-browsing-t5-all": {
+   "report": true,
+   "thread_tasks": 87,
+   "cpu_us": 985284,
+   "problems": 0
+  },
+  "fl-compile-t4-all": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 3429410,
+   "problems": 0
+  },
+  "fl-compile-t4-focus": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 9445861,
+   "problems": 0
+  },
+  "fl-compile-t4-others": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 17757937,
+   "problems": 0
+  },
+  "fl-compile-t5-all": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 17166237,
+   "problems": 0
+  },
+  "fl-compile-t5-focus": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 17211750,
+   "problems": 0
+  },
+  "fl-compile-t5-others": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 13092368,
+   "problems": 0
+  },
+  "fl-dev-t4-all": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 12843023,
+   "problems": 0
+  },
+  "fl-dev-t5-all": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 11813455,
+   "problems": 0
+  },
+  "fl-gaming-t4-all": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 803388,
+   "problems": 0
+  },
+  "fl-gaming-t4-focus": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 904843,
+   "problems": 0
+  },
+  "fl-gaming-t4-others": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 1067221,
+   "problems": 0
+  },
+  "fl-gaming-t5-all": {
+   "report": true,
+   "thread_tasks": 64,
+   "cpu_us": 993212,
+   "problems": 0
+  },
+  "fl-gaming-t5-focus": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 797403,
+   "problems": 0
+  },
+  "fl-gaming-t5-others": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 810432,
+   "problems": 0
+  },
+  "fl-idle-t4-all": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 12379,
+   "problems": 0
+  },
+  "fl-idle-t5-all": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 12516,
+   "problems": 0
+  },
+  "fl-indexing-t4-all": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 13755193,
+   "problems": 0
+  },
+  "fl-indexing-t4-focus": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 21854652,
+   "problems": 0
+  },
+  "fl-indexing-t4-others": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 1398975,
+   "problems": 0
+  },
+  "fl-indexing-t5-all": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 14238771,
+   "problems": 0
+  },
+  "fl-indexing-t5-focus": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 14657134,
+   "problems": 0
+  },
+  "fl-indexing-t5-others": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 22779055,
+   "problems": 0
+  },
+  "fl-mail-t4-all": {
+   "report": true,
+   "thread_tasks": 412,
+   "cpu_us": 2781757,
+   "problems": 0
+  },
+  "fl-mail-t5-all": {
+   "report": true,
+   "thread_tasks": 407,
+   "cpu_us": 2609156,
+   "problems": 0
+  },
+  "fl-media-t4-all": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7518314,
+   "problems": 0
+  },
+  "fl-media-t5-all": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7636610,
+   "problems": 0
+  },
+  "fl-meeting-t4-all": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 7620804,
+   "problems": 0
+  },
+  "fl-meeting-t5-all": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 8576585,
+   "problems": 0
+  },
+  "fl-ml-train-t4-all": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 14180470,
+   "problems": 0
+  },
+  "fl-ml-train-t4-focus": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 5990704,
+   "problems": 0
+  },
+  "fl-ml-train-t4-others": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 3015930,
+   "problems": 0
+  },
+  "fl-ml-train-t5-all": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 17229767,
+   "problems": 0
+  },
+  "fl-ml-train-t5-focus": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 7374840,
+   "problems": 0
+  },
+  "fl-ml-train-t5-others": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 18228468,
+   "problems": 0
+  },
+  "fl-office-t4-all": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 554522,
+   "problems": 0
+  },
+  "fl-office-t4-focus": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 1187407,
+   "problems": 0
+  },
+  "fl-office-t4-others": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 592777,
+   "problems": 0
+  },
+  "fl-office-t5-all": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 776554,
+   "problems": 0
+  },
+  "fl-office-t5-focus": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 355466,
+   "problems": 0
+  },
+  "fl-office-t5-others": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 451711,
+   "problems": 0
+  },
+  "fl-photo-t4-all": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2644999,
+   "problems": 0
+  },
+  "fl-photo-t5-all": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2587072,
+   "problems": 0
+  },
+  "fl-render-t4-all": {
+   "report": true,
+   "thread_tasks": 86,
+   "cpu_us": 43798717,
+   "problems": 0
+  },
+  "fl-render-t4-focus": {
+   "report": true,
+   "thread_tasks": 86,
+   "cpu_us": 43818710,
+   "problems": 0
+  },
+  "fl-render-t4-others": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 44947138,
+   "problems": 0
+  },
+  "fl-render-t5-all": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 43587483,
+   "problems": 0
+  },
+  "fl-render-t5-focus": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 44656108,
+   "problems": 0
+  },
+  "fl-render-t5-others": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 44329432,
+   "problems": 0
+  },
+  "fl-transcode-t4-all": {
+   "report": true,
+   "thread_tasks": 93,
+   "cpu_us": 63711610,
+   "problems": 0
+  },
+  "fl-transcode-t4-focus": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 64340926,
+   "problems": 0
+  },
+  "fl-transcode-t4-others": {
+   "report": true,
+   "thread_tasks": 94,
+   "cpu_us": 63758053,
+   "problems": 0
+  },
+  "fl-transcode-t5-all": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 64096266,
+   "problems": 0
+  },
+  "fl-transcode-t5-focus": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 63847920,
+   "problems": 0
+  },
+  "fl-transcode-t5-others": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 64350446,
+   "problems": 0
+  },
+  "fl-video-edit-t4-all": {
+   "report": true,
+   "thread_tasks": 68,
+   "cpu_us": 28065606,
+   "problems": 0
+  },
+  "fl-video-edit-t5-all": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 28118990,
+   "problems": 0
+  }
+ }
+}

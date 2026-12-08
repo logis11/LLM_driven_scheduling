@@ -1,0 +1,155 @@
+{
+ "files": 24,
+ "placements": 256,
+ "thread_tasks": 57118,
+ "cpu_us": 1189659236,
+ "outside_waits": 2862077,
+ "waits_paired": 170067,
+ "problems": [],
+ "per_file": {
+  "flap-mail-to-gaming-10s-measurement": {
+   "report": true,
+   "thread_tasks": 3822,
+   "cpu_us": 23686715,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-10s-tuning": {
+   "report": true,
+   "thread_tasks": 3817,
+   "cpu_us": 24895034,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-2s-measurement": {
+   "report": true,
+   "thread_tasks": 3817,
+   "cpu_us": 12671398,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-2s-tuning": {
+   "report": true,
+   "thread_tasks": 3815,
+   "cpu_us": 12416341,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-30s-measurement": {
+   "report": true,
+   "thread_tasks": 3822,
+   "cpu_us": 43387325,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-30s-tuning": {
+   "report": true,
+   "thread_tasks": 3812,
+   "cpu_us": 43737882,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-5s-measurement": {
+   "report": true,
+   "thread_tasks": 3817,
+   "cpu_us": 23803312,
+   "problems": 0
+  },
+  "flap-mail-to-gaming-5s-tuning": {
+   "report": true,
+   "thread_tasks": 3816,
+   "cpu_us": 23797591,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-10s-measurement": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 46672161,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-10s-tuning": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 24830207,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-2s-measurement": {
+   "report": true,
+   "thread_tasks": 573,
+   "cpu_us": 10230829,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-2s-tuning": {
+   "report": true,
+   "thread_tasks": 573,
+   "cpu_us": 10220837,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-30s-measurement": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 90577786,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-30s-tuning": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 90408645,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-5s-measurement": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 43394685,
+   "problems": 0
+  },
+  "flap-meeting-to-photo-5s-tuning": {
+   "report": true,
+   "thread_tasks": 585,
+   "cpu_us": 41739910,
+   "problems": 0
+  },
+  "flap-render-to-gaming-10s-measurement": {
+   "report": true,
+   "thread_tasks": 2741,
+   "cpu_us": 73027656,
+   "problems": 0
+  },
+  "flap-render-to-gaming-10s-tuning": {
+   "report": true,
+   "thread_tasks": 2742,
+   "cpu_us": 74306219,
+   "problems": 0
+  },
+  "flap-render-to-gaming-2s-measurement": {
+   "report": true,
+   "thread_tasks": 2738,
+   "cpu_us": 56689706,
+   "problems": 0
+  },
+  "flap-render-to-gaming-2s-tuning": {
+   "report": true,
+   "thread_tasks": 2740,
+   "cpu_us": 55406333,
+   "problems": 0
+  },
+  "flap-render-to-gaming-30s-measurement": {
+   "report": true,
+   "thread_tasks": 2740,
+   "cpu_us": 112640972,
+   "problems": 0
+  },
+  "flap-render-to-gaming-30s-tuning": {
+   "report": true,
+   "thread_tasks": 2741,
+   "cpu_us": 113938819,
+   "problems": 0
+  },
+  "flap-render-to-gaming-5s-measurement": {
+   "report": true,
+   "thread_tasks": 2740,
+   "cpu_us": 68652687,
+   "problems": 0
+  },
+  "flap-render-to-gaming-5s-tuning": {
+   "report": true,
+   "thread_tasks": 2742,
+   "cpu_us": 68526186,
+   "problems": 0
+  }
+ }
+}

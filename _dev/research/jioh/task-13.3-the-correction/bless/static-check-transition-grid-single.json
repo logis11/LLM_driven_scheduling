@@ -1,0 +1,2891 @@
+{
+ "files": 480,
+ "placements": 1320,
+ "thread_tasks": 119310,
+ "cpu_us": 14972347485,
+ "outside_waits": 26935663,
+ "waits_paired": 3236800,
+ "problems": [],
+ "per_file": {
+  "tr-backup-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 336,
+   "cpu_us": 42615927,
+   "problems": 0
+  },
+  "tr-backup-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 339,
+   "cpu_us": 56319014,
+   "problems": 0
+  },
+  "tr-backup-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 236,
+   "cpu_us": 50217616,
+   "problems": 0
+  },
+  "tr-backup-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 237,
+   "cpu_us": 70254471,
+   "problems": 0
+  },
+  "tr-backup-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 233,
+   "cpu_us": 53188385,
+   "problems": 0
+  },
+  "tr-backup-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 234,
+   "cpu_us": 63272920,
+   "problems": 0
+  },
+  "tr-backup-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 737,
+   "cpu_us": 49025064,
+   "problems": 0
+  },
+  "tr-backup-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 739,
+   "cpu_us": 62453300,
+   "problems": 0
+  },
+  "tr-backup-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 135,
+   "cpu_us": 40180207,
+   "problems": 0
+  },
+  "tr-backup-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 138,
+   "cpu_us": 55428213,
+   "problems": 0
+  },
+  "tr-backup-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 234,
+   "cpu_us": 48756756,
+   "problems": 0
+  },
+  "tr-backup-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 237,
+   "cpu_us": 66616464,
+   "problems": 0
+  },
+  "tr-backup-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 372,
+   "cpu_us": 43705169,
+   "problems": 0
+  },
+  "tr-backup-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 373,
+   "cpu_us": 56656465,
+   "problems": 0
+  },
+  "tr-backup-to-media-departs": {
+   "report": true,
+   "thread_tasks": 162,
+   "cpu_us": 49868057,
+   "problems": 0
+  },
+  "tr-backup-to-media-focus": {
+   "report": true,
+   "thread_tasks": 159,
+   "cpu_us": 61870562,
+   "problems": 0
+  },
+  "tr-backup-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 250,
+   "cpu_us": 88767505,
+   "problems": 0
+  },
+  "tr-backup-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 252,
+   "cpu_us": 102796745,
+   "problems": 0
+  },
+  "tr-backup-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 238,
+   "cpu_us": 47334626,
+   "problems": 0
+  },
+  "tr-backup-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 235,
+   "cpu_us": 70357646,
+   "problems": 0
+  },
+  "tr-backup-to-office-departs": {
+   "report": true,
+   "thread_tasks": 624,
+   "cpu_us": 46761001,
+   "problems": 0
+  },
+  "tr-backup-to-office-focus": {
+   "report": true,
+   "thread_tasks": 624,
+   "cpu_us": 61541520,
+   "problems": 0
+  },
+  "tr-backup-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 135,
+   "cpu_us": 43884235,
+   "problems": 0
+  },
+  "tr-backup-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 135,
+   "cpu_us": 57550476,
+   "problems": 0
+  },
+  "tr-backup-to-render-departs": {
+   "report": true,
+   "thread_tasks": 183,
+   "cpu_us": 58198732,
+   "problems": 0
+  },
+  "tr-backup-to-render-focus": {
+   "report": true,
+   "thread_tasks": 184,
+   "cpu_us": 72751166,
+   "problems": 0
+  },
+  "tr-backup-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 193,
+   "cpu_us": 79501084,
+   "problems": 0
+  },
+  "tr-backup-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 194,
+   "cpu_us": 91904789,
+   "problems": 0
+  },
+  "tr-backup-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 43233016,
+   "problems": 0
+  },
+  "tr-backup-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 56208411,
+   "problems": 0
+  },
+  "tr-browsing-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 190,
+   "cpu_us": 16012541,
+   "problems": 0
+  },
+  "tr-browsing-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 189,
+   "cpu_us": 15867529,
+   "problems": 0
+  },
+  "tr-browsing-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 21694279,
+   "problems": 0
+  },
+  "tr-browsing-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 20599637,
+   "problems": 0
+  },
+  "tr-browsing-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 4472302,
+   "problems": 0
+  },
+  "tr-browsing-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 16668718,
+   "problems": 0
+  },
+  "tr-browsing-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 699,
+   "cpu_us": 8562753,
+   "problems": 0
+  },
+  "tr-browsing-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 704,
+   "cpu_us": 8715996,
+   "problems": 0
+  },
+  "tr-browsing-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 560416,
+   "problems": 0
+  },
+  "tr-browsing-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 649956,
+   "problems": 0
+  },
+  "tr-browsing-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 13536139,
+   "problems": 0
+  },
+  "tr-browsing-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 20194851,
+   "problems": 0
+  },
+  "tr-browsing-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 343,
+   "cpu_us": 3478602,
+   "problems": 0
+  },
+  "tr-browsing-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 340,
+   "cpu_us": 3613063,
+   "problems": 0
+  },
+  "tr-browsing-to-media-departs": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 8642273,
+   "problems": 0
+  },
+  "tr-browsing-to-media-focus": {
+   "report": true,
+   "thread_tasks": 131,
+   "cpu_us": 8544608,
+   "problems": 0
+  },
+  "tr-browsing-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 48721411,
+   "problems": 0
+  },
+  "tr-browsing-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 49146740,
+   "problems": 0
+  },
+  "tr-browsing-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 193,
+   "cpu_us": 19255223,
+   "problems": 0
+  },
+  "tr-browsing-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 194,
+   "cpu_us": 14428675,
+   "problems": 0
+  },
+  "tr-browsing-to-office-departs": {
+   "report": true,
+   "thread_tasks": 591,
+   "cpu_us": 7230143,
+   "problems": 0
+  },
+  "tr-browsing-to-office-focus": {
+   "report": true,
+   "thread_tasks": 591,
+   "cpu_us": 7422271,
+   "problems": 0
+  },
+  "tr-browsing-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 3012907,
+   "problems": 0
+  },
+  "tr-browsing-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 3166735,
+   "problems": 0
+  },
+  "tr-browsing-to-render-departs": {
+   "report": true,
+   "thread_tasks": 142,
+   "cpu_us": 19371542,
+   "problems": 0
+  },
+  "tr-browsing-to-render-focus": {
+   "report": true,
+   "thread_tasks": 154,
+   "cpu_us": 19574297,
+   "problems": 0
+  },
+  "tr-browsing-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 151,
+   "cpu_us": 39305730,
+   "problems": 0
+  },
+  "tr-browsing-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 154,
+   "cpu_us": 38993865,
+   "problems": 0
+  },
+  "tr-browsing-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 140,
+   "cpu_us": 2906308,
+   "problems": 0
+  },
+  "tr-browsing-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 2913325,
+   "problems": 0
+  },
+  "tr-compile-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 207,
+   "cpu_us": 21641930,
+   "problems": 0
+  },
+  "tr-compile-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 36837722,
+   "problems": 0
+  },
+  "tr-compile-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 22344669,
+   "problems": 0
+  },
+  "tr-compile-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 315,
+   "cpu_us": 11580999,
+   "problems": 0
+  },
+  "tr-compile-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 32519830,
+   "problems": 0
+  },
+  "tr-compile-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 37200933,
+   "problems": 0
+  },
+  "tr-compile-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 716,
+   "cpu_us": 22938128,
+   "problems": 0
+  },
+  "tr-compile-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 714,
+   "cpu_us": 20751147,
+   "problems": 0
+  },
+  "tr-compile-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 7882770,
+   "problems": 0
+  },
+  "tr-compile-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 14036110,
+   "problems": 0
+  },
+  "tr-compile-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 25190998,
+   "problems": 0
+  },
+  "tr-compile-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 42557126,
+   "problems": 0
+  },
+  "tr-compile-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 350,
+   "cpu_us": 16934983,
+   "problems": 0
+  },
+  "tr-compile-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 348,
+   "cpu_us": 8202405,
+   "problems": 0
+  },
+  "tr-compile-to-media-departs": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 26434851,
+   "problems": 0
+  },
+  "tr-compile-to-media-focus": {
+   "report": true,
+   "thread_tasks": 139,
+   "cpu_us": 23272179,
+   "problems": 0
+  },
+  "tr-compile-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 49734461,
+   "problems": 0
+  },
+  "tr-compile-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 51127501,
+   "problems": 0
+  },
+  "tr-compile-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 213,
+   "cpu_us": 41898020,
+   "problems": 0
+  },
+  "tr-compile-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 208,
+   "cpu_us": 16188797,
+   "problems": 0
+  },
+  "tr-compile-to-office-departs": {
+   "report": true,
+   "thread_tasks": 599,
+   "cpu_us": 24519417,
+   "problems": 0
+  },
+  "tr-compile-to-office-focus": {
+   "report": true,
+   "thread_tasks": 601,
+   "cpu_us": 14027771,
+   "problems": 0
+  },
+  "tr-compile-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 14912965,
+   "problems": 0
+  },
+  "tr-compile-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 11369890,
+   "problems": 0
+  },
+  "tr-compile-to-render-departs": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 44430162,
+   "problems": 0
+  },
+  "tr-compile-to-render-focus": {
+   "report": true,
+   "thread_tasks": 162,
+   "cpu_us": 33425183,
+   "problems": 0
+  },
+  "tr-compile-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 61297734,
+   "problems": 0
+  },
+  "tr-compile-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 61941539,
+   "problems": 0
+  },
+  "tr-compile-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 12446089,
+   "problems": 0
+  },
+  "tr-compile-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 8597136,
+   "problems": 0
+  },
+  "tr-dev-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 206,
+   "cpu_us": 28387346,
+   "problems": 0
+  },
+  "tr-dev-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 25530867,
+   "problems": 0
+  },
+  "tr-dev-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 14708912,
+   "problems": 0
+  },
+  "tr-dev-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 9376594,
+   "problems": 0
+  },
+  "tr-dev-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 35790493,
+   "problems": 0
+  },
+  "tr-dev-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 213,
+   "cpu_us": 19291549,
+   "problems": 0
+  },
+  "tr-dev-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 28961027,
+   "problems": 0
+  },
+  "tr-dev-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 715,
+   "cpu_us": 19799810,
+   "problems": 0
+  },
+  "tr-dev-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 1458090,
+   "problems": 0
+  },
+  "tr-dev-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 112,
+   "cpu_us": 11901167,
+   "problems": 0
+  },
+  "tr-dev-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 23811838,
+   "problems": 0
+  },
+  "tr-dev-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 15536887,
+   "problems": 0
+  },
+  "tr-dev-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 20388745,
+   "problems": 0
+  },
+  "tr-dev-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 13443498,
+   "problems": 0
+  },
+  "tr-dev-to-media-departs": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 13454005,
+   "problems": 0
+  },
+  "tr-dev-to-media-focus": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 17769031,
+   "problems": 0
+  },
+  "tr-dev-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 66358504,
+   "problems": 0
+  },
+  "tr-dev-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 227,
+   "cpu_us": 64997049,
+   "problems": 0
+  },
+  "tr-dev-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 31429179,
+   "problems": 0
+  },
+  "tr-dev-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 26842745,
+   "problems": 0
+  },
+  "tr-dev-to-office-departs": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 19951831,
+   "problems": 0
+  },
+  "tr-dev-to-office-focus": {
+   "report": true,
+   "thread_tasks": 601,
+   "cpu_us": 21620648,
+   "problems": 0
+  },
+  "tr-dev-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 17850368,
+   "problems": 0
+  },
+  "tr-dev-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 17838615,
+   "problems": 0
+  },
+  "tr-dev-to-render-departs": {
+   "report": true,
+   "thread_tasks": 162,
+   "cpu_us": 29168982,
+   "problems": 0
+  },
+  "tr-dev-to-render-focus": {
+   "report": true,
+   "thread_tasks": 159,
+   "cpu_us": 27383179,
+   "problems": 0
+  },
+  "tr-dev-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 56401466,
+   "problems": 0
+  },
+  "tr-dev-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 170,
+   "cpu_us": 60073200,
+   "problems": 0
+  },
+  "tr-dev-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 4215990,
+   "problems": 0
+  },
+  "tr-dev-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 145,
+   "cpu_us": 15989197,
+   "problems": 0
+  },
+  "tr-gaming-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 165,
+   "cpu_us": 16128783,
+   "problems": 0
+  },
+  "tr-gaming-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 165,
+   "cpu_us": 17194805,
+   "problems": 0
+  },
+  "tr-gaming-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 272,
+   "cpu_us": 2984910,
+   "problems": 0
+  },
+  "tr-gaming-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 272,
+   "cpu_us": 3985682,
+   "problems": 0
+  },
+  "tr-gaming-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 155,
+   "cpu_us": 3382597,
+   "problems": 0
+  },
+  "tr-gaming-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 16186747,
+   "problems": 0
+  },
+  "tr-gaming-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 10247233,
+   "problems": 0
+  },
+  "tr-gaming-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 171,
+   "cpu_us": 22477354,
+   "problems": 0
+  },
+  "tr-gaming-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 57,
+   "cpu_us": 858655,
+   "problems": 0
+  },
+  "tr-gaming-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 1846285,
+   "problems": 0
+  },
+  "tr-gaming-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 3041290,
+   "problems": 0
+  },
+  "tr-gaming-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 156,
+   "cpu_us": 13674021,
+   "problems": 0
+  },
+  "tr-gaming-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 307,
+   "cpu_us": 3923398,
+   "problems": 0
+  },
+  "tr-gaming-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 307,
+   "cpu_us": 5093298,
+   "problems": 0
+  },
+  "tr-gaming-to-media-departs": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 8849211,
+   "problems": 0
+  },
+  "tr-gaming-to-media-focus": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 9521257,
+   "problems": 0
+  },
+  "tr-gaming-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 172,
+   "cpu_us": 48970621,
+   "problems": 0
+  },
+  "tr-gaming-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 50257946,
+   "problems": 0
+  },
+  "tr-gaming-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 157,
+   "cpu_us": 21965748,
+   "problems": 0
+  },
+  "tr-gaming-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 171,
+   "cpu_us": 10648230,
+   "problems": 0
+  },
+  "tr-gaming-to-office-departs": {
+   "report": true,
+   "thread_tasks": 546,
+   "cpu_us": 7427993,
+   "problems": 0
+  },
+  "tr-gaming-to-office-focus": {
+   "report": true,
+   "thread_tasks": 559,
+   "cpu_us": 8416543,
+   "problems": 0
+  },
+  "tr-gaming-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 54,
+   "cpu_us": 3461903,
+   "problems": 0
+  },
+  "tr-gaming-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 4620775,
+   "problems": 0
+  },
+  "tr-gaming-to-render-departs": {
+   "report": true,
+   "thread_tasks": 119,
+   "cpu_us": 19259510,
+   "problems": 0
+  },
+  "tr-gaming-to-render-focus": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 20163548,
+   "problems": 0
+  },
+  "tr-gaming-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 128,
+   "cpu_us": 38949180,
+   "problems": 0
+  },
+  "tr-gaming-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 115,
+   "cpu_us": 40121393,
+   "problems": 0
+  },
+  "tr-gaming-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 3009088,
+   "problems": 0
+  },
+  "tr-gaming-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 3866073,
+   "problems": 0
+  },
+  "tr-idle-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 14961234,
+   "problems": 0
+  },
+  "tr-idle-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 14973926,
+   "problems": 0
+  },
+  "tr-idle-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 1924611,
+   "problems": 0
+  },
+  "tr-idle-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 1936996,
+   "problems": 0
+  },
+  "tr-idle-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 25678833,
+   "problems": 0
+  },
+  "tr-idle-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 5817890,
+   "problems": 0
+  },
+  "tr-idle-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 16035234,
+   "problems": 0
+  },
+  "tr-idle-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 112,
+   "cpu_us": 12412400,
+   "problems": 0
+  },
+  "tr-idle-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 615,
+   "cpu_us": 7872882,
+   "problems": 0
+  },
+  "tr-idle-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 615,
+   "cpu_us": 7885783,
+   "problems": 0
+  },
+  "tr-idle-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 113,
+   "cpu_us": 5452517,
+   "problems": 0
+  },
+  "tr-idle-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 6682762,
+   "problems": 0
+  },
+  "tr-idle-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 249,
+   "cpu_us": 2976144,
+   "problems": 0
+  },
+  "tr-idle-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 249,
+   "cpu_us": 2988215,
+   "problems": 0
+  },
+  "tr-idle-to-media-departs": {
+   "report": true,
+   "thread_tasks": 38,
+   "cpu_us": 8029013,
+   "problems": 0
+  },
+  "tr-idle-to-media-focus": {
+   "report": true,
+   "thread_tasks": 38,
+   "cpu_us": 8053099,
+   "problems": 0
+  },
+  "tr-idle-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 48182390,
+   "problems": 0
+  },
+  "tr-idle-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 48194914,
+   "problems": 0
+  },
+  "tr-idle-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 112,
+   "cpu_us": 11596239,
+   "problems": 0
+  },
+  "tr-idle-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 13245354,
+   "problems": 0
+  },
+  "tr-idle-to-office-departs": {
+   "report": true,
+   "thread_tasks": 501,
+   "cpu_us": 6813345,
+   "problems": 0
+  },
+  "tr-idle-to-office-focus": {
+   "report": true,
+   "thread_tasks": 501,
+   "cpu_us": 6621365,
+   "problems": 0
+  },
+  "tr-idle-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 9,
+   "cpu_us": 2605359,
+   "problems": 0
+  },
+  "tr-idle-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 9,
+   "cpu_us": 2642100,
+   "problems": 0
+  },
+  "tr-idle-to-render-departs": {
+   "report": true,
+   "thread_tasks": 61,
+   "cpu_us": 18309816,
+   "problems": 0
+  },
+  "tr-idle-to-render-focus": {
+   "report": true,
+   "thread_tasks": 61,
+   "cpu_us": 18322295,
+   "problems": 0
+  },
+  "tr-idle-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 38067388,
+   "problems": 0
+  },
+  "tr-idle-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 38517859,
+   "problems": 0
+  },
+  "tr-idle-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 47,
+   "cpu_us": 2220041,
+   "problems": 0
+  },
+  "tr-idle-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 47,
+   "cpu_us": 2232749,
+   "problems": 0
+  },
+  "tr-indexing-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 32269427,
+   "problems": 0
+  },
+  "tr-indexing-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 34304558,
+   "problems": 0
+  },
+  "tr-indexing-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 313,
+   "cpu_us": 20019026,
+   "problems": 0
+  },
+  "tr-indexing-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 314,
+   "cpu_us": 26009273,
+   "problems": 0
+  },
+  "tr-indexing-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 30371711,
+   "problems": 0
+  },
+  "tr-indexing-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 23914481,
+   "problems": 0
+  },
+  "tr-indexing-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 13483972,
+   "problems": 0
+  },
+  "tr-indexing-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 34544479,
+   "problems": 0
+  },
+  "tr-indexing-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 714,
+   "cpu_us": 17657545,
+   "problems": 0
+  },
+  "tr-indexing-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 17046337,
+   "problems": 0
+  },
+  "tr-indexing-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 11777423,
+   "problems": 0
+  },
+  "tr-indexing-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 14992702,
+   "problems": 0
+  },
+  "tr-indexing-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 18968632,
+   "problems": 0
+  },
+  "tr-indexing-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 12444569,
+   "problems": 0
+  },
+  "tr-indexing-to-media-departs": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 22257346,
+   "problems": 0
+  },
+  "tr-indexing-to-media-focus": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 24561889,
+   "problems": 0
+  },
+  "tr-indexing-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 65093546,
+   "problems": 0
+  },
+  "tr-indexing-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 225,
+   "cpu_us": 56925109,
+   "problems": 0
+  },
+  "tr-indexing-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 28451002,
+   "problems": 0
+  },
+  "tr-indexing-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 32470984,
+   "problems": 0
+  },
+  "tr-indexing-to-office-departs": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 17599792,
+   "problems": 0
+  },
+  "tr-indexing-to-office-focus": {
+   "report": true,
+   "thread_tasks": 601,
+   "cpu_us": 8626849,
+   "problems": 0
+  },
+  "tr-indexing-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 24686808,
+   "problems": 0
+  },
+  "tr-indexing-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 5280609,
+   "problems": 0
+  },
+  "tr-indexing-to-render-departs": {
+   "report": true,
+   "thread_tasks": 159,
+   "cpu_us": 31544377,
+   "problems": 0
+  },
+  "tr-indexing-to-render-focus": {
+   "report": true,
+   "thread_tasks": 161,
+   "cpu_us": 27843232,
+   "problems": 0
+  },
+  "tr-indexing-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 47792214,
+   "problems": 0
+  },
+  "tr-indexing-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 57045735,
+   "problems": 0
+  },
+  "tr-indexing-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 19033907,
+   "problems": 0
+  },
+  "tr-indexing-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 22945986,
+   "problems": 0
+  },
+  "tr-mail-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 505,
+   "cpu_us": 17931084,
+   "problems": 0
+  },
+  "tr-mail-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 519,
+   "cpu_us": 18306655,
+   "problems": 0
+  },
+  "tr-mail-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 622,
+   "cpu_us": 4834937,
+   "problems": 0
+  },
+  "tr-mail-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 617,
+   "cpu_us": 4249758,
+   "problems": 0
+  },
+  "tr-mail-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 521,
+   "cpu_us": 24408893,
+   "problems": 0
+  },
+  "tr-mail-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 509,
+   "cpu_us": 23821866,
+   "problems": 0
+  },
+  "tr-mail-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 508,
+   "cpu_us": 12236397,
+   "problems": 0
+  },
+  "tr-mail-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 525,
+   "cpu_us": 5101916,
+   "problems": 0
+  },
+  "tr-mail-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 1013,
+   "cpu_us": 10441816,
+   "problems": 0
+  },
+  "tr-mail-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 1022,
+   "cpu_us": 10714789,
+   "problems": 0
+  },
+  "tr-mail-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 416,
+   "cpu_us": 3082418,
+   "problems": 0
+  },
+  "tr-mail-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 424,
+   "cpu_us": 2563115,
+   "problems": 0
+  },
+  "tr-mail-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 508,
+   "cpu_us": 16894616,
+   "problems": 0
+  },
+  "tr-mail-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 519,
+   "cpu_us": 23812226,
+   "problems": 0
+  },
+  "tr-mail-to-media-departs": {
+   "report": true,
+   "thread_tasks": 445,
+   "cpu_us": 11265837,
+   "problems": 0
+  },
+  "tr-mail-to-media-focus": {
+   "report": true,
+   "thread_tasks": 441,
+   "cpu_us": 10658666,
+   "problems": 0
+  },
+  "tr-mail-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 525,
+   "cpu_us": 50576795,
+   "problems": 0
+  },
+  "tr-mail-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 522,
+   "cpu_us": 50819592,
+   "problems": 0
+  },
+  "tr-mail-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 514,
+   "cpu_us": 7935811,
+   "problems": 0
+  },
+  "tr-mail-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 518,
+   "cpu_us": 11730701,
+   "problems": 0
+  },
+  "tr-mail-to-office-departs": {
+   "report": true,
+   "thread_tasks": 907,
+   "cpu_us": 9141249,
+   "problems": 0
+  },
+  "tr-mail-to-office-focus": {
+   "report": true,
+   "thread_tasks": 907,
+   "cpu_us": 9320017,
+   "problems": 0
+  },
+  "tr-mail-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 409,
+   "cpu_us": 4951892,
+   "problems": 0
+  },
+  "tr-mail-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 413,
+   "cpu_us": 5447034,
+   "problems": 0
+  },
+  "tr-mail-to-render-departs": {
+   "report": true,
+   "thread_tasks": 462,
+   "cpu_us": 20591772,
+   "problems": 0
+  },
+  "tr-mail-to-render-focus": {
+   "report": true,
+   "thread_tasks": 464,
+   "cpu_us": 21857107,
+   "problems": 0
+  },
+  "tr-mail-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 473,
+   "cpu_us": 41593866,
+   "problems": 0
+  },
+  "tr-mail-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 480,
+   "cpu_us": 41097339,
+   "problems": 0
+  },
+  "tr-mail-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 452,
+   "cpu_us": 4577104,
+   "problems": 0
+  },
+  "tr-mail-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 459,
+   "cpu_us": 5127561,
+   "problems": 0
+  },
+  "tr-media-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 119,
+   "cpu_us": 22657436,
+   "problems": 0
+  },
+  "tr-media-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 118,
+   "cpu_us": 30403295,
+   "problems": 0
+  },
+  "tr-media-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 9782242,
+   "problems": 0
+  },
+  "tr-media-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 17123404,
+   "problems": 0
+  },
+  "tr-media-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 10801481,
+   "problems": 0
+  },
+  "tr-media-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 33264911,
+   "problems": 0
+  },
+  "tr-media-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 12155097,
+   "problems": 0
+  },
+  "tr-media-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 30598090,
+   "problems": 0
+  },
+  "tr-media-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 627,
+   "cpu_us": 15400494,
+   "problems": 0
+  },
+  "tr-media-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 627,
+   "cpu_us": 23358686,
+   "problems": 0
+  },
+  "tr-media-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 24,
+   "cpu_us": 7660555,
+   "problems": 0
+  },
+  "tr-media-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 24,
+   "cpu_us": 15179449,
+   "problems": 0
+  },
+  "tr-media-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 123,
+   "cpu_us": 26147024,
+   "problems": 0
+  },
+  "tr-media-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 31221022,
+   "problems": 0
+  },
+  "tr-media-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 261,
+   "cpu_us": 10673037,
+   "problems": 0
+  },
+  "tr-media-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 261,
+   "cpu_us": 18396557,
+   "problems": 0
+  },
+  "tr-media-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 139,
+   "cpu_us": 56004288,
+   "problems": 0
+  },
+  "tr-media-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 139,
+   "cpu_us": 63485049,
+   "problems": 0
+  },
+  "tr-media-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 13092345,
+   "problems": 0
+  },
+  "tr-media-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 122,
+   "cpu_us": 23337327,
+   "problems": 0
+  },
+  "tr-media-to-office-departs": {
+   "report": true,
+   "thread_tasks": 513,
+   "cpu_us": 14381323,
+   "problems": 0
+  },
+  "tr-media-to-office-focus": {
+   "report": true,
+   "thread_tasks": 513,
+   "cpu_us": 22377059,
+   "problems": 0
+  },
+  "tr-media-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 21,
+   "cpu_us": 10147873,
+   "problems": 0
+  },
+  "tr-media-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 21,
+   "cpu_us": 17628690,
+   "problems": 0
+  },
+  "tr-media-to-render-departs": {
+   "report": true,
+   "thread_tasks": 73,
+   "cpu_us": 26050609,
+   "problems": 0
+  },
+  "tr-media-to-render-focus": {
+   "report": true,
+   "thread_tasks": 73,
+   "cpu_us": 33630894,
+   "problems": 0
+  },
+  "tr-media-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 45741874,
+   "problems": 0
+  },
+  "tr-media-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 53887760,
+   "problems": 0
+  },
+  "tr-media-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 59,
+   "cpu_us": 9730828,
+   "problems": 0
+  },
+  "tr-media-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 59,
+   "cpu_us": 17511711,
+   "problems": 0
+  },
+  "tr-meeting-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 189,
+   "cpu_us": 22552681,
+   "problems": 0
+  },
+  "tr-meeting-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 190,
+   "cpu_us": 30419661,
+   "problems": 0
+  },
+  "tr-meeting-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 297,
+   "cpu_us": 9598589,
+   "problems": 0
+  },
+  "tr-meeting-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 297,
+   "cpu_us": 17247541,
+   "problems": 0
+  },
+  "tr-meeting-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 193,
+   "cpu_us": 37008685,
+   "problems": 0
+  },
+  "tr-meeting-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 29144968,
+   "problems": 0
+  },
+  "tr-meeting-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 19480263,
+   "problems": 0
+  },
+  "tr-meeting-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 193,
+   "cpu_us": 37197137,
+   "problems": 0
+  },
+  "tr-meeting-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 698,
+   "cpu_us": 15449322,
+   "problems": 0
+  },
+  "tr-meeting-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 698,
+   "cpu_us": 44987568,
+   "problems": 0
+  },
+  "tr-meeting-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 7599839,
+   "problems": 0
+  },
+  "tr-meeting-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 37338855,
+   "problems": 0
+  },
+  "tr-meeting-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 22621250,
+   "problems": 0
+  },
+  "tr-meeting-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 193,
+   "cpu_us": 42400576,
+   "problems": 0
+  },
+  "tr-meeting-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 332,
+   "cpu_us": 10567382,
+   "problems": 0
+  },
+  "tr-meeting-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 332,
+   "cpu_us": 31183834,
+   "problems": 0
+  },
+  "tr-meeting-to-media-departs": {
+   "report": true,
+   "thread_tasks": 121,
+   "cpu_us": 15498387,
+   "problems": 0
+  },
+  "tr-meeting-to-media-focus": {
+   "report": true,
+   "thread_tasks": 121,
+   "cpu_us": 26653931,
+   "problems": 0
+  },
+  "tr-meeting-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 196,
+   "cpu_us": 25111050,
+   "problems": 0
+  },
+  "tr-meeting-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 44444855,
+   "problems": 0
+  },
+  "tr-meeting-to-office-departs": {
+   "report": true,
+   "thread_tasks": 584,
+   "cpu_us": 14514035,
+   "problems": 0
+  },
+  "tr-meeting-to-office-focus": {
+   "report": true,
+   "thread_tasks": 584,
+   "cpu_us": 43749850,
+   "problems": 0
+  },
+  "tr-meeting-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 32175678,
+   "problems": 0
+  },
+  "tr-meeting-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 17928591,
+   "problems": 0
+  },
+  "tr-meeting-to-render-departs": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 47909096,
+   "problems": 0
+  },
+  "tr-meeting-to-render-focus": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 33796984,
+   "problems": 0
+  },
+  "tr-meeting-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 153,
+   "cpu_us": 46145025,
+   "problems": 0
+  },
+  "tr-meeting-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 153,
+   "cpu_us": 75250653,
+   "problems": 0
+  },
+  "tr-meeting-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 130,
+   "cpu_us": 9890537,
+   "problems": 0
+  },
+  "tr-meeting-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 130,
+   "cpu_us": 21122950,
+   "problems": 0
+  },
+  "tr-ml-train-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 206,
+   "cpu_us": 26020456,
+   "problems": 0
+  },
+  "tr-ml-train-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 206,
+   "cpu_us": 23921204,
+   "problems": 0
+  },
+  "tr-ml-train-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 314,
+   "cpu_us": 13107418,
+   "problems": 0
+  },
+  "tr-ml-train-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 315,
+   "cpu_us": 12879182,
+   "problems": 0
+  },
+  "tr-ml-train-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 26195283,
+   "problems": 0
+  },
+  "tr-ml-train-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 12356789,
+   "problems": 0
+  },
+  "tr-ml-train-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 30011962,
+   "problems": 0
+  },
+  "tr-ml-train-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 18313139,
+   "problems": 0
+  },
+  "tr-ml-train-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 713,
+   "cpu_us": 22250417,
+   "problems": 0
+  },
+  "tr-ml-train-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 715,
+   "cpu_us": 10639041,
+   "problems": 0
+  },
+  "tr-ml-train-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 112,
+   "cpu_us": 1804343,
+   "problems": 0
+  },
+  "tr-ml-train-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 113,
+   "cpu_us": 19441333,
+   "problems": 0
+  },
+  "tr-ml-train-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 39321993,
+   "problems": 0
+  },
+  "tr-ml-train-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 34819915,
+   "problems": 0
+  },
+  "tr-ml-train-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 347,
+   "cpu_us": 15729712,
+   "problems": 0
+  },
+  "tr-ml-train-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 350,
+   "cpu_us": 5270656,
+   "problems": 0
+  },
+  "tr-ml-train-to-media-departs": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 22400825,
+   "problems": 0
+  },
+  "tr-ml-train-to-media-focus": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 12950857,
+   "problems": 0
+  },
+  "tr-ml-train-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 225,
+   "cpu_us": 61616131,
+   "problems": 0
+  },
+  "tr-ml-train-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 228,
+   "cpu_us": 66507834,
+   "problems": 0
+  },
+  "tr-ml-train-to-office-departs": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 24461620,
+   "problems": 0
+  },
+  "tr-ml-train-to-office-focus": {
+   "report": true,
+   "thread_tasks": 600,
+   "cpu_us": 14320337,
+   "problems": 0
+  },
+  "tr-ml-train-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 15286695,
+   "problems": 0
+  },
+  "tr-ml-train-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 108,
+   "cpu_us": 26943939,
+   "problems": 0
+  },
+  "tr-ml-train-to-render-departs": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 37148164,
+   "problems": 0
+  },
+  "tr-ml-train-to-render-focus": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 26114629,
+   "problems": 0
+  },
+  "tr-ml-train-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 58200468,
+   "problems": 0
+  },
+  "tr-ml-train-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 168,
+   "cpu_us": 57377443,
+   "problems": 0
+  },
+  "tr-ml-train-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 146,
+   "cpu_us": 15268992,
+   "problems": 0
+  },
+  "tr-ml-train-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 148,
+   "cpu_us": 15178841,
+   "problems": 0
+  },
+  "tr-office-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 204,
+   "cpu_us": 16243738,
+   "problems": 0
+  },
+  "tr-office-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 204,
+   "cpu_us": 16010072,
+   "problems": 0
+  },
+  "tr-office-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 320,
+   "cpu_us": 2766542,
+   "problems": 0
+  },
+  "tr-office-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 320,
+   "cpu_us": 3064261,
+   "problems": 0
+  },
+  "tr-office-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 11766083,
+   "problems": 0
+  },
+  "tr-office-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 210,
+   "cpu_us": 25352410,
+   "problems": 0
+  },
+  "tr-office-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 221,
+   "cpu_us": 10539901,
+   "problems": 0
+  },
+  "tr-office-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 209,
+   "cpu_us": 9359353,
+   "problems": 0
+  },
+  "tr-office-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 712,
+   "cpu_us": 8518246,
+   "problems": 0
+  },
+  "tr-office-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 714,
+   "cpu_us": 8772580,
+   "problems": 0
+  },
+  "tr-office-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 550208,
+   "problems": 0
+  },
+  "tr-office-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 1007080,
+   "problems": 0
+  },
+  "tr-office-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 227,
+   "cpu_us": 27363287,
+   "problems": 0
+  },
+  "tr-office-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 14197173,
+   "problems": 0
+  },
+  "tr-office-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 346,
+   "cpu_us": 3396805,
+   "problems": 0
+  },
+  "tr-office-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 346,
+   "cpu_us": 3525072,
+   "problems": 0
+  },
+  "tr-office-to-media-departs": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 8243226,
+   "problems": 0
+  },
+  "tr-office-to-media-focus": {
+   "report": true,
+   "thread_tasks": 137,
+   "cpu_us": 8610290,
+   "problems": 0
+  },
+  "tr-office-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 226,
+   "cpu_us": 48448309,
+   "problems": 0
+  },
+  "tr-office-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 224,
+   "cpu_us": 48630278,
+   "problems": 0
+  },
+  "tr-office-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 217,
+   "cpu_us": 25874665,
+   "problems": 0
+  },
+  "tr-office-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 208,
+   "cpu_us": 12381286,
+   "problems": 0
+  },
+  "tr-office-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 108,
+   "cpu_us": 3766466,
+   "problems": 0
+  },
+  "tr-office-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 108,
+   "cpu_us": 3728458,
+   "problems": 0
+  },
+  "tr-office-to-render-departs": {
+   "report": true,
+   "thread_tasks": 160,
+   "cpu_us": 19742928,
+   "problems": 0
+  },
+  "tr-office-to-render-focus": {
+   "report": true,
+   "thread_tasks": 158,
+   "cpu_us": 19111881,
+   "problems": 0
+  },
+  "tr-office-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 169,
+   "cpu_us": 39520105,
+   "problems": 0
+  },
+  "tr-office-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 167,
+   "cpu_us": 39399970,
+   "problems": 0
+  },
+  "tr-office-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 144,
+   "cpu_us": 2753905,
+   "problems": 0
+  },
+  "tr-office-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 161,
+   "cpu_us": 3322696,
+   "problems": 0
+  },
+  "tr-photo-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 17752435,
+   "problems": 0
+  },
+  "tr-photo-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 17589506,
+   "problems": 0
+  },
+  "tr-photo-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 4487782,
+   "problems": 0
+  },
+  "tr-photo-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 211,
+   "cpu_us": 4538711,
+   "problems": 0
+  },
+  "tr-photo-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 108,
+   "cpu_us": 14888397,
+   "problems": 0
+  },
+  "tr-photo-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 9024741,
+   "problems": 0
+  },
+  "tr-photo-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 10291811,
+   "problems": 0
+  },
+  "tr-photo-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 108,
+   "cpu_us": 15907574,
+   "problems": 0
+  },
+  "tr-photo-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 612,
+   "cpu_us": 10350610,
+   "problems": 0
+  },
+  "tr-photo-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 612,
+   "cpu_us": 10501544,
+   "problems": 0
+  },
+  "tr-photo-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 9,
+   "cpu_us": 2608050,
+   "problems": 0
+  },
+  "tr-photo-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 9,
+   "cpu_us": 2600125,
+   "problems": 0
+  },
+  "tr-photo-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 111,
+   "cpu_us": 15633159,
+   "problems": 0
+  },
+  "tr-photo-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 11217327,
+   "problems": 0
+  },
+  "tr-photo-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 246,
+   "cpu_us": 5563085,
+   "problems": 0
+  },
+  "tr-photo-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 246,
+   "cpu_us": 5556425,
+   "problems": 0
+  },
+  "tr-photo-to-media-departs": {
+   "report": true,
+   "thread_tasks": 35,
+   "cpu_us": 10613130,
+   "problems": 0
+  },
+  "tr-photo-to-media-focus": {
+   "report": true,
+   "thread_tasks": 35,
+   "cpu_us": 10526675,
+   "problems": 0
+  },
+  "tr-photo-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 50738763,
+   "problems": 0
+  },
+  "tr-photo-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 124,
+   "cpu_us": 50793133,
+   "problems": 0
+  },
+  "tr-photo-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 9627075,
+   "problems": 0
+  },
+  "tr-photo-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 110,
+   "cpu_us": 20367103,
+   "problems": 0
+  },
+  "tr-photo-to-office-departs": {
+   "report": true,
+   "thread_tasks": 498,
+   "cpu_us": 9205425,
+   "problems": 0
+  },
+  "tr-photo-to-office-focus": {
+   "report": true,
+   "thread_tasks": 498,
+   "cpu_us": 9335877,
+   "problems": 0
+  },
+  "tr-photo-to-render-departs": {
+   "report": true,
+   "thread_tasks": 58,
+   "cpu_us": 21129716,
+   "problems": 0
+  },
+  "tr-photo-to-render-focus": {
+   "report": true,
+   "thread_tasks": 58,
+   "cpu_us": 21064541,
+   "problems": 0
+  },
+  "tr-photo-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 40625668,
+   "problems": 0
+  },
+  "tr-photo-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 40679928,
+   "problems": 0
+  },
+  "tr-photo-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 44,
+   "cpu_us": 4852416,
+   "problems": 0
+  },
+  "tr-photo-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 44,
+   "cpu_us": 4816031,
+   "problems": 0
+  },
+  "tr-render-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 59270801,
+   "problems": 0
+  },
+  "tr-render-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 182,
+   "cpu_us": 58982236,
+   "problems": 0
+  },
+  "tr-render-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 290,
+   "cpu_us": 47011130,
+   "problems": 0
+  },
+  "tr-render-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 292,
+   "cpu_us": 46841405,
+   "problems": 0
+  },
+  "tr-render-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 188,
+   "cpu_us": 61908277,
+   "problems": 0
+  },
+  "tr-render-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 61558690,
+   "problems": 0
+  },
+  "tr-render-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 190,
+   "cpu_us": 63552839,
+   "problems": 0
+  },
+  "tr-render-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 190,
+   "cpu_us": 60757918,
+   "problems": 0
+  },
+  "tr-render-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 693,
+   "cpu_us": 51373538,
+   "problems": 0
+  },
+  "tr-render-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 693,
+   "cpu_us": 51705984,
+   "problems": 0
+  },
+  "tr-render-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 90,
+   "cpu_us": 44019500,
+   "problems": 0
+  },
+  "tr-render-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 45169608,
+   "problems": 0
+  },
+  "tr-render-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 189,
+   "cpu_us": 65979780,
+   "problems": 0
+  },
+  "tr-render-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 191,
+   "cpu_us": 56592375,
+   "problems": 0
+  },
+  "tr-render-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 327,
+   "cpu_us": 46475324,
+   "problems": 0
+  },
+  "tr-render-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 325,
+   "cpu_us": 47351147,
+   "problems": 0
+  },
+  "tr-render-to-media-departs": {
+   "report": true,
+   "thread_tasks": 116,
+   "cpu_us": 52058935,
+   "problems": 0
+  },
+  "tr-render-to-media-focus": {
+   "report": true,
+   "thread_tasks": 116,
+   "cpu_us": 52090092,
+   "problems": 0
+  },
+  "tr-render-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 92225916,
+   "problems": 0
+  },
+  "tr-render-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 205,
+   "cpu_us": 91555720,
+   "problems": 0
+  },
+  "tr-render-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 188,
+   "cpu_us": 57405631,
+   "problems": 0
+  },
+  "tr-render-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 66814653,
+   "problems": 0
+  },
+  "tr-render-to-office-departs": {
+   "report": true,
+   "thread_tasks": 579,
+   "cpu_us": 51056390,
+   "problems": 0
+  },
+  "tr-render-to-office-focus": {
+   "report": true,
+   "thread_tasks": 578,
+   "cpu_us": 49885075,
+   "problems": 0
+  },
+  "tr-render-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 87,
+   "cpu_us": 47552193,
+   "problems": 0
+  },
+  "tr-render-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 86,
+   "cpu_us": 46177368,
+   "problems": 0
+  },
+  "tr-render-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 147,
+   "cpu_us": 81179140,
+   "problems": 0
+  },
+  "tr-render-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 148,
+   "cpu_us": 82369571,
+   "problems": 0
+  },
+  "tr-render-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 45401329,
+   "problems": 0
+  },
+  "tr-render-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 45777722,
+   "problems": 0
+  },
+  "tr-transcode-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 192,
+   "cpu_us": 78397719,
+   "problems": 0
+  },
+  "tr-transcode-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 192,
+   "cpu_us": 116805990,
+   "problems": 0
+  },
+  "tr-transcode-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 300,
+   "cpu_us": 66157124,
+   "problems": 0
+  },
+  "tr-transcode-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 301,
+   "cpu_us": 104383217,
+   "problems": 0
+  },
+  "tr-transcode-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 199,
+   "cpu_us": 76578475,
+   "problems": 0
+  },
+  "tr-transcode-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 202,
+   "cpu_us": 114739356,
+   "problems": 0
+  },
+  "tr-transcode-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 198,
+   "cpu_us": 79868785,
+   "problems": 0
+  },
+  "tr-transcode-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 195,
+   "cpu_us": 121937029,
+   "problems": 0
+  },
+  "tr-transcode-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 703,
+   "cpu_us": 72746943,
+   "problems": 0
+  },
+  "tr-transcode-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 702,
+   "cpu_us": 107675099,
+   "problems": 0
+  },
+  "tr-transcode-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 101,
+   "cpu_us": 64318237,
+   "problems": 0
+  },
+  "tr-transcode-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 98,
+   "cpu_us": 101296963,
+   "problems": 0
+  },
+  "tr-transcode-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 198,
+   "cpu_us": 85284015,
+   "problems": 0
+  },
+  "tr-transcode-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 200,
+   "cpu_us": 116767574,
+   "problems": 0
+  },
+  "tr-transcode-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 336,
+   "cpu_us": 66634485,
+   "problems": 0
+  },
+  "tr-transcode-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 336,
+   "cpu_us": 104928665,
+   "problems": 0
+  },
+  "tr-transcode-to-media-departs": {
+   "report": true,
+   "thread_tasks": 127,
+   "cpu_us": 73621786,
+   "problems": 0
+  },
+  "tr-transcode-to-media-focus": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 108872466,
+   "problems": 0
+  },
+  "tr-transcode-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 213,
+   "cpu_us": 112075271,
+   "problems": 0
+  },
+  "tr-transcode-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 214,
+   "cpu_us": 148973995,
+   "problems": 0
+  },
+  "tr-transcode-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 197,
+   "cpu_us": 69954495,
+   "problems": 0
+  },
+  "tr-transcode-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 197,
+   "cpu_us": 120646359,
+   "problems": 0
+  },
+  "tr-transcode-to-office-departs": {
+   "report": true,
+   "thread_tasks": 588,
+   "cpu_us": 70632476,
+   "problems": 0
+  },
+  "tr-transcode-to-office-focus": {
+   "report": true,
+   "thread_tasks": 587,
+   "cpu_us": 106864961,
+   "problems": 0
+  },
+  "tr-transcode-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 66938808,
+   "problems": 0
+  },
+  "tr-transcode-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 97,
+   "cpu_us": 103644554,
+   "problems": 0
+  },
+  "tr-transcode-to-render-departs": {
+   "report": true,
+   "thread_tasks": 148,
+   "cpu_us": 81365038,
+   "problems": 0
+  },
+  "tr-transcode-to-render-focus": {
+   "report": true,
+   "thread_tasks": 149,
+   "cpu_us": 118588842,
+   "problems": 0
+  },
+  "tr-transcode-to-video-edit-departs": {
+   "report": true,
+   "thread_tasks": 136,
+   "cpu_us": 67230007,
+   "problems": 0
+  },
+  "tr-transcode-to-video-edit-focus": {
+   "report": true,
+   "thread_tasks": 132,
+   "cpu_us": 103307490,
+   "problems": 0
+  },
+  "tr-video-edit-to-backup-departs": {
+   "report": true,
+   "thread_tasks": 172,
+   "cpu_us": 43033556,
+   "problems": 0
+  },
+  "tr-video-edit-to-backup-focus": {
+   "report": true,
+   "thread_tasks": 171,
+   "cpu_us": 42326980,
+   "problems": 0
+  },
+  "tr-video-edit-to-browsing-departs": {
+   "report": true,
+   "thread_tasks": 277,
+   "cpu_us": 30476641,
+   "problems": 0
+  },
+  "tr-video-edit-to-browsing-focus": {
+   "report": true,
+   "thread_tasks": 277,
+   "cpu_us": 28876608,
+   "problems": 0
+  },
+  "tr-video-edit-to-compile-departs": {
+   "report": true,
+   "thread_tasks": 174,
+   "cpu_us": 44336202,
+   "problems": 0
+  },
+  "tr-video-edit-to-compile-focus": {
+   "report": true,
+   "thread_tasks": 176,
+   "cpu_us": 41028048,
+   "problems": 0
+  },
+  "tr-video-edit-to-dev-departs": {
+   "report": true,
+   "thread_tasks": 176,
+   "cpu_us": 30157320,
+   "problems": 0
+  },
+  "tr-video-edit-to-dev-focus": {
+   "report": true,
+   "thread_tasks": 173,
+   "cpu_us": 39428051,
+   "problems": 0
+  },
+  "tr-video-edit-to-gaming-departs": {
+   "report": true,
+   "thread_tasks": 678,
+   "cpu_us": 34829756,
+   "problems": 0
+  },
+  "tr-video-edit-to-gaming-focus": {
+   "report": true,
+   "thread_tasks": 680,
+   "cpu_us": 35727646,
+   "problems": 0
+  },
+  "tr-video-edit-to-idle-departs": {
+   "report": true,
+   "thread_tasks": 77,
+   "cpu_us": 28349854,
+   "problems": 0
+  },
+  "tr-video-edit-to-idle-focus": {
+   "report": true,
+   "thread_tasks": 75,
+   "cpu_us": 27242023,
+   "problems": 0
+  },
+  "tr-video-edit-to-indexing-departs": {
+   "report": true,
+   "thread_tasks": 173,
+   "cpu_us": 34977910,
+   "problems": 0
+  },
+  "tr-video-edit-to-indexing-focus": {
+   "report": true,
+   "thread_tasks": 174,
+   "cpu_us": 44832772,
+   "problems": 0
+  },
+  "tr-video-edit-to-mail-departs": {
+   "report": true,
+   "thread_tasks": 315,
+   "cpu_us": 31251227,
+   "problems": 0
+  },
+  "tr-video-edit-to-mail-focus": {
+   "report": true,
+   "thread_tasks": 312,
+   "cpu_us": 29979254,
+   "problems": 0
+  },
+  "tr-video-edit-to-media-departs": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 35151256,
+   "problems": 0
+  },
+  "tr-video-edit-to-media-focus": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 36080207,
+   "problems": 0
+  },
+  "tr-video-edit-to-meeting-departs": {
+   "report": true,
+   "thread_tasks": 192,
+   "cpu_us": 77218721,
+   "problems": 0
+  },
+  "tr-video-edit-to-meeting-focus": {
+   "report": true,
+   "thread_tasks": 191,
+   "cpu_us": 75455358,
+   "problems": 0
+  },
+  "tr-video-edit-to-ml-train-departs": {
+   "report": true,
+   "thread_tasks": 176,
+   "cpu_us": 35289007,
+   "problems": 0
+  },
+  "tr-video-edit-to-ml-train-focus": {
+   "report": true,
+   "thread_tasks": 175,
+   "cpu_us": 44417479,
+   "problems": 0
+  },
+  "tr-video-edit-to-office-departs": {
+   "report": true,
+   "thread_tasks": 564,
+   "cpu_us": 34218789,
+   "problems": 0
+  },
+  "tr-video-edit-to-office-focus": {
+   "report": true,
+   "thread_tasks": 563,
+   "cpu_us": 35068634,
+   "problems": 0
+  },
+  "tr-video-edit-to-photo-departs": {
+   "report": true,
+   "thread_tasks": 71,
+   "cpu_us": 29850392,
+   "problems": 0
+  },
+  "tr-video-edit-to-photo-focus": {
+   "report": true,
+   "thread_tasks": 73,
+   "cpu_us": 29905580,
+   "problems": 0
+  },
+  "tr-video-edit-to-render-departs": {
+   "report": true,
+   "thread_tasks": 126,
+   "cpu_us": 47182146,
+   "problems": 0
+  },
+  "tr-video-edit-to-render-focus": {
+   "report": true,
+   "thread_tasks": 125,
+   "cpu_us": 45814406,
+   "problems": 0
+  },
+  "tr-video-edit-to-transcode-departs": {
+   "report": true,
+   "thread_tasks": 134,
+   "cpu_us": 66199921,
+   "problems": 0
+  },
+  "tr-video-edit-to-transcode-focus": {
+   "report": true,
+   "thread_tasks": 135,
+   "cpu_us": 65471579,
+   "problems": 0
+  }
+ }
+}

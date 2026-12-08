@@ -1,0 +1,971 @@
+{
+ "files": 160,
+ "placements": 220,
+ "thread_tasks": 16528,
+ "cpu_us": 55109883097,
+ "outside_waits": 26421691,
+ "waits_paired": 13186055,
+ "problems": [],
+ "per_file": {
+  "tune-c1-backup-1": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 456331818,
+   "problems": 0
+  },
+  "tune-c1-backup-2": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 463267349,
+   "problems": 0
+  },
+  "tune-c1-backup-3": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 458070343,
+   "problems": 0
+  },
+  "tune-c1-backup-4": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 448455012,
+   "problems": 0
+  },
+  "tune-c1-backup-5": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 432858056,
+   "problems": 0
+  },
+  "tune-c1-browsing-1": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 1149962,
+   "problems": 0
+  },
+  "tune-c1-browsing-2": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 1239519,
+   "problems": 0
+  },
+  "tune-c1-browsing-3": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 682463,
+   "problems": 0
+  },
+  "tune-c1-browsing-4": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 1264569,
+   "problems": 0
+  },
+  "tune-c1-browsing-5": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 1610153,
+   "problems": 0
+  },
+  "tune-c1-compile-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 507538034,
+   "problems": 0
+  },
+  "tune-c1-compile-2": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 476752238,
+   "problems": 0
+  },
+  "tune-c1-compile-3": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 571129717,
+   "problems": 0
+  },
+  "tune-c1-compile-4": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 308321511,
+   "problems": 0
+  },
+  "tune-c1-compile-5": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 337279506,
+   "problems": 0
+  },
+  "tune-c1-dev-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 26536735,
+   "problems": 0
+  },
+  "tune-c1-dev-2": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 25097659,
+   "problems": 0
+  },
+  "tune-c1-dev-3": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 20482288,
+   "problems": 0
+  },
+  "tune-c1-dev-4": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 23263636,
+   "problems": 0
+  },
+  "tune-c1-dev-5": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 15305293,
+   "problems": 0
+  },
+  "tune-c1-gaming-1": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 773966,
+   "problems": 0
+  },
+  "tune-c1-gaming-2": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 838380,
+   "problems": 0
+  },
+  "tune-c1-gaming-3": {
+   "report": true,
+   "thread_tasks": 52,
+   "cpu_us": 804769,
+   "problems": 0
+  },
+  "tune-c1-gaming-4": {
+   "report": true,
+   "thread_tasks": 60,
+   "cpu_us": 899641,
+   "problems": 0
+  },
+  "tune-c1-gaming-5": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 776557,
+   "problems": 0
+  },
+  "tune-c1-idle-1": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 11669,
+   "problems": 0
+  },
+  "tune-c1-idle-2": {
+   "report": true,
+   "thread_tasks": 7,
+   "cpu_us": 12266,
+   "problems": 0
+  },
+  "tune-c1-idle-3": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 12711,
+   "problems": 0
+  },
+  "tune-c1-idle-4": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 12342,
+   "problems": 0
+  },
+  "tune-c1-idle-5": {
+   "report": true,
+   "thread_tasks": 7,
+   "cpu_us": 11853,
+   "problems": 0
+  },
+  "tune-c1-indexing-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 23930388,
+   "problems": 0
+  },
+  "tune-c1-indexing-2": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 10871360,
+   "problems": 0
+  },
+  "tune-c1-indexing-3": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 9926179,
+   "problems": 0
+  },
+  "tune-c1-indexing-4": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 25503849,
+   "problems": 0
+  },
+  "tune-c1-indexing-5": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 26197662,
+   "problems": 0
+  },
+  "tune-c1-mail-1": {
+   "report": true,
+   "thread_tasks": 431,
+   "cpu_us": 2696228,
+   "problems": 0
+  },
+  "tune-c1-mail-2": {
+   "report": true,
+   "thread_tasks": 429,
+   "cpu_us": 2512055,
+   "problems": 0
+  },
+  "tune-c1-mail-3": {
+   "report": true,
+   "thread_tasks": 458,
+   "cpu_us": 3278535,
+   "problems": 0
+  },
+  "tune-c1-mail-4": {
+   "report": true,
+   "thread_tasks": 453,
+   "cpu_us": 2579520,
+   "problems": 0
+  },
+  "tune-c1-mail-5": {
+   "report": true,
+   "thread_tasks": 434,
+   "cpu_us": 2848301,
+   "problems": 0
+  },
+  "tune-c1-media-1": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7504192,
+   "problems": 0
+  },
+  "tune-c1-media-2": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7945866,
+   "problems": 0
+  },
+  "tune-c1-media-3": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7804810,
+   "problems": 0
+  },
+  "tune-c1-media-4": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 7570671,
+   "problems": 0
+  },
+  "tune-c1-media-5": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 8240254,
+   "problems": 0
+  },
+  "tune-c1-meeting-1": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 9518459,
+   "problems": 0
+  },
+  "tune-c1-meeting-2": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 8926265,
+   "problems": 0
+  },
+  "tune-c1-meeting-3": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 8044936,
+   "problems": 0
+  },
+  "tune-c1-meeting-4": {
+   "report": true,
+   "thread_tasks": 78,
+   "cpu_us": 30468933,
+   "problems": 0
+  },
+  "tune-c1-meeting-5": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 19922010,
+   "problems": 0
+  },
+  "tune-c1-ml-train-1": {
+   "report": true,
+   "thread_tasks": 107,
+   "cpu_us": 572004307,
+   "problems": 0
+  },
+  "tune-c1-ml-train-2": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 473025411,
+   "problems": 0
+  },
+  "tune-c1-ml-train-3": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 521062651,
+   "problems": 0
+  },
+  "tune-c1-ml-train-4": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 618304629,
+   "problems": 0
+  },
+  "tune-c1-ml-train-5": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 424634957,
+   "problems": 0
+  },
+  "tune-c1-office-1": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 276187,
+   "problems": 0
+  },
+  "tune-c1-office-2": {
+   "report": true,
+   "thread_tasks": 102,
+   "cpu_us": 998795,
+   "problems": 0
+  },
+  "tune-c1-office-3": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 490684,
+   "problems": 0
+  },
+  "tune-c1-office-4": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 655181,
+   "problems": 0
+  },
+  "tune-c1-office-5": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 385821,
+   "problems": 0
+  },
+  "tune-c1-photo-1": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2593503,
+   "problems": 0
+  },
+  "tune-c1-photo-2": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2656467,
+   "problems": 0
+  },
+  "tune-c1-photo-3": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2610411,
+   "problems": 0
+  },
+  "tune-c1-photo-4": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2668302,
+   "problems": 0
+  },
+  "tune-c1-photo-5": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2632260,
+   "problems": 0
+  },
+  "tune-c1-render-1": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 44904028,
+   "problems": 0
+  },
+  "tune-c1-render-2": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 45568103,
+   "problems": 0
+  },
+  "tune-c1-render-3": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 45170060,
+   "problems": 0
+  },
+  "tune-c1-render-4": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 42337518,
+   "problems": 0
+  },
+  "tune-c1-render-5": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 43420605,
+   "problems": 0
+  },
+  "tune-c1-transcode-1": {
+   "report": true,
+   "thread_tasks": 96,
+   "cpu_us": 4814396299,
+   "problems": 0
+  },
+  "tune-c1-transcode-2": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 4623745380,
+   "problems": 0
+  },
+  "tune-c1-transcode-3": {
+   "report": true,
+   "thread_tasks": 94,
+   "cpu_us": 4773327377,
+   "problems": 0
+  },
+  "tune-c1-transcode-4": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 4648966324,
+   "problems": 0
+  },
+  "tune-c1-transcode-5": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 4596935914,
+   "problems": 0
+  },
+  "tune-c1-video-edit-1": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 27284338,
+   "problems": 0
+  },
+  "tune-c1-video-edit-2": {
+   "report": true,
+   "thread_tasks": 69,
+   "cpu_us": 28660110,
+   "problems": 0
+  },
+  "tune-c1-video-edit-3": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 28157075,
+   "problems": 0
+  },
+  "tune-c1-video-edit-4": {
+   "report": true,
+   "thread_tasks": 69,
+   "cpu_us": 28939678,
+   "problems": 0
+  },
+  "tune-c1-video-edit-5": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 28633894,
+   "problems": 0
+  },
+  "tune-c7-backup-1": {
+   "report": true,
+   "thread_tasks": 185,
+   "cpu_us": 230713985,
+   "problems": 0
+  },
+  "tune-c7-backup-2": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 234147048,
+   "problems": 0
+  },
+  "tune-c7-backup-3": {
+   "report": true,
+   "thread_tasks": 182,
+   "cpu_us": 234027187,
+   "problems": 0
+  },
+  "tune-c7-backup-4": {
+   "report": true,
+   "thread_tasks": 186,
+   "cpu_us": 231032418,
+   "problems": 0
+  },
+  "tune-c7-backup-5": {
+   "report": true,
+   "thread_tasks": 184,
+   "cpu_us": 225669281,
+   "problems": 0
+  },
+  "tune-c7-browsing-1": {
+   "report": true,
+   "thread_tasks": 91,
+   "cpu_us": 620543,
+   "problems": 0
+  },
+  "tune-c7-browsing-2": {
+   "report": true,
+   "thread_tasks": 89,
+   "cpu_us": 958402,
+   "problems": 0
+  },
+  "tune-c7-browsing-3": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 502789,
+   "problems": 0
+  },
+  "tune-c7-browsing-4": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 802492,
+   "problems": 0
+  },
+  "tune-c7-browsing-5": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 967110,
+   "problems": 0
+  },
+  "tune-c7-compile-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 63065937,
+   "problems": 0
+  },
+  "tune-c7-compile-2": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 88180975,
+   "problems": 0
+  },
+  "tune-c7-compile-3": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 79682661,
+   "problems": 0
+  },
+  "tune-c7-compile-4": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 61371165,
+   "problems": 0
+  },
+  "tune-c7-compile-5": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 39418164,
+   "problems": 0
+  },
+  "tune-c7-dev-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 10789302,
+   "problems": 0
+  },
+  "tune-c7-dev-2": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 6113030,
+   "problems": 0
+  },
+  "tune-c7-dev-3": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 10871586,
+   "problems": 0
+  },
+  "tune-c7-dev-4": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 10206110,
+   "problems": 0
+  },
+  "tune-c7-dev-5": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 6796434,
+   "problems": 0
+  },
+  "tune-c7-gaming-1": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 341393,
+   "problems": 0
+  },
+  "tune-c7-gaming-2": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 368518,
+   "problems": 0
+  },
+  "tune-c7-gaming-3": {
+   "report": true,
+   "thread_tasks": 52,
+   "cpu_us": 353941,
+   "problems": 0
+  },
+  "tune-c7-gaming-4": {
+   "report": true,
+   "thread_tasks": 60,
+   "cpu_us": 394618,
+   "problems": 0
+  },
+  "tune-c7-gaming-5": {
+   "report": true,
+   "thread_tasks": 51,
+   "cpu_us": 342187,
+   "problems": 0
+  },
+  "tune-c7-idle-1": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 11301,
+   "problems": 0
+  },
+  "tune-c7-idle-2": {
+   "report": true,
+   "thread_tasks": 7,
+   "cpu_us": 270,
+   "problems": 0
+  },
+  "tune-c7-idle-3": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 379,
+   "problems": 0
+  },
+  "tune-c7-idle-4": {
+   "report": true,
+   "thread_tasks": 6,
+   "cpu_us": 267,
+   "problems": 0
+  },
+  "tune-c7-idle-5": {
+   "report": true,
+   "thread_tasks": 7,
+   "cpu_us": 11420,
+   "problems": 0
+  },
+  "tune-c7-indexing-1": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 13698188,
+   "problems": 0
+  },
+  "tune-c7-indexing-2": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 3250068,
+   "problems": 0
+  },
+  "tune-c7-indexing-3": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 4113838,
+   "problems": 0
+  },
+  "tune-c7-indexing-4": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 12636606,
+   "problems": 0
+  },
+  "tune-c7-indexing-5": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 12905296,
+   "problems": 0
+  },
+  "tune-c7-mail-1": {
+   "report": true,
+   "thread_tasks": 431,
+   "cpu_us": 2509753,
+   "problems": 0
+  },
+  "tune-c7-mail-2": {
+   "report": true,
+   "thread_tasks": 429,
+   "cpu_us": 2337898,
+   "problems": 0
+  },
+  "tune-c7-mail-3": {
+   "report": true,
+   "thread_tasks": 458,
+   "cpu_us": 2968422,
+   "problems": 0
+  },
+  "tune-c7-mail-4": {
+   "report": true,
+   "thread_tasks": 453,
+   "cpu_us": 2282073,
+   "problems": 0
+  },
+  "tune-c7-mail-5": {
+   "report": true,
+   "thread_tasks": 434,
+   "cpu_us": 2750392,
+   "problems": 0
+  },
+  "tune-c7-media-1": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3302747,
+   "problems": 0
+  },
+  "tune-c7-media-2": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3494598,
+   "problems": 0
+  },
+  "tune-c7-media-3": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3424142,
+   "problems": 0
+  },
+  "tune-c7-media-4": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3356934,
+   "problems": 0
+  },
+  "tune-c7-media-5": {
+   "report": true,
+   "thread_tasks": 18,
+   "cpu_us": 3585683,
+   "problems": 0
+  },
+  "tune-c7-meeting-1": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 3585483,
+   "problems": 0
+  },
+  "tune-c7-meeting-2": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 4109140,
+   "problems": 0
+  },
+  "tune-c7-meeting-3": {
+   "report": true,
+   "thread_tasks": 82,
+   "cpu_us": 3538478,
+   "problems": 0
+  },
+  "tune-c7-meeting-4": {
+   "report": true,
+   "thread_tasks": 78,
+   "cpu_us": 3946061,
+   "problems": 0
+  },
+  "tune-c7-meeting-5": {
+   "report": true,
+   "thread_tasks": 92,
+   "cpu_us": 7784496,
+   "problems": 0
+  },
+  "tune-c7-ml-train-1": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 415022376,
+   "problems": 0
+  },
+  "tune-c7-ml-train-2": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 330042975,
+   "problems": 0
+  },
+  "tune-c7-ml-train-3": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 407707103,
+   "problems": 0
+  },
+  "tune-c7-ml-train-4": {
+   "report": true,
+   "thread_tasks": 105,
+   "cpu_us": 392701619,
+   "problems": 0
+  },
+  "tune-c7-ml-train-5": {
+   "report": true,
+   "thread_tasks": 106,
+   "cpu_us": 323813753,
+   "problems": 0
+  },
+  "tune-c7-office-1": {
+   "report": true,
+   "thread_tasks": 109,
+   "cpu_us": 108161,
+   "problems": 0
+  },
+  "tune-c7-office-2": {
+   "report": true,
+   "thread_tasks": 102,
+   "cpu_us": 211935,
+   "problems": 0
+  },
+  "tune-c7-office-3": {
+   "report": true,
+   "thread_tasks": 104,
+   "cpu_us": 171535,
+   "problems": 0
+  },
+  "tune-c7-office-4": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 264027,
+   "problems": 0
+  },
+  "tune-c7-office-5": {
+   "report": true,
+   "thread_tasks": 103,
+   "cpu_us": 229477,
+   "problems": 0
+  },
+  "tune-c7-photo-1": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2501684,
+   "problems": 0
+  },
+  "tune-c7-photo-2": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2576890,
+   "problems": 0
+  },
+  "tune-c7-photo-3": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2520454,
+   "problems": 0
+  },
+  "tune-c7-photo-4": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2566929,
+   "problems": 0
+  },
+  "tune-c7-photo-5": {
+   "report": true,
+   "thread_tasks": 3,
+   "cpu_us": 2531424,
+   "problems": 0
+  },
+  "tune-c7-render-1": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 26695595,
+   "problems": 0
+  },
+  "tune-c7-render-2": {
+   "report": true,
+   "thread_tasks": 81,
+   "cpu_us": 28132683,
+   "problems": 0
+  },
+  "tune-c7-render-3": {
+   "report": true,
+   "thread_tasks": 83,
+   "cpu_us": 26934565,
+   "problems": 0
+  },
+  "tune-c7-render-4": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 26204170,
+   "problems": 0
+  },
+  "tune-c7-render-5": {
+   "report": true,
+   "thread_tasks": 84,
+   "cpu_us": 27046539,
+   "problems": 0
+  },
+  "tune-c7-transcode-1": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 4111517744,
+   "problems": 0
+  },
+  "tune-c7-transcode-2": {
+   "report": true,
+   "thread_tasks": 93,
+   "cpu_us": 3955528748,
+   "problems": 0
+  },
+  "tune-c7-transcode-3": {
+   "report": true,
+   "thread_tasks": 94,
+   "cpu_us": 4134574090,
+   "problems": 0
+  },
+  "tune-c7-transcode-4": {
+   "report": true,
+   "thread_tasks": 94,
+   "cpu_us": 3965655267,
+   "problems": 0
+  },
+  "tune-c7-transcode-5": {
+   "report": true,
+   "thread_tasks": 95,
+   "cpu_us": 3956146282,
+   "problems": 0
+  },
+  "tune-c7-video-edit-1": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 15607101,
+   "problems": 0
+  },
+  "tune-c7-video-edit-2": {
+   "report": true,
+   "thread_tasks": 69,
+   "cpu_us": 15478940,
+   "problems": 0
+  },
+  "tune-c7-video-edit-3": {
+   "report": true,
+   "thread_tasks": 70,
+   "cpu_us": 15692150,
+   "problems": 0
+  },
+  "tune-c7-video-edit-4": {
+   "report": true,
+   "thread_tasks": 69,
+   "cpu_us": 15849984,
+   "problems": 0
+  },
+  "tune-c7-video-edit-5": {
+   "report": true,
+   "thread_tasks": 67,
+   "cpu_us": 15980931,
+   "problems": 0
+  }
+ }
+}

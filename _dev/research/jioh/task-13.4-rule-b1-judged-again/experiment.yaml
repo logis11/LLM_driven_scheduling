@@ -89,6 +89,27 @@ statements:
 # Decision 9: each re-pin after 인경민's change — the date, the pin moved, its new value, the change it follows.
 repins: []
 
+# Each change to a pinned script after the runs — the date, the pin moved, its old and new value, what changed, what
+# had been read.
+script_changes:
+  - date: 2026-12-09
+    pin: diagnostics
+    from: 6a0e7484b89db1beb51202cb8c93ac1f0c8ab8a0b769a9c418507e4d8fbe7cf1
+    to: e8e5a408d4ee4977abc2c19cfbf959461b3d52063dcb6df2c1bd6e1c7c83bc93
+    change: >
+      Memory and time only; every count is the same. A window's inner runnable-and-waiting spans are asked of pass 2
+      once per thread, not once per wake (each window keeps its inner range; its first and last span stay clipped to
+      it), and whether a path thread ran in the class inside a window is read from an index of its occupancies run in
+      the class, the window's first and last occupancy clipped to it. The committed script was killed for memory on
+      every file of 150 MB or more (a heavy file's wakes queue in one mailbox, each window holding about 530 spans) and
+      wrote nothing.
+    checked: >
+      `test_diagnose.py` passes; on 34 core runs of 17 files (every term kind, both conditions, a slower-venue variant)
+      `terms.core.csv` and `tasks.core.csv.gz` are byte-identical to the committed script's.
+    read: >
+      The change was written before any diagnostics output was read; the 34 runs' class counts were read afterwards,
+      to see that the check reached windows with inner spans met by a holder.
+
 pins:
   bless:         {commit: eccd8326}
   core_set:      {path: dataset/build.manifest.json, sha256: 1d06abd5a1b3d3a36361ae5a64ffac7f3956ce4d3e9d41c57a4c6fb97291ab7a}
@@ -98,7 +119,7 @@ pins:
   boot_default:  {path: harness/boot-defaults/ostep.json, sha256: 82136e22967c575ae00dd9acaea9e509538a69f927f95c394d444ee17abbf771}
   procedure:     {path: harness/experiments/calibrated-table-tuning.yaml, sha256: 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236}
   scoring_spec:  {path: harness/scoring/scoring-spec.yaml, sha256: 913b69b43f90ea37a5d17c81077564a2d4106024c7e7b56252ff17a6582bf32d}
-  diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: 6a0e7484b89db1beb51202cb8c93ac1f0c8ab8a0b769a9c418507e4d8fbe7cf1}
+  diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: e8e5a408d4ee4977abc2c19cfbf959461b3d52063dcb6df2c1bd6e1c7c83bc93}
   paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 216b7bb33224c39d08d775f1098bd0fa5fc647ec88266f0de5fa95805646d4f6}
   simulator:     {version: simulator@1a750f1a7585}
   daemon:        {version: daemon@4bb5b6821745}

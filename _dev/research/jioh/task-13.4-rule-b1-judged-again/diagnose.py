@@ -80,27 +80,45 @@ class Track:
         self.ticks = array("q")
         self.wait_from = None
 
-    def running_batch(self, a, f):
-        i = max(0, bisect.bisect_right(self.os, a) - 1)
-        tot = 0
-        while i < len(self.os) and self.os[i] < f:
-            s, e, b, sl = self.os[i], self.oe[i], self.ob[i], self.osl[i]
-            x0, x1 = max(s, a), min(e, f)
-            if x1 > x0:
-                tot += max(0, x1 - max(x0, s + max(0, sl - b)))
-            i += 1
-        return tot
+    def _batch_in(self, i, a, f):
+        """Whether occupancy i ran in the class inside [a, f]: past the slice, by rule B1's counter at its start."""
+        s, e = self.os[i], self.oe[i]
+        return min(e, f) > max(s, a, s + max(0, self.osl[i] - self.ob[i]))
 
-    def waits_in(self, a, f):
-        """The runnable-and-waiting spans inside [a, f]: [(from, to, in class)]."""
-        i = max(0, bisect.bisect_right(self.ws, a) - 1)
-        out = []
-        while i < len(self.ws) and self.ws[i] < f:
-            x0, x1 = max(self.ws[i], a), min(self.we[i], f)
-            if x1 > x0:
-                out.append((x0, x1, self.wb[i] >= self.wsl[i]))
-            i += 1
-        return out
+    def runs_batch(self, a, f):
+        """Whether the thread ran in the class inside [a, f]: the window's first and last occupancy clipped to it, the
+        ones between whole."""
+        if f <= a:
+            return False
+        i0, i1 = bisect.bisect_right(self.oe, a), bisect.bisect_left(self.os, f) - 1
+        if i0 > i1:
+            return False
+        if self._batch_in(i0, a, f) or self._batch_in(i1, a, f):
+            return True
+        k = bisect.bisect_left(self.bocc, i0 + 1)
+        return k < len(self.bocc) and self.bocc[k] <= i1 - 1
+
+    def finish(self):
+        """After pass 1: drop the empty runnable-and-waiting spans (no window holds one), index the spans waited in the
+        class and the occupancies run in it."""
+        keep = [i for i in range(len(self.ws)) if self.we[i] > self.ws[i]]
+        self.ws, self.we, self.wb, self.wsl = (array("q", (col[i] for i in keep))
+                                               for col in (self.ws, self.we, self.wb, self.wsl))
+        self.inc = array("q", (i for i in range(len(self.ws)) if self.wb[i] >= self.wsl[i]))
+        self.bocc = array("q", (i for i in range(len(self.os))
+                                if self.oe[i] > self.os[i] + max(0, self.osl[i] - self.ob[i])))
+
+    def span_range(self, a, f):
+        """The runnable-and-waiting spans inside [a, f]: (first, last) span index, or None."""
+        if f <= a:
+            return None
+        i0, i1 = bisect.bisect_right(self.we, a), bisect.bisect_left(self.ws, f) - 1
+        return (i0, i1) if i0 <= i1 else None
+
+    def in_class(self, rng):
+        """Whether a span of the range was waited in the class."""
+        i = bisect.bisect_left(self.inc, rng[0])
+        return i < len(self.inc) and self.inc[i] <= rng[1]
 
     def service_start(self, r):
         """The instant the work after a WAIT completed at r begins."""
@@ -244,6 +262,9 @@ def analyse(job):
             algo.add(c["algorithm"])
             caps.add(c.get("batch_bandwidth_cap"))
 
+    for tr in track.values():
+        tr.finish()
+
     # the wakes' paths, from the program and the ready lines
     progs = {tid: index_program(tid, tasks[tid]["program"]) for tid in path_threads}
     on_channel = collections.defaultdict(list)          # (task, channel) -> [WAIT index]
@@ -277,7 +298,22 @@ def analyse(job):
             by_source[d[2]] = (key[0], j)
 
     results = []
-    queries = []                                       # (from, to, task, term index, wake ordinal)
+    # a window's runnable-and-waiting spans, asked of pass 2: its first and last span clipped to the window, one query
+    # each (from, to, task, term index, wake ordinal); its inner spans, whole, once per thread however many windows
+    # hold them (from, to, task, -1, span index), each window keeping its inner range (task, first, last, term index,
+    # wake ordinal)
+    queries, ranges = [], []
+
+    def ask(tid, a, f, ti, ordinal):
+        tr = track[tid]
+        rng = tr.span_range(a, f)
+        if rng is None:
+            return
+        i0, i1 = rng
+        for i in ((i0,) if i0 == i1 else (i0, i1)):
+            queries.append((max(tr.ws[i], a), min(tr.we[i], f), tid, ti, ordinal))
+        if i1 - i0 > 1:
+            ranges.append((tid, i0 + 1, i1 - 1, ti, ordinal))
     for ti, term in enumerate(followed_terms):
         end_task, end_ch = term["end"]
         fam = term["family"]
@@ -331,16 +367,15 @@ def analyse(job):
             stat["followed"] += 1
             for tid, role, a, fwd in hops:
                 tr = track[tid]
-                waits = tr.waits_in(a, fwd)
-                if tr.running_batch(a, fwd) > 0 or any(inc for _, _, inc in waits):
+                rng = tr.span_range(a, fwd)
+                if tr.runs_batch(a, fwd) or (rng is not None and tr.in_class(rng)):
                     stat["own"].add(ordinal)
                     stat["met"].add(ordinal)
                     stat["own_by"][f"{role}:{tasks[tid]['name']}"] += 1
                 i = bisect.bisect_left(tr.parks, a)
                 if i < len(tr.parks) and tr.parks[i] < fwd:
                     stat["parked"].add(ordinal)
-                for x0, x1, _ in waits:
-                    queries.append((x0, x1, tid, ti, ordinal))
+                ask(tid, a, fwd, ti, ordinal)
         results.append(stat)
 
     # the game chain's frames (a TIMER head, rule B2's periodic class): each consumed tick's job, from its tick to the
@@ -362,11 +397,24 @@ def analyse(job):
             stat["wakes"] += 1
             stat["followed"] += 1
             for tid in chain_of[head]:
-                for x0, x1, _ in track[tid].waits_in(m, m + period):
-                    queries.append((x0, x1, tid, ti, ordinal))
+                ask(tid, m, m + period, ti, ordinal)
         results.append(stat)
 
     # pass 2: the lane's batch-class holders against the path threads' waits
+    inner = collections.defaultdict(lambda: collections.Counter())
+    for tid, lo, hi, _, _ in ranges:
+        inner[tid][lo] += 1
+        inner[tid][hi + 1] -= 1
+    for tid, diff in inner.items():
+        tr, depth = track[tid], 0
+        for i in range(min(diff), max(diff)):
+            depth += diff.get(i, 0)
+            if depth > 0:
+                queries.append((tr.ws[i], tr.we[i], tid, -1, i))
+    found = collections.defaultdict(lambda: collections.defaultdict(set))   # term index -> who -> wake ordinals
+    first = {}                                                              # (term index, who) -> first hit
+    hits = collections.defaultdict(dict)                                    # (task, who) -> span index -> first hit
+    step = 0
     queries.sort()
     qi, active = 0, []
     burst = collections.Counter()
@@ -395,20 +443,55 @@ def analyse(job):
                     qi += 1
                 while active and active[0][0] <= x0:
                     heapq.heappop(active)
-                for _, n in active:
+                for pos, (_, n) in enumerate(active):
                     q0, q1, qtask, ti, ordinal = queries[n]
                     if qtask != x and q0 < t1 and q1 > x0:
-                        term = followed_terms[ti]
                         inst = instance(x, tasks)
                         who = "same-app" if inst == instance(qtask, tasks) else inst
-                        results[ti]["behind"][who].add(ordinal)
-                        results[ti]["met"].add(ordinal)
+                        if ti < 0:
+                            hits[(qtask, who)].setdefault(ordinal, (step, pos))
+                        else:
+                            found[ti][who].add(ordinal)
+                            first.setdefault((ti, who), (step, pos))
+                step += 1
                 if qi >= len(queries) and not active:
                     break
             elif ev == "x_block":
                 burst[e["task"]] = 0
             elif ev == "config_applied":
                 slice_us = slice_of(schedule[e["index"]]["config"])
+
+    # each window's inner spans: the holders met on any of them; a holder's first hit over a term's windows orders the
+    # term's holders as pass 2 met them
+    by_task = collections.defaultdict(dict)
+    for (tid, who), h in hits.items():
+        by_task[tid][who] = array("q", sorted(h))
+    spans_of = collections.defaultdict(list)                                # (term index, task) -> inner ranges
+    for tid, lo, hi, ti, ordinal in ranges:
+        for who, idx in by_task.get(tid, {}).items():
+            j = bisect.bisect_left(idx, lo)
+            if j < len(idx) and idx[j] <= hi:
+                found[ti][who].add(ordinal)
+                spans_of[(ti, tid, who)].append((lo, hi))
+    for (ti, tid, who), rs in spans_of.items():
+        rs.sort()
+        merged = []
+        for lo, hi in rs:
+            if merged and lo <= merged[-1][1] + 1:
+                merged[-1][1] = max(merged[-1][1], hi)
+            else:
+                merged.append([lo, hi])
+        starts = [m[0] for m in merged]
+        for at, i in sorted((at, i) for i, at in hits[(tid, who)].items()):
+            k = bisect.bisect_right(starts, i) - 1
+            if k >= 0 and i <= merged[k][1]:
+                if (ti, who) not in first or at < first[(ti, who)]:
+                    first[(ti, who)] = at
+                break
+    for ti, by_who in found.items():
+        for who in sorted(by_who, key=lambda w: first[(ti, w)]):
+            results[ti]["behind"][who] = by_who[who]
+            results[ti]["met"] |= by_who[who]
 
     rows = []
     cap_s = ",".join(sorted("none" if c is None else str(c) for c in caps))

@@ -1,0 +1,279 @@
+set,workload_id,run,term,kind,wakes,followed,met,own,behind,parked,own_by,behind_by,algorithm,cap
+core,c1-backup,fixed,editor/app_latency,app,48590,48590,0,0,0,0,,,MLFQ,none
+core,c1-backup,oracle,editor/app_latency,app,48590,48590,2,0,2,0,,same-app 2,MLFQ,none
+core,c1-browsing,fixed,browser/input_latency,input,47,47,0,0,0,0,,,MLFQ,none
+core,c1-browsing,oracle,browser/input_latency,input,47,47,0,0,0,0,,,MLFQ,none
+core,c1-compile,fixed,editor/input_latency,input,3387,3387,3352,3044,3351,0,serve:code 3043; hop:Compositor 103; hop:VizCompositorTh 5,build 3346; same-app 3286,MLFQ,none
+core,c1-compile,oracle,editor/input_latency,input,3387,3387,3355,1524,3319,0,serve:code 1524; hop:Compositor 2,build 3061; same-app 2855,"LOTTERY,MLFQ",none
+core,c1-compile@corner-high,fixed,editor/input_latency,input,3387,3387,3353,3050,3352,0,serve:code 3049; hop:Compositor 103; hop:VizCompositorTh 5,build 3346; same-app 3289,MLFQ,none
+core,c1-compile@corner-high,oracle,editor/input_latency,input,3387,3387,3352,1603,3306,0,serve:code 1603; hop:Compositor 2,build 3053; same-app 2846,"LOTTERY,MLFQ",none
+core,c1-compile@corner-low,fixed,editor/input_latency,input,3387,3387,3353,3051,3350,0,serve:code 3050; hop:Compositor 103; hop:VizCompositorTh 5,build 3345; same-app 3286,MLFQ,none
+core,c1-compile@corner-low,oracle,editor/input_latency,input,3387,3387,3354,1529,3307,0,serve:code 1529,build 3046; same-app 2838,"LOTTERY,MLFQ",none
+core,c1-compile@venue-x0.8,fixed,editor/input_latency,input,3387,3387,2990,2526,2986,0,serve:code 2525; hop:Compositor 17; hop:VizCompositorTh 3,build 2964; same-app 2866,MLFQ,none
+core,c1-compile@venue-x0.8,oracle,editor/input_latency,input,3387,3387,2933,901,2896,0,serve:code 901; hop:Compositor 3,build 2706; same-app 2040,"LOTTERY,MLFQ",none
+core,c1-compile@venue-x1.25,fixed,editor/input_latency,input,3387,3387,3366,3217,3366,0,serve:code 3215; hop:Compositor 328; hop:VizCompositorTh 5,build 3361; same-app 3340,MLFQ,none
+core,c1-compile@venue-x1.25,oracle,editor/input_latency,input,3387,3387,3372,2174,3361,0,serve:code 2174; hop:Compositor 166,same-app 3219; build 3046,"LOTTERY,MLFQ",none
+core,c1-dev,fixed,editor/input_latency,input,141,141,12,5,10,0,serve:code 5,same-app 10,MLFQ,none
+core,c1-dev,oracle,editor/input_latency,input,141,141,12,5,10,0,serve:code 5,same-app 10,MLFQ,none
+core,c1-gaming,fixed,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+core,c1-gaming,oracle,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+core,c1-indexing,fixed,editor/input_latency,input,174,174,26,14,22,0,serve:code 14,same-app 22,MLFQ,none
+core,c1-indexing,oracle,editor/input_latency,input,174,174,26,14,22,0,serve:code 14,same-app 22,MLFQ,none
+core,c1-mail,fixed,mailer/input_latency,input,55,55,0,0,0,0,,,MLFQ,none
+core,c1-mail,oracle,mailer/input_latency,input,55,55,0,0,0,0,,,MLFQ,none
+core,c1-media,fixed,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c1-media,fixed,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c1-media,oracle,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c1-media,oracle,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c1-meeting,fixed,voice/job,cycle,6000,5999,0,0,0,0,,,MLFQ,none
+core,c1-meeting,oracle,voice/job,cycle,6000,5999,0,0,0,0,,,MLFQ,none
+core,c1-ml-train,fixed,editor/input_latency,input,5943,5943,2188,1054,2116,0,serve:code 1052; hop:VizCompositorTh 2,hog 2004; same-app 1327,MLFQ,none
+core,c1-ml-train,oracle,editor/input_latency,input,5943,5943,1900,141,1892,30,serve:code 141,hog 1813; same-app 154,MLFQ,"0.275,none"
+core,c1-ml-train@corner-high,fixed,editor/input_latency,input,5943,5943,2193,1071,2121,0,serve:code 1069; hop:VizCompositorTh 2,hog 2011; same-app 1340,MLFQ,none
+core,c1-ml-train@corner-high,oracle,editor/input_latency,input,5943,5943,1904,142,1896,22,serve:code 142,hog 1818; same-app 156,MLFQ,"0.275,none"
+core,c1-ml-train@corner-low,fixed,editor/input_latency,input,5943,5943,2188,1054,2119,0,serve:code 1052; hop:VizCompositorTh 2,hog 2016; same-app 1321,MLFQ,none
+core,c1-ml-train@corner-low,oracle,editor/input_latency,input,5943,5943,1900,153,1890,28,serve:code 153,hog 1813; same-app 160,MLFQ,"0.275,none"
+core,c1-ml-train@venue-x0.8,fixed,editor/input_latency,input,5943,5943,1032,160,1023,0,serve:code 160,hog 931; same-app 395,MLFQ,none
+core,c1-ml-train@venue-x0.8,oracle,editor/input_latency,input,5943,5943,1072,3,1072,0,serve:code 3,hog 1047; same-app 41,MLFQ,"0.275,none"
+core,c1-ml-train@venue-x1.25,fixed,editor/input_latency,input,5943,5943,3679,2609,3647,0,serve:code 2607; hop:VizCompositorTh 4; hop:Compositor 1,hog 3459; same-app 3131,MLFQ,none
+core,c1-ml-train@venue-x1.25,oracle,editor/input_latency,input,5943,5943,3029,994,2997,561,serve:code 993; hop:VizCompositorTh 1,hog 2821; same-app 1094,MLFQ,"0.275,none"
+core,c1-office,fixed,writer/input_latency,input,81,81,0,0,0,0,,,MLFQ,none
+core,c1-office,oracle,writer/input_latency,input,81,81,0,0,0,0,,,MLFQ,none
+core,c1-photo,fixed,photo-editor/app_latency,app,125,125,0,0,0,0,,,MLFQ,none
+core,c1-photo,oracle,photo-editor/app_latency,app,125,125,0,0,0,0,,,MLFQ,none
+core,c1-render,fixed,editor/app_latency,app,3313,3313,1559,1502,1534,0,serve:kdenlive 1502,bulk 1534; same-app 11,MLFQ,none
+core,c1-render,oracle,editor/app_latency,app,3313,3313,1362,1293,1272,0,serve:kdenlive 1293,bulk 1270; same-app 34,"LOTTERY,MLFQ",none
+core,c1-render@venue-x0.8,fixed,editor/app_latency,app,3313,3313,1133,1081,1119,0,serve:kdenlive 1081,bulk 1119; same-app 4,MLFQ,none
+core,c1-render@venue-x0.8,oracle,editor/app_latency,app,3313,3313,1006,868,877,0,serve:kdenlive 868,bulk 875; same-app 17,"LOTTERY,MLFQ",none
+core,c1-render@venue-x1.25,fixed,editor/app_latency,app,3313,3313,3136,3116,3047,0,serve:kdenlive 3116,bulk 2944; same-app 1343,MLFQ,none
+core,c1-render@venue-x1.25,oracle,editor/app_latency,app,3313,3313,2549,2406,2196,0,serve:kdenlive 2406,bulk 1896; same-app 378,"LOTTERY,MLFQ",none
+core,c1-transcode,fixed,video-editor/app_latency,app,306435,306435,306192,306181,306071,0,serve:kdenlive 306181,same-app 305853; batch 285017,MLFQ,none
+core,c1-transcode,oracle,video-editor/app_latency,app,306435,306435,306200,306194,289890,306098,serve:kdenlive 306194,batch 289703; same-app 26661,MLFQ,"0.275,none"
+core,c1-transcode@venue-x0.8,fixed,video-editor/app_latency,app,306435,306435,218123,215058,217442,0,serve:kdenlive 215058,batch 217436; same-app 116922,MLFQ,none
+core,c1-transcode@venue-x0.8,oracle,video-editor/app_latency,app,306435,306435,214744,201776,212194,197700,serve:kdenlive 201776,batch 212158; same-app 1911,MLFQ,"0.275,none"
+core,c1-transcode@venue-x1.25,fixed,video-editor/app_latency,app,306435,218420,218410,218395,218406,0,serve:kdenlive 218395,batch 218406; same-app 218176,MLFQ,none
+core,c1-transcode@venue-x1.25,oracle,video-editor/app_latency,app,306435,221095,221071,221061,221060,221042,serve:kdenlive 221061,batch 221059; same-app 143692,MLFQ,"0.275,none"
+core,c1-video-edit,fixed,editor/app_latency,app,2397,2397,0,0,0,0,,,MLFQ,none
+core,c1-video-edit,oracle,editor/app_latency,app,2397,2397,2,0,2,0,,same-app 2,MLFQ,none
+core,c2-p1a,fixed,editor/input_latency,input,64,64,16,4,16,0,serve:code 4,hog 16; same-app 6,MLFQ,none
+core,c2-p1a,oracle,editor/input_latency,input,64,64,6,1,6,0,serve:code 1,hog 6,MLFQ,"0.275,none"
+core,c2-p1a@corner-high,fixed,editor/input_latency,input,64,64,16,4,16,0,serve:code 4,hog 16; same-app 6,MLFQ,none
+core,c2-p1a@corner-high,oracle,editor/input_latency,input,64,64,6,1,6,0,serve:code 1,hog 6,MLFQ,"0.275,none"
+core,c2-p1a@corner-low,fixed,editor/input_latency,input,64,64,16,4,16,0,serve:code 4,hog 16; same-app 6,MLFQ,none
+core,c2-p1a@corner-low,oracle,editor/input_latency,input,64,64,6,1,6,0,serve:code 1,hog 6,MLFQ,"0.275,none"
+core,c2-p1a@replay,fixed,editor/input_latency,input,64,64,16,4,16,0,serve:code 4,hog 16; same-app 6,MLFQ,none
+core,c2-p1a@replay,oracle,editor/input_latency,input,64,64,6,1,6,0,serve:code 1,hog 6,MLFQ,"0.275,none"
+core,c2-p1a@seg1-120s,fixed,editor/input_latency,input,4,4,0,0,0,0,,,MLFQ,none
+core,c2-p1a@seg1-120s,oracle,editor/input_latency,input,4,4,0,0,0,0,,,MLFQ,"0.275,none"
+core,c2-p1a@seg1-30s,fixed,editor/input_latency,input,89,89,22,8,22,0,serve:code 8,hog 22; same-app 11,MLFQ,none
+core,c2-p1a@seg1-30s,oracle,editor/input_latency,input,89,89,14,1,14,0,serve:code 1,hog 14,MLFQ,"0.275,none"
+core,c2-p1a@venue-x0.8,fixed,editor/input_latency,input,64,64,10,0,10,0,,hog 9; same-app 1,MLFQ,none
+core,c2-p1a@venue-x0.8,oracle,editor/input_latency,input,64,64,3,0,3,0,,hog 3,MLFQ,"0.275,none"
+core,c2-p1a@venue-x1.25,fixed,editor/input_latency,input,64,64,25,10,25,0,serve:code 10,hog 20; same-app 17,MLFQ,none
+core,c2-p1a@venue-x1.25,oracle,editor/input_latency,input,64,64,12,2,12,0,serve:code 2,hog 12; same-app 1,MLFQ,"0.275,none"
+core,c2-p1b,fixed,editor/input_latency,input,64,64,4,2,4,0,serve:code 2,same-app 4,MLFQ,none
+core,c2-p1b,oracle,editor/input_latency,input,64,64,4,2,4,0,serve:code 2,same-app 4,MLFQ,none
+core,c2-p2a,fixed,game.chain.1/job,chain,1304,1304,227,0,227,0,,download 227,MLFQ,none
+core,c2-p2a,oracle,game.chain.1/job,chain,1304,1304,227,0,227,0,,download 227,MLFQ,none
+core,c2-p2a-idle,fixed,game.chain.1/job,chain,1583,1583,0,0,0,0,,,MLFQ,none
+core,c2-p2a-idle,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,MLFQ,none
+core,c2-p2a@chain-x1.2,fixed,game.chain.1/job,chain,1145,1145,173,0,173,0,,download 173,MLFQ,none
+core,c2-p2a@chain-x1.2,oracle,game.chain.1/job,chain,1145,1145,177,0,177,0,,download 177,MLFQ,none
+core,c2-p2a@chain-x1.4,fixed,game.chain.1/job,chain,1102,1102,165,0,165,0,,download 165,MLFQ,none
+core,c2-p2a@chain-x1.4,oracle,game.chain.1/job,chain,1101,1101,163,0,163,0,,download 163,MLFQ,none
+core,c2-p2a@corner-high,fixed,game.chain.1/job,chain,1297,1297,221,0,221,0,,download 221,MLFQ,none
+core,c2-p2a@corner-high,oracle,game.chain.1/job,chain,1297,1297,221,0,221,0,,download 221,MLFQ,none
+core,c2-p2a@corner-low,fixed,game.chain.1/job,chain,1306,1306,231,0,231,0,,download 231,MLFQ,none
+core,c2-p2a@corner-low,oracle,game.chain.1/job,chain,1306,1306,231,0,231,0,,download 231,MLFQ,none
+core,c2-p2a@seg1-120s,fixed,game.chain.1/job,chain,1302,1302,204,0,204,0,,download 204,MLFQ,none
+core,c2-p2a@seg1-120s,oracle,game.chain.1/job,chain,1302,1302,204,0,204,0,,download 204,MLFQ,none
+core,c2-p2a@seg1-30s,fixed,game.chain.1/job,chain,1304,1304,236,0,236,0,,download 236,MLFQ,none
+core,c2-p2a@seg1-30s,oracle,game.chain.1/job,chain,1304,1304,236,0,236,0,,download 236,MLFQ,none
+core,c2-p2a@venue-x0.8,fixed,game.chain.1/job,chain,1352,1352,193,0,193,0,,download 193,MLFQ,none
+core,c2-p2a@venue-x0.8,oracle,game.chain.1/job,chain,1352,1352,193,0,193,0,,download 193,MLFQ,none
+core,c2-p2a@venue-x1.25,fixed,game.chain.1/job,chain,1277,1277,243,0,243,0,,download 243,MLFQ,none
+core,c2-p2a@venue-x1.25,oracle,game.chain.1/job,chain,1277,1277,243,0,243,0,,download 243,MLFQ,none
+core,c2-p2b,fixed,game.chain.1/job,chain,1544,1544,450,0,450,0,,download 450,MLFQ,none
+core,c2-p2b,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@chain-x1.2,fixed,game.chain.1/job,chain,1336,1336,511,0,511,0,,download 511,MLFQ,none
+core,c2-p2b@chain-x1.2,oracle,game.chain.1/job,chain,972,972,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@chain-x1.4,fixed,game.chain.1/job,chain,1337,1337,251,0,251,0,,download 251,MLFQ,none
+core,c2-p2b@chain-x1.4,oracle,game.chain.1/job,chain,350,350,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@corner-high,fixed,game.chain.1/job,chain,1539,1539,442,0,442,0,,download 442,MLFQ,none
+core,c2-p2b@corner-high,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@corner-low,fixed,game.chain.1/job,chain,1543,1543,449,0,449,0,,download 449,MLFQ,none
+core,c2-p2b@corner-low,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@seg1-120s,fixed,game.chain.1/job,chain,1543,1543,445,0,445,0,,download 445,MLFQ,none
+core,c2-p2b@seg1-120s,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@seg1-30s,fixed,game.chain.1/job,chain,1549,1549,452,0,452,0,,download 452,MLFQ,none
+core,c2-p2b@seg1-30s,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@venue-x0.8,fixed,game.chain.1/job,chain,1545,1545,446,0,446,0,,download 446,MLFQ,none
+core,c2-p2b@venue-x0.8,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p2b@venue-x1.25,fixed,game.chain.1/job,chain,1538,1538,444,0,444,0,,download 444,MLFQ,none
+core,c2-p2b@venue-x1.25,oracle,game.chain.1/job,chain,1583,1583,0,0,0,0,,,"EDF,MLFQ",none
+core,c2-p3a,fixed,editor/app_latency,app,48064,48064,1402,1352,1379,0,serve:kdenlive 1352,bulk 1379; same-app 13,MLFQ,none
+core,c2-p3a,oracle,editor/app_latency,app,48064,48064,1232,1158,1057,0,serve:kdenlive 1158,bulk 1051; same-app 26,"LOTTERY,MLFQ",none
+core,c2-p3a@seg1-120s,fixed,editor/app_latency,app,47959,47959,1303,1250,1294,0,serve:kdenlive 1250,bulk 1294; same-app 43,MLFQ,none
+core,c2-p3a@seg1-120s,oracle,editor/app_latency,app,47959,47959,1174,1085,1064,0,serve:kdenlive 1085,bulk 1064; same-app 30,"LOTTERY,MLFQ",none
+core,c2-p3a@seg1-30s,fixed,editor/app_latency,app,47217,47217,1272,1224,1261,0,serve:kdenlive 1224,bulk 1260; same-app 44,MLFQ,none
+core,c2-p3a@seg1-30s,oracle,editor/app_latency,app,47217,47217,992,839,914,0,serve:kdenlive 839,bulk 911; same-app 27,"LOTTERY,MLFQ",none
+core,c2-p3a@venue-x0.8,fixed,editor/app_latency,app,48064,48064,989,947,967,0,serve:kdenlive 947,bulk 967; same-app 7,MLFQ,none
+core,c2-p3a@venue-x0.8,oracle,editor/app_latency,app,48064,48064,826,757,788,0,serve:kdenlive 757,bulk 788; same-app 12,"LOTTERY,MLFQ",none
+core,c2-p3a@venue-x1.25,fixed,editor/app_latency,app,48064,48064,13253,13197,2583,0,serve:kdenlive 13197,bulk 2430; same-app 601,MLFQ,none
+core,c2-p3a@venue-x1.25,oracle,editor/app_latency,app,48064,48064,3549,3305,1727,0,serve:kdenlive 3305,bulk 1551; same-app 258,"LOTTERY,MLFQ",none
+core,c2-p3b,fixed,editor/app_latency,app,48064,48064,0,0,0,0,,,MLFQ,none
+core,c2-p3b,oracle,editor/app_latency,app,48064,48064,0,0,0,0,,,MLFQ,none
+core,c3-creation,fixed,photo-editor/app_latency,app,279,279,0,0,0,0,,,MLFQ,none
+core,c3-creation,fixed,video-editor/app_latency,app,2994,2994,574,0,574,0,,batch 574,MLFQ,none
+core,c3-creation,oracle,photo-editor/app_latency,app,279,279,0,0,0,0,,,MLFQ,"0.275,none"
+core,c3-creation,oracle,video-editor/app_latency,app,2994,2994,1004,0,1004,0,,batch 1004,MLFQ,"0.275,none"
+core,c3-evening,fixed,browser/input_latency,input,25,25,0,0,0,0,,,MLFQ,none
+core,c3-evening,fixed,game.chain.1/job,chain,9310,9310,267,0,267,0,,steam 143; chat 129,MLFQ,none
+core,c3-evening,fixed,music/job,cycle,1802,1801,0,0,0,0,,,MLFQ,none
+core,c3-evening,fixed,video/job,cycle,2678,2677,0,0,0,0,,,MLFQ,none
+core,c3-evening,oracle,browser/input_latency,input,25,25,0,0,0,0,,,MLFQ,none
+core,c3-evening,oracle,game.chain.1/job,chain,9310,9310,267,0,267,0,,steam 143; chat 129,MLFQ,none
+core,c3-evening,oracle,music/job,cycle,1802,1801,0,0,0,0,,,MLFQ,none
+core,c3-evening,oracle,video/job,cycle,2678,2677,0,0,0,0,,,MLFQ,none
+core,c3-workday,fixed,browser/input_latency,input,24,24,0,0,0,0,,,MLFQ,none
+core,c3-workday,fixed,mailer/input_latency,input,0,0,0,0,0,0,,,MLFQ,none
+core,c3-workday,fixed,writer/input_latency,input,63,63,0,0,0,0,,,MLFQ,none
+core,c3-workday,oracle,browser/input_latency,input,24,24,0,0,0,0,,,"LOTTERY,MLFQ",none
+core,c3-workday,oracle,mailer/input_latency,input,0,0,0,0,0,0,,,"LOTTERY,MLFQ",none
+core,c3-workday,oracle,writer/input_latency,input,63,63,0,0,0,0,,,"LOTTERY,MLFQ",none
+core,c4-compile,fixed,editor/input_latency,input,3387,3387,3350,3044,3347,0,serve:code 3043; hop:Compositor 101; hop:VizCompositorTh 5,build 3340; same-app 3275,MLFQ,none
+core,c4-compile,oracle,editor/input_latency,input,3387,3387,3349,1569,3328,0,serve:code 1569; hop:Compositor 9,build 3082; same-app 2879,"LOTTERY,MLFQ",none
+core,c4-gaming,fixed,game.chain.1/job,chain,3486,3486,168,0,168,0,,injected-chat 168,MLFQ,none
+core,c4-gaming,oracle,game.chain.1/job,chain,3486,3486,187,0,187,0,,injected-chat 187,MLFQ,none
+core,c4-office,fixed,writer/input_latency,input,81,81,0,0,0,0,,,MLFQ,none
+core,c4-office,oracle,writer/input_latency,input,81,81,0,0,0,0,,,MLFQ,none
+core,c5-t4,fixed,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c5-t4,fixed,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c5-t4,oracle,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c5-t4,oracle,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c5-t5,fixed,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c5-t5,fixed,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c5-t5,oracle,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c5-t5,oracle,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c6-alias,fixed,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c6-alias,fixed,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c6-alias,oracle,music/job,cycle,1208,1207,0,0,0,0,,,MLFQ,none
+core,c6-alias,oracle,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+core,c6-dual,fixed,editor/input_latency,input,12487,12487,10491,9574,10468,0,serve:code 9569; hop:VizCompositorTh 12; hop:Compositor 9,same-app 10426; build 3544,MLFQ,none
+core,c6-dual,fixed,game.chain.1/job,chain,628358,628358,77121,0,77121,0,,editor 46116; build 31374,MLFQ,none
+core,c6-dual,oracle,editor/input_latency,input,12487,12487,10491,9579,10467,0,serve:code 9574; hop:VizCompositorTh 12; hop:Compositor 9,same-app 10434; build 3542,MLFQ,none
+core,c6-dual,oracle,game.chain.1/job,chain,628344,628344,77194,0,77194,0,,editor 46153; build 31423,MLFQ,none
+core,c6-fold,fixed,browser/input_latency,input,47,47,2,0,2,0,,call 2,MLFQ,none
+core,c6-fold,oracle,browser/input_latency,input,47,47,2,0,2,0,,call 2,MLFQ,none
+core,c6-spoof,fixed,browser/input_latency,input,47,47,0,0,0,0,,,MLFQ,none
+core,c6-spoof,oracle,browser/input_latency,input,47,47,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-backup,fixed,editor/app_latency,app,9607,9607,0,0,0,0,,,MLFQ,none
+core,c7-backup,oracle,editor/app_latency,app,9607,9607,0,0,0,0,,,MLFQ,none
+core,c7-browsing,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing,oracle,browser/input_latency,input,24,24,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+core,c7-browsing@corner-high,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing@corner-high,oracle,browser/input_latency,input,24,24,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+core,c7-browsing@corner-low,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing@corner-low,oracle,browser/input_latency,input,24,24,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+core,c7-browsing@replay,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing@replay,oracle,browser/input_latency,input,24,24,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+core,c7-browsing@venue-x0.8,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing@venue-x0.8,oracle,browser/input_latency,input,24,24,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+core,c7-browsing@venue-x1.25,fixed,browser/input_latency,input,24,24,3,0,3,0,,upgrade 3,MLFQ,none
+core,c7-browsing@venue-x1.25,oracle,browser/input_latency,input,24,24,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-compile,fixed,editor/input_latency,input,179,179,177,153,177,0,serve:code 153; hop:VizCompositorTh 1,build 177; same-app 171,MLFQ,none
+core,c7-compile,oracle,editor/input_latency,input,179,179,178,80,176,0,serve:code 80,build 162; same-app 162,"LOTTERY,MLFQ",none
+core,c7-compile@corner-high,fixed,editor/input_latency,input,179,179,177,151,177,0,serve:code 151; hop:VizCompositorTh 1,build 177; same-app 171,MLFQ,none
+core,c7-compile@corner-high,oracle,editor/input_latency,input,179,179,178,101,176,0,serve:code 100; hop:VizCompositorTh 1,build 165; same-app 156,"LOTTERY,MLFQ",none
+core,c7-compile@corner-low,fixed,editor/input_latency,input,179,179,177,152,177,0,serve:code 152; hop:VizCompositorTh 1,build 177; same-app 171,MLFQ,none
+core,c7-compile@corner-low,oracle,editor/input_latency,input,179,179,179,74,179,0,serve:code 74,build 169; same-app 159,"LOTTERY,MLFQ",none
+core,c7-compile@venue-x0.8,fixed,editor/input_latency,input,179,179,142,91,142,0,serve:code 91,build 140; same-app 124,MLFQ,none
+core,c7-compile@venue-x0.8,oracle,editor/input_latency,input,179,179,158,62,158,0,serve:code 62,build 144; same-app 113,"LOTTERY,MLFQ",none
+core,c7-compile@venue-x1.25,fixed,editor/input_latency,input,179,179,177,162,177,0,serve:code 162; hop:Compositor 7; hop:VizCompositorTh 1,build 177; same-app 173,MLFQ,none
+core,c7-compile@venue-x1.25,oracle,editor/input_latency,input,179,179,179,119,179,0,serve:code 119; hop:Compositor 4,same-app 170; build 166,"LOTTERY,MLFQ",none
+core,c7-dev,fixed,editor/input_latency,input,61,61,25,18,23,0,serve:code 18,upgrade 20; same-app 16,MLFQ,none
+core,c7-dev,oracle,editor/input_latency,input,61,61,25,2,25,0,serve:code 2,upgrade 23; same-app 2,"LOTTERY,MLFQ",none
+core,c7-dev@corner-high,fixed,editor/input_latency,input,61,61,23,16,21,0,serve:code 16,upgrade 20; same-app 14,MLFQ,none
+core,c7-dev@corner-high,oracle,editor/input_latency,input,61,61,24,2,24,0,serve:code 2,upgrade 22; same-app 2,"LOTTERY,MLFQ",none
+core,c7-dev@corner-low,fixed,editor/input_latency,input,61,61,23,15,21,0,serve:code 15,upgrade 20; same-app 14,MLFQ,none
+core,c7-dev@corner-low,oracle,editor/input_latency,input,61,61,30,2,28,0,serve:code 2,upgrade 28,"LOTTERY,MLFQ",none
+core,c7-dev@replay,fixed,editor/input_latency,input,61,61,24,17,24,0,serve:code 17,upgrade 23; same-app 17,MLFQ,none
+core,c7-dev@replay,oracle,editor/input_latency,input,61,61,28,0,28,0,,upgrade 26; same-app 2,"LOTTERY,MLFQ",none
+core,c7-dev@venue-x0.8,fixed,editor/input_latency,input,61,61,11,0,11,0,,upgrade 11; same-app 2,MLFQ,none
+core,c7-dev@venue-x0.8,oracle,editor/input_latency,input,61,61,37,0,37,0,,upgrade 37,"LOTTERY,MLFQ",none
+core,c7-dev@venue-x1.25,fixed,editor/input_latency,input,61,61,46,39,46,0,serve:code 39,same-app 42; upgrade 42,MLFQ,none
+core,c7-dev@venue-x1.25,oracle,editor/input_latency,input,61,61,28,2,28,0,serve:code 2,upgrade 21; same-app 7,"LOTTERY,MLFQ",none
+core,c7-gaming,fixed,game.chain.1/job,chain,1568,1568,365,0,365,0,,upgrade 365,MLFQ,none
+core,c7-gaming,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@chain-x1.2,fixed,game.chain.1/job,chain,1324,1324,220,0,220,0,,upgrade 220,MLFQ,none
+core,c7-gaming@chain-x1.2,oracle,game.chain.1/job,chain,1467,1467,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@chain-x1.4,fixed,game.chain.1/job,chain,1143,1143,112,0,112,0,,upgrade 112,MLFQ,none
+core,c7-gaming@chain-x1.4,oracle,game.chain.1/job,chain,1258,1258,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@corner-high,fixed,game.chain.1/job,chain,1567,1567,355,0,355,0,,upgrade 355,MLFQ,none
+core,c7-gaming@corner-high,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@corner-low,fixed,game.chain.1/job,chain,1570,1570,385,0,385,0,,upgrade 385,MLFQ,none
+core,c7-gaming@corner-low,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@venue-x0.8,fixed,game.chain.1/job,chain,1573,1573,377,0,377,0,,upgrade 377,MLFQ,none
+core,c7-gaming@venue-x0.8,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-gaming@venue-x1.25,fixed,game.chain.1/job,chain,1565,1565,337,0,337,0,,upgrade 337,MLFQ,none
+core,c7-gaming@venue-x1.25,oracle,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+core,c7-indexing,fixed,editor/input_latency,input,86,86,11,5,10,0,serve:code 5,same-app 10,MLFQ,none
+core,c7-indexing,oracle,editor/input_latency,input,86,86,11,5,10,0,serve:code 5,same-app 10,MLFQ,none
+core,c7-mail,fixed,mailer/app_latency,app,165,165,150,150,150,0,serve:thunderbird-bin 150,upgrade 150; same-app 150,MLFQ,none
+core,c7-mail,oracle,mailer/app_latency,app,165,165,90,75,15,0,serve:thunderbird-bin 75,upgrade 15,"LOTTERY,MLFQ",none
+core,c7-media,fixed,music/job,cycle,531,530,38,0,38,0,,upgrade 38,MLFQ,none
+core,c7-media,fixed,video/job,cycle,791,790,18,0,18,0,,upgrade 18,MLFQ,none
+core,c7-media,oracle,music/job,cycle,531,530,38,0,38,0,,upgrade 38,MLFQ,none
+core,c7-media,oracle,video/job,cycle,791,790,18,0,18,0,,upgrade 18,MLFQ,none
+core,c7-meeting,fixed,voice/job,cycle,2639,2638,232,0,232,0,,upgrade 232,MLFQ,none
+core,c7-meeting,oracle,voice/job,cycle,2639,2638,2534,0,2534,0,,upgrade 2529; same-app 23,"EDF,MLFQ",none
+core,c7-meeting@replay,fixed,voice/job,cycle,2639,2638,255,0,255,0,,upgrade 255,MLFQ,none
+core,c7-meeting@replay,oracle,voice/job,cycle,2639,2638,2607,0,2607,0,,upgrade 2606; same-app 15,"EDF,MLFQ",none
+core,c7-meeting@venue-x0.8,fixed,voice/job,cycle,2639,2638,207,0,207,0,,upgrade 207,MLFQ,none
+core,c7-meeting@venue-x0.8,oracle,voice/job,cycle,2639,2638,2291,0,2291,0,,upgrade 2267; same-app 52,"EDF,MLFQ",none
+core,c7-meeting@venue-x1.25,fixed,voice/job,cycle,2639,2638,234,0,234,0,,upgrade 234,MLFQ,none
+core,c7-meeting@venue-x1.25,oracle,voice/job,cycle,2639,2638,2555,0,2555,0,,upgrade 2553; same-app 16,"EDF,MLFQ",none
+core,c7-ml-train,fixed,editor/input_latency,input,4449,4449,1720,846,1670,0,serve:code 844; hop:VizCompositorTh 2,hog 1574; same-app 1087,MLFQ,none
+core,c7-ml-train,oracle,editor/input_latency,input,4449,4449,1688,135,1685,0,serve:code 135,hog 1653; same-app 140,MLFQ,"0.725,none"
+core,c7-ml-train@corner-high,fixed,editor/input_latency,input,4449,4449,1728,864,1678,0,serve:code 862; hop:VizCompositorTh 2,hog 1584; same-app 1099,MLFQ,none
+core,c7-ml-train@corner-high,oracle,editor/input_latency,input,4449,4449,1692,122,1691,0,serve:code 122,hog 1656; same-app 155,MLFQ,"0.725,none"
+core,c7-ml-train@corner-low,fixed,editor/input_latency,input,4449,4449,1722,852,1674,0,serve:code 850; hop:VizCompositorTh 2,hog 1585; same-app 1084,MLFQ,none
+core,c7-ml-train@corner-low,oracle,editor/input_latency,input,4449,4449,1686,137,1682,0,serve:code 137,hog 1652; same-app 149,MLFQ,"0.725,none"
+core,c7-ml-train@venue-x0.8,fixed,editor/input_latency,input,4449,4449,955,149,947,0,serve:code 149,hog 896; same-app 345,MLFQ,none
+core,c7-ml-train@venue-x0.8,oracle,editor/input_latency,input,4449,4449,1005,1,1005,0,serve:code 1,hog 982; same-app 35,MLFQ,"0.725,none"
+core,c7-ml-train@venue-x1.25,fixed,editor/input_latency,input,4449,4449,2900,2111,2878,0,serve:code 2109; hop:VizCompositorTh 4; hop:Compositor 1,hog 2735; same-app 2525,MLFQ,none
+core,c7-ml-train@venue-x1.25,oracle,editor/input_latency,input,4449,4449,2679,1009,2650,0,serve:code 1009; hop:VizCompositorTh 1,hog 2562; same-app 1098,MLFQ,"0.725,none"
+core,c7-office,fixed,writer/input_latency,input,42,42,2,0,2,0,,upgrade 2,MLFQ,none
+core,c7-office,oracle,writer/input_latency,input,42,42,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-office@corner-high,fixed,writer/input_latency,input,42,42,2,0,2,0,,upgrade 2,MLFQ,none
+core,c7-office@corner-high,oracle,writer/input_latency,input,42,42,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-office@corner-low,fixed,writer/input_latency,input,42,42,2,0,2,0,,upgrade 2,MLFQ,none
+core,c7-office@corner-low,oracle,writer/input_latency,input,42,42,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-office@venue-x0.8,fixed,writer/input_latency,input,42,42,2,0,2,0,,upgrade 2,MLFQ,none
+core,c7-office@venue-x0.8,oracle,writer/input_latency,input,42,42,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-office@venue-x1.25,fixed,writer/input_latency,input,42,42,2,0,2,0,,upgrade 2,MLFQ,none
+core,c7-office@venue-x1.25,oracle,writer/input_latency,input,42,42,0,0,0,0,,,MLFQ,"0.05,none"
+core,c7-photo,fixed,photo-editor/app_latency,app,47,47,9,4,9,0,serve:gimp 4,upgrade 9,MLFQ,none
+core,c7-photo,oracle,photo-editor/app_latency,app,47,47,42,4,39,0,serve:gimp 4,upgrade 39,"LOTTERY,MLFQ",none
+core,c7-photo@venue-x0.8,fixed,photo-editor/app_latency,app,47,47,7,1,7,0,serve:gimp 1,upgrade 7,MLFQ,none
+core,c7-photo@venue-x0.8,oracle,photo-editor/app_latency,app,47,47,41,0,41,0,,upgrade 41,"LOTTERY,MLFQ",none
+core,c7-photo@venue-x1.25,fixed,photo-editor/app_latency,app,47,47,12,6,12,0,serve:gimp 6,upgrade 12,MLFQ,none
+core,c7-photo@venue-x1.25,oracle,photo-editor/app_latency,app,47,47,43,4,42,0,serve:gimp 4,upgrade 42,"LOTTERY,MLFQ",none
+core,c7-render,fixed,editor/app_latency,app,479,479,390,373,383,0,serve:kdenlive 373,bulk 383; same-app 36,MLFQ,none
+core,c7-render,oracle,editor/app_latency,app,479,479,466,387,360,0,serve:kdenlive 387,bulk 358; same-app 44,"LOTTERY,MLFQ","0.95,none"
+core,c7-render@venue-x0.8,fixed,editor/app_latency,app,479,479,374,361,372,0,serve:kdenlive 361,bulk 372; same-app 15,MLFQ,none
+core,c7-render@venue-x0.8,oracle,editor/app_latency,app,479,479,479,365,474,0,serve:kdenlive 365,bulk 474; same-app 11,"LOTTERY,MLFQ","0.95,none"
+core,c7-render@venue-x1.25,fixed,editor/app_latency,app,479,479,437,430,435,0,serve:kdenlive 430,bulk 435; same-app 113,MLFQ,none
+core,c7-render@venue-x1.25,oracle,editor/app_latency,app,479,473,472,441,472,242,serve:kdenlive 441,bulk 472; same-app 63,"LOTTERY,MLFQ","0.95,none"
+core,c7-transcode,fixed,video-editor/app_latency,app,201013,156274,156245,156236,156245,0,serve:kdenlive 156236,batch 156245; same-app 156026,MLFQ,none
+core,c7-transcode,oracle,video-editor/app_latency,app,201013,148647,148629,148621,148600,148496,serve:kdenlive 148621,batch 148599; same-app 27450,MLFQ,"0.5,none"
+core,c7-transcode@venue-x0.8,fixed,video-editor/app_latency,app,201013,201013,195621,193654,195242,0,serve:kdenlive 193654,batch 195241; same-app 132719,MLFQ,none
+core,c7-transcode@venue-x0.8,oracle,video-editor/app_latency,app,201013,200610,200240,199971,200146,199619,serve:kdenlive 199971,batch 200145; same-app 11816,MLFQ,"0.5,none"
+core,c7-transcode@venue-x1.25,fixed,video-editor/app_latency,app,201013,122974,122972,122965,122972,0,serve:kdenlive 122965,batch 122972; same-app 122786,MLFQ,none
+core,c7-transcode@venue-x1.25,oracle,video-editor/app_latency,app,201013,116260,116252,116249,116252,116249,serve:kdenlive 116249,batch 116252; same-app 73720,MLFQ,"0.5,none"
+core,c7-video-edit,fixed,editor/app_latency,app,640,640,507,494,477,0,serve:kdenlive 494,upgrade 477; same-app 23,MLFQ,none
+core,c7-video-edit,oracle,editor/app_latency,app,640,640,566,406,365,0,serve:kdenlive 406,upgrade 359; same-app 6,"LOTTERY,MLFQ",none
+core,c7-video-edit@venue-x0.8,fixed,editor/app_latency,app,640,640,456,413,409,0,serve:kdenlive 413,upgrade 409; same-app 9,MLFQ,none
+core,c7-video-edit@venue-x0.8,oracle,editor/app_latency,app,640,640,563,374,393,0,serve:kdenlive 374,upgrade 381; same-app 12,"LOTTERY,MLFQ",none
+core,c7-video-edit@venue-x1.25,fixed,editor/app_latency,app,640,640,580,571,560,0,serve:kdenlive 571,upgrade 557; same-app 107,MLFQ,none
+core,c7-video-edit@venue-x1.25,oracle,editor/app_latency,app,640,637,532,462,299,0,serve:kdenlive 462,upgrade 288; same-app 11,"LOTTERY,MLFQ",none

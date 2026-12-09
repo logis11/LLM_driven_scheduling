@@ -1,0 +1,241 @@
+set,workload_id,run,term,kind,wakes,followed,met,own,behind,parked,own_by,behind_by,algorithm,cap
+tuning,tune-c1-backup-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,41168,41168,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-backup-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,42216,42216,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-backup-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,41042,41042,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-backup-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,44756,44756,2,0,2,0,,same-app 2,MLFQ,none
+tuning,tune-c1-backup-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,49101,49101,1,0,1,0,,same-app 1,MLFQ,none
+tuning,tune-c1-browsing-1,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,207,207,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-browsing-2,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,155,155,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-browsing-3,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,30,30,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-browsing-4,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,139,139,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-browsing-5,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,215,215,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-compile-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,5369,5369,5331,5052,5331,0,serve:code 5048; hop:Compositor 712; deliver:code 51; hop:VizCompositorTh 10,build 5329; same-app 5279,MLFQ,none
+tuning,tune-c1-compile-1,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,5369,5369,5332,2890,5262,0,serve:code 2890; hop:Compositor 27,same-app 4753; build 4731,"LOTTERY,MLFQ",none
+tuning,tune-c1-compile-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4807,4807,4766,4334,4766,0,serve:code 4328; hop:Compositor 572; hop:VizCompositorTh 10,build 4758; same-app 4678,MLFQ,none
+tuning,tune-c1-compile-2,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,4807,4807,4757,2169,4719,0,serve:code 2168; hop:Compositor 3; hop:VizCompositorTh 1,build 4319; same-app 4112,"LOTTERY,MLFQ",none
+tuning,tune-c1-compile-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,6486,6486,6463,6293,6463,0,serve:code 6288; hop:Compositor 943; deliver:code 52; hop:VizCompositorTh 12,build 6460; same-app 6425,MLFQ,none
+tuning,tune-c1-compile-3,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,6486,6486,6431,3561,6383,0,serve:code 3560; hop:Compositor 8; hop:VizCompositorTh 1,build 5871; same-app 5802,"LOTTERY,MLFQ",none
+tuning,tune-c1-compile-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,2564,2564,2522,2046,2522,0,serve:code 2044; hop:Compositor 11; hop:VizCompositorTh 3,build 2507; same-app 2422,MLFQ,none
+tuning,tune-c1-compile-4,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,2564,2564,2531,852,2512,0,serve:code 852,build 2326; same-app 2057,"LOTTERY,MLFQ",none
+tuning,tune-c1-compile-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,2974,2974,2936,2599,2934,0,serve:code 2598; hop:Compositor 23; hop:VizCompositorTh 4,build 2927; same-app 2856,MLFQ,none
+tuning,tune-c1-compile-5,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,2974,2974,2923,1159,2899,0,serve:code 1159,build 2730; same-app 2392,"LOTTERY,MLFQ",none
+tuning,tune-c1-dev-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,289,289,73,33,63,0,serve:code 33,same-app 63,MLFQ,none
+tuning,tune-c1-dev-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,316,316,27,11,22,0,serve:code 11,same-app 22,MLFQ,none
+tuning,tune-c1-dev-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,241,241,20,10,19,0,serve:code 10,same-app 19,MLFQ,none
+tuning,tune-c1-dev-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,296,296,46,17,44,0,serve:code 17,same-app 44,MLFQ,none
+tuning,tune-c1-dev-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,159,159,9,3,7,0,serve:code 3,same-app 7,MLFQ,none
+tuning,tune-c1-gaming-1,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-gaming-2,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-gaming-3,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-gaming-4,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-gaming-5,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,3600,3600,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-indexing-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,275,275,35,8,35,0,serve:code 8,same-app 35,MLFQ,none
+tuning,tune-c1-indexing-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,93,93,3,0,3,0,,same-app 3,MLFQ,none
+tuning,tune-c1-indexing-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,68,68,3,0,3,0,,same-app 3,MLFQ,none
+tuning,tune-c1-indexing-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,285,285,14,4,13,0,serve:code 3; hop:VizCompositorTh 1,same-app 13,MLFQ,none
+tuning,tune-c1-indexing-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,258,258,14,8,14,0,serve:code 8,same-app 14,MLFQ,none
+tuning,tune-c1-mail-1,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/input_latency,input,55,55,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-mail-2,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/input_latency,input,27,27,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-mail-3,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/input_latency,input,47,47,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-mail-4,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/input_latency,input,46,46,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-mail-5,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/input_latency,input,11,11,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-1,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,1209,1208,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-1,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,1799,1798,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-2,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,1209,1208,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-2,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,1798,1797,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-3,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,1210,1209,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-3,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,1798,1797,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-4,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,1210,1209,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-4,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-5,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,1209,1208,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-media-5,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,1800,1799,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-meeting-1,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,6000,5999,28,0,28,0,,same-app 28,MLFQ,none
+tuning,tune-c1-meeting-2,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,6000,5999,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-meeting-3,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,6000,5999,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-meeting-4,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,6000,5999,408,0,408,0,,same-app 408,MLFQ,none
+tuning,tune-c1-meeting-5,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,6000,5999,202,0,202,0,,same-app 202,MLFQ,none
+tuning,tune-c1-ml-train-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,5931,5931,1764,664,1716,0,serve:code 663; hop:VizCompositorTh 1,hog 1636; same-app 899,MLFQ,none
+tuning,tune-c1-ml-train-1,row@mlfq-s100000-b5000000-q3-x2-c0.275,editor/input_latency,input,5931,5931,1598,85,1591,8,serve:code 85,hog 1540; same-app 117,MLFQ,"0.275,none"
+tuning,tune-c1-ml-train-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4936,4936,2036,968,2013,0,serve:code 966; hop:VizCompositorTh 2,hog 1901; same-app 1304,MLFQ,none
+tuning,tune-c1-ml-train-2,row@mlfq-s100000-b5000000-q3-x2-c0.275,editor/input_latency,input,4936,4936,1712,135,1706,41,serve:code 134; hop:VizCompositorTh 1,hog 1663; same-app 184,MLFQ,"0.275,none"
+tuning,tune-c1-ml-train-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,5494,5494,2220,1205,2170,0,serve:code 1205,hog 2060; same-app 1447,MLFQ,none
+tuning,tune-c1-ml-train-3,row@mlfq-s100000-b5000000-q3-x2-c0.275,editor/input_latency,input,5494,5494,1871,248,1862,47,serve:code 248,hog 1816; same-app 250,MLFQ,"0.275,none"
+tuning,tune-c1-ml-train-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,6824,6824,3548,2150,3496,0,serve:code 2147; hop:VizCompositorTh 5; hop:code 2,hog 3354; same-app 2602,MLFQ,none
+tuning,tune-c1-ml-train-4,row@mlfq-s100000-b5000000-q3-x2-c0.275,editor/input_latency,input,6824,6824,3086,571,3082,254,serve:code 570; hop:VizCompositorTh 1,hog 3011; same-app 442,MLFQ,"0.275,none"
+tuning,tune-c1-ml-train-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4034,4034,1406,680,1387,0,serve:code 680,hog 1328; same-app 864,MLFQ,none
+tuning,tune-c1-ml-train-5,row@mlfq-s100000-b5000000-q3-x2-c0.275,editor/input_latency,input,4034,4034,1196,115,1194,33,serve:code 115,hog 1158; same-app 118,MLFQ,"0.275,none"
+tuning,tune-c1-office-1,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,1,1,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-office-2,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,169,169,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-office-3,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,44,44,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-office-4,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,76,76,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-office-5,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,34,34,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-photo-1,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,129,129,1,1,0,0,serve:gimp 1,,MLFQ,none
+tuning,tune-c1-photo-2,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,132,132,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-photo-3,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,135,135,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-photo-4,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,129,129,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-photo-5,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,132,132,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-render-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2439,2439,1145,1094,1130,0,serve:kdenlive 1094,bulk 1127; same-app 37,MLFQ,none
+tuning,tune-c1-render-1,row@lottery-s50000-w0.6775-cnone,editor/app_latency,app,2439,2439,999,912,910,0,serve:kdenlive 912,bulk 907; same-app 39,"LOTTERY,MLFQ",none
+tuning,tune-c1-render-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2421,2421,1243,1190,1234,0,serve:kdenlive 1190,bulk 1230; same-app 25,MLFQ,none
+tuning,tune-c1-render-2,row@lottery-s50000-w0.6775-cnone,editor/app_latency,app,2421,2421,1021,858,885,0,serve:kdenlive 858,bulk 874; same-app 37,"LOTTERY,MLFQ",none
+tuning,tune-c1-render-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2402,2402,1165,1114,1144,0,serve:kdenlive 1114,bulk 1141; same-app 69,MLFQ,none
+tuning,tune-c1-render-3,row@lottery-s50000-w0.6775-cnone,editor/app_latency,app,2402,2402,995,851,839,0,serve:kdenlive 851,bulk 837; same-app 34,"LOTTERY,MLFQ",none
+tuning,tune-c1-render-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,3495,3495,1616,1560,1578,0,serve:kdenlive 1560,bulk 1576; same-app 21,MLFQ,none
+tuning,tune-c1-render-4,row@lottery-s50000-w0.6775-cnone,editor/app_latency,app,3495,3495,1294,1133,1234,0,serve:kdenlive 1133,bulk 1234; same-app 24,"LOTTERY,MLFQ",none
+tuning,tune-c1-render-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,3605,3605,1753,1695,1738,0,serve:kdenlive 1695,bulk 1736; same-app 18,MLFQ,none
+tuning,tune-c1-render-5,row@lottery-s50000-w0.6775-cnone,editor/app_latency,app,3605,3605,1416,1284,1245,0,serve:kdenlive 1284,bulk 1245; same-app 27,"LOTTERY,MLFQ",none
+tuning,tune-c1-transcode-1,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,305947,305947,305776,305765,305634,0,serve:kdenlive 305765,same-app 305417; batch 284779,MLFQ,none
+tuning,tune-c1-transcode-1,row@mlfq-s50000-b200000-q3-x2-c0.275,video-editor/app_latency,app,305947,305947,305793,305785,289317,305752,serve:kdenlive 305785,batch 289146; same-app 26533,MLFQ,"0.275,none"
+tuning,tune-c1-transcode-2,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,270286,270286,270181,270165,270043,0,serve:kdenlive 270165,same-app 269758; batch 240282,MLFQ,none
+tuning,tune-c1-transcode-2,row@mlfq-s50000-b200000-q3-x2-c0.275,video-editor/app_latency,app,270286,270286,270200,270195,245385,270155,serve:kdenlive 270195,batch 245179; same-app 23582,MLFQ,"0.275,none"
+tuning,tune-c1-transcode-3,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,314356,314356,314208,314198,313987,0,serve:kdenlive 314198,same-app 313695; batch 286541,MLFQ,none
+tuning,tune-c1-transcode-3,row@mlfq-s50000-b200000-q3-x2-c0.275,video-editor/app_latency,app,314356,314356,314230,314220,292330,314197,serve:kdenlive 314220,batch 292159; same-app 26127,MLFQ,"0.275,none"
+tuning,tune-c1-transcode-4,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,269541,269541,269514,269498,269347,0,serve:kdenlive 269498,same-app 269134; batch 244443,MLFQ,none
+tuning,tune-c1-transcode-4,row@mlfq-s50000-b200000-q3-x2-c0.275,video-editor/app_latency,app,269541,269541,269522,269517,248143,269492,serve:kdenlive 269517,batch 247925; same-app 28556,MLFQ,"0.275,none"
+tuning,tune-c1-transcode-5,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,282005,282005,281959,281947,281783,0,serve:kdenlive 281947,same-app 281569; batch 253761,MLFQ,none
+tuning,tune-c1-transcode-5,row@mlfq-s50000-b200000-q3-x2-c0.275,video-editor/app_latency,app,282005,282005,281979,281975,258712,281948,serve:kdenlive 281975,batch 258528; same-app 26062,MLFQ,"0.275,none"
+tuning,tune-c1-video-edit-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,3539,3539,4,4,4,0,serve:kdenlive 4,same-app 4,MLFQ,none
+tuning,tune-c1-video-edit-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2354,2354,2,0,2,0,,same-app 2,MLFQ,none
+tuning,tune-c1-video-edit-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2539,2539,2,0,2,0,,same-app 2,MLFQ,none
+tuning,tune-c1-video-edit-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2334,2334,0,0,0,0,,,MLFQ,none
+tuning,tune-c1-video-edit-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,2613,2613,2,0,2,0,,same-app 2,MLFQ,none
+tuning,tune-c7-backup-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,8941,8941,2,0,2,0,,same-app 2,MLFQ,none
+tuning,tune-c7-backup-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,7824,7824,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-backup-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,7940,7940,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-backup-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,8949,8949,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-backup-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,11717,11717,1,0,1,0,,same-app 1,MLFQ,none
+tuning,tune-c7-browsing-1,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,62,62,7,0,7,0,,upgrade 7; same-app 1,MLFQ,none
+tuning,tune-c7-browsing-1,row@mlfq-s20000-b1000000-q3-x2-c0.05,browser/input_latency,input,62,62,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+tuning,tune-c7-browsing-2,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,105,105,18,0,18,0,,upgrade 18,MLFQ,none
+tuning,tune-c7-browsing-2,row@mlfq-s20000-b1000000-q3-x2-c0.05,browser/input_latency,input,105,105,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+tuning,tune-c7-browsing-3,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,10,10,1,0,1,0,,upgrade 1,MLFQ,none
+tuning,tune-c7-browsing-3,row@mlfq-s20000-b1000000-q3-x2-c0.05,browser/input_latency,input,10,10,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+tuning,tune-c7-browsing-4,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,73,73,6,0,6,0,,upgrade 6,MLFQ,none
+tuning,tune-c7-browsing-4,row@mlfq-s20000-b1000000-q3-x2-c0.05,browser/input_latency,input,73,73,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+tuning,tune-c7-browsing-5,boot@mlfq-s10000-b100000-q3-x2-cnone,browser/input_latency,input,111,111,15,0,15,0,,upgrade 15,MLFQ,none
+tuning,tune-c7-browsing-5,row@mlfq-s20000-b1000000-q3-x2-c0.05,browser/input_latency,input,111,111,0,0,0,0,,,MLFQ,"0.05,none"
+tuning,tune-c7-compile-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,762,761,748,713,748,0,serve:code 713,build 746; same-app 734,MLFQ,none
+tuning,tune-c7-compile-1,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,762,762,640,341,640,0,serve:code 341,build 604; same-app 514,"LOTTERY,MLFQ",none
+tuning,tune-c7-compile-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,1083,1018,988,886,986,0,serve:code 885; hop:Compositor 55; hop:VizCompositorTh 1,build 968; same-app 937,MLFQ,none
+tuning,tune-c7-compile-2,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,1083,1078,847,363,836,0,serve:code 362; hop:Compositor 8; hop:DedicatedWorker 1,build 747; same-app 640,"LOTTERY,MLFQ",none
+tuning,tune-c7-compile-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,993,930,914,874,914,0,serve:code 873; hop:Compositor 111; hop:VizCompositorTh 1,build 903; same-app 896,MLFQ,none
+tuning,tune-c7-compile-3,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,993,993,847,458,835,0,serve:code 457; hop:VizCompositorTh 1,build 731; same-app 703,"LOTTERY,MLFQ",none
+tuning,tune-c7-compile-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,645,645,604,435,604,0,serve:code 434; hop:VizCompositorTh 2,build 592; same-app 535,MLFQ,none
+tuning,tune-c7-compile-4,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,645,645,539,167,536,0,serve:code 167,build 492; same-app 377,"LOTTERY,MLFQ",none
+tuning,tune-c7-compile-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,269,269,252,184,252,0,serve:code 184,build 252; same-app 234,MLFQ,none
+tuning,tune-c7-compile-5,row@lottery-s100000-w0.9-cnone,editor/input_latency,input,269,269,229,58,227,0,serve:code 58,build 215; same-app 134,"LOTTERY,MLFQ",none
+tuning,tune-c7-dev-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,120,120,71,44,68,0,serve:code 44,same-app 59; upgrade 48,MLFQ,none
+tuning,tune-c7-dev-1,row@lottery-s100000-w0.01-cnone,editor/input_latency,input,120,120,55,3,53,0,serve:code 3,upgrade 47; same-app 8,"LOTTERY,MLFQ",none
+tuning,tune-c7-dev-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,70,70,22,9,21,0,serve:code 9,upgrade 17; same-app 11,MLFQ,none
+tuning,tune-c7-dev-2,row@lottery-s100000-w0.01-cnone,editor/input_latency,input,70,70,37,2,37,0,serve:code 2,upgrade 37,"LOTTERY,MLFQ",none
+tuning,tune-c7-dev-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,128,128,38,18,36,0,serve:code 18,upgrade 32; same-app 24,MLFQ,none
+tuning,tune-c7-dev-3,row@lottery-s100000-w0.01-cnone,editor/input_latency,input,128,128,59,0,59,0,,upgrade 59,"LOTTERY,MLFQ",none
+tuning,tune-c7-dev-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,136,136,87,54,87,0,serve:code 54,upgrade 79; same-app 67,MLFQ,none
+tuning,tune-c7-dev-4,row@lottery-s100000-w0.01-cnone,editor/input_latency,input,136,136,53,0,53,0,,upgrade 52; same-app 1,"LOTTERY,MLFQ",none
+tuning,tune-c7-dev-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,63,63,13,3,13,0,serve:code 3,upgrade 13; same-app 8,MLFQ,none
+tuning,tune-c7-dev-5,row@lottery-s100000-w0.01-cnone,editor/input_latency,input,63,63,40,0,40,0,,upgrade 40,"LOTTERY,MLFQ",none
+tuning,tune-c7-gaming-1,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,1581,1581,479,0,479,0,,upgrade 479,MLFQ,none
+tuning,tune-c7-gaming-1,row@edf-s500-cnone,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+tuning,tune-c7-gaming-2,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,1582,1582,448,0,448,0,,upgrade 448,MLFQ,none
+tuning,tune-c7-gaming-2,row@edf-s500-cnone,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+tuning,tune-c7-gaming-3,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,1584,1584,556,0,556,0,,upgrade 556,MLFQ,none
+tuning,tune-c7-gaming-3,row@edf-s500-cnone,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+tuning,tune-c7-gaming-4,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,1569,1569,374,0,374,0,,upgrade 374,MLFQ,none
+tuning,tune-c7-gaming-4,row@edf-s500-cnone,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+tuning,tune-c7-gaming-5,boot@mlfq-s10000-b100000-q3-x2-cnone,game.chain.1/job,chain,1569,1569,384,0,384,0,,upgrade 384,MLFQ,none
+tuning,tune-c7-gaming-5,row@edf-s500-cnone,game.chain.1/job,chain,1584,1584,0,0,0,0,,,"EDF,MLFQ",none
+tuning,tune-c7-indexing-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,163,163,18,4,18,0,serve:code 4,same-app 18,MLFQ,none
+tuning,tune-c7-indexing-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,17,17,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-indexing-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,25,25,3,1,3,0,serve:code 1,same-app 3,MLFQ,none
+tuning,tune-c7-indexing-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,131,131,7,0,7,0,,same-app 7,MLFQ,none
+tuning,tune-c7-indexing-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,121,121,6,4,6,0,serve:code 4,same-app 6,MLFQ,none
+tuning,tune-c7-mail-1,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/app_latency,app,481,481,326,304,326,0,serve:thunderbird-bin 304,upgrade 326; same-app 293,MLFQ,none
+tuning,tune-c7-mail-1,row@lottery-s100000-w0.9-cnone,mailer/app_latency,app,481,481,453,296,157,0,serve:thunderbird-bin 296,upgrade 157,"LOTTERY,MLFQ",none
+tuning,tune-c7-mail-2,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/app_latency,app,288,288,188,187,188,0,serve:thunderbird-bin 187,upgrade 188; same-app 179,MLFQ,none
+tuning,tune-c7-mail-2,row@lottery-s100000-w0.9-cnone,mailer/app_latency,app,288,288,223,125,98,0,serve:thunderbird-bin 125,upgrade 98,"LOTTERY,MLFQ",none
+tuning,tune-c7-mail-3,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/app_latency,app,212,212,134,134,134,0,serve:thunderbird-bin 134,upgrade 134; same-app 96,MLFQ,none
+tuning,tune-c7-mail-3,row@lottery-s100000-w0.9-cnone,mailer/app_latency,app,212,212,164,69,112,0,serve:thunderbird-bin 69,upgrade 112,"LOTTERY,MLFQ",none
+tuning,tune-c7-mail-4,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/app_latency,app,238,238,199,198,199,0,serve:thunderbird-bin 198,upgrade 199; same-app 174,MLFQ,none
+tuning,tune-c7-mail-4,row@lottery-s100000-w0.9-cnone,mailer/app_latency,app,238,238,167,133,34,0,serve:thunderbird-bin 133,upgrade 34,"LOTTERY,MLFQ",none
+tuning,tune-c7-mail-5,boot@mlfq-s10000-b100000-q3-x2-cnone,mailer/app_latency,app,264,264,139,133,139,0,serve:thunderbird-bin 133,upgrade 139; same-app 99,MLFQ,none
+tuning,tune-c7-mail-5,row@lottery-s100000-w0.9-cnone,mailer/app_latency,app,264,264,216,99,157,0,serve:thunderbird-bin 99,upgrade 157,"LOTTERY,MLFQ",none
+tuning,tune-c7-media-1,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,531,530,44,0,44,0,,upgrade 44,MLFQ,none
+tuning,tune-c7-media-1,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,792,791,242,0,242,0,,upgrade 242,MLFQ,none
+tuning,tune-c7-media-2,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,531,530,54,0,54,0,,upgrade 54,MLFQ,none
+tuning,tune-c7-media-2,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,790,789,2,0,2,0,,upgrade 2,MLFQ,none
+tuning,tune-c7-media-3,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,532,531,57,0,57,0,,upgrade 57,MLFQ,none
+tuning,tune-c7-media-3,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,792,791,247,0,247,0,,upgrade 247,MLFQ,none
+tuning,tune-c7-media-4,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,532,531,54,0,54,0,,upgrade 54,MLFQ,none
+tuning,tune-c7-media-4,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,792,791,239,0,239,0,,upgrade 239,MLFQ,none
+tuning,tune-c7-media-5,boot@mlfq-s10000-b100000-q3-x2-cnone,music/job,cycle,532,531,52,0,52,0,,upgrade 52,MLFQ,none
+tuning,tune-c7-media-5,boot@mlfq-s10000-b100000-q3-x2-cnone,video/job,cycle,792,791,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-meeting-1,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,2639,2638,242,0,242,0,,upgrade 242,MLFQ,none
+tuning,tune-c7-meeting-1,row@edf-s500-cnone,voice/job,cycle,2639,2638,2564,0,2564,0,,upgrade 2563; same-app 101,"EDF,MLFQ",none
+tuning,tune-c7-meeting-2,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,2638,2637,234,0,234,0,,upgrade 234,MLFQ,none
+tuning,tune-c7-meeting-2,row@edf-s500-cnone,voice/job,cycle,2638,2637,2543,0,2543,0,,upgrade 2543; same-app 83,"EDF,MLFQ",none
+tuning,tune-c7-meeting-3,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,2638,2637,241,0,241,0,,upgrade 241,MLFQ,none
+tuning,tune-c7-meeting-3,row@edf-s500-cnone,voice/job,cycle,2638,2637,2562,0,2562,0,,upgrade 2561; same-app 2,"EDF,MLFQ",none
+tuning,tune-c7-meeting-4,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,2639,2638,248,0,248,0,,upgrade 248,MLFQ,none
+tuning,tune-c7-meeting-4,row@edf-s500-cnone,voice/job,cycle,2639,2638,2585,0,2585,0,,upgrade 2585; same-app 102,"EDF,MLFQ",none
+tuning,tune-c7-meeting-5,boot@mlfq-s10000-b100000-q3-x2-cnone,voice/job,cycle,2639,2638,329,0,329,0,,upgrade 273; same-app 121,MLFQ,none
+tuning,tune-c7-meeting-5,row@edf-s500-cnone,voice/job,cycle,2639,2638,2584,0,2584,0,,upgrade 2568; same-app 862,"EDF,MLFQ",none
+tuning,tune-c7-ml-train-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4449,4449,1436,564,1393,0,serve:code 563; hop:VizCompositorTh 1,hog 1322; same-app 752,MLFQ,none
+tuning,tune-c7-ml-train-1,row@mlfq-s100000-b5000000-q3-x2-c0.725,editor/input_latency,input,4449,4449,1502,80,1498,0,serve:code 80,hog 1452; same-app 131,MLFQ,"0.725,none"
+tuning,tune-c7-ml-train-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,3406,3406,1449,722,1434,0,serve:code 721; hop:VizCompositorTh 1,hog 1356; same-app 967,MLFQ,none
+tuning,tune-c7-ml-train-2,row@mlfq-s100000-b5000000-q3-x2-c0.725,editor/input_latency,input,3406,3406,1312,116,1311,0,serve:code 115; hop:VizCompositorTh 1,hog 1289; same-app 136,MLFQ,"0.725,none"
+tuning,tune-c7-ml-train-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4366,4366,1613,834,1571,0,serve:code 834,hog 1485; same-app 995,MLFQ,none
+tuning,tune-c7-ml-train-3,row@mlfq-s100000-b5000000-q3-x2-c0.725,editor/input_latency,input,4366,4366,1491,177,1487,0,serve:code 177,hog 1468; same-app 201,MLFQ,"0.725,none"
+tuning,tune-c7-ml-train-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,4283,4283,2059,1149,2030,0,serve:code 1147; hop:code 2; hop:VizCompositorTh 1,hog 1929; same-app 1424,MLFQ,none
+tuning,tune-c7-ml-train-4,row@mlfq-s100000-b5000000-q3-x2-c0.725,editor/input_latency,input,4283,4283,1822,265,1819,0,serve:code 264; hop:VizCompositorTh 1,hog 1788; same-app 319,MLFQ,"0.725,none"
+tuning,tune-c7-ml-train-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/input_latency,input,3011,3011,882,357,875,0,serve:code 357,hog 838; same-app 495,MLFQ,none
+tuning,tune-c7-ml-train-5,row@mlfq-s100000-b5000000-q3-x2-c0.725,editor/input_latency,input,3011,3011,771,34,770,0,serve:code 34,hog 762; same-app 41,MLFQ,"0.725,none"
+tuning,tune-c7-office-1,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,1,1,0,0,0,0,,,MLFQ,none
+tuning,tune-c7-office-1,row@mlfq-s10000-b500000-q3-x2-c0.05,writer/input_latency,input,1,1,0,0,0,0,,,MLFQ,"0.05,none"
+tuning,tune-c7-office-2,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,21,21,2,0,2,0,,upgrade 2,MLFQ,none
+tuning,tune-c7-office-2,row@mlfq-s10000-b500000-q3-x2-c0.05,writer/input_latency,input,21,21,0,0,0,0,,,MLFQ,"0.05,none"
+tuning,tune-c7-office-3,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,13,13,1,0,1,0,,upgrade 1,MLFQ,none
+tuning,tune-c7-office-3,row@mlfq-s10000-b500000-q3-x2-c0.05,writer/input_latency,input,13,13,1,0,1,0,,upgrade 1,MLFQ,"0.05,none"
+tuning,tune-c7-office-4,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,20,20,1,0,1,0,,upgrade 1,MLFQ,none
+tuning,tune-c7-office-4,row@mlfq-s10000-b500000-q3-x2-c0.05,writer/input_latency,input,20,20,0,0,0,0,,,MLFQ,"0.05,none"
+tuning,tune-c7-office-5,boot@mlfq-s10000-b100000-q3-x2-cnone,writer/input_latency,input,28,28,5,0,5,0,,upgrade 5,MLFQ,none
+tuning,tune-c7-office-5,row@mlfq-s10000-b500000-q3-x2-c0.05,writer/input_latency,input,28,28,2,0,2,0,,upgrade 2,MLFQ,"0.05,none"
+tuning,tune-c7-photo-1,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,49,49,3,2,3,0,serve:gimp 2,upgrade 3,MLFQ,none
+tuning,tune-c7-photo-1,row@lottery-s50000-w0.9-cnone,photo-editor/app_latency,app,49,49,40,0,40,0,,upgrade 40,"LOTTERY,MLFQ",none
+tuning,tune-c7-photo-2,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,49,49,5,3,5,0,serve:gimp 3,upgrade 5,MLFQ,none
+tuning,tune-c7-photo-2,row@lottery-s50000-w0.9-cnone,photo-editor/app_latency,app,49,49,41,0,41,0,,upgrade 41,"LOTTERY,MLFQ",none
+tuning,tune-c7-photo-3,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,56,56,6,5,6,0,serve:gimp 5,upgrade 6,MLFQ,none
+tuning,tune-c7-photo-3,row@lottery-s50000-w0.9-cnone,photo-editor/app_latency,app,56,56,45,2,43,0,serve:gimp 2,upgrade 43,"LOTTERY,MLFQ",none
+tuning,tune-c7-photo-4,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,51,51,3,3,3,0,serve:gimp 3,upgrade 3,MLFQ,none
+tuning,tune-c7-photo-4,row@lottery-s50000-w0.9-cnone,photo-editor/app_latency,app,51,51,48,0,48,0,,upgrade 48,"LOTTERY,MLFQ",none
+tuning,tune-c7-photo-5,boot@mlfq-s10000-b100000-q3-x2-cnone,photo-editor/app_latency,app,54,54,10,5,10,0,serve:gimp 5,upgrade 10,MLFQ,none
+tuning,tune-c7-photo-5,row@lottery-s50000-w0.9-cnone,photo-editor/app_latency,app,54,54,49,1,48,0,serve:gimp 1,upgrade 48,"LOTTERY,MLFQ",none
+tuning,tune-c7-render-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,333,333,268,258,263,0,serve:kdenlive 258,bulk 263; same-app 15,MLFQ,none
+tuning,tune-c7-render-1,row@lottery-s100000-w0.9-c0.95,editor/app_latency,app,333,323,316,237,290,30,serve:kdenlive 237,bulk 290; same-app 9,"LOTTERY,MLFQ","0.95,none"
+tuning,tune-c7-render-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,382,382,316,310,312,0,serve:kdenlive 310,bulk 312; same-app 43,MLFQ,none
+tuning,tune-c7-render-2,row@lottery-s100000-w0.9-c0.95,editor/app_latency,app,382,382,326,286,245,48,serve:kdenlive 286,bulk 243; same-app 18,"LOTTERY,MLFQ","0.95,none"
+tuning,tune-c7-render-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,340,340,268,250,264,0,serve:kdenlive 250,bulk 264; same-app 10,MLFQ,none
+tuning,tune-c7-render-3,row@lottery-s100000-w0.9-c0.95,editor/app_latency,app,340,340,335,258,246,0,serve:kdenlive 258,bulk 241; same-app 11,"LOTTERY,MLFQ","0.95,none"
+tuning,tune-c7-render-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,425,425,355,345,353,0,serve:kdenlive 345,bulk 353; same-app 15,MLFQ,none
+tuning,tune-c7-render-4,row@lottery-s100000-w0.9-c0.95,editor/app_latency,app,425,421,421,382,398,0,serve:kdenlive 382,bulk 398; same-app 9,"LOTTERY,MLFQ","0.95,none"
+tuning,tune-c7-render-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,511,511,401,388,400,0,serve:kdenlive 388,bulk 400; same-app 17,MLFQ,none
+tuning,tune-c7-render-5,row@lottery-s100000-w0.9-c0.95,editor/app_latency,app,511,487,471,380,455,116,serve:kdenlive 380,bulk 455; same-app 11,"LOTTERY,MLFQ","0.95,none"
+tuning,tune-c7-transcode-1,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,207576,179437,179408,179394,179406,0,serve:kdenlive 179394,batch 179406; same-app 179185,MLFQ,none
+tuning,tune-c7-transcode-1,row@mlfq-s50000-b200000-q3-x2-c0.5,video-editor/app_latency,app,207576,172804,172790,172781,172763,172661,serve:kdenlive 172781,batch 172762; same-app 30431,MLFQ,"0.5,none"
+tuning,tune-c7-transcode-2,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,165384,133405,133376,133362,133376,0,serve:kdenlive 133362,batch 133376; same-app 133086,MLFQ,none
+tuning,tune-c7-transcode-2,row@mlfq-s50000-b200000-q3-x2-c0.5,video-editor/app_latency,app,165384,127474,127467,127464,127431,127376,serve:kdenlive 127464,batch 127427; same-app 24743,MLFQ,"0.5,none"
+tuning,tune-c7-transcode-3,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,188735,141375,141346,141332,141346,0,serve:kdenlive 141332,batch 141346; same-app 141035,MLFQ,none
+tuning,tune-c7-transcode-3,row@mlfq-s50000-b200000-q3-x2-c0.5,video-editor/app_latency,app,188735,134883,134865,134850,134823,134698,serve:kdenlive 134850,batch 134820; same-app 25808,MLFQ,"0.5,none"
+tuning,tune-c7-transcode-4,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,166688,131948,131937,131918,131936,0,serve:kdenlive 131918,batch 131936; same-app 131717,MLFQ,none
+tuning,tune-c7-transcode-4,row@mlfq-s50000-b200000-q3-x2-c0.5,video-editor/app_latency,app,166688,125837,125828,125826,125814,125777,serve:kdenlive 125826,batch 125814; same-app 26734,MLFQ,"0.5,none"
+tuning,tune-c7-transcode-5,boot@mlfq-s10000-b100000-q3-x2-cnone,video-editor/app_latency,app,168129,135900,135871,135858,135870,0,serve:kdenlive 135858,batch 135870; same-app 135666,MLFQ,none
+tuning,tune-c7-transcode-5,row@mlfq-s50000-b200000-q3-x2-c0.5,video-editor/app_latency,app,168129,129688,129682,129679,129666,129627,serve:kdenlive 129679,batch 129666; same-app 21895,MLFQ,"0.5,none"
+tuning,tune-c7-video-edit-1,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,947,947,783,760,725,0,serve:kdenlive 760,upgrade 725; same-app 23,MLFQ,none
+tuning,tune-c7-video-edit-1,row@lottery-s100000-w0.9-cnone,editor/app_latency,app,947,946,819,599,529,0,serve:kdenlive 599,upgrade 520; same-app 29,"LOTTERY,MLFQ",none
+tuning,tune-c7-video-edit-2,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,609,609,434,415,427,0,serve:kdenlive 415,upgrade 426; same-app 10,MLFQ,none
+tuning,tune-c7-video-edit-2,row@lottery-s100000-w0.9-cnone,editor/app_latency,app,609,607,582,380,395,0,serve:kdenlive 380,upgrade 386; same-app 70,"LOTTERY,MLFQ",none
+tuning,tune-c7-video-edit-3,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,731,731,533,510,521,0,serve:kdenlive 510,upgrade 521; same-app 9,MLFQ,none
+tuning,tune-c7-video-edit-3,row@lottery-s100000-w0.9-cnone,editor/app_latency,app,731,731,653,418,457,0,serve:kdenlive 418,upgrade 449; same-app 19,"LOTTERY,MLFQ",none
+tuning,tune-c7-video-edit-4,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,587,587,427,410,369,0,serve:kdenlive 410,upgrade 368; same-app 33,MLFQ,none
+tuning,tune-c7-video-edit-4,row@lottery-s100000-w0.9-cnone,editor/app_latency,app,587,587,450,244,280,0,serve:kdenlive 244,upgrade 266; same-app 26,"LOTTERY,MLFQ",none
+tuning,tune-c7-video-edit-5,boot@mlfq-s10000-b100000-q3-x2-cnone,editor/app_latency,app,673,673,519,505,507,0,serve:kdenlive 505,upgrade 507; same-app 36,MLFQ,none
+tuning,tune-c7-video-edit-5,row@lottery-s100000-w0.9-cnone,editor/app_latency,app,673,673,604,427,362,0,serve:kdenlive 427,upgrade 342; same-app 36,"LOTTERY,MLFQ",none

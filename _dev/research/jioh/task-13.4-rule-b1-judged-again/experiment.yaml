@@ -109,6 +109,23 @@ script_changes:
     read: >
       The change was written before any diagnostics output was read; the 34 runs' class counts were read afterwards,
       to see that the check reached windows with inner spans met by a holder.
+  - date: 2026-12-09
+    pin: paths
+    from: 216b7bb33224c39d08d775f1098bd0fa5fc647ec88266f0de5fa95805646d4f6
+    to: 91e087795f5921d766b52cf8bbd84f7a4a80caacefe738f69c52ed71a4ac24bd
+    change: >
+      A variant's scored terms take its base file's with each window moved to the variant's own segment, by the
+      harness's own rule (harness/tools/harness/scoring.py, `with_variants`, which `terms_of` now calls on the two files'
+      ground-truth segments, read from each file's tail); the committed `terms_of` kept the base file's window
+      unmoved. The counts change on the eight variants whose windows move — the 30 s and 120 s first-segment variants
+      of c2-p1a, c2-p2a, c2-p2b and c2-p3a — and on no other file.
+    checked: >
+      `test_diagnose.py` passes; over all 289 files, the terms differ from the committed `terms_of`'s on those eight
+      alone; the segments read from the tail equal the whole file's on seven files, two of them the variants.
+    read: >
+      Found by reading the diagnostics' output over every run: the two 30 s first-segment game variants read no frame,
+      their window lying past the file's end. The static reading, the periodic-class check and the diagnostics are
+      run again in full.
 
 pins:
   bless:         {commit: eccd8326}
@@ -120,6 +137,6 @@ pins:
   procedure:     {path: harness/experiments/calibrated-table-tuning.yaml, sha256: 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236}
   scoring_spec:  {path: harness/scoring/scoring-spec.yaml, sha256: 913b69b43f90ea37a5d17c81077564a2d4106024c7e7b56252ff17a6582bf32d}
   diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: e8e5a408d4ee4977abc2c19cfbf959461b3d52063dcb6df2c1bd6e1c7c83bc93}
-  paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 216b7bb33224c39d08d775f1098bd0fa5fc647ec88266f0de5fa95805646d4f6}
+  paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 91e087795f5921d766b52cf8bbd84f7a4a80caacefe738f69c52ed71a4ac24bd}
   simulator:     {version: simulator@1a750f1a7585}
   daemon:        {version: daemon@4bb5b6821745}

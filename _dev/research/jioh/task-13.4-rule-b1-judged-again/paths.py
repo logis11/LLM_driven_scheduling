@@ -29,10 +29,15 @@ import bisect
 import collections
 import json
 import pathlib
+import sys
+import tempfile
 
 import yaml
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "harness/tools"))
+from harness import scoring  # noqa: E402
+
 SLICES_US = (500, 1000, 2000, 5000, 10000, 20000, 50000, 100000)   # the tuning grid's slice axis
 LATENCY = ("input_latency", "app_latency")
 
@@ -130,11 +135,44 @@ def scoring_spec():
 
 
 def terms_of(spec, wid, core=None):
-    """A file's scored terms: its entry's, a variant's base file's, a tuning file's core file's."""
+    """A file's scored terms: its entry's; a variant's, its base file's with each window moved to the variant's own
+    segment by the harness's rule (harness/tools/harness/scoring.py, `with_variants`); a tuning file's, its core
+    file's."""
     files = spec["files"]
     key = core or wid
-    entry = files.get(key) or files.get(key.split("@", 1)[0]) or {}
-    return entry.get("terms") or []
+    if key in files:
+        return files[key].get("terms") or []
+    if "@" in key:
+        path = dict(core_files()).get(key)
+        if path is not None:
+            base = scoring.base_id(key)
+            with tempfile.TemporaryDirectory() as d:
+                stand_in = {}
+                for wid_, src_ in ((key, path), (base, path.parent / f"{base}.workload.json")):
+                    stand_in[wid_] = pathlib.Path(d) / f"{wid_}.workload.json"
+                    stand_in[wid_].write_text(json.dumps({"ground_truth": ground_truth_of(src_)}))
+                moved = scoring.with_variants(spec, {key: stand_in[key]})
+            return (moved["files"].get(key) or {}).get("terms") or []
+    return []
+
+
+def ground_truth_of(path, tail=1 << 20):
+    """A compiled file's ground-truth segments, read from its tail, where the compiler writes them (the whole file
+    when the tail does not hold them)."""
+    with open(path, "rb") as fh:
+        fh.seek(0, 2)
+        fh.seek(max(0, fh.tell() - tail))
+        text = fh.read().decode("utf-8", errors="replace")
+    at = text.rfind('"ground_truth"')
+    if at >= 0:
+        rest = text[at + len('"ground_truth"'):].lstrip()
+        if rest.startswith(":"):
+            try:
+                return json.JSONDecoder().raw_decode(rest[1:].lstrip())[0] or []
+            except ValueError:
+                pass
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh).get("ground_truth") or []
 
 
 def scored(f, terms):

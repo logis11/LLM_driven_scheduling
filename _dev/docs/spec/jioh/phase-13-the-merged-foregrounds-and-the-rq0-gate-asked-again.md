@@ -24,7 +24,7 @@ The dataset's model of the foreground — every archetype's merge of its tree (9
 
 ### 3. The executor's change is in scope, after the dataset's correction
 
-Rule B1 is judged again on the corrected dataset. Only if a problem remains there is a change asked of 인경민, by a memo and his agreement, and the phase waits on it.
+Rule B1 is judged again on the corrected dataset. Only if a problem remains there is a change asked of 인경민, by a memo and his agreement, and the phase waits on it. *Amended 2026-12-09 (13.4): 인지오 makes the change in the simulator, and a memo lets 인경민 know what changed and why.*
 
 ### 4. The second gate's configuration search is superseded
 

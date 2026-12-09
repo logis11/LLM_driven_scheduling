@@ -1,6 +1,6 @@
 # 13.4 — Rule B1 judged again on the corrected dataset
 
-Sub-task 13.4 of 인지오's Phase 13 (`_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`, decision 3), decided on 2026-12-08: the executor's two class rules — rule B1, the batch class, and rule B2, the periodic class (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §3) — judged on the dataset as sub-task 13.3 corrected and blessed it, a change asked of 인경민 by a memo where a problem remains, and the changed rule judged again.
+Sub-task 13.4 of 인지오's Phase 13 (`_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`, decision 3), decided on 2026-12-08: the executor's two class rules — rule B1, the batch class, and rule B2, the periodic class (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §3) — judged on the dataset as sub-task 13.3 corrected and blessed it, a change asked of 인경민 by a memo where a problem remains, and the changed rule judged again. *Amended 2026-12-09: 인지오 fixes the simulator within 13.4, and a memo lets 인경민 know what changed and why (decisions 8, 9).*
 
 ## Scope
 
@@ -11,7 +11,7 @@ Sub-task 13.4 of 인지오's Phase 13 (`_dev/docs/spec/jioh/phase-13-the-merged-
 - The batch class rule memo's own text, and every other statement of the class rules and their grounds (decisions 11, 14).
 - Where the verdict is recorded and how the sub-task lands (decisions 12, 13, 15).
 
-Out of scope: any fix to the dataset's model (decision 10); the simulator's change itself, which is 인경민's; the third RQ0 gate spec (13.5); the tuning run (13.6); the dataset guidebook's account of the merged compile (13.9); any score on the corrected model.
+Out of scope: any fix to the dataset's model (decision 10); the third RQ0 gate spec (13.5); the tuning run (13.6); the dataset guidebook's account of the merged compile (13.9); any score on the corrected model.
 
 ## Locked decisions
 
@@ -45,11 +45,11 @@ The count of scored wakes that met a batch-class thread on their path is stated 
 
 ### 8. The memo to 인경민 carries a proposal
 
-Where a problem remains, a memo from 인지오 to 인경민 states the problem, its extent by cause in summary, and a proposed change with its simulator-side action plan, and points to the record (decision 12). Rule B1 and rule B2 go in the one memo. The proposal is designed in a session of its own after the diagnostics are read, on that evidence and on no score.
+Where a problem remains, a memo from 인지오 to 인경민 states the problem, its extent by cause in summary, and a proposed change with its simulator-side action plan, and points to the record (decision 12). Rule B1 and rule B2 go in the one memo. The proposal is designed in a session of its own after the diagnostics are read, on that evidence and on no score. *Amended 2026-12-09: 인지오 makes the change in the simulator inside 13.4, designed in that session on that evidence and on no score; the memo to 인경민 states what changed and why — the problem, its extent by cause in summary, the change and its grounds — and points to the record (decision 12). Rule B1 and rule B2 go in the one memo.*
 
 ### 9. When the sub-task is done
 
-When 인경민's change is in the simulator and the same committed experiment spec and diagnostics script, re-pinned to the new simulator commit as a recorded re-pin, have been run again and read under decision 5: every instance that remains traced to a cause, and either gone or recorded as a stated limit. The other exit: 인경민 does not agree, or 인경민 and 인지오 agree no change is made — the instances are recorded as limits and handed to sub-task 13.5 as what the gate cannot show on those files.
+When 인경민's change is in the simulator and the same committed experiment spec and diagnostics script, re-pinned to the new simulator commit as a recorded re-pin, have been run again and read under decision 5: every instance that remains traced to a cause, and either gone or recorded as a stated limit. The other exit: 인경민 does not agree, or 인경민 and 인지오 agree no change is made — the instances are recorded as limits and handed to sub-task 13.5 as what the gate cannot show on those files. *Amended 2026-12-09: the change is 인지오's — done when it is in the simulator and the re-run is read as above; the other exit, 인지오 makes no change, the instances recorded as limits and handed to 13.5.*
 
 ### 10. A cause outside the two rules comes back to 인지오
 
@@ -83,4 +83,4 @@ The main checkout's `dataset/build/` is rebuilt from the blessed library before 
 
 ## Open items
 
-- The proposal's content (decision 8), decided in its own session.
+- The change's content (decision 8), decided in its own session.

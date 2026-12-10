@@ -30,6 +30,11 @@
 //   AH WAIT_UNTIL(t) — a WAIT ended by an exogenous wake at t on a channel of its own task's that
 //      nothing else names (13.3 changelog D14): the loader writes the wake, so the step is M's WAIT
 //      and its mailbox, the trace the same as for a WAIT on `event:<task>` with a run-file wake at t
+//   AI every WAIT a task completes resets B1's counter, a wake already pending included (13.4,
+//      banga-osdi99): each request a serving thread takes starts its count again
+//   AJ a WAIT on a task's own `cycle:` channel seeds B2's periodic class, as a TIMER does: the k-th
+//      cycle start opens a job due at the (k+1)-th, the run file's next wake on that channel (13.4;
+//      13.3 changelog D22, metrics §6.2), and the task's WAKEs carry that deadline down
 //
 // Design notes worth carrying:
 //   · gen (F): a preempted Lane reservation cannot be removed from a priority_queue, so
@@ -52,11 +57,12 @@
 //   · task classes (S): EDF needs deadlines and LOTTERY needs the batch class, but the class
 //     is executor state, identical under every algorithm (batch-class memo 2026-09-09 §3) —
 //     so the core exposes it through a third narrow seam, TaskView, and no policy sees Sim.
-//     B2 periodic class: a task with a TIMER, plus everything reachable from it through WAKE
-//     targets (fixed at load). A chain stage has no TIMER of its own, so it inherits the
+//     B2 periodic class: a task with a TIMER or a WAIT on its own `cycle:` channel (AJ), plus
+//     everything reachable from it through WAKE targets (fixed at load). A chain stage has no TIMER of its own, so it inherits the
 //     deadline of whoever woke it — the WAKE carries the frame's deadline down the chain.
 //     B1 batch class: non-periodic and has received >= one slice of CPU since its last
-//     voluntary block (WAIT that blocks, SLEEP, TIMER not yet due); preemption never resets it.
+//     voluntary block (WAIT that blocks, SLEEP, TIMER not yet due, a fork-slot wait) or its last
+//     WAIT met at once (AI); preemption never resets it.
 //   · determinism (S): batch_share is the only real number in the schema; the loader turns it
 //     into integer basis points, so the run itself does no floating-point math. The lottery
 //     PRNG (splitmix64) is seeded once per run from the FNV-1a hash of the workload id
@@ -206,6 +212,8 @@ struct Task {
   bool idle = false;          // Z (e) — declared_class idle; a strict band below the normal class
   i64 burst = 0;              // B1 — CPU received since the last voluntary block
   i64 chain_dl = -1;          // deadline inherited by a TIMER-less chain stage (-1 = none)
+  int cycle_k = 0;            // AJ: cycle: WAITs completed
+  i64 cycle_dl = -1;          // AJ: the open cycle's deadline, the next cycle start (-1 = none)
   std::deque<i64> mail_dl;    // the deadline each mailboxed WAKE carried (pairs with mailbox)
 };
 
@@ -506,7 +514,8 @@ class Sim : public Trace, public Clock, public TaskView {
   i64 deadline(int id) const override {     // the task's own TIMER job first, else the inherited one
     const Task& t = tasks_[(std::size_t)id];
     if (!t.periodic) return -1;
-    return t.job_open ? t.job_tick + t.job_period : t.chain_dl;
+    if (t.job_open) return t.job_tick + t.job_period;
+    return t.cycle_dl >= 0 ? t.cycle_dl : t.chain_dl;   // AJ: a cycle's job, else the inherited one
   }
   bool batch(int id) const override {
     const Task& t = tasks_[(std::size_t)id];
@@ -582,6 +591,8 @@ class Sim : public Trace, public Clock, public TaskView {
     chan_dl_.emplace_back();
     chan_name_.push_back(name);                                      // AC: the wake_drop line's
     chan_timer_.push_back(name.compare(0, 6, "timer:") == 0 ? 1 : 0); // channel and task (after ':')
+    chan_cycle_.push_back(name.compare(0, 6, "cycle:") == 0 ? 1 : 0); // AJ
+    cycle_t_.emplace_back();
     chan_fate_.emplace_back();
     chan_held_.push_back(0);
     return c;
@@ -617,7 +628,22 @@ class Sim : public Trace, public Clock, public TaskView {
   }
 
   void wake(i64 t, int chan) { q_.push({t, seq_++, Kind::Wake, -1, 0, chan});
-                               t_end_ = std::max(t_end_, t); }   // AD
+                               t_end_ = std::max(t_end_, t);     // AD
+                               if (chan_cycle_[(std::size_t)chan]) {   // AJ: the k-th is the k-th cycle start
+                                 auto& v = cycle_t_[(std::size_t)chan];
+                                 if (!v.empty() && t < v.back()) die("cycle: wakes go back on " + chan_name_[(std::size_t)chan]);
+                                 v.push_back(t);
+                               } }
+  bool is_cycle_chan(int c) const { return chan_cycle_[(std::size_t)c] != 0; }
+  // AJ: the k-th cycle start opens job k, due at the (k+1)-th; the last has no next start and no deadline
+  void cycle_start(int id, int c) {
+    Task& t = T(id);
+    const auto& v = cycle_t_[(std::size_t)c];
+    const std::size_t k = (std::size_t)t.cycle_k++;
+    t.cycle_dl = k + 1 < v.size() ? v[k + 1] : -1;
+  }
+  // AI: a WAIT completed — B1's counter starts again, whether the WAIT blocked or met its wake at once
+  void wait_met(int id) { T(id).burst = 0; ready_line(id, "wake"); }
   const std::string& workload_id() const { return wid_; }
 
   // B2 (batch-class memo §3): every task with a TIMER, and everything reachable from one
@@ -636,8 +662,12 @@ class Sim : public Trace, public Clock, public TaskView {
       // ever does, this is the seat: the closure would have to mark ChildSpec::periodic.
       for (const Instr& i : p) if (i.op == Op::WAKE && i.target >= 0) mark(i.target);
     };
+    auto cycles = [&](const std::vector<Instr>& p) {      // AJ: a WAIT on its own cycle: channel
+      return std::any_of(p.begin(), p.end(), [&](const Instr& i) {
+        return i.op == Op::WAIT && i.chan >= 0 && chan_cycle_[(std::size_t)i.chan]; });
+    };
     for (std::size_t k = 0; k < tasks_.size(); ++k) {
-      if (has(tasks_[k].prog, Op::TIMER)) mark((int)k);
+      if (has(tasks_[k].prog, Op::TIMER) || cycles(tasks_[k].prog)) mark((int)k);
       for (ChildSpec& c : tasks_[k].spawn_table)
         if ((c.periodic = has(c.prog, Op::TIMER))) seed_targets(c.prog);
     }
@@ -897,6 +927,8 @@ class Sim : public Trace, public Clock, public TaskView {
   // w1 held, w2 dropped — and the next WAIT is w2's in the one, w1's in the other
   std::vector<std::string> chan_name_;
   std::vector<char> chan_timer_;                // 1 = a timer: channel
+  std::vector<char> chan_cycle_;                // AJ: 1 = a cycle: channel
+  std::vector<std::vector<i64>> cycle_t_;       // AJ: a cycle: channel's wakes, the cycle starts, in time
   std::vector<std::deque<char>> chan_fate_;     // arrived, WAIT not yet reached, in order
   std::vector<char> chan_held_;                 // a held wake is in chan_fate_ (at most one)
   std::vector<std::string> spawn_sid_;          // W: slot → the file's id (diagnostics only)
@@ -1069,7 +1101,7 @@ class Sim : public Trace, public Clock, public TaskView {
         case Op::WAIT: {
           if (t.prog[t.pc].children) {                    // AA (g): every child it spawned ended?
             if (t.live_children == 0) { t.chain_dl = -1; ++t.pc;   // none live → zero-wait line
-                                        ready_line(id, "wake"); break; }
+                                        wait_met(id); break; }
             set_st(id, State::Blocked); t.blocked_by = 'c'; t.wait_chan = -1; t.burst = 0;
             return;                                       // on_task_end of the last one unblocks
           }
@@ -1083,15 +1115,16 @@ class Sim : public Trace, public Clock, public TaskView {
               break;                      // leaves out the RUN of a zero-run wake
             }
             chan_held_[(std::size_t)c] = 0;                       // held: met at zero wait
-            t.chain_dl = -1; ++t.pc; ready_line(id, "wake"); break;
+            t.chain_dl = -1; ++t.pc; wait_met(id); break;
           }
           if (!chan_timer_[(std::size_t)c] && chan_pending_[(std::size_t)c] > 0) {
                                                    --chan_pending_[(std::size_t)c];
                                                    auto& q = chan_dl_[(std::size_t)c];   // AG
                                                    t.chain_dl = q.front(); q.pop_front(); ++t.pc;
-                                                   ready_line(id, "wake"); break; }   // X
+                                                   if (chan_cycle_[(std::size_t)c]) cycle_start(id, c);   // AJ
+                                                   wait_met(id); break; }   // X
           if (t.mailbox > 0) { --t.mailbox; t.chain_dl = t.mail_dl.front(); t.mail_dl.pop_front();
-                               ++t.pc; ready_line(id, "wake"); break; }            // X
+                               ++t.pc; wait_met(id); break; }            // X
           set_st(id, State::Blocked); t.blocked_by = 'w'; t.wait_chan = c; t.burst = 0;
           chan_waiters_[(std::size_t)c].push_back(id);
           return;
@@ -1236,6 +1269,7 @@ class Sim : public Trace, public Clock, public TaskView {
     const int id = w.front(); w.pop_front();
     T(id).wait_chan = -1;
     T(id).chain_dl = -1;                        // an external wake carries no deadline
+    if (chan_cycle_[(std::size_t)c]) cycle_start(id, c);   // AJ: its own cycle's, set here
     on_unblock(id);
   }
 
@@ -1355,6 +1389,7 @@ static bool is_children(const std::string& ch) { return ch.compare(0, 9, "childr
 // AH: a WAIT_UNTIL's wake, written by the loader once every program is read (load_workload)
 struct UntilWake { i64 t; std::string sid; int chan; };
 static bool is_until(const std::string& ch) { return ch.compare(0, 6, "until:") == 0; }
+static bool is_cycle(const std::string& ch) { return ch.compare(0, 6, "cycle:") == 0; }   // AJ
 
 static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& spawn,
                          const std::string& owner, std::vector<Instr>& out,
@@ -1390,6 +1425,8 @@ static void compile_prog(const Json& a, Sim& s, const IdMap& ids, const IdMap& s
                                   die("WAIT " + ch + " outside its own task: " + owner);
                                 i.children = true;
                               } else i.chan = s.channel(ch);
+                              if (is_cycle(ch) && ch.substr(6) != owner)   // AJ: a cycle is its own task's
+                                die("WAIT " + ch + " outside its own task: " + owner);
                               out.push_back(i); }
     else if (op == "WAKE")  { const std::string& tg = in.at("target").as_str("target");
                               Instr i{Op::WAKE};
@@ -1477,6 +1514,9 @@ static void load_workload(const std::string& path, Sim& s) {
         for (const Json& c : e.at("spawn_table").arr) {
           std::vector<Instr> cp;
           compile_prog(c.at("program"), s, ids, spawn, c.at("id").as_str("id"), cp);
+          for (const Instr& i : cp)                     // AJ: B2's closure never crosses into the spawn table
+            if (i.op == Op::WAIT && i.chan >= 0 && s.is_cycle_chan(i.chan))
+              die("a spawn-table entry WAITs on a cycle: channel: " + c.at("id").as_str("id"));
           ChildSpec cs{c.at("id").as_str("id"), c.at("name").as_str("name"), std::move(cp)};
           cs.idle = decl_idle(c);               // Z (e): a spawn-table entry's declared class
           cs.slot = spawn.at(cs.sid);           // W: the slot its siblings' WAKEs resolve through

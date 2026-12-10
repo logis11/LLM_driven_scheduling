@@ -61,6 +61,23 @@ MUTANTS = [
     ("wait-until-out-of-order", "test_wait_until.py",
      "WAIT_UNTIL's wakes at one instant are queued by target backwards, not in the compiler's order (stage AH)",
      [("    return a.t != b.t ? a.t < b.t : a.sid < b.sid; });\n", "    return a.t != b.t ? a.t < b.t : a.sid > b.sid; });\n")]),
+    ("wait-met-keeps-burst", "test_batch_class.py",
+     "a WAIT met at once leaves B1's counter: a serving task working through a backlog stays batch class (stage AI)",
+     [("  void wait_met(int id) { T(id).burst = 0; ready_line(id, \"wake\"); }\n",
+       "  void wait_met(int id) { ready_line(id, \"wake\"); }\n")]),
+    ("cycle-not-periodic", "test_cycle_class.py",
+     "a WAIT on a task's own cycle: channel seeds no periodic class: only a TIMER does (stage AJ)",
+     [("      if (has(tasks_[k].prog, Op::TIMER) || cycles(tasks_[k].prog)) mark((int)k);\n",
+       "      if (has(tasks_[k].prog, Op::TIMER)) mark((int)k);\n")]),
+    ("cycle-due-own-start", "test_cycle_class.py",
+     "a cycle's job is due at its own start, not at the next (stage AJ)",
+     [("    t.cycle_dl = k + 1 < v.size() ? v[k + 1] : -1;\n", "    t.cycle_dl = k < v.size() ? v[k] : -1;\n")]),
+    ("cycle-last-due", "test_cycle_class.py",
+     "the last cycle start, with no next start, opens a job due at itself (stage AJ)",
+     [("    t.cycle_dl = k + 1 < v.size() ? v[k + 1] : -1;\n", "    t.cycle_dl = k + 1 < v.size() ? v[k + 1] : v.back();\n")]),
+    ("cycle-late-unseen", "test_cycle_class.py",
+     "a cycle WAIT met at once from the mailbox opens no new job: the late cycle keeps the last one's deadline (stage AJ)",
+     [("                                                   if (chan_cycle_[(std::size_t)c]) cycle_start(id, c);   // AJ\n", "")]),
 ]
 
 

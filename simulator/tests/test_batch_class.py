@@ -29,6 +29,12 @@ control in each test, a task that is batch-class, must be parked, or the test pr
     class after the wait; it is never parked after the wait. Positive control: the parent is parked
     in its first burst, a slice into it. Run under FIFO, as (b): under MLFQ the short task the cap
     protects preempts the parent at every wake, so the parent never spends while capped.
+(e) A WAIT met at once resets the counter too (stage AI, 13.4; `banga-osdi99`): a serving task whose
+    requests come every 2 ms and take 6 ms each works through a backlog, every WAIT after the first
+    met from its channel's mailbox with no block. Each request runs under a slice, so it is never
+    batch class and never parked. Positive control: the same backlog of 15 ms requests, every 5 ms —
+    each runs past a slice, and the task is parked, each park a slice into its request. Run under
+    FIFO, as (b): the server holds the lane through the backlog while the short task waits runnable.
 """
 import json
 import os
@@ -160,10 +166,60 @@ def test_d(sim):
             f"({waits[0]}–{slot} µs)")
 
 
+def server(req_us, every_us, end):
+    prog = [{"op": "LOOP", "count": "unbounded", "body": [{"op": "WAIT", "channel": "input:srv"}, {"op": "RUN", "us": req_us}]}]
+    return ([{"op": "arrive", "t": 0, "id": "srv", "name": "srv", "depart": end, "program": prog}]
+            + [{"op": "wake", "t": t, "channel": "input:srv", "target": "srv"} for t in range(1000, 400_000, every_us)])
+
+
+def met_at_once(trace, task):
+    """ready(wake) lines of `task` written inside its own occupancy: its WAIT met with no block."""
+    holding, n = False, 0
+    for e in trace:
+        if e.get("task") != task:
+            continue
+        if e["event"] == "run_start":
+            holding = True
+        elif e["event"] == "run_end":
+            holding = False
+        elif e["event"] == "ready" and e.get("cause") == "wake" and holding:
+            n += 1
+    return n
+
+
+def test_e(sim):
+    end = 2_000_000
+    tr = run(sim, "batch-e", server(6_000, 2_000, end) + poke(end), algorithm="FIFO")
+    n = met_at_once(tr, "srv")
+    assert n > 100, f"only {n} of the server's WAITs met at once — the test does not reach the backlog"
+    assert not parks(tr, "srv"), f"the server of 6 ms requests was parked at {parks(tr, 'srv')[:3]}"
+    ctl = run(sim, "batch-e-control", server(15_000, 5_000, end) + poke(end), algorithm="FIFO")
+    pk = parks(ctl, "srv")
+    assert met_at_once(ctl, "srv") > 50, "positive control: the 15 ms server never met a WAIT at once"
+    assert pk, "positive control: the server of 15 ms requests is never parked — the cap did not bite"
+    cpu, since, early = 0, None, []
+    for e in ctl:
+        if e.get("task") != "srv":
+            continue
+        if e["event"] == "ready" and e["cause"] == "wake":
+            cpu = 0 if since is None else -(e["t"] - since)   # its count starts at the WAIT's line
+        elif e["event"] == "run_start":
+            since = e["t"]
+        elif e["event"] == "run_end" and since is not None:
+            cpu += e["t"] - since; since = None
+        elif e["event"] == "x_cap_park" and e["in"]:
+            got = cpu + (e["t"] - since if since is not None else 0)
+            if got < SLICE:
+                early.append((e["t"], got))
+    assert not early, f"the 15 ms server parked before a slice into its request: {early[:3]}"
+    return (f"6 ms server: {n} WAITs met at once, parked 0x; 15 ms server parked {len(pk)}x, "
+            f"each >= {SLICE} us into its request")
+
+
 def main():
     sim = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "simulator", "src", "sim")
     ok = True
-    for name, t in (("a", test_a), ("b", test_b), ("c", test_c), ("d", test_d)):
+    for name, t in (("a", test_a), ("b", test_b), ("c", test_c), ("d", test_d), ("e", test_e)):
         try:
             print(f"test {name}: ok — {t(sim)}")
         except AssertionError as e:

@@ -1,6 +1,6 @@
 # batch class와 `batch_bandwidth_cap` — 정의와 cap 값의 기준
 
-> Status: memo · Created 2026-10-20 · Updated 2026-11-19
+> Status: memo · Created 2026-10-20 · Updated 2026-12-10
 > 닫힘 (2026-10-21) — 인경민이 conformance item (d), executor가 `batch_bandwidth_cap`을 batch class에 work-conserving 상한으로 적용하는 것을 simulator stage V에 구현했어요(2026-10-20, 커밋 `1074b14d`). 상한을 재는 window는 인경민의 decision D10이고 `simulator/memo/memo_261020.md` Part F에 적혀 있어요. 남은 것은 (d)에 기대는 문장들의 확인이에요(§4).
 > From 인지오 to 인경민.
 
@@ -82,3 +82,9 @@ prior table에 들어간 값이에요. 채점 비중은 `harness/scoring/scoring
 ## 정정 (2026-11-19)
 
 - §1 표의 B1: voluntary block에는 `fork_cap`이 차서 slot을 기다리는 `FORK`도 들어가요. 자식들의 `WAIT`처럼 task가 스스로 CPU를 놓는 것이에요. simulator는 stage AF(`simulator@841dc81131cb`)부터 fork-slot 대기에서 counter를 다시 0으로 해요(batch-class memo, `2026-09-09-batch-class-rule-for-the-simulator.md`의 2026-11-19 정정). B2와 cap의 뜻은 그대로예요.
+
+## 정정 (2026-12-10)
+
+- §1 표의 B1: counter는 voluntary block에서만이 아니라 task가 마치는 모든 `WAIT`에서 0으로 돌아가요. wake가 이미 와 있어서 막히지 않고 끝난 `WAIT`도 들어가요. 그래서 요청이 밀린 thread도 요청마다 다시 세고, batch class는 slice보다 긴 요청 하나예요. simulator는 stage AI(`simulator@1507d5c64b93`)부터 그래요.
+- §1 표의 B2: 자기 `cycle:` channel에서 `WAIT`하는 task도 `TIMER`를 가진 task처럼 periodic class예요. 13.3 정정 뒤의 통화와 두 player가 그래요. 각 주기의 job은 다음 주기 시작이 deadline이에요. simulator는 stage AJ(같은 version)부터 그래요.
+- 무엇이 바뀌었고 왜인지는 `2026-12-10-simulator-changes-by-jioh.md`에 있어요. batch-class memo(`2026-09-09-batch-class-rule-for-the-simulator.md`)에도 2026-12-10 정정을 달았어요. cap의 뜻은 그대로예요.

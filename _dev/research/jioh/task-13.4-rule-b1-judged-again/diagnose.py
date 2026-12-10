@@ -21,6 +21,7 @@ two class quantities and nothing else — no latency value, no miss count, no P9
 The batch class is rule B1 rebuilt from the trace (the batch-class memo §3; the simulator's `batch()`,
 simulator/src/sim.cpp): a task not in rule B2's periodic class (`paths.periodic`) is batch class while its CPU since
 its last voluntary block — reset at a `run_end` with reason `block` and at an `x_block`, kept across a preemption —
+and at a `ready(cause=wake)` line written while the task holds the lane — a WAIT met at once (stage AI) —
 is at least the running configuration's slice: MLFQ's and LOTTERY's `timeslice_us`, EDF's `residual_timeslice_us`,
 FIFO's the boot default's 10 ms (sim.cpp), read from the run's schedule at each `config_applied`.
 
@@ -72,7 +73,8 @@ class Track:
     """A path thread's trace: its ready(wake) lines, its occupancies with rule B1's counter and the slice at each
     start, its runnable-and-waiting spans with the counter while waiting, its cap parks."""
 
-    def __init__(self):
+    def __init__(self, periodic=False):
+        self.periodic = periodic                    # rule B2's class: never in the batch class
         self.ready = array("q")
         self.os, self.oe, self.ob, self.osl = array("q"), array("q"), array("q"), array("q")
         self.ws, self.we, self.wb, self.wsl = array("q"), array("q"), array("q"), array("q")
@@ -82,6 +84,8 @@ class Track:
 
     def _batch_in(self, i, a, f):
         """Whether occupancy i ran in the class inside [a, f]: past the slice, by rule B1's counter at its start."""
+        if self.periodic:
+            return False
         s, e = self.os[i], self.oe[i]
         return min(e, f) > max(s, a, s + max(0, self.osl[i] - self.ob[i]))
 
@@ -104,9 +108,10 @@ class Track:
         keep = [i for i in range(len(self.ws)) if self.we[i] > self.ws[i]]
         self.ws, self.we, self.wb, self.wsl = (array("q", (col[i] for i in keep))
                                                for col in (self.ws, self.we, self.wb, self.wsl))
-        self.inc = array("q", (i for i in range(len(self.ws)) if self.wb[i] >= self.wsl[i]))
-        self.bocc = array("q", (i for i in range(len(self.os))
-                                if self.oe[i] > self.os[i] + max(0, self.osl[i] - self.ob[i])))
+        self.inc = array("q", () if self.periodic else
+                         (i for i in range(len(self.ws)) if self.wb[i] >= self.wsl[i]))
+        self.bocc = array("q", () if self.periodic else
+                          (i for i in range(len(self.os)) if self.oe[i] > self.os[i] + max(0, self.osl[i] - self.ob[i])))
 
     def span_range(self, a, f):
         """The runnable-and-waiting spans inside [a, f]: (first, last) span index, or None."""
@@ -197,12 +202,26 @@ def analyse(job):
     chain_of = {c[0]: c for c in paths.chains(f)}
     chain_terms = [t for t in terms if t["kind"] == "chain" and t["key"].split("/")[0] in chain_of]
     members = {m for t in chain_terms for m in chain_of[t["key"].split("/")[0]]}
-    track = {tid: Track() for tid in path_threads | members}
+    track = {tid: Track(tid in periodic) for tid in path_threads | members}
 
     # pass 1: the path threads' lines; every task's CPU and batch-class CPU
     burst = collections.Counter()
     cpu, bcpu = collections.Counter(), collections.Counter()
     running, state = {}, {}
+    split = set()                                   # tasks whose open part starts at a WAIT met at once
+
+    def part(task, s, t):
+        """An occupancy's part [s, t] under the counter at s: its CPU, its batch-class CPU, the path thread's line."""
+        d = t - s
+        cpu[task] += d
+        b0 = burst[task]
+        if task not in periodic:
+            bcpu[task] += max(0, (b0 + d) - max(b0, slice_us))
+        tr = track.get(task)
+        if tr is not None and not (d == 0 and task in split):
+            tr.os.append(s); tr.oe.append(t); tr.ob.append(b0); tr.osl.append(slice_us)
+        burst[task] = b0 + d
+        return tr
     slice_us = slice_of(schedule[0]["config"])
     algo = {schedule[0]["config"]["algorithm"]}
     caps = {schedule[0]["config"].get("batch_bandwidth_cap")}
@@ -220,15 +239,8 @@ def analyse(job):
             s = running.pop(task, None)
             if s is None:
                 continue
-            d = t - s
-            cpu[task] += d
-            b0 = burst[task]
-            if task not in periodic:
-                bcpu[task] += max(0, (b0 + d) - max(b0, slice_us))
-            tr = track.get(task)
-            if tr is not None:
-                tr.os.append(s); tr.oe.append(t); tr.ob.append(b0); tr.osl.append(slice_us)
-            burst[task] = b0 + d
+            tr = part(task, s, t)
+            split.discard(task)
             reason = e.get("reason")
             if reason == "block":
                 burst[task] = 0
@@ -240,6 +252,12 @@ def analyse(job):
             if tr is not None:
                 tr.wait_from = None
         elif ev == "ready":
+            if e.get("cause") == "wake" and task in running:          # stage AI: a WAIT met at once
+                if t > running[task]:
+                    part(task, running[task], t)
+                    running[task] = t
+                    split.add(task)
+                burst[task] = 0
             tr = track.get(task)
             if tr is not None:
                 if e.get("cause") == "wake":
@@ -423,6 +441,7 @@ def analyse(job):
     if queries:
         for e in stream(trace):
             ev = e.get("event")
+            closed = False                          # an occupancy's part [s, t1] under the counter b0 closed here
             if ev == "run_start":
                 running[e["task"]] = e["t"]
             elif ev == "run_end":
@@ -433,6 +452,19 @@ def analyse(job):
                 t1 = e["t"]
                 b0 = burst[x]
                 burst[x] = 0 if e.get("reason") == "block" else b0 + (t1 - s)
+                closed = True
+            elif ev == "ready" and e.get("cause") == "wake" and e["task"] in running:   # stage AI: met at once
+                x, t1 = e["task"], e["t"]
+                s = running[x]
+                running[x] = t1
+                b0 = burst[x]
+                burst[x] = 0
+                closed = t1 > s
+            elif ev == "x_block":
+                burst[e["task"]] = 0
+            elif ev == "config_applied":
+                slice_us = slice_of(schedule[e["index"]]["config"])
+            if closed:
                 if x in periodic:
                     continue
                 x0 = s + max(0, slice_us - b0)
@@ -456,10 +488,6 @@ def analyse(job):
                 step += 1
                 if qi >= len(queries) and not active:
                     break
-            elif ev == "x_block":
-                burst[e["task"]] = 0
-            elif ev == "config_applied":
-                slice_us = slice_of(schedule[e["index"]]["config"])
 
     # each window's inner spans: the holders met on any of them; a holder's first hit over a term's windows orders the
     # term's holders as pass 2 met them

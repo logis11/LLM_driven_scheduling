@@ -13,8 +13,9 @@
 # scored term the count of wakes that met a batch-class thread on their path, by cause (`own`, `behind`, `parked`, the
 # script's docstring). No latency value, no miss count, no P99, no record or score derived from the traces.
 #
-# After 인경민's change (decision 9): this spec and the script are run again unchanged, the simulator's pin moved to
-# the new simulator by a recorded re-pin under `repins`.
+# After the change to the simulator (decision 9, as amended 2026-12-09): this spec and the scripts are run again, the
+# simulator's pin moved to the new simulator by a recorded re-pin under `repins`, each script change the changed rules
+# ask recorded under `script_changes`; the second reading's outputs under `second/`.
 
 experiment: task-13.4-class-runs
 telemetry: focus
@@ -73,7 +74,9 @@ statements:
     text: >
       Rule B1 and rule B2 are rebuilt from each trace as the simulator applies them (simulator/src/sim.cpp `batch()`,
       `classify_periodic`): the counter of CPU since the last voluntary block against the running configuration's
-      slice, a task with a TIMER and every task its WAKEs reach never in the class. Under the boot default and every
+      slice, a task with a TIMER and every task its WAKEs reach never in the class. From the re-pin of 2026-12-10
+      (stages AI and AJ): the counter also resets at every WAIT met at once, and a task with a WAIT on its own
+      `cycle:` channel seeds the periodic class as a TIMER does. Under the boot default and every
       configuration with no cap and an algorithm other than LOTTERY, nothing acts on the class, and the counts are
       the class quantity alone.
   - id: before-the-commit
@@ -87,7 +90,17 @@ statements:
       the static reading reads every slice of the grid with nothing else on the machine.
 
 # Decision 9: each re-pin after 인경민's change — the date, the pin moved, its new value, the change it follows.
-repins: []
+repins:
+  - date: 2026-12-10
+    pin: simulator
+    from: simulator@1a750f1a7585
+    to: simulator@1507d5c64b93
+    change: >
+      인지오's change to the two class rules (decision 8, as amended 2026-12-09; commit 1654f159): stage AI, rule B1's
+      counter reset at every WAIT a task completes, a wake already pending included (banga-osdi99); stage AJ, rule
+      B2's periodic class seeded by a WAIT on the task's own cycle: channel, each cycle's job due at the next cycle
+      start (13.3 changelog D22, docs/harness/metrics.md §6.2). Against the first reading's 498 traces, the 289
+      boot-default runs and the 36 row runs where nothing acts on a class are identical, the header's `sim` aside.
 
 # Each change to a pinned script after the runs — the date, the pin moved, its old and new value, what changed, what
 # had been read.
@@ -126,6 +139,44 @@ script_changes:
       Found by reading the diagnostics' output over every run: the two 30 s first-segment game variants read no frame,
       their window lying past the file's end. The static reading, the periodic-class check and the diagnostics are
       run again in full.
+  - date: 2026-12-10
+    pin: diagnostics
+    from: e8e5a408d4ee4977abc2c19cfbf959461b3d52063dcb6df2c1bd6e1c7c83bc93
+    to: 3506c0b21eb7306ce394d8eda83e24a0c77a53017968b464b8b40d821359385d
+    change: >
+      The class rules rebuilt as the re-pinned simulator applies them: rule B1's counter resets at a `ready(wake)` line
+      written while the task holds the lane, the occupancy split there in both passes (a zero-length part after the
+      split not kept); a path thread in rule B2's periodic class is never in the batch class (`own`), as the
+      simulator's `batch()` returns false for it — no followed path held a periodic thread before stage AJ.
+      `test_diagnose.py`'s serving thread's batch-class CPU moves from 20 500 to 20 000 µs, its WAIT at 40.1 ms met at
+      once.
+    checked: >
+      `test_diagnose.py` passes; on the boot-default runs of eight files (c1-backup, c1-meeting, c1-transcode,
+      c7-compile, c7-mail, c7-photo, tune-c7-mail-1, tune-c7-render-5), each instance's batch-class CPU equals
+      `reset/instances.csv.gz`'s `batch_reset_us`, 15 rows of 15; the second reading repeats the check on every
+      boot-default run.
+    read: >
+      Made for the re-pin, before the second runs; the first reading's outputs and the measurement `reset/` had been
+      read.
+  - date: 2026-12-10
+    pin: paths
+    from: 91e087795f5921d766b52cf8bbd84f7a4a80caacefe738f69c52ed71a4ac24bd
+    to: 586fbeeccab18049dbf9d07dc11ef5e8de4e1ea3e43279776ef3c9273b6a4e53
+    change: >
+      `periodic`: a task whose program holds a WAIT on a `cycle:` channel seeds rule B2's class, as a TIMER does
+      (stage AJ).
+    checked: >
+      `test_diagnose.py` passes; the periodic-class check is run again in the second reading.
+    read: As the diagnostics change above.
+  - date: 2026-12-10
+    pin: static reading (not pinned; `static_reading.py`)
+    from: 0b83f428d828dda8748de0bab350e4d1856c238ee3f8bf15688dcc13e51b6199
+    to: 6a940014945f552b62926923a506c6dc424fec7af613a50eee90c920243a152e
+    change: >
+      Rule B1's counter resets at a WAIT met from the mailbox and at a WAIT_UNTIL whose time has passed (stage AI); a
+      thread in rule B2's periodic class is never in the batch class.
+    checked: "`test_diagnose.py`'s static-reading fixture passes."
+    read: As the diagnostics change above.
 
 pins:
   bless:         {commit: eccd8326}
@@ -136,7 +187,7 @@ pins:
   boot_default:  {path: harness/boot-defaults/ostep.json, sha256: 82136e22967c575ae00dd9acaea9e509538a69f927f95c394d444ee17abbf771}
   procedure:     {path: harness/experiments/calibrated-table-tuning.yaml, sha256: 5502651b8b6f27d381fc72661cfb535f8052b8288d2116d7a3bbaf0b4c407236}
   scoring_spec:  {path: harness/scoring/scoring-spec.yaml, sha256: 913b69b43f90ea37a5d17c81077564a2d4106024c7e7b56252ff17a6582bf32d}
-  diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: e8e5a408d4ee4977abc2c19cfbf959461b3d52063dcb6df2c1bd6e1c7c83bc93}
-  paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 91e087795f5921d766b52cf8bbd84f7a4a80caacefe738f69c52ed71a4ac24bd}
-  simulator:     {version: simulator@1a750f1a7585}
+  diagnostics:   {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/diagnose.py, sha256: 3506c0b21eb7306ce394d8eda83e24a0c77a53017968b464b8b40d821359385d}
+  paths:         {path: _dev/research/jioh/task-13.4-rule-b1-judged-again/paths.py, sha256: 586fbeeccab18049dbf9d07dc11ef5e8de4e1ea3e43279776ef3c9273b6a4e53}
+  simulator:     {version: simulator@1507d5c64b93}
   daemon:        {version: daemon@4bb5b6821745}

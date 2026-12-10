@@ -4,8 +4,9 @@ file that meet batch-class time of a thread on their path, at each of the tuning
 Each scored application's threads are walked as the compiled file places them, every thread on a lane of its own: a
 RUN takes its CPU at once, a WAIT_UNTIL waits for its recorded time, a WAIT for its wake, and a WAKE delivers at once —
 the recorded runs at their recorded times, with nothing else on the machine. Rule B1's counter (the batch-class memo §3:
-the CPU since the thread's last voluntary block, reset where a WAIT or a WAIT_UNTIL blocks, kept where its wake is
-already there) is kept per thread. A scored wake is followed hop by hop (`paths.py`); it is an instance at a slice when
+the CPU since the thread's last voluntary block or its last WAIT met at once — reset at every WAIT and WAIT_UNTIL it
+completes, stage AI) is kept per thread; a thread in rule B2's periodic class (`paths.periodic`) is never in the batch
+class. A scored wake is followed hop by hop (`paths.py`); it is an instance at a slice when
 a thread holding it ran while in the batch class under that slice — a run already past one slice when the wake
 reached the thread, or the thread's own run on the path crossing it. With nothing else on the machine, every instance
 is the thread's own run; it is a lower bound of what a run on the whole file meets.
@@ -116,6 +117,7 @@ def follow(f, term):
                 box = mailbox[(x.id, ch)]
                 if box:
                     x.pc += 1
+                    x.stretch = 0                       # stage AI: a WAIT met at once resets the counter
                     consume(x, ch, box.popleft(), now)
                     continue
                 x.blocked, x.stretch = ch, 0
@@ -125,6 +127,7 @@ def follow(f, term):
                 x.pc += 1
                 if t <= now:
                     x.carry = None
+                    x.stretch = 0                       # stage AI
                     continue
                 x.blocked, x.stretch = "until", 0
                 push(t, 2, x.id)
@@ -180,6 +183,7 @@ def analyse(job):
     f = paths.load(path)
     spec = paths.scoring_spec()
     rows, inst = [], []
+    periodic = paths.periodic(f)
     for term in paths.scored(f, paths.terms_of(spec, wid, core)):
         base = {"workload_id": wid, "core": core or "", "term": term["key"], "kind": term["kind"]}
         if term["kind"] in ("chain", "unread"):
@@ -193,7 +197,7 @@ def analyse(job):
         for k in followed:
             bt = collections.defaultdict(dict)
             for tid, role, a, fwd in tokens[k]["hops"]:
-                if fwd is None:
+                if fwd is None or tid in periodic:
                     continue
                 for s in paths.SLICES_US:
                     b = th[tid].runs.batch_time(a, fwd, s)

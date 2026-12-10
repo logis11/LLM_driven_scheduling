@@ -105,8 +105,8 @@ def apps(f):
 
 def periodic(f):
     """Rule B2 as the simulator computes it (simulator/src/sim.cpp, classify_periodic): every task whose program holds
-    a TIMER, and every task reachable from one through WAKE targets; a spawn-table child whose own program holds a
-    TIMER."""
+    a TIMER or a WAIT on its own `cycle:` channel (stage AJ), and every task reachable from one through WAKE targets; a
+    spawn-table child whose own program holds a TIMER."""
     tasks = f["tasks"]
     out, work = set(), []
 
@@ -115,7 +115,8 @@ def periodic(f):
             out.add(t)
             work.append(t)
     for tid, task in tasks.items():
-        if any(op.get("op") == "TIMER" for op in walk(task["program"])):
+        if any(op.get("op") == "TIMER" or (op.get("op") == "WAIT" and op.get("channel", "").startswith("cycle:"))
+               for op in walk(task["program"])):
             mark(tid)
         for c in task["spawn"]:
             if any(op.get("op") == "TIMER" for op in walk(c.get("program", []))):

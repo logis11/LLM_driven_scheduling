@@ -98,7 +98,9 @@ def test_diagnose_own_and_behind(tmp_path, monkeypatch):
     hog = next(t for t in trows if t["task"] == "" and t["instance"] == "bg")
     assert (hog["cpu_us"], hog["batch_cpu_us"]) == (200000, 190000)
     serve = next(t for t in trows if t["task"] == "app.t1")
-    assert (serve["cpu_us"], serve["batch_cpu_us"]) == (31000, 20500)
+    # its 30 ms run is batch class from 10 ms of CPU, 20 000 µs; the WAIT it meets at once at 40.1 ms, keystroke 0's
+    # wake already there, resets the counter (stage AI), so the 500 µs served after it are not
+    assert (serve["cpu_us"], serve["batch_cpu_us"]) == (31000, 20000)
 
 
 def test_static_reading(tmp_path, monkeypatch):

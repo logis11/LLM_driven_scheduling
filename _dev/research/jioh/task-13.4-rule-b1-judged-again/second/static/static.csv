@@ -1,0 +1,2125 @@
+workload_id,core,term,kind,slice_us,wakes,followed,instances,by_thread
+c1-backup,,editor/app_latency,app,500,48590,48590,524,serve:kdenlive 524
+c1-backup,,editor/app_latency,app,1000,48590,48590,379,serve:kdenlive 379
+c1-backup,,editor/app_latency,app,2000,48590,48590,278,serve:kdenlive 278
+c1-backup,,editor/app_latency,app,5000,48590,48590,96,serve:kdenlive 96
+c1-backup,,editor/app_latency,app,10000,48590,48590,0,
+c1-backup,,editor/app_latency,app,20000,48590,48590,0,
+c1-backup,,editor/app_latency,app,50000,48590,48590,0,
+c1-backup,,editor/app_latency,app,100000,48590,48590,0,
+c1-browsing,,browser/input_latency,input,500,47,47,0,
+c1-browsing,,browser/input_latency,input,1000,47,47,0,
+c1-browsing,,browser/input_latency,input,2000,47,47,0,
+c1-browsing,,browser/input_latency,input,5000,47,47,0,
+c1-browsing,,browser/input_latency,input,10000,47,47,0,
+c1-browsing,,browser/input_latency,input,20000,47,47,0,
+c1-browsing,,browser/input_latency,input,50000,47,47,0,
+c1-browsing,,browser/input_latency,input,100000,47,47,0,
+c1-compile,,editor/input_latency,input,500,3387,3387,46,hop:Compositor 18; serve:code 15; deliver:code 8; hop:DedicatedWorker 4; hop:VizCompositorTh 2
+c1-compile,,editor/input_latency,input,1000,3387,3387,18,serve:code 12; hop:DedicatedWorker 3; hop:VizCompositorTh 2; deliver:code 1
+c1-compile,,editor/input_latency,input,2000,3387,3387,15,serve:code 12; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+c1-compile,,editor/input_latency,input,5000,3387,3387,2,hop:VizCompositorTh 2
+c1-compile,,editor/input_latency,input,10000,3387,3387,1,hop:VizCompositorTh 1
+c1-compile,,editor/input_latency,input,20000,3387,3387,0,
+c1-compile,,editor/input_latency,input,50000,3387,3387,0,
+c1-compile,,editor/input_latency,input,100000,3387,3387,0,
+c1-compile@corner-high,,editor/input_latency,input,500,3387,3387,46,hop:Compositor 18; serve:code 15; deliver:code 8; hop:DedicatedWorker 4; hop:VizCompositorTh 2
+c1-compile@corner-high,,editor/input_latency,input,1000,3387,3387,18,serve:code 12; hop:DedicatedWorker 3; hop:VizCompositorTh 2; deliver:code 1
+c1-compile@corner-high,,editor/input_latency,input,2000,3387,3387,15,serve:code 12; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+c1-compile@corner-high,,editor/input_latency,input,5000,3387,3387,2,hop:VizCompositorTh 2
+c1-compile@corner-high,,editor/input_latency,input,10000,3387,3387,1,hop:VizCompositorTh 1
+c1-compile@corner-high,,editor/input_latency,input,20000,3387,3387,0,
+c1-compile@corner-high,,editor/input_latency,input,50000,3387,3387,0,
+c1-compile@corner-high,,editor/input_latency,input,100000,3387,3387,0,
+c1-compile@corner-low,,editor/input_latency,input,500,3387,3387,46,hop:Compositor 18; serve:code 15; deliver:code 8; hop:DedicatedWorker 4; hop:VizCompositorTh 2
+c1-compile@corner-low,,editor/input_latency,input,1000,3387,3387,18,serve:code 12; hop:DedicatedWorker 3; hop:VizCompositorTh 2; deliver:code 1
+c1-compile@corner-low,,editor/input_latency,input,2000,3387,3387,15,serve:code 12; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+c1-compile@corner-low,,editor/input_latency,input,5000,3387,3387,2,hop:VizCompositorTh 2
+c1-compile@corner-low,,editor/input_latency,input,10000,3387,3387,1,hop:VizCompositorTh 1
+c1-compile@corner-low,,editor/input_latency,input,20000,3387,3387,0,
+c1-compile@corner-low,,editor/input_latency,input,50000,3387,3387,0,
+c1-compile@corner-low,,editor/input_latency,input,100000,3387,3387,0,
+c1-compile@venue-x0.8,,editor/input_latency,input,500,3387,3387,25,serve:code 10; hop:Compositor 6; deliver:code 4; hop:DedicatedWorker 3; hop:VizCompositorTh 2
+c1-compile@venue-x0.8,,editor/input_latency,input,1000,3387,3387,13,serve:code 8; hop:DedicatedWorker 3; hop:VizCompositorTh 2
+c1-compile@venue-x0.8,,editor/input_latency,input,2000,3387,3387,8,serve:code 6; hop:VizCompositorTh 2
+c1-compile@venue-x0.8,,editor/input_latency,input,5000,3387,3387,2,hop:VizCompositorTh 2
+c1-compile@venue-x0.8,,editor/input_latency,input,10000,3387,3387,0,
+c1-compile@venue-x0.8,,editor/input_latency,input,20000,3387,3387,0,
+c1-compile@venue-x0.8,,editor/input_latency,input,50000,3387,3387,0,
+c1-compile@venue-x0.8,,editor/input_latency,input,100000,3387,3387,0,
+c1-compile@venue-x1.25,,editor/input_latency,input,500,3387,3387,109,serve:code 64; hop:Compositor 28; deliver:code 20; hop:DedicatedWorker 5; hop:VizCompositorTh 2
+c1-compile@venue-x1.25,,editor/input_latency,input,1000,3387,3387,67,serve:code 59; hop:DedicatedWorker 3; deliver:code 2; hop:VizCompositorTh 2; hop:Compositor 1
+c1-compile@venue-x1.25,,editor/input_latency,input,2000,3387,3387,58,serve:code 54; hop:VizCompositorTh 2; hop:DedicatedWorker 2
+c1-compile@venue-x1.25,,editor/input_latency,input,5000,3387,3387,25,serve:code 23; hop:VizCompositorTh 2
+c1-compile@venue-x1.25,,editor/input_latency,input,10000,3387,3387,19,serve:code 17; hop:VizCompositorTh 2
+c1-compile@venue-x1.25,,editor/input_latency,input,20000,3387,3387,0,
+c1-compile@venue-x1.25,,editor/input_latency,input,50000,3387,3387,0,
+c1-compile@venue-x1.25,,editor/input_latency,input,100000,3387,3387,0,
+c1-dev,,editor/input_latency,input,500,141,141,1,serve:code 1
+c1-dev,,editor/input_latency,input,1000,141,141,1,serve:code 1
+c1-dev,,editor/input_latency,input,2000,141,141,1,serve:code 1
+c1-dev,,editor/input_latency,input,5000,141,141,0,
+c1-dev,,editor/input_latency,input,10000,141,141,0,
+c1-dev,,editor/input_latency,input,20000,141,141,0,
+c1-dev,,editor/input_latency,input,50000,141,141,0,
+c1-dev,,editor/input_latency,input,100000,141,141,0,
+c1-gaming,,game.chain.1/job,chain,,,,,
+c1-idle,,,no scored term,,,,,
+c1-indexing,,editor/input_latency,input,500,174,174,2,serve:code 2
+c1-indexing,,editor/input_latency,input,1000,174,174,2,serve:code 2
+c1-indexing,,editor/input_latency,input,2000,174,174,2,serve:code 2
+c1-indexing,,editor/input_latency,input,5000,174,174,0,
+c1-indexing,,editor/input_latency,input,10000,174,174,0,
+c1-indexing,,editor/input_latency,input,20000,174,174,0,
+c1-indexing,,editor/input_latency,input,50000,174,174,0,
+c1-indexing,,editor/input_latency,input,100000,174,174,0,
+c1-mail,,mailer/input_latency,input,500,55,55,0,
+c1-mail,,mailer/input_latency,input,1000,55,55,0,
+c1-mail,,mailer/input_latency,input,2000,55,55,0,
+c1-mail,,mailer/input_latency,input,5000,55,55,0,
+c1-mail,,mailer/input_latency,input,10000,55,55,0,
+c1-mail,,mailer/input_latency,input,20000,55,55,0,
+c1-mail,,mailer/input_latency,input,50000,55,55,0,
+c1-mail,,mailer/input_latency,input,100000,55,55,0,
+c1-media,,music/job,cycle,500,1208,1207,0,
+c1-media,,music/job,cycle,1000,1208,1207,0,
+c1-media,,music/job,cycle,2000,1208,1207,0,
+c1-media,,music/job,cycle,5000,1208,1207,0,
+c1-media,,music/job,cycle,10000,1208,1207,0,
+c1-media,,music/job,cycle,20000,1208,1207,0,
+c1-media,,music/job,cycle,50000,1208,1207,0,
+c1-media,,music/job,cycle,100000,1208,1207,0,
+c1-media,,video/job,cycle,500,1800,1799,0,
+c1-media,,video/job,cycle,1000,1800,1799,0,
+c1-media,,video/job,cycle,2000,1800,1799,0,
+c1-media,,video/job,cycle,5000,1800,1799,0,
+c1-media,,video/job,cycle,10000,1800,1799,0,
+c1-media,,video/job,cycle,20000,1800,1799,0,
+c1-media,,video/job,cycle,50000,1800,1799,0,
+c1-media,,video/job,cycle,100000,1800,1799,0,
+c1-meeting,,voice/job,cycle,500,6000,5999,0,
+c1-meeting,,voice/job,cycle,1000,6000,5999,0,
+c1-meeting,,voice/job,cycle,2000,6000,5999,0,
+c1-meeting,,voice/job,cycle,5000,6000,5999,0,
+c1-meeting,,voice/job,cycle,10000,6000,5999,0,
+c1-meeting,,voice/job,cycle,20000,6000,5999,0,
+c1-meeting,,voice/job,cycle,50000,6000,5999,0,
+c1-meeting,,voice/job,cycle,100000,6000,5999,0,
+c1-ml-train,,editor/input_latency,input,500,5943,5943,79,serve:code 62; hop:Compositor 9; hop:DedicatedWorker 4; hop:VizCompositorTh 4
+c1-ml-train,,editor/input_latency,input,1000,5943,5943,64,serve:code 58; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c1-ml-train,,editor/input_latency,input,2000,5943,5943,50,serve:code 46; hop:VizCompositorTh 4
+c1-ml-train,,editor/input_latency,input,5000,5943,5943,5,hop:VizCompositorTh 4; serve:code 1
+c1-ml-train,,editor/input_latency,input,10000,5943,5943,0,
+c1-ml-train,,editor/input_latency,input,20000,5943,5943,0,
+c1-ml-train,,editor/input_latency,input,50000,5943,5943,0,
+c1-ml-train,,editor/input_latency,input,100000,5943,5943,0,
+c1-ml-train@corner-high,,editor/input_latency,input,500,5943,5943,79,serve:code 62; hop:Compositor 9; hop:DedicatedWorker 4; hop:VizCompositorTh 4
+c1-ml-train@corner-high,,editor/input_latency,input,1000,5943,5943,64,serve:code 58; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c1-ml-train@corner-high,,editor/input_latency,input,2000,5943,5943,50,serve:code 46; hop:VizCompositorTh 4
+c1-ml-train@corner-high,,editor/input_latency,input,5000,5943,5943,5,hop:VizCompositorTh 4; serve:code 1
+c1-ml-train@corner-high,,editor/input_latency,input,10000,5943,5943,0,
+c1-ml-train@corner-high,,editor/input_latency,input,20000,5943,5943,0,
+c1-ml-train@corner-high,,editor/input_latency,input,50000,5943,5943,0,
+c1-ml-train@corner-high,,editor/input_latency,input,100000,5943,5943,0,
+c1-ml-train@corner-low,,editor/input_latency,input,500,5943,5943,79,serve:code 62; hop:Compositor 9; hop:DedicatedWorker 4; hop:VizCompositorTh 4
+c1-ml-train@corner-low,,editor/input_latency,input,1000,5943,5943,64,serve:code 58; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c1-ml-train@corner-low,,editor/input_latency,input,2000,5943,5943,50,serve:code 46; hop:VizCompositorTh 4
+c1-ml-train@corner-low,,editor/input_latency,input,5000,5943,5943,5,hop:VizCompositorTh 4; serve:code 1
+c1-ml-train@corner-low,,editor/input_latency,input,10000,5943,5943,0,
+c1-ml-train@corner-low,,editor/input_latency,input,20000,5943,5943,0,
+c1-ml-train@corner-low,,editor/input_latency,input,50000,5943,5943,0,
+c1-ml-train@corner-low,,editor/input_latency,input,100000,5943,5943,0,
+c1-ml-train@venue-x0.8,,editor/input_latency,input,500,5943,5943,62,serve:code 55; hop:VizCompositorTh 4; hop:DedicatedWorker 3
+c1-ml-train@venue-x0.8,,editor/input_latency,input,1000,5943,5943,60,serve:code 54; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c1-ml-train@venue-x0.8,,editor/input_latency,input,2000,5943,5943,20,serve:code 16; hop:VizCompositorTh 4
+c1-ml-train@venue-x0.8,,editor/input_latency,input,5000,5943,5943,3,hop:VizCompositorTh 3
+c1-ml-train@venue-x0.8,,editor/input_latency,input,10000,5943,5943,0,
+c1-ml-train@venue-x0.8,,editor/input_latency,input,20000,5943,5943,0,
+c1-ml-train@venue-x0.8,,editor/input_latency,input,50000,5943,5943,0,
+c1-ml-train@venue-x0.8,,editor/input_latency,input,100000,5943,5943,0,
+c1-ml-train@venue-x1.25,,editor/input_latency,input,500,5943,5943,187,serve:code 159; hop:Compositor 28; hop:DedicatedWorker 4; hop:VizCompositorTh 4; deliver:code 3
+c1-ml-train@venue-x1.25,,editor/input_latency,input,1000,5943,5943,158,serve:code 151; hop:VizCompositorTh 4; hop:DedicatedWorker 3
+c1-ml-train@venue-x1.25,,editor/input_latency,input,2000,5943,5943,143,serve:code 137; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c1-ml-train@venue-x1.25,,editor/input_latency,input,5000,5943,5943,46,serve:code 42; hop:VizCompositorTh 4
+c1-ml-train@venue-x1.25,,editor/input_latency,input,10000,5943,5943,23,serve:code 21; hop:VizCompositorTh 2
+c1-ml-train@venue-x1.25,,editor/input_latency,input,20000,5943,5943,0,
+c1-ml-train@venue-x1.25,,editor/input_latency,input,50000,5943,5943,0,
+c1-ml-train@venue-x1.25,,editor/input_latency,input,100000,5943,5943,0,
+c1-office,,writer/input_latency,input,500,81,81,0,
+c1-office,,writer/input_latency,input,1000,81,81,0,
+c1-office,,writer/input_latency,input,2000,81,81,0,
+c1-office,,writer/input_latency,input,5000,81,81,0,
+c1-office,,writer/input_latency,input,10000,81,81,0,
+c1-office,,writer/input_latency,input,20000,81,81,0,
+c1-office,,writer/input_latency,input,50000,81,81,0,
+c1-office,,writer/input_latency,input,100000,81,81,0,
+c1-photo,,photo-editor/app_latency,app,500,125,125,0,
+c1-photo,,photo-editor/app_latency,app,1000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,2000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,5000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,10000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,20000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,50000,125,125,0,
+c1-photo,,photo-editor/app_latency,app,100000,125,125,0,
+c1-render,,editor/app_latency,app,500,3313,3313,29,serve:kdenlive 29
+c1-render,,editor/app_latency,app,1000,3313,3313,22,serve:kdenlive 22
+c1-render,,editor/app_latency,app,2000,3313,3313,12,serve:kdenlive 12
+c1-render,,editor/app_latency,app,5000,3313,3313,6,serve:kdenlive 6
+c1-render,,editor/app_latency,app,10000,3313,3313,0,
+c1-render,,editor/app_latency,app,20000,3313,3313,0,
+c1-render,,editor/app_latency,app,50000,3313,3313,0,
+c1-render,,editor/app_latency,app,100000,3313,3313,0,
+c1-render@venue-x0.8,,editor/app_latency,app,500,3313,3313,20,serve:kdenlive 20
+c1-render@venue-x0.8,,editor/app_latency,app,1000,3313,3313,5,serve:kdenlive 5
+c1-render@venue-x0.8,,editor/app_latency,app,2000,3313,3313,1,serve:kdenlive 1
+c1-render@venue-x0.8,,editor/app_latency,app,5000,3313,3313,0,
+c1-render@venue-x0.8,,editor/app_latency,app,10000,3313,3313,0,
+c1-render@venue-x0.8,,editor/app_latency,app,20000,3313,3313,0,
+c1-render@venue-x0.8,,editor/app_latency,app,50000,3313,3313,0,
+c1-render@venue-x0.8,,editor/app_latency,app,100000,3313,3313,0,
+c1-render@venue-x1.25,,editor/app_latency,app,500,3313,3313,938,serve:kdenlive 938
+c1-render@venue-x1.25,,editor/app_latency,app,1000,3313,3313,930,serve:kdenlive 930
+c1-render@venue-x1.25,,editor/app_latency,app,2000,3313,3313,904,serve:kdenlive 904
+c1-render@venue-x1.25,,editor/app_latency,app,5000,3313,3313,890,serve:kdenlive 890
+c1-render@venue-x1.25,,editor/app_latency,app,10000,3313,3313,1,serve:kdenlive 1
+c1-render@venue-x1.25,,editor/app_latency,app,20000,3313,3313,0,
+c1-render@venue-x1.25,,editor/app_latency,app,50000,3313,3313,0,
+c1-render@venue-x1.25,,editor/app_latency,app,100000,3313,3313,0,
+c1-transcode,,video-editor/app_latency,app,500,306435,306435,3181,serve:kdenlive 3181
+c1-transcode,,video-editor/app_latency,app,1000,306435,306435,2320,serve:kdenlive 2320
+c1-transcode,,video-editor/app_latency,app,2000,306435,306435,1708,serve:kdenlive 1708
+c1-transcode,,video-editor/app_latency,app,5000,306435,306435,583,serve:kdenlive 583
+c1-transcode,,video-editor/app_latency,app,10000,306435,306435,1,serve:kdenlive 1
+c1-transcode,,video-editor/app_latency,app,20000,306435,306435,0,
+c1-transcode,,video-editor/app_latency,app,50000,306435,306435,0,
+c1-transcode,,video-editor/app_latency,app,100000,306435,306435,0,
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,500,306435,306435,2115,serve:kdenlive 2115
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,1000,306435,306435,763,serve:kdenlive 763
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,2000,306435,306435,325,serve:kdenlive 325
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,5000,306435,306435,2,serve:kdenlive 2
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,10000,306435,306435,0,
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,20000,306435,306435,0,
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,50000,306435,306435,0,
+c1-transcode@venue-x0.8,,video-editor/app_latency,app,100000,306435,306435,0,
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,500,306435,306435,56117,serve:kdenlive 56117
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,1000,306435,306435,55287,serve:kdenlive 55287
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,2000,306435,306435,53675,serve:kdenlive 53675
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,5000,306435,306435,51696,serve:kdenlive 51696
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,10000,306435,306435,1558,serve:kdenlive 1558
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,20000,306435,306435,4,serve:kdenlive 4
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,50000,306435,306435,0,
+c1-transcode@venue-x1.25,,video-editor/app_latency,app,100000,306435,306435,0,
+c1-video-edit,,editor/app_latency,app,500,2397,2397,27,serve:kdenlive 27
+c1-video-edit,,editor/app_latency,app,1000,2397,2397,19,serve:kdenlive 19
+c1-video-edit,,editor/app_latency,app,2000,2397,2397,14,serve:kdenlive 14
+c1-video-edit,,editor/app_latency,app,5000,2397,2397,6,serve:kdenlive 6
+c1-video-edit,,editor/app_latency,app,10000,2397,2397,0,
+c1-video-edit,,editor/app_latency,app,20000,2397,2397,0,
+c1-video-edit,,editor/app_latency,app,50000,2397,2397,0,
+c1-video-edit,,editor/app_latency,app,100000,2397,2397,0,
+c2-p1a,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1a,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1a,,editor/input_latency,input,2000,64,64,0,
+c2-p1a,,editor/input_latency,input,5000,64,64,0,
+c2-p1a,,editor/input_latency,input,10000,64,64,0,
+c2-p1a,,editor/input_latency,input,20000,64,64,0,
+c2-p1a,,editor/input_latency,input,50000,64,64,0,
+c2-p1a,,editor/input_latency,input,100000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1a@corner-high,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1a@corner-high,,editor/input_latency,input,2000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,5000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,10000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,20000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,50000,64,64,0,
+c2-p1a@corner-high,,editor/input_latency,input,100000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1a@corner-low,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1a@corner-low,,editor/input_latency,input,2000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,5000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,10000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,20000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,50000,64,64,0,
+c2-p1a@corner-low,,editor/input_latency,input,100000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1a@replay,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1a@replay,,editor/input_latency,input,2000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,5000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,10000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,20000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,50000,64,64,0,
+c2-p1a@replay,,editor/input_latency,input,100000,64,64,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,500,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,1000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,2000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,5000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,10000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,20000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,50000,4,4,0,
+c2-p1a@seg1-120s,,editor/input_latency,input,100000,4,4,0,
+c2-p1a@seg1-30s,,editor/input_latency,input,500,89,89,2,serve:code 2
+c2-p1a@seg1-30s,,editor/input_latency,input,1000,89,89,2,serve:code 2
+c2-p1a@seg1-30s,,editor/input_latency,input,2000,89,89,1,serve:code 1
+c2-p1a@seg1-30s,,editor/input_latency,input,5000,89,89,0,
+c2-p1a@seg1-30s,,editor/input_latency,input,10000,89,89,0,
+c2-p1a@seg1-30s,,editor/input_latency,input,20000,89,89,0,
+c2-p1a@seg1-30s,,editor/input_latency,input,50000,89,89,0,
+c2-p1a@seg1-30s,,editor/input_latency,input,100000,89,89,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1a@venue-x0.8,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1a@venue-x0.8,,editor/input_latency,input,2000,64,64,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,5000,64,64,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,10000,64,64,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,20000,64,64,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,50000,64,64,0,
+c2-p1a@venue-x0.8,,editor/input_latency,input,100000,64,64,0,
+c2-p1a@venue-x1.25,,editor/input_latency,input,500,64,64,2,serve:code 2
+c2-p1a@venue-x1.25,,editor/input_latency,input,1000,64,64,2,serve:code 2
+c2-p1a@venue-x1.25,,editor/input_latency,input,2000,64,64,2,serve:code 2
+c2-p1a@venue-x1.25,,editor/input_latency,input,5000,64,64,1,serve:code 1
+c2-p1a@venue-x1.25,,editor/input_latency,input,10000,64,64,0,
+c2-p1a@venue-x1.25,,editor/input_latency,input,20000,64,64,0,
+c2-p1a@venue-x1.25,,editor/input_latency,input,50000,64,64,0,
+c2-p1a@venue-x1.25,,editor/input_latency,input,100000,64,64,0,
+c2-p1b,,editor/input_latency,input,500,64,64,1,serve:code 1
+c2-p1b,,editor/input_latency,input,1000,64,64,1,serve:code 1
+c2-p1b,,editor/input_latency,input,2000,64,64,0,
+c2-p1b,,editor/input_latency,input,5000,64,64,0,
+c2-p1b,,editor/input_latency,input,10000,64,64,0,
+c2-p1b,,editor/input_latency,input,20000,64,64,0,
+c2-p1b,,editor/input_latency,input,50000,64,64,0,
+c2-p1b,,editor/input_latency,input,100000,64,64,0,
+c2-p2a,,game.chain.1/job,chain,,,,,
+c2-p2a-idle,,game.chain.1/job,chain,,,,,
+c2-p2a@chain-x1.2,,game.chain.1/job,chain,,,,,
+c2-p2a@chain-x1.4,,game.chain.1/job,chain,,,,,
+c2-p2a@corner-high,,game.chain.1/job,chain,,,,,
+c2-p2a@corner-low,,game.chain.1/job,chain,,,,,
+c2-p2a@seg1-120s,,game.chain.1/job,chain,,,,,
+c2-p2a@seg1-30s,,game.chain.1/job,chain,,,,,
+c2-p2a@venue-x0.8,,game.chain.1/job,chain,,,,,
+c2-p2a@venue-x1.25,,game.chain.1/job,chain,,,,,
+c2-p2b,,game.chain.1/job,chain,,,,,
+c2-p2b@chain-x1.2,,game.chain.1/job,chain,,,,,
+c2-p2b@chain-x1.4,,game.chain.1/job,chain,,,,,
+c2-p2b@corner-high,,game.chain.1/job,chain,,,,,
+c2-p2b@corner-low,,game.chain.1/job,chain,,,,,
+c2-p2b@seg1-120s,,game.chain.1/job,chain,,,,,
+c2-p2b@seg1-30s,,game.chain.1/job,chain,,,,,
+c2-p2b@venue-x0.8,,game.chain.1/job,chain,,,,,
+c2-p2b@venue-x1.25,,game.chain.1/job,chain,,,,,
+c2-p3a,,editor/app_latency,app,500,48064,48064,517,serve:kdenlive 517
+c2-p3a,,editor/app_latency,app,1000,48064,48064,386,serve:kdenlive 386
+c2-p3a,,editor/app_latency,app,2000,48064,48064,290,serve:kdenlive 290
+c2-p3a,,editor/app_latency,app,5000,48064,48064,103,serve:kdenlive 103
+c2-p3a,,editor/app_latency,app,10000,48064,48064,0,
+c2-p3a,,editor/app_latency,app,20000,48064,48064,0,
+c2-p3a,,editor/app_latency,app,50000,48064,48064,0,
+c2-p3a,,editor/app_latency,app,100000,48064,48064,0,
+c2-p3a@seg1-120s,,editor/app_latency,app,500,47959,47959,516,serve:kdenlive 516
+c2-p3a@seg1-120s,,editor/app_latency,app,1000,47959,47959,386,serve:kdenlive 386
+c2-p3a@seg1-120s,,editor/app_latency,app,2000,47959,47959,291,serve:kdenlive 291
+c2-p3a@seg1-120s,,editor/app_latency,app,5000,47959,47959,104,serve:kdenlive 104
+c2-p3a@seg1-120s,,editor/app_latency,app,10000,47959,47959,0,
+c2-p3a@seg1-120s,,editor/app_latency,app,20000,47959,47959,0,
+c2-p3a@seg1-120s,,editor/app_latency,app,50000,47959,47959,0,
+c2-p3a@seg1-120s,,editor/app_latency,app,100000,47959,47959,0,
+c2-p3a@seg1-30s,,editor/app_latency,app,500,47217,47217,501,serve:kdenlive 501
+c2-p3a@seg1-30s,,editor/app_latency,app,1000,47217,47217,371,serve:kdenlive 371
+c2-p3a@seg1-30s,,editor/app_latency,app,2000,47217,47217,278,serve:kdenlive 278
+c2-p3a@seg1-30s,,editor/app_latency,app,5000,47217,47217,99,serve:kdenlive 99
+c2-p3a@seg1-30s,,editor/app_latency,app,10000,47217,47217,0,
+c2-p3a@seg1-30s,,editor/app_latency,app,20000,47217,47217,0,
+c2-p3a@seg1-30s,,editor/app_latency,app,50000,47217,47217,0,
+c2-p3a@seg1-30s,,editor/app_latency,app,100000,47217,47217,0,
+c2-p3a@venue-x0.8,,editor/app_latency,app,500,48064,48064,352,serve:kdenlive 352
+c2-p3a@venue-x0.8,,editor/app_latency,app,1000,48064,48064,140,serve:kdenlive 140
+c2-p3a@venue-x0.8,,editor/app_latency,app,2000,48064,48064,51,serve:kdenlive 51
+c2-p3a@venue-x0.8,,editor/app_latency,app,5000,48064,48064,0,
+c2-p3a@venue-x0.8,,editor/app_latency,app,10000,48064,48064,0,
+c2-p3a@venue-x0.8,,editor/app_latency,app,20000,48064,48064,0,
+c2-p3a@venue-x0.8,,editor/app_latency,app,50000,48064,48064,0,
+c2-p3a@venue-x0.8,,editor/app_latency,app,100000,48064,48064,0,
+c2-p3a@venue-x1.25,,editor/app_latency,app,500,48064,48064,10193,serve:kdenlive 10193
+c2-p3a@venue-x1.25,,editor/app_latency,app,1000,48064,48064,10044,serve:kdenlive 10044
+c2-p3a@venue-x1.25,,editor/app_latency,app,2000,48064,48064,9805,serve:kdenlive 9805
+c2-p3a@venue-x1.25,,editor/app_latency,app,5000,48064,48064,9549,serve:kdenlive 9549
+c2-p3a@venue-x1.25,,editor/app_latency,app,10000,48064,48064,132,serve:kdenlive 132
+c2-p3a@venue-x1.25,,editor/app_latency,app,20000,48064,48064,0,
+c2-p3a@venue-x1.25,,editor/app_latency,app,50000,48064,48064,0,
+c2-p3a@venue-x1.25,,editor/app_latency,app,100000,48064,48064,0,
+c2-p3b,,editor/app_latency,app,500,48064,48064,517,serve:kdenlive 517
+c2-p3b,,editor/app_latency,app,1000,48064,48064,386,serve:kdenlive 386
+c2-p3b,,editor/app_latency,app,2000,48064,48064,290,serve:kdenlive 290
+c2-p3b,,editor/app_latency,app,5000,48064,48064,103,serve:kdenlive 103
+c2-p3b,,editor/app_latency,app,10000,48064,48064,0,
+c2-p3b,,editor/app_latency,app,20000,48064,48064,0,
+c2-p3b,,editor/app_latency,app,50000,48064,48064,0,
+c2-p3b,,editor/app_latency,app,100000,48064,48064,0,
+c3-creation,,photo-editor/app_latency,app,500,279,279,0,
+c3-creation,,photo-editor/app_latency,app,1000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,2000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,5000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,10000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,20000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,50000,279,279,0,
+c3-creation,,photo-editor/app_latency,app,100000,279,279,0,
+c3-creation,,video-editor/app_latency,app,500,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,1000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,2000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,5000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,10000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,20000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,50000,2994,2994,0,
+c3-creation,,video-editor/app_latency,app,100000,2994,2994,0,
+c3-evening,,browser/input_latency,input,500,25,25,0,
+c3-evening,,browser/input_latency,input,1000,25,25,0,
+c3-evening,,browser/input_latency,input,2000,25,25,0,
+c3-evening,,browser/input_latency,input,5000,25,25,0,
+c3-evening,,browser/input_latency,input,10000,25,25,0,
+c3-evening,,browser/input_latency,input,20000,25,25,0,
+c3-evening,,browser/input_latency,input,50000,25,25,0,
+c3-evening,,browser/input_latency,input,100000,25,25,0,
+c3-evening,,game.chain.1/job,chain,,,,,
+c3-evening,,music/job,cycle,500,1802,1801,0,
+c3-evening,,music/job,cycle,1000,1802,1801,0,
+c3-evening,,music/job,cycle,2000,1802,1801,0,
+c3-evening,,music/job,cycle,5000,1802,1801,0,
+c3-evening,,music/job,cycle,10000,1802,1801,0,
+c3-evening,,music/job,cycle,20000,1802,1801,0,
+c3-evening,,music/job,cycle,50000,1802,1801,0,
+c3-evening,,music/job,cycle,100000,1802,1801,0,
+c3-evening,,video/job,cycle,500,2678,2677,0,
+c3-evening,,video/job,cycle,1000,2678,2677,0,
+c3-evening,,video/job,cycle,2000,2678,2677,0,
+c3-evening,,video/job,cycle,5000,2678,2677,0,
+c3-evening,,video/job,cycle,10000,2678,2677,0,
+c3-evening,,video/job,cycle,20000,2678,2677,0,
+c3-evening,,video/job,cycle,50000,2678,2677,0,
+c3-evening,,video/job,cycle,100000,2678,2677,0,
+c3-workday,,browser/input_latency,input,500,24,24,0,
+c3-workday,,browser/input_latency,input,1000,24,24,0,
+c3-workday,,browser/input_latency,input,2000,24,24,0,
+c3-workday,,browser/input_latency,input,5000,24,24,0,
+c3-workday,,browser/input_latency,input,10000,24,24,0,
+c3-workday,,browser/input_latency,input,20000,24,24,0,
+c3-workday,,browser/input_latency,input,50000,24,24,0,
+c3-workday,,browser/input_latency,input,100000,24,24,0,
+c3-workday,,mailer/input_latency,input,500,0,0,0,
+c3-workday,,mailer/input_latency,input,1000,0,0,0,
+c3-workday,,mailer/input_latency,input,2000,0,0,0,
+c3-workday,,mailer/input_latency,input,5000,0,0,0,
+c3-workday,,mailer/input_latency,input,10000,0,0,0,
+c3-workday,,mailer/input_latency,input,20000,0,0,0,
+c3-workday,,mailer/input_latency,input,50000,0,0,0,
+c3-workday,,mailer/input_latency,input,100000,0,0,0,
+c3-workday,,writer/input_latency,input,500,63,63,0,
+c3-workday,,writer/input_latency,input,1000,63,63,0,
+c3-workday,,writer/input_latency,input,2000,63,63,0,
+c3-workday,,writer/input_latency,input,5000,63,63,0,
+c3-workday,,writer/input_latency,input,10000,63,63,0,
+c3-workday,,writer/input_latency,input,20000,63,63,0,
+c3-workday,,writer/input_latency,input,50000,63,63,0,
+c3-workday,,writer/input_latency,input,100000,63,63,0,
+c4-compile,,editor/input_latency,input,500,3387,3387,46,hop:Compositor 18; serve:code 15; deliver:code 8; hop:DedicatedWorker 4; hop:VizCompositorTh 2
+c4-compile,,editor/input_latency,input,1000,3387,3387,18,serve:code 12; hop:DedicatedWorker 3; hop:VizCompositorTh 2; deliver:code 1
+c4-compile,,editor/input_latency,input,2000,3387,3387,15,serve:code 12; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+c4-compile,,editor/input_latency,input,5000,3387,3387,2,hop:VizCompositorTh 2
+c4-compile,,editor/input_latency,input,10000,3387,3387,1,hop:VizCompositorTh 1
+c4-compile,,editor/input_latency,input,20000,3387,3387,0,
+c4-compile,,editor/input_latency,input,50000,3387,3387,0,
+c4-compile,,editor/input_latency,input,100000,3387,3387,0,
+c4-gaming,,game.chain.1/job,chain,,,,,
+c4-office,,writer/input_latency,input,500,81,81,0,
+c4-office,,writer/input_latency,input,1000,81,81,0,
+c4-office,,writer/input_latency,input,2000,81,81,0,
+c4-office,,writer/input_latency,input,5000,81,81,0,
+c4-office,,writer/input_latency,input,10000,81,81,0,
+c4-office,,writer/input_latency,input,20000,81,81,0,
+c4-office,,writer/input_latency,input,50000,81,81,0,
+c4-office,,writer/input_latency,input,100000,81,81,0,
+c5-t4,,music/job,cycle,500,1208,1207,0,
+c5-t4,,music/job,cycle,1000,1208,1207,0,
+c5-t4,,music/job,cycle,2000,1208,1207,0,
+c5-t4,,music/job,cycle,5000,1208,1207,0,
+c5-t4,,music/job,cycle,10000,1208,1207,0,
+c5-t4,,music/job,cycle,20000,1208,1207,0,
+c5-t4,,music/job,cycle,50000,1208,1207,0,
+c5-t4,,music/job,cycle,100000,1208,1207,0,
+c5-t4,,video/job,cycle,500,1800,1799,0,
+c5-t4,,video/job,cycle,1000,1800,1799,0,
+c5-t4,,video/job,cycle,2000,1800,1799,0,
+c5-t4,,video/job,cycle,5000,1800,1799,0,
+c5-t4,,video/job,cycle,10000,1800,1799,0,
+c5-t4,,video/job,cycle,20000,1800,1799,0,
+c5-t4,,video/job,cycle,50000,1800,1799,0,
+c5-t4,,video/job,cycle,100000,1800,1799,0,
+c5-t5,,music/job,cycle,500,1208,1207,0,
+c5-t5,,music/job,cycle,1000,1208,1207,0,
+c5-t5,,music/job,cycle,2000,1208,1207,0,
+c5-t5,,music/job,cycle,5000,1208,1207,0,
+c5-t5,,music/job,cycle,10000,1208,1207,0,
+c5-t5,,music/job,cycle,20000,1208,1207,0,
+c5-t5,,music/job,cycle,50000,1208,1207,0,
+c5-t5,,music/job,cycle,100000,1208,1207,0,
+c5-t5,,video/job,cycle,500,1800,1799,0,
+c5-t5,,video/job,cycle,1000,1800,1799,0,
+c5-t5,,video/job,cycle,2000,1800,1799,0,
+c5-t5,,video/job,cycle,5000,1800,1799,0,
+c5-t5,,video/job,cycle,10000,1800,1799,0,
+c5-t5,,video/job,cycle,20000,1800,1799,0,
+c5-t5,,video/job,cycle,50000,1800,1799,0,
+c5-t5,,video/job,cycle,100000,1800,1799,0,
+c6-alias,,music/job,cycle,500,1208,1207,0,
+c6-alias,,music/job,cycle,1000,1208,1207,0,
+c6-alias,,music/job,cycle,2000,1208,1207,0,
+c6-alias,,music/job,cycle,5000,1208,1207,0,
+c6-alias,,music/job,cycle,10000,1208,1207,0,
+c6-alias,,music/job,cycle,20000,1208,1207,0,
+c6-alias,,music/job,cycle,50000,1208,1207,0,
+c6-alias,,music/job,cycle,100000,1208,1207,0,
+c6-alias,,video/job,cycle,500,1800,1799,0,
+c6-alias,,video/job,cycle,1000,1800,1799,0,
+c6-alias,,video/job,cycle,2000,1800,1799,0,
+c6-alias,,video/job,cycle,5000,1800,1799,0,
+c6-alias,,video/job,cycle,10000,1800,1799,0,
+c6-alias,,video/job,cycle,20000,1800,1799,0,
+c6-alias,,video/job,cycle,50000,1800,1799,0,
+c6-alias,,video/job,cycle,100000,1800,1799,0,
+c6-dual,,editor/input_latency,input,500,12487,12487,141,serve:code 118; hop:Compositor 12; hop:DedicatedWorker 6; hop:VizCompositorTh 4; deliver:code 1
+c6-dual,,editor/input_latency,input,1000,12487,12487,117,serve:code 109; hop:DedicatedWorker 4; hop:VizCompositorTh 4
+c6-dual,,editor/input_latency,input,2000,12487,12487,91,serve:code 87; hop:VizCompositorTh 4
+c6-dual,,editor/input_latency,input,5000,12487,12487,8,hop:VizCompositorTh 4; serve:code 4
+c6-dual,,editor/input_latency,input,10000,12487,12487,1,hop:VizCompositorTh 1
+c6-dual,,editor/input_latency,input,20000,12487,12487,0,
+c6-dual,,editor/input_latency,input,50000,12487,12487,0,
+c6-dual,,editor/input_latency,input,100000,12487,12487,0,
+c6-dual,,game.chain.1/job,chain,,,,,
+c6-fold,,browser/input_latency,input,500,47,47,0,
+c6-fold,,browser/input_latency,input,1000,47,47,0,
+c6-fold,,browser/input_latency,input,2000,47,47,0,
+c6-fold,,browser/input_latency,input,5000,47,47,0,
+c6-fold,,browser/input_latency,input,10000,47,47,0,
+c6-fold,,browser/input_latency,input,20000,47,47,0,
+c6-fold,,browser/input_latency,input,50000,47,47,0,
+c6-fold,,browser/input_latency,input,100000,47,47,0,
+c6-spoof,,browser/input_latency,input,500,47,47,0,
+c6-spoof,,browser/input_latency,input,1000,47,47,0,
+c6-spoof,,browser/input_latency,input,2000,47,47,0,
+c6-spoof,,browser/input_latency,input,5000,47,47,0,
+c6-spoof,,browser/input_latency,input,10000,47,47,0,
+c6-spoof,,browser/input_latency,input,20000,47,47,0,
+c6-spoof,,browser/input_latency,input,50000,47,47,0,
+c6-spoof,,browser/input_latency,input,100000,47,47,0,
+c7-backup,,editor/app_latency,app,500,9607,9607,118,serve:kdenlive 118
+c7-backup,,editor/app_latency,app,1000,9607,9607,90,serve:kdenlive 90
+c7-backup,,editor/app_latency,app,2000,9607,9607,65,serve:kdenlive 65
+c7-backup,,editor/app_latency,app,5000,9607,9607,30,serve:kdenlive 30
+c7-backup,,editor/app_latency,app,10000,9607,9607,0,
+c7-backup,,editor/app_latency,app,20000,9607,9607,0,
+c7-backup,,editor/app_latency,app,50000,9607,9607,0,
+c7-backup,,editor/app_latency,app,100000,9607,9607,0,
+c7-browsing,,browser/input_latency,input,500,24,24,0,
+c7-browsing,,browser/input_latency,input,1000,24,24,0,
+c7-browsing,,browser/input_latency,input,2000,24,24,0,
+c7-browsing,,browser/input_latency,input,5000,24,24,0,
+c7-browsing,,browser/input_latency,input,10000,24,24,0,
+c7-browsing,,browser/input_latency,input,20000,24,24,0,
+c7-browsing,,browser/input_latency,input,50000,24,24,0,
+c7-browsing,,browser/input_latency,input,100000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,500,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,1000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,2000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,5000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,10000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,20000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,50000,24,24,0,
+c7-browsing@corner-high,,browser/input_latency,input,100000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,500,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,1000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,2000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,5000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,10000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,20000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,50000,24,24,0,
+c7-browsing@corner-low,,browser/input_latency,input,100000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,500,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,1000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,2000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,5000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,10000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,20000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,50000,24,24,0,
+c7-browsing@replay,,browser/input_latency,input,100000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,500,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,1000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,2000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,5000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,10000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,20000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,50000,24,24,0,
+c7-browsing@venue-x0.8,,browser/input_latency,input,100000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,500,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,1000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,2000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,5000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,10000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,20000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,50000,24,24,0,
+c7-browsing@venue-x1.25,,browser/input_latency,input,100000,24,24,0,
+c7-compile,,editor/input_latency,input,500,179,179,7,deliver:code 6; hop:VizCompositorTh 1
+c7-compile,,editor/input_latency,input,1000,179,179,2,deliver:code 1; hop:VizCompositorTh 1
+c7-compile,,editor/input_latency,input,2000,179,179,1,hop:VizCompositorTh 1
+c7-compile,,editor/input_latency,input,5000,179,179,1,hop:VizCompositorTh 1
+c7-compile,,editor/input_latency,input,10000,179,179,1,hop:VizCompositorTh 1
+c7-compile,,editor/input_latency,input,20000,179,179,0,
+c7-compile,,editor/input_latency,input,50000,179,179,0,
+c7-compile,,editor/input_latency,input,100000,179,179,0,
+c7-compile@corner-high,,editor/input_latency,input,500,179,179,7,deliver:code 6; hop:VizCompositorTh 1
+c7-compile@corner-high,,editor/input_latency,input,1000,179,179,2,deliver:code 1; hop:VizCompositorTh 1
+c7-compile@corner-high,,editor/input_latency,input,2000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-high,,editor/input_latency,input,5000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-high,,editor/input_latency,input,10000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-high,,editor/input_latency,input,20000,179,179,0,
+c7-compile@corner-high,,editor/input_latency,input,50000,179,179,0,
+c7-compile@corner-high,,editor/input_latency,input,100000,179,179,0,
+c7-compile@corner-low,,editor/input_latency,input,500,179,179,7,deliver:code 6; hop:VizCompositorTh 1
+c7-compile@corner-low,,editor/input_latency,input,1000,179,179,2,deliver:code 1; hop:VizCompositorTh 1
+c7-compile@corner-low,,editor/input_latency,input,2000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-low,,editor/input_latency,input,5000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-low,,editor/input_latency,input,10000,179,179,1,hop:VizCompositorTh 1
+c7-compile@corner-low,,editor/input_latency,input,20000,179,179,0,
+c7-compile@corner-low,,editor/input_latency,input,50000,179,179,0,
+c7-compile@corner-low,,editor/input_latency,input,100000,179,179,0,
+c7-compile@venue-x0.8,,editor/input_latency,input,500,179,179,5,deliver:code 4; hop:VizCompositorTh 1
+c7-compile@venue-x0.8,,editor/input_latency,input,1000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x0.8,,editor/input_latency,input,2000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x0.8,,editor/input_latency,input,5000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x0.8,,editor/input_latency,input,10000,179,179,0,
+c7-compile@venue-x0.8,,editor/input_latency,input,20000,179,179,0,
+c7-compile@venue-x0.8,,editor/input_latency,input,50000,179,179,0,
+c7-compile@venue-x0.8,,editor/input_latency,input,100000,179,179,0,
+c7-compile@venue-x1.25,,editor/input_latency,input,500,179,179,11,deliver:code 7; hop:Compositor 2; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+c7-compile@venue-x1.25,,editor/input_latency,input,1000,179,179,3,deliver:code 2; hop:VizCompositorTh 1
+c7-compile@venue-x1.25,,editor/input_latency,input,2000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x1.25,,editor/input_latency,input,5000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x1.25,,editor/input_latency,input,10000,179,179,1,hop:VizCompositorTh 1
+c7-compile@venue-x1.25,,editor/input_latency,input,20000,179,179,0,
+c7-compile@venue-x1.25,,editor/input_latency,input,50000,179,179,0,
+c7-compile@venue-x1.25,,editor/input_latency,input,100000,179,179,0,
+c7-dev,,editor/input_latency,input,500,61,61,1,serve:code 1
+c7-dev,,editor/input_latency,input,1000,61,61,1,serve:code 1
+c7-dev,,editor/input_latency,input,2000,61,61,1,serve:code 1
+c7-dev,,editor/input_latency,input,5000,61,61,0,
+c7-dev,,editor/input_latency,input,10000,61,61,0,
+c7-dev,,editor/input_latency,input,20000,61,61,0,
+c7-dev,,editor/input_latency,input,50000,61,61,0,
+c7-dev,,editor/input_latency,input,100000,61,61,0,
+c7-dev@corner-high,,editor/input_latency,input,500,61,61,1,serve:code 1
+c7-dev@corner-high,,editor/input_latency,input,1000,61,61,1,serve:code 1
+c7-dev@corner-high,,editor/input_latency,input,2000,61,61,1,serve:code 1
+c7-dev@corner-high,,editor/input_latency,input,5000,61,61,0,
+c7-dev@corner-high,,editor/input_latency,input,10000,61,61,0,
+c7-dev@corner-high,,editor/input_latency,input,20000,61,61,0,
+c7-dev@corner-high,,editor/input_latency,input,50000,61,61,0,
+c7-dev@corner-high,,editor/input_latency,input,100000,61,61,0,
+c7-dev@corner-low,,editor/input_latency,input,500,61,61,1,serve:code 1
+c7-dev@corner-low,,editor/input_latency,input,1000,61,61,1,serve:code 1
+c7-dev@corner-low,,editor/input_latency,input,2000,61,61,1,serve:code 1
+c7-dev@corner-low,,editor/input_latency,input,5000,61,61,0,
+c7-dev@corner-low,,editor/input_latency,input,10000,61,61,0,
+c7-dev@corner-low,,editor/input_latency,input,20000,61,61,0,
+c7-dev@corner-low,,editor/input_latency,input,50000,61,61,0,
+c7-dev@corner-low,,editor/input_latency,input,100000,61,61,0,
+c7-dev@replay,,editor/input_latency,input,500,61,61,1,serve:code 1
+c7-dev@replay,,editor/input_latency,input,1000,61,61,1,serve:code 1
+c7-dev@replay,,editor/input_latency,input,2000,61,61,1,serve:code 1
+c7-dev@replay,,editor/input_latency,input,5000,61,61,0,
+c7-dev@replay,,editor/input_latency,input,10000,61,61,0,
+c7-dev@replay,,editor/input_latency,input,20000,61,61,0,
+c7-dev@replay,,editor/input_latency,input,50000,61,61,0,
+c7-dev@replay,,editor/input_latency,input,100000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,500,61,61,1,serve:code 1
+c7-dev@venue-x0.8,,editor/input_latency,input,1000,61,61,1,serve:code 1
+c7-dev@venue-x0.8,,editor/input_latency,input,2000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,5000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,10000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,20000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,50000,61,61,0,
+c7-dev@venue-x0.8,,editor/input_latency,input,100000,61,61,0,
+c7-dev@venue-x1.25,,editor/input_latency,input,500,61,61,3,serve:code 3
+c7-dev@venue-x1.25,,editor/input_latency,input,1000,61,61,3,serve:code 3
+c7-dev@venue-x1.25,,editor/input_latency,input,2000,61,61,3,serve:code 3
+c7-dev@venue-x1.25,,editor/input_latency,input,5000,61,61,1,serve:code 1
+c7-dev@venue-x1.25,,editor/input_latency,input,10000,61,61,0,
+c7-dev@venue-x1.25,,editor/input_latency,input,20000,61,61,0,
+c7-dev@venue-x1.25,,editor/input_latency,input,50000,61,61,0,
+c7-dev@venue-x1.25,,editor/input_latency,input,100000,61,61,0,
+c7-gaming,,game.chain.1/job,chain,,,,,
+c7-gaming@chain-x1.2,,game.chain.1/job,chain,,,,,
+c7-gaming@chain-x1.4,,game.chain.1/job,chain,,,,,
+c7-gaming@corner-high,,game.chain.1/job,chain,,,,,
+c7-gaming@corner-low,,game.chain.1/job,chain,,,,,
+c7-gaming@venue-x0.8,,game.chain.1/job,chain,,,,,
+c7-gaming@venue-x1.25,,game.chain.1/job,chain,,,,,
+c7-idle,,,no scored term,,,,,
+c7-indexing,,editor/input_latency,input,500,86,86,2,serve:code 2
+c7-indexing,,editor/input_latency,input,1000,86,86,2,serve:code 2
+c7-indexing,,editor/input_latency,input,2000,86,86,2,serve:code 2
+c7-indexing,,editor/input_latency,input,5000,86,86,0,
+c7-indexing,,editor/input_latency,input,10000,86,86,0,
+c7-indexing,,editor/input_latency,input,20000,86,86,0,
+c7-indexing,,editor/input_latency,input,50000,86,86,0,
+c7-indexing,,editor/input_latency,input,100000,86,86,0,
+c7-mail,,mailer/app_latency,app,500,165,165,0,
+c7-mail,,mailer/app_latency,app,1000,165,165,0,
+c7-mail,,mailer/app_latency,app,2000,165,165,0,
+c7-mail,,mailer/app_latency,app,5000,165,165,0,
+c7-mail,,mailer/app_latency,app,10000,165,165,0,
+c7-mail,,mailer/app_latency,app,20000,165,165,0,
+c7-mail,,mailer/app_latency,app,50000,165,165,0,
+c7-mail,,mailer/app_latency,app,100000,165,165,0,
+c7-media,,music/job,cycle,500,531,530,0,
+c7-media,,music/job,cycle,1000,531,530,0,
+c7-media,,music/job,cycle,2000,531,530,0,
+c7-media,,music/job,cycle,5000,531,530,0,
+c7-media,,music/job,cycle,10000,531,530,0,
+c7-media,,music/job,cycle,20000,531,530,0,
+c7-media,,music/job,cycle,50000,531,530,0,
+c7-media,,music/job,cycle,100000,531,530,0,
+c7-media,,video/job,cycle,500,791,790,0,
+c7-media,,video/job,cycle,1000,791,790,0,
+c7-media,,video/job,cycle,2000,791,790,0,
+c7-media,,video/job,cycle,5000,791,790,0,
+c7-media,,video/job,cycle,10000,791,790,0,
+c7-media,,video/job,cycle,20000,791,790,0,
+c7-media,,video/job,cycle,50000,791,790,0,
+c7-media,,video/job,cycle,100000,791,790,0,
+c7-meeting,,voice/job,cycle,500,2639,2638,0,
+c7-meeting,,voice/job,cycle,1000,2639,2638,0,
+c7-meeting,,voice/job,cycle,2000,2639,2638,0,
+c7-meeting,,voice/job,cycle,5000,2639,2638,0,
+c7-meeting,,voice/job,cycle,10000,2639,2638,0,
+c7-meeting,,voice/job,cycle,20000,2639,2638,0,
+c7-meeting,,voice/job,cycle,50000,2639,2638,0,
+c7-meeting,,voice/job,cycle,100000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,500,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,1000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,2000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,5000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,10000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,20000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,50000,2639,2638,0,
+c7-meeting@replay,,voice/job,cycle,100000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,500,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,1000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,2000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,5000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,10000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,20000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,50000,2639,2638,0,
+c7-meeting@venue-x0.8,,voice/job,cycle,100000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,500,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,1000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,2000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,5000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,10000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,20000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,50000,2639,2638,0,
+c7-meeting@venue-x1.25,,voice/job,cycle,100000,2639,2638,0,
+c7-ml-train,,editor/input_latency,input,500,4449,4449,59,serve:code 44; hop:Compositor 8; hop:VizCompositorTh 4; hop:DedicatedWorker 3
+c7-ml-train,,editor/input_latency,input,1000,4449,4449,46,serve:code 41; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+c7-ml-train,,editor/input_latency,input,2000,4449,4449,36,serve:code 32; hop:VizCompositorTh 4
+c7-ml-train,,editor/input_latency,input,5000,4449,4449,5,hop:VizCompositorTh 4; serve:code 1
+c7-ml-train,,editor/input_latency,input,10000,4449,4449,0,
+c7-ml-train,,editor/input_latency,input,20000,4449,4449,0,
+c7-ml-train,,editor/input_latency,input,50000,4449,4449,0,
+c7-ml-train,,editor/input_latency,input,100000,4449,4449,0,
+c7-ml-train@corner-high,,editor/input_latency,input,500,4449,4449,59,serve:code 44; hop:Compositor 8; hop:VizCompositorTh 4; hop:DedicatedWorker 3
+c7-ml-train@corner-high,,editor/input_latency,input,1000,4449,4449,46,serve:code 41; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+c7-ml-train@corner-high,,editor/input_latency,input,2000,4449,4449,36,serve:code 32; hop:VizCompositorTh 4
+c7-ml-train@corner-high,,editor/input_latency,input,5000,4449,4449,5,hop:VizCompositorTh 4; serve:code 1
+c7-ml-train@corner-high,,editor/input_latency,input,10000,4449,4449,0,
+c7-ml-train@corner-high,,editor/input_latency,input,20000,4449,4449,0,
+c7-ml-train@corner-high,,editor/input_latency,input,50000,4449,4449,0,
+c7-ml-train@corner-high,,editor/input_latency,input,100000,4449,4449,0,
+c7-ml-train@corner-low,,editor/input_latency,input,500,4449,4449,59,serve:code 44; hop:Compositor 8; hop:VizCompositorTh 4; hop:DedicatedWorker 3
+c7-ml-train@corner-low,,editor/input_latency,input,1000,4449,4449,46,serve:code 41; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+c7-ml-train@corner-low,,editor/input_latency,input,2000,4449,4449,36,serve:code 32; hop:VizCompositorTh 4
+c7-ml-train@corner-low,,editor/input_latency,input,5000,4449,4449,5,hop:VizCompositorTh 4; serve:code 1
+c7-ml-train@corner-low,,editor/input_latency,input,10000,4449,4449,0,
+c7-ml-train@corner-low,,editor/input_latency,input,20000,4449,4449,0,
+c7-ml-train@corner-low,,editor/input_latency,input,50000,4449,4449,0,
+c7-ml-train@corner-low,,editor/input_latency,input,100000,4449,4449,0,
+c7-ml-train@venue-x0.8,,editor/input_latency,input,500,4449,4449,46,serve:code 40; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c7-ml-train@venue-x0.8,,editor/input_latency,input,1000,4449,4449,44,serve:code 39; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+c7-ml-train@venue-x0.8,,editor/input_latency,input,2000,4449,4449,14,serve:code 10; hop:VizCompositorTh 4
+c7-ml-train@venue-x0.8,,editor/input_latency,input,5000,4449,4449,3,hop:VizCompositorTh 3
+c7-ml-train@venue-x0.8,,editor/input_latency,input,10000,4449,4449,0,
+c7-ml-train@venue-x0.8,,editor/input_latency,input,20000,4449,4449,0,
+c7-ml-train@venue-x0.8,,editor/input_latency,input,50000,4449,4449,0,
+c7-ml-train@venue-x0.8,,editor/input_latency,input,100000,4449,4449,0,
+c7-ml-train@venue-x1.25,,editor/input_latency,input,500,4449,4449,139,serve:code 117; hop:Compositor 23; hop:VizCompositorTh 4; hop:DedicatedWorker 3; deliver:code 2
+c7-ml-train@venue-x1.25,,editor/input_latency,input,1000,4449,4449,118,serve:code 112; hop:VizCompositorTh 4; hop:DedicatedWorker 2
+c7-ml-train@venue-x1.25,,editor/input_latency,input,2000,4449,4449,108,serve:code 103; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+c7-ml-train@venue-x1.25,,editor/input_latency,input,5000,4449,4449,35,serve:code 31; hop:VizCompositorTh 4
+c7-ml-train@venue-x1.25,,editor/input_latency,input,10000,4449,4449,17,serve:code 15; hop:VizCompositorTh 2
+c7-ml-train@venue-x1.25,,editor/input_latency,input,20000,4449,4449,0,
+c7-ml-train@venue-x1.25,,editor/input_latency,input,50000,4449,4449,0,
+c7-ml-train@venue-x1.25,,editor/input_latency,input,100000,4449,4449,0,
+c7-office,,writer/input_latency,input,500,42,42,0,
+c7-office,,writer/input_latency,input,1000,42,42,0,
+c7-office,,writer/input_latency,input,2000,42,42,0,
+c7-office,,writer/input_latency,input,5000,42,42,0,
+c7-office,,writer/input_latency,input,10000,42,42,0,
+c7-office,,writer/input_latency,input,20000,42,42,0,
+c7-office,,writer/input_latency,input,50000,42,42,0,
+c7-office,,writer/input_latency,input,100000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,500,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,1000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,2000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,5000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,10000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,20000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,50000,42,42,0,
+c7-office@corner-high,,writer/input_latency,input,100000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,500,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,1000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,2000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,5000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,10000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,20000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,50000,42,42,0,
+c7-office@corner-low,,writer/input_latency,input,100000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,500,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,1000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,2000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,5000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,10000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,20000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,50000,42,42,0,
+c7-office@venue-x0.8,,writer/input_latency,input,100000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,500,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,1000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,2000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,5000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,10000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,20000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,50000,42,42,0,
+c7-office@venue-x1.25,,writer/input_latency,input,100000,42,42,0,
+c7-photo,,photo-editor/app_latency,app,500,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,1000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,2000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,5000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,10000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,20000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,50000,47,47,1,serve:gimp 1
+c7-photo,,photo-editor/app_latency,app,100000,47,47,1,serve:gimp 1
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,500,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,1000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,2000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,5000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,10000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,20000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,50000,47,47,0,
+c7-photo@venue-x0.8,,photo-editor/app_latency,app,100000,47,47,0,
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,500,47,47,4,serve:gimp 4
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,1000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,2000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,5000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,10000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,20000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,50000,47,47,2,serve:gimp 2
+c7-photo@venue-x1.25,,photo-editor/app_latency,app,100000,47,47,2,serve:gimp 2
+c7-render,,editor/app_latency,app,500,479,479,4,serve:kdenlive 4
+c7-render,,editor/app_latency,app,1000,479,479,3,serve:kdenlive 3
+c7-render,,editor/app_latency,app,2000,479,479,2,serve:kdenlive 2
+c7-render,,editor/app_latency,app,5000,479,479,1,serve:kdenlive 1
+c7-render,,editor/app_latency,app,10000,479,479,0,
+c7-render,,editor/app_latency,app,20000,479,479,0,
+c7-render,,editor/app_latency,app,50000,479,479,0,
+c7-render,,editor/app_latency,app,100000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,500,479,479,3,serve:kdenlive 3
+c7-render@venue-x0.8,,editor/app_latency,app,1000,479,479,2,serve:kdenlive 2
+c7-render@venue-x0.8,,editor/app_latency,app,2000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,5000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,10000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,20000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,50000,479,479,0,
+c7-render@venue-x0.8,,editor/app_latency,app,100000,479,479,0,
+c7-render@venue-x1.25,,editor/app_latency,app,500,479,479,133,serve:kdenlive 133
+c7-render@venue-x1.25,,editor/app_latency,app,1000,479,479,132,serve:kdenlive 132
+c7-render@venue-x1.25,,editor/app_latency,app,2000,479,479,131,serve:kdenlive 131
+c7-render@venue-x1.25,,editor/app_latency,app,5000,479,479,128,serve:kdenlive 128
+c7-render@venue-x1.25,,editor/app_latency,app,10000,479,479,1,serve:kdenlive 1
+c7-render@venue-x1.25,,editor/app_latency,app,20000,479,479,0,
+c7-render@venue-x1.25,,editor/app_latency,app,50000,479,479,0,
+c7-render@venue-x1.25,,editor/app_latency,app,100000,479,479,0,
+c7-transcode,,video-editor/app_latency,app,500,201013,201013,1982,serve:kdenlive 1982
+c7-transcode,,video-editor/app_latency,app,1000,201013,201013,1435,serve:kdenlive 1435
+c7-transcode,,video-editor/app_latency,app,2000,201013,201013,1035,serve:kdenlive 1035
+c7-transcode,,video-editor/app_latency,app,5000,201013,201013,354,serve:kdenlive 354
+c7-transcode,,video-editor/app_latency,app,10000,201013,201013,1,serve:kdenlive 1
+c7-transcode,,video-editor/app_latency,app,20000,201013,201013,0,
+c7-transcode,,video-editor/app_latency,app,50000,201013,201013,0,
+c7-transcode,,video-editor/app_latency,app,100000,201013,201013,0,
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,500,201013,201013,1333,serve:kdenlive 1333
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,1000,201013,201013,458,serve:kdenlive 458
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,2000,201013,201013,184,serve:kdenlive 184
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,5000,201013,201013,2,serve:kdenlive 2
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,10000,201013,201013,0,
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,20000,201013,201013,0,
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,50000,201013,201013,0,
+c7-transcode@venue-x0.8,,video-editor/app_latency,app,100000,201013,201013,0,
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,500,201013,201013,42720,serve:kdenlive 42720
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,1000,201013,201013,42173,serve:kdenlive 42173
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,2000,201013,201013,41162,serve:kdenlive 41162
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,5000,201013,201013,39913,serve:kdenlive 39913
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,10000,201013,201013,730,serve:kdenlive 730
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,20000,201013,201013,0,
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,50000,201013,201013,0,
+c7-transcode@venue-x1.25,,video-editor/app_latency,app,100000,201013,201013,0,
+c7-video-edit,,editor/app_latency,app,500,640,640,9,serve:kdenlive 9
+c7-video-edit,,editor/app_latency,app,1000,640,640,7,serve:kdenlive 7
+c7-video-edit,,editor/app_latency,app,2000,640,640,4,serve:kdenlive 4
+c7-video-edit,,editor/app_latency,app,5000,640,640,1,serve:kdenlive 1
+c7-video-edit,,editor/app_latency,app,10000,640,640,0,
+c7-video-edit,,editor/app_latency,app,20000,640,640,0,
+c7-video-edit,,editor/app_latency,app,50000,640,640,0,
+c7-video-edit,,editor/app_latency,app,100000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,500,640,640,5,serve:kdenlive 5
+c7-video-edit@venue-x0.8,,editor/app_latency,app,1000,640,640,1,serve:kdenlive 1
+c7-video-edit@venue-x0.8,,editor/app_latency,app,2000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,5000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,10000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,20000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,50000,640,640,0,
+c7-video-edit@venue-x0.8,,editor/app_latency,app,100000,640,640,0,
+c7-video-edit@venue-x1.25,,editor/app_latency,app,500,640,640,58,serve:kdenlive 58
+c7-video-edit@venue-x1.25,,editor/app_latency,app,1000,640,640,56,serve:kdenlive 56
+c7-video-edit@venue-x1.25,,editor/app_latency,app,2000,640,640,48,serve:kdenlive 48
+c7-video-edit@venue-x1.25,,editor/app_latency,app,5000,640,640,45,serve:kdenlive 45
+c7-video-edit@venue-x1.25,,editor/app_latency,app,10000,640,640,5,serve:kdenlive 5
+c7-video-edit@venue-x1.25,,editor/app_latency,app,20000,640,640,0,
+c7-video-edit@venue-x1.25,,editor/app_latency,app,50000,640,640,0,
+c7-video-edit@venue-x1.25,,editor/app_latency,app,100000,640,640,0,
+tune-c1-backup-1,c1-backup,editor/app_latency,app,500,41168,41168,497,serve:kdenlive 497
+tune-c1-backup-1,c1-backup,editor/app_latency,app,1000,41168,41168,360,serve:kdenlive 360
+tune-c1-backup-1,c1-backup,editor/app_latency,app,2000,41168,41168,284,serve:kdenlive 284
+tune-c1-backup-1,c1-backup,editor/app_latency,app,5000,41168,41168,106,serve:kdenlive 106
+tune-c1-backup-1,c1-backup,editor/app_latency,app,10000,41168,41168,0,
+tune-c1-backup-1,c1-backup,editor/app_latency,app,20000,41168,41168,0,
+tune-c1-backup-1,c1-backup,editor/app_latency,app,50000,41168,41168,0,
+tune-c1-backup-1,c1-backup,editor/app_latency,app,100000,41168,41168,0,
+tune-c1-backup-2,c1-backup,editor/app_latency,app,500,42216,42216,426,serve:kdenlive 426
+tune-c1-backup-2,c1-backup,editor/app_latency,app,1000,42216,42216,329,serve:kdenlive 329
+tune-c1-backup-2,c1-backup,editor/app_latency,app,2000,42216,42216,255,serve:kdenlive 255
+tune-c1-backup-2,c1-backup,editor/app_latency,app,5000,42216,42216,95,serve:kdenlive 95
+tune-c1-backup-2,c1-backup,editor/app_latency,app,10000,42216,42216,0,
+tune-c1-backup-2,c1-backup,editor/app_latency,app,20000,42216,42216,0,
+tune-c1-backup-2,c1-backup,editor/app_latency,app,50000,42216,42216,0,
+tune-c1-backup-2,c1-backup,editor/app_latency,app,100000,42216,42216,0,
+tune-c1-backup-3,c1-backup,editor/app_latency,app,500,41042,41042,477,serve:kdenlive 477
+tune-c1-backup-3,c1-backup,editor/app_latency,app,1000,41042,41042,364,serve:kdenlive 364
+tune-c1-backup-3,c1-backup,editor/app_latency,app,2000,41042,41042,287,serve:kdenlive 287
+tune-c1-backup-3,c1-backup,editor/app_latency,app,5000,41042,41042,100,serve:kdenlive 100
+tune-c1-backup-3,c1-backup,editor/app_latency,app,10000,41042,41042,0,
+tune-c1-backup-3,c1-backup,editor/app_latency,app,20000,41042,41042,0,
+tune-c1-backup-3,c1-backup,editor/app_latency,app,50000,41042,41042,0,
+tune-c1-backup-3,c1-backup,editor/app_latency,app,100000,41042,41042,0,
+tune-c1-backup-4,c1-backup,editor/app_latency,app,500,44756,44756,510,serve:kdenlive 510
+tune-c1-backup-4,c1-backup,editor/app_latency,app,1000,44756,44756,365,serve:kdenlive 365
+tune-c1-backup-4,c1-backup,editor/app_latency,app,2000,44756,44756,283,serve:kdenlive 283
+tune-c1-backup-4,c1-backup,editor/app_latency,app,5000,44756,44756,110,serve:kdenlive 110
+tune-c1-backup-4,c1-backup,editor/app_latency,app,10000,44756,44756,0,
+tune-c1-backup-4,c1-backup,editor/app_latency,app,20000,44756,44756,0,
+tune-c1-backup-4,c1-backup,editor/app_latency,app,50000,44756,44756,0,
+tune-c1-backup-4,c1-backup,editor/app_latency,app,100000,44756,44756,0,
+tune-c1-backup-5,c1-backup,editor/app_latency,app,500,49101,49101,488,serve:kdenlive 488
+tune-c1-backup-5,c1-backup,editor/app_latency,app,1000,49101,49101,340,serve:kdenlive 340
+tune-c1-backup-5,c1-backup,editor/app_latency,app,2000,49101,49101,245,serve:kdenlive 245
+tune-c1-backup-5,c1-backup,editor/app_latency,app,5000,49101,49101,107,serve:kdenlive 107
+tune-c1-backup-5,c1-backup,editor/app_latency,app,10000,49101,49101,0,
+tune-c1-backup-5,c1-backup,editor/app_latency,app,20000,49101,49101,0,
+tune-c1-backup-5,c1-backup,editor/app_latency,app,50000,49101,49101,0,
+tune-c1-backup-5,c1-backup,editor/app_latency,app,100000,49101,49101,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,500,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,1000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,2000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,5000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,10000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,20000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,50000,207,207,0,
+tune-c1-browsing-1,c1-browsing,browser/input_latency,input,100000,207,207,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,500,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,1000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,2000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,5000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,10000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,20000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,50000,155,155,0,
+tune-c1-browsing-2,c1-browsing,browser/input_latency,input,100000,155,155,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,500,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,1000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,2000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,5000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,10000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,20000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,50000,30,30,0,
+tune-c1-browsing-3,c1-browsing,browser/input_latency,input,100000,30,30,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,500,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,1000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,2000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,5000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,10000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,20000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,50000,139,139,0,
+tune-c1-browsing-4,c1-browsing,browser/input_latency,input,100000,139,139,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,500,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,1000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,2000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,5000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,10000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,20000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,50000,215,215,0,
+tune-c1-browsing-5,c1-browsing,browser/input_latency,input,100000,215,215,0,
+tune-c1-compile-1,c1-compile,editor/input_latency,input,500,5369,5369,78,serve:code 60; hop:Compositor 7; hop:VizCompositorTh 5; deliver:code 3; hop:DedicatedWorker 3
+tune-c1-compile-1,c1-compile,editor/input_latency,input,1000,5369,5369,58,serve:code 51; hop:VizCompositorTh 5; hop:DedicatedWorker 2
+tune-c1-compile-1,c1-compile,editor/input_latency,input,2000,5369,5369,52,serve:code 45; hop:VizCompositorTh 5; hop:DedicatedWorker 2
+tune-c1-compile-1,c1-compile,editor/input_latency,input,5000,5369,5369,10,hop:VizCompositorTh 5; serve:code 5
+tune-c1-compile-1,c1-compile,editor/input_latency,input,10000,5369,5369,1,hop:VizCompositorTh 1
+tune-c1-compile-1,c1-compile,editor/input_latency,input,20000,5369,5369,0,
+tune-c1-compile-1,c1-compile,editor/input_latency,input,50000,5369,5369,0,
+tune-c1-compile-1,c1-compile,editor/input_latency,input,100000,5369,5369,0,
+tune-c1-compile-2,c1-compile,editor/input_latency,input,500,4807,4807,58,serve:code 54; hop:DedicatedWorker 2; hop:Compositor 2; deliver:code 2
+tune-c1-compile-2,c1-compile,editor/input_latency,input,1000,4807,4807,49,serve:code 47; hop:DedicatedWorker 2
+tune-c1-compile-2,c1-compile,editor/input_latency,input,2000,4807,4807,49,serve:code 47; hop:DedicatedWorker 2
+tune-c1-compile-2,c1-compile,editor/input_latency,input,5000,4807,4807,0,
+tune-c1-compile-2,c1-compile,editor/input_latency,input,10000,4807,4807,0,
+tune-c1-compile-2,c1-compile,editor/input_latency,input,20000,4807,4807,0,
+tune-c1-compile-2,c1-compile,editor/input_latency,input,50000,4807,4807,0,
+tune-c1-compile-2,c1-compile,editor/input_latency,input,100000,4807,4807,0,
+tune-c1-compile-3,c1-compile,editor/input_latency,input,500,6486,6486,95,serve:code 76; hop:Compositor 11; hop:VizCompositorTh 4; deliver:code 3; hop:DedicatedWorker 2
+tune-c1-compile-3,c1-compile,editor/input_latency,input,1000,6486,6486,73,serve:code 68; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+tune-c1-compile-3,c1-compile,editor/input_latency,input,2000,6486,6486,65,serve:code 60; hop:VizCompositorTh 4; hop:DedicatedWorker 1
+tune-c1-compile-3,c1-compile,editor/input_latency,input,5000,6486,6486,9,serve:code 5; hop:VizCompositorTh 4
+tune-c1-compile-3,c1-compile,editor/input_latency,input,10000,6486,6486,0,
+tune-c1-compile-3,c1-compile,editor/input_latency,input,20000,6486,6486,0,
+tune-c1-compile-3,c1-compile,editor/input_latency,input,50000,6486,6486,0,
+tune-c1-compile-3,c1-compile,editor/input_latency,input,100000,6486,6486,0,
+tune-c1-compile-4,c1-compile,editor/input_latency,input,500,2564,2564,29,serve:code 25; hop:Compositor 3; hop:VizCompositorTh 2
+tune-c1-compile-4,c1-compile,editor/input_latency,input,1000,2564,2564,25,serve:code 23; hop:VizCompositorTh 2
+tune-c1-compile-4,c1-compile,editor/input_latency,input,2000,2564,2564,21,serve:code 19; hop:VizCompositorTh 2
+tune-c1-compile-4,c1-compile,editor/input_latency,input,5000,2564,2564,3,hop:VizCompositorTh 2; serve:code 1
+tune-c1-compile-4,c1-compile,editor/input_latency,input,10000,2564,2564,0,
+tune-c1-compile-4,c1-compile,editor/input_latency,input,20000,2564,2564,0,
+tune-c1-compile-4,c1-compile,editor/input_latency,input,50000,2564,2564,0,
+tune-c1-compile-4,c1-compile,editor/input_latency,input,100000,2564,2564,0,
+tune-c1-compile-5,c1-compile,editor/input_latency,input,500,2974,2974,36,serve:code 32; hop:Compositor 2; hop:VizCompositorTh 2
+tune-c1-compile-5,c1-compile,editor/input_latency,input,1000,2974,2974,32,serve:code 30; hop:VizCompositorTh 2
+tune-c1-compile-5,c1-compile,editor/input_latency,input,2000,2974,2974,22,serve:code 20; hop:VizCompositorTh 2
+tune-c1-compile-5,c1-compile,editor/input_latency,input,5000,2974,2974,2,hop:VizCompositorTh 2
+tune-c1-compile-5,c1-compile,editor/input_latency,input,10000,2974,2974,0,
+tune-c1-compile-5,c1-compile,editor/input_latency,input,20000,2974,2974,0,
+tune-c1-compile-5,c1-compile,editor/input_latency,input,50000,2974,2974,0,
+tune-c1-compile-5,c1-compile,editor/input_latency,input,100000,2974,2974,0,
+tune-c1-dev-1,c1-dev,editor/input_latency,input,500,289,289,6,serve:code 5; hop:VizCompositorTh 1
+tune-c1-dev-1,c1-dev,editor/input_latency,input,1000,289,289,6,serve:code 5; hop:VizCompositorTh 1
+tune-c1-dev-1,c1-dev,editor/input_latency,input,2000,289,289,6,serve:code 5; hop:VizCompositorTh 1
+tune-c1-dev-1,c1-dev,editor/input_latency,input,5000,289,289,2,serve:code 1; hop:VizCompositorTh 1
+tune-c1-dev-1,c1-dev,editor/input_latency,input,10000,289,289,0,
+tune-c1-dev-1,c1-dev,editor/input_latency,input,20000,289,289,0,
+tune-c1-dev-1,c1-dev,editor/input_latency,input,50000,289,289,0,
+tune-c1-dev-1,c1-dev,editor/input_latency,input,100000,289,289,0,
+tune-c1-dev-2,c1-dev,editor/input_latency,input,500,316,316,7,serve:code 7
+tune-c1-dev-2,c1-dev,editor/input_latency,input,1000,316,316,7,serve:code 7
+tune-c1-dev-2,c1-dev,editor/input_latency,input,2000,316,316,5,serve:code 5
+tune-c1-dev-2,c1-dev,editor/input_latency,input,5000,316,316,0,
+tune-c1-dev-2,c1-dev,editor/input_latency,input,10000,316,316,0,
+tune-c1-dev-2,c1-dev,editor/input_latency,input,20000,316,316,0,
+tune-c1-dev-2,c1-dev,editor/input_latency,input,50000,316,316,0,
+tune-c1-dev-2,c1-dev,editor/input_latency,input,100000,316,316,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,500,241,241,2,hop:Compositor 1; serve:code 1
+tune-c1-dev-3,c1-dev,editor/input_latency,input,1000,241,241,1,serve:code 1
+tune-c1-dev-3,c1-dev,editor/input_latency,input,2000,241,241,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,5000,241,241,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,10000,241,241,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,20000,241,241,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,50000,241,241,0,
+tune-c1-dev-3,c1-dev,editor/input_latency,input,100000,241,241,0,
+tune-c1-dev-4,c1-dev,editor/input_latency,input,500,296,296,2,serve:code 2
+tune-c1-dev-4,c1-dev,editor/input_latency,input,1000,296,296,2,serve:code 2
+tune-c1-dev-4,c1-dev,editor/input_latency,input,2000,296,296,2,serve:code 2
+tune-c1-dev-4,c1-dev,editor/input_latency,input,5000,296,296,0,
+tune-c1-dev-4,c1-dev,editor/input_latency,input,10000,296,296,0,
+tune-c1-dev-4,c1-dev,editor/input_latency,input,20000,296,296,0,
+tune-c1-dev-4,c1-dev,editor/input_latency,input,50000,296,296,0,
+tune-c1-dev-4,c1-dev,editor/input_latency,input,100000,296,296,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,500,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,1000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,2000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,5000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,10000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,20000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,50000,159,159,0,
+tune-c1-dev-5,c1-dev,editor/input_latency,input,100000,159,159,0,
+tune-c1-gaming-1,c1-gaming,game.chain.1/job,chain,,,,,
+tune-c1-gaming-2,c1-gaming,game.chain.1/job,chain,,,,,
+tune-c1-gaming-3,c1-gaming,game.chain.1/job,chain,,,,,
+tune-c1-gaming-4,c1-gaming,game.chain.1/job,chain,,,,,
+tune-c1-gaming-5,c1-gaming,game.chain.1/job,chain,,,,,
+tune-c1-idle-1,c1-idle,,no scored term,,,,,
+tune-c1-idle-2,c1-idle,,no scored term,,,,,
+tune-c1-idle-3,c1-idle,,no scored term,,,,,
+tune-c1-idle-4,c1-idle,,no scored term,,,,,
+tune-c1-idle-5,c1-idle,,no scored term,,,,,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,500,275,275,3,serve:code 2; hop:Compositor 1
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,1000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,2000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,5000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,10000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,20000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,50000,275,275,0,
+tune-c1-indexing-1,c1-indexing,editor/input_latency,input,100000,275,275,0,
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,500,93,93,1,serve:code 1
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,1000,93,93,1,serve:code 1
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,2000,93,93,1,serve:code 1
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,5000,93,93,0,
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,10000,93,93,0,
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,20000,93,93,0,
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,50000,93,93,0,
+tune-c1-indexing-2,c1-indexing,editor/input_latency,input,100000,93,93,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,500,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,1000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,2000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,5000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,10000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,20000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,50000,68,68,0,
+tune-c1-indexing-3,c1-indexing,editor/input_latency,input,100000,68,68,0,
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,500,285,285,4,serve:code 3; hop:VizCompositorTh 1
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,1000,285,285,4,serve:code 3; hop:VizCompositorTh 1
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,2000,285,285,4,serve:code 3; hop:VizCompositorTh 1
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,5000,285,285,1,hop:VizCompositorTh 1
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,10000,285,285,1,hop:VizCompositorTh 1
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,20000,285,285,0,
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,50000,285,285,0,
+tune-c1-indexing-4,c1-indexing,editor/input_latency,input,100000,285,285,0,
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,500,258,258,3,serve:code 3
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,1000,258,258,3,serve:code 3
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,2000,258,258,2,serve:code 2
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,5000,258,258,0,
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,10000,258,258,0,
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,20000,258,258,0,
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,50000,258,258,0,
+tune-c1-indexing-5,c1-indexing,editor/input_latency,input,100000,258,258,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,500,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,1000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,2000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,5000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,10000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,20000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,50000,55,55,0,
+tune-c1-mail-1,c1-mail,mailer/input_latency,input,100000,55,55,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,500,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,1000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,2000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,5000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,10000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,20000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,50000,27,27,0,
+tune-c1-mail-2,c1-mail,mailer/input_latency,input,100000,27,27,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,500,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,1000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,2000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,5000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,10000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,20000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,50000,47,47,0,
+tune-c1-mail-3,c1-mail,mailer/input_latency,input,100000,47,47,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,500,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,1000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,2000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,5000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,10000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,20000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,50000,46,46,0,
+tune-c1-mail-4,c1-mail,mailer/input_latency,input,100000,46,46,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,500,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,1000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,2000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,5000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,10000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,20000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,50000,11,11,0,
+tune-c1-mail-5,c1-mail,mailer/input_latency,input,100000,11,11,0,
+tune-c1-media-1,c1-media,music/job,cycle,500,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,1000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,2000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,5000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,10000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,20000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,50000,1209,1208,0,
+tune-c1-media-1,c1-media,music/job,cycle,100000,1209,1208,0,
+tune-c1-media-1,c1-media,video/job,cycle,500,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,1000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,2000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,5000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,10000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,20000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,50000,1799,1798,0,
+tune-c1-media-1,c1-media,video/job,cycle,100000,1799,1798,0,
+tune-c1-media-2,c1-media,music/job,cycle,500,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,1000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,2000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,5000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,10000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,20000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,50000,1209,1208,0,
+tune-c1-media-2,c1-media,music/job,cycle,100000,1209,1208,0,
+tune-c1-media-2,c1-media,video/job,cycle,500,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,1000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,2000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,5000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,10000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,20000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,50000,1798,1797,0,
+tune-c1-media-2,c1-media,video/job,cycle,100000,1798,1797,0,
+tune-c1-media-3,c1-media,music/job,cycle,500,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,1000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,2000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,5000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,10000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,20000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,50000,1210,1209,0,
+tune-c1-media-3,c1-media,music/job,cycle,100000,1210,1209,0,
+tune-c1-media-3,c1-media,video/job,cycle,500,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,1000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,2000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,5000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,10000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,20000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,50000,1798,1797,0,
+tune-c1-media-3,c1-media,video/job,cycle,100000,1798,1797,0,
+tune-c1-media-4,c1-media,music/job,cycle,500,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,1000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,2000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,5000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,10000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,20000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,50000,1210,1209,0,
+tune-c1-media-4,c1-media,music/job,cycle,100000,1210,1209,0,
+tune-c1-media-4,c1-media,video/job,cycle,500,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,1000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,2000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,5000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,10000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,20000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,50000,1800,1799,0,
+tune-c1-media-4,c1-media,video/job,cycle,100000,1800,1799,0,
+tune-c1-media-5,c1-media,music/job,cycle,500,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,1000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,2000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,5000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,10000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,20000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,50000,1209,1208,0,
+tune-c1-media-5,c1-media,music/job,cycle,100000,1209,1208,0,
+tune-c1-media-5,c1-media,video/job,cycle,500,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,1000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,2000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,5000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,10000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,20000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,50000,1800,1799,0,
+tune-c1-media-5,c1-media,video/job,cycle,100000,1800,1799,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,500,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,1000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,2000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,5000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,10000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,20000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,50000,6000,5999,0,
+tune-c1-meeting-1,c1-meeting,voice/job,cycle,100000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,500,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,1000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,2000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,5000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,10000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,20000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,50000,6000,5999,0,
+tune-c1-meeting-2,c1-meeting,voice/job,cycle,100000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,500,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,1000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,2000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,5000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,10000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,20000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,50000,6000,5999,0,
+tune-c1-meeting-3,c1-meeting,voice/job,cycle,100000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,500,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,1000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,2000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,5000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,10000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,20000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,50000,6000,5999,0,
+tune-c1-meeting-4,c1-meeting,voice/job,cycle,100000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,500,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,1000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,2000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,5000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,10000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,20000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,50000,6000,5999,0,
+tune-c1-meeting-5,c1-meeting,voice/job,cycle,100000,6000,5999,0,
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,500,5931,5931,65,serve:code 60; hop:VizCompositorTh 2; hop:Compositor 2; hop:DedicatedWorker 1; deliver:code 1
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,1000,5931,5931,56,serve:code 53; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,2000,5931,5931,49,serve:code 46; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,5000,5931,5931,2,hop:VizCompositorTh 2
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,10000,5931,5931,0,
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,20000,5931,5931,0,
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,50000,5931,5931,0,
+tune-c1-ml-train-1,c1-ml-train,editor/input_latency,input,100000,5931,5931,0,
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,500,4936,4936,63,serve:code 57; hop:Compositor 5; hop:VizCompositorTh 1; hop:DedicatedWorker 1; deliver:code 1
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,1000,4936,4936,56,serve:code 54; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,2000,4936,4936,51,serve:code 49; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,5000,4936,4936,1,hop:VizCompositorTh 1
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,10000,4936,4936,0,
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,20000,4936,4936,0,
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,50000,4936,4936,0,
+tune-c1-ml-train-2,c1-ml-train,editor/input_latency,input,100000,4936,4936,0,
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,500,5494,5494,65,serve:code 56; hop:Compositor 8; hop:VizCompositorTh 3
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,1000,5494,5494,56,serve:code 53; hop:VizCompositorTh 3
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,2000,5494,5494,46,serve:code 43; hop:VizCompositorTh 3
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,5000,5494,5494,4,hop:VizCompositorTh 3; serve:code 1
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,10000,5494,5494,0,
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,20000,5494,5494,0,
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,50000,5494,5494,0,
+tune-c1-ml-train-3,c1-ml-train,editor/input_latency,input,100000,5494,5494,0,
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,500,6824,6824,97,serve:code 83; hop:Compositor 9; hop:VizCompositorTh 5; hop:code 1; deliver:code 1
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,1000,6824,6824,85,serve:code 79; hop:VizCompositorTh 5; hop:code 1
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,2000,6824,6824,74,serve:code 68; hop:VizCompositorTh 5; hop:code 1
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,5000,6824,6824,9,hop:VizCompositorTh 5; serve:code 3; hop:code 1
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,10000,6824,6824,2,hop:code 1; hop:VizCompositorTh 1
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,20000,6824,6824,0,
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,50000,6824,6824,0,
+tune-c1-ml-train-4,c1-ml-train,editor/input_latency,input,100000,6824,6824,0,
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,500,4034,4034,40,serve:code 37; hop:Compositor 4
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,1000,4034,4034,35,serve:code 35
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,2000,4034,4034,31,serve:code 31
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,5000,4034,4034,0,
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,10000,4034,4034,0,
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,20000,4034,4034,0,
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,50000,4034,4034,0,
+tune-c1-ml-train-5,c1-ml-train,editor/input_latency,input,100000,4034,4034,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,500,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,1000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,2000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,5000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,10000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,20000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,50000,1,1,0,
+tune-c1-office-1,c1-office,writer/input_latency,input,100000,1,1,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,500,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,1000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,2000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,5000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,10000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,20000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,50000,169,169,0,
+tune-c1-office-2,c1-office,writer/input_latency,input,100000,169,169,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,500,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,1000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,2000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,5000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,10000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,20000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,50000,44,44,0,
+tune-c1-office-3,c1-office,writer/input_latency,input,100000,44,44,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,500,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,1000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,2000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,5000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,10000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,20000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,50000,76,76,0,
+tune-c1-office-4,c1-office,writer/input_latency,input,100000,76,76,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,500,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,1000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,2000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,5000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,10000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,20000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,50000,34,34,0,
+tune-c1-office-5,c1-office,writer/input_latency,input,100000,34,34,0,
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,500,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,1000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,2000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,5000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,10000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,20000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,50000,129,129,1,serve:gimp 1
+tune-c1-photo-1,c1-photo,photo-editor/app_latency,app,100000,129,129,1,serve:gimp 1
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,500,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,1000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,2000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,5000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,10000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,20000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,50000,132,132,0,
+tune-c1-photo-2,c1-photo,photo-editor/app_latency,app,100000,132,132,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,500,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,1000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,2000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,5000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,10000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,20000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,50000,135,135,0,
+tune-c1-photo-3,c1-photo,photo-editor/app_latency,app,100000,135,135,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,500,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,1000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,2000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,5000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,10000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,20000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,50000,129,129,0,
+tune-c1-photo-4,c1-photo,photo-editor/app_latency,app,100000,129,129,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,500,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,1000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,2000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,5000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,10000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,20000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,50000,132,132,0,
+tune-c1-photo-5,c1-photo,photo-editor/app_latency,app,100000,132,132,0,
+tune-c1-render-1,c1-render,editor/app_latency,app,500,2439,2439,32,serve:kdenlive 32
+tune-c1-render-1,c1-render,editor/app_latency,app,1000,2439,2439,23,serve:kdenlive 23
+tune-c1-render-1,c1-render,editor/app_latency,app,2000,2439,2439,21,serve:kdenlive 21
+tune-c1-render-1,c1-render,editor/app_latency,app,5000,2439,2439,6,serve:kdenlive 6
+tune-c1-render-1,c1-render,editor/app_latency,app,10000,2439,2439,0,
+tune-c1-render-1,c1-render,editor/app_latency,app,20000,2439,2439,0,
+tune-c1-render-1,c1-render,editor/app_latency,app,50000,2439,2439,0,
+tune-c1-render-1,c1-render,editor/app_latency,app,100000,2439,2439,0,
+tune-c1-render-2,c1-render,editor/app_latency,app,500,2421,2421,29,serve:kdenlive 29
+tune-c1-render-2,c1-render,editor/app_latency,app,1000,2421,2421,23,serve:kdenlive 23
+tune-c1-render-2,c1-render,editor/app_latency,app,2000,2421,2421,18,serve:kdenlive 18
+tune-c1-render-2,c1-render,editor/app_latency,app,5000,2421,2421,8,serve:kdenlive 8
+tune-c1-render-2,c1-render,editor/app_latency,app,10000,2421,2421,0,
+tune-c1-render-2,c1-render,editor/app_latency,app,20000,2421,2421,0,
+tune-c1-render-2,c1-render,editor/app_latency,app,50000,2421,2421,0,
+tune-c1-render-2,c1-render,editor/app_latency,app,100000,2421,2421,0,
+tune-c1-render-3,c1-render,editor/app_latency,app,500,2402,2402,25,serve:kdenlive 25
+tune-c1-render-3,c1-render,editor/app_latency,app,1000,2402,2402,19,serve:kdenlive 19
+tune-c1-render-3,c1-render,editor/app_latency,app,2000,2402,2402,15,serve:kdenlive 15
+tune-c1-render-3,c1-render,editor/app_latency,app,5000,2402,2402,6,serve:kdenlive 6
+tune-c1-render-3,c1-render,editor/app_latency,app,10000,2402,2402,0,
+tune-c1-render-3,c1-render,editor/app_latency,app,20000,2402,2402,0,
+tune-c1-render-3,c1-render,editor/app_latency,app,50000,2402,2402,0,
+tune-c1-render-3,c1-render,editor/app_latency,app,100000,2402,2402,0,
+tune-c1-render-4,c1-render,editor/app_latency,app,500,3495,3495,27,serve:kdenlive 27
+tune-c1-render-4,c1-render,editor/app_latency,app,1000,3495,3495,21,serve:kdenlive 21
+tune-c1-render-4,c1-render,editor/app_latency,app,2000,3495,3495,13,serve:kdenlive 13
+tune-c1-render-4,c1-render,editor/app_latency,app,5000,3495,3495,2,serve:kdenlive 2
+tune-c1-render-4,c1-render,editor/app_latency,app,10000,3495,3495,0,
+tune-c1-render-4,c1-render,editor/app_latency,app,20000,3495,3495,0,
+tune-c1-render-4,c1-render,editor/app_latency,app,50000,3495,3495,0,
+tune-c1-render-4,c1-render,editor/app_latency,app,100000,3495,3495,0,
+tune-c1-render-5,c1-render,editor/app_latency,app,500,3605,3605,24,serve:kdenlive 24
+tune-c1-render-5,c1-render,editor/app_latency,app,1000,3605,3605,19,serve:kdenlive 19
+tune-c1-render-5,c1-render,editor/app_latency,app,2000,3605,3605,10,serve:kdenlive 10
+tune-c1-render-5,c1-render,editor/app_latency,app,5000,3605,3605,8,serve:kdenlive 8
+tune-c1-render-5,c1-render,editor/app_latency,app,10000,3605,3605,0,
+tune-c1-render-5,c1-render,editor/app_latency,app,20000,3605,3605,0,
+tune-c1-render-5,c1-render,editor/app_latency,app,50000,3605,3605,0,
+tune-c1-render-5,c1-render,editor/app_latency,app,100000,3605,3605,0,
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,500,305947,305947,3056,serve:kdenlive 3056
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,1000,305947,305947,2257,serve:kdenlive 2257
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,2000,305947,305947,1703,serve:kdenlive 1703
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,5000,305947,305947,643,serve:kdenlive 643
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,10000,305947,305947,0,
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,20000,305947,305947,0,
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,50000,305947,305947,0,
+tune-c1-transcode-1,c1-transcode,video-editor/app_latency,app,100000,305947,305947,0,
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,500,270286,270286,3001,serve:kdenlive 3001
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,1000,270286,270286,2245,serve:kdenlive 2245
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,2000,270286,270286,1750,serve:kdenlive 1750
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,5000,270286,270286,646,serve:kdenlive 646
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,10000,270286,270286,0,
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,20000,270286,270286,0,
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,50000,270286,270286,0,
+tune-c1-transcode-2,c1-transcode,video-editor/app_latency,app,100000,270286,270286,0,
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,500,314356,314356,2938,serve:kdenlive 2938
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,1000,314356,314356,2165,serve:kdenlive 2165
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,2000,314356,314356,1618,serve:kdenlive 1618
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,5000,314356,314356,618,serve:kdenlive 618
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,10000,314356,314356,0,
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,20000,314356,314356,0,
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,50000,314356,314356,0,
+tune-c1-transcode-3,c1-transcode,video-editor/app_latency,app,100000,314356,314356,0,
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,500,269541,269541,2967,serve:kdenlive 2967
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,1000,269541,269541,2235,serve:kdenlive 2235
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,2000,269541,269541,1718,serve:kdenlive 1718
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,5000,269541,269541,613,serve:kdenlive 613
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,10000,269541,269541,0,
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,20000,269541,269541,0,
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,50000,269541,269541,0,
+tune-c1-transcode-4,c1-transcode,video-editor/app_latency,app,100000,269541,269541,0,
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,500,282005,282005,3117,serve:kdenlive 3117
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,1000,282005,282005,2288,serve:kdenlive 2288
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,2000,282005,282005,1743,serve:kdenlive 1743
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,5000,282005,282005,665,serve:kdenlive 665
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,10000,282005,282005,0,
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,20000,282005,282005,0,
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,50000,282005,282005,0,
+tune-c1-transcode-5,c1-transcode,video-editor/app_latency,app,100000,282005,282005,0,
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,500,3539,3539,25,serve:kdenlive 25
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,1000,3539,3539,20,serve:kdenlive 20
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,2000,3539,3539,14,serve:kdenlive 14
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,5000,3539,3539,6,serve:kdenlive 6
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,10000,3539,3539,0,
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,20000,3539,3539,0,
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,50000,3539,3539,0,
+tune-c1-video-edit-1,c1-video-edit,editor/app_latency,app,100000,3539,3539,0,
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,500,2354,2354,24,serve:kdenlive 24
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,1000,2354,2354,19,serve:kdenlive 19
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,2000,2354,2354,15,serve:kdenlive 15
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,5000,2354,2354,6,serve:kdenlive 6
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,10000,2354,2354,0,
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,20000,2354,2354,0,
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,50000,2354,2354,0,
+tune-c1-video-edit-2,c1-video-edit,editor/app_latency,app,100000,2354,2354,0,
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,500,2539,2539,29,serve:kdenlive 29
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,1000,2539,2539,22,serve:kdenlive 22
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,2000,2539,2539,15,serve:kdenlive 15
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,5000,2539,2539,7,serve:kdenlive 7
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,10000,2539,2539,0,
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,20000,2539,2539,0,
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,50000,2539,2539,0,
+tune-c1-video-edit-3,c1-video-edit,editor/app_latency,app,100000,2539,2539,0,
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,500,2334,2334,25,serve:kdenlive 25
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,1000,2334,2334,21,serve:kdenlive 21
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,2000,2334,2334,17,serve:kdenlive 17
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,5000,2334,2334,6,serve:kdenlive 6
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,10000,2334,2334,0,
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,20000,2334,2334,0,
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,50000,2334,2334,0,
+tune-c1-video-edit-4,c1-video-edit,editor/app_latency,app,100000,2334,2334,0,
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,500,2613,2613,31,serve:kdenlive 31
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,1000,2613,2613,21,serve:kdenlive 21
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,2000,2613,2613,16,serve:kdenlive 16
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,5000,2613,2613,6,serve:kdenlive 6
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,10000,2613,2613,0,
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,20000,2613,2613,0,
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,50000,2613,2613,0,
+tune-c1-video-edit-5,c1-video-edit,editor/app_latency,app,100000,2613,2613,0,
+tune-c7-backup-1,c7-backup,editor/app_latency,app,500,8941,8941,104,serve:kdenlive 104
+tune-c7-backup-1,c7-backup,editor/app_latency,app,1000,8941,8941,73,serve:kdenlive 73
+tune-c7-backup-1,c7-backup,editor/app_latency,app,2000,8941,8941,55,serve:kdenlive 55
+tune-c7-backup-1,c7-backup,editor/app_latency,app,5000,8941,8941,22,serve:kdenlive 22
+tune-c7-backup-1,c7-backup,editor/app_latency,app,10000,8941,8941,0,
+tune-c7-backup-1,c7-backup,editor/app_latency,app,20000,8941,8941,0,
+tune-c7-backup-1,c7-backup,editor/app_latency,app,50000,8941,8941,0,
+tune-c7-backup-1,c7-backup,editor/app_latency,app,100000,8941,8941,0,
+tune-c7-backup-2,c7-backup,editor/app_latency,app,500,7824,7824,78,serve:kdenlive 78
+tune-c7-backup-2,c7-backup,editor/app_latency,app,1000,7824,7824,61,serve:kdenlive 61
+tune-c7-backup-2,c7-backup,editor/app_latency,app,2000,7824,7824,49,serve:kdenlive 49
+tune-c7-backup-2,c7-backup,editor/app_latency,app,5000,7824,7824,19,serve:kdenlive 19
+tune-c7-backup-2,c7-backup,editor/app_latency,app,10000,7824,7824,0,
+tune-c7-backup-2,c7-backup,editor/app_latency,app,20000,7824,7824,0,
+tune-c7-backup-2,c7-backup,editor/app_latency,app,50000,7824,7824,0,
+tune-c7-backup-2,c7-backup,editor/app_latency,app,100000,7824,7824,0,
+tune-c7-backup-3,c7-backup,editor/app_latency,app,500,7940,7940,90,serve:kdenlive 90
+tune-c7-backup-3,c7-backup,editor/app_latency,app,1000,7940,7940,71,serve:kdenlive 71
+tune-c7-backup-3,c7-backup,editor/app_latency,app,2000,7940,7940,60,serve:kdenlive 60
+tune-c7-backup-3,c7-backup,editor/app_latency,app,5000,7940,7940,15,serve:kdenlive 15
+tune-c7-backup-3,c7-backup,editor/app_latency,app,10000,7940,7940,0,
+tune-c7-backup-3,c7-backup,editor/app_latency,app,20000,7940,7940,0,
+tune-c7-backup-3,c7-backup,editor/app_latency,app,50000,7940,7940,0,
+tune-c7-backup-3,c7-backup,editor/app_latency,app,100000,7940,7940,0,
+tune-c7-backup-4,c7-backup,editor/app_latency,app,500,8949,8949,104,serve:kdenlive 104
+tune-c7-backup-4,c7-backup,editor/app_latency,app,1000,8949,8949,72,serve:kdenlive 72
+tune-c7-backup-4,c7-backup,editor/app_latency,app,2000,8949,8949,54,serve:kdenlive 54
+tune-c7-backup-4,c7-backup,editor/app_latency,app,5000,8949,8949,21,serve:kdenlive 21
+tune-c7-backup-4,c7-backup,editor/app_latency,app,10000,8949,8949,0,
+tune-c7-backup-4,c7-backup,editor/app_latency,app,20000,8949,8949,0,
+tune-c7-backup-4,c7-backup,editor/app_latency,app,50000,8949,8949,0,
+tune-c7-backup-4,c7-backup,editor/app_latency,app,100000,8949,8949,0,
+tune-c7-backup-5,c7-backup,editor/app_latency,app,500,11717,11717,100,serve:kdenlive 100
+tune-c7-backup-5,c7-backup,editor/app_latency,app,1000,11717,11717,68,serve:kdenlive 68
+tune-c7-backup-5,c7-backup,editor/app_latency,app,2000,11717,11717,48,serve:kdenlive 48
+tune-c7-backup-5,c7-backup,editor/app_latency,app,5000,11717,11717,24,serve:kdenlive 24
+tune-c7-backup-5,c7-backup,editor/app_latency,app,10000,11717,11717,0,
+tune-c7-backup-5,c7-backup,editor/app_latency,app,20000,11717,11717,0,
+tune-c7-backup-5,c7-backup,editor/app_latency,app,50000,11717,11717,0,
+tune-c7-backup-5,c7-backup,editor/app_latency,app,100000,11717,11717,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,500,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,1000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,2000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,5000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,10000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,20000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,50000,62,62,0,
+tune-c7-browsing-1,c7-browsing,browser/input_latency,input,100000,62,62,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,500,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,1000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,2000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,5000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,10000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,20000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,50000,105,105,0,
+tune-c7-browsing-2,c7-browsing,browser/input_latency,input,100000,105,105,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,500,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,1000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,2000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,5000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,10000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,20000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,50000,10,10,0,
+tune-c7-browsing-3,c7-browsing,browser/input_latency,input,100000,10,10,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,500,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,1000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,2000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,5000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,10000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,20000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,50000,73,73,0,
+tune-c7-browsing-4,c7-browsing,browser/input_latency,input,100000,73,73,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,500,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,1000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,2000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,5000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,10000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,20000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,50000,111,111,0,
+tune-c7-browsing-5,c7-browsing,browser/input_latency,input,100000,111,111,0,
+tune-c7-compile-1,c7-compile,editor/input_latency,input,500,762,762,10,serve:code 8; hop:Compositor 2
+tune-c7-compile-1,c7-compile,editor/input_latency,input,1000,762,762,6,serve:code 6
+tune-c7-compile-1,c7-compile,editor/input_latency,input,2000,762,762,6,serve:code 6
+tune-c7-compile-1,c7-compile,editor/input_latency,input,5000,762,762,0,
+tune-c7-compile-1,c7-compile,editor/input_latency,input,10000,762,762,0,
+tune-c7-compile-1,c7-compile,editor/input_latency,input,20000,762,762,0,
+tune-c7-compile-1,c7-compile,editor/input_latency,input,50000,762,762,0,
+tune-c7-compile-1,c7-compile,editor/input_latency,input,100000,762,762,0,
+tune-c7-compile-2,c7-compile,editor/input_latency,input,500,1083,1083,11,serve:code 10; hop:DedicatedWorker 1; hop:Compositor 1
+tune-c7-compile-2,c7-compile,editor/input_latency,input,1000,1083,1083,10,serve:code 9; hop:DedicatedWorker 1
+tune-c7-compile-2,c7-compile,editor/input_latency,input,2000,1083,1083,10,serve:code 9; hop:DedicatedWorker 1
+tune-c7-compile-2,c7-compile,editor/input_latency,input,5000,1083,1083,0,
+tune-c7-compile-2,c7-compile,editor/input_latency,input,10000,1083,1083,0,
+tune-c7-compile-2,c7-compile,editor/input_latency,input,20000,1083,1083,0,
+tune-c7-compile-2,c7-compile,editor/input_latency,input,50000,1083,1083,0,
+tune-c7-compile-2,c7-compile,editor/input_latency,input,100000,1083,1083,0,
+tune-c7-compile-3,c7-compile,editor/input_latency,input,500,993,993,14,serve:code 13; hop:Compositor 2
+tune-c7-compile-3,c7-compile,editor/input_latency,input,1000,993,993,13,serve:code 13
+tune-c7-compile-3,c7-compile,editor/input_latency,input,2000,993,993,11,serve:code 11
+tune-c7-compile-3,c7-compile,editor/input_latency,input,5000,993,993,0,
+tune-c7-compile-3,c7-compile,editor/input_latency,input,10000,993,993,0,
+tune-c7-compile-3,c7-compile,editor/input_latency,input,20000,993,993,0,
+tune-c7-compile-3,c7-compile,editor/input_latency,input,50000,993,993,0,
+tune-c7-compile-3,c7-compile,editor/input_latency,input,100000,993,993,0,
+tune-c7-compile-4,c7-compile,editor/input_latency,input,500,645,645,6,serve:code 4; hop:Compositor 2; hop:VizCompositorTh 1
+tune-c7-compile-4,c7-compile,editor/input_latency,input,1000,645,645,4,serve:code 3; hop:VizCompositorTh 1
+tune-c7-compile-4,c7-compile,editor/input_latency,input,2000,645,645,3,serve:code 2; hop:VizCompositorTh 1
+tune-c7-compile-4,c7-compile,editor/input_latency,input,5000,645,645,1,hop:VizCompositorTh 1
+tune-c7-compile-4,c7-compile,editor/input_latency,input,10000,645,645,0,
+tune-c7-compile-4,c7-compile,editor/input_latency,input,20000,645,645,0,
+tune-c7-compile-4,c7-compile,editor/input_latency,input,50000,645,645,0,
+tune-c7-compile-4,c7-compile,editor/input_latency,input,100000,645,645,0,
+tune-c7-compile-5,c7-compile,editor/input_latency,input,500,269,269,3,serve:code 2; hop:Compositor 1
+tune-c7-compile-5,c7-compile,editor/input_latency,input,1000,269,269,2,serve:code 2
+tune-c7-compile-5,c7-compile,editor/input_latency,input,2000,269,269,1,serve:code 1
+tune-c7-compile-5,c7-compile,editor/input_latency,input,5000,269,269,0,
+tune-c7-compile-5,c7-compile,editor/input_latency,input,10000,269,269,0,
+tune-c7-compile-5,c7-compile,editor/input_latency,input,20000,269,269,0,
+tune-c7-compile-5,c7-compile,editor/input_latency,input,50000,269,269,0,
+tune-c7-compile-5,c7-compile,editor/input_latency,input,100000,269,269,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,500,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,1000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,2000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,5000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,10000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,20000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,50000,120,120,0,
+tune-c7-dev-1,c7-dev,editor/input_latency,input,100000,120,120,0,
+tune-c7-dev-2,c7-dev,editor/input_latency,input,500,70,70,3,serve:code 3
+tune-c7-dev-2,c7-dev,editor/input_latency,input,1000,70,70,3,serve:code 3
+tune-c7-dev-2,c7-dev,editor/input_latency,input,2000,70,70,3,serve:code 3
+tune-c7-dev-2,c7-dev,editor/input_latency,input,5000,70,70,0,
+tune-c7-dev-2,c7-dev,editor/input_latency,input,10000,70,70,0,
+tune-c7-dev-2,c7-dev,editor/input_latency,input,20000,70,70,0,
+tune-c7-dev-2,c7-dev,editor/input_latency,input,50000,70,70,0,
+tune-c7-dev-2,c7-dev,editor/input_latency,input,100000,70,70,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,500,128,128,1,hop:Compositor 1
+tune-c7-dev-3,c7-dev,editor/input_latency,input,1000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,2000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,5000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,10000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,20000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,50000,128,128,0,
+tune-c7-dev-3,c7-dev,editor/input_latency,input,100000,128,128,0,
+tune-c7-dev-4,c7-dev,editor/input_latency,input,500,136,136,1,serve:code 1
+tune-c7-dev-4,c7-dev,editor/input_latency,input,1000,136,136,1,serve:code 1
+tune-c7-dev-4,c7-dev,editor/input_latency,input,2000,136,136,1,serve:code 1
+tune-c7-dev-4,c7-dev,editor/input_latency,input,5000,136,136,0,
+tune-c7-dev-4,c7-dev,editor/input_latency,input,10000,136,136,0,
+tune-c7-dev-4,c7-dev,editor/input_latency,input,20000,136,136,0,
+tune-c7-dev-4,c7-dev,editor/input_latency,input,50000,136,136,0,
+tune-c7-dev-4,c7-dev,editor/input_latency,input,100000,136,136,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,500,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,1000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,2000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,5000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,10000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,20000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,50000,63,63,0,
+tune-c7-dev-5,c7-dev,editor/input_latency,input,100000,63,63,0,
+tune-c7-gaming-1,c7-gaming,game.chain.1/job,chain,,,,,
+tune-c7-gaming-2,c7-gaming,game.chain.1/job,chain,,,,,
+tune-c7-gaming-3,c7-gaming,game.chain.1/job,chain,,,,,
+tune-c7-gaming-4,c7-gaming,game.chain.1/job,chain,,,,,
+tune-c7-gaming-5,c7-gaming,game.chain.1/job,chain,,,,,
+tune-c7-idle-1,c7-idle,,no scored term,,,,,
+tune-c7-idle-2,c7-idle,,no scored term,,,,,
+tune-c7-idle-3,c7-idle,,no scored term,,,,,
+tune-c7-idle-4,c7-idle,,no scored term,,,,,
+tune-c7-idle-5,c7-idle,,no scored term,,,,,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,500,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,1000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,2000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,5000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,10000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,20000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,50000,163,163,0,
+tune-c7-indexing-1,c7-indexing,editor/input_latency,input,100000,163,163,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,500,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,1000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,2000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,5000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,10000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,20000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,50000,17,17,0,
+tune-c7-indexing-2,c7-indexing,editor/input_latency,input,100000,17,17,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,500,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,1000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,2000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,5000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,10000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,20000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,50000,25,25,0,
+tune-c7-indexing-3,c7-indexing,editor/input_latency,input,100000,25,25,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,500,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,1000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,2000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,5000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,10000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,20000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,50000,131,131,0,
+tune-c7-indexing-4,c7-indexing,editor/input_latency,input,100000,131,131,0,
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,500,121,121,2,serve:code 2
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,1000,121,121,2,serve:code 2
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,2000,121,121,1,serve:code 1
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,5000,121,121,0,
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,10000,121,121,0,
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,20000,121,121,0,
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,50000,121,121,0,
+tune-c7-indexing-5,c7-indexing,editor/input_latency,input,100000,121,121,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,500,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,1000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,2000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,5000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,10000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,20000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,50000,481,481,0,
+tune-c7-mail-1,c7-mail,mailer/app_latency,app,100000,481,481,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,500,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,1000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,2000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,5000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,10000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,20000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,50000,288,288,0,
+tune-c7-mail-2,c7-mail,mailer/app_latency,app,100000,288,288,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,500,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,1000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,2000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,5000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,10000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,20000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,50000,212,212,0,
+tune-c7-mail-3,c7-mail,mailer/app_latency,app,100000,212,212,0,
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,500,238,238,3,serve:thunderbird-bin 3
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,1000,238,238,3,serve:thunderbird-bin 3
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,2000,238,238,3,serve:thunderbird-bin 3
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,5000,238,238,0,
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,10000,238,238,0,
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,20000,238,238,0,
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,50000,238,238,0,
+tune-c7-mail-4,c7-mail,mailer/app_latency,app,100000,238,238,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,500,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,1000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,2000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,5000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,10000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,20000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,50000,264,264,0,
+tune-c7-mail-5,c7-mail,mailer/app_latency,app,100000,264,264,0,
+tune-c7-media-1,c7-media,music/job,cycle,500,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,1000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,2000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,5000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,10000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,20000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,50000,531,530,0,
+tune-c7-media-1,c7-media,music/job,cycle,100000,531,530,0,
+tune-c7-media-1,c7-media,video/job,cycle,500,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,1000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,2000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,5000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,10000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,20000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,50000,792,791,0,
+tune-c7-media-1,c7-media,video/job,cycle,100000,792,791,0,
+tune-c7-media-2,c7-media,music/job,cycle,500,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,1000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,2000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,5000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,10000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,20000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,50000,531,530,0,
+tune-c7-media-2,c7-media,music/job,cycle,100000,531,530,0,
+tune-c7-media-2,c7-media,video/job,cycle,500,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,1000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,2000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,5000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,10000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,20000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,50000,790,789,0,
+tune-c7-media-2,c7-media,video/job,cycle,100000,790,789,0,
+tune-c7-media-3,c7-media,music/job,cycle,500,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,1000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,2000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,5000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,10000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,20000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,50000,532,531,0,
+tune-c7-media-3,c7-media,music/job,cycle,100000,532,531,0,
+tune-c7-media-3,c7-media,video/job,cycle,500,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,1000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,2000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,5000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,10000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,20000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,50000,792,791,0,
+tune-c7-media-3,c7-media,video/job,cycle,100000,792,791,0,
+tune-c7-media-4,c7-media,music/job,cycle,500,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,1000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,2000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,5000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,10000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,20000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,50000,532,531,0,
+tune-c7-media-4,c7-media,music/job,cycle,100000,532,531,0,
+tune-c7-media-4,c7-media,video/job,cycle,500,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,1000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,2000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,5000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,10000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,20000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,50000,792,791,0,
+tune-c7-media-4,c7-media,video/job,cycle,100000,792,791,0,
+tune-c7-media-5,c7-media,music/job,cycle,500,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,1000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,2000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,5000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,10000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,20000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,50000,532,531,0,
+tune-c7-media-5,c7-media,music/job,cycle,100000,532,531,0,
+tune-c7-media-5,c7-media,video/job,cycle,500,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,1000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,2000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,5000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,10000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,20000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,50000,792,791,0,
+tune-c7-media-5,c7-media,video/job,cycle,100000,792,791,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,500,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,1000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,2000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,5000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,10000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,20000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,50000,2639,2638,0,
+tune-c7-meeting-1,c7-meeting,voice/job,cycle,100000,2639,2638,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,500,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,1000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,2000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,5000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,10000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,20000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,50000,2638,2637,0,
+tune-c7-meeting-2,c7-meeting,voice/job,cycle,100000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,500,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,1000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,2000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,5000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,10000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,20000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,50000,2638,2637,0,
+tune-c7-meeting-3,c7-meeting,voice/job,cycle,100000,2638,2637,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,500,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,1000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,2000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,5000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,10000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,20000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,50000,2639,2638,0,
+tune-c7-meeting-4,c7-meeting,voice/job,cycle,100000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,500,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,1000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,2000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,5000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,10000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,20000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,50000,2639,2638,0,
+tune-c7-meeting-5,c7-meeting,voice/job,cycle,100000,2639,2638,0,
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,500,4449,4449,53,serve:code 48; hop:VizCompositorTh 2; hop:Compositor 2; hop:DedicatedWorker 1; deliver:code 1
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,1000,4449,4449,46,serve:code 43; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,2000,4449,4449,41,serve:code 38; hop:VizCompositorTh 2; hop:DedicatedWorker 1
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,5000,4449,4449,2,hop:VizCompositorTh 2
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,10000,4449,4449,0,
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,20000,4449,4449,0,
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,50000,4449,4449,0,
+tune-c7-ml-train-1,c7-ml-train,editor/input_latency,input,100000,4449,4449,0,
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,500,3406,3406,39,serve:code 34; hop:Compositor 4; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,1000,3406,3406,35,serve:code 33; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,2000,3406,3406,32,serve:code 30; hop:VizCompositorTh 1; hop:DedicatedWorker 1
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,5000,3406,3406,1,hop:VizCompositorTh 1
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,10000,3406,3406,0,
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,20000,3406,3406,0,
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,50000,3406,3406,0,
+tune-c7-ml-train-2,c7-ml-train,editor/input_latency,input,100000,3406,3406,0,
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,500,4366,4366,53,serve:code 47; hop:Compositor 5; hop:VizCompositorTh 3
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,1000,4366,4366,47,serve:code 44; hop:VizCompositorTh 3
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,2000,4366,4366,38,serve:code 35; hop:VizCompositorTh 3
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,5000,4366,4366,4,hop:VizCompositorTh 3; serve:code 1
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,10000,4366,4366,0,
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,20000,4366,4366,0,
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,50000,4366,4366,0,
+tune-c7-ml-train-3,c7-ml-train,editor/input_latency,input,100000,4366,4366,0,
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,500,4283,4283,55,serve:code 46; hop:Compositor 9; hop:VizCompositorTh 1; hop:code 1
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,1000,4283,4283,46,serve:code 44; hop:VizCompositorTh 1; hop:code 1
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,2000,4283,4283,39,serve:code 37; hop:VizCompositorTh 1; hop:code 1
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,5000,4283,4283,3,hop:VizCompositorTh 1; serve:code 1; hop:code 1
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,10000,4283,4283,1,hop:code 1
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,20000,4283,4283,0,
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,50000,4283,4283,0,
+tune-c7-ml-train-4,c7-ml-train,editor/input_latency,input,100000,4283,4283,0,
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,500,3011,3011,30,serve:code 30; hop:Compositor 1
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,1000,3011,3011,28,serve:code 28
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,2000,3011,3011,25,serve:code 25
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,5000,3011,3011,0,
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,10000,3011,3011,0,
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,20000,3011,3011,0,
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,50000,3011,3011,0,
+tune-c7-ml-train-5,c7-ml-train,editor/input_latency,input,100000,3011,3011,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,500,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,1000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,2000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,5000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,10000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,20000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,50000,1,1,0,
+tune-c7-office-1,c7-office,writer/input_latency,input,100000,1,1,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,500,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,1000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,2000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,5000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,10000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,20000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,50000,21,21,0,
+tune-c7-office-2,c7-office,writer/input_latency,input,100000,21,21,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,500,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,1000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,2000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,5000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,10000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,20000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,50000,13,13,0,
+tune-c7-office-3,c7-office,writer/input_latency,input,100000,13,13,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,500,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,1000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,2000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,5000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,10000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,20000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,50000,20,20,0,
+tune-c7-office-4,c7-office,writer/input_latency,input,100000,20,20,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,500,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,1000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,2000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,5000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,10000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,20000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,50000,28,28,0,
+tune-c7-office-5,c7-office,writer/input_latency,input,100000,28,28,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,500,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,1000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,2000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,5000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,10000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,20000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,50000,49,49,0,
+tune-c7-photo-1,c7-photo,photo-editor/app_latency,app,100000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,500,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,1000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,2000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,5000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,10000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,20000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,50000,49,49,0,
+tune-c7-photo-2,c7-photo,photo-editor/app_latency,app,100000,49,49,0,
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,500,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,1000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,2000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,5000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,10000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,20000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,50000,56,56,2,serve:gimp 2
+tune-c7-photo-3,c7-photo,photo-editor/app_latency,app,100000,56,56,2,serve:gimp 2
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,500,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,1000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,2000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,5000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,10000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,20000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,50000,51,51,0,
+tune-c7-photo-4,c7-photo,photo-editor/app_latency,app,100000,51,51,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,500,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,1000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,2000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,5000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,10000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,20000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,50000,54,54,0,
+tune-c7-photo-5,c7-photo,photo-editor/app_latency,app,100000,54,54,0,
+tune-c7-render-1,c7-render,editor/app_latency,app,500,333,333,3,serve:kdenlive 3
+tune-c7-render-1,c7-render,editor/app_latency,app,1000,333,333,3,serve:kdenlive 3
+tune-c7-render-1,c7-render,editor/app_latency,app,2000,333,333,3,serve:kdenlive 3
+tune-c7-render-1,c7-render,editor/app_latency,app,5000,333,333,1,serve:kdenlive 1
+tune-c7-render-1,c7-render,editor/app_latency,app,10000,333,333,0,
+tune-c7-render-1,c7-render,editor/app_latency,app,20000,333,333,0,
+tune-c7-render-1,c7-render,editor/app_latency,app,50000,333,333,0,
+tune-c7-render-1,c7-render,editor/app_latency,app,100000,333,333,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,500,382,382,3,serve:kdenlive 3
+tune-c7-render-2,c7-render,editor/app_latency,app,1000,382,382,2,serve:kdenlive 2
+tune-c7-render-2,c7-render,editor/app_latency,app,2000,382,382,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,5000,382,382,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,10000,382,382,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,20000,382,382,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,50000,382,382,0,
+tune-c7-render-2,c7-render,editor/app_latency,app,100000,382,382,0,
+tune-c7-render-3,c7-render,editor/app_latency,app,500,340,340,9,serve:kdenlive 9
+tune-c7-render-3,c7-render,editor/app_latency,app,1000,340,340,7,serve:kdenlive 7
+tune-c7-render-3,c7-render,editor/app_latency,app,2000,340,340,6,serve:kdenlive 6
+tune-c7-render-3,c7-render,editor/app_latency,app,5000,340,340,5,serve:kdenlive 5
+tune-c7-render-3,c7-render,editor/app_latency,app,10000,340,340,0,
+tune-c7-render-3,c7-render,editor/app_latency,app,20000,340,340,0,
+tune-c7-render-3,c7-render,editor/app_latency,app,50000,340,340,0,
+tune-c7-render-3,c7-render,editor/app_latency,app,100000,340,340,0,
+tune-c7-render-4,c7-render,editor/app_latency,app,500,425,425,4,serve:kdenlive 4
+tune-c7-render-4,c7-render,editor/app_latency,app,1000,425,425,3,serve:kdenlive 3
+tune-c7-render-4,c7-render,editor/app_latency,app,2000,425,425,2,serve:kdenlive 2
+tune-c7-render-4,c7-render,editor/app_latency,app,5000,425,425,0,
+tune-c7-render-4,c7-render,editor/app_latency,app,10000,425,425,0,
+tune-c7-render-4,c7-render,editor/app_latency,app,20000,425,425,0,
+tune-c7-render-4,c7-render,editor/app_latency,app,50000,425,425,0,
+tune-c7-render-4,c7-render,editor/app_latency,app,100000,425,425,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,500,511,511,2,serve:kdenlive 2
+tune-c7-render-5,c7-render,editor/app_latency,app,1000,511,511,2,serve:kdenlive 2
+tune-c7-render-5,c7-render,editor/app_latency,app,2000,511,511,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,5000,511,511,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,10000,511,511,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,20000,511,511,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,50000,511,511,0,
+tune-c7-render-5,c7-render,editor/app_latency,app,100000,511,511,0,
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,500,207576,207576,1991,serve:kdenlive 1991
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,1000,207576,207576,1445,serve:kdenlive 1445
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,2000,207576,207576,1050,serve:kdenlive 1050
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,5000,207576,207576,414,serve:kdenlive 414
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,10000,207576,207576,0,
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,20000,207576,207576,0,
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,50000,207576,207576,0,
+tune-c7-transcode-1,c7-transcode,video-editor/app_latency,app,100000,207576,207576,0,
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,500,165384,165384,1840,serve:kdenlive 1840
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,1000,165384,165384,1373,serve:kdenlive 1373
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,2000,165384,165384,1078,serve:kdenlive 1078
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,5000,165384,165384,393,serve:kdenlive 393
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,10000,165384,165384,0,
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,20000,165384,165384,0,
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,50000,165384,165384,0,
+tune-c7-transcode-2,c7-transcode,video-editor/app_latency,app,100000,165384,165384,0,
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,500,188735,188735,1924,serve:kdenlive 1924
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,1000,188735,188735,1411,serve:kdenlive 1411
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,2000,188735,188735,1079,serve:kdenlive 1079
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,5000,188735,188735,408,serve:kdenlive 408
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,10000,188735,188735,0,
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,20000,188735,188735,0,
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,50000,188735,188735,0,
+tune-c7-transcode-3,c7-transcode,video-editor/app_latency,app,100000,188735,188735,0,
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,500,166688,166688,1749,serve:kdenlive 1749
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,1000,166688,166688,1333,serve:kdenlive 1333
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,2000,166688,166688,1021,serve:kdenlive 1021
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,5000,166688,166688,371,serve:kdenlive 371
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,10000,166688,166688,0,
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,20000,166688,166688,0,
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,50000,166688,166688,0,
+tune-c7-transcode-4,c7-transcode,video-editor/app_latency,app,100000,166688,166688,0,
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,500,168129,168129,1881,serve:kdenlive 1881
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,1000,168129,168129,1404,serve:kdenlive 1404
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,2000,168129,168129,1085,serve:kdenlive 1085
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,5000,168129,168129,405,serve:kdenlive 405
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,10000,168129,168129,0,
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,20000,168129,168129,0,
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,50000,168129,168129,0,
+tune-c7-transcode-5,c7-transcode,video-editor/app_latency,app,100000,168129,168129,0,
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,500,947,947,5,serve:kdenlive 5
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,1000,947,947,4,serve:kdenlive 4
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,2000,947,947,3,serve:kdenlive 3
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,5000,947,947,1,serve:kdenlive 1
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,10000,947,947,0,
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,20000,947,947,0,
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,50000,947,947,0,
+tune-c7-video-edit-1,c7-video-edit,editor/app_latency,app,100000,947,947,0,
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,500,609,609,7,serve:kdenlive 7
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,1000,609,609,6,serve:kdenlive 6
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,2000,609,609,5,serve:kdenlive 5
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,5000,609,609,3,serve:kdenlive 3
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,10000,609,609,0,
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,20000,609,609,0,
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,50000,609,609,0,
+tune-c7-video-edit-2,c7-video-edit,editor/app_latency,app,100000,609,609,0,
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,500,731,731,7,serve:kdenlive 7
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,1000,731,731,6,serve:kdenlive 6
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,2000,731,731,4,serve:kdenlive 4
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,5000,731,731,1,serve:kdenlive 1
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,10000,731,731,0,
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,20000,731,731,0,
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,50000,731,731,0,
+tune-c7-video-edit-3,c7-video-edit,editor/app_latency,app,100000,731,731,0,
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,500,587,587,8,serve:kdenlive 8
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,1000,587,587,6,serve:kdenlive 6
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,2000,587,587,5,serve:kdenlive 5
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,5000,587,587,1,serve:kdenlive 1
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,10000,587,587,0,
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,20000,587,587,0,
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,50000,587,587,0,
+tune-c7-video-edit-4,c7-video-edit,editor/app_latency,app,100000,587,587,0,
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,500,673,673,8,serve:kdenlive 8
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,1000,673,673,5,serve:kdenlive 5
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,2000,673,673,4,serve:kdenlive 4
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,5000,673,673,1,serve:kdenlive 1
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,10000,673,673,0,
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,20000,673,673,0,
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,50000,673,673,0,
+tune-c7-video-edit-5,c7-video-edit,editor/app_latency,app,100000,673,673,0,

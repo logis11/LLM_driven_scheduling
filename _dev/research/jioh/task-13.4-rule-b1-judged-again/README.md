@@ -9,9 +9,10 @@ The working files behind sub-task 13.4 (spec `_dev/docs/spec/jioh/task-13.4-rule
 - `runs.py` — runs the experiment spec: the daemon and the simulator through the invocation contract, traces kept, no records.
 - `diagnose.py` — the trace diagnostics: each task's CPU and batch-class share, and per scored term the count of wakes that met a batch-class thread on their path, by cause. Output `diagnostics/`.
 - `reset_at_wait.py` — the measurement for the change to rule B1 (decision 8): on the boot-default runs, each instance's batch-class CPU under today's counter and under one that also resets at a WAIT completed without a block; committed before it is run. Output `reset/`.
+- `second/` — the second reading, after the re-pin to simulator@1507d5c64b93 and the scripts' changes (`experiment.yaml` `repins`, `script_changes`): the runs again, then `static/`, `periodic/` and `diagnostics/` as above, written under `second/`.
 - `test_diagnose.py` — the scripts on a hand-made fixture with a known answer and on the simulator's own trace of it.
 
-The runs' traces are under `runs/task-13.4-class-runs/` (git-ignored), kept until the sub-task closes and deleted on 인지오's word (the spec's invariants).
+The runs' traces are under `runs/task-13.4-class-runs/` and, for the second reading, `runs/task-13.4-second/task-13.4-class-runs/` (git-ignored), kept until the sub-task closes and deleted on 인지오's word (the spec's invariants).
 
 ## Commands
 
@@ -23,6 +24,10 @@ python3 -I runs.py --spec experiment.yaml --machine MACHINE.yaml
 python3 -I diagnose.py --runs runs/task-13.4-class-runs/runs.csv --out diagnostics/ --set core
 python3 -I diagnose.py --runs runs/task-13.4-class-runs/runs.csv --out diagnostics/ --set tuning
 python3 -I reset_at_wait.py --runs runs/task-13.4-class-runs/runs.csv --out reset/ --workers 6
+python3 -I static_reading.py --out second/static/ --workers 6
+python3 -I periodic_class.py --out second/periodic/ --workers 6
+python3 -I diagnose.py --runs runs/task-13.4-second/task-13.4-class-runs/runs.csv --out second/diagnostics/ --set core
+python3 -I diagnose.py --runs runs/task-13.4-second/task-13.4-class-runs/runs.csv --out second/diagnostics/ --set tuning
 python3 -I -m pytest test_diagnose.py -q
 ```
 

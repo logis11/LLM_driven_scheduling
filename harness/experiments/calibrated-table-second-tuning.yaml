@@ -1,0 +1,295 @@
+# The second tuning procedure — the calibrated table (docs/data-contracts.md §10) tuned again per row on the rebuilt
+# driver table tuning set, by the committed tuning procedure (harness/experiments/calibrated-table-tuning.yaml; sub-task
+# 12.4, _dev/docs/spec/jioh/task-12.4-the-tuning-set-and-the-tuning-procedure.md, decisions 1–26, as sub-task 12.6,
+# _dev/docs/spec/jioh/task-12.6-the-pre-run-smoke-and-the-cost-response.md, decision 2, widened its out-of-pick
+# rule), for the third RQ0 gate (sub-task 13.6, _dev/docs/spec/jioh/task-13.6-the-tuning-run-and-the-freeze.md,
+# decisions 1–14; the Phase 13 spec, decision 5). Decision numbers below are the 12.4 spec's unless another spec is
+# named. Committed before any tuning run, after the smoke (13.6 spec, decision 12), its SHA-256 recorded in
+# harness/CHANGELOG.md. A tuning run is any run of a tuning file under a configuration other than the boot default
+# (decision 21). After the commit a program defect is fixed, its version string moves, the pins below move by a
+# changelog entry naming the defect, and every run the fixed program executes is redone under this procedure
+# unchanged; any other change is a deviation, made only on evidence that reads no point's quantity and no
+# judging-file score, by a changelog entry stating the change, its cause and that evidence, and listed under
+# `changes` (decision 22; the Phase 13 spec, decision 5). The tuning set, the grid, the objective and the pick rules
+# never change once a quantity has been read.
+#
+# The grid, the reading, the pick, the identical-pair statement and the table's path and sentences are the first
+# procedure's, carried byte for byte (`carried`; the tuning lint holds each block's parsed value against that file's).
+# The out-of-pick rule's scope is the rule itself here: a failed guard or a wait over 30 s on any scored tuning file
+# takes a point out of every row's pick (13.6 spec, decision 2).
+
+tuning: calibrated-table-second-tuning
+
+carried:
+  path: harness/experiments/calibrated-table-tuning.yaml
+  blocks: [grid, reading, pick, identical_pair, table]
+
+# Decisions 1–5: the tuning set is the manifest `pins.tuning_set` names, the rebuilt tuning set of the corrected
+# foreground model (sub-task 13.3, the third bless), 160 files, five per driver-table cell; a file's cell and core file
+# are its record there (`tuning`). The tool refuses a workload outside the manifest and an artifact whose bytes are not
+# the manifest's. Each tuning file takes its core file's scored terms and weights verbatim
+# (`harness/tools/harness/scoring.py`, `with_tuning`); the scoring spec gains no entry. Read on the rebuilt set at
+# this file's commit, from its plan, no run: 30 scored cells of 150 files, every mode's two cells but the idle mode's,
+# whose 10 files carry no term; 190 terms, every one lower-is-better.
+
+# Decision 6: a point is one configuration applied where the oracle applies its row — the oracle condition under a
+# table whose every row is the point's configuration — under the `focus` telemetry; fixed is the file's run at the
+# primary boot default's point.
+point:
+  condition: oracle
+  telemetry: focus
+boot_default: ostep
+
+# Decisions 8–10. One fixed list of points, the same for every row; every algorithm has points at every cap value.
+# Each block is the product of its `cross` axes (the first slowest), each combination once per entry of `with`;
+# `batch_bandwidth_cap` is the cap, every other key a param; the blocks in order are the grid's order.
+#   MLFQ: the cap, the slice and the boost interval crossed; the queue count and the slice growth each moved alone,
+#     at the schema default slice and boost interval, under each cap.
+#   EDF: the cap and the residual slice crossed. LOTTERY: the slice crossed with the (cap, share) pairs.
+#   FIFO: the cap alone.
+# The two crossings rest on the executor's rules at simulator@1507d5c64b93: the cap reaches a task only while it is in
+# the batch class, which a task enters after one full slice of CPU within a single request, the count starting again
+# at every wait the task completes, a wake already pending included (docs/memos/2026-09-09-batch-class-rule-for-the-
+# simulator.md and its correction of 2026-12-10, stage AI; docs/recognition-vocabulary.md §2); a task is demoted when
+# its CPU within a boost interval reaches the slice (`ostep`).
+# The values on each axis, by one rule, a clause per kind of field (decision 9): every axis holds the schema's two
+# bounds and the schema default (docs/recognition-vocabulary.md §2; daemon/tools/drivertable/config_schema.py); a
+# time field is filled with the 1, 2 and 5 multiples of each decade inside its range; a fraction in four equal steps
+# between its bounds; an integer count takes every integer in its range; a multiplier the powers of two in its range.
+# The cap's axis is its fraction's five values and none, the boot default. The schema's ranges are design and no
+# source grounds a spacing; the rule is design and arithmetic.
+#   slice (MLFQ's top slice, EDF's residual slice, LOTTERY's slice): 0.5, 1, 2, 5, 10, 20, 50, 100 ms
+#   MLFQ boost interval: 10, 20, 50, 100, 200, 500 ms, 1, 2, 5, 10 s
+#   batch bandwidth cap: none, 0.05, 0.275, 0.5, 0.725, 0.95
+#   MLFQ queue count: 2–8; MLFQ slice growth: 1, 2, 4, 8
+#   LOTTERY batch share: 0.01, 0.15, 0.2325, 0.455, 0.6775, 0.90
+# Decision 10: at each cap LOTTERY takes every share on its axis under the cap, and the cap itself as the upper bound
+# of the share's legal range there; under no cap and under 0.95 it takes all six — 29 (cap, share) pairs.
+grid:
+  points: 820                    # MLFQ 534 (480 crossed, 36 queue count, 18 slice growth), EDF 48, LOTTERY 232, FIFO 6
+  blocks:
+    - algorithm: MLFQ            # 480: cap × slice × boost interval
+      cross:
+        batch_bandwidth_cap: [null, 0.05, 0.275, 0.5, 0.725, 0.95]
+        timeslice_us: [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]
+        boost_interval_us: [10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000]
+        num_queues: [3]
+        timeslice_growth: [2]
+    - algorithm: MLFQ            # 36: the queue count moved, under each cap
+      cross:
+        batch_bandwidth_cap: [null, 0.05, 0.275, 0.5, 0.725, 0.95]
+        timeslice_us: [10000]
+        boost_interval_us: [100000]
+        num_queues: [2, 4, 5, 6, 7, 8]
+        timeslice_growth: [2]
+    - algorithm: MLFQ            # 18: the slice growth moved, under each cap
+      cross:
+        batch_bandwidth_cap: [null, 0.05, 0.275, 0.5, 0.725, 0.95]
+        timeslice_us: [10000]
+        boost_interval_us: [100000]
+        num_queues: [3]
+        timeslice_growth: [1, 4, 8]
+    - algorithm: EDF             # 48: cap × residual slice
+      cross:
+        batch_bandwidth_cap: [null, 0.05, 0.275, 0.5, 0.725, 0.95]
+        residual_timeslice_us: [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]
+    - algorithm: LOTTERY         # 232: slice × the 29 (cap, share) pairs
+      cross:
+        timeslice_us: [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]
+      with:
+        - {batch_bandwidth_cap: null, batch_share: 0.01}
+        - {batch_bandwidth_cap: null, batch_share: 0.15}
+        - {batch_bandwidth_cap: null, batch_share: 0.2325}
+        - {batch_bandwidth_cap: null, batch_share: 0.455}
+        - {batch_bandwidth_cap: null, batch_share: 0.6775}
+        - {batch_bandwidth_cap: null, batch_share: 0.9}
+        - {batch_bandwidth_cap: 0.05, batch_share: 0.01}
+        - {batch_bandwidth_cap: 0.05, batch_share: 0.05}
+        - {batch_bandwidth_cap: 0.275, batch_share: 0.01}
+        - {batch_bandwidth_cap: 0.275, batch_share: 0.15}
+        - {batch_bandwidth_cap: 0.275, batch_share: 0.2325}
+        - {batch_bandwidth_cap: 0.275, batch_share: 0.275}
+        - {batch_bandwidth_cap: 0.5, batch_share: 0.01}
+        - {batch_bandwidth_cap: 0.5, batch_share: 0.15}
+        - {batch_bandwidth_cap: 0.5, batch_share: 0.2325}
+        - {batch_bandwidth_cap: 0.5, batch_share: 0.455}
+        - {batch_bandwidth_cap: 0.5, batch_share: 0.5}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.01}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.15}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.2325}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.455}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.6775}
+        - {batch_bandwidth_cap: 0.725, batch_share: 0.725}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.01}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.15}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.2325}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.455}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.6775}
+        - {batch_bandwidth_cap: 0.95, batch_share: 0.9}
+    - algorithm: FIFO            # 6: the cap alone
+      cross:
+        batch_bandwidth_cap: [null, 0.05, 0.275, 0.5, 0.725, 0.95]
+  # The tool refuses a grid that does not hold the boot default, and each algorithm's schema default at each cap
+  # composed as the mapper composes a missing entry (docs/data-contracts.md §10: LOTTERY's batch_share
+  # min(schema default, cap)).
+
+# Decisions 6 and 7: how a point is read.
+reading:
+  # The configuration search's quantity (harness/experiments/rq0-config-search.yaml, `reading`), carried whole: per
+  # scored term, the point's improvement over fixed divided by fixed's value — signed, zero when the improvement is
+  # under the term's floor — weighted over the file's terms by the scoring spec's weights. The floors are the
+  # metrics doc's (docs/harness/metrics.md §10). A row's objective is the mean of the quantity over its cell's
+  # five files.
+  floors: {latency_us: 1000, fraction: 0.01}
+  # Decision 7: a term whose value under fixed is 0 — the division read as its limit. A point that worsens such a
+  # term by the floor or more is out of the pick, listed with the term it worsened; a point that improves such a
+  # term by the floor or more ranks above every point with a finite quantity, such points ordered among themselves
+  # by the term's raw value.
+  zero_fixed: limit
+
+pick:
+  # Decision 11: the pick runs twice per row. Over the whole grid, the picked point gives the row's default
+  # algorithm, that algorithm's parameters and the row's cap. For each other algorithm, the picked point among its
+  # points at that cap gives its entry.
+  # Decision 12: the best point is the one with the highest mean quantity (the first in the grid's order among
+  # equal ones). A point ties with it when the best does not beat it by the floor or more on any term of any of the
+  # cell's files; "scored best" (docs/data-contracts.md §10) is read to the floor.
+  # Decision 13: among the tied points, the one that differs from the boot default in the fewest values — the
+  # algorithm, the cap and each parameter counting one each, every parameter of another algorithm than the boot
+  # default's a value moved; among those, the one with the highest mean quantity; then the first in the grid's order.
+  # Decision 14: an entry no point beats by the floor — its algorithm's schema default at the row's cap tied with
+  # that pick's best — is its algorithm's schema default, `basis: schema-default`. A row where nothing moves is the
+  # boot default whole. The two idle cells carry no scored term, so both idle rows are the boot default.
+  # Decision 16: an algorithm with no surviving point at the row's cap takes its schema default there,
+  # `basis: schema-default`, its justification stating that every point of that algorithm at this cap failed on the
+  # tuning set and naming the failure.
+  # Decision 15, as sub-task 12.6 widened it (decision 2): a point whose run fails a guard of the pinned guard spec,
+  # or holds a wait over 30 s by any of the four readings of simulator/tools/wait_check.py, on any scored tuning file
+  # is out of every row's pick, listed with the file and what it failed (`scope: every-scored-file`). The objective's
+  # rule for a term whose value under fixed is 0 stays per cell; the 10 idle files run the boot default alone and
+  # carry no evidence.
+  out_of_pick:
+    guards: true
+    longest_wait_us: 30000000
+    scope: every-scored-file
+  # Decision 17: the boot default is treated as any other point. Where its run fails a guard, its term values still
+  # serve as the reference the quantity divides by, it is out of the pick, and the row moves to the best surviving
+  # point; the record names the file and the failure. A failure of these guards on any run is a program defect
+  # (decision 22): the reading stops.
+  defect_guards: [determinism, utilisation_sanity]
+
+# Decisions 18 and 19: a mode whose two rows compose byte-identical default configurations keeps the tuned values;
+# each of the two rows carries `field` with the case, and its justification the case's sentence (docs/data-contracts.md
+# §10). Each row is picked alone: no rule reads the other row of its mode. `no-gain-past-the-floor` as sub-task 12.5
+# restated it (_dev/docs/spec/jioh/task-12.5-the-tuning-run-and-the-freeze.md, decision 4): on neither row does the
+# best point beat the boot default by the floor. Two scored rows of one configuration are both moved or both at the
+# boot default, a row stays at the boot default exactly when its best point does not beat it by the floor, and a
+# mode's two cells are both scored or both not on the rebuilt set (the idle mode's two alone carry no term): the three
+# cases cover every identical pair on this tuning set. A pair of one scored row and one without a term stops the tool.
+identical_pair:
+  field: identical_pair
+  sentence: "The attribute showed no effect on this mode on the tuning set: {case}."
+  cases:
+    no-scored-term: "no scored term — neither row's tuning files carry a term"
+    no-gain-past-the-floor: "no gain past the floor — on neither row does the best point beat the boot default by the floor"
+    the-same-tuned-point: "the same tuned point — both rows moved, to the same configuration"
+
+# Decision 23: the calibrated table is the tool's output, byte for byte — every value, every `basis`, the
+# identical-pair field and every justification sentence, in these words; nothing is edited by hand before the
+# freeze, and re-reading the recorded points reproduces its bytes.
+table:
+  path: daemon/driver-table/calibrated.yaml
+  justification:
+    row_moved: >-
+      Tuned on the cell's {files} tuning files: the picked point {point}, mean quantity {quantity} over the boot
+      default; the best point {best} at {best_quantity}, {tied} point(s) tied with it to the floor.
+    row_boot: >-
+      On the cell's {files} tuning files no point was picked over the boot default: the best point {best} at mean
+      quantity {best_quantity}, the boot default tied with it to the floor. The row is the boot default whole.
+    row_no_terms: >-
+      The cell's {files} tuning files carry no scored term. The row is the boot default whole.
+    row_boot_out: >-
+      The boot default is out of the pick on this cell: {failures}.
+    entry_default: >-
+      The row's picked point, {point}.
+    entry_tuned: >-
+      The picked point among {algorithm}'s {candidates} surviving points at the row's cap: {point}, mean quantity
+      {quantity}; the best {best} at {best_quantity}, {tied} point(s) tied with it to the floor.
+    entry_failed: >-
+      Every point of {algorithm} at this cap failed on the tuning set: {failures}.
+
+# Decision 25: beside each row's mean the record prints the row's spread across its five draws; for each picked row
+# the longest wait on each of its five files, marking any over the third RQ0 gate spec's longest-wait line's reopen
+# condition (harness/experiments/rq0-third-gate.yaml, `reopen_us`). 13.6 spec, decision 4, the deviation under
+# `changes`: per picked row and tuning file, each latency term's row count and censored count under the boot default
+# and under the picked point (`censored_counts`); no rule reads them. Decision 24: the traces are deleted as the run
+# goes, the run's records and aggregates with them once its guards, its waits and its term values are read, each
+# finished run's outcome kept in its run directory (`outcome.json`), which a restart reads in place of the run.
+# Committed beside this file (`calibrated-table-second-tuning/`; 12.5 spec, decision 5): the record, the points file
+# and the waits file gzipped — `record.json.gz`, `points.csv.gz`, `waits.csv.gz` — each hash stated over its
+# uncompressed bytes, the record's rendering `record.md`, and the per-run trace hash list `runs.sha256.csv`; the table
+# is re-read from them.
+record:
+  reopen_us: 15000000
+  delete_traces: true
+  delete_records: true
+  censored_counts: true
+
+# Decision 22: every program-defect redo and every deviation, each with its harness changelog entry; a deviation with
+# its cause and the evidence it was made on, which reads no point's quantity and no judging-file score.
+changes:
+  defects: []
+  deviations:
+    - date: "2026-12-11"
+      what: >-
+        The tuning record prints, per picked row and tuning file, each latency term's row count and censored count
+        under the boot default and under the picked point (`record.censored_counts`; tools/harness/tuning.py,
+        term_counts and censored_counts; the points file's columns rows and censored_rows). No rule reads the counts:
+        the objective is carried unchanged, a scored wake never served entering its latency term as the scorer writes
+        it, at the serving thread's end minus the wake time, a lower bound (13.6 spec, decision 4).
+      cause: >-
+        On the corrected foreground model a replayed serving thread can run to its recorded departure with scored
+        wakes never served (the third RQ0 gate spec's handed limits; sub-task 13.4's record,
+        _dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md): Kdenlive's app_latency under the boot default in
+        each tune-c7-transcode file and VS Code's input_latency in tune-c7-compile-1, -2 and -3. The value every point
+        is divided by rests on such rows wherever the boot default leaves wakes unserved, and the record shows how many.
+      evidence: >-
+        Sub-task 13.4's record of the wakes never served, a count of wakes read off traces under the boot default and
+        the row's cap, and the scorer's rule for a censored latency row (docs/harness/metrics.md §8: a censored row
+        enters as its lower bound). No point's quantity read, no judging-file score read.
+      changelog: "harness/CHANGELOG.md, 2026-12-11 — the second tuning procedure committed"
+
+statements:
+  - id: limits
+    text: >
+      The tuning set is a second sample of the same 32 designs. A row cannot combine a moved queue count or slice
+      growth with a moved slice or boost interval. The spacing rule and the schema's ranges are design; no source
+      grounds them. A non-default entry can be one that failed a guard on its own row's tuning files (decision 16);
+      it is left to the RQ3 experiment spec's session, where llm_algo first runs. Each row is tuned alone on its own
+      cell's five files; the objective does not read the third RQ0 gate's gap between oracle and
+      oracle_attribute_flipped, and no point is scored on the files of the other cell of its mode, where the gate
+      applies it as the flipped row. No rule reads the other row of a mode, and among tied points the pick takes the
+      one that moves the fewest values from the boot default, so a mode's two rows can compose one configuration; the
+      third RQ0 gate counts a judging file on such a pair as not meeting g, with K unchanged. A scored wake never
+      served enters its latency term at the serving thread's end minus the wake time, a lower bound; the value every
+      point is divided by rests on such rows wherever the boot default leaves wakes unserved, and the record prints
+      the counts.
+  - id: before-the-commit
+    text: >
+      Before this file's commit the tool was tested on the harness's hand fixtures, and the 160 tuning files ran
+      once under the boot default through the tool's full pipeline, read for guards, waits and cost alone, their
+      scores unopened. That smoke leads only to a program defect fix or a change to how the run is executed; it
+      changes neither the set, the grid nor a rule (decision 21; 13.6 spec, decisions 3, 5 and 12).
+
+# SHA-256 of the files the procedure reads, at its commit: the rebuilt tuning set's manifest; the scoring spec and the
+# guard spec 1.5 the third RQ0 gate spec pins; the boot default. The third RQ0 gate spec at its first pin, the commit
+# that pins it before any tuning run. The two program versions the third RQ0 gate spec pins; the runner refuses a
+# machine configuration naming others.
+pins:
+  tuning_set:      {path: dataset/build.tuning-set.manifest.json, sha256: 955fbde26ae3a66f32c6afb7bad80eb8997221dd732177152e4d25c4e4dcdc70}
+  scoring_spec:    {path: harness/scoring/scoring-spec.yaml, sha256: c85f0a4a8ec34f3d01882730d752f14149568bbb61a252549cc9363e9162df56}
+  guard_spec:      {path: harness/guards/guard-spec.yaml, version: "1.5", sha256: 09c0bba59278db9a121ba3e739451ecde8e89d841d035231f93d07676e9d512a}
+  boot_default:    {path: harness/boot-defaults/ostep.json, sha256: 82136e22967c575ae00dd9acaea9e509538a69f927f95c394d444ee17abbf771}
+  third_gate_spec: {path: harness/experiments/rq0-third-gate.yaml, commit: fd7f0c8e, sha256: 6c867626e70b3c506d0ed68c22e1e0cc9bbb7a6eb3bd51098415890f8b59f421}
+  simulator:       {version: simulator@1507d5c64b93}
+  daemon:          {version: daemon@5db07b22fe7e}

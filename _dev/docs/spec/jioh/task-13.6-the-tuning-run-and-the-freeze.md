@@ -32,6 +32,8 @@ The `grid`, `reading`, `pick`, `identical_pair` and `table` blocks are carried b
 
 The upper wall projection is taken from the smoke (decision 12). At or under 80 hours the run launches with no further decision. Over it, only how the run is executed changes — the worker counts, the heavy threshold — inside the memory the smoke measures. Still over, the run does not launch and the projection goes to 인지오. The grid, the tuning set and the objective are never thinned on cost.
 
+*Amended 2026-12-11: the smoke projected 137 hours at 4 light and 3 heavy workers, heavy at 50 MB, and 106 hours at best within the machine's 16 GB; 인지오 accepted the longer wall for this run, executed at 3 light and 2 heavy workers, heavy at 150 MB.*
+
 ### 4. The objective, and a wake never served
 
 The objective is carried unchanged: a scored wake never served enters its latency term as the scorer writes it, at the serving thread's end minus the wake time, a lower bound. The tuning record prints, per picked row and tuning file, each latency term's row count and censored count under the boot default and under the picked point. No rule hangs on the counts. The record's new lines are entered as the new file's deviation, before any tuning run.

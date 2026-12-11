@@ -53,8 +53,10 @@ BOOT_SCHEMA = search.BOOT_SCHEMA
 CONFIG_SCHEMA = REPO / "daemon" / "tools"
 
 PINS = ("tuning_set", "scoring_spec", "guard_spec", "boot_default")
+GATE_PINS = ("second_gate_spec", "third_gate_spec")   # the RQ0 gate spec a procedure is tuned for, at its first pin
+LATENCY = ("input_latency", "app_latency")
 POINT_COLUMNS = ("workload_id", "point", "order", "algorithm", "batch_bandwidth_cap", "params", "out",
-                 "entity", "metric", "aggregate", "direction", "weight", "value", "censored")
+                 "entity", "metric", "aggregate", "direction", "weight", "value", "censored", "rows", "censored_rows")
 SMOKE_COLUMNS = ("workload_id", "mode", "background_wanted", "seconds", "peak_rss_mb", "bytes", "kept_bytes",
                  "trace_bytes", "guards_failed", "longest_wait_us", "wait_kind", "wait_task", "over")
 WAIT_COLUMNS = ("workload_id", "point") + search.WAIT_COLUMNS[2:]
@@ -195,9 +197,17 @@ def _is_ancestor(root, commit) -> bool:
                           capture_output=True).returncode == 0
 
 
+def gate_pin(proc) -> Tuple[str, dict]:
+    """(the pin's name, the pin): the RQ0 gate spec the procedure is tuned for, at its first pin — the second
+    (sub-task 12.4) or the third (sub-task 13.6)."""
+    pins = proc.get("pins") or {}
+    named = [n for n in GATE_PINS if n in pins]
+    return (named[0], pins[named[0]] or {}) if named else (GATE_PINS[0], {})
+
+
 def pin_errors(proc, root) -> List[str]:
-    """Each file pin against its bytes; the guard spec's version; the second RQ0 gate spec at its first pin, the
-    pinned commit an ancestor of HEAD holding the pinned bytes."""
+    """Each file pin against its bytes; the guard spec's version; the RQ0 gate spec at its first pin, the pinned
+    commit an ancestor of HEAD holding the pinned bytes."""
     root = pathlib.Path(root)
     errors = []
     pins = proc.get("pins") or {}
@@ -216,15 +226,34 @@ def pin_errors(proc, root) -> List[str]:
         version = str((yaml.safe_load(gpath.read_text()) or {}).get("version"))
         if version != str(gpin["version"]):
             errors.append(f"pins/guard_spec: version {version!r} != pinned {gpin['version']!r}")
-    second = pins.get("second_gate_spec") or {}
-    data = _git_show(root, second.get("commit", ""), second.get("path", ""))
+    name, gate = gate_pin(proc)
+    data = _git_show(root, gate.get("commit", ""), gate.get("path", ""))
     if data is None:
-        errors.append(f"pins/second_gate_spec: no {second.get('path')!r} at commit {second.get('commit')!r}")
-    elif hashlib.sha256(data).hexdigest() != second.get("sha256"):
-        errors.append(f"pins/second_gate_spec: {second.get('path')} at {second.get('commit')} is not the pinned bytes")
-    elif not _is_ancestor(root, second["commit"]):
-        errors.append(f"pins/second_gate_spec: commit {second['commit']} is not an ancestor of HEAD")
+        errors.append(f"pins/{name}: no {gate.get('path')!r} at commit {gate.get('commit')!r}")
+    elif hashlib.sha256(data).hexdigest() != gate.get("sha256"):
+        errors.append(f"pins/{name}: {gate.get('path')} at {gate.get('commit')} is not the pinned bytes")
+    elif not _is_ancestor(root, gate["commit"]):
+        errors.append(f"pins/{name}: commit {gate['commit']} is not an ancestor of HEAD")
     return errors
+
+
+def canonical_block(value) -> str:
+    """A block's parsed value as canonical JSON — what decision 2's check (sub-task 13.6) holds byte for byte."""
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def carried_errors(proc, root) -> List[str]:
+    """Sub-task 13.6, decision 2: each block `carried` names, its parsed value the same as the earlier file's,
+    byte for byte in canonical JSON."""
+    carried = proc.get("carried")
+    if not carried:
+        return []
+    path = pathlib.Path(root) / carried["path"]
+    if not path.is_file():
+        return [f"carried: {carried['path']!r} is not a file under {root}"]
+    earlier = load_procedure(path)
+    return [f"carried: the block {b!r} is not {carried['path']}'s" for b in carried["blocks"]
+            if b not in proc or b not in earlier or canonical_block(proc[b]) != canonical_block(earlier[b])]
 
 
 def grid_errors(proc, boot_config) -> List[str]:
@@ -270,6 +299,7 @@ def lint_procedure(proc, root) -> List[str]:
     if errors:
         return errors
     errors += pin_errors(proc, root)
+    errors += carried_errors(proc, root)
     boot_path = root / proc["pins"]["boot_default"]["path"]
     if not boot_path.is_file():
         return errors
@@ -416,7 +446,8 @@ def work(run: runner.RunSpec, ctx: TuneContext) -> dict:
     trace = run_dir / "trace.jsonl.gz"
     out["waits"] = search.wait_reading(trace, ctx.t_ends[run.workload_id], ctx.wait_floor)
     terms = ctx.terms.get(run.workload_id) or []
-    out["terms"] = search.term_values(rows, terms, f"{run.workload_id}/{run.name}") if terms else []
+    out["terms"] = term_counts(rows, terms, search.term_values(rows, terms, f"{run.workload_id}/{run.name}")
+                               if terms else [])
     del rows
     out["trace_sha256"] = (run_dir / "trace.rerun.sha256").read_text().split()[0]
     out["trace_bytes"] = trace.stat().st_size
@@ -433,6 +464,23 @@ def work(run: runner.RunSpec, ctx: TuneContext) -> dict:
     tmp.write_text(json.dumps(doc, indent=1, default=str) + "\n")
     tmp.replace(run_dir / "outcome.json")
     return {k: out[k] for k in OUTCOME_KEYS}
+
+
+def term_counts(agg_rows, terms, values) -> List[dict]:
+    """Each term's value (`search.term_values`, in the terms' order) with, for a latency term, its row count and its
+    censored count in the run's aggregates — the `count` and `censored_count` rows beside the term's own key
+    (docs/harness/metrics.md §8) — sub-task 13.6, decision 4; empty for any other term."""
+    index = scorer._runs(agg_rows)
+    run = next(iter(index.values())) if len(index) == 1 else {}
+    out = []
+    for term, v in zip(terms, values):
+        rows = censored = ""
+        if term["metric"] in LATENCY:
+            key = scorer._term_key(term)
+            rows = int(run.get(key[:2] + ("count",) + key[3:], 0))
+            censored = int(run.get(key[:2] + ("censored_count",) + key[3:], 0))
+        out.append({**v, "rows": rows, "censored_rows": censored})
+    return out
 
 
 _CTX: Optional[TuneContext] = None
@@ -691,8 +739,8 @@ def write_outputs(plan_: Plan, outcomes: Dict[tuple, dict], exp_dir):
                 "params": json.dumps(p.config["params"], sort_keys=True, separators=(",", ":")),
                 "out": "; ".join(out_reasons(o, plan_.proc))}
         for t in o["terms"]:
-            rows.append({**base, **{k: t[k] for k in ("entity", "metric", "aggregate", "direction", "weight",
-                                                       "value", "censored")}})
+            rows.append({**base, **{k: t.get(k, "") for k in ("entity", "metric", "aggregate", "direction", "weight",
+                                                               "value", "censored", "rows", "censored_rows")}})
     write_csv(rows, POINT_COLUMNS, exp_dir / "points.csv")
 
 
@@ -728,9 +776,13 @@ def read_points(path) -> Dict[str, Dict[str, dict]]:
     with _open_text(path) as f:
         for r in csv.DictReader(f):
             p = out.setdefault(r["workload_id"], {}).setdefault(
-                r["point"], {"values": [], "censored": [], "out": [x for x in r["out"].split("; ") if x]})
+                r["point"], {"values": [], "censored": [], "counts": [],
+                             "out": [x for x in r["out"].split("; ") if x]})
             p["values"].append(Fraction(r["value"]))
             p["censored"].append(int(r["censored"]))
+            if r.get("rows"):        # a latency term's row and censored counts (sub-task 13.6, decision 4)
+                p["counts"].append({"entity": r["entity"], "metric": r["metric"], "aggregate": r["aggregate"],
+                                    "rows": int(r["rows"]), "censored_rows": int(r["censored_rows"])})
     return out
 
 
@@ -1069,11 +1121,29 @@ def table_bytes(plan_: Plan, rows, proc_sha, points_sha) -> bytes:
     return (header + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120)).encode("utf-8")
 
 
-def record_rows(plan_: Plan, rows: Dict[tuple, dict], waits: Dict[tuple, int]) -> List[dict]:
+def censored_counts(plan_: Plan, r: dict, points) -> List[dict]:
+    """Sub-task 13.6, decision 4: per file of a scored row, each latency term's row count and censored count under
+    the boot default and under the picked point, from the points file; no rule reads them."""
+    out = []
+    for w in r["files"]:
+        boot, picked = points[w][plan_.boot]["counts"], points[w][r["point"]]["counts"]
+        if len(boot) != len(picked):
+            raise TuningError(f"{w}: the points file holds the latency terms' counts on one of the boot default and "
+                              f"{r['point']} alone")
+        out.append({"workload_id": w, "terms": [
+            {"entity": b["entity"], "metric": b["metric"], "aggregate": b["aggregate"],
+             "boot": {"rows": b["rows"], "censored_rows": b["censored_rows"]},
+             "picked": {"rows": p["rows"], "censored_rows": p["censored_rows"]}} for b, p in zip(boot, picked)]})
+    return out
+
+
+def record_rows(plan_: Plan, rows: Dict[tuple, dict], waits: Dict[tuple, int], points=None) -> List[dict]:
     """Decision 25: per row the picked point, its mean and its spread across the five draws, the longest wait on
     each file under the picked point marked against the reopen condition, the ties, the entries and the points out
-    of the pick."""
+    of the pick; where the procedure's `record.censored_counts` asks it (sub-task 13.6, decision 4), each latency
+    term's row and censored counts under the boot default and the picked point."""
     reopen = int(plan_.proc["record"]["reopen_us"])
+    counts = bool(plan_.proc["record"].get("censored_counts"))
     out = []
     for cell in sorted(rows, key=lambda c: (c[0], not c[1])):
         r = rows[cell]
@@ -1092,6 +1162,8 @@ def record_rows(plan_: Plan, rows: Dict[tuple, dict], waits: Dict[tuple, int]) -
                                           **({"tied": len(e["pick"].tied), "read": e["pick"].candidates}
                                              if e["pick"].point else {"failed": len(e.get("failed") or [])})}
                                       for a, e in r["entries"].items()}})
+            if counts:
+                entry["censored_counts"] = censored_counts(plan_, r, points)
         entry["longest_waits"] = [{"workload_id": w, "longest_us": waits.get((w, r["point"])),
                                    "over_reopen": (waits.get((w, r["point"])) or 0) > reopen}
                                   for w in r["files"] if (w, r["point"]) in waits]
@@ -1123,7 +1195,7 @@ def read(proc_path, exp_dir, root) -> Tuple[dict, bytes]:
               "pins": proc["pins"], "points": len(plan_.points), "files": len(plan_.workloads),
               "boot_default": plan_.boot, "floors": proc["reading"]["floors"],
               "reopen_us": proc["record"]["reopen_us"],
-              "rows": record_rows(plan_, rows, waits),
+              "rows": record_rows(plan_, rows, waits, points),
               "identical_pairs": {m: c for m, c in cases.items() if c},
               "changes": proc.get("changes") or {}, "statements": proc.get("statements") or []}
     validate_record(record)
@@ -1183,6 +1255,14 @@ def render(record) -> str:
         lines += [_table(["file", "longest wait (µs)", "over the reopen condition"],
                          [[f"`{x['workload_id']}`", x["longest_us"], x["over_reopen"]]
                           for x in r["longest_waits"]]), ""]
+        if r.get("censored_counts"):
+            lines += ["Each latency term's rows and censored rows, under the boot default and the picked point "
+                      "(a censored row enters its term at the serving thread's end minus the wake time, a lower "
+                      "bound):", ""]
+            lines += [_table(["file", "term", "rows (boot)", "censored (boot)", "rows (picked)", "censored (picked)"],
+                             [[f"`{c['workload_id']}`", f"{t['entity']} {t['metric']} {t['aggregate']}",
+                               t["boot"]["rows"], t["boot"]["censored_rows"], t["picked"]["rows"],
+                               t["picked"]["censored_rows"]] for c in r["censored_counts"] for t in c["terms"]]), ""]
         if r["boot_out"]:
             lines += ["The boot default is out of the pick: " + "; ".join(
                 f"`{w}`: {', '.join(v)}" for w, v in r["boot_out"].items()) + ".", ""]

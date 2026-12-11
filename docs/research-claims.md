@@ -1,5 +1,5 @@
 # Research Claims and Questions
-> Status: normative · Created 2026-08-23 · Updated 2026-11-29
+> Status: normative · Created 2026-08-23 · Updated 2026-12-11
 
 What this project asserts, what would falsify it, and what it does not claim.
 
@@ -96,7 +96,17 @@ time, on the dataset's model of the foreground once corrected (the route
 change, 2026-11-29, `rq0-run-record.md`): on 13 of the 19 judging files the
 scored foreground is an application the dataset carries as one merged task,
 a measured model defect; the second verdict stands as run, and the read-only
-configuration search the statement names is superseded. Link 2 by
+configuration search the statement names is superseded. The third RQ0 gate
+spec (`harness/experiments/rq0-third-gate.yaml`, first pin 2026-12-11) reads
+link 1 at the attribute level, the mode held and the attribute flipped:
+`oracle_attribute_flipped`, the ground truth's mode with `background_wanted`
+negated, against perfect recognition, on the same 19 judging files, K = 10 and
+g = 0.5, a judging file's two rows its scored segment's and the same mode's
+with the attribute flipped. `random` against perfect recognition is kept as a
+reporting line the verdict never reads. A pass would show link 1 at the
+attribute level on this dataset and the frozen table, on the third asking,
+reported with the two earlier fails beside it; a fail is final for that gate.
+Link 2 by
 its headroom-count line: a difference invisible to behavioural observation is,
 in RQ0's terms, headroom — the oracle improving on `fixed`, the boot default
 that schedules by behaviour alone, on a term the scoring spec defines — and

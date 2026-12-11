@@ -47,17 +47,21 @@ python3 daemon.py --workload   /abs/…/c2-p1a.workload.json \
 ```
 
 Every flag is required, `--seed` exactly for a drawing condition, nothing goes to standard
-output, and exit 0 means both files were written (`docs/data-contracts.md` §11). The five
+output, and exit 0 means both files were written (`docs/data-contracts.md` §11). Four
+conditions take no model: `fixed`, `oracle`, `random`, and `oracle_attribute_flipped` — the
+ground truth's mode with `background_wanted` negated at every query point, one run per file,
+falling back where `oracle` does; the third RQ0 gate's compared arm (2026-12-11, sub-task
+13.5). The five
 conditions that need a recognizer — `shipped_catalogue`, `strongest_name_table`,
 `llm_vocab`, `llm_algo`, `llm_full` — exit non-zero saying so. Each is one function away:
 the seat is `RECOGNIZERS`, a map from condition name to a function from one telemetry
 snapshot to a proposal.
 
 **Not here**: no LLM client, no record/replay store, no hold time or hysteresis, and no
-clamping path — `oracle` and `random` compose their configurations from the driver table,
+clamping path — `oracle`, `oracle_attribute_flipped` and `random` compose their configurations from the driver table,
 so they are valid by construction, and `fixed` emits the boot default alone; only
 `unmodified` and `fallback` are ever emitted. The validator seat exists and the configurations
-`oracle` and `random` compose pass through it; a `clamped` or `held` entry needs a recognizer
+`oracle`, `oracle_attribute_flipped` and `random` compose pass through it; a `clamped` or `held` entry needs a recognizer
 that can produce one.
 
 **Verified** (2026-10-20): byte-identical to the harness's reference mock
@@ -65,7 +69,10 @@ that can produce one.
 spec) over 25 workloads × 3 conditions × 2 telemetry shapes, 150/150 — schedules and logs
 both. Again on 2026-11-21, on `daemon@62c71f0d2de0`: every one of the 51 core files × the three
 conditions (`random` at seed 1) × both telemetry shapes, 306/306 byte-identical to the mock and
-to their own rerun (`_dev/research/jioh/task-11.5-docs-sweep/daemon-milestone-check.json`). End to end into the simulator: `fixed` and `oracle` schedules on `c2-p1a`,
+to their own rerun (`_dev/research/jioh/task-11.5-docs-sweep/daemon-milestone-check.json`). Again on
+2026-12-11, on `daemon@5db07b22fe7e`: the 51 core files under the calibrated and the prior table × both
+telemetry shapes × `fixed`, `oracle`, `oracle_attribute_flipped` and `random` at seed 7, 816/816
+byte-identical to the mock (`harness/CHANGELOG.md`, 2026-12-11). End to end into the simulator: `fixed` and `oracle` schedules on `c2-p1a`,
 `c1-gaming` and `c2-p2b` run through `simulator/src/sim`, every entry reaching a
 `config_applied` line. `tools/tests/test_daemon.py` pins the contract invariants: the
 telemetry rules that place the query points, one schedule entry per query point, the log's

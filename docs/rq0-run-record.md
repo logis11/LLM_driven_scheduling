@@ -1,8 +1,8 @@
 # The RQ0 run
 
-> Status: record · Created 2026-11-18 · Updated 2026-12-10
+> Status: record · Created 2026-11-18 · Updated 2026-12-11
 
-The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening, the route change after it, the gate asked a third time, and where the audit placed the cause.
+The record of the RQ0 run: the full matrix of the RQ0 gate spec (`harness/experiments/rq0-gate.yaml`) on the gated simulator and the real daemon, run once, cold, and its verdict read after the blind reading (sub-task 10.5, `_dev/docs/spec/jioh/task-10.5-the-rq0-run.md`). A rerun is appended below, and the second RQ0 gate run, on the calibrated table, in its own dated section at the end, with a finding after its opening, the route change after it, the gate asked a third time, where the audit placed the cause, the correction, rule B1 judged again, and the third RQ0 gate spec's first pin.
 
 ## The outcome
 
@@ -454,3 +454,15 @@ The executor's two class rules, rule B1 (the batch class) and rule B2 (the perio
 **Stated limits, handed to sub-task 13.5** (the 13.4 spec's decisions 9 and 10; 인지오, 2026-12-10): a serving thread's single request run past the slice is in the batch class, rule B1's own case — VS Code's of 100–181 ms, Thunderbird's send, GIMP's filter, Kdenlive's of 50–75 ms; the batch class's other threads of a scored application, off its path — `kdenlive_render`'s, VS Code's workers; LOTTERY leaving a non-batch serving thread undrawn until its recorded departure, a cause outside the two rules — 7 to 382 scored wakes unserved per run in the render, video-edit and compile files under the LOTTERY rows.
 
 **The results already seen, added to.** The class quantity the 13.4 spec's decision 7 names — scored wakes that met a batch-class thread on their path — was read on the corrected model over the 498 runs of the core and tuning files, twice: 2,746,978 of the core set's 5,381,382 scored wakes and 4,424,528 of the tuning set's 5,261,404 on `simulator@1a750f1a7585`, 2,684,665 and 4,388,515 on `simulator@1507d5c64b93`; of them, in the runs where a cap, LOTTERY or EDF acts, 1,273,483 and 2,199,030, then 1,274,062 and 2,164,443. Each run's CPU and batch-class CPU per task was read with them. No latency value, miss count, record or score was computed.
+
+### 2026-12-11 — the third RQ0 gate spec's first pin (sub-task 13.5)
+
+The third RQ0 gate spec (`harness/experiments/rq0-third-gate.yaml`; `_dev/docs/spec/jioh/task-13.5-the-third-rq0-gate-spec.md`), at its first pin: the commit on main that adds it and this entry, SHA-256 `6c867626e70b3c506d0ed68c22e1e0cc9bbb7a6eb3bd51098415890f8b59f421` (`harness/CHANGELOG.md`, 2026-12-11). After the rebuild and before the tuning run (sub-task 13.6) produces a score; its driver table pinned by its path alone, `daemon/driver-table/calibrated.yaml`. No score on the corrected model read.
+
+**What differs from the second RQ0 gate spec.**
+- **The compared arm.** Link 1 is read at the attribute level, the mode held and the attribute flipped: `oracle_attribute_flipped`, the ground truth's mode with `background_wanted` negated at every telemetry set change, one run per file, against `oracle`. A judging file's two rows are its scored segment's row and the same mode's row with the attribute flipped, read off the pinned table; `c2-p1a` and `c2-p3a` are read against their own mode's `false` row, not the row across their pair. The 19 judging files, K = 10, g = 0.5, the gap's formula and the no-headroom rule are carried.
+- **`random`** is a reporting line, read by the second gate's criterion word for word on the 19 judging files at N = 100; the verdict never reads it.
+- **The programs and specs pinned**: `simulator@1507d5c64b93` (stages AI and AJ, sub-task 13.4); `daemon@5db07b22fe7e`, with the new condition, byte-identical to the mock on the 51 core files (816 runs); the scoring spec with `c3-workday`'s mailer term reading `app_latency`; the guard spec 1.5; the third bless's manifests.
+- **The run matrix**: 2,797 runs — the 51 core files under `fixed`, `oracle` and `oracle_attribute_flipped` (153), `random` on the judging files (1,900), the 78 variants under the three conditions (234), the sweep's `fixed` reruns (510).
+- **New statements**: the third asking — the two earlier verdicts standing, what was seen before the spec, what is the same and what differs, the compared arm changed after the second verdict was seen with no direction of its effect claimed; the five limits handed from sub-task 13.4, their counts on `simulator@1507d5c64b93` (`_dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md`); what a pass and what a fail lead to — a fail final for this gate, the second spec's same clause crossed once and disclosed, no reopen clause.
+

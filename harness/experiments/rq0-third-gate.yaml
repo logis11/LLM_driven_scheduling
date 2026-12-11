@@ -1,0 +1,955 @@
+# The third RQ0 gate spec — the RQ0 gate asked a third time, on the dataset's model of the foreground corrected
+# and the calibrated table tuned again (Phase 13 spec, _dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-
+# rq0-gate-asked-again.md, decision 6; sub-task 13.5, _dev/docs/spec/jioh/task-13.5-the-third-rq0-gate-spec.md,
+# decided 2026-12-11). A file of its own beside the first gate's, harness/experiments/rq0-gate.yaml, and the
+# second's, harness/experiments/rq0-second-gate.yaml, whose runs and verdicts stand as run (docs/rq0-run-record.md).
+# Executable data: the runner reads the generic part as its run matrix, the RQ0 gate evaluator reads the whole
+# file and writes the report. Every number here has its reason beside it — in `reasons`, in `statements`, or in
+# the comment on its line.
+#
+# Two pins (statement `first-and-final-pin`). The first pin is the commit on main that adds this file, before the
+# tuning run (sub-task 13.6) produces a score, its SHA-256 recorded in harness/CHANGELOG.md; it pins the driver
+# table by its path alone, and the runner refuses to run it. The final pin, after the pre-run smoke's responses
+# (sub-task 13.7), is a second changelog entry recording the file's new SHA-256; tools/pin_diff.py checks it
+# against the first-pin commit. The tuning run's record names the first pin's commit and this file's SHA-256 at it.
+#
+# Committed 2026-12-11 by 인지오.
+
+experiment: rq0-third-gate
+
+# The criterion's three conditions (statement `compared-arm`), and `random`, which the random_reading line alone
+# reads, on the judging files alone (statement `random-line`).
+conditions: [fixed, oracle, oracle_attribute_flipped, random]
+
+# The telemetry shape shown to the recognizer (data-contracts §5, rule 6; 9.17): the
+# name → count multiset with the focus holder. The gate's four conditions read no
+# telemetry, so one shape is run.
+telemetry: [focus]
+
+# N, the random_reading line's — statement `n-grounding`
+seed_count: 100
+
+# The primary is the values OSTEP chapter 8's worked examples use — three queues and
+# a 10 ms top slice (Example 1), doubling per level (Figure 8.6), a 100 ms boost
+# (Figure 8.4) (recognition-vocabulary §2, 2026-09-11; 9.11 D8). A task is demoted
+# when its CPU at a level since its last boost or demotion reaches the slice (OSTEP
+# §8.4's Rule 4; the simulator guide §5 rule 4), so a periodic task's demotion edge
+# is its CPU per 100 ms boost interval: at the primary the measured call is demoted
+# in 0.98 of its boost intervals and the video player in 0.89, no chain task of the
+# gaming base (the reference simulator, 2026-10-31;
+# _dev/research/jioh/2026-10-31-demotion-edges/). Each alternative is the same
+# configuration with only the top slice changed; the reason for each point is on
+# the sensitivity line below (statement `boot-default-sweep`).
+boot_defaults:
+  primary: ostep
+  alternatives: [ostep-slice-500us, ostep-slice-700us, ostep-slice-1200us, ostep-slice-2000us,
+                 ostep-slice-5000us, ostep-slice-7000us, ostep-slice-12000us, ostep-slice-20000us,
+                 ostep-slice-30000us, ostep-slice-100000us]
+
+# The first gate's file lists, carried as they are (statement `carried-dropped-redefined`).
+# The comments below are the second spec's; statement `judging-set` re-reads them on the corrected build.
+# Judging (19): the first gate's judging set, carried by reference (statement
+# `judging-set`): a file judges when it is one side of a label-varying pair and its
+# scored term registers the rows' difference by design (7.7, 2026-09-10; RQ0
+# preparation notes §8), applied to the rebuilt files on 2026-10-09: the C2 pairs'
+# normal-class halves, the four batch C1 bases whose job the row's share reaches,
+# and the C7 counterparts with a term the row choice can move. Reporting (32): every
+# other coreset file — the interactive and periodic C1 bases, c1-gaming on its own
+# line, the idle pair, the six files holding idle-class work (statement
+# `idle-class-files`), c7-mail (its cut holds no keystroke), c7-media (no headroom
+# on the measured tables), C3, C4, C5 and C6, which run and report but are excluded from
+# Layer-2 aggregation, and the bounding variant c2-p2a-idle (the bounding pair
+# line). Variants (statement `sensitivity-lines`): rebuilt judging files the lines
+# read, run under the primary boot default alone, never judged.
+files:
+  judging: [c2-p1a, c2-p2a, c2-p2b, c2-p3a,
+            c1-compile, c1-ml-train, c1-render, c1-transcode,
+            c7-browsing, c7-office, c7-dev, c7-photo, c7-meeting, c7-gaming, c7-video-edit,
+            c7-compile, c7-ml-train, c7-render, c7-transcode]
+  reporting: [c1-browsing, c1-office, c1-mail, c1-dev, c1-photo, c1-meeting, c1-media, c1-video-edit,
+              c1-gaming, c1-idle, c7-idle,
+              c1-indexing, c7-indexing, c2-p1b, c1-backup, c7-backup, c2-p3b,
+              c7-mail, c7-media,
+              c3-creation, c3-evening, c3-workday, c4-compile, c4-gaming, c4-office,
+              c5-t4, c5-t5, c6-alias, c6-dual, c6-fold, c6-spoof,
+              c2-p2a-idle]
+  variants: [c2-p1a@venue-x0.8, c2-p2a@venue-x0.8, c2-p2b@venue-x0.8, c2-p3a@venue-x0.8,
+             c1-compile@venue-x0.8, c1-ml-train@venue-x0.8, c1-render@venue-x0.8, c1-transcode@venue-x0.8,
+             c7-browsing@venue-x0.8, c7-office@venue-x0.8, c7-dev@venue-x0.8, c7-photo@venue-x0.8,
+             c7-meeting@venue-x0.8, c7-gaming@venue-x0.8, c7-video-edit@venue-x0.8, c7-compile@venue-x0.8,
+             c7-ml-train@venue-x0.8, c7-render@venue-x0.8, c7-transcode@venue-x0.8,
+             c2-p1a@venue-x1.25, c2-p2a@venue-x1.25, c2-p2b@venue-x1.25, c2-p3a@venue-x1.25,
+             c1-compile@venue-x1.25, c1-ml-train@venue-x1.25, c1-render@venue-x1.25, c1-transcode@venue-x1.25,
+             c7-browsing@venue-x1.25, c7-office@venue-x1.25, c7-dev@venue-x1.25, c7-photo@venue-x1.25,
+             c7-meeting@venue-x1.25, c7-gaming@venue-x1.25, c7-video-edit@venue-x1.25, c7-compile@venue-x1.25,
+             c7-ml-train@venue-x1.25, c7-render@venue-x1.25, c7-transcode@venue-x1.25,
+             c2-p2a@chain-x1.2, c2-p2b@chain-x1.2, c7-gaming@chain-x1.2,
+             c2-p2a@chain-x1.4, c2-p2b@chain-x1.4, c7-gaming@chain-x1.4,
+             c2-p1a@seg1-30s, c2-p2a@seg1-30s, c2-p2b@seg1-30s, c2-p3a@seg1-30s,
+             c2-p1a@seg1-120s, c2-p2a@seg1-120s, c2-p2b@seg1-120s, c2-p3a@seg1-120s,
+             c1-compile@corner-low, c1-ml-train@corner-low, c2-p1a@corner-low, c2-p2a@corner-low, c2-p2b@corner-low,
+             c7-browsing@corner-low, c7-office@corner-low, c7-dev@corner-low, c7-gaming@corner-low,
+             c7-compile@corner-low, c7-ml-train@corner-low,
+             c1-compile@corner-high, c1-ml-train@corner-high, c2-p1a@corner-high, c2-p2a@corner-high, c2-p2b@corner-high,
+             c7-browsing@corner-high, c7-office@corner-high, c7-dev@corner-high, c7-gaming@corner-high,
+             c7-compile@corner-high, c7-ml-train@corner-high,
+             c7-dev@replay, c7-browsing@replay, c7-meeting@replay, c2-p1a@replay]
+
+# derived from the `pre_committed_miss` annotation in the compiled files; the lint
+# checks it (Phase 8 spec, decision 13). The grader drops from recognition
+# accuracy the points inside these files' pre-committed-miss segments
+# (harness/tools/harness/grader.py): the whole file for six, c6-fold from the call's
+# arrival and c6-spoof from the spoof's (9.23 D1, D2), their earlier points
+# staying in. Three of them judge (the gate needs labels, not recognizability) and
+# five — c1-indexing and c7-backup, idle-class files, and the C6 limits: c6-alias,
+# the name-collision alias (9.20 decision 8), c6-fold and c6-spoof — report.
+layer1_exclusions: [c1-indexing, c6-alias, c6-fold, c6-spoof, c7-backup, c7-ml-train, c7-render, c7-transcode]
+
+# The C2 pair guard's conditional exemption (statement `c2-pair-exemption`) is entered
+# here at the final pin, from the frozen table's bytes alone.
+guard_exemptions:
+  - guard: provenance_share
+    workload: c6-dual
+    conditions: [oracle, oracle_attribute_flipped]
+    reason: >
+      c6-dual's ground truth is `mode: ambiguous` with no `background_wanted`; the
+      vocabulary admits no legal oracle answer inside that segment, so the oracle
+      condition runs it on fallback by construction and the fallback share is 1
+      (task 3.2; the 8.6 smoke run), and the flipped oracle, which answers only where
+      the oracle does, with it (13.5 decision 9). The file is reporting-only and
+      excluded from Layer-2 aggregation; the exemption keeps the report's guard table
+      honest.
+
+# The cost response's shed order, the first shed first (statement `cost-response`): an
+# axis is a variant line's `axis`, `trace_replay` the trace replay, `boot_default` the
+# boot-default sweep.
+shed_order: [chain_scale, segment_length, trace_replay, boot_default, venue_factor]
+
+reporting_lines:
+  # decision 12 as amended 2026-09-12: the fixed run re-run under each alternative,
+  # the gaps recomputed against each, the verdict count printed per boot default.
+  # The ten points (9.14 decision 9; the threshold points re-picked 2026-10-31): five
+  # backbone points the dataset does not inform and five threshold points placed
+  # either side of the demotion edges the rebuilt files' periodic tasks have, each
+  # task's CPU per 100 ms boost interval — the music player's, the chain tasks', the
+  # video player's, the call's (statement `boot-default-sweep`).
+  - type: sensitivity
+    boot_defaults: [ostep-slice-500us, ostep-slice-700us, ostep-slice-1200us, ostep-slice-2000us,
+                    ostep-slice-5000us, ostep-slice-7000us, ostep-slice-12000us, ostep-slice-20000us,
+                    ostep-slice-30000us, ostep-slice-100000us]
+    reasons:
+      ostep: "the primary: the values OSTEP chapter 8's worked examples use, a 10 ms top slice (recognition-vocabulary §2); above every gaming-base chain task's demotion edge (8.6 ms the most), below the video player's (12.1 ms): the call demoted in 0.98 of its boost intervals, the video player in 0.89, three c2-p2a chain tasks in at least half of theirs"
+      ostep-slice-500us: "backbone: the config schema's lower bound on the top slice; the call and the video player demoted in every boost interval, every chain task in at least half of its, the music player in 0.86"
+      ostep-slice-700us: "backbone: Linux's base slice at one CPU, 0.70 ms since v6.15 (linux-sched-fair) — design, the one-CPU value for the simulator's one lane, the runner running 2.1 ms at its 4 CPUs (9.11 D25); on the music player's demotion edge (0.71 ms; demoted in 0.49 of its boost intervals); also below the C2 gaming pair's 834 µs chain slack per frame (its chain 15 833 µs of 16 667, the Steam client taking about 250 µs of the slack on average), so a boosted intruder's slice fits inside a frame"
+      ostep-slice-1200us: "threshold: above the music player's demotion edge (demoted in 0.01 of its boost intervals), below every chain task's (1.6 ms the least): every chain task of both gaming files demoted in at least half of its boost intervals, the call and the video player in all"
+      ostep-slice-2000us: "backbone: illumos TS's top-level quantum (illumos-ts); inside the chain tasks' range: 16 of the gaming base's 17 chain tasks and 13 of c2-p2a's demoted in at least half of their boost intervals"
+      ostep-slice-5000us: "threshold: mid the chain tasks' range: 10 of the gaming base's 17 chain tasks and 9 of c2-p2a's demoted in at least half of their boost intervals"
+      ostep-slice-7000us: "threshold: near the top of the gaming base's range (8.6 ms): 3 of its chain tasks and 4 of c2-p2a's demoted in at least half of their boost intervals (added 2026-10-31)"
+      ostep-slice-12000us: "threshold: on the video player's demotion edge (12.1 ms; demoted in 0.50 of its boost intervals), above every gaming-base chain task's: 2 of c2-p2a's chain tasks demoted in at least half of their boost intervals, the call in 0.93 (added 2026-10-31)"
+      ostep-slice-20000us: "backbone: sched_ext's default slice, 20 ms (linux-sched-ext); between the video player's demotion edge and the call's: the call demoted in 0.62 of its boost intervals, the video player and every gaming-base chain task never, two c2-p2a chain tasks in fewer than half of theirs"
+      ostep-slice-30000us: "threshold: above the call's demotion edge (23.9 ms; demoted in 0.24 of its boost intervals), the one periodic task still demoted (added 2026-10-31)"
+      ostep-slice-100000us: "backbone: the config schema's upper bound on the top slice; no periodic task demoted"
+  # 8.1 decision 4: the verdict count recomputed under a band of latency floors at scoring time
+  - {type: floor_band, latency_floors_us: [500, 1000, 2000, 5000]}
+  # 8.8 decision 4: the verdict count recomputed under a band of g at scoring time
+  - {type: g_band, gaps: [0.25, 0.33, 0.5, 0.67]}
+  # 10.1 decision 1: the number of judging files with headroom under the primary — the reading of
+  # link 2 of docs/research-claims.md's chain (statement `claim-links`)
+  - type: headroom_count
+    reason: "link 2 of docs/research-claims.md's chain — some of the differences where the correct config differs are invisible to behavioural observation — is falsified when this count is 0: fixed, the boot default scheduling by behaviour alone, reaching the oracle's outcome on every term of every judging file (statement `claim-links`)"
+  # 12.3 decision 13: the first gate's statement `prior-table-structure` as a line computed on the pinned table;
+  # its ceiling reads the random_reading line (statement `random-line`)
+  - type: table_structure
+    reason: >
+      The pinned table's duplicate structure, read off its bytes before any score: the
+      number of distinct default configurations its 32 rows compose and, per judging
+      file, how many of the 32 rows compose the same default configuration as the row
+      the file's scored segment maps to. A uniform draw over the 32 rows (statement
+      `random-reading`) is that row's configuration that many times in 32, a structural
+      ceiling on the file's gap. The rule is fixed at the first pin; no score is read.
+  # 13.5 decision 6: random's reading by the second gate's criterion word for word, on the judging files alone;
+  # the verdict never reads it (statement `random-line`)
+  - type: random_reading
+    compared: random
+    reason: >
+      random against oracle at N = 100 on the 19 judging files under the primary boot
+      default, a file whose two rows — the file across its label-varying pair naming
+      them, as the second RQ0 gate's criterion did — compose one configuration not
+      meeting g: the earlier reading run again on the corrected model, deciding nothing.
+    label_pairs:
+      c2-p1a: c2-p1b
+      c2-p2a: c2-p2b
+      c2-p2b: c2-p2a
+      c2-p3a: c2-p3b
+      c1-compile: c7-compile
+      c1-ml-train: c7-ml-train
+      c1-render: c7-render
+      c1-transcode: c7-transcode
+      c7-browsing: c1-browsing
+      c7-office: c1-office
+      c7-dev: c1-dev
+      c7-photo: c1-photo
+      c7-meeting: c1-meeting
+      c7-gaming: c1-gaming
+      c7-video-edit: c1-video-edit
+      c7-compile: c1-compile
+      c7-ml-train: c1-ml-train
+      c7-render: c1-render
+      c7-transcode: c1-transcode
+  # 8.8 decision 6: the precision N buys, per judging file, checked against the data — the random_reading line's
+  - {type: seed_standard_error}
+  - {type: exclusion_accuracy}
+  - {type: layer1_headline}
+  # 12.3 decision 17: the line gains its reason; the random_reading line's (13.5 decision 6)
+  - type: random_beats_oracle
+    reason: >
+      A judging file whose `random` seeds' mean scores above the `oracle` reference,
+      its gap negative. On a table tuned per row it flags a row tuned on the tuning set
+      whose tuning did not transfer to the judging file.
+  # 13.5 decision 11: the flipped row beats oracle, per judging file
+  - type: compared_beats_reference
+    reason: >
+      A judging file whose oracle_attribute_flipped run scores above the oracle
+      reference, its gap negative: the flipped row did better than the file's own row
+      on the file's scored terms.
+  # 13.5 decision 4: the flipped arm's score against fixed; it reads no new run
+  - type: compared_against_fixed
+    reason: >
+      The gap joins link 1 and link 2 (statement `gap`): a judging file where the
+      flipped row costs and oracle does not improve on fixed counts as not meeting g.
+  # 13.5 decision 5: the judging files whose two rows differ, and those of them meeting g
+  - type: differing_rows_count
+    reason: "K does not shrink with the number of files that can meet (statement `k-and-identical-rows`)."
+  # 13.5 decision 2: the pair files' first segment runs under the flipped row (statement `first-segment-limit`)
+  - type: first_segment_rows
+    files: [c2-p1a, c2-p2a, c2-p2b, c2-p3a]
+    reason: >
+      The four pair files' first segment, the foreground alone, labelled
+      background_wanted: true by the recognition vocabulary's convention for a segment
+      with no sustained background work, runs under the flipped row; per file, whether
+      the two rows of the first segment's mode compose the same configuration on the
+      pinned table, read off the table's bytes.
+  # 13.5 decision 11: read before the report is opened
+  - {type: attribute_flip_check, condition: oracle_attribute_flipped}
+  # 9.14 decision 10 — the sensitivity lines (statement `sensitivity-lines`): each a
+  # rebuilt set of judging files run under the primary; a verdict count that moves
+  # makes the verdict a range over that axis.
+  - type: variant_set
+    name: venue-x0.8
+    axis: venue_factor
+    value: "0.8"
+    reason: "every measured RUN value scaled by 1/1.25 (9.6 D32): the lower edge of a design bracket containing the two measured venue effects — the ×1.144 huge-page ratio of the training run under the desktop kernel's mode (×1.102 to ×1.185, 9.10 D88) and the tracing overhead's ×1.02 to ×1.16 (the untraced controls, 9.5); the chain excluded, it has its own line"
+    files: {c2-p1a: c2-p1a@venue-x0.8, c2-p2a: c2-p2a@venue-x0.8, c2-p2b: c2-p2b@venue-x0.8, c2-p3a: c2-p3a@venue-x0.8,
+            c1-compile: c1-compile@venue-x0.8, c1-ml-train: c1-ml-train@venue-x0.8, c1-render: c1-render@venue-x0.8,
+            c1-transcode: c1-transcode@venue-x0.8, c7-browsing: c7-browsing@venue-x0.8, c7-office: c7-office@venue-x0.8,
+            c7-dev: c7-dev@venue-x0.8, c7-photo: c7-photo@venue-x0.8, c7-meeting: c7-meeting@venue-x0.8,
+            c7-gaming: c7-gaming@venue-x0.8, c7-video-edit: c7-video-edit@venue-x0.8, c7-compile: c7-compile@venue-x0.8,
+            c7-ml-train: c7-ml-train@venue-x0.8, c7-render: c7-render@venue-x0.8, c7-transcode: c7-transcode@venue-x0.8}
+  - type: variant_set
+    name: venue-x1.25
+    axis: venue_factor
+    value: "1.25"
+    reason: "every measured RUN value scaled by 1.25: the upper edge of the same bracket"
+    files: {c2-p1a: c2-p1a@venue-x1.25, c2-p2a: c2-p2a@venue-x1.25, c2-p2b: c2-p2b@venue-x1.25, c2-p3a: c2-p3a@venue-x1.25,
+            c1-compile: c1-compile@venue-x1.25, c1-ml-train: c1-ml-train@venue-x1.25, c1-render: c1-render@venue-x1.25,
+            c1-transcode: c1-transcode@venue-x1.25, c7-browsing: c7-browsing@venue-x1.25, c7-office: c7-office@venue-x1.25,
+            c7-dev: c7-dev@venue-x1.25, c7-photo: c7-photo@venue-x1.25, c7-meeting: c7-meeting@venue-x1.25,
+            c7-gaming: c7-gaming@venue-x1.25, c7-video-edit: c7-video-edit@venue-x1.25, c7-compile: c7-compile@venue-x1.25,
+            c7-ml-train: c7-ml-train@venue-x1.25, c7-render: c7-render@venue-x1.25, c7-transcode: c7-transcode@venue-x1.25}
+  - type: variant_set
+    name: chain-x1.2
+    axis: chain_scale
+    value: "1.2"
+    reason: "the frame chain's RUN values scaled by 1.2 (9.4 D9; 9.5's scale check of the one archetype still grounded in literature at another machine's scale): the deck's per-schedule runtime understates a wake's demand by the schedules a wake is cut into, about 1.4 on average (arithmetic on lavd-ossna24 s14's preemption share, 9.4 D9)"
+    files: {c2-p2a: c2-p2a@chain-x1.2, c2-p2b: c2-p2b@chain-x1.2, c7-gaming: c7-gaming@chain-x1.2}
+  - type: variant_set
+    name: chain-x1.4
+    axis: chain_scale
+    value: "1.4"
+    reason: "the chain's RUN values scaled by 1.4, the deck's bound; at this factor the chain exceeds the lane in all three files (1.33 and 1.26 lanes), so the expected reading is that the gaming verdicts depend on the literature-grounded archetype's scale — its stated limitation, not a result"
+    files: {c2-p2a: c2-p2a@chain-x1.4, c2-p2b: c2-p2b@chain-x1.4, c7-gaming: c7-gaming@chain-x1.4}
+  - type: variant_set
+    name: seg1-30s
+    axis: segment_length
+    value: "30s"
+    reason: "the C2 pairs' first segment, the one authored length a judging file has (60 s, design, 9.10 D31), at 30 s; every other judging length follows from a job's measured CPU total (9.10 D169's sweep), with the editor's beside it on the batch C1 bases and c2-p3a; c1-render's 60 s is design"
+    files: {c2-p1a: c2-p1a@seg1-30s, c2-p2a: c2-p2a@seg1-30s, c2-p2b: c2-p2b@seg1-30s, c2-p3a: c2-p3a@seg1-30s}
+  - type: variant_set
+    name: seg1-120s
+    axis: segment_length
+    value: "120s"
+    reason: "the same first segment at 120 s; expected unchanged, the terms reading the second segment"
+    files: {c2-p1a: c2-p1a@seg1-120s, c2-p2a: c2-p2a@seg1-120s, c2-p2b: c2-p2b@seg1-120s, c2-p3a: c2-p3a@seg1-120s}
+  - type: variant_set
+    name: corner-low
+    axis: carried_half_widths
+    value: "low"
+    reason: "every value the library carries under the stability rule's exceptions (9.5 D57, 9.6 D29, 9.8 D27, 9.9 D29) set to the lower bound of its stated interval, on the judging files holding those entries (statement `sensitivity-lines`, the list in dataset/variants.yaml); a count landing on the other side of K = 10 from the primary's triggers the re-measurement contingency (statement `re-measurement-contingency`)"
+    files: {c1-compile: c1-compile@corner-low, c1-ml-train: c1-ml-train@corner-low, c2-p1a: c2-p1a@corner-low,
+            c2-p2a: c2-p2a@corner-low, c2-p2b: c2-p2b@corner-low, c7-browsing: c7-browsing@corner-low,
+            c7-office: c7-office@corner-low, c7-dev: c7-dev@corner-low, c7-gaming: c7-gaming@corner-low,
+            c7-compile: c7-compile@corner-low, c7-ml-train: c7-ml-train@corner-low}
+  - type: variant_set
+    name: corner-high
+    axis: carried_half_widths
+    value: "high"
+    reason: "the same values at the upper bound of their intervals"
+    files: {c1-compile: c1-compile@corner-high, c1-ml-train: c1-ml-train@corner-high, c2-p1a: c2-p1a@corner-high,
+            c2-p2a: c2-p2a@corner-high, c2-p2b: c2-p2b@corner-high, c7-browsing: c7-browsing@corner-high,
+            c7-office: c7-office@corner-high, c7-dev: c7-dev@corner-high, c7-gaming: c7-gaming@corner-high,
+            c7-compile: c7-compile@corner-high, c7-ml-train: c7-ml-train@corner-high}
+  - type: trace_replay
+    tolerance: 0.17
+    reason: "four judging files, one per term shape, rebuilt on one pooled repeat's measured wake sequence in place of the compiled stream (the launch-phase replay of 9.10 D136 extended to the carried phases): a measured or periodic task takes a window of its entry's carried phase at an offset the file's seed draws, the operations and the keystroke replay as compiled; a batch job its repeat's runs from the start, the repeat the nearest whose CPU covers the file's bind (dataset/replay/, each file stating its landing); agreement when each file's gap falls on the same side of g under both builds and differs by less than the g band's step; a disagreement is stated beside the verdict as the compiled streams' ordering threat (the 2026-09-26 burstiness finding: the streams reproduce each component's rates and distributions, not the order of its gaps nor its components waking together)"
+    files: {c7-dev: c7-dev@replay, c7-browsing: c7-browsing@replay, c7-meeting: c7-meeting@replay, c2-p1a: c2-p1a@replay}
+  # 13.5 decision 10: the row count and the censored count per condition, on the judging files and the first
+  # segment's length variants; no rule hangs on the line
+  - type: input_wake_count
+    conditions: [fixed, oracle, oracle_attribute_flipped]
+    variants: [c2-p1a@seg1-30s, c2-p2a@seg1-30s, c2-p2b@seg1-30s, c2-p3a@seg1-30s,
+               c2-p1a@seg1-120s, c2-p2a@seg1-120s, c2-p2b@seg1-120s, c2-p3a@seg1-120s]
+  # 10.4 decision 16: the reopen condition on the judging files' runs; 2026-11-15: the 100 ms
+  # point's runs left out of it, their cause stated in `sensitivity-lines`
+  - type: longest_wait
+    threshold_us: 30000000
+    reopen_us: 15000000
+    reopen_excluded_boot_defaults: [ostep-slice-100000us]
+  - type: bounding_pair
+    a: c2-p2a
+    b: c2-p2a-idle
+    reason: "the download bounding check (9.11 D6, D20, D21; 9.13 D4): the two files are byte-identical but for the download task's declared class — carried at full standing as measured (a), or in the idle class (b); a stock desktop gives SteamCMD's content-update threads, 75 % of its CPU, nice 10, about a tenth of the CPU against a busy nice-0 thread, which lies between the two. The verdict on each is reported and the difference stated as the reach of carrying the nice-10 work at full standing"
+  # The five notes, carried by reference with the judging set (statement `judging-set`): a
+  # sentence resting on the prior table's rows is marked as the first gate's reading; the
+  # numbers in them were measured before the correction and are not asserted of the
+  # corrected model.
+  - type: note
+    workload: c7-gaming
+    text: >
+      Judging note (9.14 decision 2; pair review finding 5). The first gate's reading
+      on the prior table, not asserted of the calibrated table: the chain is deadline
+      class and the file's two gaming rows tie on the chain term by design — the cap
+      axis is inert — so the gap reads EDF against the drawn algorithm. The chain takes
+      0.9 of the lane (9.4), 1 668 µs of slack per frame, and the boot MLFQ's 100 ms
+      boost hands the upgrade a 10 ms slice inside a frame; the 2026-09 note's "frames
+      miss under every row" read the old chain at 1.46 lanes.
+  - type: note
+    workload: c1-gaming
+    text: >
+      Separate line, added 2026-09-06 before execution: a single-situation file
+      whose chain takes 0.9 of the lane (9.4; 1.46 before), beside the Steam
+      client; lets gap size be read against the chain's load separately from
+      family type. Not judging: no pair, so no attribute variation, and the file
+      was chosen on its demand after reading demand numbers.
+  - type: note
+    workload: c7-meeting
+    text: >
+      Judging since 2026-10-09 (9.14 decision 2): the measured call is one task
+      with a job per 10 ms audio frame and 23.9 ms of CPU per 100 ms boost
+      interval (on its base, c1-meeting), past the boot slice, so under fixed the
+      reference simulator demotes it in 0.97 of its boost intervals and it misses
+      0.20 of its jobs (2026-10-31; _dev/research/jioh/2026-10-31-demotion-edges/).
+      The first gate's reading on the prior table, not asserted of the calibrated
+      table: under either EDF row it is deadline class and misses only its own
+      overruns, about 5 % (about one cycle in twenty runs past its period: 4.9 %
+      from the measured table, 5.5 % in the compiled file; 9.16 D1). The tie
+      with fixed that made it reporting-only in 8.8 held on the old 2.5 ms and
+      6.67 ms bursts and is gone. The first gate's reading on the prior table, not
+      asserted of the calibrated table: the cap axis is inert and the gap reads EDF
+      against the drawn algorithm, as on c7-gaming. The call's own overruns set a
+      floor under its miss rate under every row.
+  - type: note
+    workload: c7-media
+    text: >
+      Reporting-only (9.14 decision 2): the video player's 12.1 ms of CPU per
+      100 ms boost interval (on its base, c1-media) passes the boot slice, so under
+      fixed the reference simulator demotes it in 0.88 of its boost intervals, and
+      neither player misses a job (2026-10-31;
+      _dev/research/jioh/2026-10-31-demotion-edges/): the compiled file's worst
+      video cycle is 7.28 ms of run against a 33.3 ms period, and the longest wait
+      the boot MLFQ can impose on it after a demotion is one 20 ms Q1 slice. The
+      measured table's worst cycle, 16.0 ms, would pass the period by that wait
+      (36 ms in all); the music player's 2.4 ms against 49.6 ms never comes near.
+      No headroom against fixed on the compiled file. The first gate's reading on
+      the prior table, not asserted of the calibrated table: none between the two
+      EDF rows on the compiled file.
+  - type: note
+    workload: c7-mail
+    text: >
+      Reporting-only (9.14 decision 2 as amended 2026-10-09): the counterpart's
+      keystroke window is a slice of c1-mail's, drawn at the base's stimulus offset
+      (9.18), and the base's 35 keystrokes fall between 45.9 s and 53.1 s, the
+      SWELL Outlook stream's one typing burst, past the 26.385 s cut — so the slice
+      holds none, its term reads the mailer's own wakes and cannot read keystroke
+      latency; the mail mode's attribute pair is unmeasured.
+
+statements:
+  - id: the-third-asking
+    text: >
+      The RQ0 gate is asked a third time (13.5 decision 14). (1) The two earlier askings and their
+      verdicts stand as run: on the prior table (harness/experiments/rq0-gate.yaml), fail, 5 of 19 judging
+      files meeting g = 0.5 against K = 10; on the calibrated table
+      (harness/experiments/rq0-second-gate.yaml), fail, 9 of 19 (docs/rq0-run-record.md). (2) Seen before
+      this spec was written: all 19 judging files' results under both tables, on the dataset's merged
+      foreground model; the second gate's tuning run and its points; the class counts of sub-task 13.4's
+      two readings on the corrected model (docs/rq0-run-record.md, 2026-12-10); no score on the corrected
+      model. (3) The same: the 19 judging files, K, g, the gap's formula and the no-headroom rule. (4)
+      What differs, each cited to its record: the dataset's foreground model, corrected and blessed
+      (sub-task 13.3; docs/rq0-run-record.md, 2026-12-07); the simulator's stages AI and AJ (sub-task
+      13.4; simulator@1507d5c64b93, docs/memos/2026-12-10-simulator-changes-by-jioh.md); c3-workday's
+      mailer term (statement `scoring-and-guards`; harness/CHANGELOG.md, 2026-12-11); the compared arm
+      (statement `compared-arm`); the calibrated table tuned again on the rebuilt tuning set by the
+      committed tuning procedure (sub-task 13.6; Phase 13 spec, decision 5). (5) The compared arm was
+      changed from random over the 32 rows to the attribute flipped, decided on 2026-11-29 in the Phase 13
+      spec (decision 6), after the second verdict was seen; no direction of the change's effect on the
+      count is claimed; the earlier reading is run again on the corrected model as a reporting line that
+      decides nothing (statement `random-line`). Its ground: the second RQ0 gate spec's statement
+      `judging-set`, that on the four EDF judging files the random gap reads "mode recognition, with the
+      attribute's row difference unmeasured", and docs/research-claims.md's form of the claim, "workloads
+      where the correct policy differs and neither behaviour nor declared class settles it". (6) The third
+      verdict is always reported with the first and the second beside it, and a pass is a pass of the
+      third asking, not a replacement of either.
+  - id: compared-arm
+    text: >
+      Link 1 of docs/research-claims.md's chain is read at the attribute level, the mode held and the
+      attribute flipped (Phase 13 spec, decision 6; 13.5 decisions 1 to 3). The criterion compares
+      oracle_attribute_flipped against oracle: a deterministic condition that, at every telemetry set
+      change, answers the ground truth's label at the query point with background_wanted negated, one run
+      per file, no seed; where the ground truth carries no background_wanted it gives no answer and the
+      entry falls back, as oracle's does (daemon/daemon.py; docs/data-contracts.md §12). A judging file's
+      two rows are its scored segment's row and the same mode's row with the attribute flipped, read off
+      the pinned table (the criterion's row_pair): the reference runs the first over the scored segment
+      and the compared condition the second. The second gate's label_pairs is replaced: c2-p1a and c2-p3a
+      are read against their own mode's background_wanted: false row, ml-train's and render's, and not
+      against the row of the file across their pair, c2-p1b's indexing and c2-p3b's backup.
+  - id: first-segment-limit
+    text: >
+      A stated limit (13.5 decision 2). The condition flips at every telemetry set change, so on the four
+      pair files — c2-p1a, c2-p2a, c2-p2b, c2-p3a — the first segment, the foreground alone, labelled
+      background_wanted: true by the recognition vocabulary's convention for a segment with no sustained
+      background work (docs/recognition-vocabulary.md §1), runs under the flipped row: (dev, false) on
+      c2-p1a, (gaming, false) on c2-p2a and c2-p2b, (video-edit, false) on c2-p3a, read off the compiled
+      files' ground truth. The first_segment_rows line prints, per pair file, whether the two rows of the
+      first segment's mode compose the same configuration on the pinned table, read off the table's bytes.
+  - id: gap
+    text: >
+      The gap's formula, g = 0.5 and the no-headroom rule are carried unchanged (13.5 decision 4): a
+      judging file's gap is one minus the compared value over the reference's score, a term with no
+      headroom entering both as captured whole; the compared value is the single oracle_attribute_flipped
+      run's score in place of a seed mean. A stated limit: the gap joins link 1 and link 2 — a judging
+      file where the flipped row costs and oracle does not improve on fixed counts as not meeting g. The
+      compared_against_fixed line prints, per judging file, the flipped arm's score against fixed and the
+      terms where it is worse than fixed; it reads no new run.
+  - id: k-and-identical-rows
+    text: >
+      K = 10 of 19 is carried (statement `k-grounding`; 13.5 decision 5). The identical-rows rule is
+      carried on the criterion's row_pair: a judging file whose two rows compose byte-identical default
+      configurations on the pinned table stays in the 19 and counts as not meeting g, whatever its gap. K
+      does not shrink with the number of files that can meet. The differing_rows_count line prints the
+      count of judging files whose two rows differ and the count among those meeting g.
+  - id: random-line
+    text: >
+      random is kept as one reporting line, random_reading (13.5 decision 6): on the 19 judging files,
+      under the primary boot default, N = 100, read by the second RQ0 gate's criterion word for word — its
+      seeds' mean against oracle, the file across each judging file's label-varying pair naming its two
+      rows (the line's label_pairs, the second gate's criterion's) — the count of files whose
+      random-against-oracle gap meets g, beside K. The verdict never reads it: a failed non-exempt guard
+      on a random run makes the line's gap unavailable and never the verdict invalid. The statements
+      `random-reading` and `n-grounding` and the lines seed_standard_error ("seed standard error") and
+      random_beats_oracle ("random beats oracle") are carried for that line alone. Every sensitivity line
+      reads the flipped arm. random's rows on the two Layer-1 lines, exclusion_accuracy and
+      layer1_headline, rest on the 19 judging files.
+  - id: scoring-and-guards
+    text: >
+      What the daemon, the scoring spec and the guard spec changed before the first pin (13.5 decisions 7
+      to 9; harness/CHANGELOG.md, 2026-12-11). The daemon: 인지오 added oracle_attribute_flipped to
+      daemon/daemon.py and to the harness's mock daemon, as the daemon's owner; the daemon equals the mock
+      byte for byte on the 51 core files under the calibrated and the prior table, both telemetry shapes,
+      and fixed, oracle, oracle_attribute_flipped and random (816 runs); docs/data-contracts.md §12's
+      condition row names it (§14, 2026-12-11); the pin below names daemon@5db07b22fe7e. The scoring spec:
+      c3-workday's mailer term reads app_latency, the mailer's own wakes, as c7-mail's term does, in place
+      of input_latency — the mailer's segment replays no keystroke, only its 607 outside events; the
+      scoring spec lint gains a check, a latency term whose entity has no wake of its kind in the compiled
+      file, an error on the scoring spec's own entries and a note on the generated sets'. The guard spec
+      is version 1.5: oracle_attribute_flipped takes every guard random takes — starvation_floor,
+      determinism, utilisation_sanity, tick_count, provenance_share, config_age and
+      validation_matches_provenance; c2_pair does not apply to it; c6-dual's provenance_share exemption is
+      extended to it (guard_exemptions).
+  - id: run-matrix
+    text: >
+      The run matrix (13.5 decision 11): all 51 core files under fixed, oracle and
+      oracle_attribute_flipped (153 runs), random at N = 100 on the 19 judging files under the primary
+      boot default (1,900), the 78 variants under the three conditions (234), and the sweep's fixed
+      reruns, one per core file at each of the ten alternative boot defaults (510). Two new lines beside
+      those of the statements `first-segment-limit`, `gap`, `k-and-identical-rows` and `input-wake-count`:
+      compared_beats_reference, "the flipped row beats oracle", per judging file; and
+      attribute_flip_check, a check on the condition read before the report is opened — in the Layer-1
+      grades of every oracle_attribute_flipped run, every query is mode-correct and attribute-incorrect.
+  - id: input-wake-count
+    text: >
+      The input_wake_count line is extended (13.5 decision 10): per judging file and latency term, the row
+      count and the censored count under each of fixed, oracle and oracle_attribute_flipped, and the same
+      on the first segment's length variants. No rule hangs on the line.
+  - id: limit-unserved-at-departure
+    text: >
+      A stated limit, handed from sub-task 13.4 (its decision 10; 인지오, 2026-12-09), outside the executor's
+      two class rules: a replayed serving thread runs up to its recorded departure with scored deliveries
+      never served, its recorded work not done by then. On simulator@1507d5c64b93: Kdenlive's app_latency
+      under the boot default in c7-transcode (44,739 of 201,013), c7-transcode@venue-x1.25 (78,039),
+      c1-transcode@venue-x1.25 (88,015) and each tune-c7-transcode file (28,139–47,360); under the row's
+      cap, c7-transcode 51,159 under 0.5, c7-transcode@venue-x1.25 81,884, c1-transcode@venue-x1.25 52,254
+      under 0.275 and the tune-c7-transcode files 32,852–52,029 under 0.5, the cap parking no serving
+      thread in those runs; VS Code's input_latency under the boot default in tune-c7-compile-1, -2 and -3
+      (1, 65 and 63). What the harness's latency terms make of a wake never served is not read. Record:
+      _dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md (the second reading, its cause 5); the
+      counts, wakes less those followed to their service, in
+      _dev/research/jioh/task-13.4-rule-b1-judged-again/second/diagnostics/terms.core.csv and
+      terms.tuning.csv.
+  - id: limit-request-past-the-slice
+    text: >
+      A stated limit, handed from sub-task 13.4 (its decision 9; 인지오, 2026-12-10): a serving thread's
+      single request run past the running slice is in the batch class, rule B1's own case. In the 37 rows
+      where a class acts and a path's own thread was in the batch class, the serving thread's 201
+      batch-class stretches are each one recorded request whose CPU exceeds the slice: VS Code's of
+      100–181 ms at a 100 ms slice, Thunderbird's of about 110 ms and its send of 1.1 s, GIMP's filter of
+      1.1–3.1 s, Kdenlive's of 50–75 ms at a 50 ms slice; the cap parked a serving thread in one run,
+      c1-transcode under oracle, 5 times inside one request. In the static reading, at the grid's slices
+      of 0.5 to 5 ms, Kdenlive's serving thread holds 97,726–131,912 of its 3,863,985 scored video-editor
+      wakes and VS Code's chain 221–2,302 of 162,912. By behaviour a request a user waits on and a
+      background job's run past a slice are the same; the executor sees no name. Record:
+      _dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md (the second reading, its cause 1).
+  - id: limit-other-batch-threads
+    text: >
+      A stated limit, handed from sub-task 13.4 (its decisions 1 and 9; 인지오, 2026-12-10): the batch
+      class's other threads of a scored application, off its scored path — kdenlive_render's threads and
+      VS Code's ThreadPoolForeg and V8Worker, in the batch class where a class acts: 219,543 and 200,041
+      of Kdenlive's scored wakes waiting behind one (the core and the tuning set), 3,072 and 3,568 of VS
+      Code's. The 13.2 audit measured the serving threads not waiting for that work
+      (_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md). Record:
+      _dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md (the second reading, its cause 2).
+  - id: limit-lottery-undrawn
+    text: >
+      A stated limit, handed from sub-task 13.4 (its decision 10; 인지오, 2026-12-10), outside the two class
+      rules: LOTTERY leaves a non-batch serving thread undrawn until its recorded departure. No runnable
+      task is in the batch class; LOTTERY draws uniformly among 18–21 runnable non-batch tasks, each
+      draw's tenure up to 100 ms and a wake never preempting, and the serving thread, 10–13 s behind its
+      recorded timeline, waits 0.4–1.3 s undrawn until it departs — a client with win probability p waits
+      1/p lotteries on average before its first win, with no bound (waldspurger-osdi94 §2.2). Scored wakes
+      never served: c7-render under oracle 292, c7-render@venue-x1.25 374, tune-c7-render-1, -3, -4, -5
+      238, 228, 293, 382, tune-c7-compile-1, -2, -3 12, 54, 7, c7-video-edit@venue-x1.25 12. Record:
+      _dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md (the second reading, its cause 3).
+  - id: limit-seg1-120s
+    text: >
+      A stated limit, handed from sub-task 13.4 (its decision 10; 인지오, 2026-12-09): c2-p1a@seg1-120s
+      scores the editor's input_latency on 4 keystrokes in its scored segment (ml-train, 120–159.4 s), its
+      typing falling in the stretched first segment (249), where the base file has 64 in its scored
+      segment and c2-p1a@seg1-30s 89 — the compiled files' keystrokes, read off them (_dev/TODO.md, 13.5;
+      the second reading's
+      _dev/research/jioh/task-13.4-rule-b1-judged-again/second/diagnostics/terms.core.csv). The first
+      segment's length line reads that file's gap on those 4.
+  - id: pass-reading
+    text: >
+      A pass is 10 or more of the 19 judging files meeting g = 0.5 under the primary boot default, on the
+      pinned table and dataset (13.5 decisions 13 and 15). A range over an axis is a stated limit of the
+      verdict, reported beside it. The one thing that holds a verdict provisional is the re-measurement
+      contingency (statement `re-measurement-contingency`). A pass opens the actual experiment as the next
+      phase. It states exactly what was shown: link 1 at the attribute level, on this dataset and the
+      frozen table, on the third asking. It is reported with the two earlier fails beside it, the
+      random_reading line's count beside it whatever that count is, and every stated limit and range;
+      those limits are carried into the experiment's record. Nothing else conditions the opening.
+  - id: failure-procedure
+    text: >
+      A fail is final for this gate: no re-tuning, no new tuning procedure or tuning set, and no further
+      gate on these 19 files; link 1 of docs/research-claims.md's chain at the attribute level is reported
+      as not shown on this dataset; the actual experiment does not open; what comes after is the team's
+      decision (13.5 decision 12; the second RQ0 gate spec's statement `failure-procedure`, carried as
+      written). Disclosed: the same clause of the second RQ0 gate spec's statement — the fail final, no
+      re-tuning, no further gate on these 19 files — was crossed once, to ask this gate, on the ground of
+      a measured model defect, the dataset's merged foregrounds (docs/rq0-run-record.md, the route change
+      of 2026-11-29, sub-task 13.1). No reopen clause is written. A read-only configuration search then
+      classifies every failing judging file, on the calibrated table, by the first search's findings
+      (harness/experiments/rq0-config-search.yaml, statement `findings`): no spread, or spread the
+      calibrated table missed — the tuning not having transferred from the tuning set to that file,
+      reported as a limit of a table tuned on disjoint files. Nothing the search finds is written into a
+      table. Its grid is the committed tuning procedure's grid (sub-task 12.4), named by reference. Its
+      search spec is written only if the gate fails.
+  - id: first-and-final-pin
+    text: >
+      The first pin is the commit on main that adds this file, with a harness changelog entry recording
+      its SHA-256, before the tuning run (sub-task 13.6) produces a score. It is a complete spec: the
+      judging files, the criterion, N, every reporting line and its reading rule, every statement, and
+      what a fail leads to are closed at it. Its driver table pin carries the path alone,
+      daemon/driver-table/calibrated.yaml; the lint accepts the spec and reports it as at its first pin,
+      and the runner refuses to run it. The final pin is a second harness changelog entry recording the
+      file's new SHA-256, after the pre-run smoke's responses (sub-task 13.7). It may touch only: (1) the
+      calibrated table's SHA-256; (2) a program's version string, where a defect fix moved it; (3) a guard
+      exemption that guard evidence forces, with its reason, and the C2 pair guard's exemption entered
+      from the table's bytes (statement `c2-pair-exemption`); (4) reporting lines shed for cost (statement
+      `cost-response`). The diff check, tools/pin_diff.py, compares the final file against the first-pin
+      commit and fails on any change outside that list; its comments are compared as text. The tuning
+      run's record names the first pin's commit and this file's SHA-256 at it (13.5 decision 15).
+  - id: deviations
+    text: >
+      A change outside the final pin's list is a deviation. It is made only before the gate run starts, on
+      evidence that reads no judging-file score under the calibrated table, by a harness changelog entry
+      stating the change, its cause and that evidence; the diff check reports it as outside the list. The
+      judging files, K, g, the gap's formula, and the random_reading line's N and reading never deviate.
+      Every deviation is listed in this statement, which the report prints. Deviations: none.
+  - id: cost-response
+    text: >
+      The cost response may remove a reporting line's runs whole, never part of one, an axis's points
+      together. It never touches the criterion's 57 runs — the 19 judging files' fixed, oracle and
+      oracle_attribute_flipped runs under the primary boot default — the random_reading line's 1,900, the
+      32 reporting core files, the carried-half-width lines, N, or a reading rule. A removed line stays in
+      the spec, marked not run, with the cost evidence beside it (`not_run`): a variant line's variant
+      files leave files.variants, the boot-default sweep's points boot_defaults.alternatives. The shed
+      order, fixed here (`shed_order`), takes the axis covering the fewest judging files first, ties by
+      more runs freed — a variant file's runs are its fixed, oracle and oracle_attribute_flipped runs, the
+      sweep's one fixed run per listed core file at each point: the chain scale (3 judging files, 18
+      runs), the first segment's length (4, 24), the trace replay (4, 12), the boot-default sweep (19,
+      510), the venue factor (19, 114). The order follows from the rule on this matrix's counts: a variant
+      file's runs being three, the sweep frees more runs than the venue factor and goes before it, the
+      reverse of the second gate's order. Shedding stops at the first point where the run fits.
+  - id: carried-dropped-redefined
+    text: >
+      Each of the second gate's lines, statements and guard exemptions as this spec takes it (13.5
+      decision 15). Carried as they are: the focus telemetry shape, the primary boot default, the judging,
+      reporting and variant file lists, the Layer-1 exclusions, the statement `held-out-rows`, the first
+      pin and the final pin and what it may touch, the diff check and the rule of a deviation, the
+      re-measurement contingency as the second spec narrowed it, the statement `invalid-verdict`, the
+      c2_pair conditional exemption under oracle (statement `c2-pair-exemption`), the grounding statements
+      for g and K, the statement `layer1-interval` and the cost response, its shed order re-derived by its
+      own rule on this matrix's counts (statement `cost-response`). Carried with their reading rules
+      unchanged, the compared arm oracle_attribute_flipped: the boot-default sweep's ten points with the
+      100 ms point's pre-stated no-reading, the floor band, the g band, the headroom count, the venue
+      factor, the first segment's length, the trace replay, the two chain-scale lines, the two
+      carried-half-width lines, the longest wait with its 15 s reopen condition, the bounding pair, the
+      table's structure, and the five notes. Carried for the random_reading line alone: the statements
+      `random-reading` and `n-grounding`, the seed standard error and random beats oracle. Extended:
+      c6-dual's provenance_share exemption to oracle_attribute_flipped, and the input wake count
+      (statement `input-wake-count`). Re-read against the corrected build and simulator@1507d5c64b93, with
+      no score: the statements `judging-set`, `idle-class-files`, `executor-assumptions` and
+      `simulator-conformance`, a sentence that cannot be re-read without a score kept as the earlier
+      gate's reading and marked as not asserted of the corrected model. Changed where the attribute-level
+      reading forces it: the statement `claim-links`' reading of link 1, the statement
+      `sensitivity-lines`' runs the criterion reads, and the statement `boot-default-sweep`'s runs that
+      stay on the primary. Replaced: the criterion's compared condition and label_pairs (statement
+      `compared-arm`), the statement `failure-procedure` with its disclosure. New: `the-third-asking`,
+      `compared-arm`, `first-segment-limit`, `gap`, `k-and-identical-rows`, `random-line`,
+      `scoring-and-guards`, `run-matrix`, `input-wake-count`, the five limit statements, and this
+      statement. Not carried: the second spec's statements `the-second-asking` and
+      `programs-and-corrections`, which describe the second asking and stand in that spec.
+  - id: judging-set
+    text: >
+      The judging set is the first gate's, carried by reference: the 19 files listed, admitted by the
+      first gate's rule as read on 2026-10-09 — a file judges when it is one side of a label-varying pair
+      and its scored term registers the rows' difference by design (7.7, 2026-09-10), read on the rebuilt
+      files and the ratified executor rules (9.14 decision 2). That admits the C2 pairs' normal-class
+      halves (c2-p1a, c2-p2a, c2-p2b, c2-p3a), the four batch C1 bases whose job the row's share reaches
+      (c1-compile, c1-ml-train, c1-render, c1-transcode), and eleven C7 counterparts (browsing, office,
+      dev, photo, meeting, gaming, video-edit, compile, ml-train, render, transcode): nineteen files. No
+      file leaves or enters the set, and the admission rule is not re-applied (13.5 decision 3).
+      Reporting-only by the same rule: the six files holding idle-class work (statement
+      `idle-class-files`); c7-mail, whose cut holds no keystroke — re-read on the corrected build: its
+      mailer has no keystroke and 165 outside events, and its term reads the mailer's own wakes; c7-media,
+      no headroom against fixed — the second gate's reading on the merged model, not asserted of the
+      corrected model; the interactive and periodic C1 bases, C3, C4, C5, C6 and the idle pair as before.
+      The first gate's reading on the prior table, not asserted of the calibrated table or of the
+      corrected model: on the EDF files that judge — c2-p2a, c2-p2b, c7-gaming, c7-meeting — the two rows
+      tie on the scored term by design, since EDF serves the deadline-class chain or call before any
+      residual task whatever the cap; the gap there reads EDF against the drawn algorithm, mode
+      recognition, with the attribute's row difference unmeasured, as 7.7 first read c7-gaming. A judging
+      file whose every term shows no headroom at scoring time stays in the set and counts as not meeting g
+      (Phase 8 spec, decision 4). A judging file's two rows are the criterion's row_pair names them
+      (statement `compared-arm`), read off the pinned table's bytes, no score read; a file whose two rows
+      compose byte-identical default configurations counts as not meeting g, and the per-file rows say so.
+      No file leaves or enters the set after any gap is seen. The five notes are carried by reference with
+      the set; the numbers in them were measured on the builds before the correction (2026-10-31 and
+      earlier) and are not asserted of the corrected model.
+  - id: idle-class-files
+    text: >
+      c1-indexing, c7-indexing and c2-p1b hold Tracker's indexer and c1-backup, c7-backup and c2-p3b Déjà
+      Dup's backup, programs that declare SCHED_IDLE on themselves (9.11 D4); re-read on the corrected
+      build, the six files carry tracker-miner-f and Déjà Dup's replayed threads and processes — deja-dup,
+      duplicity, gpg among them — in the idle class. The dataset carries the class and the executor runs
+      an idle task only when no other-class task is runnable, under every algorithm (9.11 D5; 9.13), and
+      the cap is work-conserving, so no row's share or cap reaches the background task: its turnaround or
+      progress is identical under every row and the editor's wait is untouched by it (statement
+      `simulator-conformance`, item (e), the strict idle class). The six files are reporting-only by the
+      judging rule's own reason for the interactive C1 bases — nothing the row choice can move runs behind
+      the foreground — with the prediction stated here before any run, the second gate's and not re-read
+      on the corrected model: no headroom on the background term, and on the editor term only what the
+      algorithm does to the editor's own threads. The depicted desktop differs for the indexer, which runs
+      in background.slice at about 23 % of the CPU against the editor's slice (9.11 D16), so the simulated
+      indexer interferes less than the real one and these files understate a desktop's headroom; the
+      backup shares the editor's task group and the simulation matches. The first gate's rule, not applied
+      to this gate: the files re-enter the judging set only if the executor's idle rule changes before any
+      run, by a harness changelog entry. This gate's judging set changes at no pin and by no deviation
+      (statement `judging-set`).
+  - id: executor-assumptions
+    text: >
+      Stated on 인경민's simulator status memo of 2026-10-01 (§6) and the 9.11 decisions, as committed
+      assumptions (9.11 D26; 9.14): (1) under EDF a waking deadline-class task preempts a running residual
+      task at once, as the simulator behaves today; (2) same-microsecond events apply config entries
+      first, then events in insertion order — the simulator's rule D1 — not a wake before a slice
+      boundary, as the 2026-09-11 memo proposed; (3) the executor has no starvation window; the harness's
+      starvation_floor guard reads 30 s, the bound sched_ext's watchdog enforces at most and by default,
+      borrowed by design as the deployment path's validity bound (9.11 D7, D19). 인경민 confirmed (1) and (2)
+      to 인지오 verbally, the reply the declared-class memo of 2026-10-08 asked (recorded 2026-10-31).
+      Re-read against simulator@1507d5c64b93: its stages AI and AJ reset rule B1's counter at every WAIT a
+      task completes and seed the periodic class from a WAIT on the task's own cycle: channel
+      (docs/memos/2026-12-10-simulator-changes-by-jioh.md), and touch none of the three.
+  - id: simulator-conformance
+    text: >
+      Every consumer this spec pins is written against the ratified contract, not the simulator as it
+      stands (9.14 decision 1). Before the RQ0 run the simulator must show: (a) a ready line at every
+      completion of a blocking primitive, at zero wait when it did not block, inside the occupancy after
+      the run_start (metrics doc §11 item 1), save a dropped timer wake's WAIT and RUN, which pass with no
+      line (j); (b) the TIMER skip rule — a TIMER reached after ticks passed consumes the latest and skips
+      the rest, each skipped tick a deadline line with met false and no work (9.11 D3, D17; the 2026-10-07
+      memo); (c) a switch into MLFQ as a cold start into the top queue, and a same-algorithm entry letting
+      the granted slice finish (metrics doc §6.9, §11 item 9); (d) batch_bandwidth_cap read and applied as
+      a work-conserving ceiling on the behavioural batch class (the 2026-09-09 batch-class memo); (e) the
+      strict idle class, an idle task running only when no other-class task is runnable and preempted at
+      once when one wakes, under every algorithm (the 2026-10-08 declared-class memo); (f) the frame
+      chain's woken stages in EDF's deadline class with the frame's deadline (recognition-vocabulary §2,
+      2026-10-06); (g) an orchestrator's WAIT children:<id> completes when every child it spawned has
+      ended, and without blocking when none is live at the WAIT (the interpretation contract's
+      WAIT(channel) row and FORK semantics; data contracts §4 Example B and §14, 2026-10-16: proposed
+      there, in force since 인경민 agreed to it verbally, recorded 2026-10-31; this spec requires it of the
+      run); (h) the simulator run through the invocation contract as the runner invokes it — the workload
+      and the config schedule as --workload and --schedule and the trace's path as --out-trace, with no
+      positional argument, the trace written to that file with standard output ignored, exit 0 only when
+      it is written, a byte-identical trace from the same argument line, and the trace header's sim the
+      version string the runner's machine configuration names (data contracts §11, contract 10); (i) a
+      WAKE naming a spawn-table entry reaching that child, a wake sent before the child's birth held and
+      taken at its birth (the interpretation contract's WAKE(target) row; data contracts §14, 2026-10-21;
+      the 2026-10-10 dataset audit's blocker 1); (j) a program's own wakes held by their channel's kind —
+      on event:<id>, as on input:<id>, with depth, each held wake completing one later WAIT in arrival
+      order; on timer:<id> one held wake, the first, a timer wake that comes while one is held dropped, a
+      wake_drop line written at its time, and the WAIT and RUN compiled for it passing at once with no
+      block, work or line when the program reaches them (the interpretation contract's WAIT(channel) row;
+      data contracts §9 and §14, 2026-10-31; metrics doc §11 item 2). Shown by the integration gate
+      (sub-task 10.2, passed 2026-11-14 on simulator@0d323c84470a and daemon@62c71f0d2de0; its results
+      under _dev/research/jioh/task-10.2-integration-gate/) in two ways. On the hand fixtures under
+      harness/tools/tests/fixtures/, replayed through the binary with the invocation contract's flags,
+      each fixture matching when every µs holds its lines in any order and the records built from the
+      trace equal its expected.csv but for sim and source_sha256: (a) on mock-office and mock-wakes, a
+      FORK's line on fix-object and fix-tree; (b) on mock-media; (c) on mock-switch, the cold start, and
+      mock-p1a, the same-algorithm entry; (g) and (i) on fix-object and fix-tree; (j) on mock-wakes. By
+      black-box unit tests on the binary under simulator/tests/: (d) test_cap_ceiling.py, beside
+      test_batch_class.py for the class, its test (d) a FORK that finds fork_cap reached and waits for a
+      slot a voluntary block for rule B1 (stage AF; docs/memos/2026-11-19-simulator-changes-by-jioh.md
+      §2.1); (e) test_idle_class.py under all four algorithms; (f) test_edf_chain.py; (g) and (i)
+      test_spawn_children.py; (h) test_invocation.py, with every fixture replayed twice to byte-identical
+      traces whose header names the pinned version. Each behavioural test fails on a mutant of the source
+      without its behaviour (simulator/tests/mutants.py), the fork-slot test on fork-wait-keeps-burst. The
+      second gate's simulator, simulator@841dc81131cb, was shown again on 2026-11-21 by the gate's unit
+      and replay parts (_dev/research/jioh/task-12.3-the-second-rq0-gate-spec/integration-gate/). The
+      simulator pinned below, simulator@1507d5c64b93, adds stages AI and AJ (sub-task 13.4;
+      docs/memos/2026-12-10-simulator-changes-by-jioh.md §3.3), and their tests join what shows
+      conformance: test_batch_class.py's case (e), rule B1's counter reset at a WAIT met at once, and
+      test_cycle_class.py, the periodic class seeded from the task's own cycle: channel, its four cases
+      under EDF; the mutants wait-met-keeps-burst, cycle-not-periodic, cycle-due-own-start, cycle-last-due
+      and cycle-late-unseen. On 2026-12-10 make -C simulator/src check's ten test files passed and each of
+      make -C simulator/src mutants' eighteen mutants failed its test (the memo's §4); the hand fixtures'
+      replay on it is the pre-run smoke's (sub-task 13.7). The daemon the run uses is daemon/daemon.py,
+      byte-identical to the harness's mock daemon, shown on the 51 core files under the calibrated and the
+      prior table on 2026-12-11 (statement `scoring-and-guards`) and shown again on this spec's whole run
+      list before the run, in the pre-run smoke (sub-task 13.7). The run does not start on another
+      simulator or daemon: the runner refuses a machine configuration naming a version other than
+      pins.simulator and pins.daemon.
+  - id: g-grounding
+    text: >
+      g = 0.5 reads: recognition accounts for at least half of the achievable improvement — the compared
+      condition captures at most half of the oracle's headroom over fixed. It is a stated minimum effect
+      of interest fixed before execution; no source grounds a value. The g band line prints the verdict
+      count under 0.25, 0.33, 0.5, and 0.67 beside the primary; if the count moves inside the band, the
+      verdict is reported as a range over g, not as a point.
+  - id: claim-links
+    text: >
+      Which link of docs/research-claims.md's chain each reading tests (10.1, decisions 1 and 2). The
+      K-of-N criterion reads link 1 — realistic situations where the correct config differs and the
+      difference is measurable — at the attribute level, the mode held and the attribute flipped:
+      oracle_attribute_flipped against perfect recognition (statement `compared-arm`). The headroom-count
+      line reads link 2 — some of those differences are invisible to behavioural observation: in RQ0's
+      terms, headroom, the oracle improving on fixed, the boot default that schedules by behaviour alone,
+      on a term the scoring spec defines (an oracle improvement under the latency floor is no headroom).
+      Link 2 is falsified when no judging file has headroom under the primary — fixed reaching the
+      oracle's outcome on every term of every judging file — and stands otherwise; it is read apart from
+      the criterion's gap, so a file whose headroom the flipped arm captures fails link 1's reading and
+      not link 2's; the criterion's gap itself joins the two (statement `gap`).
+  - id: k-grounding
+    text: >
+      K = 10 reads: a majority of the 19 judging files (13 of 25 by the same reading until 2026-10-09;
+      9.14 decision 2). The report prints the count whatever K is; K draws the pass line.
+  - id: n-grounding
+    text: >
+      N = 100, the random_reading line's alone (statement `random-line`), by two arguments. Precision: the
+      line's gap uses the mean of random's file score over seeds; with per-seed shares spread at most
+      about 0.5, the worst-case sampling error of that mean at N = 100 is 0.05, one tenth of g. Coverage:
+      each draw is uniform over the 32 rows, and the chance a single-row configuration is never drawn in N
+      seeds is (31/32)^N, below 5% at N = 95. The seed standard-error line prints the measured error per
+      judging file beside the mean. The sensitivity lines read the flipped arm, one run per file.
+  - id: random-reading
+    text: >
+      The random condition draws, at every telemetry set change, one uniform draw over the 32 driver-table
+      rows, independent of previous draws and of the telemetry, from a PRNG seeded per run, logged with
+      its draw and seed, at zero latency (daemon guide's definition; Phase 8 spec, decision 15). Proposed
+      to 박이안 with N on 2026-09-12 (memo 2026-09-12-rq0-pre-registration); 박이안 confirmed the reading and N
+      = 100 to 인지오 verbally (recorded 2026-11-15). Enumerating the draw space instead of sampling it is a
+      named future option, not adopted.
+  - id: boot-default-sweep
+    text: >
+      Only the fixed run varies across the sweep: it is re-run under each alternative boot default, and
+      every judging file's gaps are recomputed against that fixed run. The oracle and
+      oracle_attribute_flipped runs stay on the primary and on the pinned driver table. The sweep is a
+      backbone the dataset does not inform — the config schema's two bounds and three shipped defaults —
+      plus threshold points placed either side of the demotion edges the rebuilt files' periodic tasks
+      have (9.14 decision 9; re-picked 2026-10-31). A task is demoted from the top queue in a boost
+      interval when its CPU there since the boost reaches the slice (OSTEP §8.4's Rule 4, the allotment
+      kept across bursts; the simulator guide §5 rule 4), so a periodic task's demotion edge is its CPU
+      per 100 ms boost interval: the music player's 0.71 ms, the frame chain's 17 tasks (16 members and
+      the wineserver) 1.7 to 8.6 ms in the gaming base and 1.6 to 12.7 ms in the C2 pair, the video
+      player's 12.1 ms, the call's 23.9 ms (the reference simulator's traces at a 100 ms slice; the share
+      of boost intervals holding a demotion at 17 top slices from 0.5 to 100 ms,
+      _dev/research/jioh/2026-10-31-demotion-edges/). A slice below a task's edge demotes it in most of
+      its boost intervals; a slice shorter than the chain's slack per frame (834 µs in the C2 pair, 1 668
+      µs in the gaming base) lets a boosted intruder's slice fit inside a frame. The demotion edges were
+      measured on the build of 2026-10-31, before the correction, and are not re-measured on the corrected
+      model; the points stand as placed. Every point's reason is on the sensitivity line. If the verdict
+      count changes across the sweep, the verdict is reported as a range over the boot default.
+  - id: sensitivity-lines
+    text: >
+      Every check that asks whether something moves a scheduling outcome is a reporting line run with the
+      RQ0 run, its sweep values and reading rule fixed here (9.14 decision 3), on variant files the
+      dataset's variant builder produces from the pinned library and the blessed set and this spec pins by
+      manifest (decision 12; dataset/variants.yaml names each set's transform, files and the carried
+      values it moves). The venue factor scales every measured RUN value by 1/1.25 and 1.25, a design
+      bracket containing the two measured venue effects; the chain scale multiplies the chain's RUN values
+      by 1.2 and 1.4; the segment length sets the C2 pairs' first segment to 30 s and 120 s; the carried
+      half-widths set every exception-carried value to the bounds of its stated interval, all low and all
+      high, and 9.6 D29's rule holds with it — no reported result may rest on a difference smaller than a
+      carried value's half-width; the trace replay rebuilds four files on measured wake sequences — one
+      pooled repeat per entry over its carried phase, a seeded window of it per measured or periodic task,
+      a batch job's runs from its start on the nearest repeat whose CPU covers the bind (the six streams
+      under dataset/replay/, each stating its landing). A verdict count that moves under any line makes
+      the verdict a range over that axis. A failed non-exempt guard on a run a gap reads makes that gap
+      unavailable, on a judging, a reporting or a variant file alike; a count, an agreement or a
+      difference that reads an unavailable gap — a boot default's count, a variant line's count, the trace
+      replay's agreement, the bounding pair's difference — gives no reading, and the verdict is stated as
+      not read over that axis; the failed runs and their guards are in the report's guard table, and a
+      variant line, the trace replay and the bounding pair name them beside the line. The input-wake-count
+      line prints, per judging file and latency term, the number of observations its P99 rests on — an
+      input_latency term's keystrokes, an app_latency term's timer and event wakes: re-read on the
+      corrected build, a 26 s counterpart holds 24 to 61 keystrokes in its scored window (c7-browsing 24,
+      c7-office 42, c7-dev 61) and c3-workday's browser 24, so a P99 there is the top latency. The
+      comparison across conditions is on one file's wakes; across the pair, a counterpart's keystroke
+      window is a slice of its base's at the base's stimulus offset (9.18), so its input wakes are those
+      of the base's input window up to 24.385 s less the ones inside its own operations. The longest-wait
+      line prints each run's longest ready_wait against the 30 s floor; a judging file's run past 15 s
+      reopens the executor-net question with 인경민 before the verdict is read (9.11 D19), under every boot
+      default but ostep-slice-100000us. The guard reads a ready_wait row, a ready line to the task's next
+      run_start, and two waits of a runnable task have no row — one still open at the workload's end or
+      the task's own, one after a preemption; simulator/tools/wait_check.py reads them off every run's
+      trace before the report is read (10.5, decisions 4 and 5): on a run the criterion reads — a judging
+      file's fixed run under the primary boot default, its oracle run, its oracle_attribute_flipped run —
+      such a wait over 30 s is handled as a failed starvation_floor is, its cause placed with the gaps
+      unseen and fixed by a harness changelog entry before the report is read; past 15 s it reopens the
+      executor-net question with 인경민; on any other run it is recorded with the run. The second gate's
+      reading on the merged model, not asserted of the corrected model: two causes fail the starvation
+      guard by the configuration a run applies (the cold smoke, 10.4, 2026-11-15). Under EDF the frame
+      chain takes the whole lane (simulator/memo/memo_261111.md Part L): on c3-evening and the
+      chain-scaled variants of c2-p2a and c2-p2b, a run whose schedule holds EDF over the frame chain
+      fails starvation_floor — oracle when the row its segment maps to defaults to EDF, random on each
+      seed that draws EDF there; in the smoke the five oracle runs (steam waiting 240.0 s on c3-evening,
+      86.4 s on the four variants) and the four variants' random-1 runs (60.0 s). Under
+      ostep-slice-100000us the top slice equals the boost interval, and the boost, returning every task to
+      the top queue with its allotment afresh (docs/simulator/simulator-guide.md §5, rule 5), restarts the
+      running task's slice: a running task that does not block holds the lane through every boost, and
+      starvation_floor fails on fixed runs — in the smoke c1-ml-train and c7-ml-train (editor, 320.3 s and
+      300.0 s), c1-transcode, c7-transcode and c3-creation (video-editor, 168.0 s, 167.9 s and 197.3 s);
+      the boot default's count reads those runs and gives no reading.
+  - id: re-measurement-contingency
+    text: >
+      The values the library carries under the stability rule's exceptions — the editor's
+      utility/libuv-worker gap mean and run mean (9.5 D57, D99: ±5.63 % and ±2.36 %, the rate spreading
+      ±39.0 % across repeats inside the pooled table; dataset/variants.yaml, carried_values), the training
+      run's run between voluntary blocks and block per run (9.6 D29; re-measured over 107 repeats by
+      sub-task 11.3, meas-ci:background:2026-11-20: ±5.89 % and ±2.15 %), the hidden renderer's
+      (renderer-hidden) sparse residual (9.8 D27; 9.10 D156: ±20.2 % its wake rate and gap mean, ±61.3 %
+      its run mean), its two run means that follow the machine (9.8 D17: HangWatcher ±18.1 %, chrome ±11.4
+      %) and its three quiet threads whose rate varies between sessions (9.5 D57, 9.8 D26; 9.10 D156:
+      Chrome_ChildIOT, Compositor and PerfettoTrace, ±6.5 % to ±17.6 %), the Steam client's (game-client)
+      four run means (9.8 D17, D18: ±5.3 % to ±10.1 %), the DKMS tail's block per run (9.10 D58: ±8.35 %),
+      pid 1's run mean and the system bus's three values (9.9 D48: ±7.8 % and ±11 %) — are carried with
+      their half-widths, not re-measured (9.5 D88's reading of the stated precision). The contingency
+      fires only when the verdict count under a carried-half-width line, at either bound, lands on the
+      other side of K = 10 from the primary's; a judging file crossing g without that is reported as a
+      range over that axis. When it fires, the entry whose value moved the count is re-measured at a count
+      fixed now — the count the stability rule projects at the carried spread (9.9 D48: 55 repeats for pid
+      1, 102 to 108 for the bus; 9.5 D88's stopping method for the others) — before the result is
+      reported, as a harness changelog entry and a second bless. The table is not re-tuned: the files
+      holding the re-measured entry are re-run on the frozen table, which was tuned on the earlier
+      library.
+  - id: c2-pair-exemption
+    text: >
+      The C2 pair guard's premise — under oracle the pair's configuration sequences differ by construction
+      (guards/guard-spec.yaml) — holds when the two rows a pair exercises compose different default
+      configurations. The rows a pair exercises are each file's labels on the segment where the two
+      differ: c2-p1a's (ml-train, wanted) and c2-p1b's (indexing, unwanted), c2-p2a's (gaming, wanted) and
+      c2-p2b's (gaming, unwanted), c2-p3a's (render, wanted) and c2-p3b's (backup, wanted). If the two
+      rows a C2 pair exercises compose byte-identical default configurations on the frozen table, the
+      c2_pair guard is exempt on that pair's oracle runs, its reason that the rows are identical by
+      tuning. The exemption is entered at the final pin from the table's bytes alone; tools/pin_diff.py
+      reads them and reports an exemption the table does not call for, or one it calls for that is not
+      entered. The pair's judging halves stay in the 19.
+  - id: layer1-interval
+    text: >
+      The Layer-1 headline's interval is a seeded cluster bootstrap over files (10 000 repetitions, seed
+      20260911, pinned in the grader). Field and Welsh's consistency result holds for balanced one-way
+      arrays and their simulations ran 5 and 15 clusters of equal size, where the cluster bootstrap
+      underestimated the variance; the coreset's files are more than 15 and of unequal size, outside both,
+      so the interval's coverage is untested and may be narrower than nominal (9.11 D9, D27). No
+      correction is pre-registered: none is sourced. The interval is printed with this caveat.
+  - id: invalid-verdict
+    text: >
+      A non-exempt guard failure on a run the criterion reads makes the verdict invalid. It is handled in
+      the blind reading, with the gaps unseen. Its cause is placed. If the cause is a row's configuration,
+      the row is changed by the rule the pre-run smoke fixes for a row a guard failure forces to change
+      (sub-task 12.6), named by reference, the change recorded as made after the freeze, and every run
+      that reads that row re-run. The report is opened only then. The record states that part of the
+      matrix ran twice.
+  - id: held-out-rows
+    text: >
+      Pre-registration for the held-out-rows arm (research-proposal §4.6 item 3): its row set is every row
+      of the calibrated table unless a stated reason excludes one; the files per blanked row are fixed by
+      rule — the row's C1 base for a true row, its C7 counterpart for a false row, plus any C2 or C3
+      segment labelled with that row.
+
+# SHA-256 of the files at the first pin: the scoring spec as 13.5 changed it (c3-workday's mailer term) and the guard
+# spec 1.5 (harness/CHANGELOG.md, 2026-12-11); the dataset and variants manifests of the third bless (harness/CHANGELOG.md,
+# 2026-12-07); the variant manifests pin the rebuilt files the sensitivity lines read. The two programs: the simulator
+# with stages AI and AJ (sub-task 13.4) and the daemon with oracle_attribute_flipped (13.5): `make -C simulator/src
+# version`, `make -C daemon version`.
+pins:
+  scoring_spec: {path: harness/scoring/scoring-spec.yaml, sha256: c85f0a4a8ec34f3d01882730d752f14149568bbb61a252549cc9363e9162df56}
+  guard_spec:   {path: harness/guards/guard-spec.yaml, version: "1.5", sha256: 09c0bba59278db9a121ba3e739451ecde8e89d841d035231f93d07676e9d512a}
+  # the calibrated table, tuned again (sub-task 13.6): its path alone at the first pin, its SHA-256 recorded at the
+  # final pin
+  driver_table: {path: daemon/driver-table/calibrated.yaml}
+  dataset:      {path: dataset/build.manifest.json, sha256: 1d06abd5a1b3d3a36361ae5a64ffac7f3956ce4d3e9d41c57a4c6fb97291ab7a}
+  variants:
+    all: {path: dataset/build.variants.manifest.json, sha256: b0042ede5b9b5c81e29c8f34ef0dba4f0abf13e0e718b65fb77d5b9cadf0ec14}
+  simulator:    {version: simulator@1507d5c64b93}
+  daemon:       {version: daemon@5db07b22fe7e}
+
+criterion:
+  type: k_of_n_gap
+  k: 10            # statement `k-grounding`
+  g: 0.5           # statement `g-grounding`
+  reference: oracle
+  # statement `compared-arm`: one run per file, its score the compared value (statement `gap`)
+  compared: oracle_attribute_flipped
+  # statement `compared-arm`: a judging file's scored segment's row and the same mode's row with the attribute
+  # flipped; a file whose two rows compose one default configuration on the pinned table counts as not meeting g
+  row_pair: attribute_flipped

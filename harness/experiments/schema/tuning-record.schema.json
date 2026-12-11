@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "tuning-record.schema.json",
  "title": "Tuning record",
- "description": "What the tuning tool (tools/tune.py) reads from a tuning run's points file (sub-task 12.4, decisions 22–25): the procedure and its SHA-256, the points file's and the waits file's SHA-256 over their uncompressed bytes (sub-task 12.5) and the table's, per row the picked point, its mean quantity and the five draws' quantities with their spread, the best point, the tied points, the entries' points and bases, the points out of the pick and why, the boot default out of the pick on a file, the longest wait on each file under the picked point marked against the reopen condition; the identical pairs and their cases; the changes made after the commit; the procedure's statements. A quantity is a decimal string, or `inf` above every finite one (decision 7).",
+ "description": "What the tuning tool (tools/tune.py) reads from a tuning run's points file (sub-task 12.4, decisions 22–25): the procedure and its SHA-256, the points file's and the waits file's SHA-256 over their uncompressed bytes (sub-task 12.5) and the table's, per row the picked point, its mean quantity and the five draws' quantities with their spread, the best point, the tied points, the entries' points and bases, the points out of the pick and why, the boot default out of the pick on a file, the longest wait on each file under the picked point marked against the reopen condition; where the procedure asks it (sub-task 13.6, decision 4), each latency term's row and censored counts under the boot default and the picked point; the identical pairs and their cases; the changes made after the commit; the procedure's statements. A quantity is a decimal string, or `inf` above every finite one (decision 7).",
  "type": "object",
  "additionalProperties": false,
  "required": ["tuning", "procedure", "procedure_sha256", "points_sha256", "waits_sha256", "table", "table_sha256",
@@ -12,6 +12,8 @@
  "$defs": {
   "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
   "quantity": {"type": "string", "pattern": "^(inf|-?[0-9]+\\.[0-9]+)$"},
+  "counts": {"type": "object", "additionalProperties": false, "required": ["rows", "censored_rows"],
+             "properties": {"rows": {"type": "integer", "minimum": 0}, "censored_rows": {"type": "integer", "minimum": 0}}},
   "out": {"type": "object", "additionalProperties": false, "required": ["point", "failed"],
           "properties": {"point": {"type": "string"}, "failed": {"type": "array", "items": {"type": "string"}}}}
  },
@@ -55,6 +57,15 @@
       "type": "object", "additionalProperties": false, "required": ["point", "basis"],
       "properties": {"point": {"type": "string"}, "basis": {"enum": ["schema-default", "tuned"]},
                      "tied": {"type": "integer"}, "read": {"type": "integer"}, "failed": {"type": "integer"}}}},
+     "censored_counts": {"description": "Sub-task 13.6, decision 4: per tuning file of a scored row, each latency term's row count and censored count under the boot default and under the picked point.",
+      "type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["workload_id", "terms"],
+      "properties": {"workload_id": {"type": "string"}, "terms": {"type": "array", "items": {
+       "type": "object", "additionalProperties": false,
+       "required": ["entity", "metric", "aggregate", "boot", "picked"],
+       "properties": {"entity": {"type": "string"}, "metric": {"enum": ["input_latency", "app_latency"]},
+                      "aggregate": {"type": "string"}, "boot": {"$ref": "#/$defs/counts"},
+                      "picked": {"$ref": "#/$defs/counts"}}}}}}},
      "longest_waits": {"type": "array", "items": {
       "type": "object", "additionalProperties": false, "required": ["workload_id", "longest_us", "over_reopen"],
       "properties": {"workload_id": {"type": "string"}, "longest_us": {"type": "integer"},

@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "tuning-procedure.schema.json",
  "title": "Tuning procedure",
- "description": "The calibrated table's tuning procedure, committed before any tuning run (sub-task 12.4, decisions 1\u201326): how a point is run, the boot default, the grid as blocks whose axes are crossed, how a point is read, the pick, the identical-pair statement, the table's path and sentences, the record, the changes made after the commit, statements echoed into the record, and the pins of the files the procedure reads and of the two programs (optional in the schema, as the runner's program pins are: a procedure over the mocks carries the mocks'; the committed procedure carries the second RQ0 gate spec's). The tuning tool (tools/tune.py) reads the whole file; its lint checks what the schema cannot: the pins against the files' bytes and the second RQ0 gate spec at its pinned commit, the grid's count, every point a legal configuration and no point twice, the boot default and each algorithm's schema default at each cap among the points, every algorithm at every cap; its plan checks the tuning set's files against their manifest.",
+ "description": "The calibrated table's tuning procedure, committed before any tuning run (sub-task 12.4, decisions 1\u201326): how a point is run, the boot default, the grid as blocks whose axes are crossed, how a point is read, the pick, the identical-pair statement, the table's path and sentences, the record, the changes made after the commit, statements echoed into the record, and the pins of the files the procedure reads and of the two programs (optional in the schema, as the runner's program pins are: a procedure over the mocks carries the mocks'; the committed procedure carries its RQ0 gate spec's). The tuning tool (tools/tune.py) reads the whole file; its lint checks what the schema cannot: the pins against the files' bytes and the RQ0 gate spec at its pinned commit, the blocks `carried` names against the earlier file's, the grid's count, every point a legal configuration and no point twice, the boot default and each algorithm's schema default at each cap among the points, every algorithm at every cap; its plan checks the tuning set's files against their manifest.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -388,6 +388,10 @@
     },
     "delete_records": {
      "type": "boolean"
+    },
+    "censored_counts": {
+     "description": "Sub-task 13.6, decision 4: the record prints, per picked row and tuning file, each latency term's row count and censored count under the boot default and under the picked point.",
+     "type": "boolean"
     }
    }
   },
@@ -448,8 +452,7 @@
     "tuning_set",
     "scoring_spec",
     "guard_spec",
-    "boot_default",
-    "second_gate_spec"
+    "boot_default"
    ],
    "properties": {
     "tuning_set": {
@@ -491,6 +494,73 @@
     },
     "daemon": {
      "$ref": "#/$defs/version"
+    },
+    "third_gate_spec": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "path",
+      "commit",
+      "sha256"
+     ],
+     "properties": {
+      "path": {
+       "type": "string",
+       "minLength": 1
+      },
+      "commit": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{7,40}$"
+      },
+      "sha256": {
+       "$ref": "#/$defs/sha256"
+      }
+     }
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "second_gate_spec"
+     ]
+    },
+    {
+     "required": [
+      "third_gate_spec"
+     ]
+    }
+   ],
+   "description": "The files the procedure reads and the RQ0 gate spec it is tuned for, at its first pin: `second_gate_spec` (calibrated-table-tuning, sub-task 12.4) or `third_gate_spec` (calibrated-table-second-tuning, sub-task 13.6), exactly one."
+  },
+  "carried": {
+   "description": "Sub-task 13.6, decision 2: blocks carried from an earlier procedure file, each block's parsed value the same as that file's, byte for byte in canonical JSON; the lint checks it.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "path",
+    "blocks"
+   ],
+   "properties": {
+    "path": {
+     "type": "string",
+     "minLength": 1
+    },
+    "blocks": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "point",
+       "boot_default",
+       "grid",
+       "reading",
+       "pick",
+       "identical_pair",
+       "table",
+       "record"
+      ]
+     }
     }
    }
   }

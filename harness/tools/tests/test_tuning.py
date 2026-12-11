@@ -123,16 +123,87 @@ def test_the_grid_lint_refuses_a_missing_schema_default_or_boot_default():
     assert any("expand to 760 points" in e for e in errors)
 
 
-def test_the_committed_procedure_pins_the_second_gate_spec_at_its_first_pin_and_its_programs():
-    proc = _procedure()
-    gate = yaml.safe_load(SECOND_GATE.read_text())
+def _committed_procedures():
+    return sorted(p for p in (REPO / "harness" / "experiments").glob("*.yaml")
+                  if tuning.is_tuning_procedure(yaml.safe_load(p.read_text())))
+
+
+def test_the_committed_procedure_files_are_the_second_and_the_third_gates():
+    names = [p.name for p in _committed_procedures()]
+    assert "calibrated-table-tuning.yaml" in names
+    assert set(names) <= {"calibrated-table-tuning.yaml", "calibrated-table-second-tuning.yaml"}
+
+
+@pytest.mark.parametrize("path", _committed_procedures(), ids=lambda p: p.stem)
+def test_each_committed_procedure_pins_its_own_gate_spec_at_its_first_pin_and_that_specs_files_and_programs(path):
+    """Each procedure file is read against the RQ0 gate spec it is tuned for (sub-task 13.6, decision 14): the
+    gate spec at the commit it names, holding the pinned bytes; the scoring spec, the guard spec and the two programs
+    that spec pins; the reopen condition its longest-wait line names."""
+    proc = tuning.load_procedure(path)
+    name, pin = tuning.gate_pin(proc)
+    assert name == {"calibrated-table-tuning": "second_gate_spec",
+                    "calibrated-table-second-tuning": "third_gate_spec"}[proc["tuning"]]
+    assert not [e for e in tuning.pin_errors(proc, REPO) if name in e]
+    gate = yaml.safe_load(tuning._git_show(REPO, pin["commit"], pin["path"]))
     assert proc["pins"]["simulator"] == gate["pins"]["simulator"] and proc["pins"]["daemon"] == gate["pins"]["daemon"]
     assert proc["pins"]["scoring_spec"] == gate["pins"]["scoring_spec"]
     assert proc["pins"]["guard_spec"] == gate["pins"]["guard_spec"]
-    assert proc["pins"]["second_gate_spec"]["commit"] == "99b4a259"
-    assert not [e for e in tuning.pin_errors(proc, REPO) if "second_gate_spec" in e]
     assert proc["record"]["reopen_us"] == next(
         line["reopen_us"] for line in gate["reporting_lines"] if "reopen_us" in line)
+
+
+def test_the_first_procedure_pins_the_second_gate_spec_at_99b4a259():
+    assert tuning.gate_pin(_procedure()) == ("second_gate_spec", _procedure()["pins"]["second_gate_spec"])
+    assert _procedure()["pins"]["second_gate_spec"]["commit"] == "99b4a259"
+
+
+def test_a_procedure_pins_exactly_one_gate_spec():
+    proc = copy.deepcopy(_procedure())
+    third = dict(proc["pins"]["second_gate_spec"])
+    proc["pins"]["third_gate_spec"] = third
+    assert any("third_gate_spec" in e or "valid under each of" in e for e in tuning._schema_errors(
+        proc, tuning.PROCEDURE_SCHEMA))
+    del proc["pins"]["second_gate_spec"]
+    assert tuning._schema_errors(proc, tuning.PROCEDURE_SCHEMA) == []
+    assert tuning.gate_pin(proc)[0] == "third_gate_spec"
+    del proc["pins"]["third_gate_spec"]
+    assert tuning._schema_errors(proc, tuning.PROCEDURE_SCHEMA) != []
+
+
+def test_carried_blocks_are_checked_against_the_earlier_file(tmp_path):
+    """Sub-task 13.6, decision 2: a block `carried` names is the earlier file's, its parsed value byte for byte in
+    canonical JSON; a block that moved by one value is named."""
+    proc = copy.deepcopy(_procedure())
+    blocks = ["grid", "reading", "pick", "identical_pair", "table"]
+    proc["carried"] = {"path": "harness/experiments/calibrated-table-tuning.yaml", "blocks": blocks}
+    assert tuning._schema_errors(proc, tuning.PROCEDURE_SCHEMA) == []
+    assert tuning.carried_errors(proc, REPO) == []
+    proc["pick"]["out_of_pick"]["longest_wait_us"] = 30000001
+    proc["identical_pair"]["sentence"] += " "
+    assert tuning.carried_errors(proc, REPO) == [
+        "carried: the block 'pick' is not harness/experiments/calibrated-table-tuning.yaml's",
+        "carried: the block 'identical_pair' is not harness/experiments/calibrated-table-tuning.yaml's"]
+    proc["carried"]["path"] = "harness/experiments/nothing.yaml"
+    assert "is not a file" in tuning.carried_errors(proc, REPO)[0]
+
+
+def test_a_latency_terms_row_and_censored_counts_are_read_beside_its_value():
+    """Sub-task 13.6, decision 4: the `count` and `censored_count` aggregates beside a latency term's own key —
+    its window and channel included — and none for another term."""
+    ident = {"workload_id": "w", "condition": "oracle", "table": "calibrated@x", "seed": "", "boot_default": "",
+             "telemetry": "focus"}
+    def row(entity, metric, aggregate, value, start="0", end="9"):
+        return {**ident, "entity": entity, "metric": metric, "aggregate": aggregate, "cause": "", "channel": "",
+                "window_start_us": start, "window_end_us": end, "value": f"{value}.000000000000"}
+    rows = [row("editor", "input_latency", "p99", 5000), row("editor", "input_latency", "count", 40),
+            row("editor", "input_latency", "censored_count", 3),
+            row("editor", "input_latency", "count", 99, "10", "20"),           # another window: not this term's
+            row("build", "turnaround", "turnaround", 70, "", "")]
+    terms = [dict(P99, window={"start_us": 0, "end_us": 9}), TURN]
+    values = search.term_values(rows, terms, "w")
+    got = tuning.term_counts(rows, terms, values)
+    assert [(g["rows"], g["censored_rows"]) for g in got] == [(40, 3), ("", "")]
+    assert [g["value"] for g in got] == [v["value"] for v in values]
 
 
 @pytest.mark.skipif(not MANIFEST.exists(), reason="the tuning set's manifest absent")
@@ -453,6 +524,7 @@ def _toy_set(tmp_path):
     m = load_machine(EXAMPLE, REPO)
     proc["pins"]["simulator"] = {"version": m.simulator.version}
     proc["pins"]["daemon"] = {"version": m.daemon.version}
+    proc["record"]["censored_counts"] = True                              # sub-task 13.6, decision 4
     proc_path = tmp_path / "toy-tuning.yaml"
     proc_path.write_text(yaml.safe_dump(proc, sort_keys=False, allow_unicode=True))
     machine = Machine(daemon=m.daemon, simulator=m.simulator, build_dir=m.build_dir,
@@ -495,6 +567,14 @@ def test_the_tool_end_to_end_on_the_mocks(tmp_path):
     assert data2 == data and again["table_sha256"] == record["table_sha256"]
     mail = next(r for r in record["rows"] if r["mode"] == "mail" and r["background_wanted"])
     assert mail["read"] == 14 and len(mail["longest_waits"]) == 1 and mail["spread"] == "0.000000"
+    # sub-task 13.6, decision 4: the latency term's rows and censored rows under the boot default and the picked point
+    (counts,) = mail["censored_counts"]
+    assert counts["workload_id"] == "tune-c1-mail-1" and len(counts["terms"]) == 1
+    term = counts["terms"][0]
+    assert term["metric"] in ("input_latency", "app_latency") and term["boot"]["rows"] > 0
+    assert term["boot"] == term["picked"]                               # the row at the boot default
+    assert "censored (boot)" in tuning.render(record)
+    assert "censored_counts" not in next(r for r in record["rows"] if r["mode"] == "idle")
     assert tuning.render(record).startswith("# calibrated-table-tuning — the tuning record")
     # 12.5 decision 5: the per-run trace hash list, one line per run, each the trace hash its outcome kept
     import csv

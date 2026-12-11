@@ -1,0 +1,33 @@
+{
+ "runs": 160,
+ "wall_seconds": 662.7,
+ "stop": false,
+ "guard_failures": [],
+ "waits_over_30s": [],
+ "waits_15_to_30s": [],
+ "projection": {
+  "scored_files": 150,
+  "further_points": 819,
+  "runs": 122850,
+  "run_seconds": 1879605,
+  "heavy_files": 25,
+  "heavy_run_seconds": 1479360,
+  "workers": 4,
+  "heavy_workers": 3,
+  "wall_seconds_estimate": 493120,
+  "kept_bytes": 1065867894,
+  "peak_trace_bytes": 34339897,
+  "wall_hours": 137.0,
+  "within_80h": false
+ },
+ "memory": {
+  "light_workers": 4,
+  "light_peak_rss_mb": 945,
+  "heavy_workers": 3,
+  "heavy_peak_rss_mb": 3709,
+  "heavy_mb": 50,
+  "heavy_files": 25,
+  "pools_at_once_mb": 14907,
+  "machine_mb": 16384
+ }
+}

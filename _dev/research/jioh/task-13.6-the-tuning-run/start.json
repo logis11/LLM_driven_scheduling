@@ -1,0 +1,11 @@
+{
+ "started": "2026-12-11T20:16:08+0900",
+ "commit": "5ad48179d687a33fc6d754f017903d1a373783a9",
+ "dirty": "",
+ "simulator": "simulator@1507d5c64b93",
+ "daemon": "daemon@5db07b22fe7e",
+ "workers": 4,
+ "heavy_workers": 3,
+ "heavy_mb": 50,
+ "free_gb": 184.5
+}

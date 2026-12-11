@@ -139,7 +139,8 @@ def test_the_committed_procedure_pins_the_second_gate_spec_at_its_first_pin_and_
 def test_the_committed_procedure_lints_clean_but_for_the_pins_the_third_bless_moved_and_expands_on_its_tuning_set():
     """The tuning run is recorded beside the procedure: its tuning set and scoring spec pins name the tree it read,
     which the third bless moved; at the tree as it stands it expands to the 160 files of its 32 cells."""
-    assert moved_pins(tuning.lint_procedure(_procedure(), REPO)) == {"pins/tuning_set", "pins/scoring_spec"}
+    assert moved_pins(tuning.lint_procedure(_procedure(), REPO)) == {"pins/tuning_set", "pins/scoring_spec",
+                                                                    "pins/guard_spec"}       # guard spec 1.5 (13.5)
     p = tuning.plan(at_tree(_procedure()), REPO)
     assert len(p.workloads) == 160 and len(p.cells) == 32 and {len(v) for v in p.cells.values()} == {5}
     assert p.boot == BOOT_ID

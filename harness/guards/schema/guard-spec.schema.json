@@ -39,7 +39,8 @@
     "llm_vocab",
     "llm_algo",
     "llm_full",
-    "oracle"
+    "oracle",
+    "oracle_attribute_flipped"
    ]
   },
   "guard": {

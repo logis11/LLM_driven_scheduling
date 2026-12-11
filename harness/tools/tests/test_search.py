@@ -68,7 +68,8 @@ def test_the_committed_spec_lints_clean_but_for_the_pins_the_third_bless_moved_a
     """The search ran (its report beside it): its dataset and scoring spec pins name the tree it read, which the
     third bless moved; at the tree as it stands it expands to the points it names."""
     spec = _spec()
-    assert moved_pins(search.lint_spec(spec, REPO, BUILD)) == {"pins/dataset", "pins/scoring_spec"}
+    assert moved_pins(search.lint_spec(spec, REPO, BUILD)) == {"pins/dataset", "pins/scoring_spec",
+                                                                "pins/guard_spec"}            # guard spec 1.5 (13.5)
     plan = search.plan(at_tree(spec), REPO, BUILD)
     assert plan.fixed == "mlfq-s10000-b100000-q3-x2-cnone"
     assert plan.alternatives["ostep-slice-500us"] == "mlfq-s500-b100000-q3-x2-cnone"

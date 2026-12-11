@@ -173,7 +173,11 @@ def expand(spec_path, machine: Machine, root) -> List[RunSpec]:
     primary = spec["boot_defaults"]["primary"]
     alternatives = list(spec["boot_defaults"]["alternatives"])
     n_seeds = int(spec["seed_count"])
-    drawing = {"random"}
+    drawing = set(evaluator.DRAWING)
+    # 13.5 decision 6: the condition a `random_reading` line reads runs on the judging files alone, under the primary
+    # boot default, at the spec's seed count
+    judging_only = {l["compared"] for l in spec["reporting_lines"]
+                    if l["type"] == "random_reading" and not l.get("not_run")}
     runs = []
     files = list(spec["files"]["judging"]) + list(spec["files"]["reporting"])
     variants = list(spec["files"].get("variants") or [])          # 9.14 decision 12: the primary boot default alone
@@ -187,6 +191,8 @@ def expand(spec_path, machine: Machine, root) -> List[RunSpec]:
                         boot = "" if stem == primary else stem
                         runs.append(RunSpec(wid, "fixed", "", "", boot, machine.boot_defaults_dir / f"{stem}.json",
                                             workload, telemetry=shape))
+                elif condition in judging_only and wid not in spec["files"]["judging"]:
+                    continue
                 else:
                     seeds = [str(i) for i in range(1, n_seeds + 1)] if condition in drawing else [""]
                     for seed in seeds:
@@ -202,7 +208,7 @@ def expand(spec_path, machine: Machine, root) -> List[RunSpec]:
             workload = manifests.workload_path(wid, paths, machine.build_dir)
             for shape in shapes:
                 for condition in spec["conditions"]:
-                    if condition == "fixed":
+                    if condition == "fixed" or condition in judging_only:
                         continue
                     seeds = [str(i) for i in range(1, n_seeds + 1)] if condition in drawing else [""]
                     for seed in seeds:

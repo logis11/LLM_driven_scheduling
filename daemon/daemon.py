@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The recognition daemon — a running skeleton.
 
-    daemon.py --workload WORKLOAD.json --condition fixed|oracle|random
+    daemon.py --workload WORKLOAD.json
+              --condition fixed|oracle|oracle_attribute_flipped|random
               --telemetry focus|names
               --driver-table TABLE.yaml --boot-default BOOT.json
               --out-schedule SCHEDULE.json --out-log LOG.json [--seed N]
@@ -18,24 +19,27 @@ The pipeline is the one the daemon guide draws (`docs/daemon/daemon-guide.md` §
     workload --> visible projection --> telemetry snapshots --> recognizer
              --> validator --> config mapper --> config schedule + recognition log
 
-What this skeleton implements: the three conditions the RQ0 run needs that take
-no model — `fixed` (the boot default alone), `oracle` (reads the answer key) and
-`random` (a seeded draw over the driver table's rows). The five remaining
+What this skeleton implements: the four conditions the RQ0 runs need that take
+no model — `fixed` (the boot default alone), `oracle` (reads the answer key),
+`oracle_attribute_flipped` (reads the answer key and negates its
+`background_wanted`: the mode held, the attribute flipped — the compared arm of
+the third RQ0 gate, sub-task 13.5) and `random` (a seeded draw over the driver
+table's rows). The five remaining
 conditions of the guide's §4 table — `shipped_catalogue`, `strongest_name_table`,
 `llm_vocab`, `llm_algo`, `llm_full` — are refused with a non-zero exit, as rule 9
 of the invocation contract asks, and each is one `Recognizer` away: the seat is
 `RECOGNIZERS` below, a function from a telemetry snapshot to a proposal.
 
 Not here, and deliberately: no LLM client, no record/replay store, no hold time
-or hysteresis, and no clamping path. The validator seat exists and the three
+or hysteresis, and no clamping path. The validator seat exists and the four
 conditions above pass through it, but since their proposals are composed from the
 driver table they are valid by construction, so only `unmodified` and `fallback`
 are ever emitted. A `clamped` or `held` answer needs the recognizer that can
 produce one.
 
 Verified byte-identical to the harness's reference mock
-(`harness/tools/tests/mocks/daemon.py`) over the core set under all three
-conditions and both telemetry shapes; see `README.md`.
+(`harness/tools/tests/mocks/daemon.py`) over the core set under every
+condition it implements and both telemetry shapes; see `README.md`.
 """
 
 import argparse
@@ -54,7 +58,7 @@ try:
 except ImportError:                                    # pragma: no cover
     yaml = None
 
-CONDITIONS = ("fixed", "oracle", "random")
+CONDITIONS = ("fixed", "oracle", "oracle_attribute_flipped", "random")
 UNIMPLEMENTED = ("shipped_catalogue", "strongest_name_table",
                  "llm_vocab", "llm_algo", "llm_full")
 DRAWING = ("random",)                   # the conditions that take a seed
@@ -241,6 +245,21 @@ def recognize_oracle(snap, ctx):
             {"segment": seg})
 
 
+def recognize_oracle_attribute_flipped(snap, ctx):
+    """`oracle_attribute_flipped` reads the answer key as `oracle` does and
+    answers the ground truth's mode with `background_wanted` negated, at every
+    query point (sub-task 13.5, decisions 1 and 2): the mode held, the attribute
+    flipped. Where `oracle` proposes nothing — no covering segment, or one with no
+    `background_wanted` — it proposes nothing either and the entry falls back."""
+    proposal, source = recognize_oracle(snap, ctx)
+    if proposal is None:
+        return None, source
+    system = proposal["system"]
+    return ({"system": {"mode": system["mode"],
+                        "background_wanted": not system["background_wanted"]}},
+            source)
+
+
 def recognize_random(_snap, ctx):
     """`random` draws a row uniformly, from the seed and nothing else: the floor
     a real recognizer has to beat. The rows are sorted before the draw so the
@@ -254,6 +273,7 @@ def recognize_random(_snap, ctx):
 
 RECOGNIZERS = {"fixed": recognize_fixed,
                "oracle": recognize_oracle,
+               "oracle_attribute_flipped": recognize_oracle_attribute_flipped,
                "random": recognize_random}
 
 
@@ -291,7 +311,7 @@ def run(doc, condition, table, boot, seed=None, telemetry="focus"):
     The schedule's first entry is always the boot default at t = 0 with
     provenance `fallback` (§7); after it, **every query point yields exactly one
     entry**, so the provenance breakdown is computable from the schedule alone.
-    These three conditions have no inference to wait for, so an entry is stamped
+    These conditions have no inference to wait for, so an entry is stamped
     at its query point (`latency_us` 0, §8) — which means the t = 0 answer lands
     on the same microsecond as the boot entry and, by the Order rule, after it.
     """

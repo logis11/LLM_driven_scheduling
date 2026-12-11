@@ -8,7 +8,8 @@ one manifest per set `dataset/grids.yaml` names.
                     [--build dataset/build/coreset-single] [--recipes dataset/timelines/coreset]
                     [--grids dataset/grids.yaml | --no-generated]
 
-Exit 1 on any error."""
+A generated set's derived latency term that reads no row is printed as a note and does not fail the lint
+(13.5 decision 8; 인지오, 2026-12-11). Exit 1 on any error."""
 import argparse
 import pathlib
 import sys
@@ -50,9 +51,10 @@ def main():
         print(f"scoring spec: {len(files)} files, {n_terms} terms")
     except Exception:                                  # the lint already reported it
         pass
+    notes = []
     if not errors and not args.no_generated and isinstance(spec, dict):
         for manifest_path in generated_manifests(args.grids):
-            set_errors = lint_generated(spec, manifest_path)
+            set_errors = lint_generated(spec, manifest_path, notes=notes)
             errors.extend(set_errors)
             if not set_errors:
                 manifest = manifests.load(manifest_path)
@@ -61,6 +63,10 @@ def main():
                 n_terms = sum(len(e["terms"]) for e in entries.values())
                 print(f"generated {manifest_path.name[len('build.'):-len('.manifest.json')]}: "
                       f"{len(entries)} files with terms, {n_terms} terms by the rule")
+    if notes:
+        print(f"{len(notes)} note(s), generated terms that read no row (not errors; the Backlog):")
+        for n in notes:
+            print(f"  note: {n}")
     for e in errors:
         print(f"  {e}")
     print("lint clean" if not errors else f"{len(errors)} error(s)")

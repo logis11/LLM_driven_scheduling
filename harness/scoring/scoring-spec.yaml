@@ -9,8 +9,8 @@
 # from its wake event to the start of its service, a keystroke the task never
 # served censored at its end (metrics doc §6.12; since 2026-10-30, in place of
 # `ready_wait` filtered to channel `input`). The fourteen terms of the video
-# editor (kdenlive) and the image editor (GIMP) and c7-mail's mailer term are
-# `app_latency`: their measured driven phases are mouse-driven operations
+# editor (kdenlive) and the image editor (GIMP) and the mailer terms of c7-mail
+# and c3-workday are `app_latency`: their measured driven phases are mouse-driven operations
 # carried as the applications' own components (9.5) — no keystroke stream
 # exists for them, so their foreground term reads their own wakes, the
 # application's responsiveness rather than a keystroke's echo: one row per wake
@@ -236,10 +236,12 @@ files:
 
   # ---- C3 — transition arcs. Per-task terms; focus and task lifetimes window them.
   c3-workday:
+    # the mailer's segment replays no keystroke, only its outside events (607), as c7-mail's cut does; its term
+    # reads the mailer's own wakes, as c7-mail's term does (13.5 decision 8)
     terms:
       - {entity: browser, metric: input_latency, aggregate: p99, direction: lower, weight: 1.0}
       - {entity: writer, metric: input_latency, aggregate: p99, direction: lower, weight: 1.0}
-      - {entity: mailer, metric: input_latency, aggregate: p99, direction: lower, weight: 1.0}
+      - {entity: mailer, metric: app_latency, aggregate: p99, direction: lower, weight: 1.0}
       - {entity: build, metric: cpu_delivered, aggregate: progress, direction: higher, weight: 0.5}
   c3-evening:
     terms:

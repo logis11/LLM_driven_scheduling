@@ -4,6 +4,7 @@ import pathlib
 import sys
 
 import pytest
+import yaml
 
 TOOLS = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
@@ -44,13 +45,15 @@ def moved_pins(errors):
 
 def at_tree(spec, root=REPO):
     """A copy of an executed spec whose content pins name the working tree's bytes, so that its structure expands on
-    the tree as it stands; a pin at a commit keeps its bytes."""
+    the tree as it stands, and a versioned file's version the tree's; a pin at a commit keeps its bytes."""
     spec = copy.deepcopy(spec)
 
     def walk(node):
         if isinstance(node, dict):
             if {"path", "sha256"} <= node.keys() and "commit" not in node and (root / node["path"]).is_file():
                 node["sha256"] = hashlib.sha256((root / node["path"]).read_bytes()).hexdigest()
+                if "version" in node:          # a versioned file (the guard spec) names the tree's version too
+                    node["version"] = str((yaml.safe_load((root / node["path"]).read_text()) or {}).get("version"))
             for v in node.values():
                 walk(v)
     walk(spec["pins"])

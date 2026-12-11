@@ -29,7 +29,8 @@
     "llm_vocab",
     "llm_algo",
     "llm_full",
-    "oracle"
+    "oracle",
+    "oracle_attribute_flipped"
    ]
   },
   "workload": {
@@ -684,7 +685,25 @@
         "type"
        ],
        "properties": {
-        "type": true
+        "type": true,
+        "conditions": {
+         "type": "array",
+         "minItems": 1,
+         "uniqueItems": true,
+         "items": {
+          "$ref": "#/$defs/condition"
+         },
+         "description": "13.5 decision 10: per condition the row count and the censored count"
+        },
+        "variants": {
+         "type": "array",
+         "minItems": 1,
+         "uniqueItems": true,
+         "items": {
+          "$ref": "#/$defs/workload"
+         },
+         "description": "13.5 decision 10: the variant files read beside the judging files"
+        }
        },
        "description": "per judging file and interaction-latency term, the number of wakes its P99 rests on (9.14 decision 10)"
       }
@@ -742,6 +761,165 @@
         "type": true
        },
        "description": "9.21 decision 7 (the hold-time plan's step 1): per listed file and recognizing run, the configuration changes applied, those on a query graded config-incorrect, the per-switch excess summed over the wrong switches into MLFQ, and the file's score beside them"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "random_reading"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "compared",
+        "label_pairs"
+       ],
+       "properties": {
+        "type": true,
+        "compared": {
+         "$ref": "#/$defs/condition"
+        },
+        "label_pairs": {
+         "type": "object",
+         "minProperties": 1,
+         "additionalProperties": {
+          "$ref": "#/$defs/workload"
+         }
+        },
+        "reason": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "description": "13.5 decision 6: the drawing condition, run on the judging files alone under the primary boot default at the spec's seed count, read by the second RQ0 gate's criterion word for word — its seeds' mean against the reference, a judging file whose two rows (label_pairs, each judging file mapped to the file across its pair, checked as the criterion's are) compose one configuration not meeting g — as a count beside K; the verdict never reads it"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "compared_beats_reference"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": true,
+        "reason": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "description": "13.5 decision 11: per judging file, whether the criterion's compared condition scores above the reference"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "compared_against_fixed"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": true,
+        "reason": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "description": "13.5 decision 4: per judging file, the criterion's compared condition's file score against fixed's and its terms worse than fixed; reads no new run"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "differing_rows_count"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": true,
+        "reason": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "description": "13.5 decision 5: the judging files whose two rows differ on the pinned table, and those of them meeting g"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "attribute_flip_check"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "condition"
+       ],
+       "properties": {
+        "type": true,
+        "condition": {
+         "$ref": "#/$defs/condition"
+        }
+       },
+       "description": "13.5 decision 11: in the condition's Layer-1 grades every graded query is mode-correct and attribute-incorrect"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "first_segment_rows"
+        }
+       }
+      },
+      "then": {
+       "additionalProperties": false,
+       "required": [
+        "type",
+        "files"
+       ],
+       "properties": {
+        "type": true,
+        "files": {
+         "type": "array",
+         "minItems": 1,
+         "uniqueItems": true,
+         "items": {
+          "$ref": "#/$defs/workload"
+         }
+        },
+        "reason": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "description": "13.5 decision 2: per file, its first segment's label and whether that mode's two rows compose one configuration on the pinned table, read off the table's bytes"
       }
      }
     ]
@@ -890,8 +1068,7 @@
        "k",
        "g",
        "reference",
-       "compared",
-       "seed_statistic"
+       "compared"
       ],
       "properties": {
        "type": true,
@@ -912,12 +1089,13 @@
        },
        "compared": {
         "$ref": "#/$defs/condition",
-        "description": "whose captured share the gap measures (random)"
+        "description": "whose captured share the gap measures (random; oracle_attribute_flipped, 13.5 decision 1)"
        },
        "seed_statistic": {
         "enum": [
          "mean"
-        ]
+        ],
+        "description": "how a drawing compared condition's seeds are read; absent where the compared condition does not draw, its one run's score read (13.5 decision 4; the lint checks which)"
        },
        "label_pairs": {
         "type": "object",
@@ -926,6 +1104,12 @@
          "$ref": "#/$defs/workload"
         },
         "description": "12.3 decision 11: each judging file mapped to the file across its label-varying pair; a judging file whose two rows — the two files' labels on the first segment where they differ — compose byte-identical default configurations on the pinned driver table counts as not meeting g. The lint checks it names every judging file and no other, each with another listed core-set file, the two first differing on the judging file's scored segment."
+       },
+       "row_pair": {
+        "enum": [
+         "attribute_flipped"
+        ],
+        "description": "13.5 decision 3: a judging file's two rows are its scored segment's row and the same mode's row with the attribute flipped, read off the pinned driver table; a file whose two rows compose byte-identical default configurations counts as not meeting g. In place of label_pairs, never beside it."
        }
       }
      }

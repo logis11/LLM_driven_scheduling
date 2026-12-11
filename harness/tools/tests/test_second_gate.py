@@ -86,7 +86,8 @@ def test_the_committed_second_spec_lints_clean_at_its_final_pin_but_for_the_pins
     assert table["path"] == "daemon/driver-table/calibrated.yaml"
     assert table["sha256"] == hashlib.sha256((REPO / table["path"]).read_bytes()).hexdigest()
     assert moved_pins(lint_spec(SECOND, SPEC_SCHEMA, CORESET, REPO)) == {"pins/scoring_spec", "pins/dataset",
-                                                                         "pins/variants/all"}
+                                                                         "pins/variants/all",
+                                                                         "pins/guard_spec"}   # guard spec 1.5 (13.5)
 
 
 def test_the_second_spec_carries_the_first_gates_files_and_criterion():

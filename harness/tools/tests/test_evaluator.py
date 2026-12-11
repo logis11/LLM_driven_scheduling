@@ -73,7 +73,7 @@ def test_the_gap_is_one_minus_the_seed_mean_over_the_weight_sum():
     assert g["compared_mean"] == "1.036346"
     assert g["gap"] == "0.585462" and g["meets_g"] is True
     assert g["all_no_headroom"] is False and g["n_no_headroom"] == 1
-    assert g["random_beats_oracle"] is False
+    assert g["compared_beats_reference"] is False
     alt = _gap(report, "alt")
     assert alt["compared_mean"] == "0.872024" and alt["gap"] == "0.651190"
     assert report["criterion"] == {"type": "k_of_n_gap", "k": 1, "g": "0.500000", "reference": "oracle",
@@ -131,7 +131,7 @@ def test_random_beats_oracle_is_flagged_when_the_mean_exceeds_the_reference(tmp_
     p = tmp_path / "scores.csv"
     write_csv(rows, scorer.COLUMNS, p)
     report = _evaluate(scores=p)
-    assert _gap(report)["random_beats_oracle"] is True and _gap(report)["gap"] == "-0.040000"
+    assert _gap(report)["compared_beats_reference"] is True and _gap(report)["gap"] == "-0.040000"
     assert _line(report, "random_beats_oracle")["rows"] == [{"workload_id": "mock-score", "flagged": True,
                                                             "gap": "-0.040000"}]
 
@@ -557,7 +557,7 @@ def test_the_oracle_worse_count_reaches_the_gap_rows_and_the_headroom_count(tmp_
     (row,) = _line(report, "headroom_count")["rows"]
     assert row["n_oracle_worse"] == 2 and row["has_headroom"] is False
     md = render(report)
-    assert "| no headroom | oracle worse | random beats oracle |" in md
+    assert "| no headroom | oracle worse | compared beats reference |" in md
     assert "| terms | no headroom | oracle worse | has headroom |" in md
 
 

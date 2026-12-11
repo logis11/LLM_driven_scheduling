@@ -1,5 +1,6 @@
-"""Mock daemon — faithful for `fixed`, `oracle`, and `random` (Phase 8 spec,
-decision 11; 8.5 spec, decisions 13–16).
+"""Mock daemon — faithful for `fixed`, `oracle`, `oracle_attribute_flipped` and
+`random` (Phase 8 spec, decision 11; 8.5 spec, decisions 13–16; 13.5 spec,
+decision 7).
 
 `projection` extracts the visible projection (data-contracts §4, contract 3b)
 from a canonical workload, each task with its `declared_class` and its focus
@@ -8,7 +9,8 @@ intervals; `snapshots` walks its pinned events under the six telemetry rules of
 shown hide the holder; `run` answers every snapshot through the driver table
 and returns a contract-valid config schedule (§7) and recognition log (§8).
 It emits `unmodified` only — no validator, no clamping, no `held`, no LLM
-path. Where the oracle's answer is undefined (an `ambiguous` segment, the
+path. `oracle_attribute_flipped` answers the oracle's mode with its
+`background_wanted` negated (13.5, decisions 1 and 2). Where the oracle's answer is undefined (an `ambiguous` segment, the
 terminal snapshot, any row the table cannot serve) the query carries a null
 proposal and `fallback`, and the schedule entry repeats the boot default.
 """
@@ -19,7 +21,7 @@ from collections import Counter, defaultdict
 
 from harness.drivertable import compose_row
 
-CONDITIONS = ("fixed", "oracle", "random")
+CONDITIONS = ("fixed", "oracle", "oracle_attribute_flipped", "random")
 DRAWING = ("random",)                   # the conditions that take a seed
 TELEMETRY = ("focus", "names")          # the telemetry shapes (§5, rule 6; 9.17): the multiset with the focus
                                         # holder, or the multiset alone
@@ -166,14 +168,14 @@ def run(doc, condition, table, boot, seed=None, telemetry="focus"):
     rng = random.Random(seed)
     for snap in snapshots(projection(doc), telemetry):
         t = snap["t_us"]
-        if condition == "oracle":
+        if condition in ("oracle", "oracle_attribute_flipped"):
             seg = _covering(segments, t)
             attrs = (seg or {}).get("attributes") or {}
-            row = (table.row(seg["mode"], attrs["background_wanted"])
-                   if seg is not None and "background_wanted" in attrs else None)
+            wanted = (bool(attrs["background_wanted"]) != (condition == "oracle_attribute_flipped")
+                      if seg is not None and "background_wanted" in attrs else None)
+            row = table.row(seg["mode"], wanted) if wanted is not None else None
             source = {"segment": seg}
-            system = (None if row is None
-                      else {"mode": seg["mode"], "background_wanted": bool(attrs["background_wanted"])})
+            system = None if row is None else {"mode": seg["mode"], "background_wanted": wanted}
         else:
             draw = rng.randrange(len(ordered))
             mode, wanted = ordered[draw]

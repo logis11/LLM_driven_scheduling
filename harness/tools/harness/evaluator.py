@@ -44,7 +44,9 @@ EXPERIMENTS = HARNESS / "experiments"
 SPEC_SCHEMA = EXPERIMENTS / "schema" / "experiment-spec.schema.json"
 REPORT_SCHEMA = EXPERIMENTS / "schema" / "report.schema.json"
 
-CONDITIONS = ("fixed", "random", "shipped_catalogue", "strongest_name_table", "llm_vocab", "llm_algo", "llm_full", "oracle")
+CONDITIONS = ("fixed", "random", "shipped_catalogue", "strongest_name_table", "llm_vocab", "llm_algo", "llm_full", "oracle",
+              "oracle_attribute_flipped")
+DRAWING = ("random",)                   # the conditions that take a seed: N runs per file, the rest one
 PINS = ("scoring_spec", "guard_spec", "driver_table", "dataset")
 PROVENANCE_AGGREGATES = tuple(f"time_share_{p}" for p in agg.PROVENANCES) + ("fallback_share",)
 WAKE_COUNT_METRICS = ("input_latency", "app_latency", "ready_wait")     # the latency terms line_input_wake_count reads
@@ -227,6 +229,14 @@ def lint_spec(spec_path, schema_path, build_dir, root):
         for key in ("reference", "compared"):
             if crit.get(key) not in conditions:
                 errors.append(f"criterion {key} {crit.get(key)!r} is not one of the experiment's conditions")
+        # 13.5 decision 4: a compared condition that draws is read by its seeds' statistic; one that does not, by
+        # its one run's score
+        if crit.get("compared") in DRAWING and "seed_statistic" not in crit:
+            errors.append(f"criterion compared {crit['compared']!r} draws: the criterion names its seed_statistic")
+        if crit.get("compared") not in DRAWING and "seed_statistic" in crit:
+            errors.append(f"criterion compared {crit.get('compared')!r} does not draw: no seed_statistic belongs")
+        if crit.get("label_pairs") and crit.get("row_pair"):
+            errors.append("criterion names both label_pairs and row_pair: a judging file's two rows are read one way")
     errors += _shed_errors(spec, variants)
     for i, line in enumerate(spec["reporting_lines"]):
         if line["type"] not in LINES:
@@ -243,6 +253,28 @@ def lint_spec(spec_path, schema_path, build_dir, root):
                                   f"nor a boot default of the line")
         elif line["type"] == "note" and line["workload"] not in judging + reporting:
             errors.append(f"reporting_lines/{i}: note workload {line['workload']!r} is not a listed file")
+        elif line["type"] == "random_reading":
+            if line["compared"] not in conditions:
+                errors.append(f"reporting_lines/{i}: {line['compared']!r} is not one of the experiment's conditions")
+            elif line["compared"] not in DRAWING:
+                errors.append(f"reporting_lines/{i}: {line['compared']!r} does not draw")
+            elif line["compared"] in (crit.get("reference"), crit.get("compared")):
+                errors.append(f"reporting_lines/{i}: {line['compared']!r} is read by the criterion; the line's "
+                              f"condition runs on the judging files alone")
+        elif line["type"] == "first_segment_rows":
+            for wid in line["files"]:
+                if wid not in judging:
+                    errors.append(f"reporting_lines/{i}: {wid!r} is not a judging file")
+        elif line["type"] == "attribute_flip_check" and line["condition"] not in conditions:
+            errors.append(f"reporting_lines/{i}: {line['condition']!r} is not one of the experiment's conditions")
+        elif line["type"] == "input_wake_count":
+            for c in line.get("conditions") or []:
+                if c not in conditions or c in DRAWING:
+                    errors.append(f"reporting_lines/{i}: {c!r} is not one of the experiment's conditions that "
+                                  f"run once per file")
+            for v in line.get("variants") or []:
+                if v not in variants:
+                    errors.append(f"reporting_lines/{i}: {v!r} is not a listed variant file")
         elif line["type"] in ("variant_set", "trace_replay"):
             for base, variant in (line.get("files") or {}).items():
                 if base not in judging:
@@ -324,15 +356,38 @@ def lint_spec(spec_path, schema_path, build_dir, root):
             if not ((terms.get(wid) or {}).get("terms")):
                 errors.append(f"judging file {wid!r} has no scoring terms in the pinned scoring spec")
         errors += _label_pair_errors(spec, judging, reporting, paths, build_dir, terms, root)
+        for i, line in enumerate(spec["reporting_lines"]):
+            if line["type"] == "random_reading":
+                errors += [f"reporting_lines/{i}: {e}" for e in _label_pair_errors(
+                    spec, judging, reporting, paths, build_dir, terms, root, pairs=line["label_pairs"])]
+        if spec["criterion"].get("row_pair") == "attribute_flipped":
+            errors += _row_pair_errors(judging, paths, build_dir, terms)
     return errors
 
 
-def _label_pair_errors(spec, judging, reporting, paths, build_dir, terms, root):
+def _row_pair_errors(judging, paths, build_dir, terms):
+    """13.5 decision 3: a judging file's two rows are its scored segment's row and the same mode's row with the
+    attribute flipped — so every judging file has one scored segment, and it carries `background_wanted`."""
+    errors = []
+    for wid in judging:
+        path = manifests.workload_path(wid, paths, build_dir)
+        if not path.is_file():
+            continue                                    # reported with the build's files
+        seg = scored_segment(grader.read_ground_truth(path), (terms.get(wid) or {}).get("terms") or [])
+        if seg is None:
+            errors.append(f"criterion row_pair: {wid} has no single scored segment")
+        elif seg.background_wanted is None:
+            errors.append(f"criterion row_pair: {wid}'s scored segment ({seg.mode}) carries no background_wanted")
+    return errors
+
+
+def _label_pair_errors(spec, judging, reporting, paths, build_dir, terms, root, pairs=None):
     """12.3 decision 11: the criterion's `label_pairs` names every judging file and no other, each with another
     listed core-set file across its label-varying pair — a C2 pair of the pinned guard spec, or two cells of one
     mode with the attribute flipped (a C1 base and its C7 counterpart) — the two first differing on the judging
-    file's scored segment, so the two rows the pair exercises are the rows its term reads."""
-    pairs = spec["criterion"].get("label_pairs") or {}
+    file's scored segment, so the two rows the pair exercises are the rows its term reads. `pairs` in place of the
+    criterion's: a `random_reading` line's (13.5 decision 6)."""
+    pairs = (spec["criterion"].get("label_pairs") or {}) if pairs is None else pairs
     if not pairs:
         return []
     guard_path = pathlib.Path(root) / spec["pins"]["guard_spec"]["path"]
@@ -408,8 +463,9 @@ class _Set:
                  pair_rows=()):
         self.spec = spec
         # 12.3 decision 11: the label-varying pairs read off the pinned table's bytes; a judging file (and its
-        # variants) whose two rows compose one default configuration counts as not meeting g under that table
-        self.label_pairs = bool(spec["criterion"].get("label_pairs"))
+        # variants) whose two rows compose one default configuration counts as not meeting g under that table.
+        # 13.5 decision 3: or a judging file's scored segment's row and the same mode's row with the attribute flipped
+        self.label_pairs = bool(spec["criterion"].get("label_pairs") or spec["criterion"].get("row_pair"))
         self.pair_rows = list(pair_rows)
         self.identical = {r["workload_id"] for r in self.pair_rows if r["identical"]}
         # 10.1: the cap band's alternative tables, stem -> the label their runs carry; a row whose table is none of
@@ -419,7 +475,11 @@ class _Set:
         self.judging, self.reporting = _listed(spec)
         self.variants = _variants(spec)
         self.listed = self.judging + self.reporting + self.variants
-        self._read_aggregates(agg_rows, scoring_spec)
+        # 13.5 decision 10: the input wake count's conditions and variant files, where a line names them
+        wake_lines = [l for l in spec["reporting_lines"] if l["type"] == "input_wake_count" and not l.get("not_run")]
+        self.wake_conditions = {"fixed"} | {c for l in wake_lines for c in l.get("conditions") or []}
+        self.wake_variants = {v for l in wake_lines for v in l.get("variants") or []}
+        self._read_aggregates(agg_rows, scoring_spec, score_rows)
         self.file_rows = {_identity(r): r for r in score_rows
                           if r["level"] == "file" and r["workload_id"] in self.listed}
         self.guard_rows = [r for r in guard_rows if r["workload_id"] in self.listed]
@@ -427,36 +487,51 @@ class _Set:
         crit = spec["criterion"]
         self.reference, self.compared = crit["reference"], crit["compared"]
         self.n_seeds = int(spec["seed_count"])
+        # 13.5 decision 6: the condition a `random_reading` line reads runs on the judging files alone, under the
+        # primary boot default, and the criterion never reads it
+        self.scoped = [l["compared"] for l in spec["reporting_lines"]
+                       if l["type"] == "random_reading" and not l.get("not_run")]
         self.boots = [""] + list(spec["boot_defaults"]["alternatives"])
         # 9.17: the criterion is judged on the first telemetry shape the spec lists; runs under any other listed
         # shape are scored and graded beside it and read by no criterion
         self.telemetry = str(spec["telemetry"][0])
 
-    def _read_aggregates(self, agg_rows, scoring_spec):
+    def _read_aggregates(self, agg_rows, scoring_spec, score_rows=()):
         """The listed files' aggregate rows read once, in their order, into what the lines read of them (10.4
-        decision 14: never held whole) — the scorer's index for the floor band, each latency term's count on the
-        fixed runs under the primary boot default, each run's longest `ready_wait` (the first in row order where
-        two tie), each run's flip aggregates and its provenance shares."""
+        decision 14: never held whole) — the scorer's index for the floor band, each latency term's count (and, for
+        a condition a line names, its censored count; 13.5 decision 10) under the primary boot default, each run's
+        longest `ready_wait` (the first in row order where two tie), each run's flip aggregates and its provenance
+        shares. A variant file's latency terms are read off the scores file's term rows, its windows on its own
+        segments as the scorer placed them."""
         listed, judging = set(self.listed), set(self.judging)
         read = scorer.reads(scoring_spec)
-        wake_terms = set()
-        for wid in judging:
+        self.wake_terms = []
+        for wid in self.judging:
             for t in (scoring_spec["files"].get(wid) or {}).get("terms") or []:
                 if t["metric"] in WAKE_COUNT_METRICS:
                     w = t.get("window") or {}
-                    wake_terms.add((wid, t["entity"], t["metric"], t.get("cause", ""), t.get("channel", ""),
-                                    str(w.get("start_us", "")), str(w.get("end_us", ""))))
+                    self.wake_terms.append((wid, t["entity"], t["metric"], t.get("cause", ""), t.get("channel", ""),
+                                            str(w.get("start_us", "")), str(w.get("end_us", ""))))
+        for r in score_rows:
+            if (r["level"] == "term" and r["workload_id"] in self.wake_variants and r["condition"] == "fixed"
+                    and r["boot_default"] == "" and r["metric"] in WAKE_COUNT_METRICS):
+                term = (r["workload_id"], r["entity"], r["metric"], r["cause"], r["channel"],
+                        str(r["window_start_us"]), str(r["window_end_us"]))
+                if term not in self.wake_terms:
+                    self.wake_terms.append(term)
+        wake_terms = set(self.wake_terms)
         self.score_index, self.wake_counts, self.longest_wait, self.flips, self.provenance = {}, {}, {}, {}, {}
         for r in agg_rows:
             wid = r["workload_id"]
             if wid not in listed:
                 continue
             scorer.index_row(r, read, self.score_index)
-            if r["aggregate"] == "count" and r["condition"] == "fixed" and r["boot_default"] == "":
+            if (r["aggregate"] in ("count", "censored_count") and r["condition"] in self.wake_conditions
+                    and r["boot_default"] == "" and r["table"] not in self.alt_labels):
                 term = (wid, r["entity"], r["metric"], r["cause"], r["channel"],
                         str(r["window_start_us"]), str(r["window_end_us"]))
                 if term in wake_terms:
-                    self.wake_counts.setdefault(term + (r["telemetry"],), r["value"])
+                    self.wake_counts.setdefault(term + (r["telemetry"], r["condition"], r["aggregate"]), r["value"])
             if r["window_start_us"] or r["window_end_us"]:
                 continue
             if r["metric"] == "ready_wait" and r["aggregate"] == "max" and not r["cause"] and not r["channel"]:
@@ -481,8 +556,9 @@ class _Set:
                 if k[0] == wid and k[1] == condition and k[4] == boot and k[5] == self.telemetry
                 and self.on_table(k, table)}
 
-    def runs_feeding(self, wid, boot, table=None):
-        """Identities (own) of the runs a gap under `boot` (and `table`, the primary when none) reads."""
+    def runs_feeding(self, wid, boot, table=None, compared=None):
+        """Identities (own) of the runs a gap under `boot` (and `table`, the primary when none) reads, against the
+        criterion's compared condition or `compared` (a `random_reading` line's; 13.5 decision 6)."""
         found = set()
         for key in self.file_rows:
             if key[0] != wid or key[5] != self.telemetry or not self.on_table(key, table):
@@ -491,11 +567,18 @@ class _Set:
             if cond == "fixed" and key[4] == boot:
                 # the scorer stamps fixed's rows with the group's table; the run itself has none
                 found.add((wid, "fixed", "", "", boot, key[5]))
-            elif cond in (self.reference, self.compared) and key[4] == boot:
+            elif cond in (self.reference, compared or self.compared) and key[4] == boot:
                 found.add((wid, cond, key[2], key[3], "", key[5]))
         return found
 
+    def n_runs(self, condition):
+        """How many runs of `condition` one file carries under one boot default: the seed count for a drawing
+        condition, one otherwise (13.5 decision 4)."""
+        return self.n_seeds if condition in DRAWING else 1
+
     def check_complete(self):
+        n = self.n_runs(self.compared)
+        noun = "seed(s)" if self.compared in DRAWING else "run(s)"
         for wid in self.judging:
             for boot in self.boots:
                 fixed = [k for k in self.file_rows
@@ -506,23 +589,29 @@ class _Set:
                     raise GateError(f"{wid}: no {self.reference} run scored against boot default "
                                     f"{boot or 'the primary'!r}")
                 seeds = self.scored(wid, self.compared, boot)
-                if len(seeds) != self.n_seeds:
-                    raise GateError(f"{wid}: {len(seeds)} {self.compared} seed(s) scored against boot default "
-                                    f"{boot or 'the primary'!r}, the spec names {self.n_seeds}: "
+                if len(seeds) != n:
+                    raise GateError(f"{wid}: {len(seeds)} {self.compared} {noun} scored against boot default "
+                                    f"{boot or 'the primary'!r}, the spec names {n}: "
                                     f"{sorted(seeds) or 'none'}"
-                                    + (f"; missing among the expected" if len(seeds) < self.n_seeds else ""))
+                                    + (f"; missing among the expected" if len(seeds) < n else ""))
             guarded = {_identity(r) for r in self.guard_rows if r["workload_id"] == wid}
-            for run in sorted(self.runs_feeding(wid, "")):
-                if run not in guarded:
-                    raise GateError(f"{wid}: no guard rows for run {run[1]}"
-                                    f"{' seed ' + run[3] if run[3] else ''}; the guards were not run on it")
+            for compared in [self.compared] + self.scoped:
+                if compared != self.compared:            # 13.5 decision 6: the scoped condition, at the primary
+                    seeds = self.scored(wid, compared, "")
+                    if len(seeds) != self.n_runs(compared):
+                        raise GateError(f"{wid}: {len(seeds)} {compared} seed(s) scored against the primary, the "
+                                        f"spec names {self.n_runs(compared)} (a random_reading line)")
+                for run in sorted(self.runs_feeding(wid, "", compared=compared)):
+                    if run not in guarded:
+                        raise GateError(f"{wid}: no guard rows for run {run[1]}"
+                                        f"{' seed ' + run[3] if run[3] else ''}; the guards were not run on it")
             for stem, label in sorted(self.alternatives.items()):     # 10.1: the cap band's tables, primary boot
                 if not self.scored(wid, self.reference, "", table=label):
                     raise GateError(f"{wid}: no {self.reference} run scored under table {stem!r}")
                 seeds = self.scored(wid, self.compared, "", table=label)
-                if len(seeds) != self.n_seeds:
-                    raise GateError(f"{wid}: {len(seeds)} {self.compared} seed(s) scored under table {stem!r}, "
-                                    f"the spec names {self.n_seeds}: {sorted(seeds) or 'none'}")
+                if len(seeds) != n:
+                    raise GateError(f"{wid}: {len(seeds)} {self.compared} {noun} scored under table {stem!r}, "
+                                    f"the spec names {n}: {sorted(seeds) or 'none'}")
                 for run in sorted(self.runs_feeding(wid, "", table=label)):
                     if run not in guarded:
                         raise GateError(f"{wid}: no guard rows for run {run[1]}"
@@ -535,9 +624,9 @@ class _Set:
             if not self.scored(wid, self.reference, ""):
                 raise GateError(f"{wid}: no {self.reference} run scored against the primary (a variant file)")
             seeds = self.scored(wid, self.compared, "")
-            if len(seeds) != self.n_seeds:
-                raise GateError(f"{wid}: {len(seeds)} {self.compared} seed(s) scored against the primary, the spec "
-                                f"names {self.n_seeds} (a variant file)")
+            if len(seeds) != n:
+                raise GateError(f"{wid}: {len(seeds)} {self.compared} {noun} scored against the primary, the spec "
+                                f"names {n} (a variant file)")
 
 
 # ------------------------------------------------------------- criterion
@@ -557,18 +646,24 @@ def _exempt(spec, row):
     return None
 
 
-def _gap_rows(rs: _Set, g: Fraction, file_rows=None, boots=None, unavailable=(), table=None):
-    """One gap row per listed file per boot default, from `file_rows` (default the set's), under `table` (a
-    label; the primary when none)."""
+def _gap_rows(rs: _Set, g: Fraction, file_rows=None, boots=None, unavailable=(), table=None, compared=None,
+              files=None, identical=None):
+    """One gap row per listed file (or each of `files`) per boot default, from `file_rows` (default the set's),
+    under `table` (a label; the primary when none), against the criterion's compared condition or `compared`, a
+    file whose two rows are one configuration (`identical`, default the criterion's) not meeting g. The compared
+    value is its seeds' mean for a drawing condition, its one run's score otherwise (13.5 decision 4)."""
     file_rows = rs.file_rows if file_rows is None else file_rows
+    compared = compared or rs.compared
+    identical_set = rs.identical if identical is None else identical
+    with_identical = rs.label_pairs or identical is not None
     rows = []
-    for wid in rs.listed:
+    for wid in (rs.listed if files is None else files):
         for boot in (rs.boots if boots is None else boots):
             ref = {k[3]: r for k, r in file_rows.items()
                    if k[0] == wid and k[1] == rs.reference and k[4] == boot and k[5] == rs.telemetry
                    and rs.on_table(k, table)}
             cmp = {k[3]: r for k, r in file_rows.items()
-                   if k[0] == wid and k[1] == rs.compared and k[4] == boot and k[5] == rs.telemetry
+                   if k[0] == wid and k[1] == compared and k[4] == boot and k[5] == rs.telemetry
                    and rs.on_table(k, table)}
             if not ref or not cmp:
                 continue
@@ -579,16 +674,16 @@ def _gap_rows(rs: _Set, g: Fraction, file_rows=None, boots=None, unavailable=(),
             gap = 1 - mean / ref_score if ref_score else Fraction(0)
             n_terms, n_nh, n_ow = int(ref_row["n_terms"]), int(ref_row["n_no_headroom"]), int(ref_row["n_oracle_worse"])
             all_nh = n_terms > 0 and n_nh == n_terms
-            identical = table is None and wid.partition("@")[0] in rs.identical
+            same = table is None and wid.partition("@")[0] in identical_set
             rows.append({"workload_id": wid, "judging": wid in rs.judging, "boot_default": boot,
                          "reference_score": fmt(ref_score),
                          "compared_scores": [{"seed": s, "score": fmt(v)} for s, v in scores.items()],
                          "compared_mean": fmt(mean), "gap": fmt(gap),
-                         "meets_g": bool(gap >= g and not all_nh and not identical),
+                         "meets_g": bool(gap >= g and not all_nh and not same),
                          "all_no_headroom": all_nh, "n_no_headroom": n_nh, "n_oracle_worse": n_ow, "n_terms": n_terms,
-                         "random_beats_oracle": bool(mean > ref_score),
+                         "compared_beats_reference": bool(mean > ref_score),
                          "available": (wid, boot) not in unavailable,
-                         **({"rows_identical": identical} if rs.label_pairs else {})})
+                         **({"rows_identical": same} if with_identical else {})})
     return rows
 
 
@@ -603,13 +698,15 @@ def _count(gap_rows, boot, k):
 def k_of_n_gap(rs: _Set, crit, guard_report):
     """RQ0's criterion (Phase 8 spec, decisions 2–6): at least K of the judging
     files show a gap of at least g, the gap being one minus the compared
-    condition's seed-mean score over the reference's, with a failed non-exempt
+    condition's score — its seeds' mean, or its one run's — over the reference's, with a failed non-exempt
     guard on a run the criterion reads making the verdict invalid. A failed
     non-exempt guard on a run any listed file's gap reads — judging, reporting or
     variant — marks that gap unavailable (10.3 decision 1). Where the criterion
     names `label_pairs`, a judging file whose two rows compose byte-identical
     default configurations on the pinned table counts as not meeting g (12.3
-    decision 11)."""
+    decision 11); where it names `row_pair: attribute_flipped`, the two rows are the
+    file's scored segment's and the same mode's with the attribute flipped (13.5
+    decision 3)."""
     k, g = int(crit["k"]), Fraction(str(crit["g"]))
     failing_rows = [r for r in guard_report if r["result"] == "fail" and not r["exempt"]]
     failing = {_identity(r): r for r in failing_rows}
@@ -629,9 +726,11 @@ def k_of_n_gap(rs: _Set, crit, guard_report):
     primary = _count(gaps, "", k)
     verdict = "invalid" if invalid_runs else primary["verdict"]
     detail = {"met": primary["met"], "judging": primary["judging"], "k": k, "invalid_runs": invalid_runs,
-              **({"label_pairs": rs.pair_rows} if rs.label_pairs else {})}
+              **({"label_pairs": rs.pair_rows} if crit.get("label_pairs") else {}),
+              **({"row_pairs": rs.pair_rows} if crit.get("row_pair") else {})}
     shown = {"type": "k_of_n_gap", "k": k, "g": fmt(g), "reference": crit["reference"],
-             "compared": crit["compared"], "seed_statistic": crit["seed_statistic"]}
+             "compared": crit["compared"],
+             **{key: crit[key] for key in ("seed_statistic", "row_pair") if key in crit}}
     return verdict, detail, gaps, shown, {"g": g, "k": k, "unavailable": unavailable, "failing": failing,
                                           "failing_rows": failing_rows}
 
@@ -660,13 +759,24 @@ def line_g_band(rs, params, ctx):
     return {"type": "g_band", "gaps": [str(g) for g in params["gaps"]], "rows": rows}
 
 
+def _drawing_gaps(rs, ctx, line):
+    """The gap rows of the drawing condition a seed line reads: the criterion's, when its compared condition draws;
+    the `random_reading` line's otherwise (13.5 decision 6: the lines carried for that line alone)."""
+    if rs.compared in DRAWING:
+        return ctx["gaps"]
+    if "random_gaps" not in ctx:
+        raise GateError(f"a {line} line reads a drawing condition's seeds, and neither the criterion's compared "
+                        f"condition nor a random_reading line draws")
+    return ctx["random_gaps"]
+
+
 def line_seed_standard_error(rs, params, ctx):
     """Per judging file on the primary boot default: the sample standard
-    deviation of the compared condition's per-seed file scores, its standard
+    deviation of the drawing condition's per-seed file scores, its standard
     error (over the square root of the seed count), and that error as a share
     of the reference score — the precision the seed count buys (8.8)."""
     rows = []
-    for r in ctx["gaps"]:
+    for r in _drawing_gaps(rs, ctx, "seed_standard_error"):
         if not r["judging"] or r["boot_default"] != "":
             continue
         scores = [Fraction(s["score"]) for s in r["compared_scores"]]
@@ -745,10 +855,131 @@ def line_layer1_headline(rs, params, ctx):
 
 
 def line_random_beats_oracle(rs, params, ctx):
-    rows = [{"workload_id": r["workload_id"], "flagged": r["random_beats_oracle"], "gap": r["gap"]}
-            for r in ctx["gaps"] if r["judging"] and r["boot_default"] == ""]
+    rows = [{"workload_id": r["workload_id"], "flagged": r["compared_beats_reference"], "gap": r["gap"]}
+            for r in _drawing_gaps(rs, ctx, "random_beats_oracle") if r["judging"] and r["boot_default"] == ""]
     return {"type": "random_beats_oracle", **({"reason": params["reason"]} if params.get("reason") else {}),
             "rows": rows}
+
+
+def line_compared_beats_reference(rs, params, ctx):
+    """13.5 decision 11, "the flipped row beats oracle": per judging file on the primary boot default, whether the
+    criterion's compared condition scores above the reference, its gap negative."""
+    rows = [{"workload_id": r["workload_id"], "flagged": r["compared_beats_reference"], "gap": r["gap"],
+             "available": r["available"]}
+            for r in ctx["gaps"] if r["judging"] and r["boot_default"] == ""]
+    return {"type": "compared_beats_reference", "compared": rs.compared, "reference": rs.reference,
+            **({"reason": params["reason"]} if params.get("reason") else {}), "rows": rows}
+
+
+def random_reading(rs, params, ctx, pair_rows):
+    """13.5 decision 6: the drawing condition's reading by the second RQ0 gate's criterion word for word — on the
+    judging files under the primary boot default, its seeds' mean against the reference, a file whose two rows
+    (the line's `label_pairs`, read off the pinned table's bytes) compose one configuration not meeting g — as a
+    count beside K. The verdict never reads it. A failed non-exempt guard on a run a file's gap reads makes that
+    gap, and the count, unavailable."""
+    compared = params["compared"]
+    unavailable = {(wid, "") for wid in rs.judging
+                   if any(run in ctx["failing"] for run in rs.runs_feeding(wid, "", compared=compared))}
+    gaps = _gap_rows(rs, ctx["g"], boots=[""], unavailable=unavailable, compared=compared, files=rs.judging,
+                     identical={r["workload_id"] for r in pair_rows if r["identical"]})
+    count = _count(gaps, "", ctx["k"])
+    read = [wid for wid, _ in unavailable]
+    failed = []
+    for wid in sorted(read):
+        feeding = rs.runs_feeding(wid, "", compared=compared)
+        failed += [{**{c: r[c] for c in agg.IDENTITY}, "guard": r["guard"]}
+                   for r in ctx["failing_rows"] if _identity(r) in feeding]
+    return gaps, {"type": "random_reading", "compared": compared, "reference": rs.reference,
+                  "n_seeds": rs.n_runs(compared), "k": ctx["k"], "g": fmt(ctx["g"]), "met": count["met"],
+                  "judging": count["judging"], "available": count["available"], "label_pairs": list(pair_rows),
+                  "failed": failed, "reason": params.get("reason", ""),
+                  "rows": [{k: r[k] for k in ("workload_id", "reference_score", "compared_mean", "gap", "meets_g",
+                                              "all_no_headroom", "rows_identical", "compared_beats_reference",
+                                              "available")} for r in gaps]}
+
+
+def line_random_reading(rs, params, ctx):
+    return ctx["random_line"]
+
+
+def line_compared_against_fixed(rs, params, ctx):
+    """13.5 decision 4: per judging file on the primary boot default, the criterion's compared condition's score
+    against fixed's — the file scores off the scores file, their difference, and the number of the file's terms
+    where the compared condition is worse than fixed (its improvement over fixed negative) — beside whether the
+    reference improves on fixed. Reads no new run."""
+    rows = []
+    for r in (r for r in ctx["gaps"] if r["judging"] and r["boot_default"] == ""):
+        wid = r["workload_id"]
+        fixed = next((f for k, f in rs.file_rows.items()
+                      if k[0] == wid and k[1] == "fixed" and k[4] == "" and k[5] == rs.telemetry
+                      and rs.on_table(k, None)), None)
+        if fixed is None:
+            raise GateError(f"{wid}: no fixed file score under the primary")
+        worse = sum(1 for t in ctx["term_rows"].get((wid, rs.compared), [])
+                    if Fraction(t["improvement_condition"]) < 0)
+        compared, fixed_score = Fraction(r["compared_mean"]), Fraction(fixed["score"])
+        rows.append({"workload_id": wid, "compared_score": r["compared_mean"], "fixed_score": fmt(fixed_score),
+                     "reference_score": r["reference_score"], "difference": fmt(compared - fixed_score),
+                     "compared_below_fixed": bool(compared < fixed_score), "terms_worse_than_fixed": worse,
+                     "n_terms": r["n_terms"], "reference_improves": not r["all_no_headroom"],
+                     "available": r["available"]})
+    return {"type": "compared_against_fixed", "compared": rs.compared,
+            **({"reason": params["reason"]} if params.get("reason") else {}), "rows": rows,
+            "below_fixed": sum(1 for r in rows if r["compared_below_fixed"]),
+            "below_fixed_without_headroom": sum(1 for r in rows
+                                                if r["terms_worse_than_fixed"] and not r["reference_improves"])}
+
+
+def line_differing_rows_count(rs, params, ctx):
+    """13.5 decision 5: the number of judging files whose two rows compose different default configurations on the
+    pinned table, and among those the number meeting g under the primary boot default; K beside them, not shrunk."""
+    identical = {r["workload_id"] for r in rs.pair_rows if r["identical"]}
+    primary = [r for r in ctx["gaps"] if r["judging"] and r["boot_default"] == ""]
+    differing = [r for r in primary if r["workload_id"] not in identical]
+    return {"type": "differing_rows_count", **({"reason": params["reason"]} if params.get("reason") else {}),
+            "judging": len(primary), "differing": len(differing),
+            "met_among_differing": sum(1 for r in differing if r["meets_g"]), "k": ctx["k"],
+            "available": all(r["available"] for r in primary),
+            "identical": sorted(identical)}
+
+
+def line_attribute_flip_check(rs, params, ctx):
+    """13.5 decision 11, read before the report is opened: in the Layer-1 grades of the condition's runs, every
+    graded query is mode-correct and attribute-incorrect — every confusion cell of the mode axis on its diagonal and
+    every cell of the attribute axis off it, over every query (the pre-committed-miss points included)."""
+    condition = params["condition"]
+    cells = [r for r in rs.grade_rows
+             if r["condition"] == condition and r["level"] == "confusion" and int(r["over_seeds"]) == 0
+             and int(r["pre_committed_miss_excluded"]) == 0 and r["axis"] in ("mode", "attribute")]
+    by_axis = {axis: [c for c in cells if c["axis"] == axis] for axis in ("mode", "attribute")}
+    queries = sum(int(c["n"]) for c in by_axis["mode"])
+    mode_correct = sum(int(c["n"]) for c in by_axis["mode"] if c["truth"] == c["predicted"])
+    attribute_incorrect = sum(int(c["n"]) for c in by_axis["attribute"] if c["truth"] != c["predicted"])
+    holds = bool(queries) and mode_correct == queries and attribute_incorrect == queries \
+        and sum(int(c["n"]) for c in by_axis["attribute"]) == queries
+    return {"type": "attribute_flip_check", "condition": condition, "queries": queries,
+            "mode_correct": mode_correct, "attribute_incorrect": attribute_incorrect, "holds": holds}
+
+
+def line_first_segment_rows(rs, params, ctx):
+    """13.5 decision 2, read off the pinned driver table's bytes, no score read: per named file, its first
+    ground-truth segment's label and whether that mode's two rows — the attribute true and false — compose the same
+    default configuration, the flipped row the condition runs the segment under."""
+    spec, root = rs.spec, ctx["root"]
+    table = drivertable.read_driver_table(pathlib.Path(root) / spec["pins"]["driver_table"]["path"])
+    rows = []
+    for wid in params["files"]:
+        segments = sorted(grader.read_ground_truth(_compiled(spec, root, wid)), key=lambda s: s.t_start)
+        first = segments[0]
+        pair = [(first.mode, True), (first.mode, False)]
+        if any(row not in table.rows for row in pair):
+            raise GateError(f"{wid}: the first segment's mode {first.mode!r} has not both rows in the pinned table")
+        rows.append({"workload_id": wid, "t_start": first.t_start, "t_end": first.t_end, "mode": first.mode,
+                     "background_wanted": first.background_wanted,
+                     "same_configuration": drivertable.compose_row(table.rows[pair[0]])
+                     == drivertable.compose_row(table.rows[pair[1]])})
+    return {"type": "first_segment_rows", **({"reason": params["reason"]} if params.get("reason") else {}),
+            "table": spec["pins"]["driver_table"]["path"], "rows": rows}
 
 
 def _compiled(spec, root, wid):
@@ -779,11 +1010,12 @@ def pair_rows(a_path, b_path):
     raise ValueError(f"{pathlib.Path(a_path).name} and {pathlib.Path(b_path).name} differ in no segment")
 
 
-def label_pair_rows(spec, root):
+def label_pair_rows(spec, root, pairs=None):
     """12.3 decision 11, read off the pinned driver table's bytes, no score read: one row per judging file the
-    criterion's `label_pairs` names — the file across its label-varying pair, the two rows the pair exercises, and
-    whether the two compose byte-identical default configurations, the file then counting as not meeting g."""
-    pairs = spec["criterion"].get("label_pairs") or {}
+    criterion's `label_pairs` (or `pairs`, a `random_reading` line's) names — the file across its label-varying
+    pair, the two rows the pair exercises, and whether the two compose byte-identical default configurations, the
+    file then counting as not meeting g."""
+    pairs = (spec["criterion"].get("label_pairs") or {}) if pairs is None else pairs
     if not pairs:
         return []
     table = drivertable.read_driver_table(pathlib.Path(root) / spec["pins"]["driver_table"]["path"])
@@ -799,6 +1031,30 @@ def label_pair_rows(spec, root):
         out.append({"workload_id": wid, "across": other,
                     "rows": [{"mode": m, "background_wanted": w} for m, w in (own, across)],
                     "identical": drivertable.compose_row(table.rows[own]) == drivertable.compose_row(table.rows[across])})
+    return out
+
+
+def flipped_row_pairs(spec, root):
+    """13.5 decision 3, read off the pinned driver table's bytes, no score read: where the criterion names
+    `row_pair: attribute_flipped`, one row per judging file — its scored segment's row and the same mode's row with
+    `background_wanted` negated, the two rows its gap reads (the reference's and the compared condition's), and
+    whether they compose byte-identical default configurations, the file then counting as not meeting g."""
+    if spec["criterion"].get("row_pair") != "attribute_flipped":
+        return []
+    table = drivertable.read_driver_table(pathlib.Path(root) / spec["pins"]["driver_table"]["path"])
+    terms = scoring.load_spec(pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"])["files"]
+    out = []
+    for wid in (spec.get("files") or {}).get("judging") or []:
+        seg = scored_segment(grader.read_ground_truth(_compiled(spec, root, wid)),
+                             (terms.get(wid) or {}).get("terms") or [])
+        if seg is None or seg.background_wanted is None:
+            raise GateError(f"criterion row_pair: {wid} has no single scored segment carrying background_wanted")
+        own, flipped = (seg.mode, bool(seg.background_wanted)), (seg.mode, not seg.background_wanted)
+        for row in (own, flipped):
+            if row not in table.rows:
+                raise GateError(f"criterion row_pair: {wid}: the row {row} is not a row of the pinned driver table")
+        out.append({"workload_id": wid, "rows": [{"mode": m, "background_wanted": w} for m, w in (own, flipped)],
+                    "identical": drivertable.compose_row(table.rows[own]) == drivertable.compose_row(table.rows[flipped])})
     return out
 
 
@@ -943,21 +1199,30 @@ def line_input_wake_count(rs, params, ctx):
     observations the P99 rests on — the count aggregate of the term's entity and
     metric (with a `ready_wait` term's cause and channel) inside its window, read on
     the fixed run under the primary boot default: an `input_latency` term's
-    keystrokes, an `app_latency` term's timer and event wakes, a `ready_wait` term's wakes."""
-    spec = scoring.load_spec(ctx["scoring_spec_path"])
+    keystrokes, an `app_latency` term's timer and event wakes, a `ready_wait` term's wakes.
+    13.5 decision 10: where the line names `conditions`, per condition the row count
+    and the censored count (the term's wakes never served), on the judging files and
+    the line's `variants`; no rule hangs on the line."""
+    conditions = list(params.get("conditions") or [])
+    variants = set(params.get("variants") or [])
+
+    def value(term, condition, aggregate):
+        v = rs.wake_counts.get(term + (rs.telemetry, condition, aggregate))
+        return None if v is None else int(Decimal(v))
     rows = []
-    for wid in rs.judging:
-        for t in (spec["files"].get(wid) or {}).get("terms") or []:
-            if t["metric"] not in WAKE_COUNT_METRICS:
-                continue
-            w = t.get("window") or {}
-            start, end = str(w.get("start_us", "")), str(w.get("end_us", ""))
-            value = rs.wake_counts.get((wid, t["entity"], t["metric"], t.get("cause", ""), t.get("channel", ""),
-                                        start, end, rs.telemetry))
-            rows.append({"workload_id": wid, "entity": t["entity"], "cause": t.get("cause", ""),
-                         "channel": t.get("channel", ""), "window_start_us": start, "window_end_us": end,
-                         "count": None if value is None else int(Decimal(value))})
-    return {"type": "input_wake_count", "rows": rows}
+    for term in rs.wake_terms:
+        wid, entity, _metric, cause, channel, start, end = term
+        if wid not in rs.judging and wid not in variants:
+            continue
+        row = {"workload_id": wid, "entity": entity, "cause": cause, "channel": channel,
+               "window_start_us": start, "window_end_us": end, "count": value(term, "fixed", "count")}
+        if conditions:
+            row["metric"] = term[2]
+            row["by_condition"] = [{"condition": c, "count": value(term, c, "count"),
+                                    "censored": value(term, c, "censored_count")} for c in conditions]
+        rows.append(row)
+    return {"type": "input_wake_count", **({"conditions": conditions} if conditions else {}),
+            **({"variants": sorted(variants)} if variants else {}), "rows": rows}
 
 
 def line_longest_wait(rs, params, ctx):
@@ -1057,7 +1322,11 @@ LINES = {"sensitivity": line_sensitivity, "g_band": line_g_band, "seed_standard_
          "exclusion_accuracy": line_exclusion_accuracy, "layer1_headline": line_layer1_headline,
          "random_beats_oracle": line_random_beats_oracle, "note": line_note, "table_structure": line_table_structure,
          "variant_set": line_variant_set, "trace_replay": line_trace_replay, "bounding_pair": line_bounding_pair,
-         "input_wake_count": line_input_wake_count, "longest_wait": line_longest_wait, "flip_cost": line_flip_cost}
+         "input_wake_count": line_input_wake_count, "longest_wait": line_longest_wait, "flip_cost": line_flip_cost,
+         # 13.5 decisions 2, 4, 5, 6 and 11
+         "random_reading": line_random_reading, "compared_beats_reference": line_compared_beats_reference,
+         "compared_against_fixed": line_compared_against_fixed, "differing_rows_count": line_differing_rows_count,
+         "attribute_flip_check": line_attribute_flip_check, "first_segment_rows": line_first_segment_rows}
 
 
 # --------------------------------------------------------------- evaluate
@@ -1092,7 +1361,7 @@ def evaluate(spec_path, aggregates_path, scores_path, guards_path, grades_path, 
     rs = _Set(expanded, agg_rows, score_rows, guard_rows, grade_rows,
               scoring.load_spec(pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"]),
               alternatives={stem: t["label"] for stem, t in tables.items() if stem != "primary"},
-              pair_rows=label_pair_rows(spec, root))                      # 12.3 decision 11
+              pair_rows=label_pair_rows(spec, root) + flipped_row_pairs(spec, root))   # 12.3 D11; 13.5 D3
     rs.check_complete()
 
     guard_report = []
@@ -1102,9 +1371,20 @@ def evaluate(spec_path, aggregates_path, scores_path, guards_path, grades_path, 
                              "exemption_reason": reason or "", "invalidating": False})
 
     verdict, detail, gaps, shown, ctx = CRITERIA[crit["type"]](rs, crit, guard_report)
+    term_rows = {}                                               # 13.5 decision 4: the compared condition's terms
+    for r in score_rows:
+        if (r["level"] == "term" and r["condition"] == rs.compared and r["boot_default"] == ""
+                and r["telemetry"] == rs.telemetry and r["table"] not in rs.alt_labels):
+            term_rows.setdefault((r["workload_id"], r["condition"]), []).append(r)
     ctx.update({"gaps": gaps, "scoring_spec_path": pathlib.Path(root) / spec["pins"]["scoring_spec"]["path"],
                 "axes": axes,                                    # {selected file: (manifest name, its axes)}
-                "tables": tables, "root": root})
+                "tables": tables, "root": root, "term_rows": term_rows})
+    readings = [l for l in spec["reporting_lines"] if l["type"] == "random_reading" and not l.get("not_run")]
+    if len(readings) > 1:
+        raise GateError("more than one random_reading line")
+    for line in readings:                                        # 13.5 decision 6
+        ctx["random_gaps"], ctx["random_line"] = random_reading(rs, line, ctx,
+                                                                label_pair_rows(spec, root, line["label_pairs"]))
 
     scores_out = [{**{c: r[c] for c in agg.IDENTITY}, "score": r["score"], "weight_sum": r["weight_sum"],
                    "n_terms": int(r["n_terms"]), "n_no_headroom": int(r["n_no_headroom"]),
@@ -1200,19 +1480,27 @@ def render(report) -> str:
                        [[p["workload_id"], p["across"]]
                         + [f"({r['mode']}, {str(r['background_wanted']).lower()})" for r in p["rows"]]
                         + [p["identical"]] for p in d["label_pairs"]]), ""]
+    if "row_pairs" in d:
+        out += ["A judging file's two rows on the pinned driver table — its scored segment's row and the same mode's row "
+                "with the attribute flipped: a file whose two rows compose one default configuration counts as not "
+                "meeting g.", "",
+                _table(["judging file", "its row", "the flipped row", "one configuration"],
+                       [[p["workload_id"]]
+                        + [f"({r['mode']}, {str(r['background_wanted']).lower()})" for r in p["rows"]]
+                        + [p["identical"]] for p in d["row_pairs"]]), ""]
     out += ["## Pins", "",
             _table(["pin", "path", "sha256", "version"], _pin_rows(report["pins"])), "",
             *(["## Statements", ""] + [f"**{s['id']}** — {s['text'].strip()}\n" for s in report["statements"]]
               if report["statements"] else []),
             "## Per-file gaps", "",
             _table(["workload", "judging", "boot default", "reference", "compared (per seed)", "mean", "gap",
-                    "meets g", "no headroom", "oracle worse", "random beats oracle", "available"],
+                    "meets g", "no headroom", "oracle worse", "compared beats reference", "available"],
                    [[r["workload_id"], r["judging"], r["boot_default"] or "(primary)", r["reference_score"],
                      ", ".join(f"{s['seed']}: {s['score']}" for s in r["compared_scores"]),
                      r["compared_mean"], r["gap"],
                      f"{r['meets_g']} (rows identical)" if r.get("rows_identical") else r["meets_g"],
                      f"{r['n_no_headroom']}/{r['n_terms']}"
-                     + (" (all)" if r["all_no_headroom"] else ""), r["n_oracle_worse"], r["random_beats_oracle"],
+                     + (" (all)" if r["all_no_headroom"] else ""), r["n_oracle_worse"], r["compared_beats_reference"],
                      r["available"]]
                     for r in report["gaps"]]), ""]
     for line in report["lines"]:
@@ -1325,11 +1613,65 @@ def render(report) -> str:
             if line["failed"]:
                 out.append("")
                 out += _failed_lines(line)[:-1]
+        elif t == "input_wake_count" and line.get("conditions"):
+            out.append(_table(["workload", "entity", "metric", "window"]
+                              + [f"{c}: rows / censored" for c in line["conditions"]],
+                              [[r["workload_id"], r["entity"], r["metric"],
+                                f"[{r['window_start_us']}, {r['window_end_us']}]" if r["window_start_us"] else "(whole file)"]
+                               + [f"{x['count']} / {x['censored']}" for x in r["by_condition"]]
+                               for r in line["rows"]]))
         elif t == "input_wake_count":
             out.append(_table(["workload", "entity", "cause", "channel", "window", "wakes the P99 rests on"],
                               [[r["workload_id"], r["entity"], r["cause"], r["channel"],
                                 f"[{r['window_start_us']}, {r['window_end_us']}]" if r["window_start_us"] else "(whole file)",
                                 r["count"]] for r in line["rows"]]))
+        elif t == "random_reading":
+            out.append(f"`{line['compared']}` against `{line['reference']}` at N = {line['n_seeds']}, read by the second "
+                       f"RQ0 gate's criterion: {line['met']} of {line['judging']} judging files meet g = {line['g']} "
+                       f"(K = {line['k']}); "
+                       + ("available." if line["available"] else "unavailable — failed non-exempt guards below.")
+                       + " The verdict never reads this line."
+                       + (f" {line['reason'].strip()}" if line["reason"] else ""))
+            out.append("")
+            out += _failed_lines(line)
+            out.append(_table(["workload", "reference", "mean", "gap", "meets g", "all no headroom", "rows identical",
+                               "beats reference", "available"],
+                              [[r["workload_id"], r["reference_score"], r["compared_mean"], r["gap"], r["meets_g"],
+                                r["all_no_headroom"], r["rows_identical"], r["compared_beats_reference"],
+                                r["available"]] for r in line["rows"]]))
+        elif t == "compared_beats_reference":
+            if line.get("reason"):
+                out.append(line["reason"].strip())
+                out.append("")
+            out.append(_table(["workload", f"{line['compared']} beats {line['reference']}", "gap", "available"],
+                              [[r["workload_id"], r["flagged"], r["gap"], r["available"]] for r in line["rows"]]))
+        elif t == "compared_against_fixed":
+            out.append(f"`{line['compared']}` below fixed on {line['below_fixed']} judging files; worse than fixed on a "
+                       f"term where the reference has no headroom on {line['below_fixed_without_headroom']}."
+                       + (f" {line['reason'].strip()}" if line.get("reason") else ""))
+            out.append("")
+            out.append(_table(["workload", "compared", "fixed", "reference", "compared − fixed", "below fixed",
+                               "terms worse than fixed", "terms", "reference improves", "available"],
+                              [[r["workload_id"], r["compared_score"], r["fixed_score"], r["reference_score"],
+                                r["difference"], r["compared_below_fixed"], r["terms_worse_than_fixed"], r["n_terms"],
+                                r["reference_improves"], r["available"]] for r in line["rows"]]))
+        elif t == "differing_rows_count":
+            out.append(f"Judging files whose two rows differ: {line['differing']} of {line['judging']}; of those "
+                       f"meeting g: {line['met_among_differing']}; K = {line['k']}."
+                       + (f" Rows identical: {', '.join(line['identical'])}." if line["identical"] else "")
+                       + (f" {line['reason'].strip()}" if line.get("reason") else ""))
+        elif t == "attribute_flip_check":
+            out.append(f"`{line['condition']}`: {line['queries']} graded queries, {line['mode_correct']} mode-correct, "
+                       f"{line['attribute_incorrect']} attribute-incorrect — the check "
+                       f"{'holds' if line['holds'] else 'does not hold'}.")
+        elif t == "first_segment_rows":
+            if line.get("reason"):
+                out.append(line["reason"].strip())
+                out.append("")
+            out.append(_table(["workload", "first segment", "mode", "background wanted",
+                               "the mode's two rows one configuration"],
+                              [[r["workload_id"], f"[{r['t_start']}, {r['t_end']}]", r["mode"], r["background_wanted"],
+                                r["same_configuration"]] for r in line["rows"]]))
         elif t == "longest_wait":
             left_out = ", ".join(line["reopen_excluded_boot_defaults"]) or "none"
             out.append(f"Longest wait in any run: {line['longest_us']} µs against the {line['threshold_us']} µs floor; "
@@ -1369,6 +1711,7 @@ def render(report) -> str:
     return "\n".join(out)
 
 
-__all__ = ["CONDITIONS", "CRITERIA", "EXPERIMENTS", "GateError", "LINES", "REPORT_SCHEMA", "SPEC_SCHEMA",
-           "at_first_pin", "evaluate", "label_pair_rows", "line_axis", "lint_spec", "load_spec", "not_run_line",
+__all__ = ["CONDITIONS", "CRITERIA", "DRAWING", "EXPERIMENTS", "GateError", "LINES", "REPORT_SCHEMA", "SPEC_SCHEMA",
+           "at_first_pin", "evaluate", "flipped_row_pairs", "label_pair_rows", "line_axis", "lint_spec", "load_spec",
+           "not_run_line",
            "pair_rows", "render", "scored_segment", "table_label", "validate_report", "write_report"]

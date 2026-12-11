@@ -292,7 +292,7 @@ def c2_pair(run, ctx, params):
     Traces are not compared: every pair's background task is a different job since
     9.10, so the traces differ whatever the configuration (9.11 D15)."""
     pair = next((p for p in ctx["pairs"] if run.workload_id in (p["a"], p["b"])), None)
-    if pair is None or run.condition in ("fixed", "random"):
+    if pair is None or run.condition in ("fixed", "random", "oracle_attribute_flipped"):   # 13.5 decision 9
         return _na()
     other = pair["b"] if run.workload_id == pair["a"] else pair["a"]
     partner = ctx["runs"].get((other, run.condition, run.table, run.seed, run.boot_default, run.telemetry))

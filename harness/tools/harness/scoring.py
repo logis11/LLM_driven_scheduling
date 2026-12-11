@@ -120,10 +120,33 @@ def segment_bounds(compiled_path):
     return ({int(s["t_start"]) for s in segments}, {int(s["t_end"]) for s in segments})
 
 
-def lint_terms(wid, entry, compiled):
+LATENCY_WAKES = {"input_latency": "keystroke", "app_latency": "timer, event or outside-event wake"}
+
+
+def latency_wakes(run, entity, metric):
+    """The wake times a latency term's rows rest on in the compiled workload, as the primitives give them rows
+    (metrics doc §6.12, §6.13): an `input_latency` term's keystrokes — on the task, or on a replayed application's
+    delivering thread under its instance id; an `app_latency` term's timer and event wakes on a task that is no
+    replayed application's thread, or a replayed application's outside events on its `app:` channels."""
+    if entity in run.apps:
+        app = run.apps[entity]
+        if metric == "input_latency":
+            return sorted(run.input_wakes.get(app["deliver"], [])) if app["deliver"] else []
+        return sorted(t for tid in app["threads"] for t in run.app_wakes.get(tid, []))
+    if metric == "input_latency":
+        return sorted(run.input_wakes.get(entity, []))
+    if any(entity in a["threads"] for a in run.apps.values()):
+        return []
+    return sorted(run.event_wakes.get(entity, []) + run.timer_wakes.get(entity, []))
+
+
+def lint_terms(wid, entry, compiled, notes=None):
     """One entry's terms against the compiled workload at `compiled`: the entity exists, the metric and aggregate
     form a scored pair with its direction, the weight is positive, the filters belong to their metric, each window
-    lies inside the file and on its segment boundaries (9.14 decision 5). Error strings, empty when legal."""
+    lies inside the file and on its segment boundaries (9.14 decision 5), and a latency term's entity has a wake of
+    its kind in the file, inside the window where the term has one (13.5 decision 8: a term that reads no row).
+    Error strings, empty when legal; with `notes`, a list, the wake check's findings go there instead of the errors
+    (the generated sets', reported and not failing; 인지오, 2026-12-11)."""
     errors = []
     compiled = pathlib.Path(compiled)
     if not compiled.exists():
@@ -154,6 +177,17 @@ def lint_terms(wid, entry, compiled):
         if "channel" in t and (t["metric"] != "ready_wait" or t.get("cause") != "wake"):
             errors.append(f"{where}channel is a filter of a ready_wait term with cause wake only")
         win = t.get("window")
+        if t["metric"] in LATENCY_WAKES and t["entity"] not in RESERVED_ENTITIES:
+            times = latency_wakes(run, t["entity"], t["metric"])
+            if isinstance(win, dict) and all(isinstance(win.get(k), int) for k in ("start_us", "end_us")):
+                inside = [x for x in times if win["start_us"] <= x <= win["end_us"]]
+                where_wakes = f" inside its window [{win['start_us']}, {win['end_us']}]"
+            else:
+                inside, where_wakes = times, ""
+            if not inside:
+                (errors if notes is None else notes).append(
+                    f"{where}the entity has no {LATENCY_WAKES[t['metric']]} in the compiled workload{where_wakes}: "
+                    f"the term reads no row")
         if isinstance(win, dict) and all(isinstance(win.get(k), int) for k in ("start_us", "end_us")):
             if not (0 <= win["start_us"] < win["end_us"] <= run.t_end):
                 errors.append(f"{where}window [{win['start_us']}, {win['end_us']}] is not "
@@ -239,7 +273,7 @@ def _where(path):
 
 
 __all__ = ["LEGAL", "SPEC_PATH", "SCHEMA_PATH", "base_id", "generated_entries", "label_changing_variants",
-           "lint_generated", "lint_spec", "lint_terms", "load_spec", "suffixed", "variant_bases", "with_generated",
+           "latency_wakes", "lint_generated", "lint_spec", "lint_terms", "load_spec", "suffixed", "variant_bases", "with_generated",
            "with_variants"]
 
 
@@ -412,10 +446,11 @@ def with_tuning(spec, core_of):
     return out
 
 
-def lint_generated(spec, manifest_path):
+def lint_generated(spec, manifest_path, notes=None):
     """The rule's entries for one generated manifest against the set's compiled files (9.21 decision 1): every
     derived term passes `lint_terms`. Error strings, empty when legal; a missing build is an error that names the
-    step to run."""
+    step to run. A derived latency term that reads no row (13.5 decision 8) is a note, appended to `notes` where a
+    list is given, never an error: the generated rule's finding, held open in the Backlog (인지오, 2026-12-11)."""
     manifest_path = pathlib.Path(manifest_path)
     if not manifest_path.is_file():
         return [f"{manifest_path.name}: no manifest (run `make -C dataset generated`)"]
@@ -434,5 +469,5 @@ def lint_generated(spec, manifest_path):
         if not compiled.is_file():
             errors.append(f"{wid}: no compiled workload at {compiled} (run `make -C dataset generated`)")
             continue
-        errors.extend(lint_terms(wid, entry, compiled))
+        errors.extend(lint_terms(wid, entry, compiled, notes=[] if notes is None else notes))
     return errors

@@ -95,7 +95,7 @@ def test_c1_terms(spec):
 
 def test_c3_terms(spec):
     assert {(t["entity"], t["metric"], t["weight"]) for t in terms(spec, "c3-workday")} == {
-        ("browser", "input_latency", 1.0), ("writer", "input_latency", 1.0), ("mailer", "input_latency", 1.0),
+        ("browser", "input_latency", 1.0), ("writer", "input_latency", 1.0), ("mailer", "app_latency", 1.0),
         ("build", "cpu_delivered", 0.5)}
     assert {(t["entity"], t["metric"], t["weight"]) for t in terms(spec, "c3-evening")} == {
         ("browser", "input_latency", 1.0), ("game.chain.1", "job", 1.0),
@@ -169,6 +169,37 @@ def errors_of(tmp_path, doc):
 def test_unknown_entity_is_an_error(tmp_path):
     errs = errors_of(tmp_path, minimal(**{"c2-p1a": {"terms": [term(entity="trainer")]}}))
     assert any("c2-p1a" in e and "trainer" in e for e in errs)
+
+
+def test_a_latency_term_whose_entity_has_no_wake_of_its_kind_is_an_error(tmp_path):
+    """13.5 decision 8: c3-workday's mailer replays no keystroke, only outside events — an input_latency term on it
+    reads no row; its own wakes, app_latency, do. A window holding none of the entity's wakes is the same error."""
+    errs = errors_of(tmp_path, minimal(**{"c3-workday": {"terms": [
+        term(entity="mailer", metric="input_latency"), term(entity="mailer", metric="app_latency")]}}))
+    assert [e for e in errs if "no keystroke" in e] == [
+        "c3-workday: term 0 (mailer/input_latency): the entity has no keystroke in the compiled workload: "
+        "the term reads no row"]
+    assert not any("app_latency" in e and "no " in e and "wake" in e for e in errs)
+
+
+def test_a_latency_term_whose_window_holds_none_of_its_wakes_is_an_error(tmp_path):
+    """13.5 decision 8, inside a window: the keystrokes fall in the second segment, so a term windowed on the first
+    reads no row and one on the second does."""
+    from harness.scoring import lint_terms
+    compiled = tmp_path / "w.workload.json"
+    compiled.write_text(json.dumps({
+        "ground_truth": [{"t_start": 0, "t_end": 15, "mode": "dev", "attributes": {"background_wanted": True}},
+                         {"t_start": 15, "t_end": 30, "mode": "dev", "attributes": {"background_wanted": True}}],
+        "events": [{"op": "arrive", "t": 0, "id": "editor", "name": "code", "declared_class": "normal", "depart": 30,
+                    "program": [{"op": "LOOP", "count": 2, "body": [{"op": "WAIT", "channel": "input:editor"},
+                                                                    {"op": "RUN", "us": 1}]}]},
+                   {"op": "wake", "t": 20, "channel": "input:editor", "target": "editor"},
+                   {"op": "wake", "t": 25, "channel": "input:editor", "target": "editor"}]}))
+    first = term(entity="editor", metric="input_latency", window={"start_us": 0, "end_us": 15})
+    second = term(entity="editor", metric="input_latency", window={"start_us": 15, "end_us": 30})
+    assert lint_terms("w", {"terms": [first, second]}, compiled) == [
+        "w: term 0 (editor/input_latency): the entity has no keystroke in the compiled workload inside its window "
+        "[0, 15]: the term reads no row"]
 
 
 def test_reserved_entity_is_accepted_by_the_entity_check(tmp_path):
@@ -467,7 +498,12 @@ def test_the_committed_spec_derives_terms_for_the_toy_set_and_lints_clean_on_the
     ladder = REPO / "dataset" / "build.familiarity-ladder.manifest.json"
     if not (REPO / "dataset" / "build" / "familiarity-ladder-single").is_dir():
         pytest.skip("the generated build is not present")
-    assert lint_generated(spec, ladder) == []
+    # 13.5: the latency-term check (decision 8) names one ladder file whose replayed editor holds no keystroke, its
+    # derived input_latency term reading no row — a note on a generated set, not an error (the Backlog)
+    notes = []
+    assert lint_generated(spec, ladder, notes=notes) == []
+    assert notes == ["fl-indexing-t4-others: term 0 (editor-s0/input_latency): the entity has no keystroke in the "
+                     "compiled workload: the term reads no row"]
     derived = generated_entries(spec, manifests.load(ladder))
     assert "fl-idle-t4-all" not in derived and "fl-idle-t5-all" not in derived
     # 13.3 D43: 64 files, the two idle ones deriving no term

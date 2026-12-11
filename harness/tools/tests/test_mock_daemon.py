@@ -1,5 +1,6 @@
 """The mock daemon (8.5 spec, decisions 13–16, 19): the visible projection and
-the telemetry rules of data-contracts §5, `fixed` / `oracle` / `random`
+the telemetry rules of data-contracts §5, `fixed` / `oracle` /
+`oracle_attribute_flipped` / `random`
 through the prior table, contract-valid schedules and logs, and the counts
 pinned to the 8.4 spec's measured facts."""
 
@@ -253,8 +254,28 @@ def test_oracle_falls_back_on_ambiguous_and_terminal_points(table, boot):
     assert log["queries"][3]["source"]["segment"] is None
 
 
+def test_the_flipped_oracle_holds_the_mode_and_negates_the_attribute(table, boot, tmp_path):
+    """13.5 decisions 1, 2 and 7: the oracle's query points, sources and fallbacks, each answer the ground
+    truth's mode with `background_wanted` negated, composed from that row."""
+    oracle, olog = daemon.run(HAND, "oracle", table, boot)
+    flipped, flog = daemon.run(HAND, "oracle_attribute_flipped", table, boot)
+    _valid(flipped, flog, tmp_path)
+    assert flog["seed"] is None and flog["condition"] == "oracle_attribute_flipped"
+    assert [e["t_us"] for e in flipped["schedule"]] == [e["t_us"] for e in oracle["schedule"]]
+    assert [q["source"] for q in flog["queries"]] == [q["source"] for q in olog["queries"]]
+    assert flog["queries"][0]["proposal"] == {"system": {"mode": "dev", "background_wanted": False}}
+    assert flog["queries"][1]["proposal"] == {"system": {"mode": "ml-train", "background_wanted": True}}
+    row = table.row("ml-train", True)
+    assert flipped["schedule"][2]["config"] == {"algorithm": row["default"],
+                                                "params": row["entries"][row["default"]]["params"],
+                                                "batch_bandwidth_cap": row["batch_bandwidth_cap"]}
+    for q, entry in zip(flog["queries"][2:], flipped["schedule"][3:]):     # ambiguous, terminal
+        assert q["proposal"] is None and q["validation"] == "fallback"
+        assert entry["provenance"] == "fallback" and entry["config"] == boot
+
+
 def test_validation_sequence_mirrors_provenance_minus_boot(table, boot):
-    for condition, seed in (("oracle", None), ("random", 3)):
+    for condition, seed in (("oracle", None), ("oracle_attribute_flipped", None), ("random", 3)):
         schedule, log = daemon.run(HAND, condition, table, boot, seed=seed)
         assert ([q["validation"] for q in log["queries"]]
                 == [e["provenance"] for e in schedule["schedule"][1:]])
@@ -290,6 +311,8 @@ def test_other_conditions_and_wrong_seed_pairings_are_refused(table, boot):
         daemon.run(HAND, "oracle", table, boot, seed=1)
     with pytest.raises(MockDaemonError, match="seed"):
         daemon.run(HAND, "fixed", table, boot, seed=1)
+    with pytest.raises(MockDaemonError, match="seed"):
+        daemon.run(HAND, "oracle_attribute_flipped", table, boot, seed=1)
 
 
 # --------------------------------------------- the 8.4 measured facts (dec. 19)

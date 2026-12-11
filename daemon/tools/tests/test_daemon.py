@@ -190,6 +190,36 @@ def test_the_config_is_composed_in_canonical_key_order():
     assert list(config["params"]) == sorted(config["params"])
 
 
+def test_the_flipped_oracle_holds_the_mode_and_negates_the_attribute_at_every_query_point():
+    """13.5 decisions 1 and 2: the ground truth's mode with `background_wanted`
+    negated, wherever it is asked; the same query points and fallbacks as the
+    oracle's."""
+    table = table_rows()
+    oracle, olog = run(workload(), "oracle", table, BOOT)
+    flipped, flog = run(workload(), "oracle_attribute_flipped", table, BOOT)
+    assert [e["t_us"] for e in flipped["schedule"]] == [e["t_us"] for e in oracle["schedule"]]
+    for o, f in zip(olog["queries"], flog["queries"]):
+        assert f["source"] == o["source"]
+        if o["proposal"] is None:
+            assert f["proposal"] is None and f["validation"] == "fallback"
+            continue
+        want = o["proposal"]["system"]
+        assert f["proposal"]["system"] == {"mode": want["mode"],
+                                           "background_wanted": not want["background_wanted"]}
+    at_zero = flipped["schedule"][1]
+    assert at_zero["config"] == json.loads(json.dumps(
+        {"algorithm": table[("dev", False)]["default"],
+         "params": table[("dev", False)]["entries"][table[("dev", False)]["default"]]["params"],
+         "batch_bandwidth_cap": table[("dev", False)]["batch_bandwidth_cap"]}, sort_keys=True))
+
+
+def test_the_flipped_oracle_falls_back_where_the_answer_key_has_no_attribute():
+    """13.5 decision 7: no `background_wanted` in the ground truth, no answer."""
+    schedule, log = run(workload(), "oracle_attribute_flipped", table_rows(), BOOT)
+    by_t = {e["t_us"]: e for e in schedule["schedule"][1:]}
+    assert by_t[70_000_000]["provenance"] == "fallback" and by_t[70_000_000]["config"] == BOOT
+
+
 # --------------------------------------------------------- the seed and refusals
 
 def test_random_draws_from_the_seed_and_nothing_else():
@@ -199,7 +229,8 @@ def test_random_draws_from_the_seed_and_nothing_else():
     assert a == b and a != c
 
 
-@pytest.mark.parametrize("condition,seed", [("random", None), ("oracle", 3), ("fixed", 3)])
+@pytest.mark.parametrize("condition,seed", [("random", None), ("oracle", 3), ("fixed", 3),
+                                            ("oracle_attribute_flipped", 3)])
 def test_the_seed_belongs_to_the_drawing_conditions_alone(condition, seed):
     with pytest.raises(DaemonError):
         run(workload(), condition, table_rows(), BOOT, seed=seed)

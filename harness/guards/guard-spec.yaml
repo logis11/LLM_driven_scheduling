@@ -116,6 +116,8 @@
 #   configuration and a body-hash check passed vacuously (9.11 D15; 9.14
 #   decision 7). Under `fixed` both files run the boot default and no identity
 #   is expected; under `random` the draws ignore telemetry; neither applies.
+#   Nor does it under `oracle_attribute_flipped`, the answer key with the
+#   attribute negated (13.5 decision 9).
 #   Partner: the other file of the pair under the same condition, seed, and
 #   boot default. The differing segment is read off the two files' ground truth
 #   (the first segment whose mode or attributes differ).
@@ -128,8 +130,10 @@
 # `tick_count` by the window rule (9.16 D3). 1.3 (2026-10-30) reads the stimulus check of
 # `tick_count` as a lost wake, not a count (simulator/memo/memo_261023.md Part H2). 1.4 (2026-10-31)
 # extends that check to the event and timer channels (_dev/docs/spec/jioh/timer-wakes-by-origin.md,
-# decision 12). Pinned anew by the RQ0 gate spec; a change after it is a new version and a changelog entry.
-version: "1.4"
+# decision 12). 1.5 (2026-12-11, sub-task 13.5, decision 9) adds `oracle_attribute_flipped`, the third RQ0 gate's
+# compared arm, to every guard `random` takes; `c2_pair` does not apply to it. Pinned anew by the RQ0 gate spec; a
+# change after it is a new version and a changelog entry.
+version: "1.5"
 
 guards:
   - id: provenance_share
@@ -137,7 +141,8 @@ guards:
     threshold: 0.5
     unit: fraction
     direction: below
-    applies_to: [oracle, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo, llm_full]
+    applies_to: [oracle, oracle_attribute_flipped, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo,
+                 llm_full]
     grounding: >
       Design: "most of its configurations were fallbacks" (research proposal
       appendix B.3, restating §6.3) read as a majority of the run's time,
@@ -148,7 +153,8 @@ guards:
     threshold: null
     unit: us
     direction: structural
-    applies_to: [oracle, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo, llm_full]
+    applies_to: [oracle, oracle_attribute_flipped, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo,
+                 llm_full]
     grounding: >
       Structural: every non-boot entry takes effect before the ground-truth segment
       containing its query's t_set_change ends, or the recognition grade and the
@@ -210,7 +216,8 @@ guards:
     threshold: null
     unit: index
     direction: structural
-    applies_to: [oracle, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo, llm_full]
+    applies_to: [oracle, oracle_attribute_flipped, random, shipped_catalogue, strongest_name_table, llm_vocab, llm_algo,
+                 llm_full]
     grounding: >
       Structural: the log's validation sequence equals the schedule's provenance
       sequence minus the boot entry (data-contracts §8), compared positionally.

@@ -83,7 +83,7 @@
    "n_no_headroom": 1,
    "n_oracle_worse": 0,
    "n_terms": 4,
-   "random_beats_oracle": false,
+   "compared_beats_reference": false,
    "available": false
   },
   {
@@ -108,7 +108,7 @@
    "n_no_headroom": 1,
    "n_oracle_worse": 0,
    "n_terms": 4,
-   "random_beats_oracle": false,
+   "compared_beats_reference": false,
    "available": false
   }
  ],

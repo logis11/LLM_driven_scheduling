@@ -1,6 +1,6 @@
 # Rule B1 judged again on the corrected dataset (sub-task 13.4)
 
-> Status: record · Created 2026-12-10 · Updated 2026-12-10
+> Status: record · Created 2026-12-10 · Updated 2026-12-11
 
 Sub-task 13.4 of 인지오's Phase 13 (`_dev/docs/spec/jioh/task-13.4-rule-b1-judged-again.md`): the executor's two class rules — rule B1, the batch class, and rule B2, the periodic class (`docs/memos/2026-09-09-batch-class-rule-for-the-simulator.md` §3) — judged on the dataset as sub-task 13.3 corrected and blessed it. The working analyses, their scripts and outputs are in `_dev/research/jioh/task-13.4-rule-b1-judged-again/`; this record is the consolidation. No score on the corrected model was read: every quantity below is a class quantity.
 
@@ -99,3 +99,4 @@ The first reading's `own` by file (`diagnostics/terms.*.csv`), every one on the 
 - **The verdict holds at the points run** (decision 6): the boot default, the calibrated table's rows on the core files, the boot default's and each row's point on the tuning files. Queueing at the tuning grid's other points is not run — handed to sub-task 13.7 as an open item for the frozen table's points; the static reading reads every slice.
 - **The disclosures.** The diagnostics change of 2026-12-09 was checked on 34 core runs' class counts, read after it was written; `paths.py`'s change of the same day was found by reading the diagnostics' output; the changes of 2026-12-10 were made after the first reading and the reset measurement had been read (`experiment.yaml`, `script_changes`). The class counts of both readings are added to the results-seen disclosure of `docs/rq0-run-record.md` (decision 7).
 - **What is kept on disk.** The first reading's traces, `runs/task-13.4-class-runs/`, and the second's, `runs/task-13.4-second/`, with their caches, each deletion on 인지오's word.
+- **2026-12-11.** The two readings' traces and caches, `runs/task-13.4-class-runs/` and `runs/task-13.4-second/` with their caches, were deleted on 인지오's word on 2026-12-10, after this sub-task closed (sub-task 13.6, decision 15). The analyses' outputs under `_dev/research/jioh/task-13.4-rule-b1-judged-again/` stay; the scripts that read the traces cannot be run again on them.

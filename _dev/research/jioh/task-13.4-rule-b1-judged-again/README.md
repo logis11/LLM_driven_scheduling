@@ -13,7 +13,7 @@ The working files behind sub-task 13.4 (spec `_dev/docs/spec/jioh/task-13.4-rule
 - `stretches.py` — the second reading's remaining instances traced to their cause, written after its diagnostics were read: for each row where a cap, LOTTERY or EDF acts and a path's own thread was in the batch class, the serving thread's batch-class stretches in the trace, each with the request it lies in and the thread's lag behind its recorded timeline. Output `second/stretches.csv`.
 - `test_diagnose.py` — the scripts on a hand-made fixture with a known answer and on the simulator's own trace of it.
 
-The runs' traces are under `runs/task-13.4-class-runs/` and, for the second reading, `runs/task-13.4-second/task-13.4-class-runs/` (git-ignored), kept until the sub-task closes and deleted on 인지오's word (the spec's invariants).
+The runs' traces were under `runs/task-13.4-class-runs/` and, for the second reading, `runs/task-13.4-second/task-13.4-class-runs/` (git-ignored), with their caches; both were deleted on 인지오's word on 2026-12-10, after the sub-task closed (the record, `_dev/docs/audit/jioh/2026-12-10-rule-b1-judged-again.md`, 2026-12-11). The commands below read them and cannot be run again; their outputs in this folder stay.
 
 ## Commands
 

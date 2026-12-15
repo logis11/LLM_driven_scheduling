@@ -241,6 +241,19 @@ def test_llm_with_no_answer_falls_back_and_offline_refuses_a_miss(tmp_path):
         run(workload(), "llm", BOOT, llm={**llm_ctx(tmp_path, call), "store": dm.ResponseStore(None, True)})
 
 
+def test_the_oracle_emits_its_searched_weights_at_each_query_point_and_refuses_a_mismatch():
+    points = [s["t_us"] for s in snapshots(projection(workload()))]
+    searched = {t: {"code": 900} for t in points}
+    schedule, _ = run(workload(), "oracle", BOOT, oracle=searched)
+    for e, q in zip(entries(schedule), points):
+        running = {p["name"] for p in snapshots(projection(workload()))[points.index(q)]["processes"]}
+        assert e["config"]["weights"] == ({"code": 900} if "code" in running else {})
+    with pytest.raises(DaemonError):                      # a query point the search never saw
+        run(workload(), "oracle", BOOT, oracle={points[0]: {}})
+    with pytest.raises(DaemonError):                      # the oracle condition needs its file
+        run(workload(), "oracle", BOOT)
+
+
 def test_a_weighing_condition_refuses_a_boot_default_that_is_not_cfs():
     mlfq = json.loads((REPO / "harness" / "boot-defaults" / "ostep.json").read_text())
     with pytest.raises(DaemonError):
@@ -254,7 +267,7 @@ def test_the_seed_belongs_to_the_drawing_conditions_alone(condition, seed):
         run(workload(), condition, BOOT, seed=seed)
 
 
-@pytest.mark.parametrize("condition", ["oracle", "llm_algo", "nonsense"])
+@pytest.mark.parametrize("condition", ["oracle_attribute_flipped", "llm_algo", "nonsense"])
 def test_a_condition_this_daemon_does_not_serve_is_refused(condition):
     with pytest.raises(DaemonError):
         run(workload(), condition, BOOT)

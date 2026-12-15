@@ -2,7 +2,7 @@
 """The recognition daemon — branch `exp/cfs-weights`: the recognizer weighs processes.
 
     daemon.py --workload WORKLOAD.json
-              --condition fixed|random|focus|llm
+              --condition fixed|random|focus|llm|oracle
               --telemetry focus|names
               --boot-default BOOT.json
               --out-schedule SCHEDULE.json --out-log LOG.json
@@ -10,6 +10,7 @@
               [--responses CACHE.jsonl]        # llm only: the record/replay store
               [--model ID] [--effort LEVEL]    # llm only
               [--offline]                      # llm only: a cache miss is an error, never a call
+              [--oracle WEIGHTS.json]          # oracle only: the searched weights (harness/tools/weight_oracle.py)
               [--context-switch-us N]          # written into the schedule for the simulator
 
 On `main` the recognizer named a (mode, background_wanted) pair and a driver table turned it into an
@@ -33,6 +34,7 @@ Conditions:
 | `random` | a seeded draw per name: a nice value uniform in [-20, 19], converted as cgroup v2 does |
 | `focus`  | the focus holder's name at FOCUS_WEIGHT, the rest at 100 — the foreground boost shipping desktops use; nothing under `--telemetry names` |
 | `llm`    | Claude reads the snapshot and answers a weight per name (structured output) |
+| `oracle` | the weights a search found best for this file (`harness/tools/weight_oracle.py`): at each query point, a weight per running name — the recognizer's own action space — chosen to maximise the file's scoring terms against `fixed`. It reads the searched file, never the ground truth |
 
 `llm` keeps every answer in a record/replay store (`--responses`, JSON lines keyed by the SHA-256 of
 the model, effort and prompt), so a rerun reads the store and is byte-identical without the network;
@@ -58,7 +60,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 from schedconfig.config_schema import (WEIGHT_DEFAULT, WEIGHT_RANGE, check_params,  # noqa: E402
                                        check_weights, nice_to_cpu_weight)
 
-CONDITIONS = ("fixed", "random", "focus", "llm")
+CONDITIONS = ("fixed", "random", "focus", "llm", "oracle")
 DRAWING = ("random",)                   # the conditions that take a seed
 TELEMETRY = ("focus", "names")          # the shapes of §5 rule 6
 FOCUS_WEIGHT = nice_to_cpu_weight(-10)  # 932: Windows-style foreground boost, as a nice -10
@@ -347,8 +349,26 @@ def recognize_llm(snap, ctx):
     return {"weights": weights}, source
 
 
+def recognize_oracle(snap, ctx):
+    """The searched weights for this query point. The search ran on this file's own snapshots, so a query
+    point it has no entry for is a mismatch — another file, or a projection that has changed since."""
+    by_t = ctx["oracle"]
+    if snap["t_us"] not in by_t:
+        raise DaemonError(f"the oracle file has no entry at the query point t={snap['t_us']}")
+    return {"weights": dict(by_t[snap["t_us"]])}, {"oracle": "searched"}
+
+
+def read_oracle(path, wid):
+    """{t_us: weights} from a weight_oracle.py output, checked to be this workload's."""
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    if doc.get("workload_id") != wid:
+        raise DaemonError(f"oracle file {path} is for {doc.get('workload_id')!r}, not {wid!r}")
+    return {int(e["t_us"]): e["weights"] for e in doc["entries"]}
+
+
 RECOGNIZERS = {"fixed": recognize_fixed, "random": recognize_random,
-               "focus": recognize_focus, "llm": recognize_llm}
+               "focus": recognize_focus, "llm": recognize_llm, "oracle": recognize_oracle}
 
 
 # ------------------------------------------------------------- the validator
@@ -381,7 +401,7 @@ def compose(boot, weights):
 
 # ------------------------------------------------------------------- the run
 
-def run(doc, condition, boot, seed=None, telemetry="focus", llm=None, context_switch_us=None):
+def run(doc, condition, boot, seed=None, telemetry="focus", llm=None, context_switch_us=None, oracle=None):
     """(config schedule, recognition log) for one workload under one condition and one telemetry
     shape. The first entry is the boot default at t = 0, `fallback`; after it every query point
     yields exactly one entry (§7). `llm` is the llm condition's context: {store, model, effort,
@@ -396,6 +416,8 @@ def run(doc, condition, boot, seed=None, telemetry="focus", llm=None, context_sw
         raise DaemonError(f"condition {condition!r} does not draw; no seed belongs")
     if condition == "llm" and llm is None:
         raise DaemonError("condition 'llm' needs --responses (the record/replay store)")
+    if (condition == "oracle") != (oracle is not None):
+        raise DaemonError("--oracle belongs to the oracle condition, and the oracle condition needs it")
     if condition != "fixed" and boot.get("algorithm") != "CFS":
         raise DaemonError(f"condition {condition!r} reweights CFS; the boot default is {boot.get('algorithm')!r}")
 
@@ -409,7 +431,7 @@ def run(doc, condition, boot, seed=None, telemetry="focus", llm=None, context_sw
     if condition == "fixed":
         return schedule, log
 
-    ctx = {"rng": random.Random(seed), **(llm or {})}
+    ctx = {"rng": random.Random(seed), "oracle": oracle, **(llm or {})}
     recognizer = RECOGNIZERS[condition]
     for snap in snapshots(projection(doc), telemetry):
         proposal, source = recognizer(snap, ctx)
@@ -445,6 +467,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default=DEFAULT_MODEL, help=f"llm: the model (default {DEFAULT_MODEL})")
     ap.add_argument("--effort", default="medium", choices=EFFORTS, help="llm: output_config.effort")
     ap.add_argument("--offline", action="store_true", help="llm: refuse a store miss instead of calling")
+    ap.add_argument("--oracle", default=None, help="oracle: the searched weights (weight_oracle.py output)")
     ap.add_argument("--context-switch-us", type=int, default=None, dest="context_switch_us",
                     help="the simulator's context-switch cost, written into the schedule")
     args = ap.parse_args(argv)
@@ -461,8 +484,9 @@ def main(argv=None) -> int:
         if args.condition == "llm" and args.responses:
             llm = {"store": ResponseStore(args.responses, args.offline), "model": args.model,
                    "effort": args.effort, "call": call_claude}
+        oracle = read_oracle(args.oracle, workload_id(doc)) if args.oracle else None
         schedule, log = run(doc, args.condition, boot, seed=args.seed, telemetry=args.telemetry,
-                            llm=llm, context_switch_us=args.context_switch_us)
+                            llm=llm, context_switch_us=args.context_switch_us, oracle=oracle)
     except (DaemonError, OSError, ValueError, KeyError) as exc:
         print(f"daemon: {exc}", file=sys.stderr)
         return 1

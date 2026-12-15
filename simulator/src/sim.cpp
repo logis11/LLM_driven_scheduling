@@ -35,6 +35,7 @@
 //   AJ a WAIT on a task's own `cycle:` channel seeds B2's periodic class, as a TIMER does: the k-th
 //      cycle start opens a job due at the (k+1)-th, the run file's next wake on that channel (13.4;
 //      13.3 changelog D22, metrics §6.2), and the task's WAKEs carry that deadline down
+//   AK an idle-band task never preempts: no zero-length self-switch, no non-idle holder preempted
 //   CW (branch exp/cfs-weights) the behavioural batch class (B1), batch_bandwidth_cap (V, AE, AF's and
 //      AI's counter) and LOTTERY (whose tickets were split by B1) are gone. CFS — a weighted-fair
 //      policy after Linux's: per-task weight (cgroup cpu.weight scale, default 100), vruntime,
@@ -783,6 +784,7 @@ class Sim : public Trace, public Clock, public TaskView {
   std::string algo_;                        // the algorithm in force — decides `cold`
   std::uint64_t pol_epoch_ = 0;             // +1 per config apply; carried in PolicyTimer's gen
   std::map<int, int> weights_;              // CW: the config in force's weights, key → weight
+  Params cur_;                              // CW: the config in force's params (a reweight compares them)
   std::map<std::string, int> key_id_;       // CW: weight key name → index
   i64 cs_us_ = kCtxSwitchDefaultUs;         // CW: context-switch cost
   i64 cs_until_ = 0;                        // CW: the holder's RUN work starts here (switch paid)
@@ -908,7 +910,13 @@ class Sim : public Trace, public Clock, public TaskView {
     const bool cold = c.algorithm != algo_;
     // CW: a CFS→CFS entry is a reweight — the holder's lane time so far is charged under the old
     // weights (Linux's update_curr before reweight_entity) and its slice re-armed under the new
-    const bool reweigh = !cold && c.algorithm == "CFS";
+    // A same-weights, same-params entry changes nothing — as reweighting a task to its own weight does
+    // nothing in Linux — so the holder is left alone (U2), and an answer that restates the defaults
+    // leaves the trace exactly as `fixed` writes it
+    const bool reweigh = !cold && c.algorithm == "CFS" &&
+                         (c.weights != weights_ || c.params.sched_latency_us != cur_.sched_latency_us ||
+                          c.params.min_granularity_us != cur_.min_granularity_us ||
+                          c.params.wakeup_granularity_us != cur_.wakeup_granularity_us);
     const int holder = running_;              // a holder here means out of FIFO, or same algorithm
     if (holder >= 0 && (cold || reweigh)) release();   // rule a: freshly dispatched by the new
                                               // algorithm. A RUN ending now is re-armed at 0 µs below (X)
@@ -917,6 +925,7 @@ class Sim : public Trace, public Clock, public TaskView {
     ++pol_epoch_;                                // voids every policy timer armed so far
     algo_ = c.algorithm;
     weights_ = c.weights;                        // CW: the weights in force from here on
+    cur_ = c.params;
     pol_ = next;
     pol_->start(c.params, cold);
     for (int id : waiting) pol_->on_ready(id);
@@ -980,7 +989,7 @@ class Sim : public Trace, public Clock, public TaskView {
     // The step may have woken, spawned or re-dated someone (EDF: the holder's own next job)
     for (std::size_t k = 0; k < runnable_.size(); ++k) {
       const int c = runnable_[k];
-      if (c != id && !is_idle_parked(c) && pol_->preempts(c, id)) { maybe_preempt(c); return; }
+      if (c != id && !idle_held(c) && pol_->preempts(c, id)) { maybe_preempt(c); return; }
     }
   }
 
@@ -997,8 +1006,17 @@ class Sim : public Trace, public Clock, public TaskView {
     return now_ >= cs_until_ && T2(running_).run_left == delivered();
   }
 
+  // AK: a task the idle band holds out — parked, or idle and about to be parked at this event's
+  // idle_gate() — never preempts. Before AK it could: the holder came off the lane, idle_gate() held
+  // the challenger out, and the policy picked the holder straight back, a zero-length
+  // run_end(preempt)/run_start pair (8 912 on c1-backup under the boot default), and a non-idle holder
+  // preempted by an idle task
+  bool idle_held(int c) const {
+    return has_idle_ && (is_idle_parked(c) || (T2(c).idle && any_nonidle_runnable()));
+  }
+
   void maybe_preempt(int challenger) {
-    if (running_ < 0 || !pol_->preempts(challenger, running_)) return;
+    if (running_ < 0 || idle_held(challenger) || !pol_->preempts(challenger, running_)) return;
     if (run_ends_now()) return;   // X: the RUN's Lane event, queued at this µs, settles the
                                   // boundary first, and the boundary judges this challenger again
     const int v = running_;
@@ -1538,8 +1556,8 @@ static void load_schedule(const std::string& path, Sim& s) {
       for (const auto& kv : c.at("weights").obj) {
         const i64 w = kv.second.as_int("weights.<name>");
         if (w < kWeightMin || w > kWeightMax) die("weight of " + kv.first + " outside [1, 10000]");
-        const int k = s.find_key(kv.first);     // a name no task carries weighs nothing
-        if (k >= 0) ce.weights[k] = (int)w;
+        const int k = s.find_key(kv.first);     // a name no task carries weighs nothing, and a name at
+        if (k >= 0 && w != kWeightDefault) ce.weights[k] = (int)w;   // the default is no weight at all
       }
     }
     const Json& pp = c.at("params");

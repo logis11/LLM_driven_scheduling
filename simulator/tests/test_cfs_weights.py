@@ -13,6 +13,8 @@
     process named in `processes` both take that process's weight;
 (e) wakeup preemption: a task that sleeps 9 ms and runs 1 ms, beside a hog, is placed with the
     sleeper credit and preempts the hog at once — every wake reaches the lane within 0 µs;
+(g) an entry that restates the defaults (every name at 100) changes nothing: the trace is the one the
+    boot entry alone writes, but for that entry's config_applied line;
 (f) refusals: weights on a non-CFS config, a weight outside [1, 10000], and the removed
     `batch_bandwidth_cap` field each make the simulator exit non-zero.
 """
@@ -106,6 +108,16 @@ def test_refusals(sim):
     return f"{len(out)} refused"
 
 
+def test_noop_reweight(sim):
+    ev = [hog("x"), hog("y")]
+    alone = bb.run(sim, "cfs-noop", ev, [bb.entry("CFS")])
+    again = bb.run(sim, "cfs-noop", ev, [bb.entry("CFS"), bb.entry("CFS", t=123457, provenance="unmodified",
+                                                                   weights={"x": 100, "y": 100})])
+    strip = lambda tr: [e for e in bb.kept(tr) if e["event"] not in ("meta", "config_applied")]
+    assert strip(alone) == strip(again), "a defaults-only entry changed the trace"
+    return f"{len(strip(alone))} lines identical"
+
+
 if __name__ == "__main__":
     sys.exit(bb.main([("a", test_share), ("b", test_default), ("c", test_reweight), ("d", test_process_key),
-                      ("e", test_wakeup), ("f", test_refusals)], sys.argv))
+                      ("e", test_wakeup), ("f", test_refusals), ("g", test_noop_reweight)], sys.argv))

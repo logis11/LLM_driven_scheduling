@@ -65,6 +65,8 @@ DRAWING = ("random",)                   # the conditions that take a seed
 TELEMETRY = ("focus", "names")          # the shapes of §5 rule 6
 FOCUS_WEIGHT = nice_to_cpu_weight(-10)  # 932: Windows-style foreground boost, as a nice -10
 DEFAULT_MODEL = "claude-opus-5-5"
+# the models with a server-side refusal fallback; the rest are called without one
+FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
@@ -289,8 +291,8 @@ class ResponseStore:
 
 def call_claude(model, effort, prompt):
     """One structured-output request. Returns (answer dict or None, the stop reason, usage, ms).
-    Refusals fall back server-side (`fallbacks: "default"`); a final refusal or a cut-off answer
-    returns None, and the entry falls back to the boot default."""
+    Refusals fall back server-side (`fallbacks: "default"`) on the models that have it; a final refusal
+    or a cut-off answer returns None, and the entry falls back to the boot default."""
     try:
         import anthropic
     except ImportError as exc:                                   # pragma: no cover
@@ -298,16 +300,15 @@ def call_claude(model, effort, prompt):
                           "(pip install -r tools/requirements.txt)") from exc
     client = anthropic.Anthropic()
     t0 = time.monotonic()
+    request = dict(model=model, max_tokens=16000, system=SYSTEM_PROMPT,
+                   output_config={"effort": effort, "format": {"type": "json_schema", "schema": RESPONSE_SCHEMA}},
+                   messages=[{"role": "user", "content": prompt}])
     try:
-        response = client.beta.messages.create(
-            model=model,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            system=SYSTEM_PROMPT,
-            output_config={"effort": effort, "format": {"type": "json_schema", "schema": RESPONSE_SCHEMA}},
-            messages=[{"role": "user", "content": prompt}],
-        )
+        if model in FALLBACK_MODELS:      # server-side refusal fallback where the model has one
+            response = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"],
+                                                   fallbacks="default", **request)
+        else:                             # Claude Haiku 5.5 has none: a refusal falls back to the boot default
+            response = client.messages.create(**request)
     except anthropic.APIConnectionError as exc:
         raise DaemonError(f"llm: cannot reach the API: {exc}") from exc
     except anthropic.APIStatusError as exc:

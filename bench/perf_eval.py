@@ -240,6 +240,8 @@ def main(argv=None):
     ap.add_argument("--seeds", default="1,2,3")
     ap.add_argument("--responses", default=None)
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--model", default=dm.DEFAULT_MODEL, help="llm: the model")
+    ap.add_argument("--effort", default="medium", choices=dm.EFFORTS, help="llm: output_config.effort")
     ap.add_argument("--context-switch-us", type=int, default=None)
     ap.add_argument("--max-mb", type=float, default=20)
     ap.add_argument("--mem-gb", type=float, default=3.5)
@@ -249,7 +251,7 @@ def main(argv=None):
     conditions = a.conditions.split(",")
     if a.responses and "llm" not in conditions:
         conditions.append("llm")
-    llm = ({"store": dm.ResponseStore(a.responses, a.offline), "model": dm.DEFAULT_MODEL, "effort": "medium",
+    llm = ({"store": dm.ResponseStore(a.responses, a.offline), "model": a.model, "effort": a.effort,
             "call": dm.call_claude} if a.responses else None)
     if a.files == "all":
         files = sorted(p.name[:-len(".workload.json")] for p in BUILD.glob("*.workload.json")

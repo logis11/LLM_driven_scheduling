@@ -44,3 +44,34 @@
 - 시뮬레이터 ladder(`simulator/steps/`)는 늘리지 않았어요. 그래서 이 branch에서는 `src/sim`과 마지막 rung이 같지 않아요.
 - `llm` condition은 실제 API로 돌려 보지 않았어요. 테스트는 stub과 store로만 했어요.
 - 모델 latency는 entry stamp에 반영하지 않아요. `latency_us`는 0이에요.
+
+## 2026-12-15 추가: 탐색 기반 oracle
+
+- **왜 탐색인가.** ground truth에는 task별 "맞는 weight"가 없어요. 그래서 oracle을 읽어 오지 않고 찾아요. 찾는 범위는 recognizer와 같아요: query point마다, 그 시점에 실행 중인 이름별 weight.
+- **목적 함수.** scoring spec의 term을 그대로 쓰되, 각 term을 fixed 대비 상대 개선으로 바꿔 spec의 weight로 합해요.
+  - `J = Σ weight · 개선량 / max(|fixed 값|, floor)`. 개선량의 부호는 term의 방향을 따르고, floor는 scorer의 것이에요.
+  - oracle을 자기 자신으로 정규화할 수는 없으니 기준은 fixed예요. scorer는 그 뒤에 모든 condition을 이 oracle로 정규화해요.
+- **탐색.** nice 격자(−15…15, 5 간격, cgroup v2 환산) 위의 coordinate descent예요.
+  - 모든 좌표가 100(= fixed)에서 시작하고, 1e-9보다 좋아질 때만 움직여요. 결과는 결정적이에요.
+  - 후보마다 daemon `run()` → sim → records → aggregates를 거쳐요. runner가 run 하나를 평가하는 경로와 같아요.
+  - 양성 대조: 시작점의 J가 정확히 0이에요. 이를 위해 기본값만 되풀이하는 CFS entry는 trace를 바꾸지 않게 했어요(test g).
+- **도구.**
+  - `harness/tools/weight_oracle.py`: 탐색.
+  - daemon `--condition oracle --oracle FILE`: 탐색 결과를 재생해요.
+  - `harness/tools/weight_run.py`: 이 branch의 최소 runner예요. fixed/focus/random/oracle/llm을 돌리고 `harness.scorer`로 점수를 매겨요.
+- **첫 결과 (`c2-p1a`).**
+  - 32 run 만에 J 0.658이에요. 탐색은 에디터를 2847, hog를 3으로 두었어요.
+  - 점수: fixed 0.50, focus 1.44, oracle 1.50, random(seed 1/2/3) −4.96 / 0.51 / −0.31.
+- **확인할 점: oracle_worse.** oracle은 hog의 progress를 조금 내주고 에디터 지연을 얻었어요(0.0170 → 0.0145).
+  - scorer는 oracle이 fixed보다 나쁜 term을 no headroom(모든 condition에 share 1)으로 처리해서, fixed도 0.5를 받아요.
+  - weight 실험에서는 이런 trade-off가 흔해요. 그래서 이 규칙을 그대로 둘지 정해야 해요.
+- **비용.** 20 MB 이하 scored 파일 42개의 좌표는 파일당 1–22개예요. 20 MB가 넘는 7개(c1-compile, c1-ml-train, c1-transcode, c4-compile, c6-dual, c7-ml-train, c7-transcode)는 `--allow-big`이 필요하고, 한 번에 하나씩만 돌려야 해요.
+
+## 2026-12-15 추가: harness 테스트 비교 (`main` vs branch, 파일별, 메모리 상한)
+
+- **같은 결과.** boot_defaults, check_mlfq_levels, evaluator, experiment_spec, guards, manifests, primitives, reader, records, scorer, third_gate, mock_simulator(1 실패), row_pairs(1 실패), scoring(3 실패), second_gate(3 실패).
+  - 괄호 안의 실패는 `main`에서도 같은 수로 실패해요.
+- **integration_gate.** branch에서 29 passed예요. `main`에서는 20 passed, 9 skipped예요.
+  - cap 키를 빼고 switch 비용 0을 쓰는 이 branch의 동작에 맞게 단언을 고쳤어요.
+- **branch에서만 실패.** grader(2), reruns(4), runner(9), search(3), tuning(수집 오류), mock_daemon(9 errors).
+  - 모두 driver table 파일이나 `drivertable` 모듈을 찾다가 실패해요. 이 장치들의 대체는 `weight_run.py`이고, 아직 옮기지 않았어요.

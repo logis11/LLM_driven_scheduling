@@ -33,6 +33,7 @@ python3 daemon.py --workload   /abs/…/c2-p1a.workload.json \
 | `random` | a seeded draw per name: a nice value uniform in [-20, 19], converted as cgroup v2 does (`--seed`). |
 | `focus`  | the focus holder's name at 932 (nice -10), the rest at 100: the foreground boost shipping desktops use. Nothing under `--telemetry names`. |
 | `llm`    | Claude reads the snapshot (names, counts, focus) and answers a weight per name and a one-sentence reading (structured output). |
+| `oracle` | the weights a search found best for this file (`harness/tools/weight_oracle.py`, read with `--oracle FILE`). At each query point, a weight per running name chosen to maximise the file's scoring terms against `fixed`. It never reads the ground truth. |
 
 - **Validator.** Names not running at the query point are dropped. Weights are rounded and clamped into [1, 10000]. Provenance is `unmodified`, `clamped`, or `fallback` when there is no answer.
 - **The llm condition.** The default model is `claude-opus-5-5` (`--model`), at effort `medium` (`--effort`). Refusals fall back server-side (`fallbacks: "default"`); a final refusal or an unparsable answer falls back to the boot default. Every answer goes into the record/replay store (`--responses`, JSON lines keyed by the SHA-256 of model, effort and prompt), so a rerun is byte-identical with no network. `--offline` refuses a store miss. Credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`.

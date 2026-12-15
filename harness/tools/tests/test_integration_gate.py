@@ -44,8 +44,9 @@ def test_a_fixture_without_a_schedule_file_is_replayed_under_its_own_config_appl
     applied = [e for e in expected if e["event"] == "config_applied"]
     assert [(e["t_us"], e["config"]["algorithm"], e["provenance"]) for e in sched["schedule"]] == \
         [(e["t"], e["algorithm"], e["provenance"]) for e in applied]
+    assert sched["context_switch_us"] == 0          # exp/cfs-weights: the fixtures were derived with no switch cost
     for e in sched["schedule"]:
-        assert e["config"]["batch_bandwidth_cap"] is None
+        assert "batch_bandwidth_cap" not in e["config"]   # exp/cfs-weights: the field is removed
         assert e["config"]["params"] == (BOOT["params"] if e["config"]["algorithm"] == "MLFQ" else {})
     meta = expected[0]
     assert (sched["workload_id"], sched["condition"]) == (meta["workload_id"], meta["condition"])
@@ -56,16 +57,17 @@ def test_the_three_schedule_files_are_replayed_with_every_cap_null(name):
     case = _case(name)
     own = json.loads((case.dir / "config-schedule.json").read_text())
     sched = gate.schedule_for(case, _lines(case.dir / "trace.jsonl"))
-    assert [e["config"]["batch_bandwidth_cap"] for e in sched["schedule"]] == [None] * len(own["schedule"])
+    assert sched["context_switch_us"] == 0          # exp/cfs-weights: no switch cost, no cap field
+    assert not any("batch_bandwidth_cap" in e["config"] for e in sched["schedule"])
     for mine, theirs in zip(sched["schedule"], own["schedule"]):
-        theirs["config"]["batch_bandwidth_cap"] = None
+        theirs["config"].pop("batch_bandwidth_cap", None)
         assert mine == theirs                     # nothing else moves
 
 
 def test_a_reference_fixture_is_replayed_under_the_boot_entry_alone():
     case = _case("fix-object")
     sched = gate.schedule_for(case, _lines(case.dir / "reference-trace.jsonl"))
-    assert sched == {"workload_id": "fix-object", "condition": "fixed",
+    assert sched == {"workload_id": "fix-object", "condition": "fixed", "context_switch_us": 0,
                      "schedule": [{"t_us": 0, "config": BOOT, "provenance": "fallback"}]}
 
 

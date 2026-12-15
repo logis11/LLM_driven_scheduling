@@ -29,6 +29,13 @@ Measured per run (from the trace's lines alone):
 - `bg_cpu_s`: lane time received by the tasks that never hold the focus (the background work).
 - `turnaround_s`: the mean arrive-to-exit time of the tasks that exit (builds, renders, jobs).
 - `switches`: handovers of the lane to a different task.
+- `frame_*`: end-to-end latency of the multi-stage periodic pipelines (a game's frame chain). A chain
+  is read from the programs: a task with a TIMER, then the single WAKE target of each stage in turn,
+  to the stage that wakes nobody. Frame k runs from the head's k-th `ready(timer_tick)` to the last
+  stage's k-th completion of its RUN (its `run_end(block)`, or a `ready` it writes while holding the
+  lane when its next WAIT is met at once). Chain WAKEs are never dropped, so the k-th start pairs with
+  the k-th completion. `frame_late_rate` is the share of frames longer than the head's period.
+  Single-stage periodic tasks (audio, video playback) are left to `miss_rate`.
 
 Conditions:
 - `fixed`, `focus`, `random`, and `llm` (when given) are the daemon's own conditions.
@@ -58,7 +65,8 @@ CFS_BOOT = REPO / "harness" / "boot-defaults" / "cfs.json"
 MLFQ_BOOT = REPO / "harness" / "boot-defaults" / "ostep.json"
 FIELDS = ("workload", "condition", "seed", "fg_delay_s", "fg_wakes", "fg_contended", "fg_cont_p50_us", "fg_cont_p99_us",
           "fg_wake_p50_us", "fg_wake_p99_us", "fg_wake_max_us",
-          "all_wake_p99_us", "deadlines", "miss_rate", "bg_cpu_s", "exited", "turnaround_s", "switches")
+          "all_wake_p99_us", "deadlines", "miss_rate", "bg_cpu_s", "exited", "turnaround_s", "switches",
+          "frames", "frame_p50_us", "frame_p99_us", "frame_late_rate", "frames_incomplete")
 
 
 def pct(v, p):
@@ -66,6 +74,35 @@ def pct(v, p):
         return None
     v = sorted(v)
     return v[min(len(v) - 1, int(len(v) * p))]
+
+
+def _flat(program):
+    out = []
+    for op in program:
+        out.extend(_flat(op["body"]) if op["op"] == "LOOP" else [op])
+    return out
+
+
+class Chains:
+    """The multi-stage periodic pipelines: head (has a TIMER) → the single WAKE target of each stage."""
+
+    def __init__(self, doc):
+        progs = {e["id"]: _flat(e["program"]) for e in doc.get("events", []) if e.get("op") == "arrive"}
+        self.chains = []
+        for head, ops in sorted(progs.items()):
+            timers = [o for o in ops if o["op"] == "TIMER"]
+            if len(timers) != 1:
+                continue
+            chain, cur = [head], head
+            while True:
+                wakes = [o for o in progs.get(cur, []) if o["op"] == "WAKE"]
+                if len(wakes) != 1 or wakes[0]["target"] in chain or wakes[0]["target"] not in progs:
+                    break
+                cur = wakes[0]["target"]
+                chain.append(cur)
+            if len(chain) > 1:
+                self.chains.append({"head": head, "last": chain[-1], "period": timers[0]["period_us"],
+                                    "stages": len(chain)})
 
 
 class Focus:
@@ -93,8 +130,12 @@ class Focus:
         return i >= 0 and v[i][0] <= t < v[i][1]
 
 
-def measure(trace, focus):
+def measure(trace, focus, chains=None):
     """The run's metrics, streamed from the trace."""
+    heads = {c["head"]: c for c in (chains.chains if chains else [])}
+    lasts = {c["last"]: c for c in (chains.chains if chains else [])}
+    starts = {c["head"]: collections.deque() for c in heads.values()}
+    flat, late = [], 0
     holder, waiting = None, {}
     fg, fgc, allw = [], [], []
     fg_delay = 0
@@ -106,6 +147,16 @@ def measure(trace, focus):
         for line in f:
             e = json.loads(line)
             ev = e["event"]
+            if ev in ("ready", "run_end") and e["task"] in lasts:     # a frame's last stage finishing
+                c = lasts[e["task"]]
+                if (ev == "run_end" and e["reason"] == "block") or (ev == "ready" and holder == e["task"]):
+                    q = starts[c["head"]]
+                    if q:
+                        lat = e["t"] - q.popleft()
+                        flat.append(lat)
+                        late += lat > c["period"]
+            if ev == "ready" and e["task"] in heads and e["cause"] == "timer_tick":
+                starts[e["task"]].append(e["t"])                       # a frame begins
             if ev == "ready":
                 sid = e["task"]
                 if sid != holder and sid not in waiting:
@@ -146,7 +197,10 @@ def measure(trace, focus):
             "fg_wake_max_us": max(fg) if fg else None, "all_wake_p99_us": pct(allw, .99),
             "deadlines": deadlines, "miss_rate": round(missed / deadlines, 6) if deadlines else None,
             "bg_cpu_s": round(bg / 1e6, 3), "exited": len(ends),
-            "turnaround_s": round(sum(ends) / len(ends) / 1e6, 3) if ends else None, "switches": switches}
+            "turnaround_s": round(sum(ends) / len(ends) / 1e6, 3) if ends else None, "switches": switches,
+            "frames": len(flat), "frame_p50_us": pct(flat, .5), "frame_p99_us": pct(flat, .99),
+            "frame_late_rate": round(late / len(flat), 6) if flat else None,
+            "frames_incomplete": sum(len(q) for q in starts.values()) if heads else None}
 
 
 def run(wid, doc, condition, seed, a, out, llm):
@@ -167,7 +221,7 @@ def run(wid, doc, condition, seed, a, out, llm):
                        preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_AS, (mem, mem)))
     if p.returncode != 0:
         raise SystemExit(f"{wid} {name}: simulator exit {p.returncode}: {p.stderr.strip()[-300:]}")
-    m = measure(t, Focus(doc))
+    m = measure(t, Focus(doc), Chains(doc))
     t.unlink()
     return {"workload": wid, "condition": condition, "seed": "" if seed is None else seed, **m}
 

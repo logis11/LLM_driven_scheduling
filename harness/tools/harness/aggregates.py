@@ -326,7 +326,8 @@ def compute_aggregates(rows, windows=None, interactive=None, consume=False):
 
 
 def _config_of(entry):
-    return (entry.algorithm, json.dumps(entry.params, sort_keys=True), entry.batch_bandwidth_cap)
+    return (entry.algorithm, json.dumps(entry.params, sort_keys=True), entry.batch_bandwidth_cap,
+            json.dumps(entry.weights, sort_keys=True))   # exp/cfs-weights: a reweight is a change
 
 
 def flip_aggregates(agg_rows, schedule, log, grade_rows):

@@ -276,7 +276,8 @@ def _config_sequence(schedule_path, bounds):
     in_force = None
     inside = []
     for e in entries:
-        key = (e.algorithm, json.dumps(e.params, sort_keys=True), e.batch_bandwidth_cap)
+        key = (e.algorithm, json.dumps(e.params, sort_keys=True), e.batch_bandwidth_cap,
+               json.dumps(e.weights, sort_keys=True))   # exp/cfs-weights: a reweight is a change
         if e.t_us <= s0:
             in_force = key
         elif e.t_us < s1:

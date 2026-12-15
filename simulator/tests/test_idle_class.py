@@ -6,12 +6,12 @@ when no other-class task is runnable and preempted at once when one wakes, under
 
     python3 simulator/tests/test_idle_class.py [path/to/sim]      # default simulator/src/sim
 
-One workload, run under MLFQ, FIFO, EDF and LOTTERY with the cap null:
+One workload, run under MLFQ, FIFO, EDF and CFS, with no context-switch cost:
 
 - `idler`, declared idle, arrives first with more work than the window holds, so it is runnable
   throughout and holds the lane whenever the algorithm alone would give it;
 - `ui`, a normal task woken every 10 ms for 3 ms — a wake comes while the idler holds the lane;
-- `hog`, a normal task that sleeps 300 ms and then runs 200 ms, a batch-class stretch with no wake
+- `hog`, a normal task that sleeps 300 ms and then runs 200 ms, a CPU-bound stretch with no wake
   in it.
 
 Asserted under each algorithm: no occupancy of the idler overlaps a span over which a normal task

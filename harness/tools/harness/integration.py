@@ -47,12 +47,13 @@ SIM_TESTS = REPO / "simulator" / "tests"
 PARTS = ("unit", "replay", "daemon", "short")
 DEPENDS = {"unit": ("simulator",), "replay": ("simulator",), "daemon": ("daemon",), "short": ("simulator", "daemon")}
 
-# decision 1: replayed with every batch_bandwidth_cap null (memo_261111 Part K2) — the mock scheduler
-# the fixtures were derived with models no cap (the fixtures README, rule 7)
+# decision 1: replayed with no batch_bandwidth_cap (memo_261111 Part K2) — the mock scheduler the fixtures
+# were derived with models no cap (the fixtures README, rule 7); on exp/cfs-weights the field is removed
 CAP_NULL = ("mock-guards", "mock-p1a", "mock-switch")
 # the unit tests (simulator/src/Makefile's `check`), in its order
-UNIT_TESTS = ("test_batch_class.py", "test_switch_demand.py", "test_cap_ceiling.py", "test_idle_class.py",
-              "test_edf_chain.py", "test_spawn_children.py", "test_invocation.py")
+UNIT_TESTS = ("test_switch_demand.py", "test_idle_class.py",   # exp/cfs-weights: the batch class's two are gone
+              "test_edf_chain.py", "test_spawn_children.py", "test_invocation.py",
+              "test_cfs_weights.py", "test_ctx_switch.py")
 # decision 12: the short run's files
 SHORT_FILES = ("c1-photo", "c1-office", "c7-mail", "c2-p2b", "c1-gaming", "c7-compile", "c1-compile")
 # records columns that name the program and the trace's bytes, not what the trace says (decision 3)
@@ -233,18 +234,20 @@ def boot_entry() -> dict:
 
 
 def schedule_for(case: Case, expected: List[dict]) -> dict:
-    """The config schedule the case is replayed under (decisions 1 and 5)."""
+    """The config schedule the case is replayed under (decisions 1 and 5). exp/cfs-weights: every one at no
+    context-switch cost — the fixtures were derived without one, to the µs"""
     boot = boot_entry()
     if case.kind == "reference":                      # its reference trace's own schedule: the boot entry alone
         wl = json.loads((case.dir / "workload.json").read_text())
-        return {"workload_id": wl["meta"]["id"], "condition": "fixed",
+        return {"workload_id": wl["meta"]["id"], "condition": "fixed", "context_switch_us": 0,
                 "schedule": [{"t_us": 0, "config": boot, "provenance": "fallback"}]}
     path = case.dir / "config-schedule.json"
     if path.is_file():
         sched = json.loads(path.read_text())
         if case.name in CAP_NULL:
             for e in sched["schedule"]:
-                e["config"]["batch_bandwidth_cap"] = None
+                e["config"].pop("batch_bandwidth_cap", None)
+        sched["context_switch_us"] = 0
         return sched
     # decision 5: one entry per config_applied line at its time, the boot parameters from ostep.json
     meta = next(e for e in expected if e["event"] == "meta")
@@ -259,10 +262,10 @@ def schedule_for(case: Case, expected: List[dict]) -> dict:
         else:
             raise ValueError(f"{case.name}: a config_applied line under {e['algorithm']}, whose parameters "
                              f"the boot default does not carry")
-        entries.append({"t_us": e["t"], "config": {"algorithm": e["algorithm"], "params": params,
-                                                   "batch_bandwidth_cap": None},
+        entries.append({"t_us": e["t"], "config": {"algorithm": e["algorithm"], "params": params},
                         "provenance": e["provenance"]})
-    return {"workload_id": meta["workload_id"], "condition": meta["condition"], "schedule": entries}
+    return {"workload_id": meta["workload_id"], "condition": meta["condition"], "context_switch_us": 0,
+            "schedule": entries}
 
 
 def workload_for(case: Case) -> dict:

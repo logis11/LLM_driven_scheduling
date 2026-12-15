@@ -1,9 +1,11 @@
-"""The daemon skeleton — the contract invariants a grown daemon must keep.
+"""The daemon of branch exp/cfs-weights — the contract invariants it keeps.
 
-These pin the shape of what the daemon hands on, not the recognizer's judgement:
-the invocation contract's refusals and determinism (`docs/data-contracts.md` §11),
-the telemetry rules that decide where the query points are (§5), and the two
-output contracts' agreement with each other (§7, §8).
+These pin the shape of what the daemon hands on, not the recognizer's judgement: the invocation
+contract's refusals and determinism (`docs/data-contracts.md` §11), the telemetry rules that decide
+where the query points are (§5), the two outputs' agreement with each other (§7, §8), and on this
+branch the weights: every entry after the boot default is CFS with the boot's params and weights
+keyed by running names, validated into [1, 10000]. The llm condition runs from a stub and from its
+record/replay store — no test reaches the network.
 """
 
 import json
@@ -13,21 +15,15 @@ import sys
 
 import pytest
 
-from conftest import REPO, make_table
+from conftest import REPO
 
 sys.path.insert(0, str(REPO / "daemon"))
 
+import daemon as dm  # noqa: E402
 from daemon import DaemonError, projection, run, snapshots  # noqa: E402
 
 DAEMON = REPO / "daemon" / "daemon.py"
-BOOT = {"algorithm": "MLFQ",
-        "params": {"num_queues": 3, "timeslice_us": 10000,
-                   "timeslice_growth": 2, "boost_interval_us": 100000},
-        "batch_bandwidth_cap": None}
-
-
-def table_rows():
-    return {(r["mode"], r["background_wanted"]): r for r in make_table("prior")["rows"]}
+BOOT = json.loads((REPO / "harness" / "boot-defaults" / "cfs.json").read_text())
 
 
 def workload():
@@ -143,148 +139,150 @@ def test_the_final_instant_is_a_snapshot_like_any_other():
 
 # ----------------------------------------------------- the two output contracts
 
+def entries(schedule):
+    return schedule["schedule"][1:]
+
+
 def test_fixed_is_one_entry_and_asks_nothing():
-    schedule, log = run(workload(), "fixed", table_rows(), BOOT)
+    schedule, log = run(workload(), "fixed", BOOT)
     assert schedule["schedule"] == [{"t_us": 0, "config": BOOT, "provenance": "fallback"}]
     assert log["queries"] == []
 
 
-def test_every_query_point_yields_exactly_one_schedule_entry():
-    """§7: so the provenance breakdown is computable from the schedule alone."""
-    schedule, log = run(workload(), "oracle", table_rows(), BOOT)
-    assert len(schedule["schedule"]) == len(log["queries"]) + 1       # + the boot entry
+@pytest.mark.parametrize("condition,seed", [("random", 3), ("focus", None)])
+def test_every_query_point_yields_exactly_one_entry_and_the_logs_agree(condition, seed):
+    schedule, log = run(workload(), condition, BOOT, seed=seed)
+    points = [s["t_us"] for s in snapshots(projection(workload()))]
+    assert [e["t_us"] for e in entries(schedule)] == points
+    assert [q["validation"] for q in log["queries"]] == [e["provenance"] for e in entries(schedule)]
 
 
-def test_the_logs_validation_sequence_equals_the_schedules_provenance():
-    """§8: the harness guards check this for free; it must hold at the source."""
-    schedule, log = run(workload(), "oracle", table_rows(), BOOT)
-    assert ([q["validation"] for q in log["queries"]]
-            == [e["provenance"] for e in schedule["schedule"][1:]])
+def test_every_entry_is_the_boots_cfs_with_only_the_weights_changed():
+    schedule, _ = run(workload(), "random", BOOT, seed=5)
+    for e in entries(schedule):
+        assert e["config"]["algorithm"] == "CFS" and e["config"]["params"] == BOOT["params"]
+        assert set(e["config"]) == {"algorithm", "params", "weights"}
+        assert all(1 <= w <= 10000 for w in e["config"]["weights"].values())
 
 
-def test_an_ambiguous_segment_and_the_terminal_snapshot_fall_back():
-    """The oracle has no answer where the answer key has none; the entry still
-    exists, repeating the boot default."""
-    schedule, log = run(workload(), "oracle", table_rows(), BOOT)
-    by_t = {e["t_us"]: e for e in schedule["schedule"][1:]}
-    assert by_t[70_000_000]["provenance"] == "fallback"    # inside `ambiguous`
-    assert by_t[70_000_000]["config"] == BOOT
-    assert by_t[120_000_000]["provenance"] == "fallback"   # no segment covers it
-    assert all(q["proposal"] is None for q in log["queries"]
-               if q["t_set_change"] in (70_000_000, 120_000_000))
+def test_weights_are_keyed_by_the_names_running_at_the_query_point():
+    schedule, log = run(workload(), "random", BOOT, seed=1)
+    for e, q in zip(entries(schedule), log["queries"]):
+        assert set(e["config"]["weights"]) == {p["name"] for p in q["telemetry"]["processes"]}
 
 
-def test_the_oracle_reads_the_segment_covering_each_query_point():
-    schedule, _ = run(workload(), "oracle", table_rows(), BOOT)
-    at_zero = schedule["schedule"][1]
-    assert at_zero["t_us"] == 0 and at_zero["provenance"] == "unmodified"
-    assert at_zero["config"]["batch_bandwidth_cap"] == 0.30     # the dev/true row's cap
-
-
-def test_the_config_is_composed_in_canonical_key_order():
-    """The same configuration must not reach the simulator under two spellings:
-    the schedule carries the bytes `tools/drivertable/lint.py` composes."""
-    schedule, _ = run(workload(), "oracle", table_rows(), BOOT)
-    config = schedule["schedule"][1]["config"]
-    assert list(config) == sorted(config)
-    assert list(config["params"]) == sorted(config["params"])
-
-
-def test_the_flipped_oracle_holds_the_mode_and_negates_the_attribute_at_every_query_point():
-    """13.5 decisions 1 and 2: the ground truth's mode with `background_wanted`
-    negated, wherever it is asked; the same query points and fallbacks as the
-    oracle's."""
-    table = table_rows()
-    oracle, olog = run(workload(), "oracle", table, BOOT)
-    flipped, flog = run(workload(), "oracle_attribute_flipped", table, BOOT)
-    assert [e["t_us"] for e in flipped["schedule"]] == [e["t_us"] for e in oracle["schedule"]]
-    for o, f in zip(olog["queries"], flog["queries"]):
-        assert f["source"] == o["source"]
-        if o["proposal"] is None:
-            assert f["proposal"] is None and f["validation"] == "fallback"
+def test_focus_boosts_the_holder_alone_and_falls_back_without_focus_telemetry():
+    schedule, log = run(workload(), "focus", BOOT)
+    for e, q in zip(entries(schedule), log["queries"]):
+        holder = q["telemetry"]["focus"]
+        if holder is None:
+            assert e["provenance"] == "fallback"
             continue
-        want = o["proposal"]["system"]
-        assert f["proposal"]["system"] == {"mode": want["mode"],
-                                           "background_wanted": not want["background_wanted"]}
-    at_zero = flipped["schedule"][1]
-    assert at_zero["config"] == json.loads(json.dumps(
-        {"algorithm": table[("dev", False)]["default"],
-         "params": table[("dev", False)]["entries"][table[("dev", False)]["default"]]["params"],
-         "batch_bandwidth_cap": table[("dev", False)]["batch_bandwidth_cap"]}, sort_keys=True))
+        assert e["config"]["weights"][holder] == dm.FOCUS_WEIGHT
+        assert all(w == 100 for n, w in e["config"]["weights"].items() if n != holder)
+    names, _ = run(workload(), "focus", BOOT, telemetry="names")
+    assert all(e["provenance"] == "fallback" and e["config"] == BOOT for e in entries(names))
 
-
-def test_the_flipped_oracle_falls_back_where_the_answer_key_has_no_attribute():
-    """13.5 decision 7: no `background_wanted` in the ground truth, no answer."""
-    schedule, log = run(workload(), "oracle_attribute_flipped", table_rows(), BOOT)
-    by_t = {e["t_us"]: e for e in schedule["schedule"][1:]}
-    assert by_t[70_000_000]["provenance"] == "fallback" and by_t[70_000_000]["config"] == BOOT
-
-
-# --------------------------------------------------------- the seed and refusals
 
 def test_random_draws_from_the_seed_and_nothing_else():
-    a, _ = run(workload(), "random", table_rows(), BOOT, seed=5)
-    b, _ = run(workload(), "random", table_rows(), BOOT, seed=5)
-    c, _ = run(workload(), "random", table_rows(), BOOT, seed=6)
+    a, _ = run(workload(), "random", BOOT, seed=11)
+    b, _ = run(workload(), "random", BOOT, seed=11)
+    c, _ = run(workload(), "random", BOOT, seed=12)
     assert a == b and a != c
 
 
-@pytest.mark.parametrize("condition,seed", [("random", None), ("oracle", 3), ("fixed", 3),
-                                            ("oracle_attribute_flipped", 3)])
+def test_nice_converts_as_cgroup_v2_does():
+    from schedconfig.config_schema import nice_to_cpu_weight
+    assert (nice_to_cpu_weight(0), nice_to_cpu_weight(-20), nice_to_cpu_weight(19)) == (100, 8668, 1)
+
+
+def test_the_validator_drops_names_not_running_and_clamps_into_range():
+    snap = {"t_us": 0, "processes": [{"name": "code", "count": 1}, {"name": "make", "count": 1}]}
+    weights, prov = dm.validate({"weights": {"code": 20000, "make": 0.4, "ghost": 500}}, snap)
+    assert (weights, prov) == ({"code": 10000, "make": 1}, "clamped")
+    weights, prov = dm.validate({"weights": {"code": 800}}, snap)
+    assert (weights, prov) == ({"code": 800}, "unmodified")
+
+
+def stub(answers):
+    """A stand-in for call_claude: the answer for each prompt from `answers(names)`, counting calls."""
+    calls = []
+
+    def call(model, effort, prompt):
+        names = [l[2:].split(" (x")[0] for l in prompt.splitlines() if l.startswith("- ")]
+        calls.append(prompt)
+        return answers(names), "end_turn", {"input_tokens": 1, "output_tokens": 1}, 0
+    return call, calls
+
+
+def llm_ctx(tmp_path, call, offline=False):
+    return {"store": dm.ResponseStore(str(tmp_path / "store.jsonl"), offline), "model": dm.DEFAULT_MODEL,
+            "effort": "medium", "call": call}
+
+
+def test_llm_weights_reach_the_schedule_and_its_store_replays_them_offline(tmp_path):
+    call, calls = stub(lambda names: {"reading": "dev", "weights": [{"name": n, "weight": 300} for n in names]})
+    schedule, log = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, call))
+    asked = [q for q in log["queries"] if q["telemetry"]["processes"]]
+    assert len(calls) == len(asked) and asked                    # an empty machine is not asked about
+    assert all(set(e["config"]["weights"].values()) <= {300} for e in entries(schedule))
+    assert all(q["source"]["reading"] == "dev" for q in asked)
+    never, _ = stub(lambda names: pytest.fail("the store missed"))
+    again, log2 = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, never, offline=True))
+    assert again == schedule and all(q["source"]["cache_hit"] for q in log2["queries"] if q["telemetry"]["processes"])
+
+
+def test_llm_with_no_answer_falls_back_and_offline_refuses_a_miss(tmp_path):
+    call, _ = stub(lambda names: None)
+    schedule, log = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, call))
+    asked = [e for e, q in zip(entries(schedule), log["queries"]) if q["telemetry"]["processes"]]
+    assert asked and all(e["provenance"] == "fallback" and e["config"] == BOOT for e in asked)
+    with pytest.raises(DaemonError):
+        run(workload(), "llm", BOOT, llm={**llm_ctx(tmp_path, call), "store": dm.ResponseStore(None, True)})
+
+
+def test_a_weighing_condition_refuses_a_boot_default_that_is_not_cfs():
+    mlfq = json.loads((REPO / "harness" / "boot-defaults" / "ostep.json").read_text())
+    with pytest.raises(DaemonError):
+        run(workload(), "focus", mlfq)
+    run(workload(), "fixed", mlfq)          # the control may run any boot default
+
+
+@pytest.mark.parametrize("condition,seed", [("fixed", 1), ("focus", 2), ("random", None)])
 def test_the_seed_belongs_to_the_drawing_conditions_alone(condition, seed):
     with pytest.raises(DaemonError):
-        run(workload(), condition, table_rows(), BOOT, seed=seed)
+        run(workload(), condition, BOOT, seed=seed)
 
 
-@pytest.mark.parametrize("condition", ["llm_vocab", "llm_algo", "llm_full",
-                                       "shipped_catalogue", "strongest_name_table", "nope"])
+@pytest.mark.parametrize("condition", ["oracle", "llm_algo", "nonsense"])
 def test_a_condition_this_daemon_does_not_serve_is_refused(condition):
     with pytest.raises(DaemonError):
-        run(workload(), condition, table_rows(), BOOT)
+        run(workload(), condition, BOOT)
 
 
-# ----------------------------------------------------------- the invocation (§11)
-
-def _invoke(tmp_path, **flags):
-    wl = tmp_path / "w.json"
-    wl.write_text(json.dumps(workload()))
-    boot = tmp_path / "boot.json"
-    boot.write_text(json.dumps(BOOT))
-    argv = [sys.executable, str(DAEMON), "--workload", str(wl),
-            "--driver-table", str(REPO / "daemon" / "driver-table" / "prior.yaml"),
-            "--boot-default", str(boot),
-            "--out-schedule", str(tmp_path / "s.json"),
-            "--out-log", str(tmp_path / "l.json")]
-    for name, value in flags.items():
-        argv += [f"--{name.replace('_', '-')}", str(value)]
-    return subprocess.run(argv, capture_output=True, text=True)
+def invoke(tmp_path, *extra):
+    w = tmp_path / "w.json"
+    w.write_text(json.dumps(workload()))
+    s, l = tmp_path / "s.json", tmp_path / "l.json"
+    args = [sys.executable, str(DAEMON), "--workload", str(w), "--telemetry", "focus",
+            "--boot-default", str(REPO / "harness" / "boot-defaults" / "cfs.json"),
+            "--out-schedule", str(s), "--out-log", str(l), *extra]
+    return subprocess.run(args, capture_output=True, text=True), s, l
 
 
 def test_exit_zero_writes_both_outputs_and_nothing_to_stdout(tmp_path):
-    done = _invoke(tmp_path, condition="oracle", telemetry="focus")
-    assert done.returncode == 0 and done.stdout == ""
-    assert json.loads((tmp_path / "s.json").read_text())["condition"] == "oracle"
-    assert json.loads((tmp_path / "l.json").read_text())["telemetry"] == "focus"
+    p, s, l = invoke(tmp_path, "--condition", "random", "--seed", "4", "--context-switch-us", "7")
+    assert p.returncode == 0 and p.stdout == "" and s.exists() and l.exists()
+    assert json.loads(s.read_text())["context_switch_us"] == 7
 
 
 def test_a_refused_invocation_exits_non_zero_and_says_why_on_stderr(tmp_path):
-    done = _invoke(tmp_path, condition="llm_full", telemetry="focus")
-    assert done.returncode != 0 and "llm_full" in done.stderr
-    assert not (tmp_path / "s.json").exists()
-
-
-def test_a_missing_flag_is_a_failure_not_a_default(tmp_path):
-    """Rule 2: no defaults, no positional arguments."""
-    assert _invoke(tmp_path, condition="fixed").returncode != 0
+    p, s, _ = invoke(tmp_path, "--condition", "llm")
+    assert p.returncode != 0 and "responses" in p.stderr and not s.exists()
 
 
 def test_the_same_argument_line_gives_byte_identical_outputs(tmp_path):
-    """Rule 11, on which the harness's determinism guard and its cache rest."""
-    first = tmp_path / "1"
-    second = tmp_path / "2"
-    first.mkdir()
-    second.mkdir()
-    for where in (first, second):
-        assert _invoke(where, condition="random", telemetry="names", seed=5).returncode == 0
-    assert (first / "s.json").read_bytes() == (second / "s.json").read_bytes()
-    assert (first / "l.json").read_bytes() == (second / "l.json").read_bytes()
+    p1, s, l = invoke(tmp_path, "--condition", "random", "--seed", "9")
+    first = (s.read_bytes(), l.read_bytes())
+    p2, s, l = invoke(tmp_path, "--condition", "random", "--seed", "9")
+    assert p1.returncode == p2.returncode == 0 and (s.read_bytes(), l.read_bytes()) == first

@@ -1,6 +1,6 @@
 // 최소 JSON 파서. 기계가 생성한 파일만 먹으므로 관대할 필요가 없다.
 // 정수와 실수를 구분해 보관한다 — 시간은 정수 µs 여야 하고(비협상 규칙 3),
-// 실수는 batch_bandwidth_cap 하나뿐이다.
+// 스케줄 파일에 실수는 없다 (exp/cfs-weights: batch_bandwidth_cap 과 batch_share 가 빠졌다).
 #pragma once
 #include <cstdint>
 #include <cstdio>

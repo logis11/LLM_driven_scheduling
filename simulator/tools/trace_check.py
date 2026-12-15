@@ -13,7 +13,10 @@ Reads the trace as a stream (c6-dual's is 48 million lines) and checks, against 
    over its occupancies, exactly the RUN total of its program (LOOP counts expanded). A task with
    a `wake_drop` line is counted apart: a dropped timer wake's RUN is passed with no work
    (conformance (j)), so its delivered CPU is its program's total minus those RUNs, which the
-   trace does not name;
+   trace does not name. Delivered CPU is the occupancy less the context-switch cost the header's
+   `context_switch_us` names (branch exp/cfs-weights): a run_start of a task other than the last
+   holder opens a cost window of that length, and RUN work starts at its end — the simulator's rule,
+   so an occupancy preempted inside the window delivers nothing and the rest stays owed;
 4. segment-bound tasks gone at their depart — a task with a pinned `depart` has its task_end at
    or before it, `reason: depart` exactly at it unless it exited first;
 5. nothing of a task after its task_end, and at most one task_end per task.
@@ -97,6 +100,7 @@ def main():
     last_t = 0
     holder, since = None, 0
     busy = 0
+    cs, last_holder, cs_until = 0, None, 0   # the context-switch cost and its window
     cpu = collections.Counter()
     ended = {}                      # task → (t, reason)
     dropped = set()
@@ -106,6 +110,7 @@ def main():
         e = json.loads(line)
         kind = e["event"]
         if kind == "meta":
+            cs = int(e.get("context_switch_us", 0))
             continue
         t = e["t"]
         if t < last_t:
@@ -118,11 +123,14 @@ def main():
             if holder is not None:
                 fails.add("lane", f"line {n}: run_start of {task} while {holder} holds the lane")
             holder, since = task, t
+            if task != last_holder and cs > 0:
+                cs_until = t + cs
+            last_holder = task
         elif kind == "run_end":
             if holder != task:
                 fails.add("lane", f"line {n}: run_end of {task}, the holder is {holder}")
             else:
-                cpu[task] += t - since
+                cpu[task] += max(0, t - max(since, cs_until))
                 busy += t - since
                 holder = None
         elif kind == "task_end":
@@ -135,7 +143,7 @@ def main():
             dropped.add(task)
     if holder is not None:              # an occupancy still open at the last line
         busy += last_t - since
-        cpu[holder] += last_t - since
+        cpu[holder] += max(0, last_t - max(since, cs_until))
 
     if busy > last_t:
         fails.add("cpu>elapsed", f"busy {busy} > elapsed {last_t}")

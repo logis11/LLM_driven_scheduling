@@ -48,7 +48,7 @@ _ENUMS = {
     ("run_end", "reason"): {"block", "preempt", "exit", "depart"},
     ("run_end", "blocked_on"): {"wait", "sleep", "timer", "fork_slot"},
     ("config_applied", "provenance"): {"unmodified", "clamped", "held", "fallback"},
-    ("config_applied", "algorithm"): {"MLFQ", "EDF", "LOTTERY", "FIFO"},
+    ("config_applied", "algorithm"): {"MLFQ", "EDF", "CFS", "FIFO"},   # exp/cfs-weights: CFS for LOTTERY
 }
 _HEADER_FIELDS = ("workload_id", "condition", "sim", "schedule_entries")
 
@@ -390,7 +390,7 @@ def read_run_file(path) -> RunFile:
 
 # ---------------------------------------------------------- config schedule
 
-_SCHEDULE_ALGORITHMS = ("MLFQ", "EDF", "LOTTERY", "FIFO")
+_SCHEDULE_ALGORITHMS = ("MLFQ", "EDF", "CFS", "FIFO")   # exp/cfs-weights: CFS for LOTTERY
 
 
 @dataclass(frozen=True)
@@ -399,8 +399,9 @@ class ScheduleEntry:
     t_us: int                      # when the daemon stamped it (t_return); the trace carries t_apply
     algorithm: str
     params: dict
-    batch_bandwidth_cap: Optional[float]
+    batch_bandwidth_cap: Optional[float]   # always None on exp/cfs-weights (the cap is gone); kept for the readers
     provenance: str
+    weights: Optional[dict] = None         # exp/cfs-weights: CFS's name → weight, None when absent
 
 
 @dataclass
@@ -436,7 +437,7 @@ def read_config_schedule(path) -> ConfigSchedule:
         entries.append(ScheduleEntry(index=i, t_us=int(ent["t_us"]), algorithm=alg,
                                      params=dict(params),
                                      batch_bandwidth_cap=cfg.get("batch_bandwidth_cap"),
-                                     provenance=ent["provenance"]))
+                                     provenance=ent["provenance"], weights=cfg.get("weights")))
     return ConfigSchedule(workload_id=doc.get("workload_id", ""),
                           condition=doc.get("condition", ""), entries=entries)
 

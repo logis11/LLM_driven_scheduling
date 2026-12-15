@@ -2,15 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "harness/boot-defaults/schema/boot-default.schema.json",
   "title": "Boot default",
-  "description": "One boot-default configuration the runner hands the daemon (data-contracts, the invocation contract): the frozen cpu_scheduler config shape of recognition-vocabulary.md section 2, which the daemon copies verbatim into the schedule's first entry and retreats to on fallback. Named by content, never by role.",
+  "description": "One boot-default configuration the runner hands the daemon (data-contracts, the invocation contract): the cpu_scheduler config shape of recognition-vocabulary.md section 2 as branch exp/cfs-weights changes it (no batch_bandwidth_cap, no LOTTERY; CFS with per-name weights), which the daemon copies verbatim into the schedule's first entry and retreats to on fallback. Named by content, never by role.",
   "type": "object",
-  "required": ["algorithm", "params", "batch_bandwidth_cap"],
+  "required": ["algorithm", "params"],
   "additionalProperties": false,
   "properties": {
-    "algorithm": {"enum": ["MLFQ", "EDF", "LOTTERY", "FIFO"]},
+    "algorithm": {"enum": ["MLFQ", "EDF", "CFS", "FIFO"]},
     "params": {"type": "object"},
-    "batch_bandwidth_cap": {
-      "oneOf": [{"type": "null"}, {"type": "number", "minimum": 0.05, "maximum": 0.95}]
+    "weights": {
+      "description": "CFS only (branch exp/cfs-weights): the weight of each task, keyed by the name a recognizer sees, on the cgroup v2 cpu.weight scale; a name not listed weighs 100.",
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 10000}
     }
   },
   "allOf": [
@@ -29,13 +31,15 @@
        "required": ["residual_timeslice_us"],
        "properties": {
          "residual_timeslice_us": {"type": "integer", "minimum": 500, "maximum": 100000}}}}}},
-    {"if": {"properties": {"algorithm": {"const": "LOTTERY"}}},
+    {"if": {"properties": {"algorithm": {"const": "CFS"}}},
      "then": {"properties": {"params": {
        "type": "object", "additionalProperties": false,
-       "required": ["batch_share", "timeslice_us"],
+       "required": ["sched_latency_us", "min_granularity_us", "wakeup_granularity_us"],
        "properties": {
-         "batch_share": {"type": "number", "minimum": 0.01, "maximum": 0.90},
-         "timeslice_us": {"type": "integer", "minimum": 500, "maximum": 100000}}}}}},
+         "sched_latency_us": {"type": "integer", "minimum": 1000, "maximum": 100000},
+         "min_granularity_us": {"type": "integer", "minimum": 100, "maximum": 10000},
+         "wakeup_granularity_us": {"type": "integer", "minimum": 0, "maximum": 50000}}}}},
+     "else": {"not": {"required": ["weights"]}}},
     {"if": {"properties": {"algorithm": {"const": "FIFO"}}},
      "then": {"properties": {"params": {
        "type": "object", "additionalProperties": false, "properties": {}}}}}

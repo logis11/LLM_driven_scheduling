@@ -1,0 +1,67 @@
+name: meas-contention
+
+# The headroom probe on real Linux (_dev/docs/plan/jioh/linux-headroom-probe.md): a foreground and a background program
+# together under the runner kernel's own scheduler. Started by a push changing .github/contention.json; that file names
+# the situations, the CPU counts, the repeats and the CPU model the machine gate holds (empty: none). One artifact per
+# (situation, cpus, repeat). A probe: nothing it measures is carried into the dataset.
+
+on:
+  push:
+    branches: [jioh/linux-headroom-probe]
+    paths: [.github/contention.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      key_seconds: ${{ steps.plan.outputs.key_seconds }}
+      build_targets: ${{ steps.plan.outputs.build_targets }}
+      cpu_model: ${{ steps.plan.outputs.cpu_model }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          c = json.load(open(".github/contention.json"))
+          inc = [{"situation": s, "cpus": n, "repeat": r} for s in c["situations"] for n in c["cpus"] for r in c["repeats"]]
+          print("matrix=" + json.dumps({"include": inc}))
+          for k in ("key_seconds", "build_targets", "cpu_model"):
+              print(f"{k}={c[k]}")
+          PY
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      MEAS_OUT: /tmp/meas
+      MEAS_BUILD_TARGETS: ${{ needs.plan.outputs.build_targets }}
+      MEAS_CPU_MODEL: ${{ needs.plan.outputs.cpu_model }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        run: |
+          source dataset/tools/meas/machine_gate.sh
+          mkdir -p "$MEAS_OUT"; python3 dataset/tools/meas/runner_spec.py > "$MEAS_OUT/spec.json"
+          if machine_gate "$MEAS_CPU_MODEL"; then echo "open=1" >> "$GITHUB_OUTPUT"
+          else echo "machine gate: wanted '$MEAS_CPU_MODEL', drew '$(machine_model)'" | tee "$MEAS_OUT/gate-closed.txt"; fi
+      - if: steps.gate.outputs.open == '1'
+        run: bash dataset/tools/meas/contention/setup.sh ${{ matrix.situation }}
+      - if: steps.gate.outputs.open == '1'
+        run: python3 dataset/tools/meas/contention/run.py ${{ matrix.situation }} ${{ matrix.cpus }} ${{ matrix.repeat }} --seconds ${{ needs.plan.outputs.key_seconds }}
+      - name: own the output
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" /tmp/meas && sudo chmod -R a+rX /tmp/meas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meas-contention-${{ matrix.situation }}-cpu${{ matrix.cpus }}-r${{ matrix.repeat }}
+          path: /tmp/meas
+          if-no-files-found: error

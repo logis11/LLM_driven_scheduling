@@ -33,8 +33,8 @@ if [ "$SITUATION" = A ]; then
 else
   sudo apt-get install -y --no-install-recommends handbrake-cli ffmpeg > "$OUT/apt.handbrake.log" 2>&1; rec apt.handbrake.rc "$?"
   rec handbrake.version "$(HandBrakeCLI --version 2>/dev/null | head -1)"
-  # build/run.sh's clip
-  ffmpeg -y -loglevel error -f lavfi -i "testsrc2=size=1280x720:rate=30" -f lavfi -i "sine=frequency=440" -t 60 \
+  # build/run.sh's clip, 300 s of it: one encode outlasts a measured build
+  ffmpeg -y -loglevel error -f lavfi -i "testsrc2=size=1280x720:rate=30" -f lavfi -i "sine=frequency=440" -t 300 \
     -c:v libx264 -preset ultrafast -c:a aac /tmp/clip.mp4 > "$OUT/clip.log" 2>&1; rec clip.rc "$?"
   # built once and cleaned, so the first measured build finds the same host tools and page cache as the rest
   # shellcheck disable=SC2086

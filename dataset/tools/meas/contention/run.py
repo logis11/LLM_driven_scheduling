@@ -3,8 +3,8 @@
 (_dev/docs/plan/jioh/linux-headroom-probe.md), after setup.sh.
 
 Situation A types a recorded stream into VS Code while linux-6.6 builds; situation B waits for a build while
-HandBrakeCLI encodes. The job runs every condition of its situation once, in an order shuffled by the repeat, under the
-runner kernel's own scheduler.
+HandBrakeCLI encodes. The job runs every condition of its situation once under the runner kernel's own scheduler, the
+order one shuffled list rotated by the repeat, so over the repeats no condition keeps a position.
 
 The CPU groups stand in for a systemd user session's. `probe-app.slice` (weight 100) holds each program in a scope of
 its own with no CPU setting, so the programs share the slice's one group; `probe-background.slice` (weight 30) takes a
@@ -42,7 +42,8 @@ CG = pathlib.Path("/sys/fs/cgroup/probe.slice")
 PORT = 9222
 RAMP_S = 15          # design: the background runs this long before the first key, past make's serial start
 SETTLE_S = 30        # campaign/run.sh's settle for code
-CONDITIONS = {"A": ["alone", "default", "nice19", "idle", "weight30"],
+# `-jn`: the build with as many jobs as the situation has CPUs, where every other condition builds with -j8
+CONDITIONS = {"A": ["alone", "default", "nice19", "idle", "weight30", "default-jn", "nice19-jn"],
               "B": ["alone", "default", "nice19", "idle", "weight30", "both19"]}
 PREFIX = {"nice19": "nice -n 19 ", "both19": "nice -n 19 ", "idle": "chrt --idle 0 "}
 
@@ -150,8 +151,8 @@ def cpu_report(before, after, scopes):
 
 # ---- the programs --------------------------------------------------------------------------------------------------
 
-def build(targets):
-    return f"make -C {KERNEL} -j8 {targets}"
+def build(targets, jobs=8):
+    return f"make -C {KERNEL} -j{jobs} {targets}"
 
 
 ENCODE = 'while :; do HandBrakeCLI -i /tmp/clip.mp4 -o /tmp/hb-out.mp4 --preset "Fast 720p30"; done'
@@ -159,6 +160,7 @@ ENCODE = 'while :; do HandBrakeCLI -i /tmp/clip.mp4 -o /tmp/hb-out.mp4 --preset 
 
 def launch(name, command, condition, lowered):
     """A program under a condition: lowered as the condition says, or at the default."""
+    condition = condition.removesuffix("-jn")
     if not lowered:
         return Scope(name, "probe-app.slice", command)
     if condition == "weight30":
@@ -234,7 +236,7 @@ def x(cmd):
     return sh(cmd, env={**os.environ, "DISPLAY": ":99"})
 
 
-def situation_a(order, repeat, seconds):
+def situation_a(order, cpus, repeat, seconds):
     app = json.loads((OUT / "app.json").read_text())
     stream = STREAMS / f"word-r{repeat}.jsonl"
     start, expected = densest(key_times(stream), seconds)
@@ -264,7 +266,8 @@ def situation_a(order, repeat, seconds):
         scopes = [code, xvfb]
         load = None
         if condition != "alone":
-            load = launch("build", build(""), condition, lowered=condition != "default")
+            jobs = cpus if condition.endswith("-jn") else 8
+            load = launch("build", build("", jobs), condition, lowered=not condition.startswith("default"))
             scopes.append(load)
         time.sleep(RAMP_S)
         clock = [page.offset()]
@@ -349,13 +352,15 @@ def main():
     ap.add_argument("--seconds", type=float, default=120)
     args = ap.parse_args()
     order = list(CONDITIONS[args.situation])
-    random.Random(args.repeat).shuffle(order)
+    random.Random(0).shuffle(order)
+    turn = args.repeat % len(order)
+    order = order[turn:] + order[:turn]
     make_slices(args.cpus)
     head = {"situation": args.situation, "cpus": args.cpus, "repeat": args.repeat, "order": order, "kernel": os.uname().release,
             "base_slice_ns": sh("sudo cat /sys/kernel/debug/sched/base_slice_ns").stdout.strip(),
             "started_utc": time.strftime("%FT%TZ", time.gmtime())}
     if args.situation == "A":
-        body = situation_a(order, args.repeat, args.seconds)
+        body = situation_a(order, args.cpus, args.repeat, args.seconds)
     else:
         body = situation_b(order, os.environ.get("MEAS_BUILD_TARGETS", "init/ mm/"))
     (OUT / "result.json").write_text(json.dumps({**head, **body}) + "\n")

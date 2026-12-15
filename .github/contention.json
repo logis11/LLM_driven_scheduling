@@ -1,7 +1,7 @@
 {
  "situations": ["A", "B"],
  "cpus": [1, 4],
- "repeats": [1],
+ "repeats": [1, 2, 3, 4, 5],
  "key_seconds": 120,
  "build_targets": "init/ mm/",
  "cpu_model": ""

@@ -1,0 +1,68 @@
+
+## A, 1 CPU(s): 5 job(s)
+  r1: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r2: AMD EPYC 9V45 96-Core Processor, 7.0.0-1020-azure
+  r3: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r4: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r5: AMD EPYC 7763 64-Core Processor, 7.0.0-1020-azure
+  keys lost, or the build ended early: none
+  condition | P50 | P95 | P99 | over 100 ms | build CPU s  (medians over the jobs; P95 and share: min-max)
+  nice19 | 30 | 79 (62-134) | 200 | 4.1% (0.9%-7.7%) | 87
+  default | 207 | 487 (309-554) | 649 | 99.3% (98.4%-100.0%) | 96
+  alone | 24 | 71 (55-127) | 123 | 1.8% (0.5%-7.6%) | 0
+  default-jn | 39 | 97 (77-175) | 151 | 5.1% (2.5%-12.4%) | 86
+  idle | 30 | 85 (54-95) | 132 | 2.8% (1.8%-3.8%) | 87
+  nice19-jn | 24 | 95 (55-142) | 174 | 4.8% (0.9%-7.9%) | 86
+  weight30 | 38 | 151 (110-178) | 215 | 9.5% (6.4%-14.0%) | 88
+  verdict, -j8: clear (in every job: nice19, idle, weight30)
+  verdict, -jn: mixed: clear, small, small, clear, clear
+
+## A, 4 CPU(s): 5 job(s)
+  r1: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r2: AMD EPYC 7763 64-Core Processor, 7.0.0-1020-azure
+  r3: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r4: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r5: AMD EPYC 9V45 96-Core Processor, 7.0.0-1020-azure
+  keys lost, or the build ended early: none
+  condition | P50 | P95 | P99 | over 100 ms | build CPU s  (medians over the jobs; P95 and share: min-max)
+  nice19 | 30 | 47 (39-63) | 76 | 0.0% (0.0%-0.9%) | 424
+  default | 63 | 130 (103-143) | 183 | 13.7% (5.7%-20.5%) | 431
+  alone | 15 | 31 (31-47) | 39 | 0.0% (0.0%-0.0%) | 0
+  default-jn | 47 | 95 (71-95) | 128 | 3.5% (0.5%-4.1%) | 426
+  idle | 23 | 40 (39-47) | 54 | 0.0% (0.0%-0.0%) | 422
+  nice19-jn | 25 | 47 (39-62) | 69 | 0.0% (0.0%-1.6%) | 427
+  weight30 | 30 | 55 (47-79) | 87 | 0.7% (0.0%-2.5%) | 426
+  verdict, -j8: clear (in every job: nice19, idle, weight30)
+  verdict, -jn: mixed: small, clear, clear, clear, clear
+
+## B, 1 CPU(s): 5 job(s)
+  r1: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r2: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r3: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r4: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r5: AMD EPYC 9V45 96-Core Processor, 7.0.0-1020-azure
+  build rc other than 0: none
+  condition | build s (median; min-max) | encode CPU s
+  nice19 | 39.3 (36.1-45.9) | 0.2
+  default | 50.3 (46.3-58.6) | 10.2
+  alone | 38.9 (35.7-46.3) | 0.0
+  both19 | 49.3 (45.9-59.2) | 9.9
+  idle | 39.7 (37.9-44.5) | 0.1
+  weight30 | 53.7 (49.3-59.6) | 12.3
+  faster than both default and both19 in every job: nice19, idle
+
+## B, 4 CPU(s): 5 job(s)
+  r1: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r2: AMD EPYC 9V74 80-Core Processor, 7.0.0-1020-azure
+  r3: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r4: Intel(R) Xeon(R) 6975P-C, 7.0.0-1018-aws
+  r5: AMD EPYC 9V45 96-Core Processor, 7.0.0-1020-azure
+  build rc other than 0: none
+  condition | build s (median; min-max) | encode CPU s
+  nice19 | 16.5 (14.5-20.5) | 8.4
+  default | 30.9 (26.7-34.6) | 65.0
+  alone | 14.9 (12.7-17.1) | 0.0
+  both19 | 30.5 (27.9-34.8) | 63.1
+  idle | 15.9 (14.9-18.5) | 6.5
+  weight30 | 20.5 (18.9-24.7) | 23.7
+  faster than both default and both19 in every job: nice19, idle, weight30

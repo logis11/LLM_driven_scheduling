@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-15T10:25:22Z",
+  "uname": "Linux ip-10-0-130-26 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64",
+  "nproc": 4,
+  "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+  "mem_total": "16078396 kB",
+  "os_release": {
+    "ID": "ubuntu",
+    "VERSION_ID": "24.04",
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS"
+  },
+  "github_run": {
+    "GITHUB_WORKFLOW": "meas-contention",
+    "GITHUB_RUN_ID": "49518227845",
+    "GITHUB_RUN_NUMBER": "2",
+    "GITHUB_SHA": "d907c231cbd7f3968ac3d8e445a3b7e7ac60e6df",
+    "GITHUB_JOB": "run"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-15T10:25:18Z",
+  "uname": "Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64",
+  "nproc": 4,
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "mem_total": "16367500 kB",
+  "os_release": {
+    "ID": "ubuntu",
+    "VERSION_ID": "24.04",
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS"
+  },
+  "github_run": {
+    "GITHUB_WORKFLOW": "meas-contention",
+    "GITHUB_RUN_ID": "49518227845",
+    "GITHUB_RUN_NUMBER": "2",
+    "GITHUB_SHA": "d907c231cbd7f3968ac3d8e445a3b7e7ac60e6df",
+    "GITHUB_JOB": "run"
+  }
+}

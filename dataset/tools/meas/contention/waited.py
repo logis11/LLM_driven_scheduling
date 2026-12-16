@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""waited.py <A|B|C> <1|4> <repeat> — one job of the waited-for-job measurement
+"""waited.py <A|B|C> <1|4> <repeat> [--jobs N] — one job of the waited-for-job measurement
 (_dev/docs/plan/jioh/llm-priority-speed-measurement.md), after waited_setup.sh.
 
 The user types into Chrome while two heavy programs compete behind it, one of which the user is waiting for:
@@ -137,11 +137,12 @@ class Program(Scope):
 
 
 class Upgrade:
-    """The automatic upgrade's install stage, a service under the system slice, in a fresh overlay of its chroot."""
+    """The automatic upgrade's install stage, a service under the system slice, in a fresh overlay of its chroot. Its
+    environment carries OMP_NUM_THREADS, which nproc and so DKMS's -j read (background/run.sh, dkms_job)."""
 
     count = 0
 
-    def __init__(self):
+    def __init__(self, jobs):
         Upgrade.count += 1
         self.unit, self.slice = f"probe-upgrade-{Upgrade.count}", SYSTEM
         done = sh(["bash", str(HERE / "waited_chroot.sh"), "mount", ROOT])
@@ -150,7 +151,7 @@ class Upgrade:
         path = "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
         sh(["sudo", "systemd-run", "--quiet", f"--unit={self.unit}", f"--slice={SYSTEM}", "--property=Type=exec", "--property=RemainAfterExit=yes",
             f"--property=StandardOutput=file:{OUT}/{self.unit}.log", f"--property=StandardError=file:{OUT}/{self.unit}.log",
-            "/usr/sbin/chroot", ROOT, "/usr/bin/env", "-i", path, "LANG=en_US.UTF-8", "/usr/lib/apt/apt.systemd.daily", "install"], check=True)
+            "/usr/sbin/chroot", ROOT, "/usr/bin/env", "-i", path, "LANG=en_US.UTF-8", f"OMP_NUM_THREADS={jobs}", "/usr/lib/apt/apt.systemd.daily", "install"], check=True)
 
     @property
     def dir(self):
@@ -237,7 +238,7 @@ class Obs:
         pathlib.Path("/tmp/obs-rec").mkdir()
         (conf / "global.ini").write_text(self.GLOBAL)
         (conf / "basic" / "profiles" / "Untitled" / "basic.ini").write_text(self.PROFILE)
-        self.scope = Program("obs", "QT_QPA_PLATFORM=xcb exec obs --startrecording --disable-shutdown-check", nice)
+        self.scope = Program("obs", "QT_QPA_PLATFORM=xcb exec obs --disable-shutdown-check", nice)
 
     def connect(self):
         import websocket
@@ -254,6 +255,11 @@ class Obs:
         json.loads(self.ws.recv())
         time.sleep(2)   # a request before the scenes are loaded is refused
         self.created = self.ask("CreateInput", sceneName="Scene", inputName="Screen", inputKind="xshm_input", inputSettings={"screen": 0, "show_cursor": True})
+        # the record button; `--startrecording` is ignored on a fresh configuration
+        self.started = self.ask("StartRecord")
+        time.sleep(3)
+        if not self.frames()["recording"]:
+            raise SystemExit(f"OBS is not recording: {self.started}")
 
     def ask(self, kind, **data):
         self.ws.send(json.dumps({"op": 6, "d": {"requestType": kind, "requestId": kind, "requestData": data}}))
@@ -286,12 +292,12 @@ def waited_command(situation, cpus):
     return f"cd /tmp && tar -I 'zstd -19 -T0' -cf /tmp/src.tar.zst {ARCHIVED[cpus]}"
 
 
-def start_other(situation, cpus, s):
+def start_other(situation, jobs, s):
     if situation == "A":
         return Program("train", TRAIN, s["other"], s["other_idle"])
     if situation == "B":
-        return Program("build", run.build("", cpus), s["other"], s["other_idle"])
-    up = Upgrade()
+        return Program("build", run.build("", jobs), s["other"], s["other_idle"])
+    up = Upgrade(jobs)
     for _ in range(1200):
         if up.building():
             return up
@@ -304,7 +310,7 @@ def start_other(situation, cpus, s):
 
 # ---- one condition -------------------------------------------------------------------------------------------------
 
-def measure(situation, condition, cpus, n, stream, start):
+def measure(situation, condition, cpus, jobs, n, stream, start):
     s = setting(situation, condition)
     weigh_slices(s)
     if situation == "B":
@@ -320,7 +326,7 @@ def measure(situation, condition, cpus, n, stream, start):
     time.sleep(SETTLE_S)
     page = run.Renderer("page.html")
     page.eval(LISTENER)
-    other = None if condition == "alone" else start_other(situation, cpus, s)
+    other = None if condition == "alone" else start_other(situation, jobs, s)
     if situation != "C":
         time.sleep(RAMP_S)
     clock = [page.offset()]
@@ -393,6 +399,7 @@ def main():
     ap.add_argument("situation", choices=list(RULES))
     ap.add_argument("cpus", type=int, choices=(1, 4))
     ap.add_argument("repeat", type=int)
+    ap.add_argument("--jobs", type=int, default=8, help="the -j of the build and of DKMS's: the dataset's eight-thread desktop's")
     a = ap.parse_args()
     order = [c for c in ORDER if not (c in RULES[a.situation] and same_as_default(RULES[a.situation][c]))]
     random.Random(0).shuffle(order)
@@ -402,12 +409,12 @@ def main():
     start, keys = densest(key_times(stream), STRETCH_S)
     make_slices(a.cpus)
     write_page()
-    head = {"situation": a.situation, "cpus": a.cpus, "repeat": a.repeat, "order": order, "kernel": os.uname().release,
+    head = {"situation": a.situation, "cpus": a.cpus, "jobs": a.jobs, "repeat": a.repeat, "order": order, "kernel": os.uname().release,
             "base_slice_ns": sh("sudo cat /sys/kernel/debug/sched/base_slice_ns").stdout.strip(),
             "cpu_model": re.search(r"model name\s*: (.*)", read("/proc/cpuinfo"))[1], "started_utc": time.strftime("%FT%TZ", time.gmtime()),
             "stream": stream.name, "stretch_start_s": start, "keys_per_stretch": keys, "results": []}
     for n, condition in enumerate(order):
-        head["results"].append(measure(a.situation, condition, a.cpus, n, stream, start))
+        head["results"].append(measure(a.situation, condition, a.cpus, a.jobs, n, stream, start))
         (OUT / "result.json").write_text(json.dumps(head) + "\n")   # a job cut short keeps what it measured
 
 

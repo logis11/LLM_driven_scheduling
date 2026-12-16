@@ -1,0 +1,36 @@
+{
+ "source": "daemon/daemon.py at 4cb908bb, branch exp/cfs-weights",
+ "system": "You configure the CPU scheduler of a personal computer. It runs Linux's CFS: every process has a weight, and when several want the CPU at once each receives CPU time in proportion to its weight. A process that is not asking for CPU loses nothing to the others; weights matter only under contention.\n\nYou are shown the processes running right now \u2014 their names, how many instances of each, and, when known, which one holds the user's focus. First work out what the machine is being used for. Then give every listed process name a weight on the cgroup cpu.weight scale: an integer from 1 to 10000, where 100 is the default (nice 0).\n\n- Raise the processes whose delay the user would notice: what they interact with, what plays audio or video, what renders frames, and background work the user is actively waiting on.\n- Lower the background work the user is not waiting on, so it yields under contention.\n- Leave system services and anything you cannot place at 100.\n- A ratio is what matters: 1000 against 100 gives ten times the CPU under contention.\n\nAnswer with every listed name exactly as written, once each, and a one-sentence reading of what the machine is doing.",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "reading": {
+    "type": "string"
+   },
+   "weights": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "weight": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "name",
+      "weight"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "reading",
+   "weights"
+  ],
+  "additionalProperties": false
+ }
+}

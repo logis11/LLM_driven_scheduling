@@ -76,7 +76,12 @@ The focus rule leaves all nine undecided.
 | user's `cargo build` over the editor's own check | 5 | 5 | 4 | right | undecided |
 | **Situations right (models: all five answers clear)** | **8** | **6** | **4** | **4** | **4** |
 
-**A list that is really deployed, read after the run.** The priority catalogue CachyOS enables by default (`ananicy-rules`, commit `03ef03fb`) settles one of the nine, the OBS recording. It has no entry for the competing programs in the other eight.
+**A list that is really deployed, read after the run.** The priority catalogue CachyOS enables by default (`ananicy-rules`, commit `03ef03fb`) has no entry for most of the competing programs: `cc1`, `python3`, `zstd`, `duplicity` and `rustc` are absent.
+
+- Read by program name alone, it settles one of the nine, the OBS recording.
+- It also raises the terminal's `bash`, and a child process inherits its parent's nice value. Read with that inheritance, it settles two: the user's build and the user's archive, each over the automatic upgrade. The OBS recording then ties with the build.
+
+Both readings are on paper; the catalogue was not run.
 
 ## What the tests suggest
 

@@ -283,7 +283,7 @@ def missed(a, b):
 TRAIN = "/tmp/venv/bin/python3 /tmp/train.py 100000000"
 PYTEST = "cd /tmp && /tmp/venv/bin/python3 -m pytest -q -p no:cacheprovider --pyargs sympy.core"
 # the tree archived, by CPU count: design, for 30 s or more alone
-ARCHIVED = {1: "linux-6.6/fs linux-6.6/kernel linux-6.6/mm", 4: "linux-6.6/fs linux-6.6/kernel linux-6.6/mm linux-6.6/net linux-6.6/sound linux-6.6/arch"}
+ARCHIVED = {1: "linux-6.6/fs linux-6.6/kernel linux-6.6/mm linux-6.6/net", 4: "linux-6.6/fs linux-6.6/kernel linux-6.6/mm linux-6.6/net linux-6.6/sound linux-6.6/arch"}
 
 
 def waited_command(situation, cpus):

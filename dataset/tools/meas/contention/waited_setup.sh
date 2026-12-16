@@ -43,6 +43,6 @@ case "$SITUATION" in
   C)
     linux_tree
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mmdebstrap > "$OUT/apt.mmdebstrap.log" 2>&1; rec apt.mmdebstrap.rc "$?"
-    bash "$HERE/waited_chroot.sh" build ;;
+    bash "$HERE/waited_chroot.sh" build || { finish_report; exit 1; } ;;
 esac
 finish_report

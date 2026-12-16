@@ -174,22 +174,22 @@ def clean():
 
 
 class Renderer:
-    """VS Code's window over its debugging port."""
+    """A window of VS Code or Chrome over its debugging port: the page whose address holds `match`."""
 
-    def __init__(self):
+    def __init__(self, match="workbench"):
         import websocket
         page = None
         for _ in range(120):
             try:
                 pages = json.load(urllib.request.urlopen(f"http://127.0.0.1:{PORT}/json", timeout=2))
-                page = next((p for p in pages if p["type"] == "page" and "workbench" in p["url"]), None)
+                page = next((p for p in pages if p["type"] == "page" and match in p["url"]), None)
             except OSError:
                 pass
             if page:
                 break
             time.sleep(1)
         if not page:
-            raise SystemExit("no VS Code window on the debugging port")
+            raise SystemExit(f"no window of {match} on the debugging port")
         self.ws = websocket.create_connection(page["webSocketDebuggerUrl"], suppress_origin=True, timeout=60)
         self.n = 0
 

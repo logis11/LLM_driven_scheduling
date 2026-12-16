@@ -1,0 +1,5 @@
+{
+ "situations": ["A", "B", "C"],
+ "cpus": [1, 4],
+ "repeats": [1]
+}

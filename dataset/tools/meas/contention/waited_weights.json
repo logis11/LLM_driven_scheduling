@@ -1,0 +1,6 @@
+{
+ "source": "placeholder for the trial run: the medians Claude Opus 5.5 gave the three like situations of the LLM priority tests (_dev/research/jioh/llm-priority-tests/answers-tree.jsonl); Chrome's weight was not kept there and is design",
+ "A": {"chrome": 1000, "waited": 250, "other": 20},
+ "B": {"chrome": 1000, "waited": 1200, "other": 30},
+ "C": {"chrome": 1000, "waited": 60, "other": 20}
+}

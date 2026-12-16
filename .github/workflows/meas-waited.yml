@@ -1,0 +1,52 @@
+name: meas-waited
+
+# Whether the LLM's weights make the waited-for job faster on real Linux (_dev/docs/plan/jioh/llm-priority-speed-measurement.md):
+# two heavy programs behind Chrome, one of them waited for, under the runner kernel's own scheduler. Started by a push
+# changing .github/waited.json, which names the situations, the CPU counts and the repeats. One artifact per (situation,
+# cpus, repeat). A probe: nothing it measures is carried into the dataset.
+
+on:
+  push:
+    branches: [jioh/linux-headroom-probe]
+    paths: [.github/waited.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          c = json.load(open(".github/waited.json"))
+          print("matrix=" + json.dumps({"include": [{"situation": s, "cpus": n, "repeat": r} for s in c["situations"] for n in c["cpus"] for r in c["repeats"]]}))
+          PY
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      MEAS_OUT: /tmp/meas
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p "$MEAS_OUT" && python3 dataset/tools/meas/runner_spec.py > "$MEAS_OUT/spec.json"
+      - run: bash dataset/tools/meas/contention/waited_setup.sh ${{ matrix.situation }}
+      - run: python3 dataset/tools/meas/contention/waited.py ${{ matrix.situation }} ${{ matrix.cpus }} ${{ matrix.repeat }}
+      - name: own the output
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" /tmp/meas && sudo chmod -R a+rX /tmp/meas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meas-waited-${{ matrix.situation }}-cpu${{ matrix.cpus }}-r${{ matrix.repeat }}
+          path: /tmp/meas
+          if-no-files-found: error

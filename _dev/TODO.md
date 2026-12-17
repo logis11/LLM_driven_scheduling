@@ -22,7 +22,7 @@ Each phase's full section, its sub-tasks and what landed, as it closed: `_dev/TO
 - **Phase 12 — The calibrated table and the second RQ0 gate** · done 2026-11-29 · spec `_dev/docs/spec/jioh/phase-12-the-calibrated-table-and-the-second-rq0-gate.md`
 - **Phase 13 — The merged foregrounds and the RQ0 gate asked again** · done 2026-12-17, 13.6 to 13.9 closed without being done for the pivot (Phase 14) · spec `_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`
 
-### Phase 14 — The pivot
+### Phase 14 — The pivot [WIP]
 Decided by 인지오, agreed with 인경민 (2026-12-17). The code, the dataset and the docs changed to the new direction, so that research resumes on it when the phase ends.
 
 The direction:

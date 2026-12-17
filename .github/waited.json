@@ -1,6 +1,6 @@
 {
- "situations": ["C"],
+ "situations": ["A", "B", "C"],
  "cpus": [1],
  "jobs": [8],
- "repeats": [1]
+ "repeats": [1, 2, 3, 4, 5]
 }

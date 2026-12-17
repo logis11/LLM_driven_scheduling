@@ -1,5 +1,7 @@
 # 13.6 — the tuning run and the freeze: working folder
 
+Closed 2026-12-17 for the pivot. The tuning run ended that day at 14:29 KST, exit 0; its outcomes, record, table, logs and machine configuration were deleted uncommitted (sub-task 13.10), so the paths below under `runs/`, the record folder and `run/stops.jsonl` no longer exist. `daemon/driver-table/calibrated.yaml` is the table of the first tuning run.
+
 Spec: `_dev/docs/spec/jioh/task-13.6-the-tuning-run-and-the-freeze.md`. The procedure: `harness/experiments/calibrated-table-second-tuning.yaml`; its record folder `harness/experiments/calibrated-table-second-tuning/`.
 
 | file | what |

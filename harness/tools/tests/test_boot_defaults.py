@@ -22,7 +22,7 @@ SWEEP_US = (500, 700, 1200, 2000, 5000, 7000, 12000, 20000, 30000, 100000)   # t
 
 def test_every_boot_default_validates_against_the_schema():
     files = sorted(BOOT_DIR.glob("*.json"))
-    assert [f.name for f in files] == sorted(["ostep.json"] + [f"ostep-slice-{us}us.json" for us in SWEEP_US])
+    assert [f.name for f in files] == sorted(["cfs.json", "ostep.json"] + [f"ostep-slice-{us}us.json" for us in SWEEP_US])
     for f in files:
         jsonschema.Draft202012Validator(_schema()).validate(json.loads(f.read_text()))
 
@@ -38,22 +38,28 @@ def test_each_sweep_point_is_ostep_with_only_the_slice_swapped():
         assert alt == {**ostep, "params": {**ostep["params"], "timeslice_us": us}}
 
 
-def test_the_schema_refuses_a_foreign_field_and_a_bad_cap():
+def test_the_schema_refuses_a_foreign_field_the_cap_and_misplaced_weights():
     v = jsonschema.Draft202012Validator(_schema())
     good = json.loads((BOOT_DIR / "ostep.json").read_text())
     bad = dict(good, extra=1)
     assert next(v.iter_errors(bad), None) is not None
-    bad = dict(good, batch_bandwidth_cap=1.5)
+    bad = dict(good, batch_bandwidth_cap=None)        # gone with the batch class (exp/cfs-weights)
     assert next(v.iter_errors(bad), None) is not None
     bad = dict(good, algorithm="RR")
     assert next(v.iter_errors(bad), None) is not None
+    bad = dict(good, weights={"firefox": 400})        # weights are CFS's alone
+    assert next(v.iter_errors(bad), None) is not None
+    cfs = json.loads((BOOT_DIR / "cfs.json").read_text())
+    assert next(v.iter_errors(dict(cfs, weights={"firefox": 400})), None) is None
+    assert next(v.iter_errors(dict(cfs, weights={"firefox": 0})), None) is not None
 
 
 def test_ostep_is_the_composition_of_the_daemons_schema_defaults():
     """The harness never imports the daemon's modules; the test pins the two
     (8.5 spec, decision 19, on the `compose_row` precedent)."""
     sys.path.insert(0, str(REPO / "daemon" / "tools"))
-    from drivertable.config_schema import schema_default
+    from schedconfig.config_schema import schema_default
     ostep = json.loads((BOOT_DIR / "ostep.json").read_text())
-    assert ostep == {"algorithm": "MLFQ", "params": schema_default("MLFQ"),
-                     "batch_bandwidth_cap": None}
+    assert ostep == {"algorithm": "MLFQ", "params": schema_default("MLFQ")}
+    cfs = json.loads((BOOT_DIR / "cfs.json").read_text())
+    assert cfs == {"algorithm": "CFS", "params": schema_default("CFS")}

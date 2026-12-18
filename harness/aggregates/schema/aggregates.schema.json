@@ -28,7 +28,7 @@
         "llm_algo",
         "llm_full",
         "oracle",
-        "oracle_attribute_flipped"
+        "oracle_attribute_flipped", "focus", "llm"
       ]
     },
     "table": {

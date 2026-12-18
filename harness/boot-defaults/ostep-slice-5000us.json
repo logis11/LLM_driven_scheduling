@@ -1,5 +1,4 @@
 {
  "algorithm": "MLFQ",
- "params": {"num_queues": 3, "timeslice_us": 5000, "timeslice_growth": 2, "boost_interval_us": 100000},
- "batch_bandwidth_cap": null
+ "params": {"num_queues": 3, "timeslice_us": 5000, "timeslice_growth": 2, "boost_interval_us": 100000}
 }

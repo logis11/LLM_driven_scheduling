@@ -4,8 +4,8 @@
 // The scheduling policy sits behind `Policy` — the "scheduler seat" of
 // docs/simulator/simulator-guide.md §5: the core consults it only at decision points,
 // it sees nothing but scheduling-relevant task state, and adding a policy must not
-// require touching the core. `Fifo` was the first test of that claim; `Edf` and `Lottery`
-// (stage S) are the second — the core gained a read-only view of task classes, nothing else.
+// require touching the core. `Fifo` was the first test of that claim; `Edf` (stage S) and `Cfs`
+// (CW) are the second — the core gained a read-only view of task classes and weights, nothing else.
 //
 // Built up in stages (see notes/ for the one-rung-at-a-time ladder). What each stage adds:
 //   A clock+queue · B Instr/Task/step · C lane+dispatch · D WAIT+wake · E depart
@@ -13,9 +13,9 @@
 //   I MLFQ rule 5 (boost) via Clock::arm · J SLEEP · K TIMER+backlog · L LOOP flattening
 //   M channels + WAKE + mailbox · N FORK/spawn_table · O JSONL trace (data-contracts §9)
 //   P deadline events · Q workload loader (mini_json) · R config schedule + handoff
-//   S EDF + LOTTERY via a TaskView seam (executor-owned task classes)
+//   S EDF + LOTTERY via a TaskView seam (executor-owned task classes; LOTTERY removed in CW)
 //   T children traced under their spawn_table id · U config-switch semantics (cold/same/drain)
-//   V batch_bandwidth_cap enforced (token bucket, D10) · W spawn-table WAKE targets
+//   V batch_bandwidth_cap enforced (removed in CW) · W spawn-table WAKE targets
 //   X a ready line per completed primitive, RUN→RUN in one occupancy, a lone slice expiry kept
 //   Y TIMER skips missed ticks (the skip rule, 9.11 D3) in place of K's backlog
 //   Z declared_class idle — a strict scheduling band below the normal class (conformance (e))
@@ -23,18 +23,25 @@
 //   AB (a)'s last case and the drain at a RUN's end (memo_261023 Part H4, H5)
 //   AC the timer: mailbox holds one wake and drops the rest with a wake_drop line (conformance (j))
 //   AD a schedule entry at or after the workload's end is ignored (data-contracts §7, End)
-//   AE an idle-class task does not turn the cap on (recognition-vocabulary §2, 2026-11-13)
-//   AF a fork-slot wait is a voluntary block — B1's counter resets (batch-class memo §3, 2026-11-19)
+//   AE an idle-class task does not turn the cap on (removed with the cap in CW)
+//   AF a fork-slot wait is a voluntary block — B1's counter resets (removed with B1 in CW)
 //   AG a WAKE naming a channel ends only a WAIT on that channel of its target, else waits in that
 //      channel's mailbox with its deadline (13.3 changelog D3); a WAKE with no channel is M's
 //   AH WAIT_UNTIL(t) — a WAIT ended by an exogenous wake at t on a channel of its own task's that
 //      nothing else names (13.3 changelog D14): the loader writes the wake, so the step is M's WAIT
 //      and its mailbox, the trace the same as for a WAIT on `event:<task>` with a run-file wake at t
-//   AI every WAIT a task completes resets B1's counter, a wake already pending included (13.4,
+//   AI (removed with B1 in CW) every WAIT a task completes resets B1's counter, a wake already pending included (13.4,
 //      banga-osdi99): each request a serving thread takes starts its count again
 //   AJ a WAIT on a task's own `cycle:` channel seeds B2's periodic class, as a TIMER does: the k-th
 //      cycle start opens a job due at the (k+1)-th, the run file's next wake on that channel (13.4;
 //      13.3 changelog D22, metrics §6.2), and the task's WAKEs carry that deadline down
+//   AK an idle-band task never preempts: no zero-length self-switch, no non-idle holder preempted
+//   CW (branch exp/cfs-weights) the behavioural batch class (B1), batch_bandwidth_cap (V, AE, AF's and
+//      AI's counter) and LOTTERY (whose tickets were split by B1) are gone. CFS — a weighted-fair
+//      policy after Linux's: per-task weight (cgroup cpu.weight scale, default 100), vruntime,
+//      sched_latency / min_granularity slices, wakeup granularity, sleeper placement. Weights are
+//      keyed by the name a recognizer sees and change at config applies without a switch. A
+//      context-switch cost: lane time a new holder spends before its RUN work starts
 //
 // Design notes worth carrying:
 //   · gen (F): a preempted Lane reservation cannot be removed from a priority_queue, so
@@ -54,19 +61,23 @@
 //   · loader (Q): the loader parses, validates (reject the whole file on any violation),
 //     transforms (string ids→indices, nested LOOP→flat, 2-pass forward refs), and
 //     isolates — ground_truth is never named by any structure the core can see.
-//   · task classes (S): EDF needs deadlines and LOTTERY needs the batch class, but the class
-//     is executor state, identical under every algorithm (batch-class memo 2026-09-09 §3) —
-//     so the core exposes it through a third narrow seam, TaskView, and no policy sees Sim.
+//   · task classes (S): EDF needs deadlines and CFS needs weights, but both are executor state,
+//     identical under every algorithm — so the core exposes them through a third narrow seam,
+//     TaskView, and no policy sees Sim.
 //     B2 periodic class: a task with a TIMER or a WAIT on its own `cycle:` channel (AJ), plus
 //     everything reachable from it through WAKE targets (fixed at load). A chain stage has no TIMER of its own, so it inherits the
 //     deadline of whoever woke it — the WAKE carries the frame's deadline down the chain.
-//     B1 batch class: non-periodic and has received >= one slice of CPU since its last
-//     voluntary block (WAIT that blocks, SLEEP, TIMER not yet due, a fork-slot wait) or its last
-//     WAIT met at once (AI); preemption never resets it.
-//   · determinism (S): batch_share is the only real number in the schema; the loader turns it
-//     into integer basis points, so the run itself does no floating-point math. The lottery
-//     PRNG (splitmix64) is seeded once per run from the FNV-1a hash of the workload id
-//     (interpretation-contract §1: "a PRNG the simulator seeds deterministically per run").
+//   · determinism: the schedule carries no real number; weights are integers and CFS's vruntime
+//     is integer arithmetic with a per-task remainder, so the run does no floating-point math.
+//   · weights (CW): a task's weight is looked up by its key — the arrive's `name`, a replayed
+//     thread's process name, a spawn-table entry's `name` — in the config in force; a key the
+//     config does not name gets the default weight (100, as cgroup v2 cpu.weight). Only CFS reads
+//     weights; MLFQ, EDF and FIFO ignore them. A CFS→CFS apply is no switch: the holder is settled
+//     under the old weights and re-armed under the new (Linux's reweight_entity after update_curr).
+//   · context switch (CW): handing the lane to a task other than its last holder costs
+//     context_switch_us of lane time before the new holder's RUN work starts — charged to the
+//     policy (the holder's slice and vruntime pay it) but never to the RUN's demand. The lane
+//     going idle in between does not reset "last holder". 0 restores the cost-free model.
 //   · cold start (S): Policy::start is told whether the algorithm changed. Only then is the
 //     lane holder treated as freshly dispatched (switch memo 2026-09-08 §2, rule a).
 //   · config-switch semantics (U; switch memo §2–§7, metrics §11.7–9):
@@ -75,7 +86,7 @@
 //        (its pending Lane event is the slice it was granted), queue order is kept, MLFQ
 //        levels clamp to a smaller num_queues, and a task whose allotment now exceeds the
 //        shrunken slice is demoted when next picked (otherwise its horizon would be negative).
-//     U3 drain: a switch out of MLFQ/EDF/LOTTERY applies the next time the lane is free
+//     U3 drain: a switch out of MLFQ/EDF/CFS applies the next time the lane is free
 //        (slice end, block, preemption, exit, depart); out of FIFO it applies at once.
 //        Entries arriving meanwhile queue behind it, so every index applies, in order.
 //   · child ids (T): a spawned child is traced under its spawn_table `id`, the id the run
@@ -97,19 +108,18 @@
 //     arrival step does. A slice that expires while the policy picks the same holder again is
 //     no switch either: no run_end/run_start pair. (X wrote no line for a FORK that finds a slot;
 //     AB does — H4 below.) Whatever ends a RUN at the very µs of
-//     another decision (a preemption, a cap park, a config apply, a policy timer) leaves the
+//     another decision (a preemption, an idle park, a config apply, a policy timer) leaves the
 //     boundary to the RUN's own Lane event, so the boundary is settled in one place.
 //     Fixed beside it: a segment-bound task that EXITs before its depart wrote a second
 //     task_end at the depart, and the harness read the later one — a completed task as not.
 //   · declared_class idle (Z; conformance (e), the 2026-10-08 declared-class memo §2): a task
 //     whose declared class is `idle` runs only when no task of another class is runnable, and a
 //     waking non-idle task preempts a running idle one at once — below whatever the algorithm
-//     decides, the same under all four. It is a second band alongside V's cap: idle_gate() holds
+//     decides, the same under all algorithms. A band below the policy: idle_gate() holds
 //     every runnable idle task out of the policy's ready set while any non-idle task is runnable
 //     (preempting an idle holder), and gives them back — to run among themselves, ordered by the
 //     algorithm — only when none is. The field is optional in the loader (absent = normal), so a
-//     file with no idle task carries has_idle_ = false and the band is a strict no-op: V/W/X/Y
-//     stay byte-identical. No starvation safety net (the memo's §2; the harness's 30 s guard).
+//     file with no idle task carries has_idle_ = false and the band is a strict no-op. No starvation safety net (the memo's §2; the harness's 30 s guard).
 //   · children wait (AA; conformance (g), data-contracts §4 Example B and §14 2026-10-16/31): the
 //     orchestrator's WAIT children:<own id>, after its last FORK, completes when every child it
 //     spawned has ended — its ready(wake) line written at the last task_end — and at once, with a
@@ -137,13 +147,6 @@
 //     entry stamped before the end that waits on the drain past it still applies. The boot entry,
 //     index 0, always applies: it is the configuration in force from t = 0, also in a file whose
 //     only time is 0 (T_end = 0).
-//   · the cap beside the idle class (AE; recognition-vocabulary §2, the declared-class memo §2,
-//     both 2026-11-13): the ceiling applies while a non-batch task of a non-idle class is
-//     runnable. Before AE a held idle task counted as that non-batch task and turned the cap on,
-//     while the capped batch task, still runnable, kept the idle task held: neither ran and the
-//     lane sat free (c2-p1b under the oracle: 4.8 % busy over 39 s, the idle indexer waiting all
-//     of it), against the cap being work-conserving. Now the batch task runs uncapped beside an
-//     idle task, which runs when the other blocks. A file with no idle task is unchanged.
 //   · policy-timer epoch (S, fixes R): a policy timer used to survive a config apply, so each
 //     MLFQ start() added one more boost chain, and the chains kept each other alive past the
 //     arm() stop rule — c1-compile under the mock-switch schedule never terminated. The switch
@@ -184,7 +187,8 @@ struct Instr { Op op; i64 us = 0; i64 period_us = 0; int jump = -1; i64 count = 
 // One entry of a FORK spawn table — a child spec straight from the file (id/name/program)
 struct ChildSpec { std::string sid, name; std::vector<Instr> prog; bool periodic = false;
                    bool idle = false;   // Z: declared_class of this spawn-table entry
-                   int slot = -1; };   // W: this entry's deferred-WAKE slot (-1 = never a target)
+                   int slot = -1;      // W: this entry's deferred-WAKE slot (-1 = never a target)
+                   int key = -1; };    // CW: weight key (index into the key table)
 
 // Ready vs Running: the scheduler *picks from* the Ready set
 enum class State { Ready, Running, Blocked, Done };
@@ -192,6 +196,7 @@ enum class State { Ready, Running, Blocked, Done };
 struct Task {
   std::string sid;            // the file's string id — the trace goes out under this
   std::string name;           // label; no scheduling ever branches on it
+  int key = -1;               // CW: the weight key — the name a recognizer sees (-1 = none)
   std::vector<Instr> prog;
   std::size_t pc = 0;
   State st = State::Blocked;
@@ -210,7 +215,6 @@ struct Task {
   std::uint64_t gen = 0;      // bumped each time the lane is released = reservation void
   bool periodic = false;      // B2 class — fixed at load, never changes during the run
   bool idle = false;          // Z (e) — declared_class idle; a strict band below the normal class
-  i64 burst = 0;              // B1 — CPU received since the last voluntary block
   i64 chain_dl = -1;          // deadline inherited by a TIMER-less chain stage (-1 = none)
   int cycle_k = 0;            // AJ: cycle: WAITs completed
   i64 cycle_dl = -1;          // AJ: the open cycle's deadline, the next cycle start (-1 = none)
@@ -219,18 +223,24 @@ struct Task {
 
 constexpr i64 kNoHorizon = -1;  // the policy sets no preemption horizon
 
-// The union of the frozen schema's params (recognition-vocabulary §2); the defaults are the
-// boot default. timeslice_us is shared by MLFQ (top-queue slice) and LOTTERY (one draw's
-// tenure). Parameters are configuration, never constants in code
+// The union of the schema's params; the defaults are the boot default. Parameters are
+// configuration, never constants in code. CFS's defaults are Linux's (sysctl sched_latency_ns 6 ms,
+// sched_min_granularity_ns 0.75 ms, sched_wakeup_granularity_ns 1 ms, at one CPU)
 struct Params {
   int num_queues        = 3;        // MLFQ
-  i64 timeslice_us      = 10000;    // MLFQ, LOTTERY
+  i64 timeslice_us      = 10000;    // MLFQ
   int timeslice_growth  = 2;        // MLFQ
   i64 boost_interval_us = 100000;   // MLFQ
   i64 residual_timeslice_us = 10000;  // EDF — round-robin slice of the residual class
-  int batch_share_bp    = 1500;     // LOTTERY — batch_share 0.15 as an integer in 1/10000
+  i64 sched_latency_us      = 6000;   // CFS — the period every runnable task gets a slice in
+  i64 min_granularity_us    = 750;    // CFS — the shortest slice; the period stretches past it
+  i64 wakeup_granularity_us = 1000;   // CFS — how far ahead a waker must be to preempt
 };
-constexpr int kShareDen = 10000;    // denominator of batch_share_bp
+// CW: weights on the cgroup v2 cpu.weight scale — 1..10000, 100 = the default (nice 0)
+constexpr int kWeightMin = 1, kWeightMax = 10000, kWeightDefault = 100;
+// the context-switch cost when the schedule names none. An assumption, not a measurement: the
+// direct cost of a Linux task switch is a few µs on current hardware; cache effects are not modelled
+constexpr i64 kCtxSwitchDefaultUs = 5;
 
 // The core's trace writer as a policy sees it — x_ diagnostic lines only
 struct Trace {
@@ -250,7 +260,8 @@ struct Clock {
 struct TaskView {
   virtual ~TaskView() = default;
   virtual i64  deadline(int id) const = 0;   // the current job's deadline, -1 = none
-  virtual bool batch(int id) const = 0;      // B1 and not B2
+  virtual int  weight(int id) const = 0;     // CW: the task's weight in the config in force
+  virtual i64  unsettled(int id) const = 0;  // CW: lane time the holder has not been charged yet
 };
 
 // Why a task left the lane. The first two leave it runnable; the last two take it off
@@ -369,7 +380,7 @@ struct Mlfq : Policy {
   }
 };
 
-// Per-task lane-time ledger — EDF's residual slice, LOTTERY's per-draw tenure
+// Per-task lane-time ledger — EDF's residual slice, CFS's slice
 struct Ledger {
   std::vector<i64> v;
   i64& operator[](int id) {
@@ -433,66 +444,106 @@ struct Edf : Policy {
   }
 };
 
-// LOTTERY (vocab §2, waldspurger-osdi94): tickets split batch : non-batch = share : (1−share),
-// equal tickets per task within a class. That is the same distribution as a two-stage draw:
-// ① if both classes are runnable, pick the class by share; ② pick uniformly inside it.
-// Only runnable tasks hold tickets. One draw's tenure is timeslice_us. A wake never
-// preempts — the next draw is LOTTERY's only preemption. The draw is integer-only, and
-// rejection sampling removes the modulo bias
-struct Lottery : Policy {
+// CFS (CW; Linux's completely fair scheduler, as of the sysctl-tunable releases before EEVDF):
+// every runnable task holds a weight, and the lane goes to the smallest virtual runtime — lane time
+// scaled by kWeightDefault / weight, so over a stretch where all stay runnable each receives lane
+// time in proportion to its weight. A pick's slice is the period's weighted share:
+// period = max(sched_latency, nr · min_granularity), slice = max(min_granularity, period · w / Σw).
+// A waking task is placed at max(its own vruntime, min_vruntime − sched_latency/2) — the gentle
+// sleeper credit — and a task never seen before at min_vruntime. A waker preempts the holder when
+// the holder's vruntime leads by more than wakeup_granularity scaled to the waker's weight. Ties go
+// to the lower id. vruntime is kept in units of µs · kVrScale / weight with a per-task remainder,
+// so it is exact integer arithmetic and drift-free
+struct Cfs : Policy {
+  static constexpr i64 kVrScale = (i64)kWeightDefault * 1024;   // one µs at the default weight = 1024
+  struct St { i64 vr = 0, rem = 0; bool seen = false; };
   TaskView& view;
-  i64 slice = 10000;
-  int share_bp = 1500;
-  std::vector<int> pool;                    // the ready set in ready order
-  Ledger used;                              // lane time used of the current draw's tenure
-  std::uint64_t rng = 0;                    // splitmix64 state — seed() once per run
+  Params p;
+  std::vector<St> st;
+  std::vector<int> rq;                      // the ready set (the holder is not in it)
+  Ledger used;                              // lane time used of the current slice
+  i64 min_vr = 0;                           // monotonic, as Linux's cfs_rq->min_vruntime
 
-  explicit Lottery(TaskView& v) : view(v) {}
-  void seed(std::uint64_t s) { rng = s; }
-  std::uint64_t next() {
-    std::uint64_t z = (rng += 0x9E3779B97F4A7C15ull);
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ull;
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
-    return z ^ (z >> 31);
+  explicit Cfs(TaskView& v) : view(v) {}
+  St& slot(int id) {
+    if (st.size() <= (std::size_t)id) st.resize((std::size_t)id + 1);
+    return st[(std::size_t)id];
   }
-  std::uint64_t below(std::uint64_t n) {    // uniform in [0, n)
-    const std::uint64_t lim = UINT64_MAX - UINT64_MAX % n;
-    for (;;) { const std::uint64_t r = next(); if (r < lim) return r % n; }
+  static i64 scaled(i64 us, int w) { return us * kVrScale / w; }   // lane time → vruntime
+  i64 vr_now(int id) {                      // the holder's vruntime with its unsettled lane time
+    const St& s = slot(id);
+    return s.vr + (s.rem + view.unsettled(id) * kVrScale) / view.weight(id);
   }
-  void start(const Params& p, bool cold) override {
-    slice = p.timeslice_us; share_bp = p.batch_share_bp;
-    if (cold) used.clear();
+  void update_min() {
+    if (rq.empty()) return;
+    i64 m = slot(rq.front()).vr;
+    for (int id : rq) m = std::min(m, slot(id).vr);
+    min_vr = std::max(min_vr, m);
   }
-  void on_ready(int id) override { pool.push_back(id); }
+  void start(const Params& np, bool cold) override {
+    p = np;
+    if (cold) { st.clear(); used.clear(); min_vr = 0; }   // a switch into CFS starts everyone level
+  }
+  void on_ready(int id) override {
+    St& s = slot(id);
+    const i64 floor = min_vr - scaled(p.sched_latency_us / 2, kWeightDefault);
+    if (!s.seen) { s.vr = min_vr; s.rem = 0; s.seen = true; }   // a new task: no credit
+    else if (s.vr < floor) { s.vr = floor; s.rem = 0; }          // a sleeper: at most half a period
+    rq.push_back(id);
+  }
   void on_yield(int id, Yield why) override {
-    if (why == Yield::SliceEnd || why == Yield::Preempted) pool.push_back(id);
-    else pool.erase(std::remove(pool.begin(), pool.end(), id), pool.end());
+    if (why == Yield::SliceEnd || why == Yield::Preempted) {
+      if (why == Yield::SliceEnd) used[id] = 0;
+      rq.push_back(id);
+    } else {
+      used[id] = 0;
+      rq.erase(std::remove(rq.begin(), rq.end(), id), rq.end());
+    }
+    update_min();
   }
   int pick() override {
-    if (pool.empty()) return -1;
-    std::vector<std::size_t> b, n;          // positions in pool, per class
-    for (std::size_t k = 0; k < pool.size(); ++k) (view.batch(pool[k]) ? b : n).push_back(k);
-    const std::vector<std::size_t>* cls = b.empty() ? &n : &b;
-    if (!b.empty() && !n.empty())
-      cls = below(kShareDen) < (std::uint64_t)share_bp ? &b : &n;
-    const std::size_t k = (*cls)[cls->size() == 1 ? 0 : below(cls->size())];
-    const int id = pool[k];
-    pool.erase(pool.begin() + (std::ptrdiff_t)k);
-    used[id] = 0;                           // a new draw is a new tenure
+    if (rq.empty()) return -1;
+    std::size_t b = 0;
+    for (std::size_t k = 1; k < rq.size(); ++k) {
+      const i64 v = slot(rq[k]).vr, bv = slot(rq[b]).vr;
+      if (v < bv || (v == bv && rq[k] < rq[b])) b = k;
+    }
+    const int id = rq[b];
+    rq.erase(rq.begin() + (std::ptrdiff_t)b);
+    slot(id).seen = true;
+    used[id] = 0;                            // a pick is a fresh slice
     return id;
   }
-  i64  horizon(int id) override { return std::max<i64>(0, slice - used[id]); }
-  void charge(int id, i64 ran) override { used[id] += ran; }
-  bool preempts(int, int) override { return false; }
-  std::vector<int> handoff() override { std::vector<int> o = pool; pool.clear(); return o; }
+  i64 slice_of(int id) {
+    i64 sum = view.weight(id), nr = 1;
+    for (int o : rq) { sum += view.weight(o); ++nr; }
+    const i64 period = std::max(p.sched_latency_us, nr * p.min_granularity_us);
+    return std::max(p.min_granularity_us, period * view.weight(id) / sum);
+  }
+  i64  horizon(int id) override { return std::max<i64>(0, slice_of(id) - used[id]); }
+  void charge(int id, i64 ran) override {
+    St& s = slot(id);
+    s.seen = true;
+    used[id] += ran;
+    const i64 num = s.rem + ran * kVrScale, w = view.weight(id);
+    s.vr += num / w; s.rem = num % w;
+    i64 m = s.vr;                            // update_min_vruntime: the holder and the ready set
+    for (int o : rq) m = std::min(m, slot(o).vr);
+    min_vr = std::max(min_vr, m);
+  }
+  bool preempts(int c, int h) override {
+    const i64 lead = vr_now(h) - slot(c).vr;
+    return lead > scaled(p.wakeup_granularity_us, view.weight(c));
+  }
+  std::vector<int> handoff() override { std::vector<int> o = rq; rq.clear(); return o; }
 };
 
-// One line of a config schedule. The loader fills it; the core consumes it via ConfigApply
-// cap_bp: batch_bandwidth_cap as an integer in 1/10000. -1 = null (no ceiling) — no float at run time
+// One line of a config schedule. The loader fills it; the core consumes it via ConfigApply.
+// weights (CW): key index → weight, CFS only; a key it does not name has kWeightDefault
 struct ConfigEntry { i64 t_us; std::string algorithm; Params params; std::string provenance;
-                     int cap_bp = -1; };
+                     std::map<int, int> weights; };
 
-enum class Kind { Arrive, Lane, Wake, Unblock, Depart, PolicyTimer, ConfigApply, CapRefill };
+enum class Kind { Arrive, Lane, Wake, Unblock, Depart, PolicyTimer, ConfigApply };
 struct Event { i64 t; std::uint64_t seq; Kind kind; int task; std::uint64_t gen = 0; int tag = 0; };
 
 // D1 (guide §9.3): at equal µs, ① kind priority (config apply first) ② insertion order
@@ -517,16 +568,13 @@ class Sim : public Trace, public Clock, public TaskView {
     if (t.job_open) return t.job_tick + t.job_period;
     return t.cycle_dl >= 0 ? t.cycle_dl : t.chain_dl;   // AJ: a cycle's job, else the inherited one
   }
-  bool batch(int id) const override {
-    const Task& t = tasks_[(std::size_t)id];
-    if (t.periodic) return false;
-    // burst grows only at release(). B1 says a task enters the class "the moment it has
-    // consumed one full time slice", so the unsettled part of the current occupancy counts:
-    // without it a task that never gives up the lane (FIFO) is never seen as batch. At pick
-    // time running_ is -1, so what the policies read does not change (V).
-    const i64 b = t.burst + (id == running_ ? now_ - lane_start_ : 0);
-    return b >= batch_slice_;
+  int weight(int id) const override {       // CW: by key in the config in force, else the default
+    const int k = tasks_[(std::size_t)id].key;
+    if (k < 0) return kWeightDefault;
+    auto it = weights_.find(k);
+    return it == weights_.end() ? kWeightDefault : it->second;
   }
+  i64 unsettled(int id) const override { return id == running_ ? now_ - lane_start_ : 0; }
   void note(const char* what, int id) override {           // a policy's x_ line
     assert(what[0] == 'x' && what[1] == '_');
     std::printf("{\"event\":\"%s\",\"t\":%lld,\"task\":\"%s\"}\n", what, (long long)now_,
@@ -541,14 +589,6 @@ class Sim : public Trace, public Clock, public TaskView {
                 "\"met\":%s,\"slack_us\":%lld}\n", (long long)now_,
                 tasks_[(std::size_t)id].sid.c_str(), (long long)due,
                 met ? "true" : "false", (long long)slack);
-  }
-
-  // V's diagnostic. The harness ignores x_ lines (its event set is closed, data-contracts §9).
-  // It is the only trace of the cap biting: a park leaves no other mark but run_end(preempt)
-  void ev_cap(int id, bool parked) {
-    std::printf("{\"event\":\"x_cap_park\",\"t\":%lld,\"task\":\"%s\",\"in\":%s,"
-                "\"allow_us\":%lld}\n", (long long)now_, tasks_[(std::size_t)id].sid.c_str(),
-                parked ? "true" : "false", (long long)allow_);
   }
 
   // ── contract events (data-contracts §9) ──
@@ -608,6 +648,20 @@ class Sim : public Trace, public Clock, public TaskView {
   // every arrive to build the name→index table *before* resolving any program
   void set_prog(int id, std::vector<Instr> prog) { T(id).prog = std::move(prog); }
   void set_idle(int id, bool v) { T(id).idle = v; if (v) has_idle_ = true; }   // Z (e)
+  // CW: the weight-key table — every name a task can be weighed by, interned once
+  int key_of(const std::string& name) {
+    auto it = key_id_.find(name);
+    if (it != key_id_.end()) return it->second;
+    const int k = (int)key_id_.size();
+    key_id_.emplace(name, k);
+    return k;
+  }
+  int find_key(const std::string& name) const {   // -1: no task carries the name
+    auto it = key_id_.find(name);
+    return it == key_id_.end() ? -1 : it->second;
+  }
+  void set_key(int id, int k) { T(id).key = k; }
+  void set_ctx_switch(i64 us) { cs_us_ = us; }
   void set_spawn(int id, std::vector<ChildSpec> tab, int cap) {
     for (const ChildSpec& c : tab) if (c.idle) has_idle_ = true;   // Z: a child may be idle
     T(id).spawn_table = std::move(tab); T(id).fork_cap = cap;
@@ -625,6 +679,8 @@ class Sim : public Trace, public Clock, public TaskView {
                         n, (long long)first, (long long)last, (long long)done);
     if (ignored_) std::fprintf(stderr, "schedule entries at or after the end (%lld) ignored: %d\n",
                                (long long)t_end_, ignored_);   // AD
+    std::fprintf(stderr, "context switches %lld at %lld us — %lld us of lane time\n",   // CW
+                 (long long)switches_, (long long)cs_us_, (long long)(switches_ * cs_us_));
   }
 
   void wake(i64 t, int chan) { q_.push({t, seq_++, Kind::Wake, -1, 0, chan});
@@ -642,11 +698,11 @@ class Sim : public Trace, public Clock, public TaskView {
     const std::size_t k = (std::size_t)t.cycle_k++;
     t.cycle_dl = k + 1 < v.size() ? v[k + 1] : -1;
   }
-  // AI: a WAIT completed — B1's counter starts again, whether the WAIT blocked or met its wake at once
-  void wait_met(int id) { T(id).burst = 0; ready_line(id, "wake"); }
+  // a WAIT met: its ready line (X)
+  void wait_met(int id) { ready_line(id, "wake"); }
   const std::string& workload_id() const { return wid_; }
 
-  // B2 (batch-class memo §3): every task with a TIMER, and everything reachable from one
+  // B2 (the deadline class EDF reads; batch-class memo §3): every task with a TIMER, and everything reachable from one
   // through WAKE targets. Run once after loading. A spawn-table child is periodic if its own
   // program has a TIMER, and then its WAKE targets seed the closure too
   void classify_periodic() {
@@ -679,15 +735,14 @@ class Sim : public Trace, public Clock, public TaskView {
 
   void run(const Params& p) {
     std::printf("{\"event\":\"meta\",\"workload_id\":\"%s\",\"condition\":\"%s\","
-                "\"sim\":\"%s\",\"schedule_entries\":%zu}\n", wid_.c_str(), cond_.c_str(),
-                SIM_VERSION, schedule_.size());
-    if (schedule_.empty()) { pol_->start(p, true); batch_slice_ = p.timeslice_us; }  // no schedule → argument params
+                "\"sim\":\"%s\",\"schedule_entries\":%zu,\"context_switch_us\":%lld}\n",
+                wid_.c_str(), cond_.c_str(), SIM_VERSION, schedule_.size(), (long long)cs_us_);
+    if (schedule_.empty()) pol_->start(p, true);   // no schedule → argument params
     while (!q_.empty()) {
       const Event e = q_.top();
       q_.pop();
       assert(e.t >= now_);
       now_ = e.t;
-      settle_cap();            // V: settle the accrual over [cap_mark_, now_] first
       switch (e.kind) {
         case Kind::Arrive:      on_arrive(e.task);      break;
         case Kind::Lane:        on_lane(e);             break;
@@ -696,12 +751,9 @@ class Sim : public Trace, public Clock, public TaskView {
         case Kind::Depart:      on_depart(e.task);      break;
         case Kind::PolicyTimer: on_policy_timer(e);     break;
         case Kind::ConfigApply: on_config_apply(e.tag); break;
-        case Kind::CapRefill:   break;   // V: waking up is the work — cap_gate below judges
       }
-      idle_gate();             // Z: the idle band, above the cap
-      cap_gate();              // V: park/admit is judged even while the lane is held
+      idle_gate();             // Z: the idle band, judged even while the lane is held
       dispatch();
-      capped_ = capped_now();  // V: the verdict for the next interval; no time passed here
     }
   }
 
@@ -731,32 +783,26 @@ class Sim : public Trace, public Clock, public TaskView {
   Policy* pol_ = nullptr;
   std::string algo_;                        // the algorithm in force — decides `cold`
   std::uint64_t pol_epoch_ = 0;             // +1 per config apply; carried in PolicyTimer's gen
-  i64 batch_slice_ = Params{}.timeslice_us; // B1's threshold = the running config's slice
+  std::map<int, int> weights_;              // CW: the config in force's weights, key → weight
+  Params cur_;                              // CW: the config in force's params (a reweight compares them)
+  std::map<std::string, int> key_id_;       // CW: weight key name → index
+  i64 cs_us_ = kCtxSwitchDefaultUs;         // CW: context-switch cost
+  i64 cs_until_ = 0;                        // CW: the holder's RUN work starts here (switch paid)
+  int last_holder_ = -1;                    // CW: the last task to hold the lane, across idle
+  i64 switches_ = 0;                        // CW: context switches paid
   int running_ = -1;
   int lane_prev_ = -1;                      // X/Q2: the holder whose slice just ended, until dispatch
   i64 lane_start_ = 0, now_ = 0;
   bool check_gen_ = true;
 
-  // ── V: batch_bandwidth_cap ────────────────────────────────────────────────
-  int cap_bp_ = -1;              // the running config's cap, 1/10000. -1 = null → path off
-  i64 allow_ = 0;                // token bucket, µs. Negative = debt from a stretch that
-                                 // opened mid-occupancy
-  i64 accrue_rem_ = 0;           // remainder of the integer accrual — keeps it drift-free
-  i64 cap_mark_ = 0;             // the accrual is settled up to here
-  bool capped_ = false;          // was [cap_mark_, now_] capped (what accrual and spend read)
-  std::vector<int> runnable_;    // Ready+Running — the population "is a non-batch task runnable"
-  std::vector<int> parked_;      // batch tasks held out of the policy's ready set, in park order
-  // Z (e): the idle band, alongside the cap. has_idle_ false → idle_gate() is a strict no-op
+  std::vector<int> runnable_;    // Ready+Running — the population "is a non-idle task runnable"
+  // Z (e): the idle band. has_idle_ false → idle_gate() is a strict no-op
   bool has_idle_ = false;        // any task or spawn-table entry declares the idle class
   std::vector<int> idle_parked_; // idle tasks held out while a non-idle task is runnable
-  std::uint64_t cap_epoch_ = 0;  // generation of the CapRefill reservation
-  i64 cap_timer_at_ = -1;        // the cap timer now armed (so it is not armed twice)
 
   static bool is_run_state(State s) { return s == State::Ready || s == State::Running; }
 
-  // The single funnel for every state transition; runnable_ is maintained here alone. Batch
-  // membership changes with burst, without a transition, so the set is kept and the question
-  // is asked of batch() each time
+  // The single funnel for every state transition; runnable_ is maintained here alone
   void set_st(int id, State s) {
     Task& t = T(id);
     const bool was = is_run_state(t.st), now = is_run_state(s);
@@ -765,38 +811,8 @@ class Sim : public Trace, public Clock, public TaskView {
     if (now) runnable_.push_back(id);
     else {
       runnable_.erase(std::remove(runnable_.begin(), runnable_.end(), id), runnable_.end());
-      parked_.erase(std::remove(parked_.begin(), parked_.end(), id), parked_.end());
       idle_parked_.erase(std::remove(idle_parked_.begin(), idle_parked_.end(), id),
                          idle_parked_.end());   // Z: off the idle band too, wherever it sat
-    }
-  }
-
-  // Is any non-batch task of a non-idle class runnable (batch-class memo §3). AE: an idle task
-  // is not such a task — it may not run while another class is runnable, so it has no claim the
-  // ceiling could protect, and counting it left the lane free with two tasks runnable
-  bool capped_now() const {
-    for (int id : runnable_) if (!batch(id) && !T2(id).idle) return true;
-    return false;
-  }
-
-  // Accrual and spending in one place. Over [cap_mark_, now_] neither the runnable set nor the
-  // holder changes — both move only at decision points, and every decision point passes here —
-  // so the interval is homogeneous
-  void settle_cap() {
-    const i64 dt = now_ - cap_mark_;
-    cap_mark_ = now_;
-    if (cap_bp_ < 0 || dt <= 0 || !capped_) return;
-    const i64 num = dt * cap_bp_ + accrue_rem_;
-    allow_ += num / kShareDen;
-    accrue_rem_ = num % kShareDen;
-    if (allow_ > batch_slice_) { allow_ = batch_slice_; accrue_rem_ = 0; }   // bucket depth
-    // Spend only what this interval delivered to a task while it was in the batch class. The
-    // interval is split at the B1 threshold for an occupancy that crosses it (FIFO, where
-    // nothing preempts). burst grows only at release(), so count the effective burst here
-    if (running_ >= 0 && !T(running_).periodic) {
-      const i64 b0 = T(running_).burst + (cap_mark_ - dt - lane_start_);
-      const i64 in_class = (b0 + dt) - std::max(b0, batch_slice_);
-      if (in_class > 0) allow_ -= in_class;
     }
   }
 
@@ -808,7 +824,7 @@ class Sim : public Trace, public Clock, public TaskView {
     for (int id : runnable_) if (!T2(id).idle) return true;
     return false;
   }
-  // The idle rule, below whatever the algorithm decides, the same under all four. While any
+  // The idle rule, below whatever the algorithm decides, the same under every algorithm. While any
   // non-idle task is runnable every idle task is held out of the policy's ready set, a running
   // idle holder preempted; when none is, they are given back and the algorithm orders them.
   // A strict no-op when the file carries no idle class. Idempotent; called at every decision point
@@ -824,14 +840,14 @@ class Sim : public Trace, public Clock, public TaskView {
       }
       for (std::size_t k = 0; k < runnable_.size(); ++k) {
         const int id = runnable_[k];
-        if (id != running_ && T(id).idle && !is_idle_parked(id) && !is_parked(id)) idle_park(id);
+        if (id != running_ && T(id).idle && !is_idle_parked(id)) idle_park(id);
       }
     } else {
       idle_unpark_all();
     }
   }
   void idle_park(int id) {
-    pol_->on_yield(id, Yield::Blocked);   // "remove from the ready set" in all four policies
+    pol_->on_yield(id, Yield::Blocked);   // "remove from the ready set" in every policy
     idle_parked_.push_back(id);
     note("x_idle_park", id);
   }
@@ -843,77 +859,6 @@ class Sim : public Trace, public Clock, public TaskView {
     for (int id : back) maybe_preempt(id);         // the algorithm orders them among themselves
   }
 
-  // Empty bucket → hold every runnable batch task out of the policy's ready set; full bucket or
-  // no ceiling → give them back. Called at every decision point, so pick() never sees a task it
-  // may not run and the verdict is never late. Idempotent
-  void cap_gate() {
-    if (cap_bp_ < 0) { unpark_all(); return; }
-    if (!capped_now() || allow_ >= batch_slice_) { unpark_all(); arm_cap_timer(); return; }
-    if (allow_ > 0) { arm_cap_timer(); return; }   // still in credit — nothing to park
-    // The bucket is empty. A batch holder comes off the lane first: when the stretch opened
-    // mid-occupancy its horizon was set with no ceiling, and the debt would keep growing
-    if (running_ >= 0 && batch(running_) && !run_ends_now()) {   // X: else its boundary first
-      const int v = running_;
-      release();
-      ev("run_end", v, "reason", "preempt");
-      set_st(v, State::Ready); park(v);
-    }
-    for (std::size_t k = 0; k < runnable_.size(); ++k) {
-      const int id = runnable_[k];
-      if (id != running_ && batch(id) && !is_parked(id) && !is_idle_parked(id)) park(id);  // Z
-    }
-    arm_cap_timer();
-  }
-
-  bool is_parked(int id) const {
-    return std::find(parked_.begin(), parked_.end(), id) != parked_.end();
-  }
-  void park(int id) {
-    pol_->on_yield(id, Yield::Blocked);   // "remove from the ready set" in all four policies
-    parked_.push_back(id);
-    ev_cap(id, true);
-  }
-  void unpark_all() {
-    if (parked_.empty()) return;
-    const std::vector<int> back = parked_;         // park order — deterministic
-    parked_.clear();
-    cap_timer_at_ = -1;
-    for (int id : back) { pol_->on_ready(id); ev_cap(id, false); }
-    for (int id : back) maybe_preempt(id);         // the policy may take the lane back
-  }
-
-  // The cap judges at decision points, and a decision point may never come — under FIFO a
-  // holder's horizon can be a whole second with no event in between. So the cap arms its own
-  // timer. Two cases: ① parked → when the bucket is full again (without it the admit is late
-  // and the class is served below its ceiling); ② a holder spending → when it empties.
-  // ②'s rate: inside a capped stretch accrual f runs beside the spend 1, so the net is (1−f)
-  void arm_cap_timer() {
-    if (cap_bp_ <= 0) return;
-    i64 at = -1;
-    if (!parked_.empty()) {
-      const i64 need = batch_slice_ - allow_;
-      if (need > 0) at = now_ + (need * kShareDen + cap_bp_ - 1) / cap_bp_;      // ceil
-    }
-    if (running_ >= 0 && cap_bp_ < kShareDen && capped_now()) {
-      const i64 d = drain_in(running_);            // when the holder reaches the ceiling
-      if (d >= 0 && (at < 0 || now_ + d < at)) at = now_ + d;
-    }
-    if (at < 0 || at == cap_timer_at_) return;     // none, or already armed for that instant
-    cap_timer_at_ = at;
-    push(at, Kind::CapRefill, -1, ++cap_epoch_);   // the epoch voids every earlier reservation
-  }
-
-  // How long until the bucket empties if id keeps running as it is. -1 for a periodic task
-  i64 drain_in(int id) const {
-    if (T2(id).periodic) return -1;
-    const i64 b = T2(id).burst + (now_ - lane_start_);
-    const i64 to_class = std::max<i64>(0, batch_slice_ - b);   // free until the B1 threshold
-    i64 a = allow_ + to_class * cap_bp_ / kShareDen;           // which still accrues meanwhile
-    if (a > batch_slice_) a = batch_slice_;
-    if (a < 0) a = 0;   // in debt: it is over the moment it crosses. Dividing a negative here
-                        // yields a nonsense horizon — the defect that looped sim_v on c2-p3b
-    return to_class + (a * kShareDen + (kShareDen - cap_bp_) - 1) / (kShareDen - cap_bp_);
-  }
   const Task& T2(int id) const { return tasks_[static_cast<std::size_t>(id)]; }
   std::map<std::string, int> chan_id_;
   std::vector<std::deque<int>> chan_waiters_;
@@ -963,27 +908,34 @@ class Sim : public Trace, public Clock, public TaskView {
                 (long long)now_, idx, c.algorithm.c_str(), c.provenance.c_str());
 
     const bool cold = c.algorithm != algo_;
+    // CW: a CFS→CFS entry is a reweight — the holder's lane time so far is charged under the old
+    // weights (Linux's update_curr before reweight_entity) and its slice re-armed under the new
+    // A same-weights, same-params entry changes nothing — as reweighting a task to its own weight does
+    // nothing in Linux — so the holder is left alone (U2), and an answer that restates the defaults
+    // leaves the trace exactly as `fixed` writes it
+    const bool reweigh = !cold && c.algorithm == "CFS" &&
+                         (c.weights != weights_ || c.params.sched_latency_us != cur_.sched_latency_us ||
+                          c.params.min_granularity_us != cur_.min_granularity_us ||
+                          c.params.wakeup_granularity_us != cur_.wakeup_granularity_us);
     const int holder = running_;              // a holder here means out of FIFO, or same algorithm
-    if (holder >= 0 && cold) release();       // rule a: freshly dispatched by the new algorithm. A
-                                              // RUN ending now is re-armed at 0 µs below (X)
+    if (holder >= 0 && (cold || reweigh)) release();   // rule a: freshly dispatched by the new
+                                              // algorithm. A RUN ending now is re-armed at 0 µs below (X)
     std::vector<int> waiting = pol_->handoff();
     if (cold) std::sort(waiting.begin(), waiting.end());   // D5; U2 keeps the queue order
     ++pol_epoch_;                                // voids every policy timer armed so far
     algo_ = c.algorithm;
-    // B1's slice (batch-class memo §3). FIFO has no slice, so it uses the boot default's
-    batch_slice_ = c.algorithm == "EDF"  ? c.params.residual_timeslice_us
-                 : c.algorithm == "FIFO" ? Params{}.timeslice_us : c.params.timeslice_us;
-    // V: the cap and the bucket depth move together. A parked task is not in handoff, so it
-    // stays parked and the next cap_gate judges it under the new config
-    cap_bp_ = c.cap_bp;
-    if (allow_ > batch_slice_) { allow_ = batch_slice_; accrue_rem_ = 0; }
+    weights_ = c.weights;                        // CW: the weights in force from here on
+    cur_ = c.params;
     pol_ = next;
     pol_->start(c.params, cold);
     for (int id : waiting) pol_->on_ready(id);
-    if (holder >= 0 && cold) { running_ = holder; set_st(holder, State::Running);
-                               lane_start_ = now_; arm_lane(holder); }
-    // U2: same algorithm — the holder is untouched; its pending Lane event (same gen) is
-    // the slice it was granted
+    if (holder >= 0 && reweigh && T(holder).run_left > 0 && pol_->horizon(holder) == 0) {
+      slice_over(holder);                        // the new weights left it no slice: re-pick
+    } else if (holder >= 0 && (cold || reweigh)) {
+      running_ = holder; set_st(holder, State::Running); lane_start_ = now_; arm_lane(holder);
+    }
+    // U2: same algorithm (not CFS) — the holder is untouched; its pending Lane event (same gen)
+    // is the slice it was granted
   }
 
   void on_policy_timer(const Event& e) {
@@ -997,12 +949,15 @@ class Sim : public Trace, public Clock, public TaskView {
            lane_start_ = now_; arm_lane(holder); }                       // a RUN ending now: 0 µs (X)
   }
 
-  // Lane accounting lives here alone — this is where "demand is preserved across preemption" is
+  // CW: RUN work delivered since lane_start_ — none before the switch cost is paid
+  i64 delivered() const { return std::max<i64>(0, now_ - std::max(lane_start_, cs_until_)); }
+
+  // Lane accounting lives here alone — this is where "demand is preserved across preemption" is.
+  // CW: the policy is charged the whole lane time, the switch cost included; the RUN only the work
   void release() {
-    T(running_).run_left -= now_ - lane_start_;
+    T(running_).run_left -= delivered();
     assert(T(running_).run_left >= 0);
     pol_->charge(running_, now_ - lane_start_);
-    T(running_).burst += now_ - lane_start_;   // B1 — preemption never resets it
     ++T(running_).gen;
     running_ = -1;
   }
@@ -1034,7 +989,7 @@ class Sim : public Trace, public Clock, public TaskView {
     // The step may have woken, spawned or re-dated someone (EDF: the holder's own next job)
     for (std::size_t k = 0; k < runnable_.size(); ++k) {
       const int c = runnable_[k];
-      if (c != id && !is_parked(c) && pol_->preempts(c, id)) { maybe_preempt(c); return; }
+      if (c != id && !idle_held(c) && pol_->preempts(c, id)) { maybe_preempt(c); return; }
     }
   }
 
@@ -1047,10 +1002,21 @@ class Sim : public Trace, public Clock, public TaskView {
     lane_prev_ = id;
   }
 
-  bool run_ends_now() const { return T2(running_).run_left == now_ - lane_start_; }
+  bool run_ends_now() const {   // CW: not while the switch cost is still being paid
+    return now_ >= cs_until_ && T2(running_).run_left == delivered();
+  }
+
+  // AK: a task the idle band holds out — parked, or idle and about to be parked at this event's
+  // idle_gate() — never preempts. Before AK it could: the holder came off the lane, idle_gate() held
+  // the challenger out, and the policy picked the holder straight back, a zero-length
+  // run_end(preempt)/run_start pair (8 912 on c1-backup under the boot default), and a non-idle holder
+  // preempted by an idle task
+  bool idle_held(int c) const {
+    return has_idle_ && (is_idle_parked(c) || (T2(c).idle && any_nonidle_runnable()));
+  }
 
   void maybe_preempt(int challenger) {
-    if (running_ < 0 || !pol_->preempts(challenger, running_)) return;
+    if (running_ < 0 || idle_held(challenger) || !pol_->preempts(challenger, running_)) return;
     if (run_ends_now()) return;   // X: the RUN's Lane event, queued at this µs, settles the
                                   // boundary first, and the boundary judges this challenger again
     const int v = running_;
@@ -1070,7 +1036,7 @@ class Sim : public Trace, public Clock, public TaskView {
       if (t.pc >= t.prog.size()) { set_st(id, State::Done); return; }
       switch (t.prog[t.pc].op) {
         case Op::RUN:  set_st(id, State::Ready); t.run_left = t.prog[t.pc].us; return;
-        case Op::SLEEP: set_st(id, State::Blocked); t.blocked_by = 's'; t.burst = 0;
+        case Op::SLEEP: set_st(id, State::Blocked); t.blocked_by = 's';
                         push(now_ + t.prog[t.pc].us, Kind::Unblock, id); return;
         case Op::TIMER: {
           const i64 P = t.prog[t.pc].period_us;
@@ -1094,7 +1060,7 @@ class Sim : public Trace, public Clock, public TaskView {
           const i64 due = t.timer_next;                   // ahead of the grid — block until next tick
           t.job_tick = due; t.job_period = P; t.job_open = true;
           t.timer_next += P;
-          set_st(id, State::Blocked); t.blocked_by = 't'; t.burst = 0;   // a voluntary block
+          set_st(id, State::Blocked); t.blocked_by = 't';
           push(due, Kind::Unblock, id);
           return;
         }
@@ -1102,7 +1068,7 @@ class Sim : public Trace, public Clock, public TaskView {
           if (t.prog[t.pc].children) {                    // AA (g): every child it spawned ended?
             if (t.live_children == 0) { t.chain_dl = -1; ++t.pc;   // none live → zero-wait line
                                         wait_met(id); break; }
-            set_st(id, State::Blocked); t.blocked_by = 'c'; t.wait_chan = -1; t.burst = 0;
+            set_st(id, State::Blocked); t.blocked_by = 'c'; t.wait_chan = -1;
             return;                                       // on_task_end of the last one unblocks
           }
           const int c = t.prog[t.pc].chan;
@@ -1125,7 +1091,7 @@ class Sim : public Trace, public Clock, public TaskView {
                                                    wait_met(id); break; }   // X
           if (t.mailbox > 0) { --t.mailbox; t.chain_dl = t.mail_dl.front(); t.mail_dl.pop_front();
                                ++t.pc; wait_met(id); break; }            // X
-          set_st(id, State::Blocked); t.blocked_by = 'w'; t.wait_chan = c; t.burst = 0;
+          set_st(id, State::Blocked); t.blocked_by = 'w'; t.wait_chan = c;
           chan_waiters_[(std::size_t)c].push_back(id);
           return;
         }
@@ -1135,8 +1101,7 @@ class Sim : public Trace, public Clock, public TaskView {
         case Op::FORK:
           if (t.spawn_next >= t.spawn_table.size()) { ++t.pc; break; }   // table exhausted
           if (t.live_children >= t.fork_cap) {   // cap >= 1, the loader checks
-            set_st(id, State::Blocked); t.blocked_by = 'f'; t.wait_chan = -1; t.burst = 0;  // wait for a slot
-            // AF: a voluntary block (batch-class memo §3, B1), as the WAIT on the children is
+            set_st(id, State::Blocked); t.blocked_by = 'f'; t.wait_chan = -1;  // wait for a slot
             return;                                                       // pc stays put
           }
           // AB (H4, memo_261023 Part H): the slot wait completed — at zero wait if it never
@@ -1208,6 +1173,7 @@ class Sim : public Trace, public Clock, public TaskView {
     c.prog = par.spawn_table[par.spawn_next].prog;
     c.periodic = par.spawn_table[par.spawn_next].periodic;
     c.idle = par.spawn_table[par.spawn_next].idle;   // Z (e)
+    c.key = par.spawn_table[par.spawn_next].key;     // CW
     c.parent = parent_id;
     const int slot = par.spawn_table[par.spawn_next].slot;   // W: read before the push_back
     ++par.spawn_next; ++par.live_children;
@@ -1331,9 +1297,11 @@ class Sim : public Trace, public Clock, public TaskView {
     else slice_over(id);
   }
 
+  // CW: the switch cost still owed comes first; the horizon is lane time, so it covers both
   void arm_lane(int id) {
     const i64 h = pol_->horizon(id);
-    const i64 dt = h == kNoHorizon ? T(id).run_left : std::min(T(id).run_left, h);
+    const i64 owed = std::max<i64>(0, cs_until_ - now_);
+    const i64 dt = h == kNoHorizon ? owed + T(id).run_left : std::min(owed + T(id).run_left, h);
     push(now_ + dt, Kind::Lane, id, T(id).gen);
   }
 
@@ -1343,8 +1311,7 @@ class Sim : public Trace, public Clock, public TaskView {
       const int idx = pending_.front(); pending_.pop_front();
       apply_config(idx);
     }
-    idle_gate();                              // Z: the idle band, above the cap
-    cap_gate();                               // V: filter before the policy picks
+    idle_gate();                              // Z: the idle band, before the policy picks
     const int id = pol_->pick();
     const int prev = lane_prev_;              // Q2: a slice just ended — a switch only if the
     lane_prev_ = -1;                          // policy picks someone else
@@ -1353,9 +1320,12 @@ class Sim : public Trace, public Clock, public TaskView {
     running_ = id;
     set_st(id, State::Running);
     lane_start_ = now_;
+    if (id != last_holder_ && cs_us_ > 0) {   // CW: a new holder pays the switch before its work
+      cs_until_ = now_ + cs_us_;
+      ++switches_;
+    }
+    last_holder_ = id;
     arm_lane(id);
-    arm_cap_timer();        // V: armed once the holder is known — the gate call before the
-                            // pick had no holder to look at
     if (id != prev) ev("run_start", id);
   }
 
@@ -1480,13 +1450,24 @@ static void load_workload(const std::string& path, Sim& s) {
   // j also carries ground_truth, but this function never names it: nothing that reaches the
   // core holds it, so no scheduler code can branch on it (guide §2.5)
   const Json& evs = j.at("events");
+  // CW: a replayed thread is weighed by its process's name, the name the recognizer sees for it
+  std::map<std::string, std::string> proc_name;
+  if (j.has("processes"))
+    for (const Json& p : j.at("processes").arr)
+      proc_name[p.at("id").as_str("processes.id")] = p.at("name").as_str("processes.name");
 
   IdMap ids;                                    // pass 1 — fix the indices first
   for (const Json& e : evs.arr) {
     if (e.at("op").as_str("op") != "arrive") continue;
     const std::string& sid = e.at("id").as_str("id");
     const i64 dep = e.has("depart") ? e.at("depart").as_int("depart") : -1;
-    ids[sid] = s.add(sid, e.at("t").as_int("t"), {}, dep);
+    const int id = s.add(sid, e.at("t").as_int("t"), {}, dep);
+    ids[sid] = id;
+    if (e.has("process")) {                     // CW: the weight key
+      auto it = proc_name.find(e.at("process").as_str("process"));
+      if (it == proc_name.end()) die("arrive " + sid + " names an unlisted process");
+      s.set_key(id, s.key_of(it->second));
+    } else if (e.has("name")) s.set_key(id, s.key_of(e.at("name").as_str("name")));
   }
   IdMap spawn;                                  // pass 1b (W) — every spawn-table entry gets a
   for (const Json& e : evs.arr) {               // slot before any program is resolved, since a
@@ -1520,6 +1501,7 @@ static void load_workload(const std::string& path, Sim& s) {
           ChildSpec cs{c.at("id").as_str("id"), c.at("name").as_str("name"), std::move(cp)};
           cs.idle = decl_idle(c);               // Z (e): a spawn-table entry's declared class
           cs.slot = spawn.at(cs.sid);           // W: the slot its siblings' WAKEs resolve through
+          cs.key = s.key_of(cs.name);           // CW: weighed by its own name
           tab.push_back(std::move(cs));
         }
         if (!e.has("fork_cap")) die("spawn_table with no fork_cap: " + e.at("id").as_str("id"));
@@ -1550,16 +1532,15 @@ static void load_workload(const std::string& path, Sim& s) {
   s.classify_periodic();
 }
 
-// The lottery PRNG seed — FNV-1a 64 of the workload id. Not a config field (vocab §2 LOTTERY)
-static std::uint64_t fnv1a(const std::string& s) {
-  std::uint64_t h = 0xCBF29CE484222325ull;
-  for (unsigned char ch : s) { h ^= ch; h *= 0x100000001B3ull; }
-  return h;
-}
-
 static void load_schedule(const std::string& path, Sim& s) {
   const Json j = load_json(path);
   s.set_meta(j.at("workload_id").as_str("workload_id"), j.at("condition").as_str("condition"));
+  // CW: the machine's context-switch cost, one value for the run — absent = kCtxSwitchDefaultUs
+  if (j.has("context_switch_us")) {
+    const i64 cs = j.at("context_switch_us").as_int("context_switch_us");
+    if (cs < 0 || cs > 1000) die("context_switch_us must be in [0, 1000]");
+    s.set_ctx_switch(cs);
+  }
   std::vector<ConfigEntry> out;
   for (const Json& e : j.at("schedule").arr) {
     const Json& c = e.at("config");
@@ -1567,14 +1548,17 @@ static void load_schedule(const std::string& path, Sim& s) {
     ce.t_us = e.at("t_us").as_int("t_us");
     ce.algorithm = c.at("algorithm").as_str("algorithm");
     ce.provenance = e.at("provenance").as_str("provenance");
-    // V: the cap. null = no ceiling. Clamping into 0.05–0.95 is the upstream validator's job,
-    // as for the MLFQ params — what is checked here is only that the arithmetic holds
-    const Json& bc = c.at("batch_bandwidth_cap");
-    if (bc.k == Json::K::Null) ce.cap_bp = -1;
-    else {
-      const double v = bc.as_num("batch_bandwidth_cap");
-      if (!(v > 0.0 && v <= 1.0)) die("batch_bandwidth_cap must be null or in (0,1]");
-      ce.cap_bp = (int)std::llround(v * kShareDen);
+    for (const auto& kv : c.obj)                // CW: the batch class and its cap are gone
+      if (kv.first != "algorithm" && kv.first != "params" && kv.first != "weights")
+        die("config field " + kv.first + ": not in the schema (batch_bandwidth_cap is removed)");
+    if (c.has("weights")) {                     // CW: name → weight, CFS alone reads them
+      if (ce.algorithm != "CFS") die("weights belong to CFS only, not " + ce.algorithm);
+      for (const auto& kv : c.at("weights").obj) {
+        const i64 w = kv.second.as_int("weights.<name>");
+        if (w < kWeightMin || w > kWeightMax) die("weight of " + kv.first + " outside [1, 10000]");
+        const int k = s.find_key(kv.first);     // a name no task carries weighs nothing, and a name at
+        if (k >= 0 && w != kWeightDefault) ce.weights[k] = (int)w;   // the default is no weight at all
+      }
     }
     const Json& pp = c.at("params");
     if (ce.algorithm == "MLFQ") {            // params: exactly the fields declared per algorithm
@@ -1586,11 +1570,14 @@ static void load_schedule(const std::string& path, Sim& s) {
     } else if (ce.algorithm == "EDF") {
       if (pp.obj.size() != 1) die("EDF params must have 1 field");
       ce.params.residual_timeslice_us = pp.at("residual_timeslice_us").as_int("residual_timeslice_us");
-    } else if (ce.algorithm == "LOTTERY") {
-      if (pp.obj.size() != 2) die("LOTTERY params must have 2 fields");
-      ce.params.timeslice_us   = pp.at("timeslice_us").as_int("timeslice_us");
-      // the schema's only real number → an integer here; every draw compares integers only
-      ce.params.batch_share_bp = (int)std::llround(pp.at("batch_share").as_num("batch_share") * kShareDen);
+    } else if (ce.algorithm == "CFS") {         // CW
+      if (pp.obj.size() != 3) die("CFS params must have 3 fields");
+      ce.params.sched_latency_us      = pp.at("sched_latency_us").as_int("sched_latency_us");
+      ce.params.min_granularity_us    = pp.at("min_granularity_us").as_int("min_granularity_us");
+      ce.params.wakeup_granularity_us = pp.at("wakeup_granularity_us").as_int("wakeup_granularity_us");
+      if (ce.params.min_granularity_us <= 0 || ce.params.sched_latency_us < ce.params.min_granularity_us ||
+          ce.params.wakeup_granularity_us < 0)
+        die("CFS params: need 0 < min_granularity_us <= sched_latency_us, wakeup_granularity_us >= 0");
     } else if (ce.algorithm == "FIFO") {
       if (!pp.obj.empty()) die("FIFO params must be empty");
     }  // an algorithm off the menu is not in register_policy, so it is rejected at apply time
@@ -1619,12 +1606,12 @@ int main(int argc, char** argv) {
   Fifo fifo;
   Mlfq mlfq(sim, sim);
   Edf edf(sim);
-  Lottery lottery(sim);
+  Cfs cfs(sim);
   sim.attach(mlfq);
   sim.register_policy("MLFQ", mlfq);
   sim.register_policy("FIFO", fifo);
   sim.register_policy("EDF", edf);
-  sim.register_policy("LOTTERY", lottery);
+  sim.register_policy("CFS", cfs);
 
   // (h): exactly the three flags, each once, each with its value — no positional argument, no
   // other option; anything else is refused before any input is read
@@ -1652,7 +1639,6 @@ int main(int argc, char** argv) {
   }
 
   load_workload(wl, sim);
-  lottery.seed(fnv1a(sim.workload_id()));   // before a schedule file's workload_id overwrites it
   load_schedule(sched, sim);
   Params p;                     // the boot default when there is no schedule (OSTEP §8 whole)
   sim.run(p);

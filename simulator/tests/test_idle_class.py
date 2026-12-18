@@ -6,12 +6,12 @@ when no other-class task is runnable and preempted at once when one wakes, under
 
     python3 simulator/tests/test_idle_class.py [path/to/sim]      # default simulator/src/sim
 
-One workload, run under MLFQ, FIFO, EDF and LOTTERY with the cap null:
+One workload, run under MLFQ, FIFO, EDF and CFS, with no context-switch cost:
 
 - `idler`, declared idle, arrives first with more work than the window holds, so it is runnable
   throughout and holds the lane whenever the algorithm alone would give it;
 - `ui`, a normal task woken every 10 ms for 3 ms — a wake comes while the idler holds the lane;
-- `hog`, a normal task that sleeps 300 ms and then runs 200 ms, a batch-class stretch with no wake
+- `hog`, a normal task that sleeps 300 ms and then runs 200 ms, a CPU-bound stretch with no wake
   in it.
 
 Asserted under each algorithm: no occupancy of the idler overlaps a span over which a normal task
@@ -69,5 +69,45 @@ def test_strict_idle_class(sim):
     return "; ".join(done)
 
 
+def self_switches(tr):
+    """Same-µs run_end(preempt) → run_start of the same task: a preemption that changed nothing. Read
+    on the lines the harness reads — an x_idle_park line falls between the two"""
+    out, prev = [], None
+    for e in bb.kept(tr):
+        if (prev is not None and prev["event"] == "run_end" and prev["reason"] == "preempt"
+                and e["event"] == "run_start" and e["task"] == prev["task"] and e["t"] == prev["t"]):
+            out.append(e["t"])
+        prev = e
+    return out
+
+
+def test_idle_never_preempts(sim):
+    """Stage AK: a task the idle band holds out never preempts. A normal task runs 20 ms and sleeps
+    2 ms; in each gap an idle task runs 1 ms and sleeps 7 ms, so it wakes while the hog holds the lane
+    — at MLFQ's top level, with CFS's sleeper credit — and the algorithm alone would hand it the lane.
+    The band holds it out, so the holder keeps the lane: no run_end(preempt) of the hog at all, and no
+    zero-length self-switch anywhere."""
+    ev = [{"op": "arrive", "t": 0, "id": "hog", "name": "hog", "depart": END,
+           "program": [{"op": "LOOP", "count": "unbounded",
+                        "body": [{"op": "RUN", "us": 20000}, {"op": "SLEEP", "us": 2000}]}]},
+          {"op": "arrive", "t": 0, "id": "tick", "name": "tick", "depart": END, "declared_class": "idle",
+           "program": [{"op": "LOOP", "count": "unbounded",
+                        "body": [{"op": "SLEEP", "us": 7000}, {"op": "RUN", "us": 1000}]}]}]
+    done, failed = [], []
+    for a in bb.ALGORITHMS:
+        tr = bb.run(sim, f"idle-held-{a.lower()}", ev, [bb.entry(a)])
+        wakes = sum(1 for e in tr if e["event"] == "ready" and e["task"] == "tick" and e["cause"] == "sleep_end")
+        pre = [s for t, _s, s, why in bb.occupancies(tr) if t == "hog" and why == "preempt"]
+        ss = self_switches(tr)
+        if wakes < 10:
+            failed.append(f"{a}: only {wakes} idle wakes — the test proves nothing")
+        elif pre or ss:
+            failed.append(f"{a}: the hog preempted {len(pre)} times, {len(ss)} self-switches, first {(pre + ss)[:3]}")
+        else:
+            done.append(f"{a} {wakes} idle wakes, hog never preempted")
+    assert not failed, " | ".join(failed)
+    return "; ".join(done)
+
+
 if __name__ == "__main__":
-    sys.exit(bb.main([("e", test_strict_idle_class)], sys.argv))
+    sys.exit(bb.main([("e", test_strict_idle_class), ("e-held", test_idle_never_preempts)], sys.argv))

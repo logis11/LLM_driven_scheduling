@@ -245,9 +245,10 @@ def test_utilisation_zero_fails_only_where_the_file_has_terms(tmp_path, spec):
 BOOT_CFG = {"algorithm": "MLFQ", "params": {"num_queues": 3, "timeslice_us": 10000,
                                               "timeslice_growth": 2, "boost_interval_us": 100000},
             "batch_bandwidth_cap": None}
-LOTTERY_CFG = {"algorithm": "LOTTERY", "params": {"batch_share": 0.333, "timeslice_us": 10000},
-               "batch_bandwidth_cap": 0.333}
-MLFQ_FLOOR_CFG = {"algorithm": "MLFQ", "params": BOOT_CFG["params"], "batch_bandwidth_cap": 0.05}
+# exp/cfs-weights: two CFS configurations that differ in their weights alone — a reweight is a change
+_CFS = {"sched_latency_us": 6000, "min_granularity_us": 750, "wakeup_granularity_us": 1000}
+LOTTERY_CFG = {"algorithm": "CFS", "params": _CFS, "weights": {"code": 932}}
+MLFQ_FLOOR_CFG = {"algorithm": "CFS", "params": _CFS, "weights": {"code": 100, "python": 10}}
 
 
 def _pair_run(tmp_path, wid, condition, config, seed="", boot="", schedule=True,

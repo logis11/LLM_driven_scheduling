@@ -11,34 +11,39 @@ import tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_SIM = os.path.join(ROOT, "simulator", "src", "sim")
 SLICE = 10000
-# The boot default (harness/boot-defaults/ostep.json) and the other three algorithms at the same
-# granularity (recognition-vocabulary §2)
+# The MLFQ boot default (harness/boot-defaults/ostep.json), FIFO and EDF at the same granularity, and
+# CFS at Linux's defaults (branch exp/cfs-weights: LOTTERY and the batch class are gone)
 PARAMS = {
     "MLFQ": {"num_queues": 3, "timeslice_us": SLICE, "timeslice_growth": 2, "boost_interval_us": 100000},
     "FIFO": {},
     "EDF": {"residual_timeslice_us": SLICE},
-    "LOTTERY": {"timeslice_us": SLICE, "batch_share": 0.15},
+    "CFS": {"sched_latency_us": 6000, "min_granularity_us": 750, "wakeup_granularity_us": 1000},
 }
-ALGORITHMS = ("MLFQ", "FIFO", "EDF", "LOTTERY")
+ALGORITHMS = ("MLFQ", "FIFO", "EDF", "CFS")
 
 
 def sim_path(argv):
     return argv[1] if len(argv) > 1 else DEFAULT_SIM
 
 
-def entry(algorithm, cap=None, t=0, provenance="fallback"):
-    return {"t_us": t, "config": {"algorithm": algorithm, "params": PARAMS[algorithm], "batch_bandwidth_cap": cap},
-            "provenance": provenance}
+def entry(algorithm, t=0, provenance="fallback", weights=None, params=None):
+    config = {"algorithm": algorithm, "params": params or PARAMS[algorithm]}
+    if weights is not None:
+        config["weights"] = weights
+    return {"t_us": t, "config": config, "provenance": provenance}
 
 
-def run(sim, name, events, entries, condition="fixed"):
-    """The trace of `events` under the schedule `entries`, every line parsed. Raises on a non-zero exit."""
+def run(sim, name, events, entries, condition="fixed", ctx_switch_us=0, extra=None):
+    """The trace of `events` under the schedule `entries`, every line parsed. Raises on a non-zero exit.
+    The context-switch cost is 0 unless a test asks for one, so the other tests' lane-time sums stay
+    the RUN demand they assert"""
     with tempfile.TemporaryDirectory() as d:
         w = os.path.join(d, "w.json"); s = os.path.join(d, "s.json"); t = os.path.join(d, "t.jsonl")
         with open(w, "w") as f:
-            json.dump({"meta": {"id": name}, "ground_truth": {}, "events": events}, f)
+            json.dump({"meta": {"id": name}, "ground_truth": {}, "events": events, **(extra or {})}, f)
         with open(s, "w") as f:
-            json.dump({"workload_id": name, "condition": condition, "schedule": entries}, f)
+            json.dump({"workload_id": name, "condition": condition, "schedule": entries,
+                       "context_switch_us": ctx_switch_us}, f)
         run_files(sim, w, s, t)
         return read(t)
 
@@ -97,10 +102,6 @@ def cpu_reached(trace, task, amount):
             return start + (amount - got)
         got += end - start
     return None
-
-
-def parks(trace, task):
-    return [e["t"] for e in trace if e["event"] == "x_cap_park" and e["task"] == task and e["in"]]
 
 
 def kept(trace):

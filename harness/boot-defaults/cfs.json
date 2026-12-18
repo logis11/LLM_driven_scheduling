@@ -1,0 +1,4 @@
+{
+ "algorithm": "CFS",
+ "params": {"sched_latency_us": 6000, "min_granularity_us": 750, "wakeup_granularity_us": 1000}
+}

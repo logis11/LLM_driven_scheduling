@@ -1,68 +1,73 @@
 #!/usr/bin/env python3
-"""The recognition daemon — a running skeleton.
+"""The recognition daemon — branch `exp/cfs-weights`: the recognizer weighs processes.
 
     daemon.py --workload WORKLOAD.json
-              --condition fixed|oracle|oracle_attribute_flipped|random
+              --condition fixed|random|focus|llm|oracle
               --telemetry focus|names
-              --driver-table TABLE.yaml --boot-default BOOT.json
-              --out-schedule SCHEDULE.json --out-log LOG.json [--seed N]
+              --boot-default BOOT.json
+              --out-schedule SCHEDULE.json --out-log LOG.json
+              [--seed N]                       # random only
+              [--responses CACHE.jsonl]        # llm only: the record/replay store
+              [--model ID] [--effort LEVEL]    # llm only
+              [--offline]                      # llm only: a cache miss is an error, never a call
+              [--oracle WEIGHTS.json]          # oracle only: the searched weights (harness/tools/weight_oracle.py)
+              [--context-switch-us N]          # written into the schedule for the simulator
 
-One invocation is one run: one workload file x one condition x one telemetry
-shape x (for a drawing condition) one seed. Every flag is required, there are no
-positional arguments and no defaults, the two outputs are written only to the
-paths given, and exit 0 means both were written (the invocation contract,
-`docs/data-contracts.md` §11; the 2026-09-11 memo). Nothing is written to
-standard output; diagnostics go to standard error.
+On `main` the recognizer named a (mode, background_wanted) pair and a driver table turned it into an
+algorithm, params and a batch-class cap. On this branch there is no table and no batch class: the
+scheduler is CFS throughout, and what the recognizer says at each query point is how much each
+running process matters — a weight per process name on the cgroup v2 `cpu.weight` scale (1–10000,
+100 the default, nice 0). CFS shares the lane in proportion to those weights. Only the weights
+change from one schedule entry to the next; the algorithm and its params are the boot default's.
 
-The pipeline is the one the daemon guide draws (`docs/daemon/daemon-guide.md` §1):
+The pipeline is the one the daemon guide draws, the driver table taken out:
 
-    workload --> visible projection --> telemetry snapshots --> recognizer
-             --> validator --> config mapper --> config schedule + recognition log
+    workload --> visible projection --> telemetry snapshots --> recognizer (weights)
+             --> validator (names, range) --> config (boot CFS + weights)
+             --> config schedule + recognition log
 
-What this skeleton implements: the four conditions the RQ0 runs need that take
-no model — `fixed` (the boot default alone), `oracle` (reads the answer key),
-`oracle_attribute_flipped` (reads the answer key and negates its
-`background_wanted`: the mode held, the attribute flipped — the compared arm of
-the third RQ0 gate, sub-task 13.5) and `random` (a seeded draw over the driver
-table's rows). The five remaining
-conditions of the guide's §4 table — `shipped_catalogue`, `strongest_name_table`,
-`llm_vocab`, `llm_algo`, `llm_full` — are refused with a non-zero exit, as rule 9
-of the invocation contract asks, and each is one `Recognizer` away: the seat is
-`RECOGNIZERS` below, a function from a telemetry snapshot to a proposal.
+Conditions:
 
-Not here, and deliberately: no LLM client, no record/replay store, no hold time
-or hysteresis, and no clamping path. The validator seat exists and the four
-conditions above pass through it, but since their proposals are composed from the
-driver table they are valid by construction, so only `unmodified` and `fallback`
-are ever emitted. A `clamped` or `held` answer needs the recognizer that can
-produce one.
+| condition | what it proposes at each query point |
+|---|---|
+| `fixed`  | nothing: the boot default alone, every task at 100 — the control |
+| `random` | a seeded draw per name: a nice value uniform in [-20, 19], converted as cgroup v2 does |
+| `focus`  | the focus holder's name at FOCUS_WEIGHT, the rest at 100 — the foreground boost shipping desktops use; nothing under `--telemetry names` |
+| `llm`    | Claude reads the snapshot and answers a weight per name (structured output) |
+| `oracle` | the weights a search found best for this file (`harness/tools/weight_oracle.py`): at each query point, a weight per running name — the recognizer's own action space — chosen to maximise the file's scoring terms against `fixed`. It reads the searched file, never the ground truth |
 
-Verified byte-identical to the harness's reference mock
-(`harness/tools/tests/mocks/daemon.py`) over the core set under every
-condition it implements and both telemetry shapes; see `README.md`.
+`llm` keeps every answer in a record/replay store (`--responses`, JSON lines keyed by the SHA-256 of
+the model, effort and prompt), so a rerun reads the store and is byte-identical without the network;
+`--offline` refuses a miss. Entries are stamped at their query point (`latency_us` 0, as on `main`):
+the model's real latency is logged, not simulated.
+
+Every required flag must be given, nothing goes to standard output, and exit 0 means both files were
+written (`docs/data-contracts.md` §11).
 """
 
 import argparse
+import hashlib
 import json
+import os
 import pathlib
 import random
 import sys
+import time
 from collections import Counter, defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 
-from drivertable.config_schema import ALGORITHMS, CAP_RANGE, check_params  # noqa: E402
+from schedconfig.config_schema import (WEIGHT_DEFAULT, WEIGHT_RANGE, check_params,  # noqa: E402
+                                       check_weights, nice_to_cpu_weight)
 
-try:
-    import yaml
-except ImportError:                                    # pragma: no cover
-    yaml = None
-
-CONDITIONS = ("fixed", "oracle", "oracle_attribute_flipped", "random")
-UNIMPLEMENTED = ("shipped_catalogue", "strongest_name_table",
-                 "llm_vocab", "llm_algo", "llm_full")
+CONDITIONS = ("fixed", "random", "focus", "llm", "oracle")
 DRAWING = ("random",)                   # the conditions that take a seed
 TELEMETRY = ("focus", "names")          # the shapes of §5 rule 6
+FOCUS_WEIGHT = nice_to_cpu_weight(-10)  # 932: Windows-style foreground boost, as a nice -10
+DEFAULT_MODEL = "claude-opus-5-5"
+# the models with a server-side refusal fallback; the rest are called without one
+FALLBACK_MODELS = ("claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5")
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
 
 class DaemonError(ValueError):
@@ -77,8 +82,8 @@ def projection(doc) -> dict:
     sees, its declared class and its pinned lifetime times, plus the focus
     intervals the focus track gives it. A spawn table's children are folded by
     name and class under their parent — they enter telemetry with the parent and
-    never leave. `ground_truth` is not read here: only the oracle may read it,
-    and it reads it from the document itself.
+    never leave. `ground_truth` is not read here, and on this branch no
+    condition reads it.
 
     A replayed application (13.3, changelog D9) is its listed processes: one
     entry per `processes` entry with pinned times, a process none of whose
@@ -183,175 +188,261 @@ def snapshots(proj, telemetry="focus") -> list:
     return out
 
 
-# ------------------------------------------------------------- driver table
-
-def read_driver_table(path):
-    """The driver table indexed by (mode, background_wanted). The table is
-    인지오's artifact and this tree only reads it; its shape is checked by
-    `make lint`, not here."""
-    if yaml is None:
-        raise DaemonError("PyYAML is needed to read the driver table "
-                          "(pip install -r tools/requirements.txt)")
-    try:
-        doc = yaml.safe_load(pathlib.Path(path).read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
-        raise DaemonError(f"driver table {path}: {exc}") from exc
-    rows = {}
-    for row in (doc or {}).get("rows") or []:
-        rows[(row["mode"], bool(row["background_wanted"]))] = row
-    if not rows:
-        raise DaemonError(f"driver table {path}: no rows")
-    return rows
-
-
-def compose(row) -> dict:
-    """The configuration a `system`-only condition receives from a row: the row's
-    default algorithm, that entry's params, and the row's cap (§10).
-
-    Composed through the **canonical bytes** — `sort_keys=True`, every key in one
-    order — because that string is what `tools/drivertable/lint.py`'s `compose`
-    and the harness's `compose_row` produce, and what the pair check between them
-    pins. Writing the dict out in insertion order instead would put the same
-    configuration in the schedule under a different spelling."""
-    algorithm = row["default"]
-    config = {"algorithm": algorithm,
-              "params": row["entries"][algorithm]["params"],
-              "batch_bandwidth_cap": row["batch_bandwidth_cap"]}
-    return json.loads(json.dumps(config, sort_keys=True, separators=(",", ":")))
-
-
 # --------------------------------------------------------- the recognizer seat
+#
+# A recognizer is a function (snapshot, ctx) -> (proposal, source): `proposal` is {"weights": {name:
+# number}} or None (nothing to say: the entry falls back to the boot default), `source` what the log
+# keeps of how it was reached.
+
+def snapshot_names(snap):
+    return [p["name"] for p in snap["processes"]]
+
 
 def recognize_fixed(_snap, _ctx):
-    """`fixed` consults no recognizer at all: it is the control condition, the
-    boot default for the whole run. It never reaches here — `run` returns its
-    one-entry schedule before the walk — and is listed so the table of
-    conditions is complete."""
+    """`fixed` consults no recognizer: `run` returns its one-entry schedule before the walk."""
     return None, None
 
 
-def recognize_oracle(snap, ctx):
-    """`oracle` reads the answer key: the ground-truth segment covering the query
-    point gives the mode and the attribute directly. Where the answer is
-    undefined — an `ambiguous` segment, or the terminal snapshot, which no
-    segment covers (§5 rule 4) — it proposes nothing and the entry falls back."""
-    seg = next((s for s in ctx["segments"]
-                if int(s["t_start"]) <= snap["t_us"] < int(s["t_end"])), None)
-    attrs = (seg or {}).get("attributes") or {}
-    if seg is None or "background_wanted" not in attrs:
-        return None, {"segment": seg}
-    return ({"system": {"mode": seg["mode"],
-                        "background_wanted": bool(attrs["background_wanted"])}},
-            {"segment": seg})
+def recognize_random(snap, ctx):
+    """A nice value per name, uniform over [-20, 19], from the seed alone — the floor a recognizer
+    has to beat. Names are drawn in the snapshot's sorted order, so a seed gives one sequence."""
+    draws = {n: ctx["rng"].randint(-20, 19) for n in snapshot_names(snap)}
+    return {"weights": {n: nice_to_cpu_weight(v) for n, v in draws.items()}}, {"nice": draws}
 
 
-def recognize_oracle_attribute_flipped(snap, ctx):
-    """`oracle_attribute_flipped` reads the answer key as `oracle` does and
-    answers the ground truth's mode with `background_wanted` negated, at every
-    query point (sub-task 13.5, decisions 1 and 2): the mode held, the attribute
-    flipped. Where `oracle` proposes nothing — no covering segment, or one with no
-    `background_wanted` — it proposes nothing either and the entry falls back."""
-    proposal, source = recognize_oracle(snap, ctx)
-    if proposal is None:
+def recognize_focus(snap, _ctx):
+    """The focus holder at FOCUS_WEIGHT, the rest at the default: what a desktop's foreground boost
+    does without any reading of the workload. Under `names` telemetry there is no holder to see."""
+    holder = snap.get("focus")
+    if holder is None:
+        return None, {"focus": None}
+    return {"weights": {n: (FOCUS_WEIGHT if n == holder else WEIGHT_DEFAULT)
+                        for n in snapshot_names(snap)}}, {"focus": holder}
+
+
+# ----------------------------------------------------------------- the LLM
+
+SYSTEM_PROMPT = f"""You configure the CPU scheduler of a personal computer. It runs Linux's CFS: every \
+process has a weight, and when several want the CPU at once each receives CPU time in proportion to \
+its weight. A process that is not asking for CPU loses nothing to the others; weights matter only \
+under contention.
+
+You are shown the processes running right now — their names, how many instances of each, and, when \
+known, which one holds the user's focus. First work out what the machine is being used for. Then \
+give every listed process name a weight on the cgroup cpu.weight scale: an integer from \
+{WEIGHT_RANGE[0]} to {WEIGHT_RANGE[1]}, where {WEIGHT_DEFAULT} is the default (nice 0).
+
+- Raise the processes whose delay the user would notice: what they interact with, what plays \
+audio or video, what renders frames, and background work the user is actively waiting on.
+- Lower the background work the user is not waiting on, so it yields under contention.
+- Leave system services and anything you cannot place at {WEIGHT_DEFAULT}.
+- A ratio is what matters: 1000 against 100 gives ten times the CPU under contention.
+
+Answer with every listed name exactly as written, once each, and a one-sentence reading of what the \
+machine is doing."""
+
+RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "reading": {"type": "string"},
+        "weights": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"name": {"type": "string"}, "weight": {"type": "integer"}},
+            "required": ["name", "weight"], "additionalProperties": False}},
+    },
+    "required": ["reading", "weights"],
+    "additionalProperties": False,
+}
+
+
+def llm_prompt(snap):
+    """The user turn: the snapshot as the recognizer sees it, one line per name, sorted (§5 rule 3)."""
+    lines = [f"- {p['name']}" + (f" (x{p['count']})" if p["count"] > 1 else "") for p in snap["processes"]]
+    focus = ("Focus: " + (snap["focus"] or "none")) if "focus" in snap else "Focus: not shown"
+    return "Running processes:\n" + "\n".join(lines) + "\n" + focus
+
+
+class ResponseStore:
+    """The record/replay store: one JSON line per answer, keyed by the SHA-256 of what was asked.
+    A hit is read back verbatim, so a rerun needs no network and gives the same bytes."""
+
+    def __init__(self, path, offline):
+        self.path, self.offline, self.rows = path, offline, {}
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip():
+                        row = json.loads(line)
+                        self.rows[row["key"]] = row
+
+    @staticmethod
+    def key(model, effort, prompt):
+        return hashlib.sha256(json.dumps([model, effort, SYSTEM_PROMPT, prompt]).encode()).hexdigest()
+
+    def get(self, key):
+        return self.rows.get(key)
+
+    def put(self, row):
+        self.rows[row["key"]] = row
+        if self.path:
+            with open(self.path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def call_claude(model, effort, prompt):
+    """One structured-output request. Returns (answer dict or None, the stop reason, usage, ms).
+    Refusals fall back server-side (`fallbacks: "default"`) on the models that have it; a final refusal
+    or a cut-off answer returns None, and the entry falls back to the boot default."""
+    try:
+        import anthropic
+    except ImportError as exc:                                   # pragma: no cover
+        raise DaemonError("the llm condition needs the anthropic SDK "
+                          "(pip install -r tools/requirements.txt)") from exc
+    client = anthropic.Anthropic()
+    t0 = time.monotonic()
+    request = dict(model=model, max_tokens=16000, system=SYSTEM_PROMPT,
+                   output_config={"effort": effort, "format": {"type": "json_schema", "schema": RESPONSE_SCHEMA}},
+                   messages=[{"role": "user", "content": prompt}])
+    try:
+        if model in FALLBACK_MODELS:      # server-side refusal fallback where the model has one
+            response = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"],
+                                                   fallbacks="default", **request)
+        else:                             # Claude Haiku 5.5 has none: a refusal falls back to the boot default
+            response = client.messages.create(**request)
+    except anthropic.APIConnectionError as exc:
+        raise DaemonError(f"llm: cannot reach the API: {exc}") from exc
+    except anthropic.APIStatusError as exc:
+        raise DaemonError(f"llm: the API answered {exc.status_code}: {exc.message}") from exc
+    ms = int((time.monotonic() - t0) * 1000)
+    usage = {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}
+    if response.stop_reason != "end_turn":
+        return None, response.stop_reason, usage, ms
+    text = next((b.text for b in response.content if b.type == "text"), None)
+    try:
+        return json.loads(text), response.stop_reason, usage, ms
+    except (TypeError, json.JSONDecodeError):
+        return None, "unparsable", usage, ms
+
+
+def recognize_llm(snap, ctx):
+    if not snap["processes"]:                  # nothing running: nothing to weigh, nothing to ask
+        return {"weights": {}}, {"skipped": "no process running"}
+    prompt = llm_prompt(snap)
+    store, model, effort = ctx["store"], ctx["model"], ctx["effort"]
+    key = ResponseStore.key(model, effort, prompt)
+    row = store.get(key)
+    hit = row is not None
+    if not hit:
+        if store.offline:
+            raise DaemonError(f"--offline and no stored answer for the snapshot at t={snap['t_us']}")
+        answer, stop, usage, ms = ctx["call"](model, effort, prompt)
+        row = {"key": key, "model": model, "effort": effort, "prompt": prompt,
+               "answer": answer, "stop_reason": stop, "usage": usage, "latency_ms": ms}
+        store.put(row)
+    source = {"model": model, "effort": effort, "cache_hit": hit, "key": key,
+              "stop_reason": row["stop_reason"], "latency_ms": row["latency_ms"],
+              "reading": (row["answer"] or {}).get("reading")}
+    if row["answer"] is None:
         return None, source
-    system = proposal["system"]
-    return ({"system": {"mode": system["mode"],
-                        "background_wanted": not system["background_wanted"]}},
-            source)
+    weights = {}
+    for item in row["answer"].get("weights") or []:
+        weights[item.get("name")] = item.get("weight")   # a repeated name: the last answer stands
+    return {"weights": weights}, source
 
 
-def recognize_random(_snap, ctx):
-    """`random` draws a row uniformly, from the seed and nothing else: the floor
-    a real recognizer has to beat. The rows are sorted before the draw so the
-    same seed gives the same sequence on any machine."""
-    ordered = ctx["ordered_rows"]
-    draw = ctx["rng"].randrange(len(ordered))
-    mode, wanted = ordered[draw]
-    return ({"system": {"mode": mode, "background_wanted": wanted}},
-            {"draw": draw, "row": {"mode": mode, "background_wanted": wanted}})
+def recognize_oracle(snap, ctx):
+    """The searched weights for this query point. The search ran on this file's own snapshots, so a query
+    point it has no entry for is a mismatch — another file, or a projection that has changed since."""
+    by_t = ctx["oracle"]
+    if snap["t_us"] not in by_t:
+        raise DaemonError(f"the oracle file has no entry at the query point t={snap['t_us']}")
+    return {"weights": dict(by_t[snap["t_us"]])}, {"oracle": "searched"}
 
 
-RECOGNIZERS = {"fixed": recognize_fixed,
-               "oracle": recognize_oracle,
-               "oracle_attribute_flipped": recognize_oracle_attribute_flipped,
-               "random": recognize_random}
+def read_oracle(path, wid):
+    """{t_us: weights} from a weight_oracle.py output, checked to be this workload's."""
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    if doc.get("workload_id") != wid:
+        raise DaemonError(f"oracle file {path} is for {doc.get('workload_id')!r}, not {wid!r}")
+    return {int(e["t_us"]): e["weights"] for e in doc["entries"]}
+
+
+RECOGNIZERS = {"fixed": recognize_fixed, "random": recognize_random,
+               "focus": recognize_focus, "llm": recognize_llm, "oracle": recognize_oracle}
 
 
 # ------------------------------------------------------------- the validator
 
-def validate(config):
-    """The validator seat (`docs/recognition-vocabulary.md` §2, the five rules),
-    run on the composed configuration the simulator will receive — not on the raw
-    proposal block. This skeleton only ever sees configurations composed from the
-    driver table, so a violation here is a broken table rather than a bad answer,
-    and it is raised instead of being clamped: the conditions that can produce a
-    `clamped` or `held` entry are the ones not implemented yet.
+def validate(proposal, snap):
+    """The proposal's weights against the snapshot: a name not running is dropped, a weight is
+    rounded to an integer and clamped into WEIGHT_RANGE, and anything not a number is dropped.
+    Returns (weights, provenance): `unmodified` when nothing had to change, `clamped` otherwise.
+    A name left out keeps the default weight — that is not a change."""
+    running = set(snapshot_names(snap))
+    out, changed = {}, False
+    for name, w in (proposal.get("weights") or {}).items():
+        if name not in running or isinstance(w, bool) or not isinstance(w, (int, float)):
+            changed = True
+            continue
+        v = min(max(int(round(w)), WEIGHT_RANGE[0]), WEIGHT_RANGE[1])
+        changed |= v != w
+        out[name] = v
+    return dict(sorted(out.items())), ("clamped" if changed else "unmodified")
 
-    Returns the provenance to record, which for a legal configuration is
-    `unmodified`."""
-    algorithm = config.get("algorithm")
-    if algorithm not in ALGORITHMS:
-        raise DaemonError(f"driver table composed an unknown algorithm {algorithm!r}")
-    violations = check_params(algorithm, config.get("params") or {})
-    if violations:
-        raise DaemonError(f"{algorithm}: " + "; ".join(violations))
-    cap = config.get("batch_bandwidth_cap")
-    if cap is not None and not CAP_RANGE[0] <= cap <= CAP_RANGE[1]:
-        raise DaemonError(f"batch_bandwidth_cap {cap} outside "
-                          f"[{CAP_RANGE[0]}, {CAP_RANGE[1]}]")
-    return "unmodified"
+
+def compose(boot, weights):
+    """The configuration an entry carries: the boot default's CFS and params, these weights."""
+    config = {"algorithm": "CFS", "params": boot["params"], "weights": weights}
+    errors = check_params("CFS", config["params"]) + check_weights("CFS", weights)
+    if errors:
+        raise DaemonError("composed an invalid configuration: " + "; ".join(errors))
+    return config
 
 
 # ------------------------------------------------------------------- the run
 
-def run(doc, condition, table, boot, seed=None, telemetry="focus"):
-    """(config schedule, recognition log) for one workload under one condition and
-    one telemetry shape.
-
-    The schedule's first entry is always the boot default at t = 0 with
-    provenance `fallback` (§7); after it, **every query point yields exactly one
-    entry**, so the provenance breakdown is computable from the schedule alone.
-    These conditions have no inference to wait for, so an entry is stamped
-    at its query point (`latency_us` 0, §8) — which means the t = 0 answer lands
-    on the same microsecond as the boot entry and, by the Order rule, after it.
-    """
+def run(doc, condition, boot, seed=None, telemetry="focus", llm=None, context_switch_us=None, oracle=None):
+    """(config schedule, recognition log) for one workload under one condition and one telemetry
+    shape. The first entry is the boot default at t = 0, `fallback`; after it every query point
+    yields exactly one entry (§7). `llm` is the llm condition's context: {store, model, effort,
+    call}, `call` the function that asks the model (a stub in the tests)."""
     if telemetry not in TELEMETRY:
         raise DaemonError(f"telemetry shape {telemetry!r}: one of {', '.join(TELEMETRY)}")
-    if condition in UNIMPLEMENTED:
-        raise DaemonError(f"condition {condition!r} is not implemented in this daemon yet; "
-                          f"it implements {', '.join(CONDITIONS)}")
     if condition not in CONDITIONS:
-        raise DaemonError(f"condition {condition!r}: unknown")
+        raise DaemonError(f"condition {condition!r}: one of {', '.join(CONDITIONS)}")
     if condition in DRAWING and seed is None:
         raise DaemonError(f"condition {condition!r} draws and needs a seed")
     if condition not in DRAWING and seed is not None:
         raise DaemonError(f"condition {condition!r} does not draw; no seed belongs")
+    if condition == "llm" and llm is None:
+        raise DaemonError("condition 'llm' needs --responses (the record/replay store)")
+    if (condition == "oracle") != (oracle is not None):
+        raise DaemonError("--oracle belongs to the oracle condition, and the oracle condition needs it")
+    if condition != "fixed" and boot.get("algorithm") != "CFS":
+        raise DaemonError(f"condition {condition!r} reweights CFS; the boot default is {boot.get('algorithm')!r}")
 
     wid = workload_id(doc)
     schedule = {"workload_id": wid, "condition": condition,
                 "schedule": [{"t_us": 0, "config": boot, "provenance": "fallback"}]}
+    if context_switch_us is not None:
+        schedule["context_switch_us"] = context_switch_us
     log = {"workload_id": wid, "condition": condition, "seed": seed,
            "telemetry": telemetry, "queries": []}
     if condition == "fixed":
-        return schedule, log       # no recognizer, no query points, one entry
+        return schedule, log
 
-    ctx = {"segments": doc.get("ground_truth") or [],
-           "ordered_rows": sorted(table),
-           "rng": random.Random(seed)}
+    ctx = {"rng": random.Random(seed), "oracle": oracle, **(llm or {})}
     recognizer = RECOGNIZERS[condition]
     for snap in snapshots(projection(doc), telemetry):
         proposal, source = recognizer(snap, ctx)
-        row = None
-        if proposal is not None:
-            system = proposal["system"]
-            row = table.get((system["mode"], bool(system["background_wanted"])))
-        if row is None:            # nothing proposed, or a row the table cannot serve
-            proposal, provenance, config = None, "fallback", boot
+        if proposal is None:
+            config, provenance, weights = boot, "fallback", None
         else:
-            config = compose(row)
-            provenance = validate(config)
+            weights, provenance = validate(proposal, snap)
+            config = compose(boot, weights)
         log["queries"].append({"t_set_change": snap["t_us"], "telemetry": snap,
-                               "proposal": proposal, "validation": provenance,
+                               "proposal": proposal, "weights": weights, "validation": provenance,
                                "latency_us": 0, "source": source})
         schedule["schedule"].append({"t_us": snap["t_us"], "config": config,
                                      "provenance": provenance})
@@ -369,20 +460,34 @@ def main(argv=None) -> int:
     ap.add_argument("--workload", required=True, help="canonical workload file")
     ap.add_argument("--condition", required=True)
     ap.add_argument("--telemetry", required=True, choices=TELEMETRY)
-    ap.add_argument("--driver-table", required=True, dest="driver_table")
     ap.add_argument("--boot-default", required=True, dest="boot_default")
     ap.add_argument("--out-schedule", required=True, dest="out_schedule")
     ap.add_argument("--out-log", required=True, dest="out_log")
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--responses", default=None, help="llm: the record/replay store (JSON lines)")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help=f"llm: the model (default {DEFAULT_MODEL})")
+    ap.add_argument("--effort", default="medium", choices=EFFORTS, help="llm: output_config.effort")
+    ap.add_argument("--offline", action="store_true", help="llm: refuse a store miss instead of calling")
+    ap.add_argument("--oracle", default=None, help="oracle: the searched weights (weight_oracle.py output)")
+    ap.add_argument("--context-switch-us", type=int, default=None, dest="context_switch_us",
+                    help="the simulator's context-switch cost, written into the schedule")
     args = ap.parse_args(argv)
     try:
+        if args.condition != "llm" and (args.responses or args.offline):
+            raise DaemonError("--responses and --offline belong to the llm condition")
+        if args.context_switch_us is not None and not 0 <= args.context_switch_us <= 1000:
+            raise DaemonError("--context-switch-us must be in [0, 1000]")
         with open(args.workload, "r", encoding="utf-8") as f:
             doc = json.load(f)
         with open(args.boot_default, "r", encoding="utf-8") as f:
             boot = json.load(f)
-        table = read_driver_table(args.driver_table)
-        schedule, log = run(doc, args.condition, table, boot,
-                            seed=args.seed, telemetry=args.telemetry)
+        llm = None
+        if args.condition == "llm" and args.responses:
+            llm = {"store": ResponseStore(args.responses, args.offline), "model": args.model,
+                   "effort": args.effort, "call": call_claude}
+        oracle = read_oracle(args.oracle, workload_id(doc)) if args.oracle else None
+        schedule, log = run(doc, args.condition, boot, seed=args.seed, telemetry=args.telemetry,
+                            llm=llm, context_switch_us=args.context_switch_us, oracle=oracle)
     except (DaemonError, OSError, ValueError, KeyError) as exc:
         print(f"daemon: {exc}", file=sys.stderr)
         return 1

@@ -23,20 +23,25 @@ Each phase's full section, its sub-tasks and what landed, as it closed: `_dev/TO
 - **Phase 13 — The merged foregrounds and the RQ0 gate asked again** · done 2026-12-17, 13.6 to 13.9 closed without being done for the pivot (Phase 14) · spec `_dev/docs/spec/jioh/phase-13-the-merged-foregrounds-and-the-rq0-gate-asked-again.md`
 
 ### Phase 14 — The pivot [WIP]
-Decided by 인지오, agreed with 인경민 (2026-12-17). The code, the dataset and the docs changed to the new direction, so that research resumes on it when the phase ends.
+Spec: `_dev/docs/spec/jioh/phase-14-the-pivot.md`. Decided by 인지오, agreed with 인경민 (2026-12-17). The code, the dataset and the docs changed to the new direction, so that research resumes on it when the phase ends.
 
 The direction:
 - The claim: the LLM tells who matters now, so Linux divides the CPU better. The LLM no longer picks a scheduling algorithm.
 - The LLM must beat the whole-app focus rule, which raises every process of the application holding the focus.
 - A single core is the main experiment; a multi-core result on real Linux is added at the paper's completion.
 
-What changes:
-- The simulator
-- The dataset
-- The daemon and the LLM's input and output
-- The harness and the experiment specs
-- The docs, the contracts and the proposal
-- This TODO's Backlog, read again under the new direction
+14.1 comes first. 14.3 and 14.4 need no code and can run beside any other sub-task. 14.10 and 14.11 wait on 인경민's EEVDF.
+- [ ] **14.1** The merge — 인경민's branch `exp/cfs-weights` merged into `main`, and the harness tests the merge breaks repaired (decision 5)
+- [ ] **14.2** The contracts — what the LLM is shown: each process's name, command line and parent, and the focus holder (decision 4); what the daemon hands the simulator: a nice value per process, a child inheriting its parent's, the points where the LLM is asked again (decision 6); settled first, as 인경민's EEVDF is built against it
+- [ ] **14.3** The ground-truth criteria — who started a job and how long it takes, citing Apple's quality-of-service classes and Android's background work guidance, the latter verified and added to `docs/references.md`; fixed before the dataset is built (decision 9)
+- [ ] **14.4** The combined rule — written and fixed before the dataset is built (decision 10)
+- [ ] **14.5** The dataset's material — command lines and parents in what the LLM is shown; the lists of applications and jobs chosen; the jobs the dataset does not have measured (decisions 4, 7); after 14.2 and 14.3
+- [ ] **14.6** The eleven shapes — built from the lists, the existing 51 core files each in the shape it falls in (decision 7); after 14.5
+- [ ] **14.7** The daemon — the new input, the nice values as output, the seven conditions (decisions 2, 3, 10); after 14.2 and 14.4
+- [ ] **14.8** The harness — the measures and the share of the harm removed, the report per situation and per shape with no overall average, the old judging apparatus removed (decisions 8, 11); after 14.1
+- [ ] **14.9** The docs — the proposal, the contracts, the claims and the guides rewritten to the paper about dividing the CPU, the research questions' wording settled (decision 1); this TODO's Backlog read again under the new direction
+- [ ] **14.10** The end check — a few situations of each of the eleven shapes run end to end under all seven conditions (decision 12)
+- [ ] **14.11** The simulator compared with real Linux on the same situations (decision 12)
 
 ### Backlog
 - The mock daemon's graded-set count stale — `harness/tools/tests/test_mock_daemon.py`, `test_oracle_over_the_coreset_reproduces_the_measured_graded_set`, fails on `main`: the oracle over the core set gives 164 graded points where the test holds 147 (terminal 51 and ambiguous 19 as held); found by the harness suite in sub-task 13.6 (2026-12-11), failing without 13.6's change. Whether the count moved with the corrected dataset (13.3) or the 13.5 change is not read; the test's expected count is restated or the cause fixed once that is known

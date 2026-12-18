@@ -1,0 +1,112 @@
+# Phase 14 — The pivot
+
+Phase 14 of 인지오's section of `_dev/TODO.md`, decided on 2026-12-17 and 2026-12-18: the code, the dataset and the docs changed to the new direction, so that research resumes on it when the phase ends. The direction, decided by 인지오 and agreed with 인경민 (2026-12-17): the LLM tells who matters now, so Linux divides the CPU better; the LLM no longer picks a scheduling algorithm; the LLM must beat the whole-app focus rule, which raises every process of the application holding the focus; a single core is the main experiment, and a multi-core result on real Linux is added at the paper's completion.
+
+## Scope
+
+- 인경민's branch `exp/cfs-weights` merged into `main`, and the tests the merge breaks repaired.
+- The ground-truth criteria, written before the dataset is built.
+- The combined rule, written and fixed before the dataset is built.
+- The dataset: command lines and parents in what the LLM is shown, the eleven shapes, the jobs the dataset does not have measured.
+- The daemon: the new input, the nice values as output, the seven conditions.
+- The harness: the new measures, the report per shape, the old judging apparatus removed.
+- The docs: the proposal, the contracts, the claims, the guides.
+- The end check: a few situations of each of the eleven shapes run end to end under all seven conditions.
+- The simulator compared with real Linux on the same situations.
+
+Out of scope: the main experiment; the choice of the model or models the main result is reported on; the multi-core measurement on real Linux.
+
+## Locked decisions
+
+### 1. The paper is about dividing the CPU
+
+The research is about scheduling alone. The sixteen modes and the shared vocabulary are removed, with the research question that evaluated the vocabulary and the grading of the mode. The LLM's one-line reading of the situation is kept, read when an answer is wrong and by no setting. The existing files' mode labels stay as descriptive tags and are not graded.
+
+The research questions become, their wording settled when the docs are rewritten: reading, whether the LLM reads who is waited for; effect, whether that reading divides the CPU better than the rules and does no harm where nothing competes; delegation, whether handing the LLM the number is better than asking it only whether a process can give way; time, what the seconds an answer takes cost.
+
+### 2. The LLM answers a nice value per process
+
+The main experiment: the LLM gives each process a nice value. A second condition asks it only whether a process can give way now or cannot, a process that can give way set to `SCHED_IDLE` and the rest left at the default.
+
+### 3. The main experiment uses a general LLM
+
+The open decision models tested on 2026-12-17 did not solve the task (`_dev/research/jioh/decision-model-tests/README.md`). A decision model fine-tuned on our own data is follow-up research.
+
+### 4. The LLM is shown the process tree, the command lines and the focus
+
+Each process's name, command line and parent, and the process holding the focus. The comparison rules see the same. No condition shows names alone. CPU usage and run time are not shown.
+
+### 5. The simulator models EEVDF
+
+EEVDF is the one scheduler the simulator models. 인경민's branch `exp/cfs-weights` is merged into `main` first; 인지오 then works on `main` and 인경민 on a branch of their own, where 인경민 implements EEVDF.
+
+### 6. A nice value belongs to a process, and a child inherits it
+
+A nice value is set on one process, named by its id, not by its name. A child starts with its parent's value. The LLM is asked again when a program starts, when the user closes one, and when the focus moves; until its answer arrives the earlier values stay in force.
+
+### 7. The dataset holds all eleven shapes
+
+A shape is whether an application is in use in front (앞에서 쓰는 앱), and which heavy jobs run behind it: none, one or two, each a job the user is waiting for (기다리는 작업) or one that can be put off (미뤄도 되는 작업). Leaving out the shape with nothing at all, eleven:
+
+| Jobs behind | With an application in front | Without |
+|---|---|---|
+| none | one shape | none |
+| one waited for | one | one |
+| one that can be put off | one | one |
+| one waited for and one that can be put off | one | one |
+| two waited for | one | one |
+| two that can be put off | one | one |
+
+Every shape is built from the same lists of applications and jobs, the lists chosen in the dataset's own task. The existing 51 core files stay, each in the shape it falls in, and only the empty shapes are built new.
+
+### 8. Results are reported per shape, with no overall average
+
+How often each shape occurs on a real desktop is not known, so no average over shapes is given. The centre of the report is the effect where a waited-for job and a job that can be put off compete; the other shapes are measured as well. The claim is limited to what the shapes show: where what matters is contested the LLM is compared with the rules, and elsewhere with the Linux default.
+
+### 9. The ground truth comes from criteria fixed before the dataset is built
+
+The criteria cite Apple's quality-of-service classes and Android's background work guidance, and every label is given by them alone. No person outside or inside the team is asked to label.
+
+| Who started it | How long it takes | Label |
+|---|---|---|
+| the user | short, within minutes | waited for |
+| the user | long, hours | can be put off |
+| not the user | any | can be put off |
+| the user | real time, as a recording | waited for |
+
+Jobs in between are left out of the lists. What the two sources do not state is labelled design in the paper.
+
+### 10. Seven conditions, the combined rule the strongest opponent
+
+| Condition | What it does |
+|---|---|
+| the Linux default | nothing |
+| the whole-app focus rule | raises every process of the application holding the focus |
+| the CachyOS catalogue | gives the nice values the shipped catalogue gives |
+| the combined rule (종합 규칙) | below |
+| the LLM, two answers | can give way or cannot (decision 2) |
+| the LLM, nice values | the main experiment |
+| the ground truth | lowers the jobs the criteria label as ones that can be put off |
+
+The combined rule sees what the LLM sees and joins the rules a person can write: the application holding the focus raised; a job started from a terminal raised and one started by a system service lowered; well-known programs judged by name, some by words of their command line. It is written and fixed before the dataset is built. The nice values a rule uses are tried at several settings, and the LLM is compared with the setting most favourable to the rule.
+
+### 11. The measures are fixed beforehand, and no pass line is set
+
+| Work | Measure |
+|---|---|
+| the application in front | the time to respond to an input; for a game or a video, the share of late frames |
+| a waited-for job | the time to finish; for a recording, the share of frames missed |
+| a job that can be put off | when it finishes, reported and not scored |
+
+A condition's score is the share of the harm it removes, the harm being the Linux default's measure less the measure of the work running alone. What is measured, how it is computed, what it is compared with and how it is reported are fixed before any run. No threshold decides a result: the measured values are reported as they are, per situation and per shape. The old judging apparatus is removed.
+
+A late frame is one that takes longer than one period of the display.
+
+### 12. The phase ends when the experiment can start
+
+The phase holds the items of Scope. It ends at the end check and the comparison of the simulator with real Linux.
+
+## Open items
+
+- The source for the time after which a response to an input counts as slow. If none is found, the distribution of response times is reported with no cut.
+- Android's background work guidance is not yet in `docs/references.md`; it is verified against the primary text and added when the criteria are written.

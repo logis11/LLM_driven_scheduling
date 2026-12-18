@@ -31,7 +31,7 @@ The direction:
 - A single core is the main experiment; a multi-core result on real Linux is added at the paper's completion.
 
 14.1 comes first. 14.3 and 14.4 need no code and can run beside any other sub-task. 14.10 and 14.11 wait on 인경민's EEVDF.
-- [ ] **14.1** The merge — 인경민's branch `exp/cfs-weights` merged into `main`, and the harness tests the merge breaks repaired (decision 5)
+- [WIP] **14.1** The merge — 인경민's branch `exp/cfs-weights` merged into `main`, and the harness tests the merge breaks repaired (decision 5)
 - [ ] **14.2** The contracts — what the LLM is shown: each process's name, command line and parent, and the focus holder (decision 4); what the daemon hands the simulator: a nice value per process, a child inheriting its parent's, the points where the LLM is asked again (decision 6); settled first, as 인경민's EEVDF is built against it
 - [ ] **14.3** The ground-truth criteria — who started a job and how long it takes, citing Apple's quality-of-service classes and Android's background work guidance, the latter verified and added to `docs/references.md`; fixed before the dataset is built (decision 9)
 - [ ] **14.4** The combined rule — written and fixed before the dataset is built (decision 10)

@@ -26,6 +26,67 @@ def pytest_configure(config):
         "coreset; `make test-quick` leaves these out, `make test` and `make test-full` run them")
 
 
+# The tests that read what the merge of branch exp/cfs-weights removed (sub-task 14.1): the driver table's files under
+# daemon/driver-table/ and the daemon's module that read them. They exercise the table's tuning, the configuration
+# search, the re-runs, the RQ0 gates' readings, the mock daemon and the pipeline the mock daemon drives; sub-task 14.8
+# removes or rewrites each with the apparatus it tests. `test_tuning.py` skips whole, at its import of that module.
+REMOVED_DRIVER_TABLE = "reads the driver table the merge of exp/cfs-weights removed (14.1); removed or rewritten in 14.8"
+AWAITING_14_8 = {
+    "test_grader.py": {
+        "test_a_prior_table_is_refused_for_algorithm_choice",
+        "test_harness_composition_agrees_with_the_daemon_on_the_prior_table",
+    },
+    "test_mock_daemon.py": {
+        "test_cli_writes_both_outputs_deterministically_and_stays_silent",
+        "test_fixed_is_the_boot_entry_alone_and_an_empty_log",
+        "test_oracle_falls_back_on_ambiguous_and_terminal_points",
+        "test_oracle_reads_the_segment_and_composes_the_rows_default",
+        "test_other_conditions_and_wrong_seed_pairings_are_refused",
+        "test_random_draws_uniformly_over_the_sorted_rows_from_the_seed",
+        "test_the_flipped_oracle_holds_the_mode_and_negates_the_attribute",
+        "test_the_log_names_the_shape_shown",
+        "test_validation_sequence_mirrors_provenance_minus_boot",
+    },
+    "test_reruns.py": {
+        "test_a_cell_point_not_its_rows_is_refused",
+        "test_a_missing_cell_is_refused",
+        "test_a_moved_pin_is_refused",
+        "test_the_committed_spec_lints_clean",
+        "test_the_plan_is_the_boot_point_everywhere_and_the_row_point_where_the_row_moved",
+    },
+    "test_row_pairs.py": {
+        "test_the_third_gate_specs_reader_on_its_pinned_path_and_on_another_table",
+    },
+    "test_runner.py": {
+        "test_a_cap_band_run_goes_through_to_the_report_with_its_label_in_every_row",
+        "test_a_failed_run_stops_the_pipeline_before_scoring",
+        "test_a_run_met_again_is_served_from_the_results_cache_until_the_harness_changes",
+        "test_a_trace_header_that_names_another_simulator_is_a_failure",
+        "test_run_cli",
+        "test_runs_spread_over_processes_write_the_same_files_as_runs_one_at_a_time",
+        "test_smoke_cli_generates_runs_and_discards_the_spec",
+        "test_the_pipeline_runs_a_handful_of_files_through_to_the_report",
+        "test_the_smoke_spec_takes_named_files",
+    },
+    "test_search.py": {
+        "test_every_points_table_composes_to_the_point",
+        "test_the_committed_spec_lints_clean_but_for_the_pins_the_third_bless_moved_and_holds_the_points_it_names",
+        "test_the_lint_refuses_a_count_the_blocks_do_not_give_and_a_missing_boot_default",
+    },
+    "test_second_gate.py": {
+        "test_on_the_prior_table_the_line_reads_the_first_gates_statement",
+        "test_the_committed_second_spec_lints_clean_at_its_final_pin_but_for_the_pins_the_third_bless_moved",
+        "test_the_second_specs_label_pairs_on_the_prior_table_compose_no_one_configuration",
+    },
+}
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        if item.originalname in AWAITING_14_8.get(item.path.name, ()):
+            item.add_marker(pytest.mark.skip(reason=REMOVED_DRIVER_TABLE))
+
+
 @pytest.fixture(scope="session")
 def repo_root():
     return REPO

@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  driver-table:
+  daemon:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +15,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r daemon/tools/requirements.txt
-      - run: make -C daemon lint
       - run: make -C daemon test

@@ -63,6 +63,7 @@ Reading order: background-guide → simulator-guide → data-contracts → inter
 Reading order: background-guide → daemon-guide → data-contracts.
 
 - [daemon/daemon-guide.md](daemon/daemon-guide.md) — what the daemon must do, what's decided, what's the builder's to decide
+- [daemon/combined-rule.md](daemon/combined-rule.md) — the combined rule and the whole-app focus rule, the hand-written conditions the LLM is compared with: the clauses and their order, what each reads and rests on, the name list, the knobs and the 150 settings, what fixing means
 - [daemon/prior-table-pair-review.md](daemon/prior-table-pair-review.md) — the pre-execution check on the prior driver table: thirty-five written judgements (16 same-mode pairs, 3 C2 row-pairs, 16 C7 pairs) naming the knob, the scored term it moves, and the direction; its findings
 - [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) — the check before the calibrated driver table's freeze: the same thirty-five pairs on the tuned rows — the values that differ, the scored terms they can reach by the executor's rules, the direction against the weights — the judging files' label pairs on the table's bytes, and its findings (12.5); a dated section judging again every pair with a row the re-read under the widened exclusion changed, before the second freeze (12.6); a dated section reading the six pairs that fail the sentence test on the tuning set's scores — each row's picked point beside the other row's, per term and per cap (2026-11-27)
 
@@ -129,6 +130,7 @@ Point-in-time notes. A memo's text is never rewritten: a later fact is appended 
 | [simulator/simulator-guide.md](simulator/simulator-guide.md) | what the simulator must do; what's the builder's to decide | normative |
 | [simulator/interpretation-contract.md](simulator/interpretation-contract.md) | how a canonical workload becomes scheduled tasks | normative |
 | [daemon/daemon-guide.md](daemon/daemon-guide.md) | what the daemon must do; what's the builder's to decide | normative |
+| [daemon/combined-rule.md](daemon/combined-rule.md) | what the combined rule and the whole-app focus rule give each process, from what clause and on what ground | normative |
 | [daemon/prior-table-pair-review.md](daemon/prior-table-pair-review.md) | pair review of the prior driver table: knob, scored term, direction per pair; findings | record |
 | [daemon/calibrated-table-pair-review.md](daemon/calibrated-table-pair-review.md) | pair review of the calibrated driver table before its freeze, and of the re-read table before its second freeze: the differing values, the terms they reach, direction per pair; the judging files' label pairs; findings; the six failing pairs read on the tuning set | record |
 | [workload/building-plan.md](workload/building-plan.md) | how the dataset is built | normative |

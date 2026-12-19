@@ -196,9 +196,7 @@ daemon은 변환하지 않아요. schedule에는 nice 정수만 적혀요.
 - list나 focus가 바뀔 때마다 LLM에게 다시 물어요: process가 시작할 때, 끝날 때(사용자가 닫았든 스스로 끝났든), focus가 옮겨갈 때.
 - `docs/data-contracts.md` §1의 "daemon은 simulation 전에 일을 다 끝낸다"는 더 이상 맞지 않아요. 그 절은 아직 옛 내용이고 나중에 다시 써요.
 
-## 7. 더 정한 것 셋, 그리고 경민에게 묻는 것 하나
-
-처음에는 아래 셋을 경민이 정할 것으로 남겨 뒀는데, 인지오가 정했어요. schedule은 daemon이 쓰고 trace는 harness가 읽는데 둘 다 인지오의 tree이고, kernel version은 논문이 어떤 machine을 model하는가의 문제라서예요.
+## 7. run의 설정, trace의 line, 따를 kernel
 
 ### 1) run의 설정: `base_slice_us`와 `context_switch_us`
 
@@ -209,7 +207,7 @@ schedule file의 맨 위에 평평하게 둬요. `context_switch_us`는 지금�
 | `base_slice_us` | 700 | Linux v7.0의 `sysctl_sched_base_slice`가 0.70 ms예요. kernel은 여기에 CPU 수에 따른 배수를 곱하는데, CPU가 하나면 배수가 1이에요. |
 | `context_switch_us` | 2 | 우리가 잰 값이에요. dataset을 잰 machine(AMD EPYC 7763, kernel 6.17)에서 19번 반복해서 2.41 µs가 나왔어요. 두 process가 pipe로 주고받는 방법으로 2.414 µs, lmbench의 `lat_ctx`로 2.38~2.44 µs였어요. |
 
-`context_switch_us`가 2.41이 아니라 2인 이유는 simulator의 시각이 정수 µs이기 때문이에요. 잰 값을 정수 µs로 반올림했어요. `exp/cfs-weights`의 5 µs는 가정이었고 잰 값의 두 배라서 바꿨어요. 이 값은 switch 자체의 비용만이에요. switch가 cache를 흐트러뜨리는 비용은 model하지 않아요.
+`context_switch_us`가 2.41이 아니라 2인 이유는 simulator의 시각이 정수 µs이기 때문이에요. 잰 값을 정수 µs로 반올림했어요. `exp/cfs-weights`의 5 µs는 가정이었고, 잰 값의 두 배예요. 이 값은 switch 자체의 비용만이에요. switch가 cache를 흐트러뜨리는 비용은 model하지 않아요.
 
 cost를 물리는 방식(누가 언제 내는지)은 지금 simulator가 하는 그대로예요.
 

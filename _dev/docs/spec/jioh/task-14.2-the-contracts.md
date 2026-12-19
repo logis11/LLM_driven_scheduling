@@ -1,0 +1,111 @@
+# 14.2 — The contracts
+
+Sub-task 14.2 of 인지오's Phase 14 (`_dev/docs/spec/jioh/phase-14-the-pivot.md`, decisions 4 and 6), decided on 2026-12-18 and 2026-12-19: what the LLM is shown, what the daemon hands the simulator, and what the simulator does with it, settled before the dataset and 인경민's EEVDF are built against them. It moves the Phase 14 spec's decisions 4, 6 and 10, amended there on 2026-12-19.
+
+Sources read for these decisions, each entered in `docs/references.md` with the contracts' text (decision 20): `getpriority(2)` (Linux man-pages 6.20, 2026-01-23) and `sched(7)` (Linux man-pages 6.20, 2026-02-08), read on 2026-12-18; Linux v6.8's `kernel/sched/core.c`, `sched.h` and `fair.c`, read on 2026-12-19.
+
+## Scope
+
+- What the LLM is shown: which processes, what of each, when the list is made again (decisions 1 to 7).
+- What the daemon hands the simulator: the unit a value belongs to, the value's form, what a line means, a malformed schedule (decisions 8 to 13).
+- What the simulator models: the machine, inheritance, a child started mid-run, `SCHED_IDLE`, the starting values (decisions 14 to 18).
+- What 14.2 fixes, what it hands on, and where the contracts are written (decisions 19 and 20).
+
+Out of scope: the values the process table holds (sub-task 14.5); the wording of what the LLM is sent, the form of its answer and the daemon's record (sub-task 14.7); the runner (sub-task 14.8); the limits' wording in the paper's documents (sub-task 14.9); EEVDF's parameters and the form of the simulator's record (인경민).
+
+## Locked decisions
+
+### 1. A child started mid-run is not shown
+
+A process whose start is an outcome of scheduling — a spawn table's child, a child process the program's progress starts — is not in what the LLM is shown. The LLM sees the process that starts it, with its name, command line and parent.
+
+### 2. The ancestors are processes of their own
+
+The shell, the terminal, the service manager and every other ancestor are listed as processes, each with its own line. Every listed process's parent is itself listed, up to the root.
+
+### 3. One integer id per process
+
+The workload file carries an integer id for each listed process, unique within the file. What the LLM is shown, the schedule and the simulator use that one id, and a parent is named by it. A child started mid-run has no id. The focus is shown as the id of the process holding it, or as none. The list has one line per process; processes of one name are not folded into a count. The existing string ids stay in the workload file as the names of threads.
+
+### 4. A program's own nice value and policy are shown
+
+Beside its name, command line and parent, each process is shown with the nice value and the policy its program sets on itself. The values the daemon has set are not shown. This is a design choice: no source says an answer should or should not be given the earlier answers' values.
+
+### 5. A process that has ended is not listed
+
+A listed process that has ended — closed by the user or ended on its own — is not in the list. For a question at a given time, the simulator is run to that time under the schedule written so far and the processes that have ended are read from its record; the daemon and the runner work as a loop of asking, running and reading. The simulator and the schedule's form are not changed by this.
+
+### 6. A process has ended when it and the children it started mid-run have ended
+
+While any child a listed process started mid-run still runs, the process stays listed.
+
+### 7. The LLM is asked when the list or the focus changes
+
+A question is asked whenever a listed process starts, a listed process ends — closed by the user or ended on its own, alike — or the focus moves. Everything that happens at one instant makes one question. Nothing else makes one.
+
+### 8. A value belongs to a process
+
+The LLM gives a value per process, the schedule names processes, and the simulator applies a process's value to every thread of it. ananicy-cpp, which CachyOS ships, sets a rule's nice value on every thread of the process (`docs/references.md`, `ananicy`). An application of one process cannot be divided inside; this is stated as a limit.
+
+### 9. The schedule carries nice values
+
+A value is a nice value, an integer from -20 to 19. The simulator turns it into a weight by the kernel's table, `sched_prio_to_weight` (Linux v6.8, `kernel/sched/core.c`). The daemon does not convert.
+
+### 10. The nice value and the policy are separate
+
+A process has a nice value and a policy, normal or `SCHED_IDLE`. A line of the schedule sets a process's nice value, its policy, or both. Setting the nice value leaves the policy as it is, and under `SCHED_IDLE` the nice value has no effect (`sched(7)`). The schedule may return a process that put itself in `SCHED_IDLE` to the normal policy.
+
+### 11. A line changes only the processes it names
+
+A process a line does not name keeps its values. A line naming a process that has ended is ignored for that process. Lines of one time apply in the order written, the later standing where they overlap.
+
+### 12. A line's time is when its values take effect
+
+Which answer the daemon applies when a newer question went out before an older answer arrived is not decided here (decision 19).
+
+### 13. A malformed schedule is refused
+
+A line naming a process that has ended is the one case ignored (decision 11). A schedule naming an id the workload file does not have, naming a process that has not started, carrying a nice value outside -20 to 19, or wrong in form is refused whole by the simulator. Bringing an answer's value into range, and recording that it was done, is the daemon's.
+
+### 14. The simulator models Linux without grouping
+
+Every thread competes directly, each with its own weight. The machine modelled has autogrouping off and no CPU divided by cgroup, a setting Linux has (`sched(7)`: `/proc/sys/kernel/sched_autogroup_enabled`, the `noautogroup` boot parameter). The Linux default condition is Linux without grouping, and is named so. That results may differ on a machine with autogrouping on is stated as a limit in the paper. Decided by 인지오 and 인경민 (2026-12-19, verbally).
+
+### 15. The simulator gives a new process its parent's values
+
+A listed process takes its parent's nice value and policy at the instant it starts (`getpriority(2)`: "A child created by fork(2) inherits its parent's nice value"; `sched(7)`: "Child processes inherit the scheduling policy and parameters across a fork(2)"). The simulator does this from the workload file's process table, and holds the ancestors that do no work for it. The schedule carries only what a condition decided.
+
+### 16. A child started mid-run follows its nearest listed ancestor
+
+At its start and afterwards, a child started mid-run has the nice value and policy of its nearest listed ancestor: a line that changes the ancestor reaches the children already running. This is a design choice, not what Linux does of itself, and is written as one: the daemon of a real machine can see such children and set each.
+
+### 17. `SCHED_IDLE` as Linux has it
+
+A `SCHED_IDLE` thread has the weight 3 in the same queue as the others, is preempted when a thread of the normal policy wakes, and does not preempt one when it wakes (Linux v6.8: `WEIGHT_IDLEPRIO`, `kernel/sched/sched.h`; `set_load_weight`, `kernel/sched/core.c`; `check_preempt_wakeup_fair`, `kernel/sched/fair.c`). The strict band the simulator has today is replaced.
+
+### 18. A process starts with the values its program sets on itself
+
+The workload file carries, per process, the nice value and policy its program sets on itself, as the measurement recorded them; a process whose program sets none starts with its parent's (decision 15). The Linux default condition runs on these values, and its schedule has no line that sets a value. No schedule opens with a line of starting values.
+
+### 19. What 14.2 fixes and what it hands on
+
+14.2 fixes three contracts: the workload file's process table — per process its id, parent, name, command line, own nice value and policy, its start and the time the user closes it, and per thread the process it belongs to; what the LLM is shown; the schedule and what the simulator does with it.
+
+Handed on, each entered in `_dev/TODO.md` under the sub-task named:
+
+- Sub-task 14.5: the process table's values.
+- Sub-task 14.7: the wording of what the LLM is sent and the form of its answer; which answer is applied when a newer question went out before an older answer arrived; the loop's implementation; the check on an answer and its record; which conditions return a process to the normal policy; the daemon's record.
+- Sub-task 14.8: the runner that drives the loop; that a condition's questions can fall at other times and in another number than another's.
+- Sub-task 14.9: the wording of the two limits (decisions 8 and 14).
+- Sub-task 14.11: the real machine set as decision 14 states.
+- 인경민: EEVDF's parameters and the context-switch cost, carried in the schedule apart from the lines that set values; the form of the simulator's record.
+
+### 20. The contracts are written in `docs/data-contracts.md`
+
+The three contracts are written in `docs/data-contracts.md`, in its sections on the workload file, on what the recognizer is shown and on the schedule, with a note at the document's head naming the sections that are on the new direction. The document's other sections are rewritten in sub-task 14.9. 인경민 builds against this document.
+
+## Open items
+
+- 인경민's agreement to decision 17, to the simulator's duties under decisions 8, 9, 13, 15, 16 and 18, and to the kernel version the simulator follows (v6.8 was the version read).
+- Whether any program's threads carry different nice values or policies is not known: the recorded tables (`classes.tsv`, written by `dataset/tools/meas/sched/classes.py`) are not read. If one does, decision 18's value per process is decided again.
+- Whether any file has a process that ends while children it started mid-run still run (decision 6) is not known; it is checked as the process table is filled in sub-task 14.5.

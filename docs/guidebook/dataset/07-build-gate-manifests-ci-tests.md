@@ -1,6 +1,6 @@
 # 7권 · Build gate, manifest, CI, tests: 같은 바이트를 보장하는 장치
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-06
+> Status: draft · Created 2026-10-14 · Updated 2026-12-19
 
 **아무도 commit하지 않는 `build/`가 어떻게 모두에게 같은 파일임이 보장되고, 무엇이 그것을 지키나.**
 
@@ -1699,7 +1699,7 @@ C7 그룹의 interactive counterpart는 C1 base의 처음 C초를 잘라 원하�
 
 `declared_class`는 실제 program이 스스로 선언하는 scheduling class입니다. Linux에서 process는 자신을 `SCHED_IDLE` 같은 class로 둘 수 있고, `idle` class의 task는 다른 class의 task가 실행 가능한 동안에는 CPU를 받지 못합니다. 이 dataset에서는 `file-indexer`(Tracker가 모든 thread를 `SCHED_IDLE`로 둠)와 `incremental-backup`(Déjà Dup이 `chrt --idle 0`으로 시작함)이 `idle`이고, 나머지는 `normal`입니다(2026-10-08 memo).
 
-**기록된 이유.** 2026-10-08의 memo `docs/memos/2026-10-08-declared-scheduling-class.md`와 9.13 spec decision 2입니다. memo는 이 field를 "The scheduling policy a program sets for itself, read from its source and from the class census of the carried work"라고 정의하고, simulator의 executor 규칙을 함께 정했습니다. "A task whose class is `idle` runs only when no task of another class is runnable, and a task of another class that becomes runnable preempts it at once." 여기서 `preempt`는 실행 중인 task를 중간에 내려놓고 다른 task에게 CPU를 넘기는 것입니다. 그리고 "never read from its name"의 이유도 적습니다. "A task carries the class of the entry it binds, never one inferred from its name: `c5-t3` shows two media players as `tracker-miner-f` and `baloo_file`, and they stay `normal`." 이름을 indexer처럼 바꾼 media player가 행동까지 idle이 되면, 이름과 행동을 분리한 규칙 2가 깨집니다(`c5-t3`는 지금의 `c6-alias`입니다).
+**기록된 이유.** 2026-10-08의 memo `_dev/archive/2026-10-08-declared-scheduling-class.md`와 9.13 spec decision 2입니다. memo는 이 field를 "The scheduling policy a program sets for itself, read from its source and from the class census of the carried work"라고 정의하고, simulator의 executor 규칙을 함께 정했습니다. "A task whose class is `idle` runs only when no task of another class is runnable, and a task of another class that becomes runnable preempts it at once." 여기서 `preempt`는 실행 중인 task를 중간에 내려놓고 다른 task에게 CPU를 넘기는 것입니다. 그리고 "never read from its name"의 이유도 적습니다. "A task carries the class of the entry it binds, never one inferred from its name: `c5-t3` shows two media players as `tracker-miner-f` and `baloo_file`, and they stay `normal`." 이름을 indexer처럼 바꾼 media player가 행동까지 idle이 되면, 이름과 행동을 분리한 규칙 2가 깨집니다(`c5-t3`는 지금의 `c6-alias`입니다).
 
 **무엇이 강제하나.** 세 겹입니다. repo lint가 library의 모든 entry에 field를 요구합니다(`REQUIRED_ARCHETYPE_FIELDS`, `DECLARED_CLASSES = {"normal", "idle"}`). schema가 모든 `arrive` event와 spawn-table entry에 field를 요구하므로 canonical lint가 compile마다 확인합니다. test가 compiled task의 class가 bound entry의 class와 같은지 봅니다(`test_canonical.py::test_tasks_carry_their_entrys_declared_class`, `test_schema_requires_declared_class_on_every_task_record`, `test_lint.py::test_repo_lint_requires_declared_class`, `test_library_declared_classes`). 9.13 spec decision 8은 이 lint와 test를 "Four [lints and tests], and no more"라고 범위를 정했습니다.
 

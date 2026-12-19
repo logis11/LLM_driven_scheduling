@@ -1,6 +1,6 @@
 # 3권 · Timeline에서 canonical workload로: 포맷과 compiler
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-06
+> Status: draft · Created 2026-10-14 · Updated 2026-12-19
 
 **사람이 쓴 timeline 파일 하나가 어떤 규칙으로 simulator가 읽는 workload JSON이 되나.**
 
@@ -487,7 +487,7 @@ compiler가 이 값을 옮기는 길은 세 가지입니다(`_TaskBuild`의 생�
 
 tree의 library에서 `idle`인 entry는 세 개입니다. `file-indexer`(GNOME Tracker), `incremental-backup`(Déjà Dup), `game-download-idle`(SteamCMD 다운로드의 idle 변형)입니다. 나머지 26개는 `normal`입니다.
 
-> **왜 이렇게 정했나.** 이 field의 근거는 2026-10-08 memo(`docs/memos/2026-10-08-declared-scheduling-class.md`)와 9.13의 결정 2입니다. memo는 field가 "the scheduling policy a program sets for itself"를 나른다고 정의하고, 값의 근거를 적습니다. Tracker는 모든 thread에 SCHED_IDLE을 걸고, Déjà Dup은 backup을 `chrt --idle 0` 아래에서 시작합니다. 그리고 결정적인 문장이 있습니다. "The class is the entry's. A task carries the class of the entry it binds, never one inferred from its name." 그 예로 memo는 두 미디어 재생기에 색인기 이름(`tracker-miner-f`, `baloo_file`)을 단 파일을 들고, 그래도 class는 `normal`로 남는다고 적습니다(memo가 쓰인 2026-10-08에는 그 파일이 `c5-t3`였고, 2026-10-12에 `c6-alias`로 옮겨졌습니다). 이름을 보고 class를 정하면 이름 충돌 실험이 class로 새어 버립니다. 그래서 class는 행동 모형에 붙고, 이름과 독립입니다. nice 값은 싣지 않습니다. memo의 이유는 "Nice is a weight within the normal class, not a class, and of the four algorithms only LOTTERY has a weight to carry it."
+> **왜 이렇게 정했나.** 이 field의 근거는 2026-10-08 memo(`_dev/archive/2026-10-08-declared-scheduling-class.md`)와 9.13의 결정 2입니다. memo는 field가 "the scheduling policy a program sets for itself"를 나른다고 정의하고, 값의 근거를 적습니다. Tracker는 모든 thread에 SCHED_IDLE을 걸고, Déjà Dup은 backup을 `chrt --idle 0` 아래에서 시작합니다. 그리고 결정적인 문장이 있습니다. "The class is the entry's. A task carries the class of the entry it binds, never one inferred from its name." 그 예로 memo는 두 미디어 재생기에 색인기 이름(`tracker-miner-f`, `baloo_file`)을 단 파일을 들고, 그래도 class는 `normal`로 남는다고 적습니다(memo가 쓰인 2026-10-08에는 그 파일이 `c5-t3`였고, 2026-10-12에 `c6-alias`로 옮겨졌습니다). 이름을 보고 class를 정하면 이름 충돌 실험이 class로 새어 버립니다. 그래서 class는 행동 모형에 붙고, 이름과 독립입니다. nice 값은 싣지 않습니다. memo의 이유는 "Nice is a weight within the normal class, not a class, and of the four algorithms only LOTTERY has a weight to carry it."
 
 `SCHED_IDLE` — Linux의 scheduling 정책 중 하나로, 다른 정책의 task가 실행 가능하지 않을 때만 CPU를 받습니다. 이 dataset의 `idle` class가 이것입니다. `nice` — normal 정책 안에서 task들 사이의 몫을 조정하는 가중치(−20부터 19)입니다. class를 바꾸지 않습니다. `LOTTERY` — 이 연구의 scheduler가 고를 수 있는 네 알고리즘(MLFQ, EDF, LOTTERY, FIFO) 중 하나로, 추첨권 수에 비례해 CPU를 줍니다.
 
@@ -1196,9 +1196,9 @@ contract는 primitive를 여섯 개라고 셉니다(`FORK`와 `EXIT`를 한 줄�
 
 > **왜 이렇게 정했나.** "TIMER는 주기가 선언된 task에만"이라는 규칙은 9.5 D74(2026-09-26)입니다. 그 전에는 측정된 앱의 모든 timer 깨어남을 `TIMER` 명령어로 compile했는데, 그 주기는 "다음 깨어남까지의 간격"이라서 1 µs짜리 주기까지 생겼습니다. 그런데 소비자 셋(contract §3, EDF 알고리즘의 deadline class, harness의 `job` 지표)은 모두 `TIMER`를 "마감이 있는 주기적 job"으로 읽었습니다. 그래서 D74는 측정된 timer 깨어남을 "a `WAIT` on a per-task timer channel woken by an exogenous wake event at its measured absolute time; it carries no deadline"으로 바꾸었습니다. 마감이 없는 깨어남을 마감이 있는 명령어로 적지 않게 된 것입니다. 이때 compile된 TIMER 단계 약 160만 개가 사라졌다고 기록되어 있습니다.
 
-**TIMER의 늦은 tick 처리.** TIMER의 격자에서 task가 늦게 도착하면(앞 frame이 오래 걸려 다음 TIMER에 늦게 닿으면) 무슨 일이 일어날까요. 규칙은 **skip 규칙**입니다. 늦게 TIMER에 닿으면 지금 시각 이전의 마지막 tick m을 즉시 소비해 그 frame을 실행하고(마감은 tick m + 1), m보다 앞의 소비되지 않은 tick들은 일 없이 건너뛰며 각각을 마감을 놓친 job으로 셉니다. 2026-10-07에 인지오가 9.11 D3으로 정했고, `docs/memos/2026-10-07-timer-skip-rule-for-the-simulator.md`가 규칙(§1), 60 fps 격자의 예시(§2), 근거(§4)를 적습니다. 그 전의 규칙은 backlog였습니다. 밀린 tick을 하나씩 다 실행하는 것입니다. D3은 근거로 interbench, ROS 2 executor, Lipari와 Palopoli의 주기 thread, rt-app의 기본 모드, 그리고 TIMER task가 대표하는 프로그램들(mpv는 늦은 영상 frame을 버림, GStreamer video sink는 5 ms 넘게 늦은 frame을 버림)을 듭니다. 2026-10-08의 정정(9.11 D17, memo 끝의 정정 절)은 memo의 "none replays them"이라는 문장을 고쳐, 출처들이 공유하는 것은 "by default each skips"이고 늦은 job이 어느 tick의 것인지는 출처마다 다르며, memo의 선택(지나간 마지막 tick을 즉시 실행)은 video playback에서는 GStreamer sink의 것이고 audio와 게임 TIMER task에 대해서는 design이라고 적습니다.
+**TIMER의 늦은 tick 처리.** TIMER의 격자에서 task가 늦게 도착하면(앞 frame이 오래 걸려 다음 TIMER에 늦게 닿으면) 무슨 일이 일어날까요. 규칙은 **skip 규칙**입니다. 늦게 TIMER에 닿으면 지금 시각 이전의 마지막 tick m을 즉시 소비해 그 frame을 실행하고(마감은 tick m + 1), m보다 앞의 소비되지 않은 tick들은 일 없이 건너뛰며 각각을 마감을 놓친 job으로 셉니다. 2026-10-07에 인지오가 9.11 D3으로 정했고, `_dev/archive/2026-10-07-timer-skip-rule-for-the-simulator.md`가 규칙(§1), 60 fps 격자의 예시(§2), 근거(§4)를 적습니다. 그 전의 규칙은 backlog였습니다. 밀린 tick을 하나씩 다 실행하는 것입니다. D3은 근거로 interbench, ROS 2 executor, Lipari와 Palopoli의 주기 thread, rt-app의 기본 모드, 그리고 TIMER task가 대표하는 프로그램들(mpv는 늦은 영상 frame을 버림, GStreamer video sink는 5 ms 넘게 늦은 frame을 버림)을 듭니다. 2026-10-08의 정정(9.11 D17, memo 끝의 정정 절)은 memo의 "none replays them"이라는 문장을 고쳐, 출처들이 공유하는 것은 "by default each skips"이고 늦은 job이 어느 tick의 것인지는 출처마다 다르며, memo의 선택(지나간 마지막 tick을 즉시 실행)은 video playback에서는 GStreamer sink의 것이고 audio와 게임 TIMER task에 대해서는 design이라고 적습니다.
 
-이 규칙은 simulator의 해석 규칙이지 파일의 모양이 아닙니다. canonical 파일의 `TIMER` 명령어는 규칙이 바뀌기 전과 후에 똑같습니다. harness의 `job` 지표는 이 규칙으로 읽습니다(`docs/harness/metrics.md` §6.2). reference simulator의 TIMER(`simulator/src/sim.cpp`)는 2026-10-23부터 이 규칙으로 돕니다. 인경민의 stage Y이고, 그 전의 step K("TIMER+backlog")를 대신합니다. 2026-10-17의 final memo(`docs/memos/2026-10-17-workload-dataset-rebuild.md` §6.2)가 RQ0 gate spec의 simulator 적합성 항목 (b)로 부탁한 것입니다(16.2절의 4). contract의 TIMER 행은 2026-10-30에, schema의 TIMER 설명 문장은 2026-10-31의 re-bless와 함께 이 규칙으로 고쳐졌습니다(16.1절).
+이 규칙은 simulator의 해석 규칙이지 파일의 모양이 아닙니다. canonical 파일의 `TIMER` 명령어는 규칙이 바뀌기 전과 후에 똑같습니다. harness의 `job` 지표는 이 규칙으로 읽습니다(`docs/harness/metrics.md` §6.2). reference simulator의 TIMER(`simulator/src/sim.cpp`)는 2026-10-23부터 이 규칙으로 돕니다. 인경민의 stage Y이고, 그 전의 step K("TIMER+backlog")를 대신합니다. 2026-10-17의 final memo(`_dev/archive/2026-10-17-workload-dataset-rebuild.md` §6.2)가 RQ0 gate spec의 simulator 적합성 항목 (b)로 부탁한 것입니다(16.2절의 4). contract의 TIMER 행은 2026-10-30에, schema의 TIMER 설명 문장은 2026-10-31의 re-bless와 함께 이 규칙으로 고쳐졌습니다(16.1절).
 
 `EDF` — Earliest Deadline First, 마감이 가장 이른 job부터 CPU를 주는 scheduling 알고리즘입니다. 이 연구의 scheduler가 고를 수 있는 넷 중 하나입니다. `job`(harness 지표) — 주기적 task의 한 주기 분량의 일입니다. harness는 job마다 마감을 지켰는지 셉니다.
 
@@ -1466,7 +1466,7 @@ tree의 library 29개 entry가 각각 어느 경로로 가는지 이 권을 쓰�
 
 둘째, **build 산출물을 commit하지 않아도 됩니다.** core set만 해도 51개 파일이 678 MB입니다(tree에서 센 값). 이것을 git에 넣는 대신, 산출물의 hash만 manifest에 commit하고 CI가 다시 compile해서 hash를 비교합니다. 결정성이 없으면 이 방식이 불가능합니다.
 
-셋째, **연구의 주장이 결정성에 기대고 있습니다.** 2026-09-20 dataset validity review memo(`docs/memos/2026-09-20-dataset-validity-review.md`)는 dataset이 "sound for the recognition claim"이라고 판정하면서, 그 이유를 "the recognizer reads identity, so the compile path's determinism carries the recognition claim"으로 적습니다. recognizer는 이름(정체)을 읽으므로, compile 경로가 결정적이라는 사실이 인식 실험의 주장을 받친다는 것입니다.
+셋째, **연구의 주장이 결정성에 기대고 있습니다.** 2026-09-20 dataset validity review memo(`_dev/archive/2026-09-20-dataset-validity-review.md`)는 dataset이 "sound for the recognition claim"이라고 판정하면서, 그 이유를 "the recognizer reads identity, so the compile path's determinism carries the recognition claim"으로 적습니다. recognizer는 이름(정체)을 읽으므로, compile 경로가 결정적이라는 사실이 인식 실험의 주장을 받친다는 것입니다.
 
 ## 10.2 이름으로 뽑는 주사위: `uniform(seed, *key)`
 
@@ -2159,7 +2159,7 @@ Phase 2가 끝났을 때 core set은 24개 파일이었고(`_dev/TODO.md`의 2.4
 
 ## 15.5 Phase 9의 연구 slice들: 측정이 문헌을 대체하다
 
-2026-09-13의 critical-findings memo(`docs/memos/2026-09-13-critical-findings.md`)가 archetype들의 문헌 근거를 원문과 대조해 finding 열셋(A1–A5, B1–B7, C)과 원문과 대조하지 못한 출처의 목록 하나(D)를 적었고, 이것이 Phase 9(dataset 재건)의 출발점이 되었습니다. 재건은 archetype을 거의 모두 CI runner에서 측정한 값으로 바꾸었는데, 그 과정에서 compiler와 포맷도 여러 번 바뀌었습니다.
+2026-09-13의 critical-findings memo(`_dev/archive/2026-09-13-critical-findings.md`)가 archetype들의 문헌 근거를 원문과 대조해 finding 열셋(A1–A5, B1–B7, C)과 원문과 대조하지 못한 출처의 목록 하나(D)를 적었고, 이것이 Phase 9(dataset 재건)의 출발점이 되었습니다. 재건은 archetype을 거의 모두 CI runner에서 측정한 값으로 바꾸었는데, 그 과정에서 compiler와 포맷도 여러 번 바뀌었습니다.
 
 - **9.4(2026-09-13), 게임.** `game-task-chain`에서 "~300개 task"의 꼬리를 없애고 chain만 남겼습니다(D3). 기록된 이유는 그 300이 게임 하나가 아니라 "Around 300 tasks are scheduled while running a game … including the system tasks"였고, 꼬리의 값은 근거 없는 자리표시였다는 것입니다. 이로써 recognizer가 보던 `game.exe × 300`이 사라졌습니다. `wineserver`가 chain 구성원이 되었습니다(D4, 11.9절).
 - **9.5(2026-09-14–26), 대화형 앱.** 문헌 기반의 `desktop-interactive`, `audio-playback`, `video-playback` 대신 측정된 archetype 아홉 개가 들어왔습니다. compiler에는 측정된 앱의 경로(D9, 11.1절), quantile table(D17, 10.3절), 키 입력 재생(D18, 4.2절), timer channel(D74, 7.6절), periodic job(D75, 11.5절), forward recurrence(D77, 11.1절)가 차례로 들어왔습니다. follow-up spec의 결정 14(2026-09-16)는 native set을 내보내지 않기로 했습니다. spec은 이 결정이 결정 13과 "the same reasoning"에서 나왔다고 적습니다. 결정 13의 내용은 "The library's archetypes come from more than one observation venue, and their relative scales are not calibrated to each other"입니다. archetype들이 서로 다른 관측 환경(CI runner, 문헌 속의 기계)에서 왔고 그 크기가 서로 보정되지 않았다는 것입니다. 결정 14 자체는 이 이상의 이유를 적지 않습니다.
@@ -2222,7 +2222,7 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 
 ## 16.1 문서가 tree와 다르게 말하는 곳
 
-**`docs/memos/2026-10-08-declared-scheduling-class.md` §1.** 이름이 class를 정하지 않는다는 예로 `c5-t3`을 듭니다. 그 파일은 2026-10-12에 `c6-alias`로 옮겨졌습니다(9.20). memo는 날짜가 박힌 기록이라 고쳐 쓰지 않고, 9.15가 memo 끝에 정정 절을 덧붙입니다.
+**`_dev/archive/2026-10-08-declared-scheduling-class.md` §1.** 이름이 class를 정하지 않는다는 예로 `c5-t3`을 듭니다. 그 파일은 2026-10-12에 `c6-alias`로 옮겨졌습니다(9.20). memo는 날짜가 박힌 기록이라 고쳐 쓰지 않고, 9.15가 memo 끝에 정정 절을 덧붙입니다.
 
 **2026-10-14에 여기 있던 나머지는 고쳐졌습니다.**
 
@@ -2246,7 +2246,7 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 
 **3. 파일보다 오래 사는 job의 demand — 닫힘.** 잘라 내지 않고, 문서들이 offered demand라고 문장으로 범위를 밝힙니다(12.4절).
 
-**4. TIMER skip 규칙 — 닫힘.** 규칙은 2026-10-07에 인지오가 9.11 D3으로 정했습니다. 늦게 TIMER에 닿은 task는 지나간 마지막 tick을 즉시 소비하고 그 앞의 tick을 건너뛰며, 건너뛴 tick 하나하나가 일 없이 마감을 놓친 job입니다(memo 2026-10-07 §1, 7.6절). harness는 이 규칙으로 읽습니다(`docs/harness/metrics.md` §6.2). 9.14의 결정 1이 소비자 쪽을 모두 이 규칙에 맞춰 쓰고, 인경민의 구현을 "a named Phase 10 prerequisite"로 두었습니다. 2026-10-17의 final memo(`docs/memos/2026-10-17-workload-dataset-rebuild.md` §6.2)가 인경민에게 그 구현을 RQ0 gate spec의 simulator 적합성 항목 (b)로 부탁했고, 인경민이 2026-10-23에 simulator의 stage Y로 넣었습니다(커밋 `a62c10b0`; `simulator/memo/memo_261023.md` Part G). step K("TIMER+backlog")의 backlog를 대신합니다. interpretation contract §3의 TIMER 행은 2026-10-30에 memo §6이 적어 둔 문장, "absolute periodic wake on the grid t₀ + k·period, drift-free. Reached after one or more ticks have passed, the task consumes the last passed tick at once and skips the earlier ones, each a missed job with no work"로 확정되었습니다(`docs/data-contracts.md` §14). canonical 파일은 이 규칙에 따라 바뀌지 않습니다.
+**4. TIMER skip 규칙 — 닫힘.** 규칙은 2026-10-07에 인지오가 9.11 D3으로 정했습니다. 늦게 TIMER에 닿은 task는 지나간 마지막 tick을 즉시 소비하고 그 앞의 tick을 건너뛰며, 건너뛴 tick 하나하나가 일 없이 마감을 놓친 job입니다(memo 2026-10-07 §1, 7.6절). harness는 이 규칙으로 읽습니다(`docs/harness/metrics.md` §6.2). 9.14의 결정 1이 소비자 쪽을 모두 이 규칙에 맞춰 쓰고, 인경민의 구현을 "a named Phase 10 prerequisite"로 두었습니다. 2026-10-17의 final memo(`_dev/archive/2026-10-17-workload-dataset-rebuild.md` §6.2)가 인경민에게 그 구현을 RQ0 gate spec의 simulator 적합성 항목 (b)로 부탁했고, 인경민이 2026-10-23에 simulator의 stage Y로 넣었습니다(커밋 `a62c10b0`; `simulator/memo/memo_261023.md` Part G). step K("TIMER+backlog")의 backlog를 대신합니다. interpretation contract §3의 TIMER 행은 2026-10-30에 memo §6이 적어 둔 문장, "absolute periodic wake on the grid t₀ + k·period, drift-free. Reached after one or more ticks have passed, the task consumes the last passed tick at once and skips the earlier ones, each a missed job with no work"로 확정되었습니다(`docs/data-contracts.md` §14). canonical 파일은 이 규칙에 따라 바뀌지 않습니다.
 
 **5. 닿지 않는 compiler 경로 — 닫힘.** 2026-10-16에 인지오가 지우기로 정했고, 그 자리에 맞는 경로가 없는 entry를 거절하는 분기가 들어왔습니다(9.5절).
 

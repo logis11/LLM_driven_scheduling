@@ -1,6 +1,6 @@
 # 6권 · 근거, 측정, 검증: 숫자 하나가 믿을 수 있게 되는 길
 
-> Status: draft · Created 2026-10-14 · Updated 2026-11-21
+> Status: draft · Created 2026-10-14 · Updated 2026-12-19
 
 **데이터셋의 숫자와 구조는 어떤 기준으로 근거를 얻고, 우리가 직접 잰 것은 어떻게 재고 확인했으며, 틀린 것은 어떻게 찾아내 고쳤나.**
 
@@ -10,7 +10,7 @@
 
 바닥이란 이런 질문들입니다. `package-upgrade`라는 archetype이 CPU를 26.385초 쓴다고 적혀 있는데, 그 26.385는 어디서 왔습니까. 게임 archetype의 한 frame이 16,667 µs라는 숫자는 누가 정했습니까. 어떤 숫자는 논문에서, 어떤 숫자는 제품 문서에서, 어떤 숫자는 우리가 GitHub의 CI runner 위에서 직접 잰 측정에서, 어떤 숫자는 "출처 없음, 우리가 정한 설계값"이라는 꼬리표와 함께 왔습니다. 이 권은 그 네 가지 길이 각각 어떤 규칙으로 운영되는지, 누가 그 규칙을 정했고 왜 그렇게 정했는지를 다룹니다.
 
-이 권의 이야기에는 날짜가 있습니다. 2026-09-13, 데이터셋의 출처를 원문(primary text)과 하나하나 대조한 검증에서 심각한 오류들이 나왔습니다. 대표적으로, 컴파일러 프로세스 수의 근거로 쓰던 "2,430개 프로세스"가 Linux kernel build의 숫자가 아니라 DynamoRio라는 다른 프로젝트의 build 숫자였습니다. 이 발견들(`docs/memos/2026-09-13-critical-findings.md`, 이하 critical findings memo)이 Phase 9, 곧 데이터셋 재건축의 방아쇠가 되었습니다. Phase 9는 검증 기준을 새로 세우고(2026-09-13), 측정 도구를 고치고, 영역별 연구 조각(research slice) 아홉 개로 모든 값을 다시 찾거나 다시 재었으며, 그 뒤에도 여러 번의 검토와 감사로 틀린 곳을 찾아 고쳤습니다. 이 권은 그 과정을 "숫자 하나가 믿을 수 있게 되는 길"로 따라갑니다.
+이 권의 이야기에는 날짜가 있습니다. 2026-09-13, 데이터셋의 출처를 원문(primary text)과 하나하나 대조한 검증에서 심각한 오류들이 나왔습니다. 대표적으로, 컴파일러 프로세스 수의 근거로 쓰던 "2,430개 프로세스"가 Linux kernel build의 숫자가 아니라 DynamoRio라는 다른 프로젝트의 build 숫자였습니다. 이 발견들(`_dev/archive/2026-09-13-critical-findings.md`, 이하 critical findings memo)이 Phase 9, 곧 데이터셋 재건축의 방아쇠가 되었습니다. Phase 9는 검증 기준을 새로 세우고(2026-09-13), 측정 도구를 고치고, 영역별 연구 조각(research slice) 아홉 개로 모든 값을 다시 찾거나 다시 재었으며, 그 뒤에도 여러 번의 검토와 감사로 틀린 곳을 찾아 고쳤습니다. 이 권은 그 과정을 "숫자 하나가 믿을 수 있게 되는 길"로 따라갑니다.
 
 마지막으로 이 권은 아직 끝나지 않은 일을 숨기지 않습니다. 문서 전체를 데이터에 맞추는 정리 작업(9.15)과 최종 상태에서 검증을 다시 돌리는 exit audit(9.16)은 이 권을 쓰는 2026-10-14 현재 아직 끝나지 않았습니다. 그래서 이 권에는 "열린 자리"가 여럿 나옵니다. 각 자리마다 무엇이 열려 있고, 무엇이 먼저 있어야 하고, 누가 결정하는지를 적었습니다. 9.15는 그 뒤 2026-10-17에 끝났습니다(14.1). 9.16은 2026-10-17에 시작해 2026-10-18에 끝났고, 같은 날 Phase 9도 끝났습니다(14.2).
 
@@ -44,7 +44,7 @@
 
 이 연구는 데스크톱 컴퓨터에서 지금 실행 중인 프로세스들의 이름을 LLM이 읽고 "사용자가 지금 무엇을 하는 중인가"를 알아낸 뒤, 그에 맞게 CPU scheduler 설정을 바꾸면 더 낫다는 가설을 다룹니다. 여기서 **scheduler**(여러 프로그램이 CPU 하나를 나눠 쓸 때 다음에 누가 CPU를 받을지 정하는 운영체제 부품)는 웹 개발자에게 익숙한 비유로 말하면 event loop가 다음에 어떤 callback을 돌릴지 고르는 규칙과 비슷한 자리에 있습니다.
 
-2026-09-20에 쓴 데이터셋 타당성 검토 memo(`docs/memos/2026-09-20-dataset-validity-review.md`)는 이 데이터셋이 받쳐야 하는 주장을 둘로 나눕니다.
+2026-09-20에 쓴 데이터셋 타당성 검토 memo(`_dev/archive/2026-09-20-dataset-validity-review.md`)는 이 데이터셋이 받쳐야 하는 주장을 둘로 나눕니다.
 
 - **인식 주장(recognition claim).** 이름을 읽는 추론이 고정된 이름 표로는 못 읽는 상황을 읽어 낸다는 주장입니다.
 - **scheduling 이득 주장(scheduling-benefit claim).** 그 인식을 바탕으로 설정을 바꾸면 scheduling 결과(입력 응답의 꼬리 지연, deadline을 놓친 비율, 일괄 작업이 끝나는 시간)가 실제로 달라진다는 주장입니다.
@@ -415,7 +415,7 @@ S4라는 부류가 있다는 점이 결정 2와 맞물립니다. 문헌, 문서,
 나머지 결정 가운데 이 권과 닿는 것을 요약합니다.
 
 - **결정 6, 구조.** 먼저 2026-09-13 검증 기록을 저장소에 저장하고(9.1) 측정 도구를 고치며(9.3, `meas-ci:names:2` run을 그 artifact가 2026-12-09에 만료되기 전에 보존하는 일 포함), 그다음 영역별 연구-결정 조각을 병렬로 돌리고(게이밍, 상호작용과 타이핑, 컴파일, 백그라운드와 IO, 브라우저와 통신, 데몬과 세션, 시나리오와 timeline, scheduler 쪽 상수, 관련 연구 서술 — 9.4부터 9.12), 그다음 데이터셋을 한 번 다시 짓고(9.13), 소비자 쪽을 한 번 다시 고치고(9.14), 마지막으로 문서를 한 번 정리합니다(9.15). 2026-10-11에 그 정리 앞에 telemetry의 focus, 컴파일러와 build gate 수정, 생성기와 grid들, 그 소비자 작업(9.17–9.22)이 추가되었습니다.
-- **결정 7, 팀 소통.** 시작할 때 인경민(simulator 담당)과 박이안(daemon 담당)에게 무엇이 바뀌고 무엇이 그대로인지 알리는 heads-up memo(9.2, `docs/memos/2026-09-13-dataset-rebuild-heads-up.md`), 끝날 때 실제 변경을 담은 최종 memo.
+- **결정 7, 팀 소통.** 시작할 때 인경민(simulator 담당)과 박이안(daemon 담당)에게 무엇이 바뀌고 무엇이 그대로인지 알리는 heads-up memo(9.2, `_dev/archive/2026-09-13-dataset-rebuild-heads-up.md`), 끝날 때 실제 변경을 담은 최종 memo.
 - **결정 8, 끝내는 조건(exit criteria).** "Every finding is resolved. The claim audit, the measurement audit and the compiled-number audit are re-run on the final repository state and return nothing unresolved: every claim meets decision 1, every archetype and every realism claim in a timeline meets decisions 2 and 3 or carries 인지오's recorded decision, every measured value reproduces from the released raw data and describes what its method measured, and no statement in the prior table, pair review, scoring spec, guard spec, RQ0 gate spec or memos is wrong or stale against the rebuilt data." 세 가지 감사 — 주장 감사, 측정 감사, compile된 숫자 감사 — 를 최종 상태에서 다시 돌려 아무것도 미해결로 남지 않아야 Phase 9가 끝납니다. 이것이 9.16이며, 14장에서 봅니다.
 
 spec 끝의 "Open items"는 "The format and location of the verification records, and whether source copies are kept"(→ 9.1), "How the measurement tools are fixed"(→ 9.3), "Each archetype's and each timeline's values and structure"(→ 각 조각)를 하위 작업의 spec 세션에 남겼습니다. 다음 두 장이 그 첫 두 자리를 채운 이야기입니다.
@@ -504,9 +504,9 @@ spec 끝의 "Open items"는 "The format and location of the verification records
 
 ## 4.4 critical findings memo의 발견들과, 각각이 바꾼 것
 
-critical findings memo(`docs/memos/2026-09-13-critical-findings.md`, Status: memo, Created/Updated 2026-09-13)는 "Findings from checking `dataset/archetypes.yaml` and its grounding documents against the primary sources and against the compiler, measurement summary and raw measurement release"이며, "Nothing in the repository was changed; resolution is left to the owners of each file"라고 스스로를 규정합니다. 요약표에는 A1–A5(원문이 저장소의 설명과 모순), B1–B7(데이터셋과 도구), C(측정을 반영한 뒤 남은 낡은 문장), D(원문과 대조하지 않은 출처)가 있습니다.
+critical findings memo(`_dev/archive/2026-09-13-critical-findings.md`, Status: memo, Created/Updated 2026-09-13)는 "Findings from checking `dataset/archetypes.yaml` and its grounding documents against the primary sources and against the compiler, measurement summary and raw measurement release"이며, "Nothing in the repository was changed; resolution is left to the owners of each file"라고 스스로를 규정합니다. 요약표에는 A1–A5(원문이 저장소의 설명과 모순), B1–B7(데이터셋과 도구), C(측정을 반영한 뒤 남은 낡은 문장), D(원문과 대조하지 않은 출처)가 있습니다.
 
-Phase 9 spec과 2026-10-10 감사는 이 memo의 발견을 "13"개로 셉니다("The 13 findings in `docs/memos/2026-09-13-critical-findings.md`", "the 13 + 6 critical findings"). memo의 요약표에는 A1–A5 다섯, B1–B7 일곱, C 하나, D 하나로 열네 행이 있는데, 13은 A1–A5, B1–B7, C입니다. D는 원문과 대조하지 못한 출처의 목록이지 발견이 아닙니다(인지오의 답, 2026-10-16; 9.15 작업 목록 W-0749). 그래서 memo의 내용은 "발견 열셋과 읽지 못한 출처의 목록 하나"입니다. 이 권은 열네 행을 모두 다룹니다.
+Phase 9 spec과 2026-10-10 감사는 이 memo의 발견을 "13"개로 셉니다("The 13 findings in `_dev/archive/2026-09-13-critical-findings.md`", "the 13 + 6 critical findings"). memo의 요약표에는 A1–A5 다섯, B1–B7 일곱, C 하나, D 하나로 열네 행이 있는데, 13은 A1–A5, B1–B7, C입니다. D는 원문과 대조하지 못한 출처의 목록이지 발견이 아닙니다(인지오의 답, 2026-10-16; 9.15 작업 목록 W-0749). 그래서 memo의 내용은 "발견 열셋과 읽지 못한 출처의 목록 하나"입니다. 이 권은 열네 행을 모두 다룹니다.
 
 아래 표는 각 발견이 무엇이었고, 그 뒤 어떤 결정이 그것을 다뤘는지입니다. "다룬 결정" 열은 그 주제를 실제로 바꾼 기록을 적은 것이며, 자세한 값은 archetype library를 다루는 2권과, timeline과 coreset을 다루는 3권과 4권이 다룹니다.
 
@@ -660,7 +660,7 @@ heads-up memo는 이 감사의 요점을 팀에게 이렇게 전했습니다. "f
 
 ## 5.3 같은 시기의 팀 소통: heads-up memo
 
-9.2는 9.1, 9.3과 나란히 진행되었고, 그 결과가 `docs/memos/2026-09-13-dataset-rebuild-heads-up.md`(한국어, 인경민과 박이안에게)입니다. 이 memo는 검증 결과를 팀의 언어로 옮겼습니다. 측정 쪽으로는 "compiler 'child'가 … cc1 하나의 CPU가 약 4배 작게 잡혔어요. `disk_wait`은 disk 대기를 잰 값이 아니고, voluntary context switch는 main thread만 셌어요."라고 썼고, 무엇이 바뀌고(archetype 값, timeline 구성, 측정 도구, 데이터셋 위의 결정들) 무엇이 그대로인지(프로그램들의 입출력 형식)를 알렸습니다. 2026-10-08에 덧붙인 정정은 그 "그대로인 것"에 예외가 하나 생겼다는 것, 곧 모든 task 기록에 `declared_class` 필드가 생겼다는 것입니다(12.9절).
+9.2는 9.1, 9.3과 나란히 진행되었고, 그 결과가 `_dev/archive/2026-09-13-dataset-rebuild-heads-up.md`(한국어, 인경민과 박이안에게)입니다. 이 memo는 검증 결과를 팀의 언어로 옮겼습니다. 측정 쪽으로는 "compiler 'child'가 … cc1 하나의 CPU가 약 4배 작게 잡혔어요. `disk_wait`은 disk 대기를 잰 값이 아니고, voluntary context switch는 main thread만 셌어요."라고 썼고, 무엇이 바뀌고(archetype 값, timeline 구성, 측정 도구, 데이터셋 위의 결정들) 무엇이 그대로인지(프로그램들의 입출력 형식)를 알렸습니다. 2026-10-08에 덧붙인 정정은 그 "그대로인 것"에 예외가 하나 생겼다는 것, 곧 모든 task 기록에 `declared_class` 필드가 생겼다는 것입니다(12.9절).
 
 ---
 
@@ -1542,7 +1542,7 @@ C7 counterpart들은 `dataset/timelines/coreset/c7.variant.yaml`이라는 파생
 
 ## 13.1 2026-09-20: 데이터셋 타당성 검토 memo
 
-**무엇을 확인했나.** `docs/memos/2026-09-20-dataset-validity-review.md`는 `dataset/archetypes.yaml`, 그 근거 문서들, 그리고 9.5의 측정 방법을 연구의 두 주장(1.1절)이 데이터셋에 요구하는 것에 대어 읽었습니다. "Assessment only; nothing in the repository was changed."
+**무엇을 확인했나.** `_dev/archive/2026-09-20-dataset-validity-review.md`는 `dataset/archetypes.yaml`, 그 근거 문서들, 그리고 9.5의 측정 방법을 연구의 두 주장(1.1절)이 데이터셋에 요구하는 것에 대어 읽었습니다. "Assessment only; nothing in the repository was changed."
 
 **무엇을 찾았나.** 판정은 "sound for the recognition claim, bounded for the scheduling-benefit claim"이었고, 다섯 가지 진술이 있습니다.
 
@@ -1649,7 +1649,7 @@ memo 자체는 바뀌지 않았습니다. memo는 `zhang-chb15`(2026-10-01에 �
 - **decision 11, `_dev/`는 개발 이력.** 기존 `_dev/` 파일은 건드리지 않습니다. 따라서 `measurement-campaign-record.md`의 Campaigns 표 누락(9.3절)은 9.15의 대상이 아닙니다.
 - **decision 12, LICENSE.** 코드는 MIT, 데이터와 release asset은 CC-BY-NC-SA-4.0(SWELL-KW를 출처로 밝힘), 저작권자는 Jioh In, Kyungmin Inn, Ian Park.
 
-**어떻게 끝났나.** 9.15는 2026-10-17에 끝났습니다. 끝나는 조건(decision 14)이 모두 갖추어졌습니다. 작업 목록(`_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`)의 행 1,020개가 모두 닫혔고(적용, 정하고 기록함, code에 대어 해당 없음, 또는 다른 줄로 넘김), 대상 파일별 묶음과 그 뒤의 후속 묶음이 저마다 검토자를 통과해 커밋되었으며, 뒤집힌 결정은 모두 적용되었고, 인지오는 묶음의 log를 읽은 것으로 처리했습니다(2026-10-17, 인지오의 답). 그 log들(같은 폴더의 `logs/`)이 9.15의 기록입니다. 코드와 결정이 어긋난 곳은 모두 인지오의 답을 받았고, dataset의 data와 code를 바꾸는 답은 세 번의 rebuild(2026-10-16에 한 번, 2026-10-17에 두 번)로, harness의 code를 바꾸는 답은 따로 들어갔습니다(`harness/CHANGELOG.md`의 2026-10-16, 2026-10-17 항목). 모든 memo가 첫머리에 열림 또는 닫힘 줄을 답니다. spec의 유일한 열린 항목이던 최종 memo의 언어는 2026-10-17에 한국어로 정해졌고, 최종 memo는 `docs/memos/2026-10-17-workload-dataset-rebuild.md`로 같은 날 커밋되었습니다. licence는 저장소 root의 `LICENSE`(code, MIT)와 `dataset/LICENSE`(데이터와 release asset, CC-BY-NC-SA-4.0, SWELL-KW를 출처로 밝힘)입니다. "9.16's exit audits run on that state."
+**어떻게 끝났나.** 9.15는 2026-10-17에 끝났습니다. 끝나는 조건(decision 14)이 모두 갖추어졌습니다. 작업 목록(`_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`)의 행 1,020개가 모두 닫혔고(적용, 정하고 기록함, code에 대어 해당 없음, 또는 다른 줄로 넘김), 대상 파일별 묶음과 그 뒤의 후속 묶음이 저마다 검토자를 통과해 커밋되었으며, 뒤집힌 결정은 모두 적용되었고, 인지오는 묶음의 log를 읽은 것으로 처리했습니다(2026-10-17, 인지오의 답). 그 log들(같은 폴더의 `logs/`)이 9.15의 기록입니다. 코드와 결정이 어긋난 곳은 모두 인지오의 답을 받았고, dataset의 data와 code를 바꾸는 답은 세 번의 rebuild(2026-10-16에 한 번, 2026-10-17에 두 번)로, harness의 code를 바꾸는 답은 따로 들어갔습니다(`harness/CHANGELOG.md`의 2026-10-16, 2026-10-17 항목). 모든 memo가 첫머리에 열림 또는 닫힘 줄을 답니다. spec의 유일한 열린 항목이던 최종 memo의 언어는 2026-10-17에 한국어로 정해졌고, 최종 memo는 `_dev/archive/2026-10-17-workload-dataset-rebuild.md`로 같은 날 커밋되었습니다. licence는 저장소 root의 `LICENSE`(code, MIT)와 `dataset/LICENSE`(데이터와 release asset, CC-BY-NC-SA-4.0, SWELL-KW를 출처로 밝힘)입니다. "9.16's exit audits run on that state."
 
 ## 14.2 9.16: exit audits
 

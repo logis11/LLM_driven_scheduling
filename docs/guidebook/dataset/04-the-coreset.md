@@ -1,6 +1,6 @@
 # 4권 · 51개의 coreset: 파일마다 어떤 질문에 답하나
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-06
+> Status: draft · Created 2026-10-14 · Updated 2026-12-19
 
 **core set의 파일 하나하나는 무슨 상황을 적고, 어떤 label을 달고, 어떤 질문에 답하나.**
 
@@ -103,7 +103,7 @@ mode 하나만으로는 scheduler에게 충분하지 않습니다. 같은 "개�
 - **LOTTERY** — task마다 표를 나눠 주고 추첨으로 CPU를 주는 비례 배분 scheduler입니다.
 - **batch class** — 시뮬레이터가 행동으로 판단하는 "CPU를 꽉 채워 쓰는 task"의 묶음입니다. `batch_bandwidth_cap`은 이 묶음이 lane을 얼마까지 쓸 수 있는지의 상한입니다.
 
-실험이 묻는 것은 "상황을 제대로 읽으면, 그 row의 설정이 더 좋은 결과를 내는가"입니다. 그러려면 각 row가 실제로 시험되어야 합니다. 2026-09-10 memo(`docs/memos/2026-09-10-coreset-before-and-after-phase-7.md` §2.1)가 이렇게 씁니다. "어떤 row를 아무 파일도 안 건드리면, 그 row는 `random` condition이 뽑을 수 있다는 것 말고는 실험에서 아무 역할이 없어요." 여기서 `random` condition은 recognizer 대신 32개 row 중 하나를 무작위로 뽑는 실험 조건입니다.
+실험이 묻는 것은 "상황을 제대로 읽으면, 그 row의 설정이 더 좋은 결과를 내는가"입니다. 그러려면 각 row가 실제로 시험되어야 합니다. 2026-09-10 memo(`_dev/archive/2026-09-10-coreset-before-and-after-phase-7.md` §2.1)가 이렇게 씁니다. "어떤 row를 아무 파일도 안 건드리면, 그 row는 `random` condition이 뽑을 수 있다는 것 말고는 실험에서 아무 역할이 없어요." 여기서 `random` condition은 recognizer 대신 32개 row 중 하나를 무작위로 뽑는 실험 조건입니다.
 
 CI matrix에 빗대면 이해가 쉽습니다. OS 셋, Node 버전 넷으로 matrix를 짜 놓고 어떤 칸에 test job이 하나도 없다면, 그 칸에서 깨지는 버그는 영원히 안 보입니다. core set은 32칸 matrix의 모든 칸에 적어도 하나의 test(segment)를 두어야 합니다. 그것을 "cell을 instance한다(instanced)"고 부릅니다.
 
@@ -1775,7 +1775,7 @@ recipe의 연산:
 
 **채점.** 편집기 P99(input) 하나. 원치 않는 build에는 term이 없습니다. RQ0 판정 파일이고 venue 둘, corner 둘의 variant가 붙습니다. corner variant는 DKMS 꼬리의 block 값(±8.35 %)을 움직입니다.
 
-> **코드로.** 2026-10-10 audit은 시뮬레이터 loader가 spawn table 안의 자식이 다른 자식을 깨우는 WAKE를 거부한다고 적었습니다(`simulator/src/sim.cpp:874-904`). object job의 여섯 process가 부모-자식 순서로 WAIT/WAKE를 주고받기 때문입니다(9.6 D19). 거부되던 파일은 `c1-compile`, `c7-compile`(둘 다 판정 파일), `c3-workday`, `c4-compile`, `c6-dual`이고, compile을 품은 generated 파일도 같은 이유로 거부되었습니다. audit은 `c7-compile`의 자식 대상 WAKE를 25,269개, `c1-compile`의 것을 43,620개로 셉니다. 고치는 쪽은 시뮬레이터이고 데이터는 그대로입니다. 2026-10-15의 9.23 D14가 compile 안의 lint에 spawn된 자식의 WAKE 대상이 풀리는지 확인하는 규칙을 넣었지만, 그 lint는 시뮬레이터의 거부를 바꾸지 않았습니다. 2026-10-17의 Phase 9 최종 memo(`docs/memos/2026-10-17-workload-dataset-rebuild.md`)가 이 거부를 인경민에게 알리고 loader를 고쳐 달라고 부탁했습니다. 인경민이 2026-10-21에 시뮬레이터의 stage W로 고쳤습니다. loader가 spawn table의 자식을 WAKE 대상으로 받고, 자식이 fork되기 전에 온 wake는 보관했다가 태어날 때 넘깁니다(`simulator/memo/memo_261021.md` Part E; RQ0 gate spec의 conformance 항목 (i)).
+> **코드로.** 2026-10-10 audit은 시뮬레이터 loader가 spawn table 안의 자식이 다른 자식을 깨우는 WAKE를 거부한다고 적었습니다(`simulator/src/sim.cpp:874-904`). object job의 여섯 process가 부모-자식 순서로 WAIT/WAKE를 주고받기 때문입니다(9.6 D19). 거부되던 파일은 `c1-compile`, `c7-compile`(둘 다 판정 파일), `c3-workday`, `c4-compile`, `c6-dual`이고, compile을 품은 generated 파일도 같은 이유로 거부되었습니다. audit은 `c7-compile`의 자식 대상 WAKE를 25,269개, `c1-compile`의 것을 43,620개로 셉니다. 고치는 쪽은 시뮬레이터이고 데이터는 그대로입니다. 2026-10-15의 9.23 D14가 compile 안의 lint에 spawn된 자식의 WAKE 대상이 풀리는지 확인하는 규칙을 넣었지만, 그 lint는 시뮬레이터의 거부를 바꾸지 않았습니다. 2026-10-17의 Phase 9 최종 memo(`_dev/archive/2026-10-17-workload-dataset-rebuild.md`)가 이 거부를 인경민에게 알리고 loader를 고쳐 달라고 부탁했습니다. 인경민이 2026-10-21에 시뮬레이터의 stage W로 고쳤습니다. loader가 spawn table의 자식을 WAKE 대상으로 받고, 자식이 fork되기 전에 온 wake는 보관했다가 태어날 때 넘깁니다(`simulator/memo/memo_261021.md` Part E; RQ0 gate spec의 conformance 항목 (i)).
 
 ## 10.8 `c7-indexing` — 로그인 때 저절로 돈 첫 index
 
@@ -2101,7 +2101,7 @@ Phase 3(2026-09-06)이 이 집합 위에서 몇 가지를 고정했습니다. �
 
 Phase 6의 pair review(driver table의 같은 mode 두 row를 짝지어 점검하는 작업)가 finding 2로 coverage grid가 mode × familiarity만 센다는 것을 찾았습니다. Phase 7 archive는 compile된 ground truth에서 다시 세어 17개 cell만 쓰이고, 빠진 것이 `gaming`과 `indexing`을 뺀 `false` cell 열넷과 `indexing/true`였다고 기록합니다. pair review가 처음 적은 "thirteen `false` + `meeting/true`"는 틀렸습니다. `meeting/true`는 `c6-fold`가 이미 담고 있었습니다.
 
-2026-09-10 memo(`docs/memos/2026-09-10-coreset-before-and-after-phase-7.md`)는 인경민과 박이안에게 이 변화를 설명하며 §2.3에서 원인을 이렇게 적습니다. "building plan은 처음부터 'driver-table cell × familiarity × distractor'의 grid를 조직 원리라고 썼는데, 도구는 cell의 절반(mode)만 셌던 거예요. 표에 안 보이는 구멍은 sign-off에서 못 잡아요." 그리고 §2.4에서 시기를 이렇게 적습니다. "pipeline(harness 상단, simulator 통합, RQ0 실행)이 아직 coreset 위에서 돌기 전이라 지금이 제일 싼 시점이에요."
+2026-09-10 memo(`_dev/archive/2026-09-10-coreset-before-and-after-phase-7.md`)는 인경민과 박이안에게 이 변화를 설명하며 §2.3에서 원인을 이렇게 적습니다. "building plan은 처음부터 'driver-table cell × familiarity × distractor'의 grid를 조직 원리라고 썼는데, 도구는 cell의 절반(mode)만 셌던 거예요. 표에 안 보이는 구멍은 sign-off에서 못 잡아요." 그리고 §2.4에서 시기를 이렇게 적습니다. "pipeline(harness 상단, simulator 통합, RQ0 실행)이 아직 coreset 위에서 돌기 전이라 지금이 제일 싼 시점이에요."
 
 Phase 7의 결정 열넷 가운데 core set의 모양을 정한 것을 한 줄씩 다시 적으면 이렇습니다(내용은 이 권의 앞 장들에서 자세히 다뤘습니다).
 
@@ -2141,7 +2141,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 
 ## 13.4 Phase 9의 계기 (2026-09-13)
 
-2026-09-13의 critical findings memo(`docs/memos/2026-09-13-critical-findings.md`)가 Phase 9를 열었습니다. archetype의 출처를 원문과 대조했더니 여러 값이 출처가 말하지 않는 것이었습니다. 예를 들어 finding A1은 compile archetype의 "kernel build당 2,430 process"라는 값이 사실은 DynamoRio라는 다른 프로젝트의 `make -j8` build였다는 것이고, 실제로 측정한 kernel build는 compiler 계열 process가 중앙값 11,883개였습니다. Phase 9는 dataset을 측정 위에서 다시 짓기로 했고, 그 가운데 timeline과 scenario를 맡은 것이 9.10입니다.
+2026-09-13의 critical findings memo(`_dev/archive/2026-09-13-critical-findings.md`)가 Phase 9를 열었습니다. archetype의 출처를 원문과 대조했더니 여러 값이 출처가 말하지 않는 것이었습니다. 예를 들어 finding A1은 compile archetype의 "kernel build당 2,430 process"라는 값이 사실은 DynamoRio라는 다른 프로젝트의 `make -j8` build였다는 것이고, 실제로 측정한 kernel build는 compiler 계열 process가 중앙값 11,883개였습니다. Phase 9는 dataset을 측정 위에서 다시 짓기로 했고, 그 가운데 timeline과 scenario를 맡은 것이 9.10입니다.
 
 ## 13.5 9.10: 모든 stand-in job을 관찰된 job으로 (2026-10-01 → 2026-10-07)
 
@@ -2194,7 +2194,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 
 2026-10-14에 이 절은 core set을 옛 상태로 묘사하는 문서를 길게 적었습니다(`docs/workload/coreset-guide.md`, `docs/workload/scenario-catalog.md`, `docs/workload/building-plan.md`, `dataset/README.md`, `docs/recognition-vocabulary.md`, `docs/terminology.md`). 9.15(docs, memo, guidebook을 고치는 Phase 9 sub-task)가 2026-10-16–17에 그 문서들을 지금의 tree에 맞게 고쳤습니다. coreset guide는 51개 파일을, scenario catalog는 9.10 D33대로 dataset이 실제로 묶는 이름과 존재 근거를, building plan은 51개 파일·67개 segment와 재구축 뒤의 그룹들을, README는 그룹 표의 unattended upgrade와 "Demand is reported, not held"를, vocabulary는 `initiated`의 `session`과 지금의 `background_wanted` 예, 그리고 2026-10-17부터 Kdenlive의 영상 export까지 담는 `render`의 풀이(1.2절)를, terminology는 판정 파일 19개와 K = 10을 적습니다. 남은 것은 둘입니다.
 
-**`docs/memos/2026-09-10-coreset-before-and-after-phase-7.md`.** memo라서 그 시점의 기록으로 읽으면 됩니다. 이름과 숫자는 재구축 전의 것입니다.
+**`_dev/archive/2026-09-10-coreset-before-and-after-phase-7.md`.** memo라서 그 시점의 기록으로 읽으면 됩니다. 이름과 숫자는 재구축 전의 것입니다.
 
 **tree 안의 작은 것 둘.** 둘 다 2026-10-16에 정해졌습니다. `c2-p3a.timeline.yaml`의 "about 99.5 s"는 참인 상한이라 그대로 두고, 머리 주석의 나머지를 지금의 사실로 고쳤습니다(5.7절). `grid.py`의 `NAME_TIERS`에 남은 옛 이름은 tier 5 추첨을 위해 남기고, 그 이유를 주석으로 적었습니다(12.6절).
 

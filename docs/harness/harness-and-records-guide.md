@@ -1,6 +1,6 @@
 # Harness와 records 이해하기 — trace에서 논문의 숫자까지
 
-> Status: draft · Created 2026-09-08 · Updated 2026-12-06
+> Status: draft · Created 2026-09-08 · Updated 2026-12-19
 
 이 문서는 **공부용 문서**예요. Phase 5(primitive metrics and the records pipeline)를 직접 수행하기 위해, harness가 무엇을 읽고 무엇을 쓰는지, `records`의 row 하나가 무슨 뜻인지, 그리고 그 위에 어떤 score가 올라가는지를 OS/시스템 지식이 거의 없는 사람 기준으로 바닥부터 풀어 쓴 거예요. 규범적(normative)인 정의는 `docs/harness/metrics.md`(metrics doc)가 갖고, 이 문서는 그 문서를 읽을 수 있게 만드는 다리예요. 둘이 다르면 metrics doc이 맞아요.
 
@@ -505,7 +505,7 @@ entity=video, metric=job, t=33.4, value=18.3, period_us=16.7, skipped=0
 
 miss 여부는 저장 안 해요. `value > period_us`로 읽는 쪽이 계산.
 
-**한 번 기다리는 동안 tick이 둘 이상 지나가면** 가장 최근에 지난 tick 하나만 바로 소비하고 그 앞의 소비 안 된 tick은 건너뛰어요. harness가 읽는 TIMER skip 규칙이에요(2026-10-07 memo, `docs/memos/2026-10-07-timer-skip-rule-for-the-simulator.md`). 건너뛴 tick도 row가 하나 나와요. 일을 하나도 안 했으니 `value`는 빈칸, `skipped=1`이고, miss로 세요. 11장에서 실제로 봐요.
+**한 번 기다리는 동안 tick이 둘 이상 지나가면** 가장 최근에 지난 tick 하나만 바로 소비하고 그 앞의 소비 안 된 tick은 건너뛰어요. harness가 읽는 TIMER skip 규칙이에요(2026-10-07 memo, `_dev/archive/2026-10-07-timer-skip-rule-for-the-simulator.md`). 건너뛴 tick도 row가 하나 나와요. 일을 하나도 안 했으니 `value`는 빈칸, `skipped=1`이고, miss로 세요. 11장에서 실제로 봐요.
 
 **game chain은 왜 특별한가.** 게임 파일에서 frame은 task 17개를 릴레이로 지나가요.
 
@@ -635,7 +635,7 @@ entity=schedule, metric=config_interval, t=60450, value=119550, provenance=unmod
 
 **"algorithm이 다른 것으로 바뀐 순간부터, 새 scheduler가 '누가 batch인지'를 다시 알아내는 데 걸리는 구간의 길이."**
 
-배경은 2026-09-08의 memo(`docs/memos/2026-09-08-algorithm-switch-semantics-for-the-simulator.md`)예요. algorithm이 바뀌면 이전 scheduler가 배운 상태는 버려져요. EDF의 deadline, LOTTERY의 ticket, FIFO의 도착 순서는 config나 program에서 다시 나오니 잃는 게 없지만, **MLFQ의 queue level**은 행동을 보고 배운 것이라 잃어요. MLFQ로 바뀌면 모든 task가 맨 위 queue에서 다시 시작하고, CPU만 먹는 task(hog)는 slice를 한 번씩 다 쓰면서 한 칸씩 내려가요. 그동안 editor 같은 interactive task는 응답이 나빠져요. 이건 MLFQ 자신의 주기적 boost가 만드는 상태와 같아서, "switch 한 번 = boost 한 번 더"라는 단위로 재요.
+배경은 2026-09-08의 memo(`_dev/archive/2026-09-08-algorithm-switch-semantics-for-the-simulator.md`)예요. algorithm이 바뀌면 이전 scheduler가 배운 상태는 버려져요. EDF의 deadline, LOTTERY의 ticket, FIFO의 도착 순서는 config나 program에서 다시 나오니 잃는 게 없지만, **MLFQ의 queue level**은 행동을 보고 배운 것이라 잃어요. MLFQ로 바뀌면 모든 task가 맨 위 queue에서 다시 시작하고, CPU만 먹는 task(hog)는 slice를 한 번씩 다 쓰면서 한 칸씩 내려가요. 그동안 editor 같은 interactive task는 응답이 나빠져요. 이건 MLFQ 자신의 주기적 boost가 만드는 상태와 같아서, "switch 한 번 = boost 한 번 더"라는 단위로 재요.
 
 row는 `config_applied` 중 **직전 entry와 algorithm이 다른 것**마다 하나예요(boot entry는 직전이 없으니 row 없음; params만 바뀐 entry는 switch가 아님). entity `schedule`, `t`는 적용 시각.
 
@@ -1001,7 +1001,7 @@ scoring이 아니라 "이 row들로 뭘 말할 수 있나"의 맛보기.
 
 fixture `mock-media`(`harness/tools/tests/fixtures/mock-media/`)는 `c1-media`를 축소하고 batch 하나를 끼운 것이에요. 이 mock의 목적은 둘이에요. **TIMER skip 규칙을 harness가 어떻게 읽는지**, 그리고 그 읽기가 왜 **"`ready` line이 즉시 완료된 blocking primitive에서도 나와야 한다"**는 규칙에 기대는지.
 
-규칙부터. TIMER task가 자기 TIMER에 도달했을 때 grid의 tick이 이미 여러 개 지나 있으면, **가장 최근에 지난 tick 하나를 바로 소비하고**(그 job은 지금 시작하고 마감은 다음 tick) **그보다 앞의 소비 안 된 tick은 전부 건너뛰어요.** 건너뛴 tick은 일을 하나도 안 한 job이고, miss예요. chain이면 head에서만 건너뛰어요(2026-10-07 memo, `docs/memos/2026-10-07-timer-skip-rule-for-the-simulator.md`). harness는 2026-10-09부터 trace를 이 규칙으로 읽어요(metrics doc의 `job` 절). reference simulator는 2026-10-23부터(stage Y) 이 규칙을 돌려요. RQ0 gate spec의 simulator-conformance 항목 (b)예요.
+규칙부터. TIMER task가 자기 TIMER에 도달했을 때 grid의 tick이 이미 여러 개 지나 있으면, **가장 최근에 지난 tick 하나를 바로 소비하고**(그 job은 지금 시작하고 마감은 다음 tick) **그보다 앞의 소비 안 된 tick은 전부 건너뛰어요.** 건너뛴 tick은 일을 하나도 안 한 job이고, miss예요. chain이면 head에서만 건너뛰어요(2026-10-07 memo, `_dev/archive/2026-10-07-timer-skip-rule-for-the-simulator.md`). harness는 2026-10-09부터 trace를 이 규칙으로 읽어요(metrics doc의 `job` 절). reference simulator는 2026-10-23부터(stage Y) 이 규칙을 돌려요. RQ0 gate spec의 simulator-conformance 항목 (b)예요.
 
 | task | 이름 | 등장 | 퇴장 | program |
 |---|---|---|---|---|
@@ -1159,7 +1159,7 @@ entity는 chain의 head인 s1이에요. "이 chain의 frame"이라는 뜻으로.
 
 ## 13. harness가 simulator에 기대는 가정
 
-mock trace는 어떤 simulator 동작을 전제하고 쓰여요. 그 전제가 metrics doc 한 곳에 목록으로 있어야, 인경민이 다르게 결정했을 때 mock을 "우연히 틀린 것"이 아니라 "의도적으로 바꾸는 것"으로 다룰 수 있어요. 인경민에게 보낸 memo(`docs/memos/2026-09-07-trace-clarifications-for-the-simulator.md`)의 내용이에요.
+mock trace는 어떤 simulator 동작을 전제하고 쓰여요. 그 전제가 metrics doc 한 곳에 목록으로 있어야, 인경민이 다르게 결정했을 때 mock을 "우연히 틀린 것"이 아니라 "의도적으로 바꾸는 것"으로 다룰 수 있어요. 인경민에게 보낸 memo(`_dev/archive/2026-09-07-trace-clarifications-for-the-simulator.md`)의 내용이에요.
 
 | # | 가정 | 없으면 |
 |---|---|---|

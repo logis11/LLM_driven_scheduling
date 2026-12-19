@@ -1,6 +1,6 @@
 # Coreset 안내 — 51개 workload를 하나씩 뜯어보기
 
-> Status: draft · Created 2026-09-08 · Updated 2026-12-06
+> Status: draft · Created 2026-09-08 · Updated 2026-12-19
 
 이 문서는 **공부용 문서**예요. dataset이 무엇이고, 어떻게 만들어지고, 51개 coreset 파일 각각이 무슨 상황을 담고 있으며 어떤 숫자를 갖고 있는지를 OS/시스템 지식이 거의 없는 사람 기준으로 풀어 써요. 설계의 규범적 근거는 building-plan(`docs/workload/building-plan.md`), archetype의 규범적 정의는 archetype-plan(`docs/workload/archetype-plan.md`), 실행 semantics는 interpretation contract(`docs/simulator/interpretation-contract.md`)에 있어요. 이 문서는 그 셋을 읽을 수 있게 만드는 다리이고, 숫자는 `dataset/build.manifest.json`이 hash로 고정한 `coreset-single`의 51개 파일(2026-11-21의 두 번째 bless로 다시 만든 build. 이 bless가 library의 hash 말고도 바꾼 core 파일은 `cpu-batch`의 `python3`을 담은 셋 — `c1-ml-train`, `c2-p1a`, `c7-ml-train` — 이고, demand는 하나도 안 움직였어요)과 그 manifest의 `demand` 기록, 그리고 timeline과 `dataset/archetypes.yaml`에서 직접 읽은 값이에요.
 
@@ -130,7 +130,7 @@ archetype의 program은 여섯 명령으로 써요. simulator 입장의 뜻과 �
 | `EXIT` | 자기 자신을 끝냄 | 집에 감 |
 | `LOOP` | 제어 흐름. body를 N번 또는 무한 반복 | (명령 아님) |
 
-**`TIMER`와 `SLEEP`의 차이**가 중요해요. `SLEEP(16667)` loop는 늦게 깨어날수록 다음 것도 밀려요. 부하가 걸리면 demand가 스스로 줄어들어서, scheduler가 못할 때 정확히 그 신호가 사라져요. `TIMER(16667)`은 격자가 고정이라 늦어도 다음 tick의 시각이 밀리지 않아요. 늦게 닿으면 지나간 마지막 tick의 job을 바로 시작하고 그 앞의 tick은 건너뛰어, 건너뛴 tick마다 놓친 job으로 세요(skip 규칙, `docs/memos/2026-10-07-timer-skip-rule-for-the-simulator.md`). 그래서 주기적인 것은 전부 TIMER예요.
+**`TIMER`와 `SLEEP`의 차이**가 중요해요. `SLEEP(16667)` loop는 늦게 깨어날수록 다음 것도 밀려요. 부하가 걸리면 demand가 스스로 줄어들어서, scheduler가 못할 때 정확히 그 신호가 사라져요. `TIMER(16667)`은 격자가 고정이라 늦어도 다음 tick의 시각이 밀리지 않아요. 늦게 닿으면 지나간 마지막 tick의 job을 바로 시작하고 그 앞의 tick은 건너뛰어, 건너뛴 tick마다 놓친 job으로 세요(skip 규칙, `_dev/archive/2026-10-07-timer-skip-rule-for-the-simulator.md`). 그래서 주기적인 것은 전부 TIMER예요.
 
 TIMER — 주기와 deadline이 있는 periodic job — 를 쓰는 건 playback과 call entry(4.2절)와 game chain의 head뿐이에요. TIMER의 t₀는 task가 그 TIMER를 처음 실행한 시각이에요. dataset lint가 TIMER를 가진 program은 실행 순서상 TIMER로 시작하도록 강제하고(LOOP의 body 첫머리 포함), reference simulator(`simulator/src/sim.cpp`)는 task가 도착하는 순간 그 program을 RUN이나 막히는 명령에 닿을 때까지 진행시켜요. 그래서 첫 TIMER는 lane을 받기 전, 도착하는 순간 실행되고, t₀는 그 task의 도착 시각이에요. lane이 바빠도 그래요(10장 `c3-evening`).
 

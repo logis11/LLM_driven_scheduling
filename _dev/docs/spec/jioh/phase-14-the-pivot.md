@@ -36,6 +36,8 @@ The open decision models tested on 2026-12-17 did not solve the task (`_dev/rese
 
 Each process's name, command line and parent, and the process holding the focus. The comparison rules see the same. No condition shows names alone. CPU usage and run time are not shown.
 
+*Amended 2026-12-19 (sub-task 14.2, `_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 1 to 4): each process is also shown with the nice value and the policy its program sets on itself; the values the daemon has set are not shown. The ancestors are listed as processes of their own, a child started mid-run is not shown, and a process is named by an integer id.*
+
 ### 5. The simulator models EEVDF
 
 EEVDF is the one scheduler the simulator models. 인경민's branch `exp/cfs-weights` is merged into `main` first; 인지오 then works on `main` and 인경민 on a branch of their own, where 인경민 implements EEVDF.
@@ -43,6 +45,8 @@ EEVDF is the one scheduler the simulator models. 인경민's branch `exp/cfs-wei
 ### 6. A nice value belongs to a process, and a child inherits it
 
 A nice value is set on one process, named by its id, not by its name. A child starts with its parent's value. The LLM is asked again when a program starts, when the user closes one, and when the focus moves; until its answer arrives the earlier values stay in force.
+
+*Amended 2026-12-19 (sub-task 14.2, `_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 5 to 7, 15, 16 and 18): the LLM is asked whenever the list or the focus changes — a listed process starts, a listed process ends, closed by the user or ended on its own alike, or the focus moves. A process that has ended is not listed. A process whose program sets a nice value or a policy on itself starts with those; a child started mid-run follows its nearest listed ancestor at its start and afterwards.*
 
 ### 7. The dataset holds all eleven shapes
 
@@ -89,6 +93,8 @@ Jobs in between are left out of the lists. What the two sources do not state is 
 | the ground truth | lowers the jobs the criteria label as ones that can be put off |
 
 The combined rule sees what the LLM sees and joins the rules a person can write: the application holding the focus raised; a job started from a terminal raised and one started by a system service lowered; well-known programs judged by name, some by words of their command line. It is written and fixed before the dataset is built. The nice values a rule uses are tried at several settings, and the LLM is compared with the setting most favourable to the rule.
+
+*Amended 2026-12-19 (sub-task 14.2, `_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 14 and 18): the Linux default is Linux without grouping — autogrouping off and no CPU divided by cgroup — and runs on the nice values and policies the programs set on themselves.*
 
 ### 11. The measures are fixed beforehand, and no pass line is set
 

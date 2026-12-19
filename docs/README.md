@@ -76,6 +76,7 @@ How the dataset was designed and grounded. Reading order: building-plan → arch
 - [workload/scenario-catalog.md](workload/scenario-catalog.md) — the scenarios (S1–S18) and the process names the dataset's files bind, each grounded for its existence only
 - [workload/grounding-sources.md](workload/grounding-sources.md) — which source may justify which kind of claim (roles A–D)
 - [workload/source-vetting.md](workload/source-vetting.md) — per-source verdicts and extracted numbers
+- [workload/ground-truth-criteria.md](workload/ground-truth-criteria.md) — the rule that labels a heavy job as waited for or as one that can be put off: what a label states, the division's one source (`systemd.special(7)`), the rule applied to how a run was started, what establishes a label, what the parts the source does not state rest on and which are design, and the sources that agree
 - [workload/coreset-guide.md](workload/coreset-guide.md) — 공부용 (Korean): the three layers, the 29 archetypes, how compile works, and all 51 core-set files with their compiled numbers
 
 ## Harness (`harness/`)
@@ -136,6 +137,7 @@ Point-in-time notes. A memo's text is never rewritten: a later fact is appended 
 | [workload/scenario-catalog.md](workload/scenario-catalog.md) | which scenarios and process names the dataset uses, each grounded for its existence | normative |
 | [workload/grounding-sources.md](workload/grounding-sources.md) | which source may justify which claim | normative |
 | [workload/source-vetting.md](workload/source-vetting.md) | per-source verdicts and extracted numbers | record |
+| [workload/ground-truth-criteria.md](workload/ground-truth-criteria.md) | which heavy job is waited for and which can be put off, by what rule and from what source | normative |
 | [guidebook/README.md](guidebook/README.md) | 공부용: the research guidebook's volume list with each volume's state, and its in-text devices | — |
 | [guidebook/vol-01-systems-and-scheduling.md](guidebook/vol-01-systems-and-scheduling.md) | 공부용: everything about scheduling needed before the research, from zero OS background | complete |
 | [guidebook/vol-02-related-work.md](guidebook/vol-02-related-work.md) | 공부용: the four lines of prior work, what each achieved and where it stopped, and the empty quadrant | complete |

@@ -2,7 +2,7 @@
 
 Sub-task 14.2 of 인지오's Phase 14 (`_dev/docs/spec/jioh/phase-14-the-pivot.md`, decisions 4 and 6), decided on 2026-12-18 and 2026-12-19: what the LLM is shown, what the daemon hands the simulator, and what the simulator does with it, settled before the dataset and 인경민's EEVDF are built against them. It moves the Phase 14 spec's decisions 4, 6 and 10, amended there on 2026-12-19.
 
-Sources read for these decisions, each entered in `docs/references.md` with the contracts' text (decision 20): `getpriority(2)` (Linux man-pages 6.20, 2026-01-23) and `sched(7)` (Linux man-pages 6.20, 2026-02-08), read on 2026-12-18; Linux v6.8's `kernel/sched/core.c`, `sched.h` and `fair.c`, read on 2026-12-19.
+Sources read for these decisions, each entered in `docs/references.md` with the contracts' text (decision 20): `getpriority(2)` (Linux man-pages 6.20, 2026-01-23) and `sched(7)` (Linux man-pages 6.20, 2026-02-08), read on 2026-12-18; Linux v7.0's `kernel/sched/core.c`, `sched.h` and `fair.c`, read on 2026-12-19 — v7.0 the kernel of the desktop the dataset depicts (`docs/references.md`, `linux-sched-fair`), v6.8 read beside it and the same on each point.
 
 ## Scope
 
@@ -49,7 +49,7 @@ The LLM gives a value per process, the schedule names processes, and the simulat
 
 ### 9. The schedule carries nice values
 
-A value is a nice value, an integer from -20 to 19. The simulator turns it into a weight by the kernel's table, `sched_prio_to_weight` (Linux v6.8, `kernel/sched/core.c`). The daemon does not convert.
+A value is a nice value, an integer from -20 to 19. The simulator turns it into a weight by the kernel's table, `sched_prio_to_weight` (Linux v7.0, `kernel/sched/core.c`). The daemon does not convert.
 
 ### 10. The nice value and the policy are separate
 
@@ -81,7 +81,7 @@ At its start and afterwards, a child started mid-run has the nice value and poli
 
 ### 17. `SCHED_IDLE` as Linux has it
 
-A `SCHED_IDLE` thread has the weight 3 in the same queue as the others, is preempted when a thread of the normal policy wakes, and does not preempt one when it wakes (Linux v6.8: `WEIGHT_IDLEPRIO`, `kernel/sched/sched.h`; `set_load_weight`, `kernel/sched/core.c`; `check_preempt_wakeup_fair`, `kernel/sched/fair.c`). The strict band the simulator has today is replaced.
+A `SCHED_IDLE` thread has the weight 3 in the same queue as the others, is preempted when a thread of the normal policy wakes, and does not preempt one when it wakes (Linux v7.0: `WEIGHT_IDLEPRIO`, `kernel/sched/sched.h`; `set_load_weight`, `kernel/sched/core.c`; `wakeup_preempt_fair`, `kernel/sched/fair.c`). The strict band the simulator has today is replaced.
 
 ### 18. A process starts with the values its program sets on itself
 
@@ -106,6 +106,7 @@ The three contracts are written in `docs/data-contracts.md`, in its sections on 
 
 ## Open items
 
-- 인경민's agreement to decision 17, to the simulator's duties under decisions 8, 9, 13, 15, 16 and 18, and to the kernel version the simulator follows (v6.8 was the version read).
+- 인경민's agreement to decision 17, to the simulator's duties under decisions 8, 9, 13, 15, 16 and 18, and to the kernel version the simulator follows (v7.0 was the version read, v6.8 beside it).
 - Whether any program's threads carry different nice values or policies is not known: the recorded tables (`classes.tsv`, written by `dataset/tools/meas/sched/classes.py`) are not read. If one does, decision 18's value per process is decided again.
 - Whether any file has a process that ends while children it started mid-run still run (decision 6) is not known; it is checked as the process table is filled in sub-task 14.5.
+- Whether any child started mid-run sets a nice value or a policy on itself is not known; decision 16 gives it none of its own. Found as the contracts were written (2026-12-19); checked with the two above in sub-task 14.5.

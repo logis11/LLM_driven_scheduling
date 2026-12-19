@@ -104,9 +104,11 @@ Handed on, each entered in `_dev/TODO.md` under the sub-task named:
 
 The three contracts are written in `docs/data-contracts.md`, in its sections on the workload file, on what the recognizer is shown and on the schedule, with a note at the document's head naming the sections that are on the new direction. The document's other sections are rewritten in sub-task 14.9. 인경민 builds against this document.
 
+*Amended 2026-12-19: 인지오 froze the three contracts on 2026-12-19, by 인지오's own decision; 인경민 is told what changed and what was decided by the memo `docs/memos/2026-12-19-the-pivots-contracts.md`.*
+
 ## Open items
 
-- 인경민's agreement to decision 17, to the simulator's duties under decisions 8, 9, 13, 15, 16 and 18, and to the kernel version the simulator follows (v7.0 was the version read, v6.8 beside it).
+- The kernel version the simulator follows is 인경민's to set (v7.0 was the version read, v6.8 beside it).
 - Whether any program's threads carry different nice values or policies is not known: the recorded tables (`classes.tsv`, written by `dataset/tools/meas/sched/classes.py`) are not read. If one does, decision 18's value per process is decided again.
 - Whether any file has a process that ends while children it started mid-run still run (decision 6) is not known; it is checked as the process table is filled in sub-task 14.5.
 - Whether any child started mid-run sets a nice value or a policy on itself is not known; decision 16 gives it none of its own. Found as the contracts were written (2026-12-19); checked with the two above in sub-task 14.5.

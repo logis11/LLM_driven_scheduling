@@ -2,11 +2,11 @@
 
 > Status: memo · Created 2026-12-19 · Updated 2026-12-19
 > 열림 — 경민이 정할 것 셋(§4). 담당 인경민.
-> From 인지오 to 인경민. 규범 문서는 `docs/data-contracts.md`의 §4 "The process table", §5, §7이에요. 결정 스무 개는 `_dev/docs/spec/jioh/task-14.2-the-contracts.md`에 있어요. 급하면 TL;DR과 §2만 읽어도 돼요.
+> From 인지오 to 인경민. 규범 문서는 `docs/data-contracts.md`의 §4 "The process table", §5, §7이에요. 급하면 TL;DR과 §2만 읽어도 돼요.
 
 ## TL;DR
 
-- research pivot(Phase 14)의 contract 셋을 2026-12-19에 freeze했어요: workload file의 **process table**, LLM과 rule에게 보여주는 **process list**, daemon이 simulator에게 건네는 **schedule**.
+- research pivot의 contract 셋을 2026-12-19에 freeze했어요: workload file의 **process table**, LLM과 rule에게 보여주는 **process list**, daemon이 simulator에게 건네는 **schedule**.
 - LLM은 이제 process마다 nice 값을 줘요. schedule은 "`t_us`에 이 process들을 이 값으로"라는 entry의 목록이에요.
 - simulator는 Linux kernel이 하는 대로 그 값을 적용해요: nice를 weight로 바꾸고, child에게 물려주고, `SCHED_IDLE`을 Linux 방식으로 다뤄요.
 - 구두로 합의한 대로(2026-12-19) simulator가 model하는 machine은 grouping이 없는 Linux예요. autogroup이 꺼져 있고 cgroup으로 CPU를 나누지 않아요.
@@ -46,7 +46,7 @@
 
 ## 3. 아직 모르는 것
 
-dataset의 process table을 채우면서(인지오의 sub-task 14.5) 확인해요. 결과에 따라 contract가 바뀔 수 있는 곳이에요.
+인지오가 dataset의 process table을 채우면서 확인해요. 결과에 따라 contract가 바뀔 수 있는 곳이에요.
 
 - 한 process 안에서 thread마다 값이 다른 program이 있는지. 있으면 "시작 값은 process에 하나"를 다시 정해요.
 - child started mid-run이 스스로 자기 값을 정하는 경우가 있는지.

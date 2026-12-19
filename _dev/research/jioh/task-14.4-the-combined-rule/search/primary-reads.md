@@ -1,6 +1,6 @@
 # 14.4 — the primary texts read for the combined rule and their reference entries
 
-Read on 2026-12-19. Every copy is under `sources/` (not committed). Fetched with `curl` or `git clone`, nothing that identifies the reader sent. The quotations of `docs/daemon/combined-rule.md` and of the entries `system76-scheduler`, `uresourced`, `win-qos`, `man-bash` and `baloo` in `docs/references.md`, and of the supplement to `ananicy`, were checked by `sources/direct-scripts/check_quotes.py`: 83 checks, 0 failed. A quotation passes when it is a substring of the copy after whitespace is normalised; `bash.1` has its roff markup removed first, and the Microsoft page its HTML tags. The search that found system76-scheduler, uresourced and Ananicy's `cmdlines`, with its own check of 124 quotations, is `shipped-rules.md`.
+Read on 2026-12-19. Every copy is under `sources/` (not committed). Fetched with `curl` or `git clone`, nothing that identifies the reader sent. The quotations of `docs/daemon/combined-rule.md` and of the entries `system76-scheduler`, `uresourced`, `win-qos`, `man-bash` and `baloo` in `docs/references.md`, and of the supplement to `ananicy`, were checked by `sources/direct-scripts/check_quotes.py`: 102 checks, 0 failed. A quotation passes when it is a substring of the copy after whitespace is normalised; `bash.1` has its roff markup removed first, and the Microsoft page its HTML tags. The search that found system76-scheduler, uresourced and Ananicy's `cmdlines`, with its own check of 124 quotations, is `shipped-rules.md`.
 
 ## system76-scheduler
 
@@ -41,7 +41,25 @@ pop-os/iso, commit `8a441114a3332f0409d39bc940f4b149fb896870` (2026-11-11, the h
 - `data/apt-preferences` holds pin priorities only.
 - pop-os/desktop `debian/control`: branch `master_noble` (commit `4e553003e856cfbfe0c32cadfd666e232c8c2ee9`), `system76-scheduler` at line 259 under the `Recommends:` of line 254, `Pre-Depends: pop-de-cosmic` at line 225; branch `master_jammy`, `system76-scheduler` at line 258 under `Recommends:`, `Pre-Depends: pop-de-gnome`.
 - pop-os/shell, branch `master_jammy`, commit `67ef96c36bba6ab7185ecf7ee4984b95f34c2b8a`, `src/scheduler.ts:27-36`: `setForeground` calls `SchedProxy.SetForegroundProcessRemote(pid, …)`.
-- Not done: a built image was not opened. Whether `pop-de-gnome` installs Pop Shell was not read.
+- pop-os/desktop `master_jammy`: `pop-de-gnome` does not name Pop Shell among its `Depends`; the 22.04 image below holds it.
+
+### Pop!_OS's published installer images
+
+Addresses and checksums from `api.pop-os.org/builds/<version>/<channel>` on 2026-12-19; each downloaded file's SHA-256 equals the `sha_sum` given. The images are not kept; the files named below are, under `sources/direct/images/`.
+
+| Image | SHA-256 |
+|---|---|
+| `iso.pop-os.org/22.04/amd64/intel/58/pop-os_22.04_amd64_intel_58.iso` | `4e1c5e391062c79dc611ce383c2a709fecac36798ebd81444a734fd41252608e` |
+| `iso.pop-os.org/24.04/amd64/generic/29/pop-os_24.04_amd64_generic_29.iso` | `49567ae95aedbfc0fd238893447df9b2dde3bc6eb7f28653257785a4a067d0b7` |
+
+Read with `bsdtar` (the ISO) and `unsquashfs` (`casper_*/filesystem.squashfs`).
+
+- 22.04, `filesystem.manifest` (SHA-256 `19ea74342b9499b4429ba5a7778b18959a5ec21fc933eebbf367d12e7b624628`): `system76-scheduler 2.0.0~1732092235~22.04~a033bf8`, `pop-shell 1.1.0~1735556688~22.04~0f7a5d1`, `pop-desktop` and `pop-de-gnome` `2.0.0~1722298299~22.04~4746943`. `filesystem.manifest-remove` names neither the scheduler nor Pop Shell.
+- 22.04, root filesystem: `etc/systemd/system/multi-user.target.wants/com.system76.Scheduler.service` is a link to `/lib/systemd/system/com.system76.Scheduler.service`. `usr/share/system76-scheduler/config.kdl` and `…/process-scheduler/pop_os.kdl` have the SHA-256 of the tag's files. `usr/share/glib-2.0/schemas/50_pop-session.gschema.override:125` lists `pop-shell@system76.com` among `enabled-extensions`. The extension's `scheduler.js:24` calls `SchedProxy.SetForegroundProcessRemote(pid, …)`, and `extension.js:616` calls `scheduler.setForeground(win.meta)`.
+- 24.04, `filesystem.manifest` (SHA-256 `68fda8852104c1e424a7e0c6602da9bed63717458d98b1bd01f37e5154fa83ef`): `system76-scheduler 2.0.0~1793129404~24.04~20fe902`, `cosmic-comp 0.1~1794504377~24.04~f2beba6`, `pop-desktop` and `pop-de-cosmic` `3.0.0~1794320800~24.04~4e55300`. `filesystem.manifest-remove` does not name the scheduler.
+- 24.04, root filesystem: `etc/systemd/system/multi-user.target.wants/com.system76.Scheduler.service` is a link to `/usr/lib/systemd/system/com.system76.Scheduler.service`. `pop_os.kdl` has the SHA-256 of the tag's file. `config.kdl` (SHA-256 `b88a1148676af11cd2d3914d8d94ecef751b85c53e6b9c2912455c95e1f08e84`) differs from the tag's by one line it lacks, line 56 of the tag's file: `include cgroup="/user.slice/*.service" parent="systemd"`.
+- 24.04, the whole root filesystem extracted, 145 462 files, `unsquashfs` reporting errors on some entries on this machine's file system, and searched for `SetForegroundProcess`: one file holds it, `usr/bin/system76-scheduler`. `usr/bin/cosmic-comp` holds neither that name nor `com.system76.Scheduler`.
+- Not done: no image was booted.
 
 ## uresourced
 
@@ -54,7 +72,14 @@ Tag `v0.5.6`, commit `9ff8be39ed5f27b973990313ba63a1208ccab922`, by `git clone -
 | `meson_options.txt` | `3b433c2b6fa94874e9b7a6e1f96061376f3ab7b25db6d3e85b8daacaaa69b62f` |
 
 - `data/uresourced.conf.in` read at lines 26–47; `src/r-app-policy.c` at 100–111; `meson_options.txt` at 1–4.
-- Where Fedora installs it. `uresourced.spec` at rpms/uresourced `rawhide`, commit `78ca1d588167daec1b93c635b9c3b6d1d14e89a2` (SHA-256 `6069c73bcd0805f335992cd4eaac163dedbebda4d0a42a41e1f4ead151db1773`), line 28: `%meson -Dappmanagement=true`. `comps-f44.xml.in` and `fedora-release`'s `90-default.preset` (branch `f44`, commit `818360081645fb80f235036073a01f080cd7eb9d`; SHA-256 `1d41ebae4a396e3c0579aba9db5516e1e412172bacae31ec9ed43b4ddb1ae25f`) in the copies of `../task-9.10-scenarios-timelines/sources/S2-06/`: the group `workstation-product` opens at line 5386 and lists `uresourced` as a default package at 5494; the environment `workstation-product-environment`, "Fedora Workstation", lists the group at lines 5974–5994; the preset enables `uresourced.service` at lines 421–423. The copy of the comps file this task's search fetched from pagure.io is not the file and was not used. Not read: the spec of the `f44` branch; an installed system.
+- Where Fedora installs it. `uresourced.spec` at rpms/uresourced `rawhide`, commit `78ca1d588167daec1b93c635b9c3b6d1d14e89a2` (SHA-256 `6069c73bcd0805f335992cd4eaac163dedbebda4d0a42a41e1f4ead151db1773`), line 28: `%meson -Dappmanagement=true`. `comps-f44.xml.in` and `fedora-release`'s `90-default.preset` (branch `f44`, commit `818360081645fb80f235036073a01f080cd7eb9d`; SHA-256 `1d41ebae4a396e3c0579aba9db5516e1e412172bacae31ec9ed43b4ddb1ae25f`) in the copies of `../task-9.10-scenarios-timelines/sources/S2-06/`: the group `workstation-product` opens at line 5386 and lists `uresourced` as a default package at 5494; the environment `workstation-product-environment`, "Fedora Workstation", lists the group at lines 5974–5994; the preset enables `uresourced.service` at lines 421–423. The copy of the comps file this task's search fetched from pagure.io is not the file and was not used. The spec of the `f44` branch (commit `56b48264ad1f0cfc4a265597818dc0861928f420`, from Pagure's branch list) has the same SHA-256 as rawhide's.
+- Fedora's published image, `dl.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/x86_64/iso/Fedora-Workstation-Live-44-1.7.x86_64.iso`, SHA-256 `1620295f6a00c27c3208f0c00b8ece4eab1ec69b9002152d97488bf26a426ddf`, equal to the line of `Fedora-Workstation-44-1.7-x86_64-CHECKSUM`. Its `LiveOS/squashfs.img` is an EROFS image, read with erofs-utils 1.9.4 (`dump.erofs`, `fsck.erofs --extract --path`). The image is not kept; the files named are, under `sources/direct/images/fedora44/`.
+  - `usr/lib/sysimage/rpm/rpmdb.sqlite`, table `Name`: `uresourced`, `mutter`, `gnome-shell`, `fedora-release-workstation`.
+  - `etc/systemd/system/user@.service.wants/uresourced.service` is a link to `/usr/lib/systemd/system/uresourced.service`, whose `[Install]` reads `WantedBy=user@.service` (SHA-256 `dc8e087933e4828f57ab532b10837fba8237bcd7724bbd090585bfd0bdaec5ce`).
+  - `usr/lib/systemd/system-preset/90-default.preset` has the SHA-256 of the copy read from `fedora-release`.
+  - `etc/uresourced.conf` (SHA-256 `d19b1fb45ff811bd63258d5ea7572505f524eec57f6ad5717fc7dba9905c06b1`): `[AppBoost]` with `ActiveCPUWeight=300`, `ActiveIOWeight=300`, `BoostCPUWeightInc=200`, `BoostIOWeightInc=200` uncommented.
+  - `usr/libexec/uresourced` (SHA-256 `433af5b1f1065c65d00d120a828c4c9d01415d5439ce56747521d63c62383e8d`): its strings include `AppBoost`, `ActiveCPUWeight` and `xattr::xdg.inactive-since`.
+  - Not done: the image was not booted.
 - Not read again by hand: the monitors that find the focus, the audio and the game — `shipped-rules.md` C3 to C6. The reference entry states of them only what the three files above show.
 
 ## Microsoft, "Quality of Service"
@@ -72,7 +97,7 @@ Tag `v0.5.6`, commit `9ff8be39ed5f27b973990313ba63a1208ccab922`, by `git clone -
 | `doc/bash.1`, tag `bash-5.2` | `git.savannah.gnu.org/cgit/bash.git/plain/doc/bash.1?h=bash-5.2` | `601420bfc3b4c2e9eb7fe5f3235ae3574d3cb986cc0687ee7197380c78d49042` |
 
 - "Last Change: Mon Sep 19 11:13:21 EDT 2022". The definition of an interactive shell at lines 280–290, under INVOCATION.
-- Ubuntu 24.04 publishes bash 5.2.21-2ubuntu4 (Launchpad's `getPublishedSources` for `noble`, status Published, read 2026-12-19). The man page in that package was not read.
+- Ubuntu 24.04 publishes bash 5.2.21-2ubuntu4 (Launchpad's `getPublishedSources` for `noble`, status Published, read 2026-12-19). `archive.ubuntu.com/ubuntu/pool/main/b/bash/bash_5.2.21-2ubuntu4_amd64.deb` (SHA-256 `73de311a21e094e29ac01527d2b52226cc87fde0a5b57032902251b426d92c66`): its `usr/share/man/man1/bash.1` (SHA-256 `e404d4982aa792eb0c76db078c4a6d41e3a22fcf1d7c25204fec3842a25f1946`) is not byte-identical to the tag's file; the definition is at lines 299–309, the same eleven lines.
 
 ## Baloo
 
@@ -86,7 +111,17 @@ Tag `v5.115.0`, commit `20a64e3402499cb6acfdc1fe608fb0791c5b47cd` (GitLab's tag 
 | `src/file/priority.cpp` | `cc6ce752ed38c34d2f46c0fd4a06b5b2ddf6ef97112c3ce41c38efb5d2e1c12d` |
 
 - The service file and the autostart entry read whole; `main.cpp` at lines 20–30; `priority.cpp` at 55–100.
-- Ubuntu 24.04 publishes `baloo-kf5` 5.115.0-0ubuntu5 (Launchpad's `getPublishedSources` for `noble`, status Published, read 2026-12-19). The package's files and its patches were not read.
+- Ubuntu 24.04 publishes `baloo-kf5` 5.115.0-0ubuntu5 (Launchpad's `getPublishedSources` for `noble`, status Published, read 2026-12-19), from `archive.ubuntu.com/ubuntu/pool/universe/b/baloo-kf5/`, copies under `sources/direct/ubuntu/`:
+
+| Copy | SHA-256 |
+|---|---|
+| `baloo-kf5_5.115.0.orig.tar.xz` | `95cb2038efc4b32f3a17d5592bf247815ea6d02fb8707e04b65bdd80d851c108` |
+| `baloo-kf5_5.115.0-0ubuntu5.debian.tar.xz` | `54605c31d78745ffd018cc8b1fcb5c68d116e98cd765c8adfbb674f4a44973e4` |
+| `baloo-kf5_5.115.0-0ubuntu5_amd64.deb` | `008698bdb4096baabf1f1ee6e02f907cc0bd28ddfd48e961608f720009ac33e5` |
+
+- In the orig tarball, `src/file/main.cpp`, `priority.cpp`, `kde-baloo.service.in` and `baloo_file.desktop.in` are byte-identical to the tag's.
+- The binary package installs `usr/lib/systemd/user/kde-baloo.service` (SHA-256 `073a12e3c9dd5ac3968b96b18241cad395604edc3925a6944bc7e220bf1d8969`), with `Slice=background.slice`, `CPUWeight=1` and `ExecCondition=/usr/bin/kde-systemd-start-condition --condition "baloofilerc:Basic Settings:Indexing-Enabled:true"`, and `etc/xdg/autostart/baloo_file.desktop`, with `X-KDE-autostart-condition=baloofilerc:Basic Settings:Indexing-Enabled:true`.
+- `debian/patches/series` holds one patch, `Disable-the-file-indexer-by-default.patch`: in `src/lib/baloosettings.kcfg` the default of `Indexing-Enabled` goes from `true` to `false`.
 
 ## Upstream Ananicy
 

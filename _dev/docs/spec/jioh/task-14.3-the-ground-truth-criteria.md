@@ -34,9 +34,13 @@ The rule is taken from one source, the user manager's slices as `systemd.special
 
 No other source adds to the rule's content.
 
+*Amended 2026-12-19: the division comes from `systemd.special(7)` alone, and that stands. The last sentence no longer holds for one part of the rule: the work a daemon carries out on the user's request (decision 6) rests on PackageKit's interface and scheduler at 1.2.8 and on GNOME Software's use of them at 46.0.*
+
 ### 4. The rule is applied by its wording, to how a run was started
 
 The two sentences are applied to how the run was started. The slice a unit runs in on the depicted desktop is not read, and neither is whether the unit belongs to the user manager or to the system. Applying the sentences to a system service is a design reading, labelled design in the paper.
+
+*Amended 2026-12-19: reading the two sentences by how a run was started is the source's own, by their wording and by systemd's document on desktop environments at `v255` — "All units should be placed into one of these slices depending on their purposes". Two parts of the rule are design as general clauses: applying the sentences to a system service, and counting as one that can be put off a task a program runs on its own where no service is involved. Each job under them is established by its own mechanism under decision 7: a job a timer starts by its timer, read with `systemd.timer(5)`, and a program's automatic task by the program's code or documentation. That a run whose start may be delayed may also be slowed once it runs is an inference.*
 
 ### 5. A label belongs to a run
 
@@ -76,6 +80,8 @@ A new document, status normative, entered in `docs/README.md`.
 
 `docs/references.md` gains an entry for `systemd.special(7)`, pinned at `v255`, and an entry for Android's guidance; the Apple entries are supplemented, the class definitions not being covered by `apple-qos` today. Each is verified against the primary text before it is entered.
 
+*Amended 2026-12-19: four more entries, for systemd's document on desktop environments, `systemd.timer(5)`, PackageKit and GNOME Software; the `deja-dup` entry is supplemented.*
+
 ### 13. The search records are kept
 
 The three search records stay in `_dev/research/jioh/task-14.3-ground-truth-criteria/search/`, committed, with the copies read beside them in `sources/`, not committed. The new reference entries name these records.
@@ -87,8 +93,10 @@ The three search records stay in `_dev/research/jioh/task-14.3-ground-truth-crit
 - To sub-task 14.6, the eleven shapes: the files that label a training run, an export or a transcode as work nobody asked for name no mechanism that starts them, and cannot keep that label.
 - To sub-task 14.9, the docs: the limits — the rule rests on two sentences, its use on system services is a design reading (decision 4), Apple parts from it at one point (decision 10) — and the search's findings the criteria do not cite, for the related work.
 
+*Amended 2026-12-19: to sub-task 14.5, also — a job whose ground for being put off is the low priority its own program or unit sets is already put off under the Linux default, which runs on those values. To sub-task 14.9, also, among the limits — the part of the rule on a daemon's work rests on one daemon's design, for package management; a task a program runs on its own with no service is a design clause; from a run's start being delayed to the run being slowed is an inference; systemd's document on desktop environments is marked a work in progress.*
+
 ## Open items
 
 - Whether the documented function of `tracker3 reset --filesystem` reaches the reindex that follows is not read; it is judged in sub-task 14.5.
-- Apple's `sys/qos.h` was read on the `main` branch. The reference entry pins a commit or a tag; whether the file at the latest tag, `libpthread-539.100.4`, is the same is not compared.
-- The SHA-256 the `apple-qos` entry records no longer matches the page's data as read on 2026-12-19.
+- Apple's `sys/qos.h` was read on the `main` branch. The reference entry pins a commit or a tag; whether the file at the latest tag, `libpthread-539.100.4`, is the same is not compared. *Closed 2026-12-19: the file at `libpthread-539.100.4` is byte-identical to `main`; the entry `apple-qos-h` pins that tag.*
+- The SHA-256 the `apple-qos` entry records no longer matches the page's data as read on 2026-12-19. *Closed 2026-12-19: the two copies differ only in 42 `beta`, `deprecated` and `unavailable` flags, every text the same; the entry records the second read.*

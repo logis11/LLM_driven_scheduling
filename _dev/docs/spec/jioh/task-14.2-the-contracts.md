@@ -10,8 +10,9 @@ Sources read for these decisions, each entered in `docs/references.md` with the 
 - What the daemon hands the simulator: the unit a value belongs to, the value's form, what a line means, a malformed schedule (decisions 8 to 13).
 - What the simulator models: the machine, inheritance, a child started mid-run, `SCHED_IDLE`, the starting values (decisions 14 to 18).
 - What 14.2 fixes, what it hands on, and where the contracts are written (decisions 19 and 20).
+- The run's settings, the record's line for an applied entry, and the kernel the simulator follows (decisions 21 to 23).
 
-Out of scope: the values the process table holds (sub-task 14.5); the wording of what the LLM is sent, the form of its answer and the daemon's record (sub-task 14.7); the runner (sub-task 14.8); the limits' wording in the paper's documents (sub-task 14.9); EEVDF's parameters and the form of the simulator's record (인경민).
+Out of scope: the values the process table holds (sub-task 14.5); the wording of what the LLM is sent, the form of its answer and the daemon's record (sub-task 14.7); the runner (sub-task 14.8); the limits' wording in the paper's documents (sub-task 14.9); which of the kernel's EEVDF mechanisms the simulator models (인경민).
 
 ## Locked decisions
 
@@ -100,15 +101,29 @@ Handed on, each entered in `_dev/TODO.md` under the sub-task named:
 - Sub-task 14.11: the real machine set as decision 14 states.
 - 인경민: EEVDF's parameters and the context-switch cost, carried in the schedule apart from the lines that set values; the form of the simulator's record.
 
+*Amended 2026-12-19: the last item is decided by 인지오 instead (decisions 21 to 23) — the daemon writes the schedule and the harness reads the record, both 인지오's trees, and the kernel followed is a matter of which machine the paper models. Left to 인경민: which of v7.0's EEVDF mechanisms the simulator models.*
+
 ### 20. The contracts are written in `docs/data-contracts.md`
 
 The three contracts are written in `docs/data-contracts.md`, in its sections on the workload file, on what the recognizer is shown and on the schedule, with a note at the document's head naming the sections that are on the new direction. The document's other sections are rewritten in sub-task 14.9. 인경민 builds against this document.
 
 *Amended 2026-12-19: 인지오 froze the three contracts on 2026-12-19, by 인지오's own decision; 인경민 is told what changed and what was decided by the memo `docs/memos/2026-12-19-the-pivots-contracts.md`.*
 
+### 21. The run's settings
+
+The schedule carries two settings at the top of the file, `base_slice_us` and `context_switch_us`, both required and neither given a default; a schedule without either is refused. `base_slice_us` is 700: Linux v7.0's base slice, 0.70 ms, at one CPU (`docs/references.md`, `linux-sched-fair`). `context_switch_us` is 2: the 2.41 µs measured on the dataset's machine (`meas-ci:costs:2026-10-08` — 2.414 µs by the direct estimate, 2.38 to 2.44 µs by lmbench's `lat_ctx`, 19 repeats on an AMD EPYC 7763 under kernel `6.17.0-1022-azure`), rounded to the simulator's whole microsecond, in place of the 5 µs assumed on branch `exp/cfs-weights`. It is the cost of the switch itself; the cache state a switch disturbs is not modelled.
+
+### 22. The record's line for an applied entry
+
+When the simulator applies an entry it writes a `config_applied` line with the instant the entry took effect, the entry's place in the schedule, and `ignored`, the `pid` of each element left out because its process had ended. The line carries no algorithm and no provenance. The record's first line carries the two settings.
+
+### 23. The simulator follows mainline Linux v7.0
+
+The kernel followed is the mainline tag v7.0, the kernel line of the desktop the dataset depicts. Ubuntu's 7.0 kernel changes the wake-up pick (`docs/references.md`, `linux-sched-fair`); those changes are read when the simulator is compared with real Linux (sub-task 14.11). 인경민 states which of v7.0's EEVDF mechanisms the simulator models, and one it does not model is stated as a limit.
+
 ## Open items
 
-- The kernel version the simulator follows is 인경민's to set (v7.0 was the version read, v6.8 beside it).
+- Which of v7.0's EEVDF mechanisms the simulator models is not yet stated by 인경민 (decision 23).
 - Whether any program's threads carry different nice values or policies is not known: the recorded tables (`classes.tsv`, written by `dataset/tools/meas/sched/classes.py`) are not read. If one does, decision 18's value per process is decided again.
 - Whether any file has a process that ends while children it started mid-run still run (decision 6) is not known; it is checked as the process table is filled in sub-task 14.5.
 - Whether any child started mid-run sets a nice value or a policy on itself is not known; decision 16 gives it none of its own. Found as the contracts were written (2026-12-19); checked with the two above in sub-task 14.5.

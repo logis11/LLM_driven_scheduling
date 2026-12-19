@@ -1,7 +1,7 @@
 # research pivot의 contract 셋이 freeze됐어요 — process table, process list, schedule
 
 > Status: memo · Created 2026-12-19 · Updated 2026-12-19
-> 열림 — 경민이 정할 것 셋(§7). 담당 인경민.
+> 열림 — 경민이 알려줄 것 하나(§7): v7.0의 EEVDF에서 model하지 않는 장치. 담당 인경민.
 > From 인지오 to 인경민. 규범 문서는 `docs/data-contracts.md`의 §4 "The process table", §5, §7이에요. 이 memo는 그 세 곳을 풀어 쓴 거예요. 급하면 TL;DR과 §3, §4만 읽어도 돼요.
 
 ## TL;DR
@@ -11,7 +11,8 @@
 - simulator는 Linux kernel이 하는 대로 그 값을 적용해요: nice를 weight로 바꾸고, child에게 물려주고, `SCHED_IDLE`을 Linux 방식으로 다뤄요.
 - 구두로 합의한 대로(2026-12-19) simulator가 model하는 machine은 grouping이 없는 Linux예요.
 - 지금의 strict idle band는 Linux의 `SCHED_IDLE`(weight 3)로 바뀌어요. simulator에서 가장 크게 바뀌는 곳이에요.
-- 경민이 정할 것은 셋이에요: schedule에서 EEVDF parameter가 들어갈 key, trace에서 entry를 적용했을 때 쓰는 line, 따를 kernel version.
+- run의 설정 두 값(`base_slice_us` 700, `context_switch_us` 2), trace의 `config_applied` line, 따를 kernel version(원본 Linux v7.0)도 정했어요(§7).
+- 경민에게 묻는 것은 하나예요: v7.0의 EEVDF에서 model하지 않는 장치가 있으면 알려 주세요.
 
 ## 1. 무엇이 왜 바뀌었나
 
@@ -63,7 +64,8 @@ process table은 이렇게 생겼어요(form을 보이려고 지어낸 예예요
 
 ```jsonc
 { "workload_id": "…", "condition": "…",
-  /* EEVDF parameter와 context-switch cost가 들어갈 자리 — key는 경민이 정해요 (§7) */
+  "base_slice_us": 700,          // run의 설정 (§7)
+  "context_switch_us": 2,
   "schedule": [
     { "t_us": 2450000, "set": [ { "pid": 3100, "nice": 10 }, { "pid": 2000, "nice": -5 } ] },
     { "t_us": 61300000, "set": [ { "pid": 3100, "policy": "idle" } ] }
@@ -75,6 +77,7 @@ process table은 이렇게 생겼어요(form을 보이려고 지어낸 예예요
 - **2.45초에** `make`(pid 3100)의 nice가 10이 되고, editor(pid 2000)의 nice가 -5가 돼요. 다른 process는 아무것도 안 바뀌어요.
 - **61.3초에** `make`의 policy가 `idle`이 돼요. `make`의 nice는 10으로 남아 있지만, `idle`인 동안에는 nice가 효과가 없어요.
 - `t_us`는 값이 **실제로 적용되는 시각**이에요. 질문은 2초에 나갔고 답이 0.45초 걸렸다면 daemon이 2.45초로 적어서 줘요. simulator는 질문과 답을 몰라도 돼요. 적힌 시각에 적용만 하면 돼요.
+- 맨 위의 `base_slice_us`와 `context_switch_us`는 run 전체의 설정이에요. 둘 다 필수이고, 없으면 file을 거부해요(§7).
 - "처음 값을 주는 entry"가 없어요. process는 자기 시작 값으로 시작하기 때문이에요(§4의 3). 아무 값도 바꾸지 않는 Linux default condition의 schedule에는 entry가 하나도 없어요.
 
 ## 4. simulator가 하는 일
@@ -168,6 +171,7 @@ daemon은 변환하지 않아요. schedule에는 nice 정수만 적혀요.
 - -20~19 밖의 nice
 - `normal`도 `idle`도 아닌 policy
 - 틀린 form
+- `base_slice_us`나 `context_switch_us`가 없는 file
 
 지금 contract의 원칙 그대로예요. simulator가 조용히 고쳐 주면 LLM의 답이 얼마나 자주 틀렸는지를 셀 수 없게 돼요. 값을 범위 안으로 넣는 일은 daemon이 하고, 그렇게 했다는 기록도 daemon이 남겨요.
 
@@ -192,11 +196,45 @@ daemon은 변환하지 않아요. schedule에는 nice 정수만 적혀요.
 - list나 focus가 바뀔 때마다 LLM에게 다시 물어요: process가 시작할 때, 끝날 때(사용자가 닫았든 스스로 끝났든), focus가 옮겨갈 때.
 - `docs/data-contracts.md` §1의 "daemon은 simulation 전에 일을 다 끝낸다"는 더 이상 맞지 않아요. 그 절은 아직 옛 내용이고 나중에 다시 써요.
 
-## 7. 경민이 정할 것
+## 7. 더 정한 것 셋, 그리고 경민에게 묻는 것 하나
 
-- **schedule에서 EEVDF parameter와 context-switch cost가 들어갈 key와 값.** contract에는 "값을 바꾸는 entry와 따로 둔다"까지만 적었어요. key 이름과 무엇을 넣을지는 경민이 정해 주세요.
-- **trace에서, schedule의 entry를 적용했을 때 쓰는 line의 form.** 지금의 `config_applied`에 해당하는 line이에요.
-- **따를 kernel version.** 인지오가 읽은 것은 v7.0이에요(dataset이 그리는 desktop의 kernel). v6.8도 같이 읽었고, `sched_prio_to_weight`의 값 40개와 `WEIGHT_IDLEPRIO` 3은 두 version에서 같아요.
+처음에는 아래 셋을 경민이 정할 것으로 남겨 뒀는데, 인지오가 정했어요. schedule은 daemon이 쓰고 trace는 harness가 읽는데 둘 다 인지오의 tree이고, kernel version은 논문이 어떤 machine을 model하는가의 문제라서예요.
+
+### 1) run의 설정: `base_slice_us`와 `context_switch_us`
+
+schedule file의 맨 위에 평평하게 둬요. `context_switch_us`는 지금도 그 자리에 있어서 이름과 자리가 그대로예요. 달라지는 것은 둘이에요: **둘 다 필수**이고(없으면 거부, 기본값으로 채우지 않음), CFS의 `params` 세 값이 없어지고 `base_slice_us` 하나가 생겨요.
+
+| key | 값 | 어디서 온 값인가 |
+|---|---|---|
+| `base_slice_us` | 700 | Linux v7.0의 `sysctl_sched_base_slice`가 0.70 ms예요. kernel은 여기에 CPU 수에 따른 배수를 곱하는데, CPU가 하나면 배수가 1이에요. |
+| `context_switch_us` | 2 | 우리가 잰 값이에요. dataset을 잰 machine(AMD EPYC 7763, kernel 6.17)에서 19번 반복해서 2.41 µs가 나왔어요. 두 process가 pipe로 주고받는 방법으로 2.414 µs, lmbench의 `lat_ctx`로 2.38~2.44 µs였어요. |
+
+`context_switch_us`가 2.41이 아니라 2인 이유는 simulator의 시각이 정수 µs이기 때문이에요. 잰 값을 정수 µs로 반올림했어요. `exp/cfs-weights`의 5 µs는 가정이었고 잰 값의 두 배라서 바꿨어요. 이 값은 switch 자체의 비용만이에요. switch가 cache를 흐트러뜨리는 비용은 model하지 않아요.
+
+cost를 물리는 방식(누가 언제 내는지)은 지금 simulator가 하는 그대로예요.
+
+### 2) trace의 `config_applied` line
+
+entry를 적용할 때 이렇게 한 줄을 써요.
+
+```jsonc
+{"event":"config_applied", "t":2450000, "index":0, "ignored":[]}
+```
+
+- `t`는 entry가 실제로 적용된 시각, `index`는 `schedule` 안에서 몇 번째 entry인지예요. 지금과 같아요.
+- **`ignored`가 새로 생겨요.** 이미 끝난 process를 가리켜서 무시한 element의 `pid`를 적어요. 없으면 빈 list예요. "끝난 process는 무시한다"는 규칙이 trace에서 보여야 test할 수 있고, LLM의 답이 늦어서 끝난 process에 떨어진 횟수를 harness가 세는 데도 써요.
+- `algorithm`과 `provenance`는 빠져요. scheduler가 하나뿐이고, simulator는 provenance를 읽지 않아요.
+- trace의 첫 줄에는 지금 `context_switch_us`가 실려 있어요. `base_slice_us`도 같이 실어 주세요.
+
+### 3) 따를 kernel: 원본 Linux v7.0
+
+kernel.org의 tag `v7.0`이에요. dataset이 그리는 desktop이 7.0 계열 kernel(Ubuntu 24.04 HWE)을 돌려요. 원본 tag를 고른 이유는 구현할 때 볼 source와 논문이 인용할 source가 하나로 정해지기 때문이에요.
+
+알아 둘 것이 하나 있어요. Ubuntu의 7.0 kernel은 원본과 `fair.c`가 조금 달라요. wake할 때 누구를 고르는가(`pick_eevdf`, `pick_next_entity`, wake-preemption의 pick)를 Ubuntu가 고쳤어요. 이 차이는 나중에 simulator를 실제 Linux와 비교할 때 인지오가 읽고 다뤄요. 지금은 원본 v7.0만 보면 돼요.
+
+### 경민에게 묻는 것
+
+**v7.0의 EEVDF에서 model하지 않는 장치가 있으면 알려 주세요.** v7.0에는 예전 version에 없던 장치가 있어요. 예를 들어 `sched_delayed`(잠드는 task가 아직 eligible하지 않으면 queue에 남겨 두는 것)와 `PREEMPT_SHORT`(slice가 짧은 task가 wake할 때 preempt를 허용하는 것)는 v6.8의 `fair.c`에는 없고 v7.0에는 있어요. 전부 만들 필요는 없어요. model하지 않는 장치는 논문에 limit으로 적으면 되니, 무엇을 넣고 무엇을 뺐는지만 알려 주면 돼요.
 
 ## 8. 아직 모르는 것
 

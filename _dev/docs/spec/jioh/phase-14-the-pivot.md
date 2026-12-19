@@ -98,6 +98,8 @@ The combined rule sees what the LLM sees and joins the rules a person can write:
 
 *Amended 2026-12-19 (sub-task 14.2, `_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 14 and 18): the Linux default is Linux without grouping — autogrouping off and no CPU divided by cgroup — and runs on the nice values and policies the programs set on themselves.*
 
+*Amended 2026-12-19 (sub-task 14.4, `_dev/docs/spec/jioh/task-14.4-the-combined-rule.md`, decisions 1 to 21): the combined rule is fixed in `docs/daemon/combined-rule.md`. A process's value is decided from its own line, its ancestors and the focus, the first clause that applies deciding: a process that set its own values is not touched; a process with an interactive shell among its ancestors is raised and one under the system's service manager lowered; a name, or a name with words of its command line, is judged by system76-scheduler's shipped list with three additions; the application holding the focus, the focused process and all its descendants, is raised. The rule has three knobs — front, raised, lowered — over 150 settings, and the LLM is compared with the most favourable setting per situation. The whole-app focus rule takes the same definition of the application and the same values. A rule's answer takes effect at the query point. The conditions stay seven.*
+
 ### 11. The measures are fixed beforehand, and no pass line is set
 
 | Work | Measure |

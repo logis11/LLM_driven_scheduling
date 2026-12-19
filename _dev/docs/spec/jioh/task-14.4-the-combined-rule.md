@@ -49,6 +49,8 @@ A process whose line carries a nice value or a policy, and every descendant of i
 
 "Started from a terminal" is read as: an interactive shell is among the process's ancestors. An interactive shell is a process whose name is a shell's and whose command line carries no `-c` and no script. Where a chain holds both a system service and an interactive shell, the interactive shell decides. No shipped tool read raises a job started from a terminal; the clause is design, resting on the criteria's "a command typed".
 
+*Amended 2026-12-19: `bash(1)` at 5.2 was read — "An interactive shell is one started without non-option arguments (unless -s is specified) and without the -c option, whose standard input and error are both connected to terminals (as determined by isatty(3)), or one started with the -i option." A shell whose command line carries `-i` is also read as interactive. Whether its input is connected to a terminal is not in the snapshot.*
+
 ### 7. The origin clause lowers a process under the system's service manager
 
 A process is lowered when its chain reaches the root without passing an interactive shell and without passing the user's service manager. A process under the user's service manager is not touched by the origin clause and is left to the name clause. It rests on system76-scheduler's profile for `/system.slice/*`; reading it from the chain of parents, where system76-scheduler reads the cgroup path, is design.
@@ -57,11 +59,15 @@ A process is lowered when its chain reaches the root without passing an interact
 
 The base is system76-scheduler's list at tag `2.0.2`, `data/pop_os.kdl` and `data/config.kdl`, taken whole. The CachyOS catalogue is not joined to it and stays a condition of its own. What the snapshot does not carry is left out of the base: the conditions on a cgroup path, the system's services being read by decision 7, and the profile for the processes attached to PipeWire.
 
+*Amended 2026-12-19: the base's exceptions, the processes system76-scheduler does not touch (`data/config.kdl:73-90`: ten names, `systemd`, `dbus` and `rtkit-daemon` among them, and the processes descended from `chrt`, `gamemoderun`, `ionice`, `nice`, `taskset` and `schedtool`), are part of the base taken whole. They stand in the name clause, and a process one of them names is not touched. Its `foreground` and `background` profiles are also left out, the focus being read by decision 12.*
+
 ### 9. The base is changed by additions under three conditions, and nothing is removed
 
 A name is added only where all three hold: the program is known when the rule is fixed, being in the existing core files; its runs carry one label however a run starts; a reference states that. The direction follows the label: raised for waited for, lowered for one that can be put off. Each change is written with its reason and marked design. No name of the base is removed.
 
 Candidates, each entering only when the third condition is verified: `kdenlive_render` and `melt-7`, raised (`docs/references.md`, `kdenlive`); `baloo_file`, lowered.
+
+*Amended 2026-12-19: `kdenlive_render` enters, raised. `baloo_file` enters, lowered: Baloo at 5.115.0 ships a user service that places it in `background.slice` with `CPUWeight=1`, and the program lowers its own priority as it starts (`docs/references.md`, `baloo`). `melt-7` does not enter: the `kdenlive` entry states that the render dialog starts `kdenlive_render`, and no reference read states that every run of `melt-7` is such a render.*
 
 ### 10. The command-line clause is pairs of a name and words
 
@@ -140,8 +146,8 @@ system76-scheduler as shipped is not made a condition. It is the base of the nam
 
 ## Open items
 
-- `bash(1)`'s definition of an interactive shell is not read against the primary text; it is read before the document is written.
-- Baloo's documentation is not read; `baloo_file` enters the list only if decision 9's conditions hold.
+- `bash(1)`'s definition of an interactive shell is not read against the primary text; it is read before the document is written. *Closed 2026-12-19: read at tag `bash-5.2`, entered as `man-bash` (decision 6's amendment).*
+- Baloo's documentation is not read; `baloo_file` enters the list only if decision 9's conditions hold. *Closed 2026-12-19: Baloo's source read at tag `v5.115.0`, entered as `baloo` (decision 9's amendment).*
 - Whether Pop!_OS's default installation holds system76-scheduler is not established: the `pop-desktop` metapackage recommends it. In COSMIC's compositor at the commit read, no call that reports the focus was found.
 - Whether Fedora Workstation installs uresourced by default is not established.
-- The quotations of the search record not read again by hand are checked again as each enters `docs/references.md`.
+- The quotations of the search record not read again by hand are checked again as each enters `docs/references.md`. *Closed 2026-12-19: the entries `system76-scheduler`, `uresourced`, `win-qos`, `man-bash` and `baloo` and the supplement to `ananicy` state only what was read again; 69 quotations checked by script (`_dev/research/jioh/task-14.4-the-combined-rule/search/primary-reads.md`).*

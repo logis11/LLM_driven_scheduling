@@ -14,6 +14,9 @@ venv/
 /runs/
 harness/runner.yaml
 
+# a person's own instructions for Claude Code — local only
+CLAUDE.local.md
+
 # research source copies and raw measurement data — local only; origins in each research folder's README.md
 _dev/research/*/*/sources/
 # 13.3's alone-on-the-lane check: the run inputs and traces alone.py writes beside its summaries

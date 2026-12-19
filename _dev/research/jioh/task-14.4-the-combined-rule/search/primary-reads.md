@@ -1,6 +1,6 @@
 # 14.4 — the primary texts read for the combined rule and their reference entries
 
-Read on 2026-12-19. Every copy is under `sources/` (not committed). Fetched with `curl` or `git clone`, nothing that identifies the reader sent. The quotations of `docs/daemon/combined-rule.md` and of the entries `system76-scheduler`, `uresourced`, `win-qos`, `man-bash` and `baloo` in `docs/references.md`, and of the supplement to `ananicy`, were checked by `sources/direct-scripts/check_quotes.py`: 69 checks, 0 failed. A quotation passes when it is a substring of the copy after whitespace is normalised; `bash.1` has its roff markup removed first, and the Microsoft page its HTML tags. The search that found system76-scheduler, uresourced and Ananicy's `cmdlines`, with its own check of 124 quotations, is `shipped-rules.md`.
+Read on 2026-12-19. Every copy is under `sources/` (not committed). Fetched with `curl` or `git clone`, nothing that identifies the reader sent. The quotations of `docs/daemon/combined-rule.md` and of the entries `system76-scheduler`, `uresourced`, `win-qos`, `man-bash` and `baloo` in `docs/references.md`, and of the supplement to `ananicy`, were checked by `sources/direct-scripts/check_quotes.py`: 83 checks, 0 failed. A quotation passes when it is a substring of the copy after whitespace is normalised; `bash.1` has its roff markup removed first, and the Microsoft page its HTML tags. The search that found system76-scheduler, uresourced and Ananicy's `cmdlines`, with its own check of 124 quotations, is `shipped-rules.md`.
 
 ## system76-scheduler
 
@@ -24,6 +24,25 @@ Tag `2.0.2`, commit `c403d0144eba88b952f663c52e2fcdb1a6c2f35f`, from `raw.github
 - pop-os/desktop's `debian/control`: `system76-scheduler` at line 259, under the `Recommends:` of line 254, package `pop-desktop` (line 221).
 - Not read again by hand: the rest of the daemon's source, Pop Shell, COSMIC's compositor — `shipped-rules.md` A4 to A8.
 
+### Where Pop!_OS installs it
+
+pop-os/iso, commit `8a441114a3332f0409d39bc940f4b149fb896870` (2026-11-11, the head of `master` on 2026-12-19 by GitHub's commit list), from `raw.githubusercontent.com/pop-os/iso/<commit>/<path>`, copies under `sources/direct/pop-iso/`.
+
+| Copy | SHA-256 |
+|---|---|
+| `config/pop-os/24.04.mk` | `1ddd7924dbd108859a7dda2252f6883fa30215ab6e3425fc144d8dc7bc3ecd18` |
+| `config/pop-os/22.04.mk` | `b7d6a7b89411f0a85dea8f8a1a61268249271592887277286830cdf0e8786e71` |
+| `mk/chroot.mk` | `2005278612745f568a6e474e19dfea9b1de96187fbb56cb4773238fbb37a69e5` |
+| `scripts/chroot.sh` | `e687574bcbe46778f49f93a389dfaf096c5b4dc7155759129b05c45a265257ca` |
+
+- `config/pop-os/24.04.mk:37-41`: `DISTRO_PKGS` is `systemd`, `cosmic-term`, `linux-system76`, `pop-desktop`.
+- `mk/chroot.mk:94-105` hands `DISTRO_PKGS` to the chroot script as `INSTALL`; `scripts/chroot.sh:92-96` runs `apt-get install -y ${INSTALL}`. The option `--no-install-recommends` is used in two other places only: for `gnupg software-properties-common` (`mk/chroot.mk:49`) and for the language packages (`scripts/chroot.sh:108`).
+- `config/pop-os/24.04.mk:92-100` and `:183-184`: `RM_PKGS`, "Packages to remove from installed system (usually installed as Recommends)". The word `scheduler` occurs in neither `24.04.mk` nor `22.04.mk`.
+- `data/apt-preferences` holds pin priorities only.
+- pop-os/desktop `debian/control`: branch `master_noble` (commit `4e553003e856cfbfe0c32cadfd666e232c8c2ee9`), `system76-scheduler` at line 259 under the `Recommends:` of line 254, `Pre-Depends: pop-de-cosmic` at line 225; branch `master_jammy`, `system76-scheduler` at line 258 under `Recommends:`, `Pre-Depends: pop-de-gnome`.
+- pop-os/shell, branch `master_jammy`, commit `67ef96c36bba6ab7185ecf7ee4984b95f34c2b8a`, `src/scheduler.ts:27-36`: `setForeground` calls `SchedProxy.SetForegroundProcessRemote(pid, …)`.
+- Not done: a built image was not opened. Whether `pop-de-gnome` installs Pop Shell was not read.
+
 ## uresourced
 
 Tag `v0.5.6`, commit `9ff8be39ed5f27b973990313ba63a1208ccab922`, by `git clone --branch v0.5.6 https://gitlab.freedesktop.org/benzea/uresourced.git`.
@@ -35,6 +54,7 @@ Tag `v0.5.6`, commit `9ff8be39ed5f27b973990313ba63a1208ccab922`, by `git clone -
 | `meson_options.txt` | `3b433c2b6fa94874e9b7a6e1f96061376f3ab7b25db6d3e85b8daacaaa69b62f` |
 
 - `data/uresourced.conf.in` read at lines 26–47; `src/r-app-policy.c` at 100–111; `meson_options.txt` at 1–4.
+- Where Fedora installs it. `uresourced.spec` at rpms/uresourced `rawhide`, commit `78ca1d588167daec1b93c635b9c3b6d1d14e89a2` (SHA-256 `6069c73bcd0805f335992cd4eaac163dedbebda4d0a42a41e1f4ead151db1773`), line 28: `%meson -Dappmanagement=true`. `comps-f44.xml.in` and `fedora-release`'s `90-default.preset` (branch `f44`, commit `818360081645fb80f235036073a01f080cd7eb9d`; SHA-256 `1d41ebae4a396e3c0579aba9db5516e1e412172bacae31ec9ed43b4ddb1ae25f`) in the copies of `../task-9.10-scenarios-timelines/sources/S2-06/`: the group `workstation-product` opens at line 5386 and lists `uresourced` as a default package at 5494; the environment `workstation-product-environment`, "Fedora Workstation", lists the group at lines 5974–5994; the preset enables `uresourced.service` at lines 421–423. The copy of the comps file this task's search fetched from pagure.io is not the file and was not used. Not read: the spec of the `f44` branch; an installed system.
 - Not read again by hand: the monitors that find the focus, the audio and the game — `shipped-rules.md` C3 to C6. The reference entry states of them only what the three files above show.
 
 ## Microsoft, "Quality of Service"

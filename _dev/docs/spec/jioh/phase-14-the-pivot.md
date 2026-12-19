@@ -80,6 +80,8 @@ The criteria cite Apple's quality-of-service classes and Android's background wo
 
 Jobs in between are left out of the lists. What the two sources do not state is labelled design in the paper.
 
+*Amended 2026-12-19 (sub-task 14.3, `_dev/docs/spec/jioh/task-14.3-the-ground-truth-criteria.md`, decisions 3 to 10): the table above no longer holds. The rule comes from `systemd.special(7)` alone, applied to how a run was started: a run the user's action asks for is waited for, and a non-interactive task that a service, a timer or a program's automatic feature runs can be put off. How long a job takes has no part in its label, and a recording has no rule of its own. Apple's quality-of-service classes and Android's guidance are cited as agreeing with the division, not as its source. A job is left out of the lists only when how its run starts cannot be established.*
+
 ### 10. Seven conditions, the combined rule the strongest opponent
 
 | Condition | What it does |

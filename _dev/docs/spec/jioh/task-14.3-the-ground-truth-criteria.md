@@ -13,7 +13,7 @@ Sources read for these decisions, on 2026-12-19: `systemd.special(7)` in systemd
 - The sources cited beside the rule, the document, the references and the records (decisions 10 to 13).
 - What 14.3 hands on (decision 14).
 
-Out of scope: the lists of applications and jobs (sub-task 14.5); the labels of the existing 51 core files (sub-task 14.6); the combined rule (sub-task 14.4); the related work and the wording of the limits in the paper's documents (sub-task 14.9).
+Out of scope: the lists of applications and jobs (sub-task 14.6); the labels of the existing 51 core files (sub-task 14.9); the combined rule (sub-task 14.4); the related work and the wording of the limits in the paper's documents (sub-task 14.12).
 
 ## Locked decisions
 
@@ -89,14 +89,14 @@ The three search records stay in `_dev/research/jioh/task-14.3-ground-truth-crit
 ### 14. What 14.3 hands on
 
 - To sub-task 14.4, the combined rule: the criteria and the rule's "a job started from a terminal raised and one started by a system service lowered" divide on the same fact, how a run was started. Where the two can part — a user's request a daemon carries out, a task an application runs on its own, a job the user starts inside an application — is weighed as the combined rule is written.
-- To sub-task 14.5, the dataset's material: each job's start stated and referenced under decision 7. The start of `make`, `python` and `HandBrakeCLI` is not stated in the dataset today. The reindex after `tracker3 reset --filesystem` is judged from that command's documentation.
-- To sub-task 14.6, the eleven shapes: the files that label a training run, an export or a transcode as work nobody asked for name no mechanism that starts them, and cannot keep that label.
-- To sub-task 14.9, the docs: the limits — the rule rests on two sentences, its use on system services is a design reading (decision 4), Apple parts from it at one point (decision 10) — and the search's findings the criteria do not cite, for the related work.
+- To sub-tasks 14.5 to 14.8, the dataset's material: each job's start stated and referenced under decision 7. The start of `make`, `python` and `HandBrakeCLI` is not stated in the dataset today. The reindex after `tracker3 reset --filesystem` is judged from that command's documentation.
+- To sub-task 14.9, the eleven shapes: the files that label a training run, an export or a transcode as work nobody asked for name no mechanism that starts them, and cannot keep that label.
+- To sub-task 14.12, the docs: the limits — the rule rests on two sentences, its use on system services is a design reading (decision 4), Apple parts from it at one point (decision 10) — and the search's findings the criteria do not cite, for the related work.
 
-*Amended 2026-12-19: to sub-task 14.5, also — a job whose ground for being put off is the low priority its own program or unit sets is already put off under the Linux default, which runs on those values. To sub-task 14.9, also, among the limits — the part of the rule on a daemon's work rests on one daemon's design, for package management; a task a program runs on its own with no service is a design clause; from a run's start being delayed to the run being slowed is an inference; systemd's document on desktop environments is marked a work in progress.*
+*Amended 2026-12-19: to sub-tasks 14.5 to 14.8, also — a job whose ground for being put off is the low priority its own program or unit sets is already put off under the Linux default, which runs on those values. To sub-task 14.12, also, among the limits — the part of the rule on a daemon's work rests on one daemon's design, for package management; a task a program runs on its own with no service is a design clause; from a run's start being delayed to the run being slowed is an inference; systemd's document on desktop environments is marked a work in progress.*
 
 ## Open items
 
-- Whether the documented function of `tracker3 reset --filesystem` reaches the reindex that follows is not read; it is judged in sub-task 14.5.
+- Whether the documented function of `tracker3 reset --filesystem` reaches the reindex that follows is not read; it is judged in sub-task 14.6. *Closed 2026-12-20 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 14): it does not. The manual page at 3.7.1 states the command "Removes data stored by tracker-miner-fs(1). The miner will automatically recreate its cache from the filesystem when it restarts."; the reindex is a job that can be put off.*
 - Apple's `sys/qos.h` was read on the `main` branch. The reference entry pins a commit or a tag; whether the file at the latest tag, `libpthread-539.100.4`, is the same is not compared. *Closed 2026-12-19: the file at `libpthread-539.100.4` is byte-identical to `main`; the entry `apple-qos-h` pins that tag.*
 - The SHA-256 the `apple-qos` entry records no longer matches the page's data as read on 2026-12-19. *Closed 2026-12-19: the two copies differ only in 42 `beta`, `deprecated` and `unavailable` flags, every text the same; the entry records the second read.*

@@ -1,6 +1,6 @@
 PY ?= python3
 
-lint:               ## fixture pairs under the frozen contracts; the scoring spec against schema, coreset, recipes; the guard spec against schema, registry, recipes; the experiment lint (tools/experiment_lint.py) is left out since the merge of exp/cfs-weights (14.1): every experiment spec pins the removed driver table, 14.8
+lint:               ## fixture pairs under the frozen contracts; the scoring spec against schema, coreset, recipes; the guard spec against schema, registry, recipes; the experiment lint (tools/experiment_lint.py) is left out since the merge of exp/cfs-weights (14.1): every experiment spec pins the removed driver table, 14.11
 	$(PY) tools/lint.py
 	$(PY) tools/scoring_lint.py
 	$(PY) tools/guards_lint.py

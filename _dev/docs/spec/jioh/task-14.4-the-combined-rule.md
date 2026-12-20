@@ -13,7 +13,7 @@ Sources read for these decisions, on 2026-12-19: system76-scheduler at tag `2.0.
 - The whole-app focus rule, what fixing means, the document, the conditions (decisions 18 to 21).
 - What 14.4 hands on (decision 22).
 
-Out of scope: the lists of applications and jobs (sub-task 14.5); the daemon's implementation of the conditions (sub-task 14.7); the measures and the report (sub-task 14.8); the wording of the limits in the paper's documents (sub-task 14.9).
+Out of scope: the lists of applications and jobs (sub-task 14.6); the daemon's implementation of the conditions (sub-task 14.10); the measures and the report (sub-task 14.11); the wording of the limits in the paper's documents (sub-task 14.12).
 
 ## Locked decisions
 
@@ -137,11 +137,11 @@ system76-scheduler as shipped is not made a condition. It is the base of the nam
 
 ### 22. What 14.4 hands on
 
-- To sub-task 14.5, the dataset's material: four checks against the recorded process trees — whether the shell of an editor's built-in terminal shows as a descendant of the editor, and the form of its command line; whether the chain of an application started from the dock passes through a system service; whether any process holding the focus is not the root of its application; whether the list's names match the lines. The jobs are chosen without regard to the name list, and each chosen job is recorded as in the list or not.
-- To sub-task 14.7, the daemon: the list file a program reads, and a test that it equals the document's table; the combined rule does not return a process that put itself in `SCHED_IDLE` to the normal policy; the CachyOS catalogue condition, where writing only the matched processes is ananicy-cpp's way, and the time its answers take.
-- To sub-task 14.8, the harness: the report compares the LLM with each rule condition, and does not claim the combined rule is the strongest in every situation; what "does best" means where a situation has more than one scored work, fixed before any run.
-- To sub-task 14.9, the docs: the limits — the rule reads one process, its ancestors and the focus, and no clause pairs two programs; the controlling terminal, the cgroup and the executable's path are not read; the command-line clause holds one entry; the opponent is the upper bound of 150 rules and answers with no delay; the settings cut to 27, if they are. For the related work: system76-scheduler's shipped list lowers `make`, `gcc`, `cargo`, `rustc` and `tar` by name to nice 19 and `SCHED_IDLE`.
-- To sub-task 14.10, the end check: whether the 150 settings can be run.
+- To sub-tasks 14.5 to 14.8, the dataset's material: four checks against the recorded process trees — whether the shell of an editor's built-in terminal shows as a descendant of the editor, and the form of its command line; whether the chain of an application started from the dock passes through a system service; whether any process holding the focus is not the root of its application; whether the list's names match the lines. The jobs are chosen without regard to the name list, and each chosen job is recorded as in the list or not.
+- To sub-task 14.10, the daemon: the list file a program reads, and a test that it equals the document's table; the combined rule does not return a process that put itself in `SCHED_IDLE` to the normal policy; the CachyOS catalogue condition, where writing only the matched processes is ananicy-cpp's way, and the time its answers take.
+- To sub-task 14.11, the harness: the report compares the LLM with each rule condition, and does not claim the combined rule is the strongest in every situation; what "does best" means where a situation has more than one scored work, fixed before any run.
+- To sub-task 14.12, the docs: the limits — the rule reads one process, its ancestors and the focus, and no clause pairs two programs; the controlling terminal, the cgroup and the executable's path are not read; the command-line clause holds one entry; the opponent is the upper bound of 150 rules and answers with no delay; the settings cut to 27, if they are. For the related work: system76-scheduler's shipped list lowers `make`, `gcc`, `cargo`, `rustc` and `tar` by name to nice 19 and `SCHED_IDLE`.
+- To sub-task 14.13, the end check: whether the 150 settings can be run.
 - To the Phase 14 spec: decision 10's paragraph on the combined rule amended by these decisions.
 
 ## Open items

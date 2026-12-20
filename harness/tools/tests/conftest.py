@@ -28,10 +28,10 @@ def pytest_configure(config):
 
 # The tests that read what the merge of branch exp/cfs-weights removed (sub-task 14.1): the driver table's files under
 # daemon/driver-table/ and the daemon's module that read them. They exercise the table's tuning, the configuration
-# search, the re-runs, the RQ0 gates' readings, the mock daemon and the pipeline the mock daemon drives; sub-task 14.8
+# search, the re-runs, the RQ0 gates' readings, the mock daemon and the pipeline the mock daemon drives; sub-task 14.11
 # removes or rewrites each with the apparatus it tests. `test_tuning.py` skips whole, at its import of that module.
-REMOVED_DRIVER_TABLE = "reads the driver table the merge of exp/cfs-weights removed (14.1); removed or rewritten in 14.8"
-AWAITING_14_8 = {
+REMOVED_DRIVER_TABLE = "reads the driver table the merge of exp/cfs-weights removed (14.1); removed or rewritten in 14.11"
+AWAITING_14_11 = {
     "test_grader.py": {
         "test_a_prior_table_is_refused_for_algorithm_choice",
         "test_harness_composition_agrees_with_the_daemon_on_the_prior_table",
@@ -83,7 +83,7 @@ AWAITING_14_8 = {
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
-        if item.originalname in AWAITING_14_8.get(item.path.name, ()):
+        if item.originalname in AWAITING_14_11.get(item.path.name, ()):
             item.add_marker(pytest.mark.skip(reason=REMOVED_DRIVER_TABLE))
 
 

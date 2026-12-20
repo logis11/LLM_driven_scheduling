@@ -16,11 +16,15 @@ Phase 14 of 인지오's section of `_dev/TODO.md`, decided on 2026-12-17 and 202
 
 Out of scope: the main experiment; the choice of the model or models the main result is reported on; the multi-core measurement on real Linux.
 
+*Renumbered 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 1): the sub-task of the dataset's material, 14.5, is four — 14.5 the desktop record, 14.6 the lists, 14.7 the compiler, 14.8 the new measurements — and the sub-tasks after it move: the eleven shapes 14.9, the daemon 14.10, the harness 14.11, the docs 14.12, the end check 14.13, the simulator compared with real Linux 14.14. Commit messages before that date carry the old numbers, 14.6 to 14.11.*
+
 ## Locked decisions
 
 ### 1. The paper is about dividing the CPU
 
 The research is about scheduling alone. The sixteen modes and the shared vocabulary are removed, with the research question that evaluated the vocabulary and the grading of the mode. The LLM's one-line reading of the situation is kept, read when an answer is wrong and by no setting. The existing files' mode labels stay as descriptive tags and are not graded.
+
+*Amended 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 17): the mode labels do not stay. The segments of `mode` and attributes are removed from the timelines and the workload files; a file carries each job's label, written by the compiler from the job's entry in the lists.*
 
 The research questions become, their wording settled when the docs are rewritten: reading, whether the LLM reads who is waited for; effect, whether that reading divides the CPU better than the rules and does no harm where nothing competes; delegation, whether handing the LLM the number is better than asking it only whether a process can give way; time, what the seconds an answer takes cost.
 
@@ -62,6 +66,8 @@ A shape is whether an application is in use in front (앞에서 쓰는 앱), and
 | two that can be put off | one | one |
 
 Every shape is built from the same lists of applications and jobs, the lists chosen in the dataset's own task. The existing 51 core files stay, each in the shape it falls in, and only the empty shapes are built new.
+
+*Amended 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decisions 12, 13, 15 and 16): the existing 51 core files do not all stay. A core file stays only if every program in it is in the lists, and the game and Steam are not in the lists. The dataset's composition comes anew from the lists and the shapes, the measured library reused, and the number of core files is not set beforehand. The sensitivity variants, the generated grids and the tuning set are removed.*
 
 ### 8. Results are reported per shape, with no overall average
 
@@ -111,6 +117,8 @@ The combined rule sees what the LLM sees and joins the rules a person can write:
 A condition's score is the share of the harm it removes, the harm being the Linux default's measure less the measure of the work running alone. What is measured, how it is computed, what it is compared with and how it is reported are fixed before any run. No threshold decides a result: the measured values are reported as they are, per situation and per shape. The old judging apparatus is removed.
 
 A late frame is one that takes longer than one period of the display.
+
+*Amended 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 12): the game is not in the lists, so no measure is taken of one. The paper states the game as work for real Linux.*
 
 ### 12. The phase ends when the experiment can start
 

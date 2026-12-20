@@ -25,7 +25,7 @@ EXAMPLE = REPO / "harness" / "runner.example.yaml"
 CORESET = REPO / "dataset" / "build" / "coreset-single"
 sys.path.insert(0, str(REPO / "daemon" / "tools"))
 pytest.importorskip("drivertable", reason="reads the driver table the merge of exp/cfs-weights removed (14.1); "
-                                          "removed or rewritten in 14.8")
+                                          "removed or rewritten in 14.11")
 from drivertable import config_schema  # noqa: E402
 from drivertable.lint import lint_table  # noqa: E402
 

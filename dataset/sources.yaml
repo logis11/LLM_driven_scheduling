@@ -182,7 +182,9 @@ sources:
       as the README's `python main.py` with `--save-model` at the defaults.
       Grounds the bound program of the training-run tasks (`c1-ml-train`,
       `c7-ml-train`, `c2-p1a`), with the campaign that measured it. Identifies
-      the job; no claim about what or how often desktop users train.
+      the job; no claim about what or how often desktop users train. Also the
+      documentation of the command the typed training's start names
+      (dataset/lists.yaml, jioh 14.6).
 
   kdenlive:
     type: deployed-system
@@ -192,7 +194,83 @@ sources:
       shipped default MP4-H264/AAC profile (9.10 D101-D106). Grounds the bound
       program of the export tasks (`c1-render`, `c7-render`, `c2-p3a`), with
       the campaign that measured it. Identifies the program and its profile;
-      no claim about what users export.
+      no claim about what users export. Also, with kdenlive-manual, the button
+      the export's start names (dataset/lists.yaml, jioh 14.6).
+
+  # ---- grounds of the lists' starts (jioh 14.6; dataset/lists.yaml) --------
+  # A job's label follows from its start by docs/workload/ground-truth-criteria.md;
+  # each id below establishes a start the lists name (the criteria's §4).
+
+  gnu-make:
+    type: deployed-system
+    notes: >-
+      make(1) of GNU make 4.3 as Ubuntu 24.04 ships it: make recompiles the
+      pieces of a program that need it; -j sets the jobs run at once. With
+      linux-admin-readme, the documentation of the command the typed build's
+      start names. Existence only.
+
+  linux-admin-readme:
+    type: deployed-system
+    notes: >-
+      The kernel's admin-guide README at v6.6: `make defconfig` writes the
+      default configuration and `make` builds the kernel image. With gnu-make,
+      what the typed build does in the kernel's tree. Existence only.
+
+  7zip:
+    type: deployed-system
+    notes: >-
+      7z(1) of 7-Zip 23.01 as Ubuntu 24.04 ships it: the command `a` adds files
+      to an archive, `-mmt` sets its threads. The documentation of the command
+      the typed archive's start names. Existence only.
+
+  handbrake:
+    type: deployed-system
+    notes: >-
+      HandBrakeCLI 1.7.2's own help: `-i` the source, `-o` the destination. The
+      documentation of the command the typed transcode's start names. Existence
+      only.
+
+  kdenlive-manual:
+    type: deployed-system
+    notes: >-
+      Kdenlive's manual (26.12), the render dialog's "Render to File" button
+      starts the rendering; with kdenlive, the button read at 23.08.5. The
+      documentation of the button the export's start names. Existence only.
+
+  tracker-miners:
+    type: deployed-system
+    notes: >-
+      Tracker 3.7.1's user unit tracker-miner-fs-3.service, wanted by
+      gnome-session.target and run in background.slice: the mechanism the
+      index's start names. Existence only.
+
+  deja-dup:
+    type: deployed-system
+    notes: >-
+      Deja Dup 45.2's monitor, which runs the backup that is due under
+      `chrt --idle 0 ionice -c3`: the mechanism the weekly backup's start
+      names. Existence only.
+
+  apt:
+    type: deployed-system
+    notes: >-
+      APT's apt-daily-upgrade.timer and its service, which runs
+      unattended-upgrade: the mechanism the unattended upgrade's start names,
+      and with dkms the module build's. Existence only.
+
+  unattended-upgrades:
+    type: deployed-system
+    notes: >-
+      unattended-upgrades 2.9.1, enabled by default on Ubuntu 24.04, the
+      program the apt timer's service runs: with apt, the mechanism the
+      unattended upgrade's start names. Existence only.
+
+  dkms:
+    type: deployed-system
+    notes: >-
+      DKMS 3.0.11's kernel-headers postinst hook, which runs
+      `dkms_autoinstaller start` as the upgrade configures the headers: the
+      mechanism the module build's start names. Existence only.
 
   glam:
     type: deployed-system

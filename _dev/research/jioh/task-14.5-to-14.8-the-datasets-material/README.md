@@ -258,4 +258,4 @@ Every quotation checked by `scripts/start-docs-check.py` against its copy in `so
 
 ### The core files that stay (spec decision 15)
 
-38 of the 51. Out: the eight with the game or Steam (`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`), `c6-spoof`, and the three above. `c1-idle` holds the session's processes alone: no application and no job.
+39 of the 51 (written 38 at first; corrected in 14.7). Out: the eight with the game or Steam (`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`), `c6-spoof`, and the three above. `c1-idle` holds the session's processes alone: no application and no job.

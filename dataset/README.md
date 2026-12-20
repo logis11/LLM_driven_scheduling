@@ -7,6 +7,7 @@ The **workload dataset**: everything that produces the canonical workload files 
 ```
 archetypes.yaml        # behavior library (v0.3) — 29 entries, one per program kind, each with its declared scheduling class: 28 measured in our CI campaigns (category_source: meas), game-task-chain from the LAVD talk's figures (lavd-ossna24); no meas-pending value
 sources.yaml           # machine registry of citation sources (subset of docs/references.md)
+lists.yaml             # the lists of applications and jobs (Phase 14): an application its measurement record and its desktop record from the dock; a job a program and how its run starts, with the references that establish the start and the desktop record of it — the label follows from the start (docs/workload/ground-truth-criteria.md)
 meas-releases.yaml     # the release map: every meas-ci campaign the data cites -> the GitHub release(s) holding its raw records, each asset's sha256 (make lint checks it)
 grids.yaml             # the generated layer's grid definition: the sets, their forms, lengths, intervals (with sources), splits, the distractor programs and the ladder's name tables
 tuning-set.yaml        # the driver table tuning set's definition (12.4): five draws per cell (kalibera-ismm13), the keyed seeds and their keyed redraw where a draw leaves an input-latency term's entity without a keystroke (12.5), the length rule of each core file whose length a seed moves

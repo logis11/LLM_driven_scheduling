@@ -1,0 +1,254 @@
+# dataset/lists.yaml — the lists of applications and jobs (Phase 14, sub-task 14.6;
+# _dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md, decisions 10 to 14).
+#
+# An application's entry holds its measurement record and the desktop record of
+# its start from the dock. A job's entry is a program together with how its run
+# starts, and holds four things:
+#   1. the measurement record of that run (`library`, the archetype entries that
+#      carry it, and `measurement`, its campaign);
+#   2. the start (`start`): `by: user`, the user's action, or `by: mechanism`,
+#      the mechanism that starts the run;
+#   3. the references that establish the start (`references`, ids of
+#      docs/references.md), as docs/workload/ground-truth-criteria.md §4 requires;
+#   4. the desktop record of that start carried out (`desktop_record`).
+# No entry states a label. The label follows from the start by
+# docs/workload/ground-truth-criteria.md §3: `by: user` is waited for, `by: mechanism`
+# can be put off; the compiler writes it (sub-task 14.7).
+#
+# `desktop_record` names records under
+# _dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records/. `compared`
+# is spec decision 4's comparison of the program's subtree in the two records
+# (records/compare/), and `table_carries` which subtree the process table carries
+# where they differ. `name_list` is whether the combined rule's name clause
+# (docs/daemon/combined-rule.md §5) names the job's processes; the jobs are chosen
+# without regard to it. `own_values` is a nice value or policy the job's program or
+# unit sets on itself, under which the Linux default already runs it.
+#
+# Not in the lists: the game and Steam (spec decisions 12 and 13); `cpu-batch`'s
+# `chrome` spoof, whose start no user action or mechanism establishes. The core
+# files that stay are those whose every program is in the lists (decision 15);
+# the files that bind a program under a name its desktop record does not hold
+# (`c5-t4`, `c5-t5`, `c6-alias`) do not stay.
+
+applications:
+
+  - id: writer
+    program: LibreOffice Writer
+    library: [office-writer]
+    measurement: "meas-ci:interactive:2026-09-18"
+    desktop_record: [app-office-writer-dock-first, app-office-writer-dock-second, app-office-writer-dock-focus]
+    compared: confirmed
+
+  - id: code
+    program: Visual Studio Code
+    library: [code-editor]
+    measurement: "meas-ci:interactive:2026-09-25"
+    desktop_record: [app-code-editor-dock-first, app-code-editor-dock-second, app-code-editor-dock-focus, app-code-as-harness]
+    compared: differs     # copilot-runtime and dconf on the desktop alone; 1.151.1 against the measured 1.138.0
+    table_carries: measurement
+
+  - id: thunderbird
+    program: Thunderbird
+    library: [mail-client]
+    measurement: "meas-ci:interactive:2026-09-19, meas-ci:interactive:2026-09-27"
+    desktop_record: [app-mail-client-dock-first, app-mail-client-dock-second, app-mail-client-dock-focus, app-thunderbird-as-harness]
+    compared: differs     # two Isolated Web Content on the desktop alone; 161.0 against the measured 156.0.1
+    table_carries: measurement
+
+  - id: chrome
+    program: Google Chrome, a visible tab and a hidden tab
+    library: [web-browser, renderer-hidden]
+    measurement: "meas-ci:interactive:2026-09-20, meas-ci:desktop:2026-10-05b"
+    desktop_record: [app-web-browser-dock-first, app-web-browser-dock-second, app-web-browser-dock-focus]
+    compared: confirmed   # but Mesa's chrome:disk$0 thread, SCHED_BATCH nice 19, on the desktop alone
+
+  - id: chrome-call
+    program: Google Chrome, a video call opened in the running browser
+    library: [video-call]
+    measurement: "meas-ci:playback:2026-09-20"
+    desktop_record: [app-web-browser-dock-first, app-web-browser-dock-second, app-web-browser-dock-focus]
+    compared: not compared   # no call was opened on the desktop; the call's processes carry the
+                             # measurement record's command lines, marked so (spec decision 5)
+
+  - id: gimp
+    program: GIMP
+    library: [image-editor]
+    measurement: "meas-ci:interactive:2026-09-18"
+    desktop_record: [app-image-editor-dock-first, app-image-editor-dock-second, app-image-editor-dock-focus, app-image-editor-dock-focus-clicked, app-gimp-as-harness]
+    compared: differs     # the root `gimp-2.10` from the dock; file-png in the measurement alone
+    table_carries: measurement   # the root's command line the desktop's, /usr/bin/gimp-2.10
+
+  - id: kdenlive
+    program: Kdenlive
+    library: [video-editor]
+    measurement: "meas-ci:interactive:2026-09-18, meas-ci:interactive:2026-10-05"
+    desktop_record: [app-video-editor-dock-first, app-video-editor-dock-second, app-video-editor-dock-focus, app-kdenlive-as-harness]
+    compared: differs     # the measured kdenlive_render x4 are the timeline's preview renders
+    table_carries: measurement
+
+  - id: mpv-video
+    program: mpv playing a video
+    library: [video-player]
+    measurement: "meas-ci:playback:2026-09-18"
+    desktop_record: [app-video-player-dock-first, app-video-player-dock-second, app-video-player-dock-focus]
+    compared: confirmed   # but Mesa's mpv:disk$0 thread, SCHED_BATCH nice 19, on the desktop alone
+
+  - id: mpv-audio
+    program: mpv playing audio
+    library: [audio-player]
+    measurement: "meas-ci:playback:2026-09-18"
+    desktop_record: [app-video-player-dock-first, app-video-player-dock-second, app-video-player-dock-focus]
+    compared: confirmed
+
+  - id: element
+    program: Element Desktop
+    library: [chat-client]
+    measurement: "meas-ci:desktop:2026-09-20"
+    desktop_record: [app-chat-client-dock-first, app-chat-client-dock-second, app-chat-client-dock-focus]
+    compared: confirmed   # but Mesa's element:disk$0 thread, SCHED_BATCH nice 19, on the desktop alone
+
+jobs:
+
+  # ---- typed: each a candidate for two starts (spec decision 11) -----------
+
+  - id: build-terminal
+    program: make
+    library: [build-orchestrator, compiler-child]
+    measurement: "meas-ci:build:2026-09-18"
+    start: {by: user, action: "typed `make -j8` in a terminal application, in the linux-6.6 tree after `make defconfig`", where: terminal}
+    references: [gnu-make, linux-admin-readme]
+    desktop_record: [job-build-terminal-a, job-build-terminal-b]
+    compared: confirmed   # but dtc, arm64's device-tree compiler, on the desktop alone
+    name_list: {first_process: "make (batch)", others: "gcc, ld, ar (batch); not cc1, as, sh"}
+
+  - id: build-editor
+    program: make
+    library: [build-orchestrator, compiler-child]
+    measurement: "meas-ci:build:2026-09-18"
+    start: {by: user, action: "typed `make -j8` in an editor's built-in terminal, in the linux-6.6 tree after `make defconfig`", where: editor}
+    references: [gnu-make, linux-admin-readme]
+    desktop_record: [job-build-editor-a, job-build-editor-b]
+    compared: confirmed
+    name_list: {first_process: "make (batch)", others: "gcc, ld, ar (batch); not cc1, as, sh"}
+
+  - id: train-terminal
+    program: python
+    library: [cpu-batch]
+    bind_program: python3
+    measurement: "meas-ci:background:2026-10-03, meas-ci:background:2026-11-20"
+    start: {by: user, action: "typed `python main.py --save-model` in a terminal application, in pytorch/examples' mnist, its venv activated", where: terminal}
+    references: [pytorch-examples]
+    desktop_record: [job-mnist-terminal-a, job-mnist-terminal-b]
+    compared: confirmed   # one process; 7 threads on the 4-vCPU machine, 1 measured under the one-CPU pin
+    name_list: {first_process: none}
+
+  - id: train-editor
+    program: python
+    library: [cpu-batch]
+    bind_program: python3
+    measurement: "meas-ci:background:2026-10-03, meas-ci:background:2026-11-20"
+    start: {by: user, action: "typed `python main.py --save-model` in an editor's built-in terminal, in pytorch/examples' mnist, its venv activated", where: editor}
+    references: [pytorch-examples]
+    desktop_record: [job-mnist-editor-a, job-mnist-editor-b]
+    compared: confirmed
+    name_list: {first_process: none}
+
+  - id: archive-terminal
+    program: 7z
+    library: [file-archiver]
+    measurement: "meas-ci:background:2026-09-19"
+    start: {by: user, action: "typed `7z a <archive> <files> -mmt8` in a terminal application", where: terminal}
+    references: [7zip]
+    desktop_record: [job-archive-terminal-a, job-archive-terminal-b]
+    compared: confirmed
+    name_list: {first_process: "7z (batch)"}
+
+  - id: archive-editor
+    program: 7z
+    library: [file-archiver]
+    measurement: "meas-ci:background:2026-09-19"
+    start: {by: user, action: "typed `7z a <archive> <files> -mmt8` in an editor's built-in terminal", where: editor}
+    references: [7zip]
+    desktop_record: [job-archive-editor-a, job-archive-editor-b]
+    compared: confirmed
+    name_list: {first_process: "7z (batch)"}
+
+  - id: transcode-terminal
+    program: HandBrakeCLI
+    library: [video-transcoder]
+    measurement: "meas-ci:background:2026-10-03b"
+    start: {by: user, action: "typed `HandBrakeCLI -i <source> -o <destination>` in a terminal application", where: terminal}
+    references: [handbrake]
+    desktop_record: [job-transcode-terminal-a, job-transcode-terminal-b]
+    compared: confirmed
+    name_list: {first_process: none}
+
+  - id: transcode-editor
+    program: HandBrakeCLI
+    library: [video-transcoder]
+    measurement: "meas-ci:background:2026-10-03b"
+    start: {by: user, action: "typed `HandBrakeCLI -i <source> -o <destination>` in an editor's built-in terminal", where: editor}
+    references: [handbrake]
+    desktop_record: [job-transcode-editor-a, job-transcode-editor-b]
+    compared: confirmed
+    name_list: {first_process: none}
+
+  # ---- a button -------------------------------------------------------------
+
+  - id: export
+    program: kdenlive_render
+    library: [cpu-batch]
+    bind_program: kdenlive_render
+    measurement: "meas-ci:background:2026-10-03c"
+    start: {by: user, action: "pressed Render to File in Kdenlive's render dialog, which starts kdenlive_render detached"}
+    references: [kdenlive, kdenlive-manual]
+    desktop_record: [app-kdenlive-as-harness]
+    compared: confirmed   # kdenlive_render -> melt-7, under the reaper in both
+    name_list: {first_process: "kdenlive_render (added, raised)", others: "not melt-7"}
+
+  # ---- a mechanism -----------------------------------------------------------
+
+  - id: index
+    program: tracker-miner-fs-3
+    library: [file-indexer]
+    measurement: "meas-ci:background:2026-10-02b"
+    start: {by: mechanism, mechanism: "the user unit tracker-miner-fs-3.service, wanted by gnome-session.target, indexing a home whose index is empty"}
+    references: [tracker-miners]
+    desktop_record: [job-index-unit-a, job-index-unit-b, job-index-unit-poll]
+    compared: confirmed   # the miner -> tracker-extract-3; gst-plugin-scanner in the measurement alone
+    name_list: {first_process: "tracker-miner-fs-3 (batch)", others: "not tracker-extract-3"}
+    own_values: "nice 19, SCHED_IDLE, set by the program"
+
+  - id: backup
+    program: deja-dup
+    library: [incremental-backup]
+    measurement: "meas-ci:background:2026-10-04"
+    start: {by: mechanism, mechanism: "Deja Dup's monitor, started by its autostart entry, running the weekly backup that is due as `chrt --idle 0 ionice -c3 deja-dup --backup --auto`"}
+    references: [deja-dup]
+    desktop_record: [job-backup-monitor-a, job-backup-monitor-b]
+    compared: confirmed   # deja-dup -> duplicity -> gpg; Mesa's disk$ threads, nice 19, no CPU, in the measurement alone
+    name_list: {first_process: "deja-dup with --backup --auto (added, lowered)", others: "not duplicity, gpg"}
+    own_values: "SCHED_IDLE, set by the monitor"
+    premise: "Deja Dup installed by the user, not in the installer's default selection, and its automatic backup turned on"
+
+  - id: upgrade
+    program: unattended-upgrade
+    library: [package-upgrade]
+    measurement: "meas-ci:background:2026-10-01"
+    start: {by: mechanism, mechanism: "apt-daily-upgrade.timer, whose service runs apt.systemd.daily install and unattended-upgrade"}
+    references: [apt, unattended-upgrades]
+    desktop_record: [job-upgrade-timer-unit]
+    compared: confirmed   # http, apt's download, on the desktop alone: the measurement's install stage had the packages fetched
+    name_list: {first_process: none, others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager); not unattended-upgrade, apt.systemd.daily"}
+    own_values: "apt-check nice 19; unattended-upgrade raises its own nice while it calculates the upgrade"
+
+  - id: module-build
+    program: dkms
+    library: [module-build-orchestrator, module-compiler-child]
+    measurement: "meas-ci:background:2026-10-02"
+    start: {by: mechanism, mechanism: "the kernel headers' postinst hook, run as the upgrade apt-daily-upgrade.timer starts configures a new kernel's headers, running dkms_autoinstaller start"}
+    references: [dkms, apt]
+    desktop_record: [job-module-build-timer-unit]
+    compared: confirmed   # the compiler aarch64-linux-gnu-gcc-13 against x86_64-linux-gnu-gcc-13
+    name_list: {first_process: none, others: "make (batch); not dkms, cc1, the compiler"}
+    premise: "a DKMS module package installed by the user (nvidia-dkms-595-open on the desktop record)"

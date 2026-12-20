@@ -138,6 +138,8 @@ Started again as the harness started them (spec decision 7, `compare/NAME-as-har
 - Thunderbird: only `thunderbird-bin` and `crashhelper`; the measured `RDD Process` and `WebExtensions` are missing. The desktop's is 161.0, the measured 156.0.1.
 - Kdenlive: not started again; its differences are the measured render and the venue's sound (no sound server on the runner).
 
+**What the table carries** (decided with 인지오, 2026-12-20). For VS Code, Thunderbird, GIMP and Kdenlive the table carries the measurement record's subtree, its processes and threads; a process with a counterpart in the desktop record carries that counterpart's command line (spec decision 5), GIMP's root `/usr/bin/gimp-2.10` with it. Stated as limits: the processes the desktop record alone holds — VS Code's `copilot-runtime` and `dconf`, Thunderbird's two `Isolated Web Content` — and the versions, VS Code 1.151.1 against 1.138.0 and Thunderbird 161.0 against 156.0.1. The threads whose values differ from their process's — the `disk$0` threads, Thunderbird's `AudioIP~allback`, Kdenlive's `PulseHotplug` and `SDLAudioP2` — take spec decision 19.
+
 The session's processes against the session campaign (`meas-session-session-r96`): `pipewire`, `wireplumber` and `pipewire-pulse` agree but one thread; `gnome-shell`'s, `systemd --user`'s and `dbus-daemon`'s children differ by what the campaign's job ran over its logins (a headless shell, the first-login tour, Nautilus, `Xwayland`).
 
 ### The typed jobs (spec decisions 9 and 11)

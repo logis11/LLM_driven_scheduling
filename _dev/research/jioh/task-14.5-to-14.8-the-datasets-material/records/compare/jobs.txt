@@ -1,0 +1,223 @@
+== kernel build, make -j8 (meas-ci:build:2026-09-18, repeat 4); desktop: 2 snapshot(s)
+   ar                 meas {'0/normal': 687}   desktop -
+   as                 meas {'0/normal': 3035}   desktop -
+   asn1_compiler      meas {'0/normal': 5}   desktop -
+   awk                meas {'0/normal': 11}   desktop -
+   basename           meas {'0/normal': 5}   desktop -
+   bc                 meas {'0/normal': 1}   desktop -
+   build              meas {'0/normal': 1}   desktop -
+   build-version      meas {'0/normal': 2}   desktop -
+   cat                meas {'0/normal': 715}   desktop -
+   cc1                meas {'0/normal': 3063}   desktop {'0/normal': 13}
+   cmp                meas {'0/normal': 11}   desktop -
+   collect2           meas {'0/normal': 23}   desktop -
+   conmakehash        meas {'0/normal': 1}   desktop -
+   cut                meas {'0/normal': 4}   desktop -
+   date               meas {'0/normal': 2}   desktop -
+   diff               meas {'0/normal': 36}   desktop -
+   dirname            meas {'0/normal': 1}   desktop -
+   dtc                meas -   desktop {'0/normal': 1}
+   expr               meas {'0/normal': 4}   desktop -
+   extract-cert       meas {'0/normal': 2}   desktop -
+   find               meas {'0/normal': 3}   desktop -
+   fixdep             meas {'0/normal': 2950}   desktop -
+   gcc                meas {'0/normal': 3082}   desktop {'0/normal': 14}
+   gen_crc32table     meas {'0/normal': 1}   desktop -
+   gen_init_cpio      meas {'0/normal': 1}   desktop -
+   genheaders         meas {'0/normal': 1}   desktop -
+   getconf            meas {'0/normal': 3}   desktop -
+   git                meas {'0/normal': 2}   desktop -
+   grep               meas {'0/normal': 74}   desktop -
+   gzip               meas {'0/normal': 1}   desktop -
+   head               meas {'0/normal': 4}   desktop -
+   kallsyms           meas {'0/normal': 2}   desktop -
+   ld                 meas {'0/normal': 70}   desktop -
+   link-vmlinux.sh    meas {'0/normal': 1}   desktop -
+   ln                 meas {'0/normal': 1}   desktop -
+   ls                 meas {'0/normal': 2}   desktop -
+   make               meas {'0/normal': 749}   desktop {'0/normal': 29}
+   misc-check         meas {'0/normal': 1}   desktop -
+   mk_elfconfig       meas {'0/normal': 1}   desktop -
+   mkcompile_h        meas {'0/normal': 3}   desktop -
+   mkcpustr           meas {'0/normal': 1}   desktop -
+   mkdir              meas {'0/normal': 787}   desktop -
+   mkpiggy            meas {'0/normal': 1}   desktop -
+   mktemp             meas {'0/normal': 1}   desktop -
+   modpost            meas {'0/normal': 1}   desktop -
+   mv                 meas {'0/normal': 62}   desktop -
+   nm                 meas {'0/normal': 10}   desktop -
+   objcopy            meas {'0/normal': 27}   desktop -
+   objdump            meas {'0/normal': 18}   desktop -
+   objtool            meas {'0/normal': 10}   desktop -
+   pahole-flags.sh    meas {'0/normal': 50}   desktop -
+   perl               meas {'0/normal': 1}   desktop -
+   pkg-config         meas {'0/normal': 14}   desktop -
+   readelf            meas {'0/normal': 2}   desktop -
+   relocs             meas {'0/normal': 5}   desktop -
+   remove-stale-fi    meas {'0/normal': 1}   desktop -
+   rm                 meas {'0/normal': 3743}   desktop -
+   sed                meas {'0/normal': 966}   desktop -
+   setlocalversion    meas {'0/normal': 3}   desktop -
+   sh                 meas {'0/normal': 8361}   desktop {'0/normal': 16}
+   sha1sum            meas {'0/normal': 4}   desktop -
+   sort               meas {'0/normal': 4}   desktop -
+   sorttable          meas {'0/normal': 1}   desktop -
+   strip              meas {'0/normal': 18}   desktop -
+   tail               meas {'0/normal': 3}   desktop -
+   touch              meas {'0/normal': 3}   desktop -
+   tr                 meas {'0/normal': 349}   desktop -
+   true               meas {'0/normal': 21}   desktop -
+   uname              meas {'0/normal': 6}   desktop -
+   uniq               meas {'0/normal': 3}   desktop -
+   vdso2c             meas {'0/normal': 2}   desktop -
+   wc                 meas {'0/normal': 376}   desktop -
+   whoami             meas {'0/normal': 1}   desktop -
+   xargs              meas {'0/normal': 269}   desktop -
+   names the desktop alone holds: ['dtc']
+
+== MNIST training, python main.py --save-model (meas-ci:background:2026-10-03, run 37091275421); desktop: 2 snapshot(s)
+   python             meas {'0/normal': 1}   desktop {'0/normal': 1}
+   names the desktop alone holds: none
+
+== 7z a -mmt8 (meas-ci:background:2026-09-19, repeat 1, warm); desktop: 2 snapshot(s)
+   7z                 meas {'0/normal': 1}   desktop {'0/normal': 1}
+   names the desktop alone holds: none
+
+== HandBrakeCLI (meas-ci:background:2026-10-03b, run 37109133562); desktop: 2 snapshot(s)
+   HandBrakeCLI       meas {'0/normal': 1}   desktop {'0/normal': 1}
+   names the desktop alone holds: none
+
+== Kdenlive's export, kdenlive_render (meas-ci:background:2026-10-03c, run 37124818629); desktop: 1 snapshot(s)
+   kdenlive_render    meas {'0/normal': 3}   desktop {'0/normal': 1}
+   melt-7             meas {'0/normal': 1}   desktop {'0/normal': 1}
+   names the desktop alone holds: none
+
+== Tracker's index (meas-ci:background:2026-10-02b, run 37077892756); desktop: 50 snapshot(s)
+   gst-plugin-scan    meas {'19/idle': 1}   desktop -
+   tracker-extract    meas {'19/idle': 3}   desktop {'19/idle': 1}
+   tracker-miner-f    meas {'19/idle': 1}   desktop {'19/idle': 1}
+   names the desktop alone holds: none
+
+== Deja Dup's backup (meas-ci:background:2026-10-04, run 37177612398); desktop: 2 snapshot(s)
+   deja-dup           meas {'0/idle': 2}   desktop {'0/idle': 1}
+   duplicity          meas {'0/idle': 8}   desktop {'0/idle': 1}
+   gpg                meas {'0/idle': 18}   desktop {'0/idle': 1}
+   gpg-agent          meas {'0/idle': 1}   desktop -
+   rm                 meas {'0/idle': 7}   desktop -
+   sh                 meas {'0/idle': 7}   desktop -
+   uname              meas {'0/idle': 7}   desktop -
+   names the desktop alone holds: none
+
+== the unattended upgrade (meas-ci:background:2026-10-01, run 36847549673); desktop: 21 snapshot(s)
+   apt-check          meas {'19/normal': 1}   desktop {'19/normal': 1}
+   apt-config         meas {'0/normal': 27}   desktop -
+   apt-extracttemp    meas {'0/normal': 2}   desktop -
+   apt-get            meas {'0/normal': 1}   desktop -
+   apt.systemd.dai    meas {'0/normal': 2}   desktop {'0/normal': 2}
+   awk                meas {'0/normal': 3}   desktop -
+   cat                meas {'0/normal': 4}   desktop -
+   chmod              meas {'0/normal': 1}   desktop -
+   cmp                meas {'0/normal': 1}   desktop -
+   cut                meas {'0/normal': 7}   desktop -
+   date               meas {'0/normal': 3}   desktop -
+   dirname            meas {'0/normal': 2}   desktop -
+   dpkg               meas {'0/normal': 50, '19/normal': 5}   desktop {'0/normal': 1}
+   dpkg-deb           meas {'0/normal': 24}   desktop -
+   dpkg-divert        meas {'0/normal': 2}   desktop -
+   dpkg-preconfigu    meas {'0/normal': 4}   desktop {'0/normal': 1}
+   dpkg-query         meas {'0/normal': 1}   desktop -
+   dpkg-split         meas {'0/normal': 4}   desktop -
+   echo               meas {'0/normal': 2}   desktop -
+   expr               meas {'0/normal': 6}   desktop -
+   find               meas {'0/normal': 3}   desktop -
+   flock              meas {'0/normal': 1}   desktop -
+   frontend           meas {'0/normal': 3}   desktop -
+   getopt             meas {'0/normal': 3}   desktop -
+   grep               meas {'0/normal': 515}   desktop -
+   gzip               meas {'0/normal': 18}   desktop -
+   http               meas -   desktop {'0/normal': 1}
+   ischroot           meas {'0/normal': 3}   desktop -
+   ldconfig.real      meas {'0/normal': 1}   desktop -
+   libc-bin.postin    meas {'0/normal': 2}   desktop -
+   libc6:amd64.pos    meas {'0/normal': 3}   desktop -
+   locale             meas {'0/normal': 5}   desktop -
+   locale-gen         meas {'0/normal': 4}   desktop -
+   localedef          meas {'0/normal': 18}   desktop -
+   locales.config     meas {'0/normal': 13}   desktop -
+   locales.config.    meas {'0/normal': 26}   desktop -
+   locales.postins    meas {'0/normal': 8}   desktop -
+   locales.postrm     meas {'0/normal': 1}   desktop -
+   locales.prerm      meas {'0/normal': 1}   desktop -
+   ls                 meas {'0/normal': 1}   desktop -
+   lsb_release        meas {'0/normal': 27}   desktop -
+   man-db.postinst    meas {'0/normal': 1}   desktop {'0/normal': 1}
+   mandb              meas {'0/normal': 1}   desktop {'0/normal': 1}
+   md5sum             meas {'0/normal': 1}   desktop -
+   mktemp             meas {'0/normal': 2}   desktop -
+   mv                 meas {'0/normal': 1}   desktop -
+   on_ac_power        meas {'0/normal': 3}   desktop -
+   perl               meas {'0/normal': 2}   desktop -
+   preinst            meas {'0/normal': 12}   desktop -
+   rm                 meas {'0/normal': 7}   desktop -
+   sed                meas {'0/normal': 27}   desktop -
+   sh                 meas {'0/normal': 8}   desktop {'0/normal': 2}
+   sort               meas {'0/normal': 8}   desktop -
+   tar                meas {'0/normal': 4}   desktop -
+   test               meas {'0/normal': 4}   desktop -
+   touch              meas {'0/normal': 3}   desktop -
+   tr                 meas {'0/normal': 15}   desktop -
+   uname              meas {'0/normal': 3}   desktop -
+   unattended-upgr    meas {'0/normal': 3}   desktop {'0/normal': 3}
+   update-motd-upd    meas {'0/normal': 2}   desktop {'0/normal': 1}
+   xargs              meas {'0/normal': 1}   desktop -
+   names the desktop alone holds: ['http']
+
+== DKMS after the kernel (meas-ci:background:2026-10-02, run 36984969195); desktop: 37 snapshot(s)
+   aarch64-linux-g    meas -   desktop {'0/normal': 75}
+   as                 meas {'0/normal': 1413}   desktop {'0/normal': 1}
+   awk                meas {'0/normal': 6}   desktop -
+   cat                meas {'0/normal': 8}   desktop -
+   cc1                meas {'0/normal': 1602}   desktop {'0/normal': 72}
+   cmp                meas {'0/normal': 1}   desktop -
+   cp                 meas {'0/normal': 12}   desktop -
+   cut                meas {'0/normal': 51}   desktop -
+   date               meas {'0/normal': 1}   desktop -
+   depmod             meas {'0/normal': 1}   desktop {'0/normal': 1}
+   dirname            meas {'0/normal': 286}   desktop -
+   dkms               meas {'0/normal': 390}   desktop {'0/normal': 7}
+   find               meas {'0/normal': 10}   desktop -
+   fixdep             meas {'0/normal': 200}   desktop -
+   gendwarfksyms      meas {'0/normal': 5}   desktop -
+   getconf            meas {'0/normal': 3}   desktop -
+   grep               meas {'0/normal': 294}   desktop -
+   head               meas {'0/normal': 2}   desktop -
+   id                 meas {'0/normal': 2}   desktop -
+   ld.bfd             meas {'0/normal': 13}   desktop -
+   ln                 meas {'0/normal': 3}   desktop -
+   ls                 meas {'0/normal': 3}   desktop -
+   make               meas {'0/normal': 11}   desktop {'0/normal': 5}
+   mkdir              meas {'0/normal': 1421}   desktop -
+   mktemp             meas {'0/normal': 10}   desktop -
+   modpost            meas {'0/normal': 1}   desktop -
+   mv                 meas {'0/normal': 1}   desktop -
+   nm                 meas {'0/normal': 201}   desktop -
+   nproc              meas {'0/normal': 7}   desktop -
+   objtool            meas {'0/normal': 11}   desktop -
+   pahole-version.    meas {'0/normal': 2}   desktop -
+   pahole.sh          meas {'0/normal': 1}   desktop -
+   readlink           meas {'0/normal': 11}   desktop -
+   rm                 meas {'0/normal': 1629}   desktop -
+   sed                meas {'0/normal': 14}   desktop -
+   sh                 meas {'0/normal': 3140}   desktop {'0/normal': 96}
+   sleep              meas {'0/normal': 80}   desktop {'0/normal': 17}
+   sort               meas {'0/normal': 1}   desktop -
+   strip              meas {'0/normal': 5}   desktop -
+   tail               meas {'0/normal': 1}   desktop -
+   tr                 meas {'0/normal': 96}   desktop -
+   uname              meas {'0/normal': 14}   desktop -
+   uniq               meas {'0/normal': 1}   desktop -
+   wc                 meas {'0/normal': 1}   desktop -
+   x86_64-linux-gn    meas {'0/normal': 1611}   desktop -
+   zstd               meas {'0/normal': 5}   desktop -
+   names the desktop alone holds: ['aarch64-linux-g']
+

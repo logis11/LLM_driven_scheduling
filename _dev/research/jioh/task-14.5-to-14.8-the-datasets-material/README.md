@@ -1,6 +1,6 @@
 # 14.5 to 14.8 — the dataset's material
 
-Research for sub-tasks 14.5 to 14.8 of 인지오's Phase 14 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`). This file holds sub-task 14.5, the desktop record: Ubuntu 24.04 installed from Canonical's arm64 desktop image in a virtual machine, and the whole machine's process tree recorded with nothing opened and with each start carried out (spec decisions 3 to 9 and 21), recorded 2026-12-20.
+Research for sub-tasks 14.5 to 14.8 of 인지오's Phase 14 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`). This file holds sub-task 14.5, the desktop record: Ubuntu 24.04 installed from Canonical's arm64 desktop image in a virtual machine, and the whole machine's process tree recorded with nothing opened and with each start carried out (spec decisions 3 to 9 and 21), recorded 2026-12-20. Sub-task 14.6, the lists (spec decisions 10 to 14), is the last section: the jobs' subtrees compared, Tracker's index recorded again, and the starts' references read, 2026-12-20.
 
 ## Files
 
@@ -10,6 +10,8 @@ Research for sub-tasks 14.5 to 14.8 of 인지오's Phase 14 (`_dev/docs/spec/jio
 - `sources/` (local only, not in git):
   - `casper-1.498/`, `gdm3/` — the spec's decision 6 sources.
   - `manifests/` — `ubuntu-24.04.5-desktop-arm64.manifest` from `https://cdimage.ubuntu.com/ubuntu/releases/24.04/release/` and `ubuntu-24.04.5.1-desktop-amd64.manifest` from `https://releases.ubuntu.com/24.04/`, read 2026-12-20.
+  - `meas-jobs/` — one repeat of each job's campaign (14.6), from the releases `dataset/meas-releases.yaml` maps: `meas-build-r4.zip` (`meas-ci:build:2026-09-18`); `meas-background-7z-r1-full.zip` (`2026-09-19`), `…-upgrade-r1-full-36847549673` (`2026-10-01`), `…-dkms-r1-full-36984969195` (`2026-10-02`), `…-tracker-r1-full-37077892756` (`2026-10-02b`), `…-mnist-r1-full-37091275421` (`2026-10-03`), `…-handbrake-r1-full-37109133562` (`2026-10-03b`), `…-kdenlive-r1-full-37124818629` (`2026-10-03c`), `…-dejadup-r1-full-37177612398` (`2026-10-04`), each `meas-ci:background:`; downloaded 2026-12-20 with `gh release download`.
+  - `start-docs/` — the primary texts the lists' starts rest on (14.6): `make.1.gz`, `7z.1.gz`, `HandBrakeCLI.1.gz`, `kdenlive.1.gz` and Tracker's `tracker-miner-fs-3.service` copied from the installed system, `README.rst` from its linux-6.6 tree, `HandBrakeCLI-1.7.2-help.txt` the installed binary's `--help`; `kdenlive-renderwidget_ui.ui` and `kdenlive-renderwidget.cpp` from invent.kde.org at commit `f027dc70` (tag `v23.08.5`); `kdenlive-docs-render.html` from `https://docs.kdenlive.org/en/exporting/render.html`; read 2026-12-20.
   - `meas-ci-probes-2026-10-07b/` — the fourteen assets of the GitHub release `meas-ci-probes-2026-10-07b`, the 9.11 class census (`_dev/research/jioh/task-9.11-scheduler-constants/classes/audit.md`, part two), downloaded 2026-12-20 with `gh release download`.
 
 ## The installed system
@@ -56,6 +58,7 @@ Installed with the network up, the installer brought the kernel from the image's
 - `run-as-harness.sh NAME` — a program started as the measurement harness started it, its command line from the class census typed in a terminal (spec decision 7).
 - `census.sh` — the census of mechanisms (spec decision 21).
 - Readings: `tree.py` (the tree), `chain.py` (a process's ancestors), `terminal-cpu.py` (spec decision 9), `compare.py` (spec decision 4), `names-check.py` (14.4's fourth check).
+- 14.6: `poll-index.sh LABEL INTERVAL` — Tracker's index after `tracker3 reset --filesystem`, the miner started by its user unit, snapshotted every INTERVAL seconds until Tracker reports its index complete, in the guest as the desktop user; `meas-procs.py` — a measurement run's processes from its taskstats record; `compare-jobs.py` — spec decision 4 for the jobs; `../start-docs-check.py` — every quotation of the lists' starts checked against its copy.
 
 ## The records
 
@@ -73,8 +76,9 @@ Installed with the network up, the installer brought the kernel from the image's
 | `job-backup-monitor-{a,b}` | Déjà Dup's weekly backup started by its monitor after login, the last backup set 8 days back |
 | `job-upgrade-timer-unit/N` | `apt-daily-upgrade.service` started, its stamps aged, `wget` held one security update behind; snapshots every 0.3 s |
 | `job-module-build-timer-unit/N` | the same unit installing the security kernel `7.0.0-44` with `nvidia-dkms-595-open` installed; snapshots every 2 s |
+| `job-index-unit-poll/N` | Tracker's index again (14.6), snapshots every 0.5 s until the index is complete, 50 in all |
 | `census.txt` | the census of mechanisms |
-| `compare/` | `compare.py`'s and `names-check.py`'s outputs |
+| `compare/` | `compare.py`'s and `names-check.py`'s outputs; 14.6's `jobs.txt` (`compare-jobs.py`) and `start-docs-check.txt` |
 
 Program versions as installed (`apt`/`snap`, 2026-12-20): LibreOffice 24.2.7, VS Code 1.151.1 (Microsoft's arm64 `.deb`), Thunderbird 161.0 (snap), Google Chrome 159.0.8154.112 (Google's arm64 `.deb`), GIMP 2.10.36, Kdenlive 23.08.5, mpv 0.37.0, Element Desktop 1.12.38 (Element's repository), 7-Zip 23.01, HandBrakeCLI 1.7.2, Déjà Dup 45.2, torch from the PyTorch CPU index, `nvidia-dkms-595-open` 595.112.07.
 
@@ -213,3 +217,45 @@ No unit sets a CPU policy. The user timer: `launchpadlib-cache-clean`, nice 0. C
    - The Terminal: the focused process is `gnome-terminal-server`, every shell and typed job its descendant. VS Code: `code`, its built-in terminal's shells and jobs its descendants.
    - VS Code, Thunderbird, Chrome, Kdenlive, mpv: the focused process is the application's first process. GIMP: after a click in its window. Element: its window did not show.
 4. **Whether the names of the rule's list match the lines** (`compare/names-check.txt`). Matched by the command line's first word: `pipewire`, `pipewire-pulse`, `wireplumber`, `gnome-shell`, `dpkg`, `dpkg-deb`, `fwupd`, `packagekitd`, `7z`, `make`, `gcc`, `tracker-miner-fs-3`, `deja-dup`, `gnome-session-binary`, `gvfsd`, `rtkit-daemon`, `systemd`. Matched only by the kernel's name: `apt-check` (first word `python3`), `dpkg-preconfigure` (`perl`), `update-initramfs` (`sh`), `systemd` as pid 1 (`/sbin/init`). Matched by neither: DKMS's compiler, `aarch64-linux-gnu-gcc-13` (kernel name `aarch64-linux-g`), against `gcc`. Chrome's, VS Code's and Element's child processes write their command line as one string with spaces in `/proc/<pid>/cmdline`, its first word read by splitting at spaces.
+
+## Sub-task 14.6, the lists
+
+The lists are `dataset/lists.yaml`: ten applications and thirteen jobs.
+
+### The jobs' subtrees against their measurement records (spec decision 4)
+
+14.5 compared the applications; the jobs are compared here (decided with 인지오, 2026-12-20). The measurement side is one repeat's taskstats record, a row per task at its exit with its tid, parent, process, comm, nice and policy (`sources/meas-jobs/`); the desktop side the union of the job's snapshots under the same root name. A snapshot holds only the processes alive at its instant, so a short-lived process the measurement holds can be missing from it; a name the desktop holds and the measurement does not is a difference. `records/compare/jobs.txt` holds each comparison.
+
+| Job | Result | Names the desktop alone holds, and other differences |
+|---|---|---|
+| the build | confirmed | `dtc`, arm64's device-tree compiler (above) |
+| the training | confirmed | none; one `python` process, 7 threads on the 4-vCPU machine against 1 measured under the one-CPU pin |
+| `7z`, `HandBrakeCLI` | confirmed | none |
+| the export | confirmed | none; `kdenlive_render` → `melt-7`, its parent the reaper in both (pid 1 on the runner, `systemd --user` on the desktop) |
+| Tracker's index | confirmed | none; the miner → `tracker-extract-3 --socket-fd 3`, both nice 19 and `SCHED_IDLE`; `gst-plugin-scanner` in the measurement alone |
+| Déjà Dup's backup | confirmed | none; `deja-dup` → `duplicity` → `gpg`, `SCHED_IDLE`; Mesa's `deja-du:disk$0` and `disk$1` threads, nice 19 and no CPU, in the measurement alone |
+| the unattended upgrade | confirmed | `http`, apt's download method: the measurement's install stage had the packages fetched |
+| DKMS | confirmed | the compiler, `aarch64-linux-gnu-gcc-13` against `x86_64-linux-gnu-gcc-13` |
+
+The values agree throughout: every process nice 0 and normal but those a program or unit sets, `apt-check` at nice 19 in both.
+
+**Tracker's index recorded again.** `job-index-unit-a` and `-b` held the miner alone. `poll-index.sh job-index-unit-poll 0.5` emptied the index and started the user unit; the 34th snapshot holds `tracker-extract-3` as the miner's child, nice 19 and `SCHED_IDLE`; the index was complete after 30 s.
+
+### The starts and their references
+
+Every quotation checked by `scripts/start-docs-check.py` against its copy in `sources/start-docs/` (`records/compare/start-docs-check.txt`: 17 found, none missing). Entered in `docs/references.md`: `gnu-make`, `linux-admin-readme`, `7zip` and `kdenlive-manual`; `pytorch-examples`, `handbrake`, `kdenlive`, `deja-dup`, `apt`, `unattended-upgrades`, `dkms` and `tracker-miners` extended to the starts; each the lists cite registered in `dataset/sources.yaml`.
+
+- The manual page Ubuntu 24.04 ships for HandBrakeCLI is of 0.9.8 ("October 2012"). The help of the installed 1.7.2 binary is cited.
+- 7-Zip 23.01's manual page names 22.01 in its header.
+- The Kdenlive manual online is of 26.12. The button at 23.08.5, "Render to File", and what its click starts are read in the source at the tag.
+- Tracker's user unit is installed `WantedBy=gnome-session.target`: the session's start starts it.
+
+### Decided with 인지오 (2026-12-20)
+
+- The library entries no list entry uses — `game-task-chain`, `game-client`, `game-download`, `game-download-idle` and `cpu-batch`'s `chrome` spoof binding — are removed from the library in sub-task 14.7, with the schema change; the commit before the removal is tagged (spec decision 16). The four session entries stay for the session's processes (spec decision 8).
+- The jobs' subtrees are compared in 14.6 (above).
+- The three core files that bind mpv under another name — `c5-t4` (`video-playback-`, `audio-stream-he`), `c5-t5` (`qzvd`, `xkrr`), `c6-alias` (`baloo_file`, `tracker-miner-f`) — do not stay: no desktop record holds a start of mpv under those names.
+
+### The core files that stay (spec decision 15)
+
+38 of the 51. Out: the eight with the game or Steam (`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`), `c6-spoof`, and the three above. `c1-idle` holds the session's processes alone: no application and no job.

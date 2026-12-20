@@ -1,0 +1,25 @@
+make.1.txt  sha256 f09f5bbaf4d462862ad301a83b2dca4335ef0d1fd0cf2a7290deab5b9a57c26d
+   FOUND   The make utility will determine automatically which pieces of a large program need to be recompiled, and issue the commands to recompile them.
+   FOUND   Specifies the number of jobs (commands) to run simultaneously.
+README.rst  sha256 bd3df2b31678167cfd1cbcf7cef36f6a6150f23348694a5d9dc8edfdefe0c30b
+   FOUND   Do a ``make`` to create a compressed kernel image.
+   FOUND   "make defconfig"   Create a ./.config file by using the default symbol values from either arch/$ARCH/defconfig
+7z.1.txt  sha256 83e399490e214d6f769c6b2e6c4454fd1671a2e31ec4dddac79087fab1a651bc
+   FOUND   a Add files to archive
+   FOUND   set number of CPU threads
+HandBrakeCLI-1.7.2-help.txt  sha256 08bea50f835fae50b0273b433e77b4e8a024d88f4e1ab67c2e712173316e1160
+   FOUND   Usage: HandBrakeCLI [options] -i <source> -o <destination>
+   FOUND   -i, --input <string> Set input file or device ("source")
+   FOUND   -o, --output <filename> Set destination file name
+kdenlive-renderwidget_ui.ui  sha256 fc7c141cccc0fd172d1297ebe0b52f0e33d1a24b5ed08ec3e785c9e1e95862d8
+   FOUND   <widget class="QPushButton" name="buttonRender"> <property name="text"> <string>Render to File</string>
+kdenlive-renderwidget.cpp  sha256 4e3e0cbeb63e547e9b032731cb271d57fa7c7ea3ceb0c48c7df5176754d43846
+   FOUND   connect(m_view.buttonRender, &QAbstractButton::clicked, this, [&]() { slotPrepareExport(); });
+   FOUND   if (!QProcess::startDetached(KdenliveSettings::kdenliverendererpath(), rendererArgs)) {
+   FOUND   QStringList argsJob = {QStringLiteral("delivery"), KdenliveSettings::meltpath(), playlist, QStringLiteral("--pid"),
+kdenlive-docs-render.html  sha256 79f083354cf8826cc24e0fef651546076e13046361faf3c6a42aee2115e07dde
+   FOUND   Render to File - Click to start the rendering and file creation
+   FOUND   Rendering — Kdenlive 26.12 Manual
+tracker-miner-fs-3.service  sha256 44512e584915146eaf8c3d1fa1a637e24cb7935910d47940506e7dae7a13d146
+   FOUND   Slice=background.slice
+   FOUND   [Install] WantedBy=gnome-session.target

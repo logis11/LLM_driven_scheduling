@@ -50,16 +50,14 @@ class _TaskBuild:
         self.spawn_table = None
         self.fork_cap = None
         self.depart = None
-        self.replay = None   # 9.14 decision 12: what the trace-replay variant did for this task, if anything
+        self.replay = None   # 13.3: a replayed task's draws, on the thread the focus track names
         self.demand_us = 0  # exact static CPU demand, accumulated in-context
         self.process = None  # 13.3 decision 5: the recorded process a thread task belongs to
         self.head = False    # 13.3: the thread task the focus track names (decision 23's process, its delivering thread)
 
 
-def compile_timeline(timeline, library, mode, rel_path=None, pool=None):
-    """Returns (canonical_dict, demand_report). `pool` ({entry: asset names}), when given, is the compiled set's side
-    of each replayed entry's recorded repeats, the only ones its draws pick from: the tuning set's, the repeats no core
-    or variant file replays, and the generated sets', the ones they replay (13.3 spec, decisions 11 and 12)."""
+def compile_timeline(timeline, library, mode, rel_path=None):
+    """Returns (canonical_dict, demand_report)."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     builds, wakes, heads, processes, unheaded = [], [], {}, [], {}
@@ -67,7 +65,7 @@ def compile_timeline(timeline, library, mode, rel_path=None, pool=None):
         instance_ids = ([task["id"]] if task["count"] == 1 else
                         [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)])
         for iid in instance_ids:
-            own, inst = _compile_instance(timeline, library, task, iid, mode, wakes, pool)
+            own, inst = _compile_instance(timeline, library, task, iid, mode, wakes)
             builds.extend(own)
             if inst is not None:   # 13.3 D9, D41: a replayed entry's processes, the focus on the one input reaches
                 processes.extend(listed_process(p, inst["declared_class"], task) for p in inst["processes"])
@@ -116,7 +114,7 @@ def compile_timeline(timeline, library, mode, rel_path=None, pool=None):
         "demand_class": timeline.demand_class,
     }
     replay = {**{b.id: b.replay for b in builds if b.replay}, **unheaded}
-    if replay:   # 9.14 decision 12: the trace-replay variant's provenance per task
+    if replay:   # 13.3: each replayed task's draws
         report["replay"] = replay
     return canonical, report
 
@@ -169,7 +167,7 @@ def _arrive_event(build):
 
 # ---- per-instance synthesis -------------------------------------------------
 
-def _compile_instance(timeline, library, task, iid, mode, wakes, pool=None):
+def _compile_instance(timeline, library, task, iid, mode, wakes):
     entry = library.entry(task["archetype"])
     constructor = entry["pattern"].get("constructor")
     if constructor == "chain":
@@ -177,10 +175,7 @@ def _compile_instance(timeline, library, task, iid, mode, wakes, pool=None):
 
     params = entry.get("params") or {}
     if replay_spec(library, task) is not None:   # 13.3: a replayed entry is its recorded threads, one task each
-        if "replay" in params:   # 13.3 spec, decision 18: the trace-replay set swaps only the entries still on tables
-            raise ValueError(f"{iid}: {task['archetype']} replays its recorded threads; the trace-replay set does not "
-                             "swap it (13.3 spec, decision 18)")
-        return _thread_tasks(timeline, task, iid, entry, params, wakes, pool)
+        return _thread_tasks(timeline, task, iid, entry, params, wakes)
     build = _TaskBuild(iid, task["name"], entry["declared_class"])
     build.arrive = task["arrive"]
     build.depart = task["depart"]
@@ -246,14 +241,14 @@ def replay_spec(library, task):
     return params, pattern.get("constructor") == "batch-loop"
 
 
-def _thread_tasks(timeline, task, iid, entry, params, wakes, pool=None):
+def _thread_tasks(timeline, task, iid, entry, params, wakes):
     """13.3 decisions 4–10: one task per recorded thread, replaying its stream (wlc/threads.py); a batch job one
     drawn repeat of its recorded job (D29–D31, D33). Returns (builds, the instance's processes, focus process, report
     and class): a placement none of whose threads runs in its draws is no task, its processes still listed (D41)."""
     if (entry.get("pattern") or {}).get("constructor") == "batch-loop":
-        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes, pool=pool)
+        threads, head, report, processes = thread_replay.unroll_batch(timeline, task, iid, params, wakes)
     else:
-        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes, pool=pool)
+        threads, head, report, processes = thread_replay.unroll(timeline, task, iid, params, wakes)
     # a process shown under another name than its record's (D25, D43: `named_processes`) takes it as an exec under
     # that name sets it, with each of its threads recorded under the process's own comm; the threads the program
     # names itself keep theirs
@@ -370,12 +365,10 @@ def _component_events(components, seed, iid, t0, t1, tag):
     return events
 
 
-def _periodic_unroll(build, seed, iid, params, t0, t1, launch=None, replay=None):
+def _periodic_unroll(build, seed, iid, params, t0, t1, launch=None):
     """9.5 D75: one job per medium cycle — TIMER(period) at arrival + k·period over the lifetime (contract §3's absolute
     grid, tick 0 consumed at arrival), each followed by its cycle's run drawn from the measured per-cycle table. A launch
-    phase (9.10 D138) is binned onto the grid: a cycle starting inside it runs the replay's CPU in its window. Under a
-    trace replay (9.14 decision 12) the grid and the period stay and the k-th tick takes the k-th observed cycle's work
-    from the window's offset, in order; a stream holding too few cycles fails the build."""
+    phase (9.10 D138) is binned onto the grid: a cycle starting inside it runs the replay's CPU in its window."""
     period = sampling.sample(params["period"], seed, iid, "period", 0)
     phase_us, binned = 0, {}
     if launch:
@@ -383,19 +376,10 @@ def _periodic_unroll(build, seed, iid, params, t0, t1, launch=None, replay=None)
         for t_rel, run, _ in launch[1]:
             if t_rel < phase_us:
                 binned[t_rel // period] = binned.get(t_rel // period, 0) + run
-    works = None
-    if replay:
-        works = [work for t_rel, work, _ in replay["stream"] if t_rel >= replay["offset"]]
-        ticks = -(-(t1 - t0) // period)
-        if len(works) < ticks:
-            raise ValueError(f"{iid}: {replay['archetype']}'s replay stream {replay['name']!r} holds {len(works)} "
-                             f"cycles from its offset, short of the task's {ticks} ticks")
     t, k = t0, 0
     while t < t1:
         build.program.append({"op": "TIMER", "period_us": period})
-        if works is not None:
-            run = works[k]
-        elif t - t0 < phase_us:
+        if t - t0 < phase_us:
             run = binned.get(k, 0)
         else:
             run = sampling.sample(params["cycle_run"], seed, iid, "cycle", k, allow_zero=True)
@@ -415,14 +399,9 @@ def _measured_unroll(build, timeline, task, iid, params, wakes):
     event_channel = f"event:{iid}"   # timer wakes by origin (2026-10-31), decision 4: the queued non-keystroke wakes
     t0 = task["arrive"]
     t1 = task["depart"] or timeline.duration_us
-    # 9.14 decision 12: under a trace replay the observed stream stands in for the components, the heavy events and
-    # the launch phase alike; the operations and the stimulus stay as compiled
-    replay = _replay_window(task, iid, seed, params, "cycles" if "cycle_run" in params else "wakes", t0, t1)
-    launch = None if replay else _launch_stream(task, iid, seed, params)
-    if replay:
-        build.replay = {"stream": replay["name"], "offset_us": replay["offset"]}
+    launch = _launch_stream(task, iid, seed, params)
     if "cycle_run" in params:
-        _periodic_unroll(build, seed, iid, params, t0, t1, launch, replay)
+        _periodic_unroll(build, seed, iid, params, t0, t1, launch)
         return
     t_steady = t0 + launch[0] if launch else t0   # D136: the steady stream begins at the launch phase's end
     windows = [w for w in timeline.input if w["task"] == task["id"]]
@@ -440,41 +419,29 @@ def _measured_unroll(build, timeline, task, iid, params, wakes):
         return any(w["from"] <= t < w["to"] for w in op_windows)
     events = []
     focus_components = params.get("focus_components")
-    if replay:
-        # the observed wakes from the window's offset, each a wake at its time from the arrival on its own channel
-        # (timer wakes by origin, decision 6); an operation's window replaces them as it replaces the components (D137)
-        for t_rel, run, _, channel_code in replay["stream"]:
-            if t_rel < replay["offset"]:
-                continue
-            t = t0 + (t_rel - replay["offset"])
-            if t >= t1:
+    # the launch phase's replay (9.10 D136): each observed wake a wake at its time from the arrival, on its own
+    # channel (timer wakes by origin, decision 6); an operation's window replaces it as it replaces the components
+    # (D137)
+    if launch:
+        for t_rel, run, kind in launch[1]:
+            t = t0 + t_rel
+            if t_rel >= launch[0] or t >= t1:
                 break
             if not in_operation(t):
-                events.append((t, run, "event" if channel_code else "timer"))
-    else:
-        # the launch phase's replay (9.10 D136): each observed wake a wake at its time from the arrival, on its own
-        # channel (timer wakes by origin, decision 6); an operation's window replaces it as it replaces the components
-        # (D137)
-        if launch:
-            for t_rel, run, kind in launch[1]:
-                t = t0 + t_rel
-                if t_rel >= launch[0] or t >= t1:
-                    break
-                if not in_operation(t):
-                    events.append((t, run, kind))
-        # timer components over the lifetime past any launch phase; cadence archetypes swap inside input windows
-        for ev in _component_events(params.get("components") or [], seed, iid, t_steady, t1, "idle"):
-            if focus_components and any(w["from"] <= ev[0] < w["to"] for w in windows):
-                continue
-            if in_operation(ev[0]):
-                continue
-            events.append(ev)
-        events.extend(ev for ev in _heavy_events(params.get("heavy_events"), seed, iid, t_steady, t1)
-                      if not in_operation(ev[0]))
-        if focus_components:
-            for j, w in enumerate(windows):
-                events.extend(ev for ev in _component_events(focus_components, seed, iid, w["from"], w["to"], ("focus", j))
-                              if not in_operation(ev[0]))
+                events.append((t, run, kind))
+    # timer components over the lifetime past any launch phase; cadence archetypes swap inside input windows
+    for ev in _component_events(params.get("components") or [], seed, iid, t_steady, t1, "idle"):
+        if focus_components and any(w["from"] <= ev[0] < w["to"] for w in windows):
+            continue
+        if in_operation(ev[0]):
+            continue
+        events.append(ev)
+    events.extend(ev for ev in _heavy_events(params.get("heavy_events"), seed, iid, t_steady, t1)
+                  if not in_operation(ev[0]))
+    if focus_components:
+        for j, w in enumerate(windows):
+            events.extend(ev for ev in _component_events(focus_components, seed, iid, w["from"], w["to"], ("focus", j))
+                          if not in_operation(ev[0]))
     for j, w in enumerate(op_windows):
         events.append((w["from"], sampling.sample(w["spec"]["largest_run"], seed, iid, "operation", j, "largest_run"),
                        w["spec"]["largest_run_channel"]))
@@ -553,82 +520,6 @@ def _launch_stream(task, iid, seed, params):
     return rep["phase_us"], [(w[0], w[1], "event" if w[3] else "timer") for w in streams[order[n]]]
 
 
-# ---- trace replay (9.14 decision 12; dataset/variants.yaml's `replay` set) ---------
-#
-# An entry whose params carry `replay: {stream, sampling: per-task, source}` compiles each of its tasks from one pooled
-# repeat's observed stream, dataset/replay/<stream>.json.gz, written by dataset/tools/meas/replay_fold_in.py from the
-# raw release: {entry, program, kind, source, …, repeats: [{repeat, run_id, phase_us, comms, streams}]}, one repeat, one
-# or more streams of rows whose columns the `kind` fixes — `wakes` (a measured entry): [t from the phase's start,
-# run_us, thread, channel], the channel 0 timer and 1 event (timer wakes by origin, decision 6); `cycles` (a periodic
-# entry): [the cycle's start, its work_us, its length_us]; `runs` (a batch entry): [the run's start, run_us, the
-# block_us after it]. A measured or periodic task takes a seeded window of the
-# stream — a uniform offset by the file's seed over the phase's span less the task's lifetime, as the stimulus replay
-# draws its window — and a task group (`count`) distinct streams of the repeat, as the launch phases are drawn; a
-# batch task takes the job's runs from its start. A stream shorter than its task fails the build; nothing is wrapped
-# or padded. A batch stream naming a program applies to tasks bound to it alone.
-
-_REPLAY = {}
-
-
-def _load_replay(name):
-    if name not in _REPLAY:
-        path = pathlib.Path(__file__).resolve().parents[2] / "replay" / f"{name}.json.gz"
-        with gzip.open(path, "rt") as handle:
-            _REPLAY[name] = json.load(handle)
-    return _REPLAY[name]
-
-
-def _replay_window(task, iid, seed, params, kind, t0, t1):
-    """{name, archetype, offset, stream, doc} for this instance's replay, or None without a `replay` param."""
-    spec = params.get("replay")
-    if not spec:
-        return None
-    name, archetype = spec["stream"], task["archetype"]
-    doc = _load_replay(name)
-    if doc.get("kind") != kind:
-        raise ValueError(f"{iid}: {archetype} needs a {kind} replay stream; {name!r} holds {doc.get('kind')}")
-    rep = doc["repeats"][0]
-    streams = rep["streams"]
-    order = sorted(range(len(streams)), key=lambda i: sampling.uniform(seed, task["id"], "replay", "stream", i))
-    n = int(iid.rsplit(".", 1)[1]) - 1 if task["count"] > 1 else 0
-    if n >= len(order):
-        raise ValueError(f"{iid}: {task['count']} tasks draw from a replay repeat of {len(order)} streams")
-    stream = sorted(streams[order[n]])
-    offset = 0
-    if kind != "runs":
-        span, length = rep["phase_us"], t1 - t0
-        if span < length:
-            raise ValueError(f"{iid}: {archetype}'s replay stream {name!r} spans {span} µs, shorter than the "
-                             f"task's {length} µs")
-        offset = round(sampling.uniform(seed, iid, "replay", "offset") * (span - length))
-    return {"name": name, "archetype": archetype, "offset": offset, "stream": stream, "doc": doc}
-
-
-def _replay_batch_ops(replay, total, iid):
-    """The batch loop's ops from the observed runs and the block after each, in time order, until `total` µs of CPU
-    are spent; a zero block joins the runs on either side into one RUN, as _batch_ops does."""
-    pairs = [(run, block) for _t, run, block in replay["stream"]]
-    held = sum(run for run, _ in pairs)
-    if held < total:
-        raise ValueError(f"{iid}: {replay['archetype']}'s replay stream {replay['name']!r} holds {held} µs of CPU, "
-                         f"short of the bind's {total} µs")
-    spent, ops, pending = 0, [], 0
-    for run, block in pairs:
-        if spent >= total:
-            break
-        us = min(max(1, int(run)), total - spent)
-        pending += us
-        spent += us
-        block = int(block)
-        if block >= 1 and spent < total:
-            ops.append({"op": "RUN", "us": pending})
-            ops.append({"op": "SLEEP", "us": block})
-            pending = 0
-    if pending:
-        ops.append({"op": "RUN", "us": pending})
-    return ops
-
-
 # ---- finite jobs (cpu-batch and the one-table-set batch loops: file-archiver, game-download, incremental-backup, …) ----
 
 def _batch_loop(build, params, task, seed, iid):
@@ -649,15 +540,7 @@ def _batch_loop(build, params, task, seed, iid):
         build.program = [{"op": "RUN", "us": total}, {"op": "EXIT"}]
         build.demand_us = total
         return
-    replay = _replay_window(task, iid, seed, params, "runs", 0, 0)   # 9.14 decision 12: the job's observed runs
-    if replay and replay["doc"].get("program") not in (None, program):
-        build.replay = {"stream": replay["name"], "applied": False, "program": program}
-        replay = None
-    if replay:
-        build.replay = {"stream": replay["name"], "offset_us": 0}
-        ops = _replay_batch_ops(replay, total, iid)
-    else:
-        ops = _batch_ops(params[f"{program}_run"], params[f"{program}_block"], total, seed, iid, "batch")
+    ops = _batch_ops(params[f"{program}_run"], params[f"{program}_block"], total, seed, iid, "batch")
     ops.append({"op": "EXIT"})
     build.program, build.demand_us = ops, total
 

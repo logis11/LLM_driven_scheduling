@@ -1,12 +1,12 @@
 # 8권 · 의사결정 연대기: 2026-08-23부터 지금까지
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-19
+> Status: draft · Created 2026-10-14 · Updated 2026-12-20
 
 **이 데이터셋의 모양을 정한 결정들은 언제, 왜, 무엇을 대신해서 내려졌고, 무엇이 아직 열려 있나.**
 
 ---
 
-이 시리즈의 다른 권들은 지금 있는 workload dataset을 설명합니다. archetype library에 들어 있는 29개 entry가 무엇이고 어떻게 쟀는지, core set의 51개 timeline이 각각 무엇을 보여 주는지, generated layer의 1,562개 파일이 어떤 규칙으로 만들어지는지, compile과 build gate가 어떻게 같은 bytes를 다시 만들어 내는지를 다룹니다. 이 권은 그 결과물 대신 과정을 다룹니다. 지금의 모양에 어떻게 도달했는지, 그 사이에 무엇을 시도했다가 버렸는지를 시간 순서로 따라갑니다.
+이 시리즈의 다른 권들은 지금 있는 workload dataset을 설명합니다. archetype library에 들어 있는 29개 entry가 무엇이고 어떻게 쟀는지, core set의 51개 timeline이 각각 무엇을 보여 주는지, compile과 build gate가 어떻게 같은 bytes를 다시 만들어 내는지를 다룹니다. 이 권은 그 결과물 대신 과정을 다룹니다. 지금의 모양에 어떻게 도달했는지, 그 사이에 무엇을 시도했다가 버렸는지를 시간 순서로 따라갑니다.
 
 이야기는 2026-08-23의 설계 회의에서 시작합니다. 그 회의에서 "코어는 몇 개인가", "workload란 무엇이고 label은 어디에 붙나", "workload set이 충분히 강하다는 기준은 무엇인가" 같은 질문이 처음 적혔습니다. 2026-08-26의 grill에서 그 질문들에 답이 붙었고, 2026-08-28까지 24개 파일짜리 첫 데이터셋이 만들어졌습니다. 2026-09-10에 파일이 50개로 늘었습니다. 그리고 2026-09-13에 데이터셋의 근거를 원문과 대조한 검증이 열세 개의 critical finding을 내놓았고, 데이터셋을 처음부터 다시 짓는 Phase 9가 시작되었습니다. 이 권을 처음 쓴 2026-10-14에는 문서와 memo를 바로잡는 9.15가 WIP였고 마지막 exit audit인 9.16이 남아 있었습니다. 9.15는 2026-10-17에 끝났고(12.1), 9.16은 2026-10-17에 감사와 수정을 마친 뒤 2026-10-18에 최종 build 위의 full smoke 기록과 함께 끝났습니다. 같은 날 Phase 9도 끝났습니다(12.2).
 
@@ -27,7 +27,7 @@
 7. [7장 · Phase 9 첫 구간: 기록, 도구, 아홉 개의 research slice](#7장--phase-9-첫-구간-기록-도구-아홉-개의-research-slice)
 8. [8장 · Phase 9 둘째 구간: 한 번의 rebuild와 한 번의 consumer rework](#8장--phase-9-둘째-구간-한-번의-rebuild와-한-번의-consumer-rework)
 9. [9장 · 2026-10-10/11 audit과 방향 전환](#9장--2026-101011-audit과-방향-전환)
-10. [10장 · Phase 9 셋째 구간: focus, build gate, build time, generated layer](#10장--phase-9-셋째-구간-focus-build-gate-build-time-generated-layer)
+10. [10장 · Phase 9 셋째 구간: focus, build gate, build time](#10장--phase-9-셋째-구간-focus-build-gate-build-time)
 11. [11장 · 뒤집힌 결정과 다시 지은 것들](#11장--뒤집힌-결정과-다시-지은-것들)
 12. [12장 · 지금 열려 있는 자리](#12장--지금-열려-있는-자리)
 13. [13장 · 한 장짜리 연표](#13장--한-장짜리-연표)
@@ -95,8 +95,6 @@
 
 - **simulator, daemon, harness** — 프로젝트의 세 프로그램입니다. simulator(인경민 담당)는 workload와 설정 변경 일정을 받아 CPU 하나에서 실행을 흉내 내고 trace(실행 중 일어난 scheduling 사건을 한 줄씩 적은 파일)를 냅니다. daemon(박이안 담당)은 recognizer를 돌려 "언제 어떤 scheduler 설정으로 바꿀지"를 정합니다. harness(인지오 담당)는 trace를 읽어 채점하고 RQ0을 판정합니다.
 - **core set (coreset)** — 손으로 쓰거나 recipe로 파생한 timeline 묶음입니다. 지금 51개이고, compile 결과는 `coreset-single`이라는 이름으로 나옵니다. 파일 묶음 C1–C7은 3장과 5장에서 하나씩 소개합니다.
-- **generated layer** — core set 옆에 생성기로 만드는 파일 묶음입니다. 지금 1,562개입니다. 생긴 과정은 9장과 10장에서 봅니다.
-- **variant** — core set의 파일을 정해진 변환으로 바꾼 민감도 점검용 파일입니다. 지금 78개입니다.
 - **campaign** — CI runner에서 같은 측정을 여러 번 반복한 한 묶음입니다. 그 raw 기록은 GitHub release로 공개합니다.
 - **critical finding** — 2026-09-13의 원문 대조 검증이 찾은, 데이터셋의 근거가 틀렸거나 비었다는 지적입니다. 열세 개가 있고 6장에서 다룹니다.
 - **manifest와 bless, pin** — manifest는 build 결과의 hash 목록이고, bless는 그것을 공식 판으로 정해 commit하는 일이며, pin은 다른 파일(예: RQ0 gate spec)이 그 hash에 묶이는 것입니다. 3장과 8장에서 자세히 봅니다.
@@ -114,9 +112,8 @@
 2026-08-23 ─ 08-26 ─ 08-28 ── 09-06 ── 09-10/11 ── 09-13 ─────────── 10-09/10 ── 10-11 ────── 10-17/18
    │          │        │        │          │           │                  │           │              │
  설계 회의   grill   Phase 2  Phase 3   Phase 7    critical         9.13 rebuild   audit 결과로     9.15, 9.16 끝
- 질문 Q1–Q8  D1–D22  24 파일   freeze    50 파일    findings         51 파일 bless  generated      Phase 9 끝
-             Phase 1                              Phase 9 시작     9.14 rework    layer 추가
-                                                                                  (9.17–9.22)
+ 질문 Q1–Q8  D1–D22  24 파일   freeze    50 파일    findings         51 파일 bless  9.17–9.22      Phase 9 끝
+             Phase 1                              Phase 9 시작     9.14 rework    추가
 │◄── 구간 1: 전사 ──►│◄─ 구간 2: 첫 데이터셋 ─►│◄──── 구간 3: 넓히기 ────►│◄─ 구간 4: 다시 짓기 ─►│◄─ 구간 5: 넓히기와 마무리 ─►│
 ```
 
@@ -124,7 +121,7 @@
 - **구간 2, 첫 데이터셋(2026-08-26 → 09-06).** Phase 1의 문서 작업, Phase 2의 compiler와 24개 파일, Phase 3의 검증과 contract freeze입니다. 3장과 4장에서 다룹니다.
 - **구간 3, 넓히기(2026-09-09 → 09-12).** Phase 7이 32개 cell을 모두 채우면서 파일이 50개가 됩니다. Phase 8이 RQ0 gate spec을 처음 확정합니다. 5장에서 다룹니다.
 - **구간 4, 다시 짓기(2026-09-13 → 10-10).** critical findings, Phase 9 spec, 아홉 개의 research slice, 한 번의 rebuild, 한 번의 consumer rework입니다. 6장, 7장, 8장에서 다룹니다.
-- **구간 5, 다시 넓히기와 마무리(2026-10-10 → 10-18).** audit, generated layer, focus, build gate와 build time, 이 guidebook이 찾은 결함의 처리(9.23), 2026-10-17에 끝난 9.15, 그리고 2026-10-18에 끝난 9.16(exit audit)과 Phase 9입니다. 9장, 10장, 12장에서 다룹니다.
+- **구간 5, 다시 넓히기와 마무리(2026-10-10 → 10-18).** audit, focus, build gate와 build time, 이 guidebook이 찾은 결함의 처리(9.23), 2026-10-17에 끝난 9.15, 그리고 2026-10-18에 끝난 9.16(exit audit)과 Phase 9입니다. 9장, 10장, 12장에서 다룹니다.
 
 11장은 시간 순서를 잠시 벗어나, 뒤집힌 결정만 모아 "전 → 후 → 이유 → 날짜"로 정리합니다.
 
@@ -307,7 +304,7 @@ grill 당일 sub-task 1.1에서 `REFERENCES.md`를 쓰며 인용을 검증했고
 | wineserver → `system-daemon` 근사 | game chain의 member | 2026-09-13, 9.4 D4 |
 | tracker → `cpu-batch` | 자기 entry `file-indexer` | 2026-10-02/03, 9.10 D70 |
 | meas-ci는 모양만, 절댓값은 관례 | CPU 하나에 고정한 측정의 절댓값이 archetype의 값 | 2026-09-14 → 09-16, 9.5 D3, D10과 follow-ups 결정 2–3 |
-| generalset을 build order (7)에 둠 | naturalistic set은 backlog, 대신 generated layer | 2026-10-11, audit의 방향과 Phase 9 결정 9 |
+| generalset을 build order (7)에 둠 | naturalistic set은 backlog | 2026-10-11, audit의 방향과 Phase 9 결정 9 |
 
 # 3장 · Phase 1과 Phase 2: 기초 공사와 첫 데이터셋
 
@@ -710,7 +707,7 @@ Phase 9의 spec은 자기 목표를 "return the project to the state Phase 8 end
 
 ## 5.8 Phase 7에서 나중에 바뀐 것
 
-Phase 7이 만든 구조, 즉 C1 열여섯과 C7 열여섯의 쌍, 32개 cell을 CI가 강제하는 grid, `pre_committed_miss` 주석, "원치 않는 작업에는 term이 없다"는 규칙은 지금도 그대로입니다. 바뀐 것은 쌍의 내용입니다.
+Phase 7이 만든 구조, 즉 C1 열여섯과 C7 열여섯의 쌍, `pre_committed_miss` 주석, "원치 않는 작업에는 term이 없다"는 규칙은 지금도 그대로입니다. 바뀐 것은 쌍의 내용입니다.
 
 | Phase 7의 결정 | 지금 | 날짜와 기록 |
 |---|---|---|
@@ -851,15 +848,11 @@ timeline이 "실제 데스크톱이 이렇다"고 보여 주는 것은 관찰 �
 
 마지막 문장("The generated layer reproduces …")은 2026-10-11에 결정 9, 10과 같은 commit(`4f0eb86a`)으로 더해졌습니다(`git log -S`로 확인). 이 끝나는 조건을 확인하는 일이 9.16(exit audit)입니다.
 
-**결정 9 — generated layer (2026-10-11 추가).**
-
-> "A generated layer stands beside the core set. Each group whose claim is a rate has a generated set that enumerates the factor in full from the C1 task sets, labelled design with no realism claim; the authored files remain as existence cases. The naturalistic set stays in the backlog."
-
 **결정 10 — telemetry의 focus (2026-10-11 추가).**
 
 > "The recognizer's snapshot carries the focus holder beside the name → count multiset; a focus change is a set change. Behaviour, labels and PIDs stay out."
 
-결정 9와 10이 어떻게 생겼는지는 9장에서, 어떻게 실현되었는지는 10장에서 다룹니다.
+결정 10이 어떻게 생겼는지는 9장에서, 어떻게 실현되었는지는 10장에서 다룹니다.
 
 spec의 열린 항목은 "Left to each sub-task's own spec session"이라는 제목 아래 넷이었습니다. 검증 기록의 형식과 위치, 측정 도구를 고치는 방법, 각 archetype과 timeline의 값과 구조, 그리고 "Any re-decision of the RQ0 judging set, the boot-default sweep points, or K."
 
@@ -1268,7 +1261,7 @@ slice들이 끝났을 때 library는 스물여덟 개, 9.13이 하나를 더해 
 
 "`build/` stays uncommitted"입니다. 그리고 D7은 9.15에 최종 memo의 수치(681 MB, `c6-dual` 190 MB)를, 9.16에 "the full dataset lint with schema validation takes about 41 minutes and the bless 22 on this machine"을 넘겼습니다. 이 41분과 22분이 이틀 뒤 9.22의 출발점이 됩니다.
 
-현재 tree가 이 수를 그대로 가지는지 확인했습니다. `dataset/build.manifest.json`의 `artifacts`는 51개이고, `dataset/timelines/coreset/`에는 timeline 51개와 recipe 다섯 개(`c2-pairs`, `c4`, `c5`, `c6`, `c7`의 `*.variant.yaml`)가 있고, `dataset/coverage-grid.json`의 `empty_cells`는 비어 있습니다. `segments_total`은 2026-10-14에 66이었고, 2026-10-17에는 67입니다. 9.23 D2(2026-10-14)가 `c6-spoof`의 segment를 spoof가 도착하는 20 s에서 둘로 나누었기 때문입니다(10.7).
+현재 tree가 이 수를 그대로 가지는지 확인했습니다. `dataset/build.manifest.json`의 `artifacts`는 51개이고, `dataset/timelines/coreset/`에는 timeline 51개와 recipe 다섯 개(`c2-pairs`, `c4`, `c5`, `c6`, `c7`의 `*.variant.yaml`)가 있습니다.
 
 ## 8.4 9.14 — consumer rework의 결정들 (2026-10-09 grill, 2026-10-10 완료)
 
@@ -1298,10 +1291,10 @@ slice들이 끝났을 때 library는 스물여덟 개, 9.13이 하나를 더해 
 
 **9.14 결정 9 — boot-default sweep 열 점.** Phase 8의 아홉 점이 열 점이 되었고, 각 점에 데이터셋의 측정값에서 온 이유가 붙었습니다. 예를 들어 700 µs는 "below the C2 pair's 834 µs chain slack", 14,000 µs는 "above the voice job's 12.2 ms ninth-decile cut"입니다. 12.2 ms는 통화 표의 99번째 백분위수이고 아홉째 십분위수는 7.4 ms여서, 9.16 D1(boot-default sweep의 이유를 맞는 수치와 이름표로 다시 적은 결정)이 RQ0 gate spec에서 이 이름표를 고쳤습니다(12.2). 2026-10-31에는 threshold 지점 다섯이 다시 골라졌습니다. 한 level에서 쓴 CPU가 burst를 넘어 boost까지 쌓이므로(OSTEP §8.4의 Rule 4), 주기 task의 강등 경계는 100 ms boost 구간당 CPU입니다(music player 0.71 ms, frame chain의 task 1.6–12.7 ms, video player 12.1 ms, 통화 23.9 ms; reference simulator). 900 µs, 3,000 µs, 14,000 µs가 7,000 µs, 12,000 µs, 30,000 µs로 바뀌었고, backbone 다섯 점은 값을 그대로 두었습니다(`harness/CHANGELOG.md`의 2026-10-31 항목).
 
-**9.14 결정 10과 12 — 사전 등록된 민감도 점검과 variant 집합.** 점검 항목은 venue factor(측정된 모든 RUN을 ×1/1.25와 ×1.25로), chain scale(×1.2, ×1.4), segment 길이(C2 쌍의 60 s를 30 s, 120 s로), 예외로 실린 값의 반폭, trace replay, download bounding check 등입니다. 이것들을 돌릴 파일을 9.14 안에서 미리 build하고 pin했습니다. 결과는 "Nine variant sets, 78 artifacts: 19 + 19 venue, 3 + 3 chain, 4 + 4 segment-length, 11 + 11 corner, 4 replay"입니다. `dataset/variants.yaml`이 그 정의이고, compiler에 variant 변환이 이름 있는 mode로 더해졌습니다. 현재 `dataset/build.variants.manifest.json`의 artifact가 78개임을 확인했습니다.
+**9.14 결정 10과 12 — 사전 등록된 민감도 점검과 variant 집합.** 점검 항목은 venue factor(측정된 모든 RUN을 ×1/1.25와 ×1.25로), chain scale(×1.2, ×1.4), segment 길이(C2 쌍의 60 s를 30 s, 120 s로), 예외로 실린 값의 반폭, trace replay, download bounding check 등입니다. 이것들을 돌릴 파일을 9.14 안에서 미리 build하고 pin했습니다. 결과는 "Nine variant sets, 78 artifacts: 19 + 19 venue, 3 + 3 chain, 4 + 4 segment-length, 11 + 11 corner, 4 replay"입니다. `dataset/variants.yaml`이 그 정의이고, compiler에 variant 변환이 이름 있는 mode로 더해졌습니다.
 
-- **variant**는 core set의 파일을 정해진 변환(배율, 길이 변경, 측정 trace 재생 등)으로 바꿔 만든 민감도 점검용 파일입니다. variant 집합을 다루는 권에서 자세히 설명합니다.
-- **replay**는 측정된 반복 하나에서 관찰한 stream을 sampling 대신 그대로 재생해 task를 만드는 방식입니다(`dataset/replay/`). stream은 entry에 따라 세 가지 가운데 하나입니다. 편집기, browser, 보이지 않는 Chrome renderer(`code-editor`, `web-browser`, `renderer-hidden`)는 wake 순서와 각 wake의 run(`wakes`), batch job(`package-upgrade`, `cpu-batch`의 `python3`)은 run과 그 뒤의 block(`runs`), 영상 통화(`video-call`)는 cycle마다의 work(`cycles`)입니다(각 파일의 `kind`; 9.14 changelog D10, 2026-10-09). variants manifest를 보면 replay set의 네 파일은 모두 batch job 하나의 run을 재생합니다. 분포에서 뽑는 보통의 compile과 비교하기 위해 씁니다.
+- **variant**는 core set의 파일을 정해진 변환(배율, 길이 변경, 측정 trace 재생 등)으로 바꿔 만든 민감도 점검용 파일입니다.
+- **replay**는 측정된 반복 하나에서 관찰한 stream을 sampling 대신 그대로 재생해 task를 만드는 방식입니다. stream은 entry에 따라 세 가지 가운데 하나입니다. 편집기, browser, 보이지 않는 Chrome renderer(`code-editor`, `web-browser`, `renderer-hidden`)는 wake 순서와 각 wake의 run(`wakes`), batch job(`package-upgrade`, `cpu-batch`의 `python3`)은 run과 그 뒤의 block(`runs`), 영상 통화(`video-call`)는 cycle마다의 work(`cycles`)입니다(각 파일의 `kind`; 9.14 changelog D10, 2026-10-09). 분포에서 뽑는 보통의 compile과 비교하기 위해 씁니다.
 
 **9.14 결정 11 — Layer 1과 RQ4의 항목은 넘긴다.** 9.12에서 나온 recognizer 쪽 항목들은 gate spec이 아니라 Phase 10의 실험 spec들로 넘겼습니다.
 
@@ -1321,7 +1314,7 @@ rebuild된 데이터셋은 이전보다 여덟 배 컸습니다(8.2절의 R4). 9
 
 # 9장 · 2026-10-10/11 audit과 방향 전환
 
-이 장은 "rebuild가 끝난 뒤 데이터셋을 다시 점검했을 때 무엇이 나왔고, 그것이 Phase 9의 계획을 어떻게 바꿨나"라는 질문에 답합니다. 원래 계획대로라면 9.14 다음은 문서 정리인 9.15였습니다. 그런데 9.15를 시작하기 전에 audit을 한 번 돌렸고, 그 결과로 다섯 개의 sub-task(9.17–9.21)와 하나(9.22)가 더해졌습니다. 그리고 그 과정에서 인지오가 "core set이 정말 맞는 도구인가"라는 질문을 던졌고, 그 답이 generated layer입니다.
+이 장은 "rebuild가 끝난 뒤 데이터셋을 다시 점검했을 때 무엇이 나왔고, 그것이 Phase 9의 계획을 어떻게 바꿨나"라는 질문에 답합니다. 원래 계획대로라면 9.14 다음은 문서 정리인 9.15였습니다. 그런데 9.15를 시작하기 전에 audit을 한 번 돌렸고, 그 결과로 다섯 개의 sub-task(9.17–9.21)와 하나(9.22)가 더해졌습니다. 그리고 그 과정에서 인지오가 "core set이 정말 맞는 도구인가"라는 질문을 던졌습니다.
 
 ## 9.1 다섯 auditor와 네 질문
 
@@ -1411,35 +1404,21 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 즉 core set은 RQ0에는 충분하지만, 연구 전체가 묻는 "전환을 얼마나 잘 알아보나", "cell마다 정확도가 얼마인가", "전환이 빠를 때 비용은 얼마인가" 같은 비율의 주장에는 표본이 너무 적다는 것입니다. 상태는 "open. 인지오 is weighing whether the core set as defined is the right instrument at all, against a naturalistic or generated set."
 
-같은 날 방향이 정해졌습니다("Direction taken on the open item").
-
-- "A generated layer is added beside the core set; the core set stays. Each group whose claim is a rate gets a generated set that enumerates the factor in full, with no realism claim (design). The naturalistic set stays in the backlog for the frequency claims."
-- C3: 240개 순서쌍에 대한 2-segment grid, 그리고 A → B → A 3-segment return grid(가운데 길이를 variant로). "Longer chains are not enumerated. The three authored arcs remain as existence cases."
-- 작은 flap-stress set: daemon의 hold time과 hysteresis를 위한 재료. "the values are tuned on files disjoint from the ones measured."
-
-- **generated layer**는 core set 옆에 생성기로 만드는 파일 묶음입니다. 현실성은 주장하지 않고(design), 하나의 요인을 빠짐없이 나열합니다. generated layer를 다루는 권에서 자세히 설명합니다.
-- **existence case**는 "이런 상황이 존재한다"는 것만 보여 주는 파일입니다. 비율을 재는 표본이 아닙니다.
-- **240개 순서쌍**은 열여섯 mode 중 서로 다른 두 mode를 순서 있게 고르는 경우의 수(16 × 15)입니다.
-
-> **왜 이렇게 정했나.** generated layer를 택한 이유는 "Open" 절의 진단 그대로입니다. 비율의 주장에는 요인을 빠짐없이 나열한 표본이 필요하고, core set은 각 순서쌍을 많아야 한 번 봅니다. naturalistic set이 아니라 generated layer를 먼저 택한 이유는 backlog 줄에 적혀 있습니다. naturalistic generator는 "its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find." 출처가 없으니 현실의 빈도를 주장할 수 없고, 그래서 현실성을 주장하지 않는 나열을 택했습니다(audit 기록, 2026-10-11; `_dev/TODO.md` Backlog).
-
 ## 9.7 focus가 telemetry에 들어가다 (2026-10-11)
 
 같은 날 또 하나의 결정이 있었습니다("Decision — focus enters the telemetry").
 
 > "The recognizer's snapshot carries, beside the name → count multiset, which process holds the focus (none when no window does). … Behaviour (burst patterns, CPU use) stays out; labels stay out; PIDs stay out."
 
-결과로 기록된 것은 넷입니다. focus의 변화는 집합의 변화이므로 snapshot과 query point를 냅니다. whitelist 조건도 focus를 받습니다. 모든 조건은 focus 필드가 있을 때와 없을 때 같은 파일로 돌 수 있고, 그 차이를 보고합니다. generated layer의 정답은 segment마다 focus 주인을 적습니다.
+결과로 기록된 것은 넷입니다. focus의 변화는 집합의 변화이므로 snapshot과 query point를 냅니다. whitelist 조건도 focus를 받습니다. 모든 조건은 focus 필드가 있을 때와 없을 때 같은 파일로 돌 수 있고, 그 차이를 보고합니다.
 
 - **focus**는 지금 사용자의 키보드와 마우스 입력을 받는 창입니다. 데스크톱에서는 맨 앞에 있는 창입니다.
 
-이 결정은 2026-09-06에 frozen된 telemetry contract를 바꿉니다. 그리고 2.3절의 Q7 edge case와 연결됩니다. 프로그램이 아무것도 시작하거나 끝나지 않고 사용자가 다른 창으로 옮겨 가기만 하면, 이전에는 query point가 없었습니다. 이제는 focus의 변화가 query point를 냅니다. 이것이 transition grid의 두 번째 형태("A stays, the focus moves to B")가 의미를 갖는 이유입니다.
+이 결정은 2026-09-06에 frozen된 telemetry contract를 바꿉니다. 그리고 2.3절의 Q7 edge case와 연결됩니다. 프로그램이 아무것도 시작하거나 끝나지 않고 사용자가 다른 창으로 옮겨 가기만 하면, 이전에는 query point가 없었습니다. 이제는 focus의 변화가 query point를 냅니다.
 
-## 9.8 C4, C5, C2의 방향과 원치 않는 job의 backlog (2026-10-11)
+## 9.8 C5, C2의 방향과 원치 않는 job의 backlog (2026-10-11)
 
-**C4의 방향.** "The distractor's Layer 1 axis is the name's relation to the vocabulary, not its CPU behaviour: another mode's foreground program (the 240 cross-mode cells, the focus staying on the running mode), a program outside the vocabulary (the library's measured ones), an unknown name (C5's axis). CPU behaviour is a Layer 2 axis, read on the same files." 이때는 "The three authored C4 files remain as cells of the grid"였는데, 이 부분은 9.20이 바꿉니다(10장).
-
-**C5의 방향.** familiarity ladder를 열여섯 mode에 대해 생성합니다. tier 4 이름은 조합형(`<function>-<role>`), tier 5는 의미 없는 문자열, 모두 15글자 `comm` 한계 안입니다. tier 3은 "the program's own real name that carries no meaning"입니다. 그리고 "The present C5 tier-3 files, a real name of another program standing in (an indexer's name on a player), move to C6 as the name-collision limit."
+**C5의 방향.** tier 3은 "the program's own real name that carries no meaning"입니다. 그리고 "The present C5 tier-3 files, a real name of another program standing in (an indexer's name on a player), move to C6 as the name-collision limit."
 
 **C2의 방향과 A1의 종결.** "The rate claim on intent runs on the sixteen C1–C7 pairs; no new C2 pairs are generated." 그리고 building plan의 C2 문구("behaviorally identical", "differ only in intent")를 rebuild된 상태로 고칩니다. "the unwanted side is a measured job of its own (file-indexer, package-upgrade, incremental-backup), differing in name and in behaviour; P3 flips the mode and `initiated`, not `background_wanted`."
 
@@ -1449,7 +1428,7 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 이 audit의 결과로 2026-10-11에 세 가지가 바뀌었습니다.
 
-1. **Phase 9 spec에 결정 9와 10이 더해졌습니다.** 6.5절에서 인용한 generated layer와 focus의 결정입니다. 결정 6의 끝에 "Before the sweep, added 2026-10-11: …"도 더해졌습니다. 이 변경은 commit `4f0eb86a`입니다.
+1. **Phase 9 spec에 결정 9와 10이 더해졌습니다.** 결정 10은 6.5절에서 인용한 focus의 결정입니다. 결정 6의 끝에 "Before the sweep, added 2026-10-11: …"도 더해졌습니다. 이 변경은 commit `4f0eb86a`입니다.
 2. **TODO에 9.17–9.21이 더해졌습니다.** TODO는 "9.17–9.21 added 2026-10-11; they keep their numbers and run before the sweep"이라고 적습니다. 각 줄은 "read `_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md` first"로 시작합니다.
 3. **9.22도 더해졌습니다.** "9.22 added 2026-10-11 after 9.18's verification run, before the generated layers." 이유는 10장에서 봅니다.
 
@@ -1457,9 +1436,9 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 실행 순서는 "9.13 → 9.14 → 9.17 → 9.18 → 9.22 → 9.19 → 9.20 → 9.21 → 9.15 → 9.16"이 되었습니다.
 
-# 10장 · Phase 9 셋째 구간: focus, build gate, build time, generated layer
+# 10장 · Phase 9 셋째 구간: focus, build gate, build time
 
-이 장은 "2026-10-11부터 2026-10-15까지 더해진 일곱 sub-task가 데이터셋에 무엇을 더하고 고쳤나"라는 질문에 답합니다. 실행 순서는 9.17 → 9.18 → 9.22 → 9.19 → 9.20 → 9.21 → 9.23이었고, 이 장도 그 순서를 따릅니다. 9.23은 이 guidebook이 찾은 결함을 처리한 sub-task로, 2026-10-14에 더해졌습니다(10.7). 이 구간이 끝났을 때 데이터셋은 core set 51개, variant 78개, generated layer 1,562개를 가지게 되었고, 그 전부를 CI가 매번 build합니다.
+이 장은 "2026-10-11부터 2026-10-15까지 더해진 sub-task가 데이터셋에 무엇을 더하고 고쳤나"라는 질문에 답합니다. 실행 순서는 9.17 → 9.18 → 9.22 → 9.19 → 9.20 → 9.21 → 9.23이었고, 이 장도 그 순서를 따릅니다. 9.23은 이 guidebook이 찾은 결함을 처리한 sub-task로, 2026-10-14에 더해졌습니다(10.6). 이 구간이 끝났을 때 데이터셋은 core set 51개를 가지게 되었고, 그 전부를 CI가 매번 build합니다.
 
 ## 10.1 9.17 — focus가 telemetry에 (2026-10-11)
 
@@ -1481,7 +1460,7 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 결과의 숫자는 9.17 D4에 있습니다. "147 query points over 51 files — 130 before — the 17 new ones `c6-dual`'s focus moves (ambiguous, ungraded)."
 
-**9.17 결정 8 / D6 — 닫힐 때 일관되게.** 새 최상위 key가 모든 artifact의 hash를 바꾸므로, 9.17 안에서 다시 build하고 bless하고 pin했습니다. pin은 데이터셋 `625e431f…`, variant `328560cf…`였고, compile에 24분 20초, variant에 34분 34초가 들었습니다.
+**9.17 결정 8 / D6 — 닫힐 때 일관되게.** 새 최상위 key가 모든 artifact의 hash를 바꾸므로, 9.17 안에서 다시 build하고 bless하고 pin했습니다. pin은 데이터셋 `625e431f…`, variant `328560cf…`였고, compile에 24분 20초가 들었습니다.
 
 ## 10.2 9.18 — compiler, schema, build gate (2026-10-11)
 
@@ -1491,7 +1470,7 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 **(b) bound value의 출처 — 9.18 결정 4 / D2.** "`source` is a map beside `bind`. Each task carrying a `bind`, or a `count`, carries a `source` map with the same keys … A value is one source tag, a list of source tags, or one of the labels `design`, `convention`, `arithmetic`." 9.10 D32(timeline에 묶인 값도 출처 tag나 label을 단다는 결정)가 9일 만에 실현되었습니다. `bound-values.md`의 측정값 열두 개에 tag를 달았고, `dataset/sources.yaml`에 `pytorch-examples`, `kdenlive`, `glam`이 더해졌습니다.
 
-**(c) build gate — 9.18 결정 5, 6, 8 / D3, D4.** manifest의 `inputs`가 compiler의 소스와 stimulus·replay stream을 내용으로 pin합니다(결정 5). `make check`가 디스크의 `build/`를 검사합니다. "every file in `build/` matching an entry, every entry present, no file in neither. A missing `build/` fails"(결정 6). compile report도 blessed artifact가 되어 manifest에 자기 section을 가집니다(결정 8). 처음 `check_build`를 돌렸을 때 결함이 하나 나왔습니다. "`compile.py` keyed the manifest's `reports` section by the artifact's path, not the report's, so the section overwrote the artifact hashes in `check_build`'s union." 102개 오류였고, report의 경로를 key로 쓰도록 고쳤습니다(D6).
+**(c) build gate — 9.18 결정 5, 6, 8 / D3, D4.** manifest의 `inputs`가 compiler의 소스와 stimulus stream을 내용으로 pin합니다(결정 5). `make check`가 디스크의 `build/`를 검사합니다. "every file in `build/` matching an entry, every entry present, no file in neither. A missing `build/` fails"(결정 6). compile report도 blessed artifact가 되어 manifest에 자기 section을 가집니다(결정 8). 처음 `check_build`를 돌렸을 때 결함이 하나 나왔습니다. "`compile.py` keyed the manifest's `reports` section by the artifact's path, not the report's, so the section overwrote the artifact hashes in `check_build`'s union." 102개 오류였고, report의 경로를 key로 쓰도록 고쳤습니다(D6).
 
 **(d) test 시간 — 9.18 결정 8의 fixture 규칙 / D5.** `test_coreset.py`의 fixture가 51개 timeline을 test 안에서 다시 compile하느라 test suite 50분 중 약 25분을 썼습니다. 이제 blessed build에서 hash가 맞으면 읽고, 아니면 compile합니다. "The `coreset` fixture reads the 51 pairs from the blessed build in 5 s."
 
@@ -1509,7 +1488,7 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 
 **9.22 결정 3 — schema 검증은 `jsonschema-rs`로.** `c7-transcode`(95 MB)로 잰 결과입니다. "`jsonschema` 141 s, `fastjsonschema` 19.7 s …, `jsonschema-rs` 1.4 s, a malformed event caught by each." schema 자체와 검증의 의미는 바꾸지 않았습니다.
 
-그리고 compile과 variant를 파일마다 병렬로 돌리되, 결과를 정렬해 manifest의 bytes가 직렬 build와 같게 했습니다(D4). spec의 invariant대로 "No artifact or report byte changes"였고, compiler 소스가 바뀌었으므로 manifest의 `inputs`만 바뀌어 다시 bless하고 pin했습니다(D5, pin `d10bcd42…`, `831a854e…`).
+그리고 compile을 파일마다 병렬로 돌리되, 결과를 정렬해 manifest의 bytes가 직렬 build와 같게 했습니다(D4). spec의 invariant대로 "No artifact or report byte changes"였고, compiler 소스가 바뀌었으므로 manifest의 `inputs`만 바뀌어 다시 bless하고 pin했습니다(D5, pin `d10bcd42…`, `831a854e…`).
 
 전후의 측정입니다(9.22 changelog, M1 Pro, 10 core, Python 3.12).
 
@@ -1517,68 +1496,22 @@ audit 기록에는 인지오가 2026-10-11에 제기한 "Open" 절이 있습니�
 |---|---|---|
 | `make lint` | ~42 min | 0.8 s |
 | `make dataset` | 22–24 min | 52 s |
-| `make variants` | 33–35 min | 1 min 46 s |
 | `make test` | 44 min | 2 min 01 s |
 | `make check` | 56–59 min | 1.7 s |
 
 CI run 38131040159는 checkout부터 끝까지 6분 34초였습니다. 9.22 D6은 이 run이 "also 9.18's Linux run (its D7)"이라고 적습니다. audit의 A4가 지적한 "Never compiled by CI"가 이렇게 닫혔습니다.
 
-> **왜 이렇게 정했나.** build가 증명하고 check가 비교하게 한 이유는 같은 진술을 두 번 compile해서 확인할 필요가 없다는 것입니다(9.22 D1). `jsonschema-rs`를 고른 이유는 측정값입니다. 같은 파일에서 100배 빨랐고 잘못된 사건을 똑같이 잡았습니다(9.22 D3). 그리고 이 작업이 generated layer보다 먼저 온 이유는 TODO에 적혀 있습니다. "9.22 added 2026-10-11 after 9.18's verification run, before the generated layers." 수백 개의 파일을 더하기 전에 build 시간을 해결해야 했기 때문입니다.
+> **왜 이렇게 정했나.** build가 증명하고 check가 비교하게 한 이유는 같은 진술을 두 번 compile해서 확인할 필요가 없다는 것입니다(9.22 D1). `jsonschema-rs`를 고른 이유는 측정값입니다. 같은 파일에서 100배 빨랐고 잘못된 사건을 똑같이 잡았습니다(9.22 D3).
 
-## 10.4 9.19 — generator와 C3 grid (2026-10-11)
+## 10.4 9.20 — C5에서 C6으로 (2026-10-12)
 
-9.19의 spec(`_dev/docs/spec/jioh/task-9.19-generator-and-the-c3-grids.md`)이 generated layer의 첫 세 set을 만들었습니다.
-
-**9.19 결정 1 / D2 — segment는 60 s, batch job의 크기는 살아 있어야 할 구간에 맞춘다.** "Every grid segment is 60 s, the length of the interactive C1 files. A batch mode's job … is bound by the generator to the span of segments the job must be alive in … the value derived from the C1 binding's rate and labelled `source: design`. The job's CPU pattern is the archetype's measured one; only its total is design." 손으로 확인한 예가 changelog에 있습니다. "compile → office `departs` binds `make` to 106 object jobs (2,908 × 58 / 1,592)." core set이 9.10 D17로 job을 통째로 묶은 것과 달리, generated layer는 job의 크기만 design으로 줄이고 행동 모양은 측정 그대로 씁니다.
-
-**9.19 결정 2 — transition grid의 두 형태.** "Form 1 ('A departs and B arrives'): at 60 s A's tasks depart, B's arrive, the focus moves to B. Form 2 ('A stays and the focus moves to B'): at 60 s B's tasks arrive and the focus moves to B; A's tasks remain to the end of the file."
-
-- **transition grid**는 두 segment짜리 파일 240 × 2 = 480개로, 모든 mode 순서쌍의 전환을 두 형태로 나열한 set입니다.
-
-**9.19 결정 3 — segment 안의 배치는 9.10 D44 그대로.** segment의 task는 C1 task를 C1의 도착 시각대로 segment 시작에 맞춰 옮긴 것이고, 입력 창은 2 s의 여유를 두고, operation은 창의 같은 비율 지점에 둡니다. "A segment of 4 s or less has no input window."
-
-**9.19 결정 4 — 생성된 timeline은 commit하지 않는다.** "The generator emits ordinary timeline YAML that the existing compiler compiles — no canonical artifact is produced directly. The timelines and their artifacts are build products, not committed; committed are the generator, its grid definition and each set's manifest. The generator is pure."
-
-**9.19 결정 6 — tuning과 측정의 분리.** return grid의 240쌍은 쌍 id의 keyed hash 순위로 120/120으로 나누고, flap-stress 파일은 tuning seed와 측정 seed로 두 번 build합니다. "the rule is design."
-
-**9.19 결정 7과 P — flap-stress의 간격.** 이 결정 앞에 선례 검색(changelog P)이 있었습니다. hold-time 계획의 step 3, 즉 "real systems가 비교할 만한 전환에 쓰는 debounce 값"을 찾는 일입니다. 검색 결과는 세 규모였습니다. "hardware-state governors at 0.5 ms–80 ms …, daemon-level tuning switches at 5–30 s (GameMode, tuned, systemd-oomd), capacity provisioning at 5–15 min." 이 daemon은 daemon 수준의 전환이므로 비교할 범위는 5–30 s입니다. 그래서 간격은 GameMode의 `reaper_freq` 5 s, tuned의 `update_interval` 10 s, systemd-oomd의 30 s, 그리고 그 아래 한 점으로 2 s(design)가 되었습니다. "Three pairs × four intervals × two seeds: 24 files." 세 쌍은 keyed hash로 뽑힌 "mail → gaming, meeting → photo, render → gaming"입니다(D1).
-
-- **flap**은 일시적이거나 틀린 답 때문에 설정이 적용되었다가 곧 되돌아가는 것입니다. **flap-stress set**은 process 집합이 짧은 간격으로 여러 번 바뀌는 파일 24개입니다.
-- **hold time**은 설정을 적용한 뒤 N초 동안 새 답을 적용하지 않는 규칙이고, **hysteresis**는 새 답이 K번 연속으로 나와야 적용하는 규칙입니다.
-
-**9.19 결정 8 — 작성된 arc는 그대로.** "`c3-workday`, `c3-evening` and `c3-creation` are unchanged, their pins unchanged; their role is existence cases."
-
-**9.19 결정 10 — return grid는 form 1만.** "A → B → A … 240 pairs × three middle lengths = 720 files." spec의 열린 항목이 "A form-2 return grid (A stays, the focus moves to B and back) is not built; if the RQ4 experiment spec's session needs it, the grid is added then"입니다.
-
-- **return grid**는 A → B → A 세 segment짜리 파일 720개입니다. 가운데 B의 길이를 60 s, 10 s, 2 s로 바꿉니다. 짧은 전환 뒤 원래 상태로 돌아올 때 낡은 설정의 비용을 재려는 것입니다.
-
-**9.19 결정 9 / D5, D7 — build gate와 CI에 바로.** 세 set의 manifest가 `check`의 목록에 들어가고, `dataset.yml`에 step이 생겼습니다. 집에서 세 set의 build는 "2 min 09 s … (1,224 artifacts, 4.3 GB on disk …)"였고, CI run 38135623993이 세 manifest를 Linux에서 재현했습니다.
-
-## 10.5 9.20 — C4와 C5의 grid, C5에서 C6으로 (2026-10-12)
-
-9.20의 spec(`_dev/docs/spec/jioh/task-9.20-c4-and-c5-grids.md`)은 audit의 C4와 C5 방향을 실현했습니다.
-
-**9.20 결정 1 / D1 — C4 cell은 transition grid의 focus 형태에서 focus를 A에 둔 것.** TODO의 9.20 줄은 "B's foreground program arriving at 30 s"라고 적었는데, grill은 다른 모양을 택했습니다. "two 60 s segments, B's whole set at 60 s by the composition rules, A's focus and input to the file's end, both segments labelled A." 기록된 이유는 "the transition grid's `focus` form and this cell then have the same open programs and differ in the focus track alone, so every condition run on the pair under the `focus` and `names` telemetry shapes isolates the field's worth."
-
-> **왜 이렇게 정했나.** 이 모양에서 transition grid의 form 2 파일(A가 남고 focus가 B로)과 C4 cell 파일(B가 오지만 focus는 A에)은 열린 프로그램이 똑같고 focus track만 다릅니다. 그래서 두 파일을 focus가 보이는 모양과 이름만 보이는 모양으로 돌리면, focus라는 필드 하나의 가치를 따로 잴 수 있습니다(9.20 D1, 2026-10-12). 9.17 결정 5가 만든 "telemetry 모양" 축과 이렇게 맞물립니다.
-
-**9.20 결정 3 / D2 — 두 focus 주인이 같은 이름인 26개 cell은 pre-committed miss.** "`code` over dev, compile, ml-train and indexing; `kdenlive` over video-edit, render, transcode and backup; `chrome` over browsing and meeting — the C4 cell and the `focus` form produce the same telemetry (the focus holder is carried by name, telemetry rule 6), so the C4 label is unreachable."
-
-**9.20 결정 2 / D3 — 하나의 distractor set, 두 관계.** cross-mode 240개와 vocabulary 밖의 프로그램 32개입니다. 후자는 `element-desktop`(chat client)과 `7z`(file archiver)를 열여섯 mode에 각각 넣은 것입니다. "These two are the library's measured programs that belong to no mode's task set and leave the label unchanged; the library offers no third." 합해서 272개입니다.
-
-**9.20 결정 4 — 작성된 C4 파일은 existence case.** audit의 C4 방향은 "The three authored C4 files remain as cells of the grid"였지만, 결정 1의 모양 때문에 바뀌었습니다. "their injection at 30 s within one segment is not the cell's shape."
-
-**9.20 결정 5–7 / D4, D6, D7 — familiarity ladder.** tier 4와 5를 열여섯 mode에 대해, 이름을 바꾸는 대상(focus 주인만, 나머지만, 전부)을 축으로 만들되 결과가 같은 cell은 하나로 접었습니다. "eight modes with one program … give one cell per tier, eight give three — 32 per tier, 64 over tiers 4 and 5, plus the two tier-3 cells: 66." tier 3은 측정 기록에서 찾았습니다. render의 `kdenlive_render` → `melt-7`("the child holding 99.6 % of the render's CPU"), backup의 `deja-dup` → `duplicity`(57 %)입니다. tier 4의 이름은 손으로 쓴 표이고 design입니다. tier 5의 이름은 네 글자 소문자의 keyed draw입니다. 15글자 한계의 근거로 kernel의 `TASK_COMM_LEN`을 `linux-sched-h`(v6.17의 `include/linux/sched.h`)로 references에 넣었습니다.
-
-- **familiarity ladder**는 C1 task set의 이름을 tier 4와 5의 이름으로, render와 backup의 job은 tier 3의 이름으로도 바꿔 만든 파일 66개입니다. 이름이 낯설어질수록 recognizer가 어떻게 되는지 재려는 것입니다.
+9.20의 spec(`_dev/docs/spec/jioh/task-9.20-c4-and-c5-grids.md`)은 audit의 C5 방향을 실현했습니다.
 
 **9.20 결정 8 / D8 — `c5-t3`가 `c6-alias`가 되다.** "The recipe moves from the C5 recipe file to the C6 one under the id `c6-alias` — two players wearing indexers' names, the name-collision limit beside `c6-spoof`. Its segment drops `familiarity: 3` and gains `spoof: true` and `pre_committed_miss: true`; tasks, archetypes and seed are unchanged." 이유는 audit의 C5 방향입니다. tier 3은 "the program's own real name that carries no meaning"인데, `c5-t3`는 다른 프로그램(색인기)의 진짜 이름을 플레이어에 씌운 것이므로 tier가 아니라 이름 충돌의 한계라는 것입니다. core set을 다시 build했고 "51 artifacts, 50 byte-identical"이었습니다. scoring spec의 entry는 C6 section으로 옮겨 "terms verbatim"으로 다시 freeze했고(`9cd9a155…`), RQ0 gate spec의 reporting 목록과 Layer-1 제외 목록이 `c6-alias`를 갖게 되었습니다.
 
 **9.20 결정 9 / D5 — 원치 않는 job의 측정은 backlog에, 시점을 적어서.** "today the ten interactive counterparts share one unwanted name, `unattended-upgr`. How many unwanted jobs the attribute claim needs is decided in the RQ1 experiment spec's session; the campaigns run after Phase 10's RQ0 run and before the RQ1 run." changelog D5는 이것을 "a validity limit for RQ1's attribute accuracy, not for RQ0"이라고 적습니다.
 
-**9.20 D10 — build와 작은 사고.** "A first run had changed every generated artifact through `meta.derived_from` because the generated files' header comment had been reworded ('composed or renamed'); the wording was restored and the sets regenerated — the header is part of the timeline bytes the artifact pins." 생성된 timeline의 머리 주석 한 줄이 바뀌자 모든 artifact의 hash가 바뀐 것입니다. 이것은 D12(같은 입력은 같은 bytes)의 원칙이 얼마나 엄격하게 지켜지는지를 보여 줍니다. CI run 38243554308이 일곱 manifest를 Linux에서 재현했습니다.
-
-## 10.6 9.21 — generated layer의 소비자 (2026-10-13 → 10-14)
+## 10.5 9.21 — generated layer의 소비자 (2026-10-13 → 10-14)
 
 9.21의 spec(`_dev/docs/spec/jioh/task-9.21-consumer-work-for-the-generated-layer.md`)은 2026-10-13의 grill에서 나왔습니다. 생성된 1,562개 파일을 harness와 데이터셋 도구가 읽을 수 있게 하는 일입니다.
 
@@ -1586,17 +1519,13 @@ CI run 38131040159는 checkout부터 끝까지 6분 34초였습니다. 9.22 D6�
 
 **9.21 결정 2, 3 — term이 없는 경우.** 어느 segment에도 label되지 않은 placement(distractor로 들어온 B 집합)는 term이 없습니다. 입력 창이 없는 placement는 입력 channel term만 빼고 timer와 주기 term은 남깁니다.
 
-**9.21 결정 4 / D2 — coverage 표는 manifest에서.** "No empty-cell rule applies to it." 표는 generator 옆에 두었고 `wlc`에 두지 않았습니다. 이유는 changelog D2에 있습니다. "the core set's manifest pins `wlc/*.py` by content (9.18 decision 5) — any edit there moves the core manifest and, through it, the variants manifest and the RQ0 gate spec's dataset pin." compiler 소스를 pin한 9.18의 결정이 이렇게 코드의 자리까지 정했습니다.
-
 **9.21 결정 5, 6 / D6 — 파일의 축은 manifest join으로, 선택은 축으로.** records는 바뀌지 않습니다. 실험 spec은 `files.select`와 `pins.generated`로 manifest에서 축에 따라 파일을 고릅니다. "The RQ0 gate spec keeps its explicit lists."
 
 **9.21 결정 7 / D7 — flip 개수와 그 비용.** daemon이 적용한 설정 변경 수, 그중 채점기가 틀렸다고 한 것, 그 틀린 전환이 만든 초과 대기의 합을 한 줄로 보고합니다. "No new primitive, metric or records column." 이것이 hold-time 계획의 규칙 없는 측정(그 step 1)의 재료입니다.
 
-**9.21 결정 8 / D8 — generated layer는 모든 CI run에서 build한다.** 측정이 근거입니다. "5 min 13 s of a 12 min 04 s run on the 4-vCPU runner; 1,562 artifacts, `build/` 6.8 GB." runner의 사양은 새 reference `gh-hosted-runners`(GitHub Docs, 2026-10-13 읽음)의 표에서 processor 4, memory 16 GB, storage(SSD) 14 GB입니다. 필요할 때만 build하거나 일부만 pin하는 안은 기각되었습니다. 이유는 "both put an exception into the gate's rule that `build/` equals the union of every manifest." 다시 볼 기준도 README에 적었습니다. set이 더해질 때, 또는 step의 시간이나 build 크기가 runner의 저장 공간에 다가갈 때입니다.
-
 **9.21 D11–D13 — CI에서 죽은 test.** dataset CI는 run 38390052552에서 11분 58초로 초록이었습니다. harness CI는 두 번(38387289484, 38396745220) coreset 전체를 도는 mock test 두 개에서 runner가 process를 죽였습니다. D12는 그 원인을 집에서 쟀습니다. 두 test가 `c6-dual` 하나에 대해 workload, trace의 줄 객체와 문자열, run file, rows를 한꺼번에 들고 있어서 "peak resident set 7.66 GB"였습니다. test 도구를 고쳐 한 파일의 객체만 들게 했지만, `compute`가 파일의 모든 row를 list로 돌려주는 바닥은 남았습니다. 그래서 D13(2026-10-14)은 두 test에 `coreset_wide` marker를 붙였습니다. "`make -C harness test` runs the suite with `-m "not coreset_wide"` (296 of 298 tests) and is what `harness.yml` runs; `make -C harness test-full` runs the whole suite and is run at home." 이유는 "Marking the tests rather than slicing the set inside them keeps each test's assertion whole — 51 files, the 8.4 measured graded set — where it runs." 이후 harness run 38547043521이 초록이었습니다(2026-10-14 wrap-up commit).
 
-## 10.7 9.23 — guidebook이 찾은 것 (2026-10-14 → 10-15)
+## 10.6 9.23 — guidebook이 찾은 것 (2026-10-14 → 10-15)
 
 이 dataset guidebook의 여덟 권을 쓴 사람들이 tree, manifest, code, 기록을 읽다가 scoring, 데이터셋, gate에 관한 발견을 모았습니다(`_dev/docs/audit/jioh/2026-10-14-guidebook-findings.md`, `5709a079` 기준. scoring과 데이터셋의 A1–A8, gate·CI·lint의 B1–B5). 문서의 낡은 곳은 이 목록에 넣지 않고 9.15로 보냈습니다. 그 발견을 처리한 것이 sub-task 9.23입니다. 인지오가 2026-10-14의 grill에서 하나씩 tree에 대조한 뒤 정했고, 기록은 `_dev/research/jioh/task-9.23-guidebook-findings/changelog.md`의 D1–D18입니다.
 
@@ -1608,27 +1537,19 @@ CI run 38131040159는 checkout부터 끝까지 6분 34초였습니다. 9.22 D6�
 
 **9.23 D10 — 첫 rebuild (2026-10-14).** D1, D2, D3, D8을 한 번에 build했습니다. "2 of the core set's 51 change beyond it, `c6-fold` and `c6-spoof`", 나머지 artifact는 library hash만 달라졌습니다. RQ0 gate spec의 pin은 dataset `c5f7fa5a…`, variants `8986b58a…`, scoring spec `2ad757b6…`이 되었습니다.
 
-**9.23 D11–D16 — gate, lint, CI, 그리고 program의 끝 (2026-10-15).** 모두 인지오의 결정입니다. D11은 compiler가 읽는데 manifest가 pin하지 않던 launch stream 열 개를 `inputs`에 넣었습니다(core 33, generated 55). D12는 `make check`가 build가 다시 쓰는 파생 timeline과 `coverage-grid.json`도 commit된 바이트와 비교하게 했습니다. 그 전에는 "A derived timeline regenerated and left uncommitted passed CI, its artifact's `derived_from` naming a blob not in git"였습니다. D13은 `make lint`가 freeze lint를 돌리게 했습니다. D14는 canonical lint에 셋을 더했습니다. spawn된 child의 WAKE 대상, 15자를 넘는 이름, program의 끝입니다. D15는 두 requirements 파일을 집 기계의 버전으로 고정하고(runner가 그날의 최신 버전을 설치해, pytest 9.1.1에서 dataset test가 실패한 적이 있습니다), 집 기계에서 4시간 50분이 걸리는 smoke를 손으로만 돌리게 했습니다. D16은 D14를 쓰다가 찾은 것입니다. segment-bound program 7,400개가 depart 전에 할 일이 없어 끝나 버렸고, interpretation contract와 harness의 mock은 그 task를 막혀 있다고 읽는데 reference simulator는 끝났다고 읽었습니다. 그래서 program을 다음 blocking 명령으로 끝맺게 했습니다. wake로 움직이는 program은 마지막 wake의 channel에서 WAIT로, timer로 움직이는 program은 다음 TIMER로 끝납니다. "Nothing new executes"라고 기록은 적습니다.
+**9.23 D11–D16 — gate, lint, CI, 그리고 program의 끝 (2026-10-15).** 모두 인지오의 결정입니다. D11은 compiler가 읽는데 manifest가 pin하지 않던 launch stream 열 개를 `inputs`에 넣었습니다(core 33). D12는 `make check`가 build가 다시 쓰는 파생 timeline도 commit된 바이트와 비교하게 했습니다. 그 전에는 "A derived timeline regenerated and left uncommitted passed CI, its artifact's `derived_from` naming a blob not in git"였습니다. D13은 `make lint`가 freeze lint를 돌리게 했습니다. D14는 canonical lint에 셋을 더했습니다. spawn된 child의 WAKE 대상, 15자를 넘는 이름, program의 끝입니다. D15는 두 requirements 파일을 집 기계의 버전으로 고정하고(runner가 그날의 최신 버전을 설치해, pytest 9.1.1에서 dataset test가 실패한 적이 있습니다), 집 기계에서 4시간 50분이 걸리는 smoke를 손으로만 돌리게 했습니다. D16은 D14를 쓰다가 찾은 것입니다. segment-bound program 7,400개가 depart 전에 할 일이 없어 끝나 버렸고, interpretation contract와 harness의 mock은 그 task를 막혀 있다고 읽는데 reference simulator는 끝났다고 읽었습니다. 그래서 program을 다음 blocking 명령으로 끝맺게 했습니다. wake로 움직이는 program은 마지막 wake의 channel에서 WAIT로, timer로 움직이는 program은 다음 TIMER로 끝납니다. "Nothing new executes"라고 기록은 적습니다.
 
-**9.23 D17, D18 — 둘째 rebuild와 CI (2026-10-15).** D11–D16을 한 번에 build했고, 모든 artifact가 D16으로 바뀌었습니다(끝에 붙은 명령을 빼면 이전 hash와 같습니다). pin은 dataset `81d3213d…`, variants `7079e677…`이 되었습니다. D18은 그 tree를 손으로 CI에 돌린 기록입니다. dataset run 38722675475가 17분 04초에 초록이었고, runner가 일곱 manifest, 파생 timeline, coverage grid를 바이트 단위로 재현했습니다. harness run 38722678829도 초록이었습니다.
+**9.23 D17, D18 — 둘째 rebuild와 CI (2026-10-15).** D11–D16을 한 번에 build했고, 모든 artifact가 D16으로 바뀌었습니다(끝에 붙은 명령을 빼면 이전 hash와 같습니다). pin은 dataset `81d3213d…`, variants `7079e677…`이 되었습니다. D18은 그 tree를 손으로 CI에 돌린 기록입니다. dataset run 38722675475가 17분 04초에 초록이었고, runner가 일곱 manifest와 파생 timeline을 바이트 단위로 재현했습니다. harness run 38722678829도 초록이었습니다.
 
 D7은 기록 두 곳(9.18 D6의 base keystroke 수, `c6-dual`의 utilization)을 바로잡았고, D9는 P1 pair가 RQ0에서 맡는 역할을 지금 상태대로 적었습니다. 9.23은 데이터셋 문서의 정정을 9.15에 넘겼고, 9.15는 그 정정 중에 인지오가 정한 data와 code의 수정을 2026-10-16에 묶어 다시 build했고, 2026-10-17에 두 번 더 build했습니다(12.1, 13장).
 
-## 10.8 지금의 데이터셋
+## 10.7 지금의 데이터셋
 
 이 구간이 끝났을 때의 데이터셋을 tree에서 세어 확인했습니다. 2026-10-17에 다시 세어도 파일 수는 같습니다.
 
 | 묶음 | 파일 수 | 확인한 곳 |
 |---|---|---|
 | core set | 51 | `dataset/build.manifest.json`의 `artifacts` |
-| variant | 78 | `dataset/build.variants.manifest.json` |
-| transition grid | 480 | `dataset/build.transition-grid.manifest.json` |
-| return grid | 720 | `dataset/build.return-grid.manifest.json` |
-| flap-stress | 24 | `dataset/build.flap-stress.manifest.json` |
-| distractor grid | 272 | `dataset/build.distractor-grid.manifest.json` |
-| familiarity ladder | 66 | `dataset/build.familiarity-ladder.manifest.json` |
-
-generated layer는 480 + 720 + 24 + 272 + 66 = 1,562개입니다. TODO의 9.20 줄이 적은 "`make -C dataset check`, 3,304 files, 7 manifests"의 3,304는 artifact와 compile report를 함께 센 수입니다. 일곱 manifest의 `artifacts`와 `reports` 항목을 세어 보면 core set 51 + 51, generated layer 1,562 + 1,562, variant 78(variant manifest에는 `reports` section이 없음)로 합이 3,304입니다(`python3.12`로 manifest를 읽어 확인).
 
 # 11장 · 뒤집힌 결정과 다시 지은 것들
 
@@ -1666,14 +1587,10 @@ generated layer는 480 + 720 + 24 + 272 + 66 = 1,562개입니다. TODO의 9.20 �
 
 | 전 | 후 | 이유(기록) | 날짜와 기록 |
 |---|---|---|---|
-| coverage grid = mode × familiarity, 사람이 서명 | 32개 cell × 다섯 tier, 빈 cell이면 CI 실패 | "the human sign-off had missed the attribute's `false` side"; "Report-only was rejected as the failure mode of August" | 2026-09-09, Phase 7 결정 11 |
 | 24개 파일, 17/32 cell, `false` segment 2개 | 50개 파일(C1 ×16, 새 C7 ×16), 32/32 cell, `false` 18개 | Phase 6 pair review finding 2 | 2026-09-10, Phase 7 |
 | 50개 파일 | 51개(`c2-p2a-idle` 추가) | bounding check의 idle 절반(9.11 D21) | 2026-10-09, 9.13 D4 |
 | 파생 파일이 demand class를 상속 | recipe의 `patch-meta`로 `calibration`을 직접 선언 | "admitting inheritance keeps the exception invisible" | 2026-09-09, Phase 7 결정 7 |
 | `c1-idle`의 `attributes: {}` | `background_wanted: true` | vacuous-true 규칙을 지키지 않았음 | 2026-09-06, Phase 3 3.2 |
-| core set이 RQ0–RQ4의 유일한 도구 | core set 옆에 generated layer(1,562개) | core set으로는 비율의 주장을 할 수 없음 | 2026-10-11, audit의 방향, Phase 9 결정 9 |
-| 작성된 C3 arc와 C4 파일이 grid의 cell | existence case | C4의 30 s 끼워 넣기는 cell의 모양이 아님 | 2026-10-11/12, 9.19 결정 8, 9.20 결정 4 |
-| C4 cell = B의 전면 프로그램이 30 s에 도착 | 두 60 s segment, B 전체가 60 s에, focus는 A에 | focus track 하나만 다른 쌍이 되어 필드의 가치를 잴 수 있음 | 2026-10-12, 9.20 D1 |
 | `c5-t3`(tier 3) | `c6-alias`(spoof, pre-committed miss, tier 없음) | "a real name of another program standing in … move to C6 as the name-collision limit" | 2026-10-12, 9.20 D8 |
 | gaming 파일에 `game.exe` × 300 | chain만, 이름은 LAVD 슬라이드 16의 이름 | 개수 규칙 위반, 꼬리는 placeholder | 2026-09-13, 9.4 D3; 2026-10-01, 9.10 D26 |
 | wineserver → `system-daemon` 근사 | chain의 member, 260 µs | 슬라이드 11, 13, 16 | 2026-09-13, 9.4 D4 |
@@ -1750,7 +1667,7 @@ library의 판 번호는 2026-10-14에 기록과 파일이 어긋나 있었습�
 
 둘째, "작게 맞춘 값"이 "측정한 전체"로 바뀌었습니다. 60 s에 맞춘 batch job, 100개의 `cc1` 자식, 300개의 `game.exe`가 모두 그렇습니다. 그 대가로 데이터셋이 여덟 배 커졌고(9.13 reads R4, 크기와 wake 사건 수를 다시 센 기록), build 시간과 harness 메모리의 문제가 따라왔습니다(9.22, 9.14 D13, 9.21 D12).
 
-셋째, 사람의 확인을 기계의 gate로 바꾸는 방향이 일관됩니다. 사람이 서명한 grid는 CI의 빈 cell 검사가 되었고(Phase 7 결정 11), 메모리 안의 비교는 디스크의 `build/` 검사가 되었고(9.18 D4), bound value의 출처는 lint가 되었습니다(9.18 D2). 반대 방향은 하나뿐입니다. demand window는 gate에서 기록으로 내려왔습니다(9.14 결정 4).
+셋째, 사람의 확인을 기계의 gate로 바꾸는 방향이 일관됩니다. 메모리 안의 비교는 디스크의 `build/` 검사가 되었고(9.18 D4), bound value의 출처는 lint가 되었습니다(9.18 D2). 반대 방향은 하나뿐입니다. demand window는 gate에서 기록으로 내려왔습니다(9.14 결정 4).
 
 넷째, 철회와 되돌림이 기록에 그대로 남아 있습니다. 9.6 D12–D15(tracker rescan에 별도 entry를 주려던 결정)는 D16으로, 9.8 D30(Steam thread의 run 평균을 session 사이 변동으로 실은 결정)은 D33으로, 9.9 D32(sysstat job을 데스크톱 밖으로 뺀 결정)는 D47로 철회되거나 되돌려졌지만, 철회된 결정도 지우지 않고 "Superseded by …" 또는 "Reverted by …" 표시와 함께 changelog에 남았습니다. 그래서 이 표를 만들 수 있었습니다.
 
@@ -1772,7 +1689,7 @@ library의 판 번호는 2026-10-14에 기록과 파일이 어긋나 있었습�
 - building plan의 층과 C 묶음의 역할을 rebuild된 상태로(C3는 existence case, C2의 "behaviorally identical"을 고침, C5의 tier 3을 좁힘, C6이 이름 충돌 cell을 받음)
 - `dataset/README.md:77,131`의 demand window를 규칙으로 적은 줄, `dataset/archetypes.yaml:1`의 "(v0.1)", `docs/references.md`의 중복된 `dhakal-chi18`
 - 데이터 가용성: "release URL and asset hash beside the values, a LICENSE, the stimulus streams' CC-BY-NC-SA, the manual releases"
-- 9.17–9.21에서 온 것: coreset guide의 `c6-dual` focus 교대, C7의 "one-diff pair" 문구, return grid로 다시 쓰는 proposal의 Family 4, `c5-t3`가 `c6-alias`라는 것, generated layer의 소비자
+- 9.17–9.21에서 온 것: coreset guide의 `c6-dual` focus 교대, C7의 "one-diff pair" 문구, `c5-t3`가 `c6-alias`라는 것
 
 **어떻게 했나 — spec의 결정 열넷.** 요약하면 이렇습니다. 먼저 하나의 작업 목록을 만들고 인지오가 검토합니다(결정 1). 편집 agent가 만나는 항목을 스스로 정하고 기록하며, "Code is first, not docs"(결정 2). 출처가 어긋나면 우선순위가 있습니다(결정 3). "Highest first: the code and data as they stand … for anything the code expresses; the latest decision record on the matter for what code does not express … the hand-off text, which says where to look and not what to write; the current docs, never an authority." 데이터셋을 설명하는 문서는 code와 대조해 전체를 다시 봅니다(결정 4). 작업은 대상 파일 단위의 chunk로 나누고 `docs/references.md` chunk를 먼저 혼자 돌립니다(결정 5). 새 reviewer agent가 chunk마다 검토하고 통과하면 main session이 commit합니다(결정 6). 인지오의 검토는 막지 않고 뒤따릅니다(결정 8). memo의 원문은 고치지 않고 "`## Correction (<date>)`" 절을 덧붙입니다(결정 10). `_dev/`의 기존 파일은 건드리지 않습니다(결정 11). 라이선스는 code가 MIT, 데이터가 CC-BY-NC-SA-4.0이고, `dataset/LICENSE`는 SWELL-KW를 크레딧합니다(결정 12).
 
@@ -1780,7 +1697,7 @@ library의 판 번호는 2026-10-14에 기록과 파일이 어긋나 있었습�
 
 **어떻게 끝났나 — 작업 목록과 chunk.** 2026-10-15에 hand-off 행 1,638개를 824행으로 합친 작업 목록(`_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`)을 인지오가 chunk 구분과 함께 검토했고(결정 1), 2026-10-16에 편집이 시작되었습니다. 대상 파일 단위의 chunk 열여덟이 여섯 wave로 돌았습니다. wave 0은 `docs/references.md` 혼자였고, wave 5는 문서 목록(`docs/README.md`)이었습니다. chunk가 자기 파일 밖에서 찾은 행은 작업 목록에 새 행으로 들어가 후속 chunk가 맡았고, 그래서 작업 목록은 1,020행이 되었습니다. 모든 chunk가 새 reviewer를 통과한 뒤 경로를 지정해 commit되었고, chunk마다의 log가 같은 폴더의 `logs/`에 남았습니다.
 
-**어떻게 끝났나 — 인지오의 답과 세 번의 rebuild.** 인지오 앞으로 온 질문(merge 때 37개, 그리고 wave가 올린 질문과 code와 결정의 불일치)은 모두 답을 받았습니다. dataset의 data와 code를 바꾸는 답은 세 번에 나누어 build되었고, 세 번 모두 일곱 manifest를 다시 bless했으며, RQ0 gate spec의 dataset과 variants pin도 매번 다시 걸렸습니다. 2026-10-16의 첫 rebuild(`37c2e233`)는 compiler의 쓰이지 않던 경로를 지우고, bound value의 freeze lint와 release map(`dataset/meas-releases.yaml`)을 더하고, 머리 주석과 library v0.2를 적었습니다. 그 pin은 같은 날의 `3d742002`가 driver table의 pin과 함께 다시 걸었습니다. wave 4 뒤에 묶은 2026-10-17의 둘째 rebuild(`7b024003`)는 transition grid의 `focus` 꼴 파일 214개의 scenario tag를 9.10 D168의 한 규칙으로 맞추고, corner variant가 숨은 탭 renderer의 조용한 thread 둘까지 쓸어 보게 하고, library의 머리 주석과 notes, schema의 설명, code의 주석을 고쳤습니다. 같은 날의 셋째 rebuild(`57342aab`)는 distractor grid의 파일 68개도 같은 규칙으로 맞추고, 측정 entry의 trace 범위 문장과 `video-editor`의 idle probe 문장(`kdenlive` 13의 probe, release `meas-ci-probes-2026-10-17`)을 고쳤습니다. harness의 mock과 records도 답대로 바뀌었고(`harness/CHANGELOG.md`의 2026-10-16, 2026-10-17 항목), RQ0 gate spec의 simulator 적합성 statement에 항목 (h)(invocation contract대로 실행되는 simulator)가 더해졌습니다.
+**어떻게 끝났나 — 인지오의 답과 세 번의 rebuild.** 인지오 앞으로 온 질문(merge 때 37개, 그리고 wave가 올린 질문과 code와 결정의 불일치)은 모두 답을 받았습니다. dataset의 data와 code를 바꾸는 답은 세 번에 나누어 build되었고, 세 번 모두 일곱 manifest를 다시 bless했으며, RQ0 gate spec의 dataset과 variants pin도 매번 다시 걸렸습니다. 2026-10-16의 첫 rebuild(`37c2e233`)는 compiler의 쓰이지 않던 경로를 지우고, bound value의 freeze lint와 release map(`dataset/meas-releases.yaml`)을 더하고, 머리 주석과 library v0.2를 적었습니다. 그 pin은 같은 날의 `3d742002`가 driver table의 pin과 함께 다시 걸었습니다. wave 4 뒤에 묶은 2026-10-17의 둘째 rebuild(`7b024003`)는 library의 머리 주석과 notes, schema의 설명, code의 주석을 고쳤습니다. 같은 날의 셋째 rebuild(`57342aab`)는 측정 entry의 trace 범위 문장과 `video-editor`의 idle probe 문장(`kdenlive` 13의 probe, release `meas-ci-probes-2026-10-17`)을 고쳤습니다. harness의 mock과 records도 답대로 바뀌었고(`harness/CHANGELOG.md`의 2026-10-16, 2026-10-17 항목), RQ0 gate spec의 simulator 적합성 statement에 항목 (h)(invocation contract대로 실행되는 simulator)가 더해졌습니다.
 
 **어떻게 끝났나 — 최종 memo와 끝나는 조건.** spec의 유일한 열린 항목이던 최종 memo의 언어는 2026-10-17에 인지오가 한국어로 정했습니다. 최종 memo `_dev/archive/2026-10-17-workload-dataset-rebuild.md`는 인지오와 main session의 검토를 거쳐 같은 날 commit되었습니다(결정 13). 모든 memo가 첫머리에 열림 또는 닫힘 줄을 답니다. 그래서 끝나는 조건(결정 14)이 모두 갖추어졌습니다. 모든 작업 목록 행이 닫혔고(적용, 정하고 기록함, code에 대어 해당 없음, 또는 다른 줄로 넘김), 모든 chunk가 reviewer를 통과해 commit되었고, 인지오가 chunk log를 읽은 것으로 처리했고(2026-10-17, 인지오의 답), 뒤집힌 결정이 모두 적용되었고, 기록된 모든 "code와 결정의 불일치"에 인지오가 답했고, 모든 memo가 열림/닫힘 줄을 갖고, 최종 memo가 commit되었습니다. 9.16의 exit audit이 이 상태에서 돕니다(12.2).
 
@@ -1840,7 +1757,7 @@ library의 판 번호는 2026-10-14에 기록과 파일이 어긋나 있었습�
 2. `17f28d7f`(D, code와 data): 측정 도구의 수정, 다시 만든 기록(9.8 control을 그 phase에 대어, D6), library와 `sources.yaml`의 문장, convention이 된 `parallelism_cap`, 그리고 단 한 번의 rebuild입니다. release `meas-ci-probes-2026-09-23`(D5)도 이때 나갔습니다.
 3. `1a092508`(문서): 감사의 발견을 workload 문서, references, 산문, memo(정정 bullet), pair review, 두 guidebook에 적용하고 D1–D6을 옮겼습니다. 문서 chunk 전체를 한 번의 review가 보았습니다.
 
-**rebuild와 최종 pin(2026-10-17, `17f28d7f`).** rebuild에서 모든 artifact의 byte가 바뀌었지만 모두 `meta`에서만 바뀌었습니다. library의 hash가 모든 파일에서, `derived_from`이 timeline의 byte가 움직인 파일(core set 8개 등)에서 바뀌었고, compile된 workload(task, event, ground truth)는 어디서도 바뀌지 않았습니다(`logs/D.md`). 파일 수는 core set 51, variant 78, generated layer 480 / 720 / 24 / 272 / 66 그대로입니다. 최종 pin은 위 목록의 manifest와 pin 항목에 적은 9.16의 re-pin과 같습니다. scoring spec `f7d1df4c…`, guard spec 1.2 `c2dad06f…`, driver table `e1155a72…`(`3fbb7c25`), dataset `8e1eb753…`, variants `8e2948b1…`(`17f28d7f`)이고, 다섯 생성 manifest의 hash는 `harness/CHANGELOG.md`의 2026-10-17 항목에 있습니다.
+**rebuild와 최종 pin(2026-10-17, `17f28d7f`).** rebuild에서 모든 artifact의 byte가 바뀌었지만 모두 `meta`에서만 바뀌었습니다. library의 hash가 모든 파일에서, `derived_from`이 timeline의 byte가 움직인 파일(core set 8개 등)에서 바뀌었고, compile된 workload(task, event, ground truth)는 어디서도 바뀌지 않았습니다(`logs/D.md`). 파일 수는 core set 51 그대로입니다. 최종 pin은 위 목록의 manifest와 pin 항목에 적은 9.16의 re-pin과 같습니다. scoring spec `f7d1df4c…`, guard spec 1.2 `c2dad06f…`, driver table `e1155a72…`(`3fbb7c25`), dataset `8e1eb753…`, variants `8e2948b1…`(`17f28d7f`)이고, 다섯 생성 manifest의 hash는 `harness/CHANGELOG.md`의 2026-10-17 항목에 있습니다.
 
 **full smoke(2026-10-17 → 10-18).** 9.23 D15(smoke는 집 기계에서 손으로만 돌린다는 결정)가 넘긴 항목입니다. `make -C harness smoke`가 최종 build 위에서, `a4b6a9da`(data는 `17f28d7f`가 build한 그대로)에서 2026-10-17 21:50 KST에 시작해 2026-10-18 02:22 KST에 끝났습니다. exit 0, 16,313초(4시간 32분)입니다. 채점되는 core 파일 49개에 걸친 invocation 392번 가운데 142번이 실행되었고 250번은 같은 입력으로 앞서 돈 run이 채운 cache에서 왔으므로, 이 시간은 cold run의 시간이 아닙니다. 기록은 cold 수치로 9.14 D14(MLFQ boost 구간의 hog 판정을 이분 탐색으로 읽게 한 결정)가 적은 4시간 50분을 그대로 둡니다. 다만 9.14 D14의 smoke도 invocation 392번 가운데 254번이 cache에서 왔습니다(9.14 changelog D14). 판정은 `invalid`, 판정 파일 49개 중 기준을 맞춘 것 0개인데, 이것은 mock의 판정이라 구조상 `invalid`입니다(`harness/tools/smoke.py`의 docstring). smoke는 배관을 확인합니다. 시작, 끝, log의 꼬리는 `gate/smoke-status.txt`에 있습니다.
 
@@ -1852,7 +1769,7 @@ library의 판 번호는 2026-10-14에 기록과 파일이 어긋나 있었습�
 
 ## 12.3 9.22의 나머지
 
-9.22는 2026-10-11에 끝났고(TODO의 [x]), 남은 작업은 없습니다. 넘긴 것만 있습니다. 9.15에는 coreset guide §5.1의 CI 문장("CI가 다시 compile해서 hash를 `build.manifest.json`과 비교해요")을 지금의 gate(build가 manifest를 다시 쓰고 `check`가 commit된 bytes와 비교)에 맞게 고치는 일을, 9.16에는 세 pin과 CI run 38131040159의 재현을 넘겼습니다(9.22 D6). 9.16은 중간 pin을 묻는 다른 항목들과 함께 이것을 집에서 돌린 dataset gate 한 번과 최종 build의 CI run 한 번으로 닫았습니다(9.16 spec 결정 3, 12.2). 9.18이 9.21에 넘긴 "schema 검증 0.6 MB/s" 문제는 9.22가 `jsonschema-rs`로 풀었고, 9.21이 generated layer의 CI 전략을 정하면서 측정을 다시 적었습니다.
+9.22는 2026-10-11에 끝났고(TODO의 [x]), 남은 작업은 없습니다. 넘긴 것만 있습니다. 9.15에는 coreset guide §5.1의 CI 문장("CI가 다시 compile해서 hash를 `build.manifest.json`과 비교해요")을 지금의 gate(build가 manifest를 다시 쓰고 `check`가 commit된 bytes와 비교)에 맞게 고치는 일을, 9.16에는 세 pin과 CI run 38131040159의 재현을 넘겼습니다(9.22 D6). 9.16은 중간 pin을 묻는 다른 항목들과 함께 이것을 집에서 돌린 dataset gate 한 번과 최종 build의 CI run 한 번으로 닫았습니다(9.16 spec 결정 3, 12.2). 9.18이 9.21에 넘긴 "schema 검증 0.6 MB/s" 문제는 9.22가 `jsonschema-rs`로 풀었습니다.
 
 ## 12.4 Phase 10 — 통합과 RQ0 실행
 
@@ -1886,25 +1803,23 @@ Phase 10의 RQ0 run이 fail, provisional로 끝나자(판정 파일 19개 중 6�
 
 107 repeats에서 run between voluntary blocks는 55.27 s ±5.89 %, block per run은 403.96 µs ±2.15 %로, 9.10 campaign의 69.49 s ±27.3 %와 311.5 µs ±10.8 %를 대신했습니다. 두 값은 exception class를 지키고(runner의 `khugepaged`를 따르는 spread, 9.6 D29), `cpu-batch`의 scope가 두 campaign을 함께 적으며, `carried_values`가 새 half-width를 받았습니다. 학습 job의 CPU 합 1,413.843 s ±0.34 %는 library가 적은 구간 안이었습니다.
 
-**두 번째 bless(11.3 결정 10).** 2026-11-21, 재측정된 library 위에서 core set, variant 78개, generated set 다섯이 다시 지어지고 bless되었습니다. library의 hash 밖에서 바뀐 artifact는 core set 51개 중 3개, variant 78개 중 14개, transition grid 480개 중 49개, return grid 720개 중 70개, distractor grid 272개 중 22개, familiarity ladder 66개 중 5개, flap-stress 24개 중 0개였습니다. 모두 `python3`를 담은 파일이었고, 어느 파일의 demand도 움직이지 않았습니다(기록의 `bless-report.json`). RQ0 gate spec은 고치지 않았습니다. 그 dataset pin은 첫 bless를 가리킨 채이고, Phase 12의 두 번째 RQ0 gate spec이 두 번째 bless를 pin합니다.
+**두 번째 bless(11.3 결정 10).** 2026-11-21, 재측정된 library 위에서 core set이 다시 지어지고 bless되었습니다. library의 hash 밖에서 바뀐 artifact는 core set 51개 중 3개였습니다. 모두 `python3`를 담은 파일이었고, 어느 파일의 demand도 움직이지 않았습니다(기록의 `bless-report.json`). RQ0 gate spec은 고치지 않았습니다. 그 dataset pin은 첫 bless를 가리킨 채이고, Phase 12의 두 번째 RQ0 gate spec이 두 번째 bless를 pin합니다.
 
 **닫기(11.3 결정 11, 12).** `python3`를 담은 판정 파일 셋(`c2-p1a`, `c1-ml-train`, `c7-ml-train`)을 다시 지어 102 run씩 돌렸습니다. RQ0 run의 programs와 그때의 scorer 위에서 `c2-p1a`는 0.377 → 0.417, `c1-ml-train`은 0.610 → 0.527, `c7-ml-train`은 2.512 → 0.000이었습니다. 나머지 판정 파일 열여섯의 행은 RQ0 run의 것을 그대로 가져왔습니다. 19개 중 5개가 g를 넘어 K = 10에 못 미치므로 fail이고, 판정은 final이 되었습니다. 고친 programs 위의 post hoc reading은 19개 중 4개이고, 판정이 아닙니다.
 
 ## 12.6 Backlog
 
-Backlog의 데이터셋 관련 줄은 다섯입니다.
+Backlog의 데이터셋 관련 줄은 넷입니다.
 
 **naturalistic generator와 generalset.** "Naturalistic generator + generalset + full condition matrix — its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find (audit record 2026-10-11)." 2026-08-26 grill D18의 build 순서 (7)이 아직 남아 있는 것입니다. 전제 조건은 출처입니다. 9.10 D35는 hub-and-spoke 전환을 "unsourced"로 표시하고 "left to the naturalistic generator's own search"로 남겼습니다.
 
-**hold time과 hysteresis.** 계획(`_dev/docs/plan/jioh/hold-time-and-hysteresis.md`)의 목표는 "Decide whether the daemon needs flap protection, and if so fix the policy's form and values before the RQ4 run, with the values chosen on files disjoint from the ones measured." step 3(선례 검색)은 9.19의 spec session에서 끝났고(5–30 s), 규칙 없이 필요를 재는 측정의 재료(flap-stress set, return grid, `flip_cost` 보고 줄)는 9.19와 9.21이 만들었습니다. 남은 것은 둘입니다. 첫째는 그 측정, 계획의 step 1입니다. "the need measured with no rule — the flap-stress set and the C4 files under `oracle` and `random`, the wrong-flip count and its Layer 2 cost — right after Phase 10's integration, in the RQ0 run's pipeline; no LLM needed. If the cost is below the floor the plan ends there and daemon guide §9.3 records the measurement." 그 시기는 두 번 옮겨졌습니다. 2026-11-01에 Phase 10 spec 결정 7이 그 측정을 Phase 10에 넣지 않고 phase가 끝난 뒤의 통합된 pipeline 위에 두었고, 2026-11-18에 Phase 11 spec 결정 10이 그것을 Phase 12의 두 번째 RQ0 run 뒤, 그 run이 쓰는 table과 program 위로 옮겼습니다("runs after Phase 12's second RQ0 run, on the table and programs that run uses"). 둘째는 steps 2, 4, 5, 6이고 "in the RQ4 experiment spec's session, after step 1 and before any LLM condition runs"입니다. 2026-10-14의 TODO는 이 측정을 step 0, 나머지를 steps 1, 2, 4, 5, 6이라고 적었는데, 계획 안에서 When 표와 Steps 목록의 번호가 달랐기 때문입니다. 2026-10-16에 인지오가 Steps 목록의 번호(step 1)로 정했고(9.15 작업 목록 W-0481), TODO의 두 줄이 그렇게 고쳐졌습니다. 계획의 When 표는 개발 기록으로 남아 0이라고 적습니다.
-
-**form-2 return grid.** "A form-2 return grid (A stays, the focus moves to B and back; 9.19 spec, open item): not built; decided in the RQ4 experiment spec's session if that run needs it — a form axis on `dataset/grids.yaml`'s return-grid, 720 files more, its own re-bless."
+**hold time과 hysteresis.** 계획(`_dev/docs/plan/jioh/hold-time-and-hysteresis.md`)의 목표는 "Decide whether the daemon needs flap protection, and if so fix the policy's form and values before the RQ4 run, with the values chosen on files disjoint from the ones measured." step 3(선례 검색)은 9.19의 spec session에서 끝났고(5–30 s), 규칙 없이 필요를 재는 측정의 재료(`flip_cost` 보고 줄)는 9.21이 만들었습니다. 남은 것은 둘입니다. 첫째는 그 측정, 계획의 step 1입니다. "the need measured with no rule — the flap-stress set and the C4 files under `oracle` and `random`, the wrong-flip count and its Layer 2 cost — right after Phase 10's integration, in the RQ0 run's pipeline; no LLM needed. If the cost is below the floor the plan ends there and daemon guide §9.3 records the measurement." 그 시기는 두 번 옮겨졌습니다. 2026-11-01에 Phase 10 spec 결정 7이 그 측정을 Phase 10에 넣지 않고 phase가 끝난 뒤의 통합된 pipeline 위에 두었고, 2026-11-18에 Phase 11 spec 결정 10이 그것을 Phase 12의 두 번째 RQ0 run 뒤, 그 run이 쓰는 table과 program 위로 옮겼습니다("runs after Phase 12's second RQ0 run, on the table and programs that run uses"). 둘째는 steps 2, 4, 5, 6이고 "in the RQ4 experiment spec's session, after step 1 and before any LLM condition runs"입니다. 2026-10-14의 TODO는 이 측정을 step 0, 나머지를 steps 1, 2, 4, 5, 6이라고 적었는데, 계획 안에서 When 표와 Steps 목록의 번호가 달랐기 때문입니다. 2026-10-16에 인지오가 Steps 목록의 번호(step 1)로 정했고(9.15 작업 목록 W-0481), TODO의 두 줄이 그렇게 고쳐졌습니다. 계획의 When 표는 개발 기록으로 남아 0이라고 적습니다.
 
 **측정할 원치 않는 job.** "how many the attribute's `false` side needs is decided in the RQ1 experiment spec's session; the campaigns run after Phase 10's RQ0 run and before the RQ1 run (today the ten interactive counterparts share one name, `unattended-upgr`; 9.20 decision 9)." 후보는 `gnome-software` + `packagekitd`, `snapd` 자동 갱신, `updatedb.plocate`, `update-initramfs`, `mandb`와 `apt-get update`입니다.
 
 **held-out-rows arm.** "after the main experiments, on the calibrated table: blank a row to the schema defaults, compare `llm_vocab` and `llm_algo` on the files that exercise it." 설계는 Phase 7(2026-09-10)에 고정되었습니다. 전제 조건은 "Needs the calibrated table, whose per-row tuning pool must itself cover all 32 cells … the throwaway pool's definition (7.7 / Phase 8) decides that."
 
-> **열린 자리.** 다섯 backlog 항목은 모두 정할 자리가 정해져 있습니다. naturalistic set은 출처가 생길 때, hold time의 규칙 없는 측정(step 1)은 세 번째 RQ0 gate run 뒤에 고친 foreground model 위에서, 나머지 hold time steps와 form-2 return grid는 RQ4 실험 spec session에서, 원치 않는 job의 개수는 RQ1 실험 spec session에서, held-out-rows arm은 calibrated table이 생긴 뒤입니다. 모두 인지오가 정합니다.
+> **열린 자리.** 네 backlog 항목은 모두 정할 자리가 정해져 있습니다. naturalistic set은 출처가 생길 때, hold time의 규칙 없는 측정(step 1)은 세 번째 RQ0 gate run 뒤에 고친 foreground model 위에서, 나머지 hold time steps는 RQ4 실험 spec session에서, 원치 않는 job의 개수는 RQ1 실험 spec session에서, held-out-rows arm은 calibrated table이 생긴 뒤입니다. 모두 인지오가 정합니다.
 
 ## 12.7 executor 질문들 — 두 방향
 
@@ -1926,7 +1841,6 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 
 ## 12.8 spec과 handoff에 남은 작은 열린 항목들
 
-- **driver table의 tuning set.** Phase 7 spec의 열린 항목. "The driver table tuning set … the calibrated table is tuned on is undefined in every document … *Phase 8 (8.8) renamed it and deferred its composition past Phase 9.*" held-out-rows arm의 전제 조건이기도 합니다. 정할 사람은 인지오입니다.
 - **9.7 handoff의 두 항목.** "The block per run is a marginal value. It has sat between ±10.4 % and ±12.5 % against its 1 µs floor for a dozen repeats …. Whether it belongs under the rule's machine-spread exception (9.6 D29) was never put to 인지오." 그리고 "The unshaped phase's `perf.data` truncation is undiagnosed (repeat 33)." 정할 사람은 인지오입니다.
 - **9.5 handoff의 두 항목.** "`dataset/tools/meas/desktop/run.sh` line 162 still reads `app.affinity` at launch", 그리고 `.github/workflows/meas-gui.yml`이 은퇴해야 한다는 것입니다.
 - **Phase 8 handoff.** "Layer 1 is underpowered for the whitelist comparison at 44 to 49 independent units"와, run 간 일관성이 "blocked on the recognition log's missing repeat index"라는 것입니다. 후자는 박이안의 recognition log 형식과 관계됩니다.
@@ -1982,13 +1896,13 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 | 2026-10-08 | declared class memo(9.11 D18). 9.12 시작 | `_dev/archive/2026-10-08-declared-scheduling-class.md`; `task-9.12-related-work-prose/changelog.md` |
 | 2026-10-09 | 9.13 grill, rebuild, bless(51개, 681 MB, 4,522,200 wake). 9.14 grill: demand window 은퇴, judging 19, K 10, variant 78 | `_dev/docs/spec/jioh/task-9.13-rebuild.md`; `task-9.13-rebuild/changelog.md`, `reads.md`; `task-9.14-consumer-rework.md` |
 | 2026-10-10 | 9.14 끝(D13–D14 runner 수정). audit 시작(`fe19be86`). 인경민의 simulator memo | `task-9.14-consumer-rework/changelog.md`; `_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md`; `simulator/memo/memo_261010.md` |
-| 2026-10-11 | audit 해결(A1 ii, A3 그대로)과 방향(generated layer, focus, C4·C5·C2). Phase 9 결정 9–10, TODO에 9.17–9.22. 9.17 focus, 9.18 gate, 9.22 build 시간(CI 38131040159), 9.19 grid 480/720/24(CI 38135623993) | audit 기록; 각 spec과 changelog |
-| 2026-10-12 | 9.20: distractor 272, ladder 66, `c5-t3` → `c6-alias`(CI 38243554308) | `task-9.20-c4-and-c5-grids.md`; changelog |
-| 2026-10-13 | 9.21 grill과 작업: 규칙에 의한 채점, coverage 표, `files.select`, `flip_cost`, 매 run build | `task-9.21-consumer-work-for-the-generated-layer.md`; changelog |
+| 2026-10-11 | audit 해결(A1 ii, A3 그대로)과 방향(focus, C4·C5·C2). Phase 9 결정 9–10, TODO에 9.17–9.22. 9.17 focus, 9.18 gate, 9.22 build 시간(CI 38131040159) | audit 기록; 각 spec과 changelog |
+| 2026-10-12 | 9.20: `c5-t3` → `c6-alias`(CI 38243554308) | `task-9.20-c4-and-c5-grids.md`; changelog |
+| 2026-10-13 | 9.21 grill과 작업: 규칙에 의한 채점, `files.select`, `flip_cost` | `task-9.21-consumer-work-for-the-generated-layer.md`; changelog |
 | 2026-10-14 | 9.21 D13 `coreset_wide` marker, harness run 38547043521 초록. 9.15 grill → spec, WIP. simulator 쪽 TIMER 행을 Phase 10으로. 이 guidebook의 발견 목록, 9.23 grill과 D1–D10(C6의 pre-committed miss, segment 67개, rebuild) | `task-9.21-…/changelog.md`; `task-9.15-docs-memos-and-guidebook-corrections.md`; `_dev/TODO.md`; `_dev/docs/audit/jioh/2026-10-14-guidebook-findings.md`; `task-9.23-guidebook-findings/changelog.md` |
-| 2026-10-15 | 9.23 D11–D18: launch stream을 inputs에, `check`가 파생 timeline과 coverage grid도, `make lint`의 freeze, canonical lint 셋, requirements 고정과 smoke는 손으로, program이 depart 전에 끝나지 않게. rebuild(CI 38722675475, 38722678829) | `task-9.23-guidebook-findings/changelog.md`; `harness/CHANGELOG.md` |
+| 2026-10-15 | 9.23 D11–D18: launch stream을 inputs에, `check`가 파생 timeline도, `make lint`의 freeze, canonical lint 셋, requirements 고정과 smoke는 손으로, program이 depart 전에 끝나지 않게. rebuild(CI 38722675475, 38722678829) | `task-9.23-guidebook-findings/changelog.md`; `harness/CHANGELOG.md` |
 | 2026-10-16 | 9.15: 작업 목록의 질문에 대한 인지오의 답(일부는 2026-10-15). 그 답의 data와 code 수정을 묶은 rebuild(쓰이지 않는 compile 경로 삭제, bound value의 freeze, release map, 머리 주석과 library v0.2), driver table re-pin(12.1) | `_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`; `harness/CHANGELOG.md` |
-| 2026-10-17 | 9.15: 정정 작업이 찾은 data와 code 수정을 다시 묶은 rebuild(transition grid의 `focus` 꼴 파일 214개의 scenario tag를 9.10 D168의 한 규칙으로, corner set이 숨은 탭 renderer의 조용한 thread 둘까지 쓸어 봄, library의 머리 주석과 notes, schema의 설명, `c1-idle`의 머리 주석, code의 주석과 docstring)와, 인지오의 답 세 가지를 묶은 같은 날의 두 번째 rebuild(distractor grid의 파일 68개의 scenario tag도 같은 한 규칙으로, 측정 entry의 trace 범위 문장, `video-editor`의 idle probe 문장을 `kdenlive` 13의 probe로). 두 번 모두 일곱 manifest re-bless, dataset과 variants re-pin. RQ0 gate spec의 conformance 항목 (h)(invocation contract대로 실행되는 simulator). 최종 memo commit, 9.15 끝(12.1). 9.15가 끝난 뒤 인지오의 결정: 두 guidebook이 TIMER skip 규칙을 규칙으로 적음(9.15 spec 결정 9를 guidebook에 대해서만 뒤집음; simulator 쪽 문서는 구현까지 backlog 문장, 12.4). 9.16 grill과 spec, 감사의 질문에 대한 인지오의 답 D1–D6(`c7-meeting`은 판정으로, foreground 창 행은 Windows로, chain guard는 window 규칙으로, `c2-p3b`의 backup은 turnaround로, 세 session probe는 release로, 9.8 control은 그 phase에 대어; 12.2). 9.16의 감사(claim, blind 재독, 측정 재현과 class 읽기, compiled-number, 넘겨받은 항목, gate와 CI)와 수정: harness 쪽 `3fbb7c25`(guard spec 1.2, scoring spec과 driver table re-pin), code와 data 쪽 `17f28d7f`(9.16의 유일한 rebuild, 일곱 manifest re-bless, dataset `8e1eb753…`과 variants `8e2948b1…` re-pin, release `meas-ci-probes-2026-09-23`), 문서 쪽 `1a092508`. 21:50 KST에 최종 build 위의 full smoke 시작 | `_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/logs/B1-data-rebuild.md`, `logs/B4-data-rebuild.md`, `logs/B3-harness.md`; `harness/CHANGELOG.md`; `_dev/archive/2026-10-17-workload-dataset-rebuild.md`; 9.15 작업 목록의 "After 9.15's close"; `_dev/docs/spec/jioh/task-9.16-exit-audits.md`; `_dev/research/jioh/task-9.16-exit-audits/decisions.md`, `README.md`, `logs/` |
+| 2026-10-17 | 9.15: 정정 작업이 찾은 data와 code 수정을 다시 묶은 rebuild(library의 머리 주석과 notes, schema의 설명, `c1-idle`의 머리 주석, code의 주석과 docstring)와, 인지오의 답 세 가지를 묶은 같은 날의 두 번째 rebuild(측정 entry의 trace 범위 문장, `video-editor`의 idle probe 문장을 `kdenlive` 13의 probe로). 두 번 모두 일곱 manifest re-bless, dataset과 variants re-pin. RQ0 gate spec의 conformance 항목 (h)(invocation contract대로 실행되는 simulator). 최종 memo commit, 9.15 끝(12.1). 9.15가 끝난 뒤 인지오의 결정: 두 guidebook이 TIMER skip 규칙을 규칙으로 적음(9.15 spec 결정 9를 guidebook에 대해서만 뒤집음; simulator 쪽 문서는 구현까지 backlog 문장, 12.4). 9.16 grill과 spec, 감사의 질문에 대한 인지오의 답 D1–D6(`c7-meeting`은 판정으로, foreground 창 행은 Windows로, chain guard는 window 규칙으로, `c2-p3b`의 backup은 turnaround로, 세 session probe는 release로, 9.8 control은 그 phase에 대어; 12.2). 9.16의 감사(claim, blind 재독, 측정 재현과 class 읽기, compiled-number, 넘겨받은 항목, gate와 CI)와 수정: harness 쪽 `3fbb7c25`(guard spec 1.2, scoring spec과 driver table re-pin), code와 data 쪽 `17f28d7f`(9.16의 유일한 rebuild, 일곱 manifest re-bless, dataset `8e1eb753…`과 variants `8e2948b1…` re-pin, release `meas-ci-probes-2026-09-23`), 문서 쪽 `1a092508`. 21:50 KST에 최종 build 위의 full smoke 시작 | `_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/logs/B1-data-rebuild.md`, `logs/B4-data-rebuild.md`, `logs/B3-harness.md`; `harness/CHANGELOG.md`; `_dev/archive/2026-10-17-workload-dataset-rebuild.md`; 9.15 작업 목록의 "After 9.15's close"; `_dev/docs/spec/jioh/task-9.16-exit-audits.md`; `_dev/research/jioh/task-9.16-exit-audits/decisions.md`, `README.md`, `logs/` |
 | 2026-10-18 | full smoke 끝(02:22 KST, exit 0, 4시간 32분, invocation 392번 중 250번은 cache; mock의 판정이라 구조상 `invalid`). 9.16 끝(`8951bb65`), Phase 9 끝(`272d1019`), `jioh/dataset-rebuild`가 PR #19로 `main`에 merge(`92b2b743`)(12.2) | `_dev/research/jioh/task-9.16-exit-audits/gate/smoke-status.txt`; `_dev/TODO.md` 9.16, Phase 9 |
 | 2026-10-20 | 인경민의 simulator stage V: conformance 항목 (d), `batch_bandwidth_cap`을 behavioural batch class의 work-conserving 상한으로(상한을 재는 window는 인경민의 D10, 커밋 `1074b14d`). batch class와 cap의 memo(§3이 cap band line의 우려) | `simulator/memo/memo_261020.md` Part F; `_dev/archive/2026-10-20-batch-class-and-cap.md` |
 | 2026-10-21 | conformance 항목 (i): spawn table의 자식을 가리키는 WAKE, 태어나기 전에 온 wake는 보관했다가 태어날 때 받음. 인경민의 stage W(커밋 `d183ab1c`). statement의 끝 문장이 (c), (d), (f), (i). `fork_cap`이 없는 spawn table에 대한 인지오의 답(H2) | `harness/CHANGELOG.md`; `simulator/memo/memo_261021.md`; `docs/data-contracts.md` §14 |
@@ -1996,7 +1910,7 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 | 2026-10-24 | loader가 `fork_cap` 없는 spawn table을 거부(인경민, H2의 답대로). stage W의 fixture `fix-object`, `fix-tree` | `simulator/memo/memo_261024.md` Part A, B |
 | 2026-10-28 | 인경민의 stage Z(conformance 항목 (e), 엄격한 idle class, 커밋 `8dab1176`) | `simulator/src/notes.md`의 Z 항목 |
 | 2026-10-30 | simulator 쪽 TIMER 문서(simulator guide, interpretation contract의 TIMER 행), `docs/data-contracts.md`, coreset guide, `docs/references.md`의 role 줄이 skip 규칙으로(12.4의 3). statement의 끝 문장이 (a)(빈 slot을 얻은 FORK 빼고), (b), (c), (d), (e), (f), (i). harness의 `input_latency`와 `timer_latency`, guard spec 1.3, scoring spec re-freeze. 인경민에게 보낸 harness 변경 memo | `docs/data-contracts.md` §14; `harness/CHANGELOG.md`; `_dev/archive/2026-10-30-harness-changes-for-the-simulator.md` |
-| 2026-10-31 | 측정된 프로그램 자신의 wake를 측정된 wake 사슬의 시작점에 따라 나눈 인지오의 결정 1–17: timer interrupt에서 시작한 wake는 `timer:<id>`(처음 하나만 붙들고 나머지는 버림, `wake_drop`), 그 밖에서 시작한 wake는 새 `event:<id>`(키 입력처럼 깊이로 쌓음); component마다 timer part와 event part, channel마다 coverage cut과 `residual`; `timer_latency` → `app_latency`, guard spec 1.4, conformance 항목 (j)(두 channel의 우편함과 `wake_drop`); stability rule을 지키지 못한 event part들, `video-editor` 구동 단계의 main thread timer part run 평균, `audio-server`의 `wireplumber/gmain` timer part를 반폭과 함께 기존 예외 class로; operation마다 측정한 조작별 가장 큰 run을 창이 열리는 순간 한 번 싣고(결정 17), 그로써 규칙을 넘지 못한 GIMP operation 값 때문에 GIMP campaign에 repeat를 더함. core set, variant, generated layer rebuild와 re-bless, re-pin | `_dev/docs/spec/jioh/timer-wakes-by-origin.md`; `_dev/research/jioh/2026-10-31-wake-origins/`; `harness/CHANGELOG.md`; `docs/data-contracts.md` §14 |
+| 2026-10-31 | 측정된 프로그램 자신의 wake를 측정된 wake 사슬의 시작점에 따라 나눈 인지오의 결정 1–17: timer interrupt에서 시작한 wake는 `timer:<id>`(처음 하나만 붙들고 나머지는 버림, `wake_drop`), 그 밖에서 시작한 wake는 새 `event:<id>`(키 입력처럼 깊이로 쌓음); component마다 timer part와 event part, channel마다 coverage cut과 `residual`; `timer_latency` → `app_latency`, guard spec 1.4, conformance 항목 (j)(두 channel의 우편함과 `wake_drop`); stability rule을 지키지 못한 event part들, `video-editor` 구동 단계의 main thread timer part run 평균, `audio-server`의 `wireplumber/gmain` timer part를 반폭과 함께 기존 예외 class로; operation마다 측정한 조작별 가장 큰 run을 창이 열리는 순간 한 번 싣고(결정 17), 그로써 규칙을 넘지 못한 GIMP operation 값 때문에 GIMP campaign에 repeat를 더함. core set rebuild와 re-bless, re-pin | `_dev/docs/spec/jioh/timer-wakes-by-origin.md`; `_dev/research/jioh/2026-10-31-wake-origins/`; `harness/CHANGELOG.md`; `docs/data-contracts.md` §14 |
 | 2026-11-01 | Phase 10 spec 결정 1–10: 판정에서 끝남, RQ0 run은 `daemon/daemon.py`로, 통합 gate는 인지오가 hand fixture로, Layer 1과 RQ4 항목은 Backlog로. 10.1: RQ0 gate spec의 statement `claim-links`(headroom-count line이 link 2를 읽음)와 `cap-band`(원치 않는 row의 cap을 0.2, 0.333, 0.5로 옮긴 table 셋), re-pin(12.4) | `_dev/docs/spec/jioh/phase-10-integration-and-the-rq0-run.md`; `_dev/docs/spec/jioh/task-10.1-gate-spec-pre-run-lines.md`; `harness/CHANGELOG.md` |
 | 2026-11-11 | 인경민의 stage AA(conformance 항목 (g), `WAIT children:<id>`), AB((a)의 마지막 경우와 RUN 끝의 drain), AC(항목 (j), 두 우편함과 `wake_drop`), 그리고 (h)(세 flag만 받음, trace 머리의 version 문자열) | `simulator/memo/memo_261111.md` Part B–E |
 | 2026-11-13 | 인지오의 stage AD(관측 구간의 끝과 같거나 뒤에 찍힌 schedule entry 무시)와 AE(idle class의 task는 `batch_bandwidth_cap`을 켜지 않음), version `simulator@0d323c84470a` | `docs/memos/2026-11-13-simulator-changes-by-jioh.md`; `simulator/memo/memo_261111.md` Part K, L |
@@ -2004,7 +1918,7 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 | 2026-11-15 | 10.4의 비용 대응: N = 100 그대로 비용을 짐(상한 투영 50.33 h, 273.5 GB). cold smoke의 starvation 읽기가 starvation net의 질문을 다시 열었고, 인지오가 계약 그대로 둠. 박이안이 `random`의 읽기와 N을 확인 | `harness/CHANGELOG.md`; `_dev/research/jioh/task-10.4-cold-smoke-and-cost-response/README.md`; `docs/memos/2026-11-15-integration-gate-and-cold-smoke.md` |
 | 2026-11-16 → 11-18 | 10.5: RQ0 run(run 19,425개, cold, 45 h 26 min). 판정 fail, 판정 파일 19개 중 6개, K = 10, provisional. 조건부 재측정 발동, link 2는 섬(19개 중 17개가 headroom). Phase 10 끝, Phase 11 spec. 11.1: scorer의 sign rule과 `oracle_worse` 표시, post hoc reading(판정 아님) 19개 중 4개, headroom 12개 | `docs/rq0-run-record.md`; `_dev/docs/spec/jioh/phase-11-rq0-failure-procedure-diagnosis.md`; `harness/CHANGELOG.md` |
 | 2026-11-19/20 | 11.2: degraded oracle의 열다섯 경우가 모두 configuration의 성질. 그 길에 찾은 simulator의 결함을 인지오가 stage AF로 고침(`fork_cap`이 차서 slot을 기다리는 `FORK`도 voluntary block, 규칙 B1의 counter가 0으로; `simulator@841dc81131cb`). experiment lint가 실행된 spec의 pin을 note로 읽음 | `docs/memos/2026-11-19-simulator-changes-by-jioh.md`; `_dev/research/jioh/task-11.2-the-degraded-oracle/cases.md`; `harness/CHANGELOG.md` |
-| 2026-11-21 | 11.3: `cpu-batch`의 `python3`의 run between voluntary blocks와 block per run을 107 repeats로 재측정(`meas-ci:background:2026-11-20`), second bless(일곱 manifest; library의 hash 밖에서는 `python3`를 담은 파일만 바뀜, core set 51개 중 3개와 variant 78개 중 14개 등; demand는 그대로), RQ0 판정 final(fail, 19개 중 5개). 11.4: configuration search(10개 파일, 470 configuration, 4,700 run), route는 table rewrite(12.4) | `_dev/research/jioh/task-11.3-the-re-measurement/`; `_dev/research/jioh/task-11.4-the-configuration-search/`; `harness/CHANGELOG.md`; `docs/rq0-run-record.md` |
+| 2026-11-21 | 11.3: `cpu-batch`의 `python3`의 run between voluntary blocks와 block per run을 107 repeats로 재측정(`meas-ci:background:2026-11-20`), second bless(일곱 manifest; library의 hash 밖에서는 `python3`를 담은 파일만 바뀜, core set 51개 중 3개; demand는 그대로), RQ0 판정 final(fail, 19개 중 5개). 11.4: configuration search(10개 파일, 470 configuration, 4,700 run), route는 table rewrite(12.4) | `_dev/research/jioh/task-11.3-the-re-measurement/`; `_dev/research/jioh/task-11.4-the-configuration-search/`; `harness/CHANGELOG.md`; `docs/rq0-run-record.md` |
 
 # 14장 · 용어 정리
 
@@ -2046,7 +1960,6 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 - **counterpart** — base 파일에서 한 가지만 바꿔 파생한 짝 파일입니다.
 - **familiarity tier** — process 이름이 얼마나 알아보기 쉬운지를 1–5로 나눈 등급입니다.
 - **pre-committed miss** — 어떤 관찰자도 맞힐 수 없다고 미리 선언하고 정확도 채점에서 빼는 segment입니다.
-- **coverage grid** — core set의 segment가 cell과 tier를 얼마나 채우는지 세는 표입니다(`dataset/coverage-grid.json`).
 - **deriver** — recipe(variant spec)를 읽어 base timeline에서 파생 timeline을 만드는 도구입니다.
 - **manifest** — build 결과물의 SHA-256 hash와 입력을 적은 commit된 파일입니다. lockfile과 같은 역할입니다.
 - **demand class** — 파일이 수요 창의 검사를 받는지 정하던 표시입니다. `calibration`은 면제, `oversubscribed`는 대상이었습니다.
@@ -2063,16 +1976,8 @@ audit의 "Recommended order before 9.15 proper"는 첫 항목으로 "Heads-up to
 - **component** — 측정된 archetype 안에서 thread 종류 하나의 wake 간격과 run 길이 분포입니다. 2026-10-31부터 wake 사슬의 시작점에 따라 timer part와 event part로 나뉩니다.
 - **stimulus** — 측정이나 compile 때 프로그램에 넣는 입력(키 입력의 시각 열)입니다.
 - **SWELL-KW** — 사무 작업 중의 키 입력을 기록한 공개 데이터셋입니다. 데이터셋의 키 입력 stream이 여기서 옵니다.
-- **variant** — core set의 파일을 정해진 변환으로 바꾼 민감도 점검용 파일입니다. 78개가 있습니다.
-- **replay** — 측정된 반복 하나에서 관찰한 stream을 그대로 재생해 task를 만드는 방식입니다. stream은 entry에 따라 wake 순서(`wakes`), batch job의 run과 그 뒤의 block(`runs`), 주기 task의 cycle(`cycles`)입니다.
-- **generated layer** — 생성기로 만드는, 현실성을 주장하지 않고 요인을 빠짐없이 나열한 파일 묶음입니다. 1,562개입니다.
 - **existence case** — "이런 상황이 존재한다"만 보여 주는 파일입니다. 비율의 표본이 아닙니다.
-- **240개 순서쌍** — 열여섯 mode에서 서로 다른 두 mode를 순서 있게 고르는 경우의 수(16 × 15)입니다.
-- **transition grid** — 모든 mode 순서쌍의 전환을 두 형태로 나열한 480개 파일입니다.
-- **return grid** — A → B → A 세 segment 파일 720개입니다. 가운데 길이를 60 s, 10 s, 2 s로 바꿉니다.
-- **flap / flap-stress set** — 설정이 적용되었다가 곧 되돌아가는 것 / process 집합이 짧은 간격으로 여러 번 바뀌는 24개 파일입니다.
 - **hold time / hysteresis** — 설정 적용 뒤 N초 동안 새 답을 무시하는 규칙 / 같은 답이 K번 연속이어야 적용하는 규칙입니다.
-- **familiarity ladder** — C1 task set의 이름을 tier 4와 5의 이름으로 바꾸고, render와 backup의 job은 tier 3의 이름(`melt-7`, `duplicity`)으로도 바꾼 66개 파일입니다.
 - **canonical set** — 구조적 정보(조상, cgroup, 이름의 동일성)만으로 접은 process 집합입니다. 그 변화가 의미 있는 변화입니다.
 - **headroom** — 좋은 설정과 나쁜 설정의 결과 차이가 날 여지입니다.
 - **discriminative construction** — 경쟁 가설을 서로 갈라놓도록 workload를 일부러 구성한다는 기준입니다.

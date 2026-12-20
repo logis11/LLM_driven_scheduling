@@ -1,5 +1,5 @@
 # Research Claims and Questions
-> Status: normative · Created 2026-08-23 · Updated 2026-12-11
+> Status: normative · Created 2026-08-23 · Updated 2026-12-20
 
 What this project asserts, what would falsify it, and what it does not claim.
 
@@ -166,11 +166,7 @@ They are separable results with different consequences.
 ```
 
 Section 5.5 already requires results split by software familiarity, which
-separates M2. The dataset's material for it is the familiarity ladder
-(`familiarity-ladder`, 66 generated files): tiers 4 and 5 over the sixteen
-modes in three carrier forms — the focus holder's name, the other names, every
-name — and two tier-3 cells, render's `melt-7` and backup's `duplicity`;
-tier 3 is otherwise the single-situation calibration files (C1) whose
+separates M2. Tier 3 is the single-situation calibration files (C1) whose
 programs already carry an opaque real name (`cc1`, `tracker-miner-f`, the game
 chain's members). Nothing currently separates M1. **Proposed:** report the
 combination axis explicitly, not only the familiarity axis.
@@ -207,12 +203,6 @@ and the difference is reported.
 Consistency is currently filed in section 7 as a risk. It belongs here: a
 component that answers differently on identical input is not deployable at any
 accuracy.
-
-The rates — recognition at a transition, with its direction, and under a
-distractor — are read on the generated layer: the transition grid (the 240
-ordered mode pairs in two forms, 480 files) and the distractor grid (272
-files), design with no realism claim. An experiment selects them by their grid
-axes from a pinned manifest (`files.select`, `pins.generated`).
 
 ### RQ2 — Does that reading beat what shipping systems do?
 
@@ -257,12 +247,7 @@ result, which is why the subset run exists.
 The transition-speed sweep. Latency measured with reasoning tokens included,
 because reporting a figure measured without them would be dishonest.
 
-The sweep runs on the return grid: A → B → A over the 240 ordered mode pairs,
-each task set departing at its boundary, the middle segment 60 s, 10 s or
-2 s — 720 files, split by pair into a tuning half and a measurement half of 120 pairs
-each — RQ4's phase-shift family, measuring a stale configuration's cost. A
-generated file is scored by one rule over the single-situation (C1) entries'
-terms, not by an entry of its own. The three authored arcs of the core set's
+The three authored arcs of the core set's
 mode-transition group (C3: `c3-workday`, `c3-evening`, `c3-creation`) are
 existence cases with no statistical claim.
 
@@ -377,8 +362,7 @@ unwanted upgrade is deferred.
        runner: Xvfb, no GPU, no sound device, no human.
        another CPU model changes each program's speed by its own
        factor (a Xeon Platinum 8573C ran cc1 at 0.72x and fixdep at
-       0.50x the EPYC's time), which no common scale reproduces;
-       the venue variants test a common factor of 0.8-1.25 only.
+       0.50x the EPYC's time), which no common scale reproduces.
        recognition reads no CPU value.
 
   not  the vocabulary generalises across consumers

@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""Verify the build against the committed manifests (9.18 spec, decision 6; 9.22 spec, decision 1; 9.19 decision 9).
+"""Verify the build against the committed manifest (9.18 spec, decision 6; 9.22 spec, decision 1).
 
 Usage: check_build.py [--repo ROOT]
 
-Two checks over every manifest — `dataset/build.manifest.json` (the core set:
-artifacts and reports), `dataset/build.variants.manifest.json` (the variant
-artifacts), one `dataset/build.<set>.manifest.json` per generated set that
-`dataset/grids.yaml` names (artifacts and reports), and the driver table tuning
-set's `dataset/build.tuning-set.manifest.json` (artifacts and reports; 12.4). Each manifest on disk equals
-its committed bytes (`git show HEAD:<path>`): the build steps rewrote them, so
-equality says the rebuild reproduces the committed sets. So does every other
-file the build steps rewrite — each derived timeline its variant spec names and
-`dataset/coverage-grid.json` (9.23 B2) — so a regenerated file left uncommitted
-fails, and the blob an artifact's `derived_from` names is in git. And `dataset/build/`
-equals the union of the manifests: every file present with the pinned hash,
-every pinned entry present, no file pinned by none. A missing build directory
-fails. Writes nothing.
+Two checks. The manifest, `dataset/build.manifest.json` (the core set: artifacts
+and reports), equals its committed bytes (`git show HEAD:<path>`): the build
+rewrote it, so equality says the rebuild reproduces the committed set. So does
+every derived timeline its variant spec names, so a regenerated file left
+uncommitted fails, and the blob an artifact's `derived_from` names is in git.
+And `dataset/build/` equals the manifest: every file present with the pinned
+hash, every pinned entry present, no file pinned by none. A missing build
+directory fails. Writes nothing.
 """
 
 import argparse
@@ -27,31 +22,24 @@ import sys
 
 import yaml
 
-FIXED_MANIFESTS = ("dataset/build.manifest.json", "dataset/build.variants.manifest.json",
-                   "dataset/build.tuning-set.manifest.json")
-BUILD_STEPS = "`make dataset variants generated tuning-set`"
+BUILD_STEPS = "`make dataset`"
 
 
 def manifests(root):
-    """The manifest paths, repo-relative: the three fixed ones and one per generated set in grids.yaml."""
-    out = list(FIXED_MANIFESTS)
-    grids = pathlib.Path(root) / "dataset" / "grids.yaml"
-    if grids.is_file():
-        sets = (yaml.safe_load(grids.read_text()) or {}).get("sets") or {}
-        out += [f"dataset/build.{name}.manifest.json" for name in sets]
-    return out
+    """The manifest paths, repo-relative: the core set's."""
+    return ["dataset/build.manifest.json"]
 
 
 def rewritten(root):
     """The other files the build steps rewrite, repo-relative: every derived timeline a variant spec names
-    (`<id>.timeline.yaml` beside the spec, as the deriver writes it) and the coverage grid (9.23 B2)."""
+    (`<id>.timeline.yaml` beside the spec, as the deriver writes it)."""
     root = pathlib.Path(root)
     out = []
     for spec_path in sorted((root / "dataset" / "timelines").glob("**/*.variant.yaml")):
         spec = yaml.safe_load(spec_path.read_text()) or {}
         out += [(spec_path.parent / f"{v['id']}.timeline.yaml").relative_to(root).as_posix()
                 for v in spec.get("variants") or []]
-    return out + ["dataset/coverage-grid.json"]
+    return out
 
 
 def committed_bytes(root, rel):
@@ -61,7 +49,7 @@ def committed_bytes(root, rel):
 
 
 def check_committed(root):
-    """Returns error strings; empty when every manifest (9.22 spec, decision 1) and every other file the build
+    """Returns error strings; empty when the manifest (9.22 spec, decision 1) and every other file the build
     rewrites (9.23 B2) equals its committed bytes."""
     errors, pinned = [], manifests(root)
     for rel in pinned + rewritten(root):
@@ -80,8 +68,7 @@ def check_committed(root):
 
 
 def expected_hashes(root):
-    """{relpath under build/: sha256} from every manifest: `artifacts` (a hash, or a record carrying `sha256`) and
-    `reports`."""
+    """{relpath under build/: sha256} from the manifest: `artifacts` and `reports`."""
     expected = {}
     for rel in manifests(root):
         path = pathlib.Path(root) / rel
@@ -90,12 +77,12 @@ def expected_hashes(root):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         for section in ("artifacts", "reports"):
             for file_rel, record in (manifest.get(section) or {}).items():
-                expected[file_rel] = record["sha256"] if isinstance(record, dict) else record
+                expected[file_rel] = record
     return expected
 
 
 def check(root):
-    """Returns error strings; empty when build/ equals the manifests."""
+    """Returns error strings; empty when build/ equals the manifest."""
     build_dir = root / "dataset" / "build"
     if not build_dir.is_dir():
         return [f"{build_dir.relative_to(root)}: missing (run {BUILD_STEPS} first)"]
@@ -103,9 +90,9 @@ def check(root):
     errors = []
     on_disk = {p.relative_to(build_dir).as_posix(): p for p in sorted(build_dir.rglob("*")) if p.is_file()}
     for rel in sorted(set(expected) - set(on_disk)):
-        errors.append(f"build/{rel}: pinned by a manifest, missing on disk")
+        errors.append(f"build/{rel}: pinned by the manifest, missing on disk")
     for rel in sorted(set(on_disk) - set(expected)):
-        errors.append(f"build/{rel}: on disk, pinned by no manifest")
+        errors.append(f"build/{rel}: on disk, not pinned by the manifest")
     for rel in sorted(set(on_disk) & set(expected)):
         digest = hashlib.sha256(on_disk[rel].read_bytes()).hexdigest()
         if digest != expected[rel]:
@@ -125,7 +112,7 @@ def main():
         for message in errors:
             print(f"  - {message}", file=sys.stderr)
         return 1
-    print(f"build verified ({len(expected_hashes(root))} files, {len(manifests(root))} manifests)")
+    print(f"build verified ({len(expected_hashes(root))} files)")
     return 0
 
 

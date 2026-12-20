@@ -1,5 +1,5 @@
 # Recognition Vocabulary
-> Status: normative · Created 2026-08-28 · Updated 2026-12-19
+> Status: normative · Created 2026-08-28 · Updated 2026-12-20
 
 The shared vocabulary of the recognition signal — the one contract that the recognizer's output schema, the validator's menu, the driver table, and the Layer-1 grader all agree on. Ratified 2026-08-28 (인지오 · 인경민 · 박이안 — pending team review of this doc).
 
@@ -47,7 +47,7 @@ One graded attribute:
 
 ### Ground-truth annotations (never recognizer-facing)
 
-Ground-truth segments may carry additional descriptive keys used for grading splits and failure analysis only: `background` (what the background work is, e.g. `download`, `package-upgrade`), `initiated` (`user` | `scheduled` | `session` — `session` for work the desktop session itself starts, unasked, at login, as Tracker's first index in `c2-p1b` and `c7-indexing`; `scheduled` for a timer's job), `dual_active`, `spoof`, `pre_committed_miss` (`true` on a segment whose label no recognizer can reach from names and behaviour — the C6 resolution-limit case and the Phase 7 same-name intent flips; the segment is excluded from accuracy and reported separately, and the coverage grid marks its cell as instanced but recognition-limited). They are not part of the recognizer's output schema, not on the validator's menu, and not graded.
+Ground-truth segments may carry additional descriptive keys used for grading splits and failure analysis only: `background` (what the background work is, e.g. `download`, `package-upgrade`), `initiated` (`user` | `scheduled` | `session` — `session` for work the desktop session itself starts, unasked, at login, as Tracker's first index in `c2-p1b` and `c7-indexing`; `scheduled` for a timer's job), `dual_active`, `spoof`, `pre_committed_miss` (`true` on a segment whose label no recognizer can reach from names and behaviour — the C6 resolution-limit case and the Phase 7 same-name intent flips; the segment is excluded from accuracy and reported separately). They are not part of the recognizer's output schema, not on the validator's menu, and not graded.
 
 ---
 

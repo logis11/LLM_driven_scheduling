@@ -1,6 +1,6 @@
 # 6권 · 근거, 측정, 검증: 숫자 하나가 믿을 수 있게 되는 길
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-19
+> Status: draft · Created 2026-10-14 · Updated 2026-12-20
 
 **데이터셋의 숫자와 구조는 어떤 기준으로 근거를 얻고, 우리가 직접 잰 것은 어떻게 재고 확인했으며, 틀린 것은 어떻게 찾아내 고쳤나.**
 
@@ -211,7 +211,7 @@ registry 항목에 `locator_pattern`이 있으면 linter는 locator가 그 정�
 
 Phase 9 결정 1(3장)은 "A value no source states carries no source tag and is labelled for what it is: convention, arithmetic, placeholder, or design"이라고 정했습니다. 출처가 없는 값은 태그를 달지 않고, 무엇인지를 꼬리표로 밝힌다는 뜻입니다. 네 꼬리표의 뜻은 이렇습니다.
 
-- **design**: 실험을 위해 우리가 고른 값. 예: `c1-gaming`의 `lane_share: 0.9`, 생성 층(generated layer)의 segment 길이 60 s.
+- **design**: 실험을 위해 우리가 고른 값. 예: `c1-gaming`의 `lane_share: 0.9`.
 - **convention**: 분야의 관례를 따른 값. 예: 출처가 범위만 줄 때 lognormal을 쓰는 것(archetype-plan의 OQ-5: "lognormal remains the convention where a source gives only a span", `game-task-chain`의 `per_schedule_run`).
 - **arithmetic**: 다른 값에서 계산한 값. 예: 16,667 µs = 1/60 s.
 - **placeholder**: 측정을 기다리며 임시로 넣은 값. 지금의 규칙에는 이 꼬리표가 없습니다. 측정을 기다리는 값은 `meas-pending` 태그를 달고, `make lint`의 freeze가 그것을 거부하므로 데이터셋에 들어가지 않습니다(아래 "왜 이렇게 정했나"와 2.7절).
@@ -220,20 +220,18 @@ Phase 9 결정 1(3장)은 "A value no source states carries no source tag and is
 
 1. **library(`archetypes.yaml`)**: 모든 숫자 파라미터는 반드시 registry 태그를 가져야 합니다. `lint_repo`의 `_check_param`은 태그가 없으면 "numeric param without source tag"를 냅니다. 따라서 library 안에는 꼬리표 자리가 없고, "이 값의 해석은 우리 것"이라는 말은 `modeling_notes`의 문장으로 들어갑니다. 예를 들어 `game-task-chain.frame_period`는 `source: "steamos-refresh"`(60 Hz라는 존재 사실)를 달고, notes에 "16667 us is 1/60 s arithmetic) — design, ours"라고 적혀 있습니다. 60 Hz의 존재는 출처가 말하고, 게임을 화면 주사율에 맞춰 도는 것으로 모델링한 선택은 우리 설계입니다.
 2. **timeline**: 각 task의 `source` map이 `bind`의 키와 `count`를 그대로 따라가며, 항목 하나는 태그 하나, 태그 목록, 또는 꼬리표 하나입니다. lint가 받는 꼬리표는 `BOUND_LABELS = ("design", "convention", "arithmetic")` 셋이고, 꼬리표는 혼자 서야 합니다(목록 안에 꼬리표를 섞으면 오류).
-3. **`grids.yaml`(생성 층의 정의)**: 숫자마다 출처나 꼬리표를 답니다. 예: flap-stress 간격 `{length: 2s, source: design}`, `{length: 5s, source: feral-gamemode}`, `{length: 10s, source: tuned}`, `{length: 30s, source: systemd-oomd}`; 이름 길이 한도 `comm_limit: {chars: 15, source: linux-sched-h}`.
 
 > **왜 이렇게 정했나.** timeline의 bound value에 출처나 꼬리표를 다는 규칙은 9.10 D32(2026-10-01)입니다. 기록된 이유는 `building-plan.md` §6의 provenance 주장이 library만 덮고 있었고, timeline 값에는 출처 칸이 없었으며(`timeline.py`; critical findings memo B7), 그런데도 `archetype-plan.md:40`은 count를 "binding-time parameters with a source tag"라고 부르고 있었다는 것입니다. 즉 문서가 이미 약속한 것을 실제로 만들자는 결정이었습니다. 9.10은 내용을 정하고 필드와 lint는 9.13에 넘겼는데, 9.13의 spec이 그것을 받지 않아(넘긴 일이 빠진 것) 2026-10-10 감사가 "Timeline bound values carry no source field"(감사의 A2)를 발견할 때까지 만들어지지 않았고, 9.18(2026-10-11)이 필드와 lint를 실제로 넣었습니다. 꼬리표 목록이 셋인 것은 9.10 D32가 "a label (design, convention, arithmetic)"이라고 셋만 적었기 때문이고 `linter.py`의 주석도 그 결정을 가리킵니다. Phase 9 결정 1의 넷째 꼬리표 placeholder에 대해서는 인지오가 2026-10-16에 정했습니다(9.15 작업 목록 W-0750). 측정을 기다리는 값은 `meas-pending`을 달고, freeze가 그것을 거부하며, placeholder 꼬리표는 두지 않습니다. 이를 위해 freeze 검사가 library의 파라미터뿐 아니라 timeline의 bound value에도 걸리게 되었습니다(`lint_bound_sources(…, freeze=True)`, 9.15의 rebuild, 2026-10-16). Phase 9 spec의 "placeholder"는 개발 이력으로 남습니다.
 
 ## 2.7 linter가 지키는 것, 지키지 못하는 것
 
-`make -C dataset lint`는 `dataset/tools/lint.py --freeze`를 부르고, 그것은 네 가지 검사를 돌립니다.
+`make -C dataset lint`는 `dataset/tools/lint.py --freeze`를 부르고, 그것은 세 가지 검사를 돌립니다.
 
 | 검사 | 함수 | 무엇을 보나 |
 |---|---|---|
 | repo lint | `lint_repo` (`wlc/linter.py`) | `sources.yaml`의 모든 id가 `references.md`의 `### \`id\`` 제목으로 있는가(subset lint); 모든 archetype이 필수 필드 9개(`category_source`, `declared_class`, `pattern`, `params`, `lifetime`, `binding_params`, `scalable`, `validation_stats`, `modeling_notes`)를 갖는가; 모든 파라미터가 태그를 갖고 그 태그가 registry와 locator 패턴을 통과하는가; quantile 표가 열 개의 단조 증가 값과 min/max/구간 평균을 일관되게 갖는가 |
 | bound-source lint | `lint_bound_sources` | 각 timeline task의 `source` map이 `bind` 키와 `count`를 빠짐없이, 넘치지 않게 덮는가; 각 항목이 태그, 태그 목록, 또는 꼬리표 하나인가 |
-| grid lint | `lint_grids` (`gen/cells.py`) | `grids.yaml`의 모든 숫자에 출처나 꼬리표가 있는가; 생성 층이 쓰는 모든 이름이 15자 한도 안인가 |
-| release-map lint | `lint_releases` (`wlc/linter.py`) | library, timeline, variant recipe, `grids.yaml`이 담은 `meas-ci:<workflow>:<campaign>` 태그마다 `dataset/meas-releases.yaml`에 그 캠페인의 release가 있는가; 항목마다 release 태그, GitHub release 주소, asset마다 이름과 SHA-256이 있는가(9.15, 2026-10-16) |
+| release-map lint | `lint_releases` (`wlc/linter.py`) | library, timeline, variant recipe가 담은 `meas-ci:<workflow>:<campaign>` 태그마다 `dataset/meas-releases.yaml`에 그 캠페인의 release가 있는가; 항목마다 release 태그, GitHub release 주소, asset마다 이름과 SHA-256이 있는가(9.15, 2026-10-16) |
 
 `meas-pending`, 곧 측정을 기다리는 임시값 표시는 "schema freeze" 이후에는 거부됩니다. 9.23 D13(2026-10-15)부터 `make lint`가 `lint.py --freeze`를 돌리므로 lint 자체가 이것을 거부하고("meas-pending after freeze"), 9.15(2026-10-16)부터는 library의 파라미터뿐 아니라 timeline의 bound value에 달린 `meas-pending`도 거부합니다. `dataset/tools/tests/test_lint.py`도 `freeze=True`로 돌립니다. `dataset/README.md`의 "No `meas-pending`"이라는 규칙이 이렇게 지켜집니다.
 
@@ -760,7 +758,6 @@ trigger 파일은 실행할 프로그램, 반복 번호(모든 프로그램에 �
 | `burstiness.py` | 측정 wake 흐름과 compile된 흐름의 몰림 정도(dispersion) 비교 |
 | `windows.py` | 단계를 시간 창으로 나눠 읽기 |
 | `control.py`, `control_report.py` | 추적 없는 대조군(untraced control) |
-| `replay_fold_in.py` | release 원자료에서 trace-replay 흐름 만들기(`dataset/replay/`); `--check` |
 | `batch_fold_in.py` | 컴파일과 백그라운드 항목의 batch-loop 표를 pooled record에서 `archetypes.yaml`로; `--check` |
 | `verify_names.py`, `proc_sampler.py`, `analyze.py` | Phase 2의 이름 검증, `/proc` sampler, 분석기(9.3이 고침) |
 | `campaign/` | 9.5 family: `run.sh`, `analyze.py`, `pool.py`, `fold_in.py`, `control.py`, `build_windows.py`, `slices.py`, `wake_check.py` 등 |
@@ -775,7 +772,7 @@ trigger 파일은 실행할 프로그램, 반복 번호(모든 프로그램에 �
 
 이 도구들은 compile이 읽지 않습니다. 데이터셋을 build하는 데는 필요 없고, 측정을 다시 하거나 pooled record에서 값을 다시 만들 때 필요합니다. `dataset/README.md`의 도구 지도는 `tools/meas/`를 "the measurement campaigns' tooling, one folder per campaign family — map: tools/meas/README.md"로 적습니다.
 
-이 README는 9.15에서 생겼습니다. 이 권을 처음 쓸 때(2026-10-14)는 폴더의 도구를 한 곳에서 설명하는 문서가 없었고, 유일한 색인인 workflow 문서의 "Tooling" 절은 `session/`, `sched/`, `costs/`, `llm/`, `batch_fold_in.py`, `replay_fold_in.py`, `verify_names.py`를 이름 짓지 않았습니다. 인지오가 2026-10-16에 README를 쓰기로 정했고(9.15 작업 목록 W-0751), README는 docstring이 말하지 않는 것을 주장하지 않는 지도로 쓰였습니다.
+이 README는 9.15에서 생겼습니다. 이 권을 처음 쓸 때(2026-10-14)는 폴더의 도구를 한 곳에서 설명하는 문서가 없었고, 유일한 색인인 workflow 문서의 "Tooling" 절은 `session/`, `sched/`, `costs/`, `llm/`, `batch_fold_in.py`, `verify_names.py`를 이름 짓지 않았습니다. 인지오가 2026-10-16에 README를 쓰기로 정했고(9.15 작업 목록 W-0751), README는 docstring이 말하지 않는 것을 주장하지 않는 지도로 쓰였습니다.
 
 ## 6.5 job 하나가 하는 일
 
@@ -1040,23 +1037,15 @@ timeline은 측정 단계보다 훨씬 긴 시간 동안 프로그램을 붙잡�
 
 **재현하지 못하는 것.** 컴파일러는 component마다 gap을 표에서 **독립적으로** 뽑습니다(9.5 D77). 그래서 각 component의 빈도와 gap 분포와 run 분포는 유지되지만, gap들이 실제로 어떤 순서로 왔는지(몰려서 오는지)와 여러 component가 함께 깨어나는지는 유지되지 않습니다. `dataset/tools/meas/burstiness.py`가 이것을 쟀습니다. 1 ms, 10 ms, 100 ms, 1 s 구간마다 wake 수를 세어 분산을 평균으로 나눈 값(dispersion; Poisson 흐름이면 1, 몰리면 1보다 큼)을 측정 흐름과 compile된 흐름에서 각각 구하고 그 비를 봅니다. `measurement-overview.md` §8이 적은 결과(2026-09-27에 읽음, 담은 반복들의 중앙값)는 이렇습니다. 1–100 ms에서 측정이 compile보다 `chat-client` 3.3–11배, `code-editor` 2.6–3.4배, `web-browser` 2.8–3.4배, `mail-client` 1.9–3.0배, `game-client` 1.9–3.0배, `renderer-hidden` 1.26–1.44배, `video-editor` 1.22–1.32배 더 몰려 있고, `audio-server`, `service-manager`, `message-bus`는 약 1, `compositor-shell` 0.86–0.97, `office-writer` 0.60–0.91(compile된 쪽이 더 몰림)입니다. `renderer-hidden`과 `video-editor`의 값은 두 entry가 지금 담은 pool(`meas-ci:desktop:2026-10-05b`, `meas-ci:interactive:2026-10-05`의 유휴 단계)에서 2026-10-17에 다시 읽은 것입니다. 같은 항목에 묶인 task 사이의 동시 깨어남도 유지되지 않습니다. `renderer-hidden`의 측정에서 숨은 renderer 열둘은 process를 넘어 함께 깨는데(9.8 D15, 2026-09-20 probe에서 renderer들의 wake 맞물림을 잰 기록), Chrome 파일에 묶인 renderer task 넷은 각자 독립적으로 compile됩니다.
 
-이것은 **threat to validity**(타당성 위협)로 진술하기로 2026-09-26 검토가 정했고, `measurement-overview.md` §8이 그 위협을 진술합니다. TODO에 적힌 문장은 이렇습니다. "the compiled wake streams reproduce each component's rate, gap and run distributions, not the order of its gaps nor its components waking together." 그리고 이 위협이 결과에 영향을 주는지는 Phase 10의 RQ0 run(2026-11-16–18)에서 **trace-replay check**로 확인했습니다(결과는 이 절 끝). 9.14 decision 10은 이것을 RQ0 gate spec에 사전 등록했습니다. `c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a` 네 파일을 compile된 그대로 한 번, 측정된 반복 하나의 흐름(실제 순서)을 그대로 재생한 variant로 한 번 돌려, "each file's gap falls on the same side of g under both builds and differs by less than 0.17"이면 일치로 봅니다. 재생하는 흐름은 entry에 따라 세 종류입니다. `code-editor`, `web-browser`, `renderer-hidden`은 wake 순서(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`), `video-call`은 통화의 cycle(`cycles`)입니다(각 흐름 파일의 `kind`; `dataset/variants.yaml`의 `trace-replay` 주석은 2026-10-17부터 이렇게 적습니다). 네 파일 모두 batch job의 run 흐름도 재생합니다(variants manifest의 `replay` 항목: `c7-dev`, `c7-browsing`, `c7-meeting`의 upgrade, `c2-p1a`의 `python3`). 재생 흐름은 `dataset/replay/`에 있고, `replay_fold_in.py`가 release 원자료에서 만들며, `--check`로 바이트까지 재현됩니다.
+이것은 **threat to validity**(타당성 위협)로 진술하기로 2026-09-26 검토가 정했고, `measurement-overview.md` §8이 그 위협을 진술합니다. TODO에 적힌 문장은 이렇습니다. "the compiled wake streams reproduce each component's rate, gap and run distributions, not the order of its gaps nor its components waking together." 그리고 이 위협이 결과에 영향을 주는지는 Phase 10의 RQ0 run(2026-11-16–18)에서 **trace-replay check**로 확인했습니다(결과는 이 절 끝). 9.14 decision 10은 이것을 RQ0 gate spec에 사전 등록했습니다. `c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a` 네 파일을 compile된 그대로 한 번, 측정된 반복 하나의 흐름(실제 순서)을 그대로 재생한 variant로 한 번 돌려, "each file's gap falls on the same side of g under both builds and differs by less than 0.17"이면 일치로 봅니다. 재생하는 흐름은 entry에 따라 세 종류입니다. `code-editor`, `web-browser`, `renderer-hidden`은 wake 순서(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`), `video-call`은 통화의 cycle(`cycles`)입니다. 네 파일 모두 batch job의 run 흐름도 재생합니다(`c7-dev`, `c7-browsing`, `c7-meeting`의 upgrade, `c2-p1a`의 `python3`).
 
 trace-replay check는 RQ0 run(2026-11-16–18)에서 돌았고, 일치하지 않았습니다(agreement false, tolerance 0.17). compile된 build의 gap 대 재생 build의 gap으로, `c2-p1a` 0.377 대 0.367과 `c7-meeting` 0.279 대 0.261은 일치하고, `c7-browsing` 1.121 대 0.475는 g를 넘으며, `c7-dev` 0.254 대 0.000은 tolerance 너머로 다릅니다. 9.14 decision 10대로 이 불일치는 verdict 옆에 compile된 흐름의 순서 위협("disagreement stated as the compiled streams' ordering threat")으로 진술되었습니다(`docs/rq0-run-record.md`, "The reporting lines"; `harness/experiments/rq0-gate/report.md`, "Line: trace_replay"). 2026-11-18의 post hoc reading(`oracle`이 `fixed`보다 floor 이상 나쁜 term을 headroom 없음으로 다시 채점한 것, verdict가 아님)에서도 일치하지 않습니다. `c7-dev`는 0.000 대 0.000이 되었고, `c7-browsing`은 1.121 대 0.475로 run에서처럼 g를 넘습니다(같은 기록, Corrections의 2026-11-18 항목).
 
 > **열린 자리.** 불일치 뒤에 무엇을 할지(예: 순서를 보존하는 compile)는 기록에 정해지지 않았습니다.
 
-## 8.6 빌드 혼합과 RQ0의 민감도 variant
+## 8.6 빌드 혼합
 
 **빌드 혼합.** 어떤 프로그램은 버전을 고정할 수 없었습니다. Google의 Chrome 저장소는 현재 버전만 내주므로 `web-browser`의 38회 반복은 152(29회)와 153(9회)이 섞였습니다. 9.5 D69는 "the application build is pinned where it can be, recorded and stated where it cannot"으로 정했고, 9.5 D93은 두 빌드를 값마다 비교했습니다. 60개 값 중 59개는 152 반복들의 퍼짐 안 1.80 표준편차 이내에서 같았고, page load의 `gpu/VizCompositorTh` run 평균 하나만 −16.0 %(−2.31 표준편차) 달랐습니다. 그 값은 두 빌드를 합친 값으로 담고, 차이는 scope에 밝혔습니다.
-
-**민감도 variant.** 측정의 한계가 결과에 얼마나 닿는지를 보기 위해, 9.14 decision 10과 12는 판정 파일들의 variant를 만들어 RQ0 gate spec에 고정했습니다(`dataset/variants.yaml`, 아홉 set, artifact 78개). 측정과 관련된 것은 셋입니다.
-
-- `venue-x0.8`, `venue-x1.25`(`scale-runs`): 게임 chain을 뺀 모든 RUN을 ×0.8과 ×1.25로. 이유 문장은 "the venue factor's lower edge, 1/1.25 (9.6 D32; the bracket contains the ×1.144 huge-page ratio of 9.10 D88 and the tracing overhead's ×1.02–1.16)"입니다. runner라는 장소가 값을 얼마나 흔들 수 있는지에 대한 설계상의 괄호입니다.
-- `corner-low`, `corner-high`(`carried-bounds`): 예외로 담은 값(`carried_values`의 표 19개)을 반폭의 양 끝으로 옮겨 다시 compile. 2026-10-17에 `renderer-hidden`의 `Compositor`와 `PerfettoTrace`(세션 사이에서 변하는 값, 7.5절의 표)가 gap과 run 표 둘씩 더해져 15개에서 19개가 되었습니다(9.15 기록 `logs/B1-data-rebuild.md`).
-- `replay`(`trace-replay`): 위의 trace-replay check.
-
-2026-10-10 감사의 fidelity map은 "venue sweep ×0.8–1.25 narrower than the measured 0.50–0.72× cross-CPU spread"라고 적었습니다. 9.6이 잰 CPU 모델 사이의 차이(Xeon Platinum 8573C가 `cc1`을 EPYC 시간의 0.72배, `fixdep`을 0.50배에 돌림)가 venue variant의 괄호보다 넓다는 뜻입니다. 인지오가 2026-10-16에 괄호를 그대로 두기로 정했습니다(9.15 작업 목록 W-0752). 괄호(×1/1.25, ×1.25)가 담는 것은 측정된 두 장소 효과, 곧 huge page 비율 ×1.144와 추적 overhead ×1.02–1.16이고, CPU 모델은 아닙니다. 다른 CPU 모델은 프로그램마다 다른 비율로 속도를 바꾸므로 공통 배수 하나로 재현되지 않습니다. 이 한계는 세 곳에 적혀 있습니다. `docs/research-claims.md`의 "What is not claimed"(scheduling 결과가 다른 CPU나 다른 기계 구성으로 옮겨 간다고 주장하지 않음), `measurement-overview.md` §11의 CPU 모델 항목, 그리고 venue variant를 설명하는 문서들(`dataset/README.md`의 Sensitivity variants 절, harness guide의 RQ0 gate 장)입니다. 이 variant들은 RQ0 run(2026-11-16–18)에서 돌았습니다. 19개 판정 파일 가운데 g를 만족한 수는 venue factor ×0.8, ×1.25에서 7, 5(fail), carried half-widths의 하한과 상한에서 5, 6(fail, re-measurement contingency 발동)이었고, trace replay는 일치하지 않았습니다(`docs/rq0-run-record.md`, "The reporting lines"). 2026-11-18의 post hoc reading에서는 venue factor가 5, 4이고, carried half-widths는 4, 4로 어느 쪽 끝도 수를 움직이지 않습니다(같은 기록, Corrections의 2026-11-18 항목).
 
 ---
 
@@ -1122,7 +1111,7 @@ release에는 착지한 반복만이 아니라 gate에 걸린 job의 report도 �
 - **LICENSE.** 9.15 spec decision 12(2026-10-14)대로 두 파일이 생겼습니다. 저장소 맨 위의 `LICENSE`는 코드를 MIT로, `dataset/LICENSE`는 데이터셋의 데이터(code가 아닌 `dataset/`의 파일, compile된 `dataset/build/`, 측정 release의 asset)를 CC-BY-NC-SA-4.0으로 둡니다. 저작권자는 Jioh In, Kyungmin Inn, Ian Park입니다. `dataset/LICENSE`는 자극 흐름과 SWELL-KW 입력 창의 출처로 SWELL-KW(Koldijk et al., 2014, DANS, CC-BY-NC-SA-4.0)를 밝히고, 136M Keystrokes에서 자른 `aalto-*` 창은 이 licence에 들지 않고 그 출처의 조건(비상업적 연구, 저자 표시)으로 배포된다고 적습니다(인지오의 결정, 2026-10-16).
 - **값 옆의 release 주소와 해시.** 캠페인 단위의 기계용 지도 `dataset/meas-releases.yaml`과 그 lint로 정했습니다(9.1절; 인지오의 결정, 2026-10-16). 사람용 요약은 `measurement-overview.md` §9의 release 표입니다.
 - **손으로 만드는 release.** 그대로 손으로 만들고, 문서가 그렇게 말합니다(9.1절).
-- **compile된 데이터셋의 공개.** `build/`는 공개하지 않습니다. 저장소와 commit된 manifest로 다시 만들고 확인합니다(`make dataset variants generated`, `make check`). 논문을 제출할 때 저장소의 태그와 compile된 build의 snapshot을 DOI를 발급하는 데이터 저장소에 올리고, 데이터는 CC-BY-NC-SA-4.0입니다(인지오의 결정, 2026-10-16; 9.15 작업 목록 W-0733).
+- **compile된 데이터셋의 공개.** `build/`는 공개하지 않습니다. 저장소와 commit된 manifest로 다시 만들고 확인합니다(`make dataset`, `make check`). 논문을 제출할 때 저장소의 태그와 compile된 build의 snapshot을 DOI를 발급하는 데이터 저장소에 올리고, 데이터는 CC-BY-NC-SA-4.0입니다(인지오의 결정, 2026-10-16; 9.15 작업 목록 W-0733).
 
 `dataset/README.md`는 이것을 "Licence and data availability" 절에 적습니다. 감사가 지적한 옛 문장 "raw data lives on the GitHub release named in the tag's registry entry"(registry 항목은 어떤 release도 이름 짓지 않았음)는 지금 "Each `meas-ci` campaign the data cites has its raw records on one or more GitHub releases of this repository; `meas-releases.yaml` lists each with its tag, its URL and every asset's sha256, and `make lint` fails a campaign tag it does not map"로 바뀌었습니다.
 
@@ -1161,8 +1150,6 @@ release에는 착지한 반복만이 아니라 gate에 걸린 job의 report도 �
 9.13 D8(2026-10-09)은 이 재생성 테스트를 "the audit's check that each measured entry still reproduces from its pooled record with the field in place"로 9.16에 넘겼습니다. 재건축(9.13)이 `declared_class` 필드를 더하면서 이 도구들이 library 문자열을 줄 패턴으로 읽다 깨졌던 것을 고친 결정입니다.
 
 **3. `archetypes.yaml`과 timeline → compile된 workload.** 이 단계는 build gate, manifest, CI, tests를 다루는 7권이 자세히 다룹니다. 요점만 적으면, 같은 timeline과 library와 seed는 바이트까지 같은 결과를 내고, manifest가 그 해시를 고정하며, CI가 매번 다시 compile해 비교합니다.
-
-trace-replay 흐름(`dataset/replay/`)은 1단계를 건너뛰는 특별한 경우입니다. `replay_fold_in.py`가 release의 asset에서 직접 흐름을 만들고(`<raw-root>/<release>/<landing>` 배치), `--check`가 committed 파일과 바이트까지 같은지 확인합니다. 2026-10-10 감사는 이것을 실제로 돌려 "`replay_fold_in.py --check` 14 s exit 0 (6 streams byte-identical from landings)"를 확인했습니다.
 
 ---
 
@@ -1276,7 +1263,7 @@ C7 counterpart들은 `dataset/timelines/coreset/c7.variant.yaml`이라는 파생
 
 이 값은 파일의 모양까지 정합니다. 9.10 D41에 따라 각 counterpart는 기준 파일의 처음 C초(C = 26.385 s)이고, 업그레이드는 0 s에 도착해 통째로 묶입니다. 기록된 이유: "on one lane a job of C seconds CPU is alive ≥ C seconds under every policy". CPU 하나에서 C초의 CPU가 필요한 작업은 어떤 scheduling 정책 아래서도 적어도 C초 동안 살아 있으므로, 파일의 모든 순간에 "원하지 않는 작업이 돌고 있다"는 라벨이 참이 됩니다. 측정값 하나가 실험 설계의 길이를 정한 사례입니다.
 
-그다음은 compile입니다(timeline에서 canonical workload로 가는 포맷과 compiler는 3권이 다룹니다). 같은 timeline과 library와 seed는 같은 바이트를 내고, `dataset/build.manifest.json`이 그 해시를 고정합니다. 또 `dataset/replay/replay-package-upgrade.json.gz`는 trace-replay variant를 위해 한 반복(27.4 s, run 14,699개, CPU 27.245 s, 프로세스 916개 — 반복 4의 CPU 총량과 같습니다)의 실제 run 순서를 담고 있습니다.
+그다음은 compile입니다(timeline에서 canonical workload로 가는 포맷과 compiler는 3권이 다룹니다). 같은 timeline과 library와 seed는 같은 바이트를 내고, `dataset/build.manifest.json`이 그 해시를 고정합니다.
 
 ## 10.11 이 숫자가 주장하는 것과 주장하지 않는 것
 
@@ -1310,7 +1297,7 @@ C7 counterpart들은 `dataset/timelines/coreset/c7.variant.yaml`이라는 파생
 | 소리 장치 | mpv는 `--ao=null`로, 오디오 서버를 거치지 않음. Azure 커널에 `CONFIG_SND`가 없음 | 9.5 D11; 9.9 D8 |
 | 사람 | 입력은 기록을 재생한 것(SWELL-KW 키만, 포인터 없음). GIMP와 Kdenlive는 관찰된 입력이 없어 스크립트로 만든 포인터 반복(design) | 9.5 D4, D5, D28; `measurement-overview.md` §4 |
 | 여러 CPU, 다른 CPU 모델 | 한 CPU에 고정, 한 모델(EPYC 7763), 한 기간 | 9.5 D21; 9.6 D10 |
-| 데스크톱의 디스플레이 서버 | 응용 entry는 Xvfb의 X11 client로 잼(예: Kdenlive의 `QXcbEventQueue`, mpv `--vo=x11`), 세션 entry는 Wayland 세션에서 잼; core 파일 가운데 둘을 함께 담은 것은 없음(생성 층의 62개 파일은 idle 세션의 이름을 응용 옆에 두는 design 조합, `building-plan.md` §3a); Wayland 데스크톱에서 각 프로그램이 어떻게 도는지는 관찰하지 않음 | 9.10 D172 (D28의 X11 문장을 다시 씀); 생성 층은 인지오의 결정(2026-10-16) |
+| 데스크톱의 디스플레이 서버 | 응용 entry는 Xvfb의 X11 client로 잼(예: Kdenlive의 `QXcbEventQueue`, mpv `--vo=x11`), 세션 entry는 Wayland 세션에서 잼; core 파일 가운데 둘을 함께 담은 것은 없음; Wayland 데스크톱에서 각 프로그램이 어떻게 도는지는 관찰하지 않음 | 9.10 D172 (D28의 X11 문장을 다시 씀) |
 | 실시간 우선순위 부여 | 헤드리스 runner에서 RTKit(데스크톱 프로그램에 실시간 우선순위를 나눠 주는 서비스)이나 세션에 실시간 스레드를 청하는 프로그램은 venue가 주는 만큼만 받음: 통화의 오디오 worker도 NORMAL nice 0("no RTKit in the venue") | 9.11 class census (`classes/audit.md`) |
 | 사용 중인 데스크톱 세션 | 세션은 "terminal idle state"(화면이 잠기고 꺼짐)에서만 잼; 사용 중이거나 막 떠난 데스크톱은 덮지 않음 | 9.9 D9 ("a desktop in use or just left is not covered") |
 
@@ -1559,7 +1546,7 @@ C7 counterpart들은 `dataset/timelines/coreset/c7.variant.yaml`이라는 파생
 - 3번의 ledger는 `measurement-campaign-record.md`(캠페인마다 규칙이 덮는 값, 가장 넓은 반폭, 예외)와 각 entry의 scope 문장(9.5 D76, 2026-09-26: "the nine scopes state the stability rule and the values it was not held to"), 그리고 `measurement-overview.md` §7, §9에 담겼습니다. 라이브러리 전체의 요약 수치는 `measurement-overview.md` §7의 ledger 단락에 있습니다(`dataset/tools/meas/stability_ledger.py`, 2026-10-17). 28개 측정 entry가 접혀 나온 pooled record의 stability 목록에 값이 406개 있고(그중 4개는 136M 자극 민감도 점검의 입력당 평균으로, 목록에는 있지만 싣지 않음), 369개가 허용 오차를 통과했으며(9개는 1 µs 바닥으로), 37개가 예외 class로 실렸습니다(session 사이에서 변함 15, 녹화가 끝남 10, machine 따라 흩어짐 9, 드문 component 3). 드문 사건 2개는 규칙 밖에서 따로 실렸습니다. 실린 가장 넓은 반폭은 ±61.3 %, `renderer-hidden`의 residual run 평균입니다.
 - 4번의 demand window는 그 뒤 더 나아갔습니다. 9.14 decision 4(2026-10-09)가 그것을 gate에서 은퇴시켰습니다. "The compiler records demand per file … and per segment … and never fails on it. … the `oversubscribed` class marks a file designed to hold contention, its demand a measured fact reported, not a window held." memo의 "a file outside it is redesigned rather than waved through"는 그날로 낡은 문장이 되었습니다. 은퇴의 이유는 인지오가 2026-10-16에 밝혔습니다(9.15 작업 목록 W-0737). 9.10 D17이 모든 작업을 측정된 그대로 통째로 묶으므로 파일의 수요는 측정에서 따라 나오고, 그것을 창 안에 맞추려면 측정된 길이를 구부려야 했다는 것입니다. 그래서 수요는 맞추지 않고 파일마다, segment마다 보고하며, 짝 검토(pair review)가 경합이 있는 segment를 읽습니다. `dataset/README.md`의 "Demand is reported, not held" 규칙이 이것을 이유와 함께 적습니다(14.4절).
 - 5번은 각 entry의 scope와 `measurement-overview.md` §11에 들어갔고, 2026-10-16에 인지오가 그 범위를 논문에 싣기로 정했습니다(`docs/research-claims.md`의 "What is not claimed"). 실제 데스크톱 비교는 열지 않습니다(11.3절).
-- "Untouched"의 segment 구성은 2026-10-11 감사의 열린 항목과 이어지고(13.4절), 생성 층(generated layer를 다루는 5권)과 backlog의 naturalistic set으로 갔습니다.
+- "Untouched"의 segment 구성은 2026-10-11 감사의 열린 항목과 이어지고(13.4절), backlog의 naturalistic set으로 갔습니다.
 
 memo 자체는 바뀌지 않았습니다. memo는 `zhang-chb15`(2026-10-01에 빠짐)를 인용하고 demand window를 규칙으로 적고 있지만, 9.15 spec decision 10에 따라 memo의 원문은 고치지 않고 `## Correction (<date>)` 절을 덧붙입니다.
 
@@ -1620,13 +1607,13 @@ memo 자체는 바뀌지 않았습니다. memo는 `zhang-chb15`(2026-10-01에 �
 
 이 검토들의 결과 가운데 일부는 매번 도는 검사가 되었습니다. build gate와 CI와 tests를 다루는 7권이 자세히 다루므로 목록만 적습니다.
 
-- repo lint(subset, 필수 필드, 태그와 locator, freeze), bound-source lint(freeze 포함), grid lint, release-map lint(2.7절).
+- repo lint(subset, 필수 필드, 태그와 locator, freeze), bound-source lint(freeze 포함), release-map lint(2.7절).
 - `declared_class`가 모든 entry와 task 기록에 있는지, TIMER-first(9.13).
 - C7 counterpart의 입력 wake가 기준의 처음 C초 입력 wake의 부분집합인지(9.18의 `test_c7_input_wakes_are_a_subset_of_the_bases_in_the_first_c_seconds`).
-- `check_build.py`: `build/`가 모든 manifest의 합집합과 같고, 각 manifest가 커밋된 바이트와 같은지(9.18, 9.22); 파생 timeline과 `coverage-grid.json`도 커밋된 바이트와 같은지(9.23 D12).
+- `check_build.py`: `build/`가 모든 manifest의 합집합과 같고, 각 manifest가 커밋된 바이트와 같은지(9.18, 9.22); 파생 timeline도 커밋된 바이트와 같은지(9.23 D12).
 - 측정 entry가 pooled record에서 다시 생성되는지(9.4절의 재생성 테스트들, 9.13 D8).
 - compile된 흐름이 측정 빈도를 지키는지(8.5절).
-- `--check` 모드: `compile.py`, `variants.py`, `generate.py`, `derive.py`, `replay_fold_in.py`, `batch_fold_in.py`.
+- `--check` 모드: `compile.py`, `derive.py`, `batch_fold_in.py`.
 
 검사가 지키지 못하는 것은 2.7절에서 본 그대로입니다. 형식은 지키지만 근거가 옳은지는 사람이 읽어야 합니다. Phase 9의 끝에서 그 일을 한 것이 9.16의 주장 감사, 그리고 core set의 모든 timeline의 `source` map을 `bound-values.md`에 대어 본 확인(통과)입니다(14.2절).
 
@@ -1844,7 +1831,7 @@ decision 6에 따라 해결된 것으로 본 진술들은 simulator를 기다렸
 | projection (7장) | 지금의 퍼짐이면 몇 번의 반복에서 통과할지의 예측 |
 | first batch (7장) | 캠페인의 첫 반복 묶음(최소 다섯) |
 | 다섯 가지 예외 (7장) | machine spread, between sessions, sparse, rare event, recording runs out |
-| carried value (7장) | entry가 담는 값. 예외로 담은 값은 `dataset/variants.yaml`의 `carried_values`에 반폭과 함께 |
+| carried value (7장) | entry가 담는 값 |
 | first crossing, binding value (7장) | 처음 기준을 통과한 순간에 멈추는 것; 그때 멈추게 한 값. 그 반폭은 낙관적 |
 | validity check (8장) | 반복이 pool에 들어가기 전의 유효성 검사 |
 | untraced control (8장) | 같은 단계를 perf 있이/없이 돌려 추적의 영향을 잰 대조군 |
@@ -1853,11 +1840,10 @@ decision 6에 따라 해결된 것으로 본 진술들은 simulator를 기다렸
 | burstiness, dispersion (8장) | 구간별 wake 수의 분산 ÷ 평균; 측정과 compile의 몰림 비교 |
 | threat to validity (8장) | 결과의 타당성을 위협하는 알려진 한계의 진술 |
 | trace-replay check (8장) | 측정된 반복 하나의 흐름을 그대로 재생한 variant로 판정이 같은지 보는 Phase 10의 점검. 흐름은 entry에 따라 wake 순서(`wakes`), batch job의 run과 그 뒤의 block(`runs`), 통화의 cycle(`cycles`) |
-| venue variant (8장) | 장소의 영향을 괄호로 묶기 위한 RUN ×0.8/×1.25 variant |
 | release (9장) | 캠페인의 원자료를 담은 GitHub release(영구) |
 | campaign record, campaign workflow (9장) | `measurement-campaign-record.md`(캠페인마다의 결과)와 `measurement-campaign-workflow.md`(공통 규칙) |
 | counterpart (10장) | C7 group에서 기준 파일과 짝을 이루어 원하지 않는 백그라운드 작업이 끼어든 쪽 파일 |
-| judging file (10장) | RQ0 판정에 들어가는 파일(19개, `dataset/variants.yaml`의 `judging`) |
+| judging file (10장) | RQ0 판정에 들어가는 파일(19개) |
 | `validation_stats`, `modeling_notes` (10장) | entry의 출처 펼침(심판, run, 통계, scope)과, 우리가 출처 위에 얹은 것의 기록 |
 | `binding_params` (10장) | archetype이 아니라 timeline이 값을 주는 파라미터 이름들(예: `total_work`) |
 | fidelity map (11장) | 2026-10-10 감사의 차원별 현실 근접도 표(FAITHFUL, PROXY, STYLISED, DESIGN, UNGROUNDED) |

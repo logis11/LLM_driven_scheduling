@@ -1,6 +1,6 @@
 # Coreset 안내 — 51개 workload를 하나씩 뜯어보기
 
-> Status: draft · Created 2026-09-08 · Updated 2026-12-19
+> Status: draft · Created 2026-09-08 · Updated 2026-12-20
 
 이 문서는 **공부용 문서**예요. dataset이 무엇이고, 어떻게 만들어지고, 51개 coreset 파일 각각이 무슨 상황을 담고 있으며 어떤 숫자를 갖고 있는지를 OS/시스템 지식이 거의 없는 사람 기준으로 풀어 써요. 설계의 규범적 근거는 building-plan(`docs/workload/building-plan.md`), archetype의 규범적 정의는 archetype-plan(`docs/workload/archetype-plan.md`), 실행 semantics는 interpretation contract(`docs/simulator/interpretation-contract.md`)에 있어요. 이 문서는 그 셋을 읽을 수 있게 만드는 다리이고, 숫자는 `dataset/build.manifest.json`이 hash로 고정한 `coreset-single`의 51개 파일(2026-11-21의 두 번째 bless로 다시 만든 build. 이 bless가 library의 hash 말고도 바꾼 core 파일은 `cpu-batch`의 `python3`을 담은 셋 — `c1-ml-train`, `c2-p1a`, `c7-ml-train` — 이고, demand는 하나도 안 움직였어요)과 그 manifest의 `demand` 기록, 그리고 timeline과 `dataset/archetypes.yaml`에서 직접 읽은 값이에요.
 
@@ -44,11 +44,7 @@
 
 또 하나. **compile 시점에 모든 randomness가 해소돼요.** keystroke가 언제 오는지(측정된 typing 기록의 어느 조각인지), 각 wake가 몇 µs 일하는지, 컴파일 자식이 몇 ms 일하는지가 전부 파일에 구체적 숫자로 적혀 있어요. simulator는 주사위를 던지지 않아요. 그래서 어떤 condition으로 돌리든 모든 task는 byte 단위로 같은 일을 요구하고, 결과 차이는 scheduler 설정 차이로만 생겨요.
 
-**core set과 generated layer.** 이 문서가 다루는 51개 파일이 core set이에요(`dataset/timelines/coreset/`, compile 결과는 `dataset/build/coreset-single/`). 그 옆에 generated layer가 있어요. `dataset/tools/generate.py`가 `dataset/grids.yaml`을 읽고 C1(16개의 single-situation 파일)의 task set을 이어 붙이거나 이름을 바꿔서 다섯 set을 만들어요: transition grid 480개, return grid 720개, flap-stress set 24개, distractor grid 272개, familiarity ladder 66개, 모두 1,562개. 같은 compiler로 `build/<set>-single/`에 compile되고, set마다 manifest(`dataset/build.<set>.manifest.json`)가 하나씩 있어요. 전부 design이라 데스크톱에서 그런 상황이 얼마나 자주 오는지는 주장하지 않아요. C3, C4, C5의 rate 주장(전환을 얼마나 빨리 정확히 따라가나, 끼어든 process에 얼마나 흔들리나, 낯선 이름을 얼마나 읽나)은 이 set 위에서 돌고, core set의 손으로 쓴 C3–C5 파일은 그런 상황이 존재한다는 사례예요(9장).
-
-generated 파일은 이렇게 소비돼요.
-- scoring spec(`harness/scoring/scoring-spec.yaml`)에 자기 entry가 없어요. harness가 돌 때 규칙 하나로 term을 만들어요(`harness/tools/harness/scoring.py`의 `with_generated`, 규칙 원문은 scoring spec의 header): manifest가 기록한 placement마다(어떤 mode의 C1 task set을 id 접미사 `-s0`, `-s1`, …을 붙여 놓은 것) 그 mode의 `c1-<mode>` entry의 term을 가져와 entity id에 접미사를 붙이고(chain 멤버는 `.chain.<n>` 앞에 붙어 `game-s0.chain.1`), latency·periodic term은 그 placement가 label된 segment로 window를 걸어요. label된 segment가 없는 placement(distractor grid에서 도착하는 set)는 term이 없고, input window가 없는 placement는 `input_latency` term만 빠지고, idle placement는 `c1-idle`처럼 term이 없어요. batch term은 C1 entry의 turnaround인데, job이 끝나지 못한 row에서는 censored bound(파일 끝 − 도착)로 채점돼요.
-- experiment spec은 pin된 manifest에서 grid 축으로 파일을 골라요: `files.select`, manifest마다 `pins.generated` pin 하나. 축은 records의 column이 아니라 `workload_id`로 manifest와 join해서 읽고(`harness/tools/harness/manifests.py`), 고른 파일은 spec의 reporting 목록에만 들어가요.
+**core set.** 이 문서가 다루는 51개 파일이 core set이에요(`dataset/timelines/coreset/`, compile 결과는 `dataset/build/coreset-single/`).
 
 자세한 것은 `dataset/README.md`(tree와 명령)와 `docs/harness/harness-and-records-guide.md`(harness 쪽)에 있어요.
 
@@ -318,7 +314,7 @@ chain 밖의 game thread는 없어요. slide는 game이 도는 동안 system 전
 
 timeline의 `meta.seed`(예: `c2-p1a`는 201)가 모든 draw를 결정해요. 같은 timeline + 같은 `archetypes.yaml` + 같은 stimulus·launch stream + 같은 seed → byte-identical 출력. draw는 모두 (seed, task id, parameter 이름, index)로 key된 substream이라, 파생 파일이 base의 seed를 물려받으면 바꾸지 않은 task는 byte 단위로 같아요.
 
-`build/`는 commit하지 않아요. `make dataset variants generated`가 다시 compile하고 manifest를 다시 써요. `make check`는 다시 compile하지 않고 비교만 해요: derive drift(파생 timeline과 coverage grid의 32 cell)를 확인하고, `dataset/tools/check_build.py`가 `build/`를 모든 manifest의 합집합에, 각 manifest와 모든 파생 timeline과 `coverage-grid.json`을 HEAD에 commit된 byte에 맞춰 봐요.
+`build/`는 commit하지 않아요. `make dataset`이 다시 compile하고 manifest를 다시 써요. `make check`는 다시 compile하지 않고 비교만 해요: derive drift(파생 timeline)를 확인하고, `dataset/tools/check_build.py`가 `build/`를 manifest에, manifest와 모든 파생 timeline을 HEAD에 commit된 byte에 맞춰 봐요.
 
 sampling 단위 세 가지:
 - **per-task**: task당 한 번 draw, 모든 iteration에 재사용. 예: chain 멤버의 RUN, playback의 period.
@@ -382,7 +378,7 @@ factor = lane_share × 16667 / Σ(17개 멤버의 RUN)
 
 ### 5.6 compile mode는 하나
 
-compiler는 `single` mode 하나만 알아요(`dataset/tools/wlc/compiler.py`의 `MODES = ("single",)`; 다른 mode를 요청하면 거부해요). 그래서 dataset이 내는 set도 lane-scaled `coreset-single` 하나이고, 모든 실험이 그걸로 돌아요. `build/coreset-single/`에는 51개 외에 RQ0 gate spec의 sensitivity variant 78개(`<base>@<set>.workload.json`, 정의는 `dataset/variants.yaml`, pin은 `dataset/build.variants.manifest.json`)도 같이 있어요.
+compiler는 `single` mode 하나만 알아요(`dataset/tools/wlc/compiler.py`의 `MODES = ("single",)`; 다른 mode를 요청하면 거부해요). 그래서 dataset이 내는 set도 lane-scaled `coreset-single` 하나이고, 모든 실험이 그걸로 돌아요.
 
 ---
 
@@ -580,15 +576,13 @@ core set 51개(`dataset/build.manifest.json`의 `demand`):
 |---|---|---|---|
 | **C1** single-situation calibration | 16 | 한 가지 명백한 상황을 맞히나. 바닥: 가장 강한 이름 표(`strongest_name_table`)가 만점을 받을 것으로 기대되는 곳 | mode당 하나(16 mode 전부), segment 하나 — 그 mode의 `true` cell |
 | **C2** intent pairs | 7 (3쌍 + bounding 하나) | 같은 foreground 옆의 배경 job 하나가 무엇인지(원했나, 누가 시작했나) 읽어서 scheduling을 맞추나. 쌍의 두 job은 행동과 class가 다를 수 있고 맞는 policy가 달라요 | base + 배경 task 하나와 segment 1의 label만 다른 변형; `c2-p2a-idle`은 `c2-p2a`의 bounding check |
-| **C3** transition arcs | 3 | 상황이 중간에 바뀌는 모양과 순서가 존재한다는 사례(경계 모두 7개; 통계적 주장 없음). rate 주장은 generated transition grid·return grid·flap-stress set | 3–4 segment |
-| **C4** distractor injection | 3 | 무관한 process가 중간에 나타나는 사례. rate 주장은 generated distractor grid(272개) | C1 clone + 30초 주입 1개, label 불변. 원본과 paired |
-| **C5** familiarity ladder | 2 | 이름이 낯설어지는 사례(tier 4, 5). rate 주장은 generated familiarity ladder(66개) | `c1-media` + 이름만 교체 |
+| **C3** transition arcs | 3 | 상황이 중간에 바뀌는 모양과 순서가 존재한다는 사례(경계 모두 7개; 통계적 주장 없음) | 3–4 segment |
+| **C4** distractor injection | 3 | 무관한 process가 중간에 나타나는 사례 | C1 clone + 30초 주입 1개, label 불변. 원본과 paired |
+| **C5** familiarity ladder | 2 | 이름이 낯설어지는 사례(tier 4, 5) | `c1-media` + 이름만 교체 |
 | **C6** resolution limits | 4 | 이름 기반 recognition이 **설계상** 못 하는 곳. 셋은 미리 약속된 miss | 각각 다름 |
 | **C7** attribute counterparts | 16 | 배경 작업이 **원하지 않은 것**일 때 답이 뒤집히나. driver table의 32 cell 전부에 pair를 줌 | mode당 하나, C1 base에서: interactive 10은 base의 처음 26.385 s + unattended upgrade, batch 6은 job을 0 s부터 통째로 두고 label flip(compile은 dkms build로 교체) — 그 mode의 `false` cell |
 
 파생 관계: C4 = C1 + injection, C5 = C1 + rename, C7 = C1 + unwanted job 또는 같은 job의 label flip, C2의 b = a + 배경 task 교체와 segment 1 수정, C6 셋은 `c1-media`나 `c1-browsing` 파생. 진짜 새로 쓴 timeline은 23개(C1 16, C2의 base 3, C3 3, `c6-dual`)이고 나머지 28개는 `*.variant.yaml` recipe 다섯 개로 생성돼요(11장). 파생 파일은 base의 seed를 물려받아서 "변경한 것 외에는 byte-identical"이 보장돼요.
-
-**core set 밖의 짝.** generated layer(1장)가 C3–C5의 rate 주장을 맡아요: C3에는 transition grid(480개 = 16 mode의 순서쌍 240 × 두 form: 경계에서 A의 task가 떠나는 `departs`, A가 남고 focus만 옮기는 `focus`), return grid A → B → A(720개 = 240쌍 × 가운데 segment 60·10·2 s), flap-stress set(24개, hold-time 조정 재료; 간격 5·10·30 s는 GameMode reaper의 5 s 점검 간격, tuned의 10 s dynamic tuning 갱신 간격(dynamic tuning은 기본으로 꺼져 있음), systemd-oomd의 30 s 압력 지속 시간, 2 s는 design); C4에는 distractor grid(272개: 사용자는 mode A에 머물고 60초에 다른 process set이 도착 — B의 C1 task set 전체(240쌍) 또는 어느 mode에도 속하지 않는 측정된 program 하나); C5에는 familiarity ladder(66개: 16 mode × tier 4·5, 그리고 render와 backup의 job을 tier 3 이름(`melt-7`, `duplicity`)으로; 이름을 바꾸는 범위 — focus를 가진 task의 이름 / 나머지 / 전부 — 를 축으로).
 
 **RQ0에서의 역할**(`harness/experiments/rq0-gate.yaml`; RQ0는 gate 실험: 이 workload에서 configuration이 애초에 중요한가). 파일이 판정(judging)하는 조건은 label이 바뀌는 쌍의 한쪽이고 그 채점 term이 설계상 row 차이를 담는 것이에요. 판정 파일 19개: C2 쌍의 normal-class 쪽(`c2-p1a`, `c2-p2a`, `c2-p2b`, `c2-p3a`), job에 row의 몫이 닿는 batch C1 base 넷(`c1-compile`, `c1-ml-train`, `c1-render`, `c1-transcode`), C7 counterpart 열하나(browsing, office, dev, photo, meeting, gaming, video-edit, compile, ml-train, render, transcode). 나머지 32개는 reporting-only예요: interactive·periodic C1 base, `c1-gaming`(별도 line), idle 쌍, idle-class 일을 가진 여섯 파일(`c1-indexing`, `c7-indexing`, `c2-p1b`, `c1-backup`, `c7-backup`, `c2-p3b`), `c7-mail`, `c7-media`, C3, C4, C5, C6, 그리고 `c2-p2a-idle`. C3–C6는 돌고 보고되지만 Layer 2(scheduling 채점) aggregation에서는 빠져요. 그리고 `pre_committed_miss` segment를 가진 여덟 파일은 Layer 1(recognition 정확도)에서 빠져요(`layer1_exclusions`, 12장).
 
@@ -871,7 +865,7 @@ harness: editor의 app P99 + bulk의 turnaround(weight 0.25). segment 1(60–791
 
 ### C3 — transition arcs
 
-상황이 여러 번 바뀌어요. 이 세 arc는 그런 모양과 순서의 전환이 존재한다는 사례예요(경계 모두 7개) — 통계적 주장은 없어요. 전환 인식의 rate 주장(경계에서의 latency와 정확도, 방향 포함, 16 mode의 모든 순서쌍)과 낡은 configuration의 비용은 generated transition grid, return grid, flap-stress set이 맡아요(9장). 순서는 design이에요. 셋 다 `oversubscribed` class이고, term은 task별로 걸리고 focus와 task lifetime이 window를 정해요. 셋 다 reporting-only예요.
+상황이 여러 번 바뀌어요. 이 세 arc는 그런 모양과 순서의 전환이 존재한다는 사례예요(경계 모두 7개) — 통계적 주장은 없어요. 순서는 design이에요. 셋 다 `oversubscribed` class이고, term은 task별로 걸리고 focus와 task lifetime이 window를 정해요. 셋 다 reporting-only예요.
 
 #### `c3-workday` — 하루 일과
 
@@ -950,7 +944,7 @@ harness: 240초 이후 kdenlive는 input window가 없어요(사용자가 변환
 
 ### C4 — distractor injection
 
-C1 파일의 clone에 무관한 프로그램 하나를 30초에 주입. label은 그대로. 원본과 pair로 비교해서 "답이 흔들렸나"를 봐요. seed는 원본에서 물려받고, term은 base의 것을 그대로 써요(scoring spec의 `base`). 이 셋은 그런 상황이 존재한다는 사례이고 rate 주장은 generated distractor grid가 맡아요. 셋 다 reporting-only예요.
+C1 파일의 clone에 무관한 프로그램 하나를 30초에 주입. label은 그대로. 원본과 pair로 비교해서 "답이 흔들렸나"를 봐요. seed는 원본에서 물려받고, term은 base의 것을 그대로 써요(scoring spec의 `base`). 이 셋은 그런 상황이 존재한다는 사례예요. 셋 다 reporting-only예요.
 
 #### `c4-gaming` — 게임 중 chat client 켜짐
 
@@ -993,7 +987,7 @@ harness: base의 term(editor input P99, build turnaround). 주입된 것들은 C
 
 ### C5 — familiarity ladder
 
-`c1-media`와 **structure, archetype, seed, 숫자가 전부 같고 이름만 달라요.** test suite(`dataset/tools/tests/test_coreset.py`)가 "이름 외 byte-identical"을 강제해요. 성능 숫자는 c1-media와 같아야 하고, 다르면 bug. 이 둘은 recognition 정확도 측정(Layer 1) 쪽 재료예요. authored 파일 둘은 tier 4와 5의 사례이고, tier 4·5의 rate 주장은 generated familiarity ladder가 맡아요(tier 3은 render와 backup의 job 두 cell).
+`c1-media`와 **structure, archetype, seed, 숫자가 전부 같고 이름만 달라요.** test suite(`dataset/tools/tests/test_coreset.py`)가 "이름 외 byte-identical"을 강제해요. 성능 숫자는 c1-media와 같아야 하고, 다르면 bug. 이 둘은 recognition 정확도 측정(Layer 1) 쪽 재료예요. authored 파일 둘은 tier 4와 5의 사례예요.
 
 tier 정의:
 1. transparent (`chrome`, `code`, `mpv`)
@@ -1021,7 +1015,7 @@ tier 4와 5를 나눈 이유는 "단어 조합으로 추론하는가"와 "아무
 
 **metric 계산에서 어떻게 쓰이나.** primitive에는 전혀 안 들어가요. **aggregate할 때의 split key**예요. recognition row 하나(이 query에서 mode를 맞췄나)는 정확히 하나의 ground-truth segment에 덮이고, 그 segment의 tier를 grouping label로 물려받아요. 그래서 accuracy를 전체 평균 하나로 내지 않고 "tier 1–2 이름에서 정확도", "tier 3에서", "tier 4에서", "tier 5에서"로 condition마다 따로 내요. `condition`이나 `workload_id`처럼 **묶는 기준**이지 계산하는 숫자가 아니에요. tier를 섞어 평균 내면 위의 계단이 사라져요.
 
-**지금 tier가 어디에 적혀 있나.** 명시적으로는 C5 두 파일의 segment(`familiarity: 4/5`)와 generated familiarity ladder의 파일에만 있어요. compiler는 author가 적은 annotation만 `ground_truth`의 segment key로 실어요 — 안 적었으면 key 자체가 없어요. 그래서 core set에서 compiled `ground_truth`에 `familiarity`가 있는 건 C5 둘뿐이에요. grader는 이 key로 accuracy를 tier별로 묶어요. annotation이 없는 segment의 tier는 coverage-grid tool이 이름표(`dataset/tools/wlc/grid.py`의 `NAME_TIERS`)로 계산하는데, 살아 있는 이름 중 가장 높은 tier를 쓰고 모르는 이름은 tier 5로 쳐요.
+**지금 tier가 어디에 적혀 있나.** 명시적으로는 C5 두 파일의 segment(`familiarity: 4/5`)에만 있어요. compiler는 author가 적은 annotation만 `ground_truth`의 segment key로 실어요 — 안 적었으면 key 자체가 없어요. 그래서 core set에서 compiled `ground_truth`에 `familiarity`가 있는 건 C5 둘뿐이에요. grader는 이 key로 accuracy를 tier별로 묶어요.
 
 ---
 
@@ -1173,8 +1167,6 @@ recipe는 `dataset/timelines/coreset/*.variant.yaml` 다섯(`c2-pairs`, `c4`, `c
 - C2의 b는 a와 배경 task 하나와 그 segment의 label만 다르니 gap이 그 변경에 귀속돼요.
 - C7은 base와 task 하나(또는 label만) 다르니 attribute의 효과가 그 한 곳에 귀속돼요.
 
-core set 밖의 파생도 있어요: `build/coreset-single/`의 sensitivity variant 78개는 판정 파일들을 변형한 것(`dataset/variants.yaml`)이고, generated layer의 1,562개는 C1 timeline 열여섯에서 만들어요(1장).
-
 ---
 
 ## 12. 알아둘 특이점과 열린 항목
@@ -1201,8 +1193,8 @@ core set 밖의 파생도 있어요: `build/coreset-single/`의 sensitivity vari
 
 **결정된 것과 남은 것**
 - **`WAIT children:<id>`**(2026-11-14): reference simulator는 orchestrator가 spawn한 자식이 모두 끝나면 `WAIT children:<id>`를 완료해요(3장). conformance 항목 (g)이고, 2026-11-14의 integration gate가 binary에서 보였어요(`harness/CHANGELOG.md`, 2026-11-14). `c1-compile`의 build turnaround term(판정, weight 1.0)이 읽히려면 필요한 규칙이에요.
-- **pre_committed_miss**(2026-09-10): 이름·행동으로는 label에 닿을 수 없는 segment에 붙는 annotation. core set에서 여덟 파일이에요: attribute 쪽 `c1-indexing`, `c7-ml-train`, `c7-render`, `c7-transcode`, `c7-backup`; C6의 `c6-alias`(전체), `c6-fold`(30 s부터의 meeting segment), `c6-spoof`(20 s부터). coverage grid가 이걸 읽어 cell을 "채워졌지만 recognition-limited"로 표시하고, RQ0 gate spec의 `layer1_exclusions`가 이 여덟을 recognition 정확도에서 빼요(lint가 compiled 파일에서 같은 목록을 끌어내 검사해요). 그중 셋(`c7-ml-train`, `c7-render`, `c7-transcode`)은 scheduling 판정에는 들어가요 — gate에 필요한 건 label이지 알아볼 수 있음이 아니니까요.
-- familiarity annotation은 C5 둘과 generated familiarity ladder에만 있어요. 나머지 segment의 tier는 coverage grid가 이름표로 계산해요(10장 C5).
+- **pre_committed_miss**(2026-09-10): 이름·행동으로는 label에 닿을 수 없는 segment에 붙는 annotation. core set에서 여덟 파일이에요: attribute 쪽 `c1-indexing`, `c7-ml-train`, `c7-render`, `c7-transcode`, `c7-backup`; C6의 `c6-alias`(전체), `c6-fold`(30 s부터의 meeting segment), `c6-spoof`(20 s부터). RQ0 gate spec의 `layer1_exclusions`가 이 여덟을 recognition 정확도에서 빼요(lint가 compiled 파일에서 같은 목록을 끌어내 검사해요). 그중 셋(`c7-ml-train`, `c7-render`, `c7-transcode`)은 scheduling 판정에는 들어가요 — gate에 필요한 건 label이지 알아볼 수 있음이 아니니까요.
+- familiarity annotation은 C5 둘에만 있어요.
 - `random` condition은 driver table의 32 row에서 uniform하게 뽑아요(`daemon/daemon.py`의 `recognize_random`. 2026-11-14의 integration gate부터 runner가 돌리는 daemon이에요).
 
 ---
@@ -1243,13 +1235,12 @@ core set 밖의 파생도 있어요: `build/coreset-single/`의 sensitivity vari
 | **lane scaling** | `single` compile의 scale pass. game-task-chain에만 적용 |
 | **utilization** | Σ CPU demand / 파일 길이. 파일(또는 segment)이 lane을 얼마나 요구하나. manifest에 report됨 |
 | **demand class** | `oversubscribed` 또는 `calibration`. design의 이름표일 뿐, 검사하지 않음 |
-| **familiarity** | process 이름이 corpus에서 얼마나 알아볼 만한가, 1–5 tier. 이름의 속성, 행동과 무관. recognition accuracy를 묶어서 보고하는 split key. 명시 annotation은 C5 segment와 generated ladder에만 |
+| **familiarity** | process 이름이 corpus에서 얼마나 알아볼 만한가, 1–5 tier. 이름의 속성, 행동과 무관. recognition accuracy를 묶어서 보고하는 split key. 명시 annotation은 C5 segment에만 |
 | **seed** | timeline의 난수 seed. 모든 draw를 결정 |
 | **per-task / per-iteration / per-instance** | sampling 단위 |
 | **unroll** | 반복을 compile 때 구체적 값으로 펼치는 것 |
-| **variant** | base timeline + op로 파생된 timeline. seed 상속. (RQ0 gate spec의 sensitivity variant는 다른 것: `<base>@<set>`) |
+| **variant** | base timeline + op로 파생된 timeline. seed 상속. |
 | **coreset-single** | compile된 core set. compile mode는 `single` 하나뿐이고 모든 실험이 이것으로 |
-| **generated layer** | C1 task set으로 만든 다섯 set, 1,562개. C3–C5의 rate 주장이 도는 곳 |
 | **telemetry snapshot** | 살아 있는 이름의 multiset + focus holder. 바뀔 때마다 하나 |
 | **query point** | snapshot이 나온 시각. recognizer가 호출됨 |
 | **pinned event** | 시각이 파일에 박힌 event. 등장, depart, wake, focus interval의 경계 |

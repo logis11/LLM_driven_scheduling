@@ -10,10 +10,9 @@ Usage: compile.py [--check] [--jobs N] [--repo ROOT]
 Every artifact is written with its compile report beside it (`<id>.report.json`);
 the manifest pins both, and its `inputs` pin by content everything the compile
 reads besides the timelines: the library, the schema, the compiler's sources and
-the stimulus and replay streams (9.18 spec, decisions 5 and 8). Its `draws` name,
-per artifact, the recorded repeats each replayed entry replays: with the variants
-manifest's, the core side of each entry's pool, which the tuning set draws apart
-from and the generated sets draw from (13.3 spec, decisions 11 and 12).
+the stimulus and launch streams (9.18 spec, decisions 5 and 8). Its `draws` name,
+per artifact, the recorded repeats each replayed entry replays (13.3 spec,
+decisions 11 and 12).
 """
 
 import argparse
@@ -58,7 +57,7 @@ def report_bytes(report):
 
 def input_files(root):
     """The files the compile reads besides the timelines, pinned by content in the manifest's `inputs` (9.18 spec,
-    decision 5): the library, the schema, the compiler's sources, the stimulus, launch and replay streams (the launch
+    decision 5): the library, the schema, the compiler's sources, the stimulus and launch streams (the launch
     streams 9.23 B1), and the per-thread streams' registry, which pins each stream by its SHA-256 (13.3 spec, decision
     13; the streams themselves are fetched into dataset/threads/ and verified against it)."""
     dataset = root / "dataset"
@@ -69,7 +68,6 @@ def input_files(root):
     files += sorted((dataset / "tools" / "wlc").glob("*.py"))
     files += sorted((dataset / "stimulus").glob("*.jsonl"))
     files += sorted((dataset / "launch").glob("*.json.gz"))
-    files += sorted((dataset / "replay").glob("*.json.gz"))
     return files
 
 

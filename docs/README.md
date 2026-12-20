@@ -1,6 +1,6 @@
 # Docs index
 
-> Status: normative · Created 2026-08-27 · Updated 2026-12-19
+> Status: normative · Created 2026-08-27 · Updated 2026-12-20
 
 Prose only, organized by domain — one `##` section per area below, the full index table at the bottom. Statuses: **normative** (states what is; kept current) · **draft** (content real, form not final) · **record** (append-only history; never rewritten) · **memo** (a point-in-time note; never rewritten, a later fact appended as a dated correction). The research guidebook (`guidebook/vol-*`) carries no status header; its rows in the full index give the state its README lists for each volume (완성 complete, 초고 draft). Decision history lives in `_dev/archive/`; machine-read files live outside `docs/` (see the placement rule in `CLAUDE.md`).
 
@@ -19,15 +19,14 @@ A textbook series that teaches the whole research from zero operating-systems ba
 
 ## Dataset guidebook (`guidebook/dataset/`)
 
-Eight volumes on the workload dataset alone, end to end, in Korean with English terms, for a reader new to operating systems: every decision with its recorded reason, every count checked against the tree when written (2026-10-14), and in the docs-correction task (9.15) each volume's corrections checked against the 2026-10-17 tree; after 9.16 and Phase 9's end (2026-10-18), the passages still calling them in progress against 9.16's record and the 2026-10-20 tree; on 2026-10-31, each volume to that day's rebuilt dataset; on 2026-11-21, the passages Phases 10 and 11 overtook, against their records and the 2026-11-21 tree. Index and reading order: [guidebook/dataset/README.md](guidebook/dataset/README.md).
+Seven volumes on the workload dataset alone, end to end, in Korean with English terms, for a reader new to operating systems: every decision with its recorded reason, every count checked against the tree when written (2026-10-14), and in the docs-correction task (9.15) each volume's corrections checked against the 2026-10-17 tree; after 9.16 and Phase 9's end (2026-10-18), the passages still calling them in progress against 9.16's record and the 2026-10-20 tree; on 2026-10-31, each volume to that day's rebuilt dataset; on 2026-11-21, the passages Phases 10 and 11 overtook, against their records and the 2026-11-21 tree. Index and reading order: [guidebook/dataset/README.md](guidebook/dataset/README.md).
 
 - [guidebook/dataset/01-the-big-picture.md](guidebook/dataset/01-the-big-picture.md) — 공부용 (Korean): what the dataset is for, the three layers, the tree and pipeline, the sets at a glance, where the numbers come from, how the consumers read it
 - [guidebook/dataset/02-the-archetype-library.md](guidebook/dataset/02-the-archetype-library.md) — 공부용 (Korean): the 29 entries of `archetypes.yaml`, each field, each slice's entries with their measured values and decisions, the library's past and its stated limits
 - [guidebook/dataset/03-timeline-to-canonical-workload.md](guidebook/dataset/03-timeline-to-canonical-workload.md) — 공부용 (Korean): the timeline and canonical formats field by field, the compiler traced by hand, seeds and determinism, demand, lints, the format's history
-- [guidebook/dataset/04-the-coreset.md](guidebook/dataset/04-the-coreset.md) — 공부용 (Korean): the 32 cells, the seven groups, every one of the 51 files, the C7 derivation, the 78 variants, the coverage grid, 24 → 51
-- [guidebook/dataset/05-the-generated-layer.md](guidebook/dataset/05-the-generated-layer.md) — 공부용 (Korean): why a generated layer, `grids.yaml` and the generator, the five sets cell by cell, the manifests' grid records, how a generated file is scored
+- [guidebook/dataset/04-the-coreset.md](guidebook/dataset/04-the-coreset.md) — 공부용 (Korean): the 32 cells, the seven groups, every one of the 51 files, the C7 derivation, 24 → 51
 - [guidebook/dataset/06-grounding-measurement-verification.md](guidebook/dataset/06-grounding-measurement-verification.md) — 공부용 (Korean): citations and tags, the verification standard, the `meas-ci` campaigns and the stability rule, the 2026-09-13 findings, the audits, the slices as research
-- [guidebook/dataset/07-build-gate-manifests-ci-tests.md](guidebook/dataset/07-build-gate-manifests-ci-tests.md) — 공부용 (Korean): the seven manifests, blessing and pins, `make check` and the `--check` flags with worked failures, the `make` targets, CI and the runner, the test suites
+- [guidebook/dataset/07-build-gate-manifests-ci-tests.md](guidebook/dataset/07-build-gate-manifests-ci-tests.md) — 공부용 (Korean): the manifest, blessing and pins, `make check` and the `--check` flags with worked failures, the `make` targets, CI and the runner, the test suites
 - [guidebook/dataset/08-decision-chronicle.md](guidebook/dataset/08-decision-chronicle.md) — 공부용 (Korean): the decisions from the 2026-08-23 design meeting to 9.23, Phase 10's open items and 11.3's re-measurement and second bless, with their recorded reasons, the reversals, what is open
 
 ## Research
@@ -71,7 +70,7 @@ Reading order: background-guide → daemon-guide → data-contracts.
 
 How the dataset was designed and grounded. Reading order: building-plan → archetype-plan → interpretation-contract → the citation recipe in references.md. Developer README: `dataset/README.md`; machine registry: `dataset/sources.yaml`; release map (each measurement campaign's releases and their assets' hashes): `dataset/meas-releases.yaml`; the measurement tooling's map: `dataset/tools/meas/README.md`; licences: `LICENSE` (the code, MIT) and `dataset/LICENSE` (the dataset's data, CC-BY-NC-SA-4.0).
 
-- [workload/building-plan.md](workload/building-plan.md) — how the dataset is built: the core set and the generated layer, compiled in one lane-scaled mode (`single`), the naturalistic set in the backlog; build order
+- [workload/building-plan.md](workload/building-plan.md) — how the dataset is built: the core set, compiled in one lane-scaled mode (`single`), the naturalistic set in the backlog; build order
 - [workload/archetype-plan.md](workload/archetype-plan.md) — how one kind of program is specified and grounded, and the library's 29-entry inventory
 - [workload/measurement-overview.md](workload/measurement-overview.md) — how the measured archetypes' values are obtained: what each job runs and why, the stability rule and its exceptions, the checks, the literature, what the values claim
 - [workload/scenario-catalog.md](workload/scenario-catalog.md) — the scenarios (S1–S18) and the process names the dataset's files bind, each grounded for its existence only
@@ -171,8 +170,7 @@ Point-in-time notes. A memo's text is never rewritten: a later fact is appended 
 | [guidebook/dataset/01-the-big-picture.md](guidebook/dataset/01-the-big-picture.md) | 공부용: what the dataset is, its three layers, its tree, its sets, its consumers | draft |
 | [guidebook/dataset/02-the-archetype-library.md](guidebook/dataset/02-the-archetype-library.md) | 공부용: the 29 archetype entries, their fields, values, decisions and limits | draft |
 | [guidebook/dataset/03-timeline-to-canonical-workload.md](guidebook/dataset/03-timeline-to-canonical-workload.md) | 공부용: the two formats and the compiler, traced by hand | draft |
-| [guidebook/dataset/04-the-coreset.md](guidebook/dataset/04-the-coreset.md) | 공부용: every core-set file, the variants, the coverage grid, the set's history | draft |
-| [guidebook/dataset/05-the-generated-layer.md](guidebook/dataset/05-the-generated-layer.md) | 공부용: the generated layer's definition, generator, five sets, manifests and scoring | draft |
+| [guidebook/dataset/04-the-coreset.md](guidebook/dataset/04-the-coreset.md) | 공부용: every core-set file, the set's history | draft |
 | [guidebook/dataset/06-grounding-measurement-verification.md](guidebook/dataset/06-grounding-measurement-verification.md) | 공부용: grounding, the measurement campaigns, the verification standard, the findings and audits | draft |
 | [guidebook/dataset/07-build-gate-manifests-ci-tests.md](guidebook/dataset/07-build-gate-manifests-ci-tests.md) | 공부용: manifests, pins, the gate, make targets, CI, tests | draft |
 | [guidebook/dataset/08-decision-chronicle.md](guidebook/dataset/08-decision-chronicle.md) | 공부용: the dataset's decisions in date order, reversals, open items | draft |

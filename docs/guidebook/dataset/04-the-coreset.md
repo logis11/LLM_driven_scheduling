@@ -1,18 +1,18 @@
 # 4권 · 51개의 coreset: 파일마다 어떤 질문에 답하나
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-19
+> Status: draft · Created 2026-10-14 · Updated 2026-12-20
 
 **core set의 파일 하나하나는 무슨 상황을 적고, 어떤 label을 달고, 어떤 질문에 답하나.**
 
 ---
 
-이 권은 workload dataset 가운데 손으로 쓴 부분, 곧 core set을 파일 단위로 읽습니다. dataset 전체는 세 층으로 쌓여 있습니다. 맨 아래에는 프로그램 한 종류가 CPU 위에서 어떻게 행동하는지를 적은 archetype library(`dataset/archetypes.yaml`)가 있습니다. 그 위에 "어떤 프로그램들이 함께 도는가"를 적은 scenario catalog가 있고, 맨 위에 시간축 위에 상황을 배치한 timeline이 있습니다. core set은 이 맨 위층에서 사람이 직접 쓴 timeline 51개와, 그 timeline을 compile해서 나온 workload 파일 51개입니다. 다른 권들이 archetype이 무엇인지, compile이 timeline을 어떻게 event 목록으로 바꾸는지, 생성된 grid(generated layer)가 무엇을 늘어놓는지를 다룬다면, 이 권은 "그래서 이 51개 파일은 각각 무엇을 묻기 위해 거기 있는가"를 다룹니다.
+이 권은 workload dataset 가운데 손으로 쓴 부분, 곧 core set을 파일 단위로 읽습니다. dataset 전체는 세 층으로 쌓여 있습니다. 맨 아래에는 프로그램 한 종류가 CPU 위에서 어떻게 행동하는지를 적은 archetype library(`dataset/archetypes.yaml`)가 있습니다. 그 위에 "어떤 프로그램들이 함께 도는가"를 적은 scenario catalog가 있고, 맨 위에 시간축 위에 상황을 배치한 timeline이 있습니다. core set은 이 맨 위층에서 사람이 직접 쓴 timeline 51개와, 그 timeline을 compile해서 나온 workload 파일 51개입니다. 다른 권들이 archetype이 무엇인지, compile이 timeline을 어떻게 event 목록으로 바꾸는지를 다룬다면, 이 권은 "그래서 이 51개 파일은 각각 무엇을 묻기 위해 거기 있는가"를 다룹니다.
 
 core set의 조직 원리는 한 문장입니다. building plan(`docs/workload/building-plan.md` §3)은 "Every file exists to make a specific measurement possible; if a file's absence breaks no RQ, it doesn't belong."이라고 적습니다. 파일마다 측정 하나를 가능하게 만들려고 존재하고, 그 파일이 없어도 어떤 연구 질문도 깨지지 않는다면 그 파일은 있을 이유가 없다는 뜻입니다. 그래서 이 권은 파일마다 같은 질문을 던집니다. 이 파일은 어떤 상황을 적는가, 어떤 label을 다는가, 짝이나 base와 무엇이 다른가, compile하면 어떤 모양이 되는가, 그리고 그 모양을 정한 결정은 언제 누가 왜 내렸는가.
 
 웹 개발자의 세계에 빗대면 core set은 snapshot test 모음과 비슷합니다. 각 test는 하나의 동작을 고정된 입력으로 확인하고, test 이름만 봐도 무엇을 지키는지 알 수 있어야 합니다. core set의 파일 이름(`c1-office`, `c7-dev`, `c2-p1b`)도 그렇게 읽히도록 지어졌습니다. 다만 여기서 "기대값"은 scheduler의 출력이 아니라, 파일 안에 적힌 정답 label(`ground_truth`)입니다. recognizer는 그 정답을 보지 못한 채 process 이름만 보고 상황을 맞혀야 하고, scheduler 실험은 그 정답을 그대로 읽는 oracle 조건과 무작위 조건을 비교합니다.
 
-이 권은 2026-10-14의 tree를 기준으로 썼고, 2026-10-17에 그 뒤의 변화(sub-task 9.23이 정한 `c6-fold`·`c6-spoof`의 label과 program 끝의 규칙, sub-task 9.15가 timeline 머리 주석에 더한 생략 문장)에 맞춰 다시 셌습니다. 2026-10-31에는 그날의 두 rebuild(측정된 program 자신의 wake를 wake 사슬의 시작점에 따라 `timer:`와 `event:` channel로 나눈 것, 측정된 operation마다 가장 큰 run을 operation 창마다 한 번 싣는 것) 뒤의 build에서 파일별 수, 크기, utilization을 다시 읽었고, 날짜를 붙여 적은 수는 그대로 두었습니다. 2026-11-21에는 `cpu-batch` `python3`의 block 값 둘을 다시 잰 뒤의 rebuild로 byte 수가 바뀐 세 파일의 byte 수와, RQ0 run과 그 뒤의 기록이 낡게 만든 대목을 그날의 tree와 기록에 대조해 고쳤습니다. 파일 수, segment 수, compile된 event 수, byte 수, utilization은 모두 tree에서 shell 명령과 짧은 Python으로 직접 세었고, 셀 때마다 어디서 셌는지 적었습니다. 2026-10-14에 Phase 9 재구축 이전의 dataset을 묘사하던 문서들은 9.15가 고쳤습니다(13.8절).
+이 권은 2026-10-14의 tree를 기준으로 썼고, 2026-10-17에 그 뒤의 변화(sub-task 9.23이 정한 `c6-fold`·`c6-spoof`의 label과 program 끝의 규칙, sub-task 9.15가 timeline 머리 주석에 더한 생략 문장)에 맞춰 다시 셌습니다. 2026-10-31에는 그날의 두 rebuild(측정된 program 자신의 wake를 wake 사슬의 시작점에 따라 `timer:`와 `event:` channel로 나눈 것, 측정된 operation마다 가장 큰 run을 operation 창마다 한 번 싣는 것) 뒤의 build에서 파일별 수, 크기, utilization을 다시 읽었고, 날짜를 붙여 적은 수는 그대로 두었습니다. 2026-11-21에는 `cpu-batch` `python3`의 block 값 둘을 다시 잰 뒤의 rebuild로 byte 수가 바뀐 세 파일의 byte 수와, RQ0 run과 그 뒤의 기록이 낡게 만든 대목을 그날의 tree와 기록에 대조해 고쳤습니다. 파일 수, segment 수, compile된 event 수, byte 수, utilization은 모두 tree에서 shell 명령과 짧은 Python으로 직접 세었고, 셀 때마다 어디서 셌는지 적었습니다. 2026-10-14에 Phase 9 재구축 이전의 dataset을 묘사하던 문서들은 9.15가 고쳤습니다(11.8절).
 
 ---
 
@@ -28,10 +28,8 @@ core set의 조직 원리는 한 문장입니다. building plan(`docs/workload/b
 8. [8장 · C5 — familiarity ladder 두 개](#8장--c5--familiarity-ladder-두-개)
 9. [9장 · C6 — resolution limit 네 개](#9장--c6--resolution-limit-네-개)
 10. [10장 · C7 — attribute counterpart 열여섯 개](#10장--c7--attribute-counterpart-열여섯-개)
-11. [11장 · 78개의 sensitivity variant](#11장--78개의-sensitivity-variant)
-12. [12장 · coverage grid 읽는 법](#12장--coverage-grid-읽는-법)
-13. [13장 · 역사: 24개에서 51개까지, 그리고 낡은 문서들](#13장--역사-24개에서-51개까지-그리고-낡은-문서들)
-14. [14장 · 용어 정리](#14장--용어-정리)
+11. [11장 · 역사: 24개에서 51개까지, 그리고 낡은 문서들](#11장--역사-24개에서-51개까지-그리고-낡은-문서들)
+12. [12장 · 용어 정리](#12장--용어-정리)
 
 ---
 
@@ -109,7 +107,7 @@ CI matrix에 빗대면 이해가 쉽습니다. OS 셋, Node 버전 넷으로 mat
 
 ## 1.5 32개 cell을 전부 채운다는 결정
 
-이 요구는 처음부터 지켜진 것이 아닙니다. Phase 6(driver table 초안과 scoring spec을 만든 phase)의 pair review가 coverage grid를 다시 읽다가, core set이 32개 cell 중 17개만 담고 있다는 것을 찾았습니다. 특히 `background_wanted: false`인 segment가 둘(`c2-p1b`, `c2-p2b`)뿐이었습니다. 원인은 dataset을 점검하던 표가 mode × familiarity tier만 세고 attribute 축이 없었기 때문입니다. 이 이야기는 13장에서 자세히 다시 합니다.
+이 요구는 처음부터 지켜진 것이 아닙니다. Phase 6(driver table 초안과 scoring spec을 만든 phase)의 pair review가 core set이 32개 cell 중 17개만 담고 있다는 것을 찾았습니다. 특히 `background_wanted: false`인 segment가 둘(`c2-p1b`, `c2-p2b`)뿐이었습니다. 원인은 dataset을 점검하던 표가 mode × familiarity tier만 세고 attribute 축이 없었기 때문입니다. 이 이야기는 11장에서 자세히 다시 합니다.
 
 Phase 7 spec decision 1은 목표를 이렇게 적습니다. "All 32 driver-table cells are instanced in the coreset, each `false` cell as a one-diff pair of a same-mode `true` base." 32개 cell을 모두 채우되, 각 `false` cell은 같은 mode의 `true` base와 한 군데만 다른 pair로 만든다는 뜻입니다.
 
@@ -156,7 +154,7 @@ segment에는 `attributes` 밖에 `familiarity`(1–5의 정수)도 붙을 수 �
 
 > **왜 이렇게 정했나.** Phase 7 spec decision 3이 이런 cell을 "pre-committed miss in the C6 sense"로 배송한다고 정했습니다. archive가 적은 이유는 다음과 같습니다. "Scoring them would charge the model for a distinction no observer of names and behaviour could make; leaving them empty would break the all-32 target." 채점하면 어떤 관찰자도 할 수 없는 구분을 모델 탓으로 돌리게 되고, 비워 두면 32개 cell 목표가 깨진다는 뜻입니다. 이렇게 하면 cell은 채워지고, label을 직접 읽는 `oracle` 조건은 그 row의 scheduling 성능을 여전히 잴 수 있습니다. annotation 이름 `pre_committed_miss`는 7.1(grid에 attribute 축을 넣은 Phase 7 sub-task, 2026-09-10)의 chat 결정으로 생겼습니다. 기존 `initiated`로는 표시할 수 없었다고 archive는 적습니다. `c2-p3b`는 `scheduled`인데도 완전히 알아볼 수 있는 파일이었기 때문입니다.
 
-2026-10-17 tree에서 `pre_committed_miss: true`를 단 segment는 정확히 여덟 개입니다(`dataset/coverage-grid.json`의 `per_file`과 `dataset/tools/tests/test_grid.py`의 `MISS_CELLS`).
+2026-10-17 tree에서 `pre_committed_miss: true`를 단 segment는 정확히 여덟 개입니다.
 
 | 파일 | cell | 왜 닿을 수 없나 |
 |---|---|---|
@@ -195,8 +193,6 @@ tier 4와 5는 "말뭉치에서 기억해 내기"와 "단어 조합으로 추론
 - **가장 강한 이름 표 조건**(`strongest_name_table`) — catalogue와 같은 설계의 규칙 목록으로, dataset이 알려진 것으로 내세우는 소프트웨어를 모두 덮습니다. Family 3(등록되지 않은 소프트웨어)이나 tier 4–5의 지어낸 이름에는 규칙이 없습니다. 논문의 주장은 이 조건에 대한 비교가 지고(9.12 D115), C1 파일에서는 완벽하게 맞힐 것으로 기대되며, 이름 밖의 지식이 필요한 곳에서는 구조적으로 실패합니다.
 
 예전 문서들이 "whitelist"(실제 OS들이 쓰는 방식)라고 부르던 하나의 조건이 9.12 D6과 그 수정(D91, D105, D109, D115)으로 이 둘이 되었습니다(조건 id는 `harness/tools/harness/evaluator.py`와 `harness/guards/guard-spec.yaml`).
-
-segment의 tier는 대부분 annotation이 아니라 이름에서 자동으로 나옵니다. `dataset/tools/wlc/grid.py`의 `segment_tier` 함수가 그 segment에 살아 있는 모든 task의 이름(그리고 build orchestrator의 자식 이름, game chain의 member 이름과 `wineserver`)을 `NAME_TIERS` 표에서 찾아 **가장 높은(가장 불투명한)** tier를 고릅니다. 표에 없는 이름은 5가 됩니다. `familiarity` annotation이 있으면 그 값을 그대로 씁니다. 그래서 `c1-office`는 `soffice.bin` 하나 때문에 tier 2이고, `c1-compile`은 `cc1` 때문에 tier 3입니다.
 
 > **왜 이렇게 정했나.** 새 이름에 tier를 매기는 규칙은 9.10 D27(새 이름의 tier는 같은 프로그램이면 원래 tier를 지키고 새 프로그램이면 ladder 정의로 놓는다는 결정, 2026-10-01)이 정했습니다. 기록된 이유는 "no source ranks names; a corpus count would measure recall not transparency"입니다. 이름을 줄 세우는 출처가 없고, 말뭉치에서 이름이 나오는 횟수를 세면 투명성이 아니라 기억 정도를 재게 된다는 뜻입니다. 그래서 tier 배정은 design입니다.
 
@@ -242,7 +238,7 @@ core set 51개가 모두 같은 무게로 쓰이는 것은 아닙니다. 가장 
 
 - **idle class** — 프로그램이 스스로 "다른 일이 없을 때만 나를 돌려라"라고 선언하는 Linux의 scheduling policy(`SCHED_IDLE`)입니다. 이 dataset에서는 모든 task 기록에 `declared_class`(`normal` 또는 `idle`)로 실립니다.
 
-보고 파일 32개는 판정 파일이 아닌 core set 파일 전부입니다. RQ0 gate spec의 주석이 목록을 정리합니다. interactive·periodic C1(calibration 그룹) base, 따로 line을 가진 `c1-gaming`, idle pair(`c1-idle`, `c7-idle`), idle class 파일 여섯, `c7-mail`, `c7-media`, C3(transition arc 그룹)·C4(distractor injection 그룹)·C5(familiarity ladder 그룹)·C6(resolution limit 그룹), 그리고 bounding check용 `c2-p2a-idle`입니다. 그 밖에 판정 파일을 변형한 78개의 sensitivity variant가 있습니다. variant는 판정에 쓰이지 않고 민감도 line만 읽습니다(11장).
+보고 파일 32개는 판정 파일이 아닌 core set 파일 전부입니다. RQ0 gate spec의 주석이 목록을 정리합니다. interactive·periodic C1(calibration 그룹) base, 따로 line을 가진 `c1-gaming`, idle pair(`c1-idle`, `c7-idle`), idle class 파일 여섯, `c7-mail`, `c7-media`, C3(transition arc 그룹)·C4(distractor injection 그룹)·C5(familiarity ladder 그룹)·C6(resolution limit 그룹), 그리고 bounding check용 `c2-p2a-idle`입니다.
 
 > **코드로.** `rq0-gate.yaml`의 `layer1_exclusions`는 `[c1-indexing, c6-alias, c6-fold, c6-spoof, c7-backup, c7-ml-train, c7-render, c7-transcode]`입니다. 주석은 이 목록이 compile된 파일의 `pre_committed_miss` annotation에서 나오고 lint가 확인한다고 적습니다(`harness/tools/harness/evaluator.py`가 annotation을 가진 파일의 목록과 비교). 이 여덟 파일은 recognition 정확도(Layer 1)에서 빠집니다. 목록은 파일 단위이지만 채점자(`harness/tools/harness/grader.py`)가 빼는 것은 annotation이 붙은 segment의 query point라서, `c6-fold`와 `c6-spoof`의 0 s 점은 headline에 남습니다. 여덟 가운데 셋(`c7-ml-train`, `c7-render`, `c7-transcode`)은 판정 파일로 남고, 다섯은 보고 파일입니다. 주석의 이유는 "the gate needs labels, not recognizability"입니다. gate에 필요한 것은 label이지 알아볼 수 있음이 아니라는 뜻입니다.
 
@@ -432,7 +428,7 @@ work-conserving(일이 있으면 lane을 놀리지 않는) policy라면 어떤 �
 
 ## 3.2 일곱 그룹의 표
 
-파일 수와 segment 수는 2026-10-17 tree에서 셌습니다(`ls dataset/timelines/coreset/*.timeline.yaml | wc -l`은 51, `dataset/coverage-grid.json`의 `per_file`에서 그룹별 segment 합은 67).
+파일 수와 segment 수는 2026-10-17 tree에서 셌습니다(`ls dataset/timelines/coreset/*.timeline.yaml | wc -l`은 51).
 
 | 그룹 | 이름 | 파일 | segment | 맡는 질문 |
 |---|---|---|---|---|
@@ -445,7 +441,7 @@ work-conserving(일이 있으면 lane을 놀리지 않는) policy라면 어떤 �
 | C7 | attribute counterparts | 16 | 16 | 배경 작업이 원치 않는 것일 때 읽기가 뒤집히는가. mode마다 `false` cell 하나 |
 | 합 | | 51 | 67 | |
 
-segment 67개 가운데 66개가 32개 cell 위에 놓이고, `c6-dual`의 `ambiguous` 하나가 cell 밖에 놓입니다(`coverage-grid.json`의 `segments_total: 67`, `outside` 한 줄). 2026-10-14에는 66개였고, 9.23 D2가 `c6-spoof`를 20 s에서 둘로 나누어 67개가 되었습니다(9.23 D10).
+segment 67개 가운데 66개가 32개 cell 위에 놓이고, `c6-dual`의 `ambiguous` 하나가 cell 밖에 놓입니다. 2026-10-14에는 66개였고, 9.23 D2가 `c6-spoof`를 20 s에서 둘로 나누어 67개가 되었습니다(9.23 D10).
 
 질문 열의 문장은 `dataset/README.md`의 그룹 표를 줄여 옮긴 것입니다.
 
@@ -493,9 +489,8 @@ flowchart LR
 C3(transition arc 그룹)와 C4(distractor injection 그룹)와 C5(familiarity ladder 그룹)의 질문 열에 "존재 사례"라는 말이 나옵니다. 이 말은 2026-10-11 이후에 생겼습니다.
 
 - **existence case** — 이 프로젝트의 용어로, "이런 상황이 존재한다"는 것만 보여 주는 손으로 쓴 파일입니다. 비율이나 정확도 같은 통계적 주장을 싣지 않습니다.
-- **generated layer** — core set 옆에 서는 생성된 파일 집합입니다. C1(calibration 그룹)의 task set 16개를 규칙대로 조합하거나 이름을 바꿔 다섯 set(1,562개 파일)을 만듭니다. 모든 파일이 design이고, 요인 하나를 빠짐없이 늘어놓는 것이 목적입니다. 생성된 layer를 다루는 권에서 자세히 다룹니다.
 
-> **왜 이렇게 정했나.** 2026-10-10/11의 dataset audit(`_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md`)이 core set의 한계를 적었습니다. C3(transition arc 그룹)의 arc 셋은 segment 경계가 모두 합쳐 여덟 개쯤이고 순서 있는 mode 쌍을 많아야 한 번씩 볼 뿐이며, set 전체가 32개 cell 위의 segment 64개라서 전환 recognition(RQ1)이나 cell별 정확도, phase-shift 계열(RQ4)에 대한 통계적 주장을 싣지 못한다는 것입니다. audit의 "Direction taken on the open item"은 "A generated layer is added beside the core set; the core set stays."라고 적었고, 이것이 Phase 9 spec decision 9가 되었습니다. 비율을 주장하는 그룹마다 그 요인을 빠짐없이 늘어놓는 생성 set이 생기고, 손으로 쓴 파일은 존재 사례로 남습니다. 9.19 spec decision 8(C3 arc 셋은 바뀌지 않고 존재 사례가 된다는 결정, 2026-10-11)과 9.20 spec decision 4(C4(distractor injection 그룹) 파일 셋도 존재 사례라는 결정, 2026-10-12)가 그 적용입니다.
+> **왜 이렇게 정했나.** 2026-10-10/11의 dataset audit(`_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md`)이 core set의 한계를 적었습니다. C3(transition arc 그룹)의 arc 셋은 segment 경계가 모두 합쳐 여덟 개쯤이고 순서 있는 mode 쌍을 많아야 한 번씩 볼 뿐이며, set 전체가 32개 cell 위의 segment 64개라서 전환 recognition(RQ1)이나 cell별 정확도, phase-shift 계열(RQ4)에 대한 통계적 주장을 싣지 못한다는 것입니다. 손으로 쓴 파일은 존재 사례로 남습니다. 9.19 spec decision 8(C3 arc 셋은 바뀌지 않고 존재 사례가 된다는 결정, 2026-10-11)과 9.20 spec decision 4(C4(distractor injection 그룹) 파일 셋도 존재 사례라는 결정, 2026-10-12)가 그 적용입니다.
 
 - **RQ1** — 연구 제안서의 둘째 질문 "Reading the situation"입니다. 실행 중인 process의 이름(과 대략의 개수)만 보고 LLM이 컴퓨터의 용도를 맞힐 수 있는가를 묻습니다.
 - **RQ4** — 연구 제안서의 다섯째 질문 "Timing"입니다. LLM 추론은 수백 ms에서 수 초가 걸리고 scheduling 결정은 µs 단위인데, 상황이 얼마나 오래 지속되어야 semantic scheduling이 자기 지연을 갚는가를 묻습니다.
@@ -526,7 +521,7 @@ scoring spec 머리 주석에는 core set 설계와 직결되는 규칙이 둘 �
 
 C1(single-situation calibration 그룹)은 core set의 바닥입니다. 한 파일에 상황 하나, mode 하나, segment 하나입니다. building plan §3 C1은 그 역할을 "recognition floor; executor mapping sanity; and the honest baseline — **this is where the strongest name table (`strongest_name_table`) is expected to score perfectly**"라고 적습니다. recognition이 넘어야 할 바닥이고, mode가 scheduler 설정으로 제대로 옮겨지는지 확인하는 곳이며, 가장 강한 이름 표가 완벽하게 맞히는 것이 정상인 곳이라는 뜻입니다(1.9절). 여기서 그 표가 지면 그것은 표의 문제가 아니라 파일의 문제입니다. 같은 문장은 출하된 catalogue(`shipped_catalogue`)는 그렇지 않다고 덧붙입니다. 그 key로는 core 파일 50개 중 7개에서만 묶인 이름을 모두 덮기 때문입니다(9.12 D109).
 
-C1(calibration 그룹)에는 두 번째 역할도 있습니다. C1의 task set 16개는 다른 거의 모든 것의 재료입니다. C4(distractor injection 그룹), C5(familiarity ladder 그룹), C7(attribute counterpart 그룹), C6(resolution limit 그룹)의 셋이 C1 파일에서 파생되고, generated layer의 1,562개 파일도 이 16개 task set만으로 조합됩니다. 그래서 C1 파일 하나의 task 구성은 "이 mode를 하나의 task set으로 대표하면 이렇다"는 dataset 전체의 약속이 됩니다.
+C1(calibration 그룹)에는 두 번째 역할도 있습니다. C1의 task set 16개는 다른 거의 모든 것의 재료입니다. C4(distractor injection 그룹), C5(familiarity ladder 그룹), C7(attribute counterpart 그룹), C6(resolution limit 그룹)의 셋이 C1 파일에서 파생됩니다. 그래서 C1 파일 하나의 task 구성은 "이 mode를 하나의 task set으로 대표하면 이렇다"는 dataset 전체의 약속이 됩니다.
 
 ## 4.2 열여섯 개가 된 내력
 
@@ -640,7 +635,7 @@ segment 0–60 s `dev`, `true`, `[S11]`. input 2–58 s, focus 0–60 s.
 
 **compile된 모양.** arrive 1개, wake 6,648개(timer 6,443, event 19, input 186), 864,736 byte, utilization 0.3319. 2장의 worked example입니다.
 
-**짝과 파생.** `c7-dev`. `c7-dev`는 RQ0의 판정 파일이고 trace-replay variant(11장)의 대상이기도 합니다.
+**짝과 파생.** `c7-dev`. `c7-dev`는 RQ0의 판정 파일입니다.
 
 **정한 결정.** Phase 7 spec decision 8, `c2-p1a` segment 0에서 편집기만 들어 올림(2026-09-10, seed 107).
 
@@ -962,7 +957,7 @@ scoring spec의 C2(intent pair 그룹) term은 두 번째 segment, 곧 60 s부�
 
 RQ0 gate에서는 normal-class 절반 넷(`c2-p1a`, `c2-p2a`, `c2-p2b`, `c2-p3a`)이 판정 파일이고, idle class job을 담은 `c2-p1b`, `c2-p3b`와 bounding 파일 `c2-p2a-idle`이 보고 파일입니다. 그 밖에 guard spec(`harness/guards/guard-spec.yaml`)의 `c2_pair` guard가 세 쌍을 따로 봅니다. 9.14 decision 7은 이 guard가 두 파일의 실제 적용된 설정을 다른 segment 위에서 항목별로 비교하고, `oracle`과 recognition 조건에서 두 설정 순서가 같으면 실패로 본다고 정했습니다. 같은 결정은 "a C2 pair is a recipe variant that changes a segment's label, so the idle variant is not one and the list stays at three"라고 적습니다. label을 바꾸지 않는 `c2-p2a-idle`은 C2(intent pair 그룹) pair가 아닙니다.
 
-RQ0 gate spec의 민감도 line 가운데 `seg1-30s`와 `seg1-120s`는 네 판정 C2(intent pair 그룹) 파일의 segment 0을 30 s와 120 s로 바꿔 봅니다. 이유는 "the C2 pairs' first segment, the one authored length a judging file has (60 s, design, 9.10 D31)"입니다. 판정 파일의 길이 가운데 측정된 job의 CPU 총량이 아닌, 손으로 정한 길이는 이것뿐이기 때문입니다(11장).
+RQ0 gate spec의 민감도 line 가운데 `seg1-30s`와 `seg1-120s`는 네 판정 C2(intent pair 그룹) 파일의 segment 0을 30 s와 120 s로 바꿔 봅니다. 이유는 "the C2 pairs' first segment, the one authored length a judging file has (60 s, design, 9.10 D31)"입니다. 판정 파일의 길이 가운데 측정된 job의 CPU 총량이 아닌, 손으로 정한 길이는 이것뿐이기 때문입니다.
 
 ---
 
@@ -991,7 +986,7 @@ input은 editor 2–97.435 s, focus는 editor 0–99.435 s. `meta.demand`는 적
 - 9.10 D80(P1(training run 대 indexer 쌍)의 segment 1은 두 파일 모두 index의 CPU 총량만큼이라는 결정, 2026-10-03). 이유: 예전의 120 s segment 1에서는 index가 약 110 s까지 끝나서, `c2-p1b`의 `false` label이 원치 않는 작업 없이 약 70 s를 버티게 됩니다. 쌍의 diff는 하나여야 하므로 두 파일의 segment 1 길이는 같아야 하고, 그 길이는 짧은 쪽 job(index, 39.435 s)이 정합니다.
 - 9.10 D86(P1(training run 대 indexer 쌍)의 segment 1은 index의 CPU 총량을 지키고 `c2-p1a`는 training 전체를 묶는다는 결정, 2026-10-03). changelog는 이 결정이 9.10 D17의 "no `total_work` describes part of a job"은 지키지만 "lengths follow the job"은 `c2-p1a`에서 지키지 않는다고 명시합니다. training 길이에 맞추면 `c2-p1b`의 `false`가 약 1,335 s 동안 원치 않는 작업 없이 서 있게 되기 때문입니다. 그래서 이 파일에는 끝난 training job이 없고, 9.14는 이 job에 turnaround 대신 progress term을 주었습니다.
 
-**채점.** 편집기 `input_latency` P99(window 60–99.435 s, 1.0)와 training의 progress(0.5). RQ0 판정 파일이고, 민감도 variant가 일곱 개 붙습니다(venue 둘, seg1 둘, corner 둘, replay 하나; 11장). `c2-p2a`와 `c2-p2b`는 chain 둘이 더해져 여덟 개씩입니다.
+**채점.** 편집기 `input_latency` P99(window 60–99.435 s, 1.0)와 training의 progress(0.5). RQ0 판정 파일입니다.
 
 ### `c2-p1b` — 로그인 때 저절로 돈 첫 index
 
@@ -1171,7 +1166,7 @@ segment 1은 60–791 s `backup`, `background_wanted: true`, `initiated: schedul
 
 C3(transition arcs 그룹)는 한 파일 안에서 상황이 바뀌는 모습을 보여 줍니다. building plan §3 C3는 이 파일들을 "Multi-segment sequences whose boundaries are real label changes (query points that must flip)"라고 적습니다. segment 경계가 진짜 label 변화이고, 그 경계의 query point에서 recognizer의 답이 바뀌어야 합니다.
 
-처음에는 이 세 파일이 전환 recognition을 재는 도구였습니다. 2026-10-11 이후의 역할은 존재 사례입니다. building plan은 "Role (restated 2026-10-11): existence cases — transitions of these shapes, in these orders, occur."라고 적고, 비율 주장(경계에서의 recognition 지연과 정확도, 방향, 순서 있는 모든 mode 쌍, 낡은 설정의 비용)은 generated layer의 transition grid와 return grid의 몫이라고 덧붙입니다. 이유도 적혀 있습니다. "the three arcs hold seven boundaries in all (`c3-workday` three, `c3-evening` and `c3-creation` two each), each ordered pair at most once, and carry no statistical claim." 세 arc를 합쳐 경계가 일곱 개이고 순서 있는 쌍마다 많아야 한 번이니 통계적 주장을 실을 수 없다는 뜻입니다.
+처음에는 이 세 파일이 전환 recognition을 재는 도구였습니다. 2026-10-11 이후의 역할은 존재 사례입니다. building plan은 "Role (restated 2026-10-11): existence cases — transitions of these shapes, in these orders, occur."라고 적습니다. 이유도 적혀 있습니다. "the three arcs hold seven boundaries in all (`c3-workday` three, `c3-evening` and `c3-creation` two each), each ordered pair at most once, and carry no statistical claim." 세 arc를 합쳐 경계가 일곱 개이고 순서 있는 쌍마다 많아야 한 번이니 통계적 주장을 실을 수 없다는 뜻입니다.
 
 > **왜 이렇게 정했나.** 9.19 spec decision 8(손으로 쓴 arc는 그대로 두고 존재 사례로 삼는다는 결정, 2026-10-11)은 "`c3-workday`, `c3-evening` and `c3-creation` are unchanged, their pins unchanged; their role is existence cases"라고 적습니다. 파일은 바꾸지 않고 역할만 다시 정했기 때문에 hash도 RQ0 gate spec의 pin도 그대로입니다.
 
@@ -1218,8 +1213,6 @@ scoring spec의 C3(transition arc 그룹) term은 task별입니다. 주석은 "P
 input은 browser 2–58 s, writer 62–118 s, mailer 1,487–1,543 s. focus는 browser 0–60 s, writer 60–1,485 s, mailer 1,485–1,545 s. operation은 `page-load` 30 s, `send` 1,525 s입니다. build 동안(120–1,485 s)에는 input 창이 없지만 focus는 writer에 남습니다. 9.17의 authoring 규칙("does not leave when typing stops")이 그대로 적용된 모습입니다.
 
 **compile된 모양.** arrive 8개, spawn table 17,448개, wake 95,689개(timer 81,196, event 14,287, input 206), 19,159,698 byte, utilization 0.8894(segment별 0.003, 0.0052, 0.9596, 1.0638). query point는 0 s, 60 s, 120 s, 1,485 s, 1,545 s의 다섯입니다.
-
-mail segment가 tier 3인 이유는 grid의 규칙 때문입니다. `make`는 `depart`가 없는 finite task라서, grid는 도착 뒤의 모든 segment에 그 이름(과 자식 이름 `cc1`)을 셉니다. build가 실제로는 1,485 s 전에 끝나도 마찬가지입니다. telemetry도 같습니다. 위의 query point 표를 보면 1,485 s snapshot에 `cc1 ×2908`이 그대로 있습니다. 9.21 D2의 기록은 이 관례를 "the segment after a batch mode departs … still counts the finished job's names … The core set's table has the same convention; left as is"라고 적습니다.
 
 **정한 결정.**
 - 9.10 D29: 순서는 design, CpsMark+ CA workflow는 존재 근거.
@@ -1310,7 +1303,7 @@ C4(distractor injection 그룹)는 상황과 상관없는 process가 중간에 �
 
 building plan §3 C4(distractor injection 그룹)는 세 파일을 "Clones of C1 files with a label-invariant process injected mid-segment"라고 적고, 깨끗한 원본과 짝지어 2026-08-23 Q7의 "within-segment distractor-robustness as a **paired measurement**"를 준다고 적습니다. calibration 그룹의 원본과 C4 파일은 끼어든 task 하나만 다르고 label은 같습니다.
 
-세 파일의 역할은 2026-10-12에 존재 사례로 바뀌었습니다. 9.20 spec decision 4(손으로 쓴 distractor injection 파일은 존재 사례라는 결정)는 "their injection at 30 s within one segment is not the cell's shape"라고 이유를 적습니다. generated layer의 distractor grid에서 한 cell은 60 s짜리 segment 둘이고, 끼어드는 set은 60 s에 도착해서 끝까지 머뭅니다. 손으로 쓴 C4 파일은 한 segment 안의 30 s에 끼어드니 그 모양이 아닙니다. 같은 결정은 `c4-compile`을 "the authored precedent of the cell compile ← browsing"으로 기록합니다.
+세 파일의 역할은 2026-10-12에 존재 사례로 바뀌었습니다. 9.20 spec decision 4(손으로 쓴 distractor injection 파일은 존재 사례라는 결정)는 "their injection at 30 s within one segment is not the cell's shape"라고 이유를 적습니다. 같은 결정은 `c4-compile`을 "the authored precedent of the cell compile ← browsing"으로 기록합니다.
 
 > **왜 이렇게 정했나.** audit(2026-10-10/11)의 "C4 direction"이 distractor를 어떤 축으로 늘어놓을지 정했습니다. "The distractor's Layer 1 axis is the name's relation to the vocabulary, not its CPU behaviour: another mode's foreground program …, a program outside the vocabulary …, an unknown name (C5's axis). CPU behaviour is a Layer 2 axis, read on the same files." recognition(Layer 1)에서 distractor를 가르는 것은 CPU 행동이 아니라 이름이 vocabulary와 맺는 관계라는 뜻입니다. 다른 mode의 foreground 프로그램, vocabulary 밖의 프로그램, 모르는 이름의 셋입니다. 세 C4(distractor injection 그룹) 파일을 이 축에 놓으면 `c4-compile`(Chrome, 다른 mode인 browsing의 프로그램), `c4-gaming`(Element, vocabulary 밖), `c4-office`(7z, vocabulary 밖)입니다.
 
@@ -1399,7 +1392,7 @@ C5(familiarity ladder 그룹)는 process 이름이 덜 알아볼 만해질 때 r
 
 이 그룹이 연구에서 중요한 이유는 이름 표와의 대비입니다. building plan은 "Neither name-table condition — the shipped catalogue (`shipped_catalogue`) nor the strongest name table (`strongest_name_table`) — carries a rule for the invented names of tiers 4–5; the strongest name table's structural zero there is the headline contrast"라고 적습니다(1.9절). 이름 표는 존재하지 않는 이름을 결코 맞힐 수 없지만, 언어모델은 `video-playback-`처럼 단어가 뜻을 드러내는 이름(tier 4)에서는 추론할 수 있을지 모릅니다. tier 5(`qzvd`)에서는 누구도 이름으로는 알 수 없습니다.
 
-core set에 남은 C5(familiarity ladder 그룹) 파일은 둘, 곧 `c1-media`를 tier 4와 tier 5로 바꾼 것입니다. 2026-10-12 이후 이 둘도 존재 사례입니다. building plan은 "The two authored files, `c1-media` at tiers 4 (`c5-t4`) and 5 (`c5-t5`), are existence cases"라고 적습니다. 비율은 generated layer의 familiarity ladder(66개 파일)가 맡습니다. ladder는 열여섯 mode 모두를 tier 4와 5로 늘어놓고, tier 3은 render와 backup의 두 cell에만 둡니다. 그 두 mode의 job이 측정에서 뜻을 드러내지 않는 자기 자식의 이름(`melt-7`, `duplicity`)으로 돌았기 때문입니다(`dataset/grids.yaml`의 `familiarity-ladder`, 8.2절).
+core set에 남은 C5(familiarity ladder 그룹) 파일은 둘, 곧 `c1-media`를 tier 4와 tier 5로 바꾼 것입니다. 2026-10-12 이후 이 둘도 존재 사례입니다. building plan은 "The two authored files, `c1-media` at tiers 4 (`c5-t4`) and 5 (`c5-t5`), are existence cases"라고 적습니다.
 
 ## 8.2 `c5-t3`가 C5를 떠난 이유
 
@@ -1407,7 +1400,7 @@ core set에 남은 C5(familiarity ladder 그룹) 파일은 둘, 곧 `c1-media`�
 
 > **왜 이렇게 정했나.** audit(2026-10-10/11)의 "C5 direction"이 tier 3의 정의를 바로잡았습니다. "Tier 3 is the program's own real name that carries no meaning … The present C5 tier-3 files, a real name of another program standing in (an indexer's name on a player), move to C6 as the name-collision limit." tier 3은 프로그램 **자신의** 실제 이름이 뜻을 드러내지 않는 경우인데, `c5-t3`는 다른 프로그램의 실제 이름을 빌려 붙인 것이라 낯선 이름이 아니라 이름 충돌이라는 뜻입니다. 9.20 spec decision 8(`c5-t3`가 `c6-alias`가 된다는 결정, 2026-10-12)이 이것을 실행했습니다. recipe를 `c5.variant.yaml`에서 `c6.variant.yaml`로 옮기고, segment의 `familiarity: 3`을 빼고 `spoof: true`와 `pre_committed_miss: true`를 더했으며, task와 archetype과 seed(104)는 그대로 두었습니다. 9.20 D8은 core set을 다시 build했을 때 51개 artifact 가운데 50개가 byte 단위로 같았고, `c5-t3`의 artifact가 `c6-alias`의 것으로 바뀌었다고 기록합니다. 9장에서 `c6-alias`를 다룹니다.
 
-tier 3의 진짜 예는 이제 C1(calibration 그룹) 파일과 generated ladder에 있습니다. 9.20 spec decision 6은 compile(`cc1`), indexing(`tracker-miner-f`), gaming(chain member 이름)의 C1 파일이 이미 tier 3의 cell이라고 적고, render(`kdenlive_render` → `melt-7`)와 backup(`deja-dup` → `duplicity`) 두 cell을 생성 ladder에 더했습니다. 측정 기록에서 그 mode의 job이 실제로 그 불투명한 이름의 자식 process로 돌았기 때문입니다(`melt-7`은 render CPU의 99.6 %, `duplicity`는 backup CPU의 57 %).
+tier 3의 진짜 예는 이제 C1(calibration 그룹) 파일에 있습니다. 9.20 spec decision 6은 compile(`cc1`), indexing(`tracker-miner-f`), gaming(chain member 이름)의 C1 파일이 이미 tier 3의 cell이라고 적습니다.
 
 ## 8.3 C5의 채점과 RQ0에서의 역할
 
@@ -1717,23 +1710,23 @@ photo, video-edit, render, transcode, backup은 GIMP와 Kdenlive라 keystroke가
 
 파일마다 다른 점은 이렇습니다.
 
-**`c7-browsing`.** renderer 넷도 26.385 s에 떠납니다. page load가 13.1925 s로 옮겨졌고, 그 안에 떨어진 keystroke 여섯 개가 빠졌습니다(10.5절). RQ0 판정 파일이고, venue variant 둘, corner variant 둘, trace-replay variant 하나가 붙습니다(11장).
+**`c7-browsing`.** renderer 넷도 26.385 s에 떠납니다. page load가 13.1925 s로 옮겨졌고, 그 안에 떨어진 keystroke 여섯 개가 빠졌습니다(10.5절). RQ0 판정 파일입니다.
 
-**`c7-office`.** base의 task 넷(writer, browser, renderer ×4, mail)이 모두 26.385 s에 떠납니다. operation이 없습니다. 판정 파일이고 venue 둘, corner 둘의 variant가 붙습니다.
+**`c7-office`.** base의 task 넷(writer, browser, renderer ×4, mail)이 모두 26.385 s에 떠납니다. operation이 없습니다. 판정 파일입니다.
 
 **`c7-mail`.** 이 파일만 keystroke가 하나도 없습니다. `c1-mail`의 keystroke 35개가 모두 45.9–53.1 s에 있기 때문입니다. 그래서 9.14 decision 2의 2026-10-09 수정이 이 파일을 판정에서 뺐습니다. 기록된 이유는 "its only term cannot read keystroke latency; it is reporting-only with its term read on the mailer's own wakes"입니다. scoring spec도 이 파일만 `base`를 선언하지 않고 mailer 자신의 wake를 읽는 term(`app_latency`)을 따로 둡니다("no `base`, the terms differ"). 기각된 안도 적혀 있습니다. 파일을 다시 자르는 것(dataset 변경이고 compiler에 없는 replay offset 연산이 필요)과, 두 파일 모두를 mailer 자신의 wake로 읽는 것입니다. 결과로 mail mode의 attribute 짝은 측정되지 않습니다.
 
-**`c7-dev`.** 2장의 worked example입니다. 판정 파일이고 venue 둘, corner 둘, replay 하나가 붙습니다.
+**`c7-dev`.** 2장의 worked example입니다. 판정 파일입니다.
 
-**`c7-photo`.** unsharp mask가 13.1925 s로 옮겨졌습니다. keystroke 흐름이 없으므로 term은 GIMP의 `app_latency` P99입니다. 판정 파일이고 venue variant 둘이 붙습니다.
+**`c7-photo`.** unsharp mask가 13.1925 s로 옮겨졌습니다. keystroke 흐름이 없으므로 term은 GIMP의 `app_latency` P99입니다. 판정 파일입니다.
 
-**`c7-meeting`.** 통화 task(`voice`, `chrome`)와 upgrade 둘입니다. 9.14 decision 2가 이 파일을 다시 판정에 넣었습니다. 기록된 이유는 "the measured call's cycle runs consume the boot slice in about a fifth of its cycles, so the tie with the boot default that moved it out in 8.8 no longer holds"였습니다. "about a fifth"는 `cycle_run`의 분위 표(p1부터 p99.9까지 열 점)를 십분위로 읽은 값이어서, 9.16 D1(2026-10-17, `c7-meeting`을 판정 파일로 두고 이유를 맞는 수치로 다시 적은 결정)이 이유를 다시 적었습니다. 9.16 D1은 측정된 통화의 cycle이 약 스무 번에 한 번(측정된 표에서 4.9 %, compile된 파일에서 5.5 %) 10 ms slice를 다 쓴다고 적었습니다. 이것은 burst 하나를 slice와 견준 읽기입니다. 한 level에서 쓴 CPU는 burst를 넘어 boost까지 쌓이므로(OSTEP §8.4의 Rule 4), 2026-10-31에 이유를 boost 구간당 CPU로 다시 적었습니다. 통화는 100 ms boost 구간마다 CPU를 평균 23.9 ms 써서, 고정 설정 아래에서 boost 구간의 97 %에서 강등되고 작업의 20 %가 마감을 놓칩니다(reference simulator). 그래서 boot 기본 설정과의 동률이 깨졌습니다. 다만 RQ0 gate spec의 note는 "the cap axis is inert and the gap reads EDF against the drawn algorithm"이라고 적습니다. EDF는 deadline class인 통화를 상한과 상관없이 먼저 돌리므로, 이 파일의 gap은 attribute row의 차이(상한)가 아니라 mode recognition(EDF냐 아니냐)을 읽습니다. venue variant 둘과 trace-replay variant 하나가 붙습니다.
+**`c7-meeting`.** 통화 task(`voice`, `chrome`)와 upgrade 둘입니다. 9.14 decision 2가 이 파일을 다시 판정에 넣었습니다. 기록된 이유는 "the measured call's cycle runs consume the boot slice in about a fifth of its cycles, so the tie with the boot default that moved it out in 8.8 no longer holds"였습니다. "about a fifth"는 `cycle_run`의 분위 표(p1부터 p99.9까지 열 점)를 십분위로 읽은 값이어서, 9.16 D1(2026-10-17, `c7-meeting`을 판정 파일로 두고 이유를 맞는 수치로 다시 적은 결정)이 이유를 다시 적었습니다. 9.16 D1은 측정된 통화의 cycle이 약 스무 번에 한 번(측정된 표에서 4.9 %, compile된 파일에서 5.5 %) 10 ms slice를 다 쓴다고 적었습니다. 이것은 burst 하나를 slice와 견준 읽기입니다. 한 level에서 쓴 CPU는 burst를 넘어 boost까지 쌓이므로(OSTEP §8.4의 Rule 4), 2026-10-31에 이유를 boost 구간당 CPU로 다시 적었습니다. 통화는 100 ms boost 구간마다 CPU를 평균 23.9 ms 써서, 고정 설정 아래에서 boost 구간의 97 %에서 강등되고 작업의 20 %가 마감을 놓칩니다(reference simulator). 그래서 boot 기본 설정과의 동률이 깨졌습니다. 다만 RQ0 gate spec의 note는 "the cap axis is inert and the gap reads EDF against the drawn algorithm"이라고 적습니다. EDF는 deadline class인 통화를 상한과 상관없이 먼저 돌리므로, 이 파일의 gap은 attribute row의 차이(상한)가 아니라 mode recognition(EDF냐 아니냐)을 읽습니다.
 
-**`c7-gaming`.** chain과 Steam client가 26.385 s에 떠납니다. 판정 파일이고, 9.14 decision 2와 RQ0 gate spec note는 `c7-meeting`과 같은 이유로 "the gap reads EDF against the drawn algorithm"이라고 적습니다. venue 둘, chain scale 둘, corner 둘의 variant가 붙습니다(11장).
+**`c7-gaming`.** chain과 Steam client가 26.385 s에 떠납니다. 판정 파일이고, 9.14 decision 2와 RQ0 gate spec note는 `c7-meeting`과 같은 이유로 "the gap reads EDF against the drawn algorithm"이라고 적습니다.
 
 **`c7-media`.** 판정 파일이 아닙니다. 9.14 decision 2의 이유는 "a 32 ms worst case against a 33.3 ms period, a 1.3 ms margin stated"였습니다. 영상 player의 최악 cycle 16.0 ms에 boot MLFQ가 강등 뒤에 줄 수 있는 20 ms Q1 slice 한 번을 더한 값인데, 이 합은 36 ms라 33.3 ms 주기를 넘습니다(2026-10-31에 바로잡음). 지금의 이유는 compile된 파일에서 나옵니다. 그 최악 영상 cycle은 7.28 ms이고, reference simulator에서 고정 설정 아래 영상 player는 boost 구간의 88 %에서 강등되지만 어느 player도 마감을 놓치지 않습니다. 그래서 어떤 row에서도 headroom이 없습니다.
 
-**`c7-video-edit`.** preview render가 13.1925 s로 옮겨졌습니다. term은 Kdenlive의 `app_latency` P99입니다. 판정 파일이고 venue variant 둘이 붙습니다.
+**`c7-video-edit`.** preview render가 13.1925 s로 옮겨졌습니다. term은 Kdenlive의 `app_latency` P99입니다. 판정 파일입니다.
 
 **`c7-idle`.** 세션 process 넷이 upgrade 옆에 남습니다. focus가 없고 scoring 항목도 없습니다. 이 파일에는 세 결정이 얽혀 있습니다.
 
@@ -1773,7 +1766,7 @@ recipe의 연산:
 - 9.10 D56(`c7-compile`은 base의 앞 C초이고 module build가 0 s부터 사용자의 build 자리에 온다는 결정, 2026-10-02). 이유: build가 2 s에 오면 처음 2 s가 label 없이 남고, base 길이(약 23분)로 두면 label이 약 19분 동안 원치 않는 일 없이 서 있게 됩니다.
 - 9.10 D59(DKMS campaign이 26 landing에서 안정, 2026-10-02). C = 225.458 s는 이 파일의 seed로 compile한 build의 CPU 225.4586 s를 ms 단위로 내림한 값입니다. `meas-ci:background:2026-10-02`.
 
-**채점.** 편집기 P99(input) 하나. 원치 않는 build에는 term이 없습니다. RQ0 판정 파일이고 venue 둘, corner 둘의 variant가 붙습니다. corner variant는 DKMS 꼬리의 block 값(±8.35 %)을 움직입니다.
+**채점.** 편집기 P99(input) 하나. 원치 않는 build에는 term이 없습니다. RQ0 판정 파일입니다.
 
 > **코드로.** 2026-10-10 audit은 시뮬레이터 loader가 spawn table 안의 자식이 다른 자식을 깨우는 WAKE를 거부한다고 적었습니다(`simulator/src/sim.cpp:874-904`). object job의 여섯 process가 부모-자식 순서로 WAIT/WAKE를 주고받기 때문입니다(9.6 D19). 거부되던 파일은 `c1-compile`, `c7-compile`(둘 다 판정 파일), `c3-workday`, `c4-compile`, `c6-dual`이고, compile을 품은 generated 파일도 같은 이유로 거부되었습니다. audit은 `c7-compile`의 자식 대상 WAKE를 25,269개, `c1-compile`의 것을 43,620개로 셉니다. 고치는 쪽은 시뮬레이터이고 데이터는 그대로입니다. 2026-10-15의 9.23 D14가 compile 안의 lint에 spawn된 자식의 WAKE 대상이 풀리는지 확인하는 규칙을 넣었지만, 그 lint는 시뮬레이터의 거부를 바꾸지 않았습니다. 2026-10-17의 Phase 9 최종 memo(`_dev/archive/2026-10-17-workload-dataset-rebuild.md`)가 이 거부를 인경민에게 알리고 loader를 고쳐 달라고 부탁했습니다. 인경민이 2026-10-21에 시뮬레이터의 stage W로 고쳤습니다. loader가 spawn table의 자식을 WAKE 대상으로 받고, 자식이 fork되기 전에 온 wake는 보관했다가 태어날 때 넘깁니다(`simulator/memo/memo_261021.md` Part E; RQ0 gate spec의 conformance 항목 (i)).
 
@@ -1831,19 +1824,19 @@ job은 바뀌지 않습니다. 같은 `file-indexer`, 같은 이름 `tracker-min
 
 base `c1-ml-train`의 앞 C = 1,389.885 s. training(`python`, `cpu-batch` `python3`)이 0 s에 도착하고 편집기가 1,389.885 s에 떠납니다. segment `ml-train`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S11, S12]`. input 2–1,387.885 s(`slice_of` 2–1,610 s). arrive 2개, wake 158,589개(timer 156,109, event 727, input 1,753), 20,825,678 byte, utilization 1.1405. query point 0 s, 1,389.885 s.
 
-C는 9.10 D90의 CPU 총량이고, 길이 형식은 recipe가 적듯 "D78's form"입니다. 편집기 P99(input) 하나로 채점됩니다. RQ0 판정 파일이며 `layer1_exclusions`에 들어 있습니다. venue 둘, corner 둘의 variant가 붙고, corner는 training run의 두 block 값(`python3_run` ±5.89 %, `python3_block` ±2.15 %, 2026-11-21에 11.3이 107 repeat로 다시 잰 반폭)을 움직입니다.
+C는 9.10 D90의 CPU 총량이고, 길이 형식은 recipe가 적듯 "D78's form"입니다. 편집기 P99(input) 하나로 채점됩니다. RQ0 판정 파일이며 `layer1_exclusions`에 들어 있습니다.
 
 ### `c7-render`
 
 base `c1-render`의 앞 C = 16.341 s, 뽑힌 반복의 CPU 총량(13.3 changelog D34). export(`kdenlive_render`)가 0 s에 도착하고 편집기가 16.341 s에 떠납니다. segment `render`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S7]`. input 2–14.341 s, operation `preview-render` 8.1705 s(창의 가운데). 9.10 D111은 이 preview render가 편집기가 떠나는 순간 잘린다고 기록합니다("cut at the editor's departure, ~8.3 s of it"). arrive 2개, wake 6,452개(timer 1,067, event 5,385), 839,988 byte, utilization 1.5416. query point 0 s, 16.341 s.
 
-편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다. venue variant 둘이 붙습니다.
+편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다.
 
 ### `c7-transcode`
 
 base `c1-transcode`의 앞 C = 3,023.757 s, 뽑힌 반복의 CPU 총량(13.3 changelog D34). encode(`HandBrakeCLI`)가 0 s에 도착합니다. segment `transcode`, `false`, `initiated: scheduled`, `pre_committed_miss: true`, `[S8, S7]`. input 2–3,021.757 s, operation `preview-render` 1,511.8785 s(창의 가운데, 9.10 D44와 D96). arrive 2개, wake 630,201개(timer 558,149, event 72,052), 94,713,607 byte(core set에서 세 번째로 큼), utilization 1.3712. query point 0 s, 3,023.757 s.
 
-편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다. venue variant 둘이 붙습니다.
+편집기 P99(app)로 채점되고, RQ0 판정 파일이며 `layer1_exclusions`에 있습니다.
 
 ### `c7-backup`
 
@@ -1869,227 +1862,13 @@ RQ0에서 C7(attribute counterpart 그룹)의 판정 파일은 열하나(browsin
 
 ---
 
-# 11장 · 78개의 sensitivity variant
+# 11장 · 역사: 24개에서 51개까지, 그리고 낡은 문서들
 
 ## 11.1 이 장이 답하는 질문
 
-`dataset/build/coreset-single/` 디렉터리에는 workload가 51개가 아니라 129개 있습니다. 나머지 78개가 sensitivity variant입니다. 이 장은 "variant는 무엇이고, 왜 core set 옆에 있으며, 누가 읽는가"에 답합니다.
-
-- **sensitivity variant** — 판정 파일 하나를 한 축에서만 조금 바꿔 다시 만든 workload입니다. 이름은 `<base>@<set>`이고(예: `c7-dev@venue-x1.25`), 판정에는 쓰이지 않고 RQ0 gate spec의 민감도 line만 읽습니다.
-
-variant가 필요한 이유는 dataset의 값 가운데 일부가 불확실하기 때문입니다. 측정한 기계(GitHub runner의 AMD EPYC 7763 한 개)는 데스크톱과 다르고, 어떤 값은 안정성 기준을 통과하지 못한 채 예외로 실렸고, C2(intent pair 그룹)의 첫 segment 길이는 design입니다. 그 불확실성이 RQ0의 결론을 바꾸는지는 실행 전에는 알 수 없습니다. 그래서 RQ0 gate spec은 "이 축을 이만큼 움직였을 때 판정 수가 바뀌면 결론을 그 축 위의 범위로 보고한다"는 규칙을 미리 등록해 두고, 그 축들을 움직인 파일을 미리 만들어 hash로 고정해 둡니다.
-
-> **왜 이렇게 정했나.** 9.14 spec decision 3(결과에 의존하는 check는 모두 사전 등록하고 9.14에서는 하나도 돌리지 않는다는 결정, 2026-10-09)이 이유를 적습니다. "No conforming simulator exists before Phase 10, so each check that asks whether something moves a scheduling outcome becomes a reporting line in the gate spec with its sweep values and reading rule fixed now, run with the RQ0 run." 계약을 따르는 시뮬레이터가 Phase 10 전에는 없으니, scheduling 결과를 움직이는지 묻는 check는 모두 값과 읽는 규칙을 지금 정해 둔 보고 line이 되고 RQ0 run과 함께 돈다는 뜻입니다. 9.14 decision 12(sensitivity variant를 9.14에서 build하고 pin한다는 결정)는 그 파일을 dataset의 compiler가 named transform으로 만들고, 각 variant manifest를 gate spec의 main manifest 옆에 pin하라고 정했습니다.
-
-## 11.2 파일과 도구
-
-| 경로 | 하는 일 |
-|---|---|
-| `dataset/variants.yaml` | 정의: 판정 파일 19개의 YAML anchor `judging`, set 9개(`sets`), 예외로 실린 값의 표 19개(`carried_values`) |
-| `dataset/tools/variants.py` | CLI. set마다, base마다 variant를 만들고 schema와 canonical lint를 돌린 뒤 manifest를 씀 |
-| `dataset/tools/wlc/variants.py` | transform 구현 |
-| `dataset/build.variants.manifest.json` | lockfile. `inputs` 3개(library, core manifest, `variants.yaml`의 hash)와 `artifacts` 78개 |
-| `dataset/replay/*.json.gz` | trace-replay에 쓰는 측정 흐름 3개, 아직 표로 compile하는 entry의 것(13.3 spec 결정 18) |
-
-`make variants`가 `tools/variants.py`를 돌립니다. `make dataset`이 먼저 돌아 있어야 합니다. variant는 base 옆에 `dataset/build/coreset-single/<base>@<set>.workload.json`으로 쓰입니다. variant의 `meta.id`는 `<base>@<set>`이지만 `meta.derived_from`과 `meta.sampled`는 base의 것을 그대로 둡니다. `variants.yaml` 머리 주석의 이유는 "the workload contract has no slot for a transform"이고, 그래서 "the manifest is the provenance"입니다. workload 형식에는 변형을 적을 칸이 없으니, 무엇을 어떻게 바꿨는지는 manifest가 기록합니다. manifest의 각 artifact 항목은 `{base, base_sha256, set, sha256, transform, utilization}`이고, trace-replay variant는 task별로 어느 흐름을 어디서부터 썼는지(`replay`)도 적습니다.
-
-## 11.3 다섯 transform
-
-| transform | 하는 일 | 다시 compile하나 |
-|---|---|---|
-| `scale-runs` | chain member를 뺀 모든 task의 모든 RUN에 `factor`를 곱하고 µs로 반올림(최소 1) | 아니요, compile된 artifact를 직접 바꿈 |
-| `scale-chain` | game chain member(`game.chain.*`와 `game.wineserver`)의 RUN에만 `factor`를 곱함 | 아니요 |
-| `segment-length` | timeline의 segment 하나를 `length`로 바꾸고, 그 뒤의 segment·도착·떠남·focus·operation을 차이만큼 밀어 냄 | 예, pin된 library로 |
-| `carried-bounds` | `carried_values`의 표를 `low`면 (1 − half_width), `high`면 (1 + half_width)배 한 library 사본. 기록된 thread를 재생하는 entry의 값은 그 값이 이름 붙인 thread의 run이나 바깥 wake 사이 간격을 재생 흐름에서 그 배율로 바꿈(13.3 changelog D44) | 예, 그 사본으로 |
-| `trace-replay` | 지정된 entry, 아직 표로 compile하는 entry의 compile된 흐름을 측정된 반복 하나의 흐름으로 바꿈(13.3 spec 결정 18). 흐름의 종류는 entry를 따름: 측정 entry는 wake 순서(`wakes`), batch job은 run과 그 뒤의 block(`runs`) | 예, pin된 library와 replay 흐름으로 |
-
-다시 compile하지 않는 두 transform의 variant는 manifest에 `utilization`이 없습니다. compile report가 없기 때문입니다. 2026-10-14 manifest에서 venue와 chain의 44개 항목은 `utilization`이 비어 있고, 나머지 34개는 값이 있습니다.
-
-## 11.4 아홉 set
-
-| set | transform | 값 | 파일 | 수 |
-|---|---|---|---|---|
-| `venue-x0.8` | `scale-runs` | factor 0.8 | 판정 파일 19개 전부 | 19 |
-| `venue-x1.25` | `scale-runs` | factor 1.25 | 판정 파일 19개 전부 | 19 |
-| `chain-x1.2` | `scale-chain` | factor 1.2 | `c2-p2a`, `c2-p2b`, `c7-gaming` | 3 |
-| `chain-x1.4` | `scale-chain` | factor 1.4 | 같은 셋 | 3 |
-| `seg1-30s` | `segment-length` | segment 0을 30 s | `c2-p1a`, `c2-p2a`, `c2-p2b`, `c2-p3a` | 4 |
-| `seg1-120s` | `segment-length` | segment 0을 120 s | 같은 넷 | 4 |
-| `corner-low` | `carried-bounds` | `low` | `c1-compile`, `c1-ml-train`, `c2-p1a`, `c2-p2a`, `c2-p2b`, `c7-browsing`, `c7-office`, `c7-dev`, `c7-gaming`, `c7-compile`, `c7-ml-train` | 11 |
-| `corner-high` | `carried-bounds` | `high` | 같은 열하나 | 11 |
-| `replay` | `trace-replay` | 흐름 3개 | `c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a` | 4 |
-| 합 | | | | 78 |
-
-2026-10-14 manifest에서 set별로 세면 19, 19, 3, 3, 4, 4, 11, 11, 4로 합 78입니다. 9.14 D12의 기록("19 + 19 venue, 3 + 3 chain, 4 + 4 segment-length, 11 + 11 corner, 4 replay")과 같습니다.
-
-각 set의 이유는 `variants.yaml`과 RQ0 gate spec의 `reason`에 적혀 있습니다.
-
-**venue(장비) 축.** game chain의 member를 뺀 모든 task의 RUN에 공통 배율 하나(0.8 또는 1.25)를 곱합니다(`dataset/tools/wlc/variants.py`의 `scale_runs`). 이유: "the venue factor's lower edge, 1/1.25 (9.6 D32; the bracket contains the ×1.144 huge-page ratio of 9.10 D88 and the tracing overhead's ×1.02–1.16)". bracket(×1/1.25부터 ×1.25까지)이 담는 것은 측정된 두 환경 효과입니다. 하나는 9.10 D88(MNIST training이 데스크톱 kernel의 huge page 모드 `madvise`에서 CPU를 ×1.144 더 쓴다는 측정)이고, 다른 하나는 9.5의 untraced control(측정 도구 `perf`가 값에 주는 영향이 ×1.02–1.16)입니다. bracket은 다른 CPU 기종을 나타내지 않습니다. 다른 CPU는 program마다 다른 배율로 빠르기를 바꾸기 때문입니다. 9.6의 build campaign에서 Intel Xeon Platinum 8573C는 `cc1`을 EPYC 7763 시간의 0.72배에, `fixdep`을 0.50배에 돌렸고, 공통 배율 하나로는 그것을 재현하지 못합니다. 2026-10-16에 인지오는 bracket을 그대로 두고 이 한계를 적기로 했습니다(9.15 작업 목록에서 venue 변형의 bracket을 둘지 넓힐지 물은 항목 W-0752). `docs/research-claims.md`의 "What is not claimed"는 scheduling 결과가 다른 CPU나 다른 기계 구성으로 옮겨 간다고 주장하지 않는다는 항목을 갖고, `dataset/README.md`의 Sensitivity variants 절과 `docs/workload/measurement-overview.md` §11도 같은 한계를 적습니다. chain은 자기 축이 따로 있어서 뺍니다.
-
-**chain 축.** game chain은 library에서 유일하게 측정이 아니라 문헌에서 온 archetype입니다. 이유: "the chain's per-schedule runtime read as the per-wake RUN understates a wake by the schedules it is cut into (9.4 D9; lavd-ossna24 s14, about 1.4 on average)". LAVD 자료의 per-schedule runtime을 wake 하나의 RUN으로 읽으면, wake 하나가 여러 schedule로 쪼개지는 만큼(평균 약 1.4배) 일을 과소평가한다는 뜻입니다. 1.4는 slide 14가 적은 값이 아니라, slide 14의 `sched_preempt` 28.78 %에서 9.4 D9가 계산한 1/(1 − 0.2878)입니다. RQ0 gate spec은 1.4배에서 "the chain exceeds the lane in all three files (1.33 and 1.26 lanes), so the expected reading is that the gaming verdicts depend on the literature-grounded archetype's scale — its stated limitation, not a result"라고 미리 적습니다.
-
-**segment 길이 축.** 이유: "the C2 pairs' first segment, the one authored length a judging file has (60 s, design, 9.10 D31), halved (9.10 D169)". 판정 파일의 길이 가운데 측정된 job의 CPU 총량이 아닌 손으로 정한 길이는 C2(intent pair 그룹)의 첫 segment 60 s 하나뿐이라, 그것을 반으로 줄이고 두 배로 늘려 봅니다. 9.10 D169(어느 task도 맡지 않은 남은 일 세 가지에 주인을 정한 결정, 2026-10-07)가 segment 길이 민감도 sweep을 9.14에 넘겼습니다. 120 s 쪽은 "expected unchanged, the terms reading the second segment"입니다. term이 두 번째 segment를 읽으니 바뀌지 않을 것으로 예상한다는 뜻입니다. `segment-length`는 다시 compile하므로 utilization이 바뀝니다. 예를 들어 `c2-p1a@seg1-30s`는 20.5301, `c2-p1a@seg1-120s`는 9.1614입니다(base 14.505). 파일이 짧아지면 같은 training CPU를 더 짧은 길이로 나누기 때문입니다.
-
-**carried 값 축.** 안정성 기준을 통과하지 못하고 예외로 실린 값을 그 95 % 구간의 양 끝으로 옮깁니다. 이유: "every exception-carried value at the lower bound of its stated 95 % interval (statement `re-measurement-contingency` of the RQ0 gate spec)". 이 variant에서 판정 수가 바뀌면 RQ0 gate spec의 `re-measurement-contingency`가 작동해, 해당 entry를 다시 측정한 뒤에야 결과를 보고합니다. 파일 열하나는 그 값을 가진 entry를 담은 판정 파일입니다.
-
-**replay 축.** 이유: "one pooled repeat's measured wake sequence in place of the compiled stream, for the four judging files that cover every term shape (9.14 decision 10; the 2026-09-26 burstiness finding)". compile된 흐름은 각 component의 비율과 분포를 재현하지만 gap의 순서나 component들이 함께 깨어나는 모양은 재현하지 않는다는 것이 2026-09-26의 burstiness finding입니다. 그래서 term 모양마다 판정 파일 하나(편집기 latency `c7-dev`, browser latency `c7-browsing`, 주기 통화 `c7-meeting`, batch progress `c2-p1a`)를 측정된 흐름으로 다시 만들어 판정이 같은 쪽에 떨어지는지 봅니다. 13.3 뒤로 흐름은 셋입니다(13.3 spec 결정 18; changelog D44). `renderer-hidden`은 wake 순서(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 run과 그 뒤의 block(`runs`)입니다(각 흐름 파일의 `kind`). 편집기(`code-editor`), browser(`web-browser`), 통화(`video-call`)는 기록된 thread를 재생하게 되어 그 흐름은 지워졌습니다. 그래서 네 파일은 모두 batch job의 run 흐름(`c7-dev`, `c7-browsing`, `c7-meeting`의 upgrade, `c2-p1a`의 `python3`)을 다시 만들고, `c7-browsing`은 숨은 탭 renderer 넷의 wake 흐름도 다시 만듭니다. 편집기, browser, 통화는 variant에서도 기록된 thread를 재생합니다. RQ0 gate spec의 `trace_replay` line은 두 build에서 gap이 g의 같은 쪽에 있고 차이가 0.17보다 작으면 일치로 봅니다.
-
-## 11.5 carried values: 예외로 실린 값의 표 열아홉 개
-
-- **stability rule** — 측정값을 실을 때의 기준입니다. 반복들 사이의 평균에 대한 95 % 구간의 반폭이 평균의 5 % 이하(또는 1 µs 이하)이고 반복이 다섯 번 이상이어야 합니다(`docs/workload/measurement-overview.md` §6).
-- **exception-carried value** — 이 기준을 통과하지 못했지만, 퍼짐이 프로그램이 아니라 기계나 세션에서 온다는 이유로 반폭을 명시한 채 실린 값입니다.
-
-`variants.yaml`의 `carried_values`는 이런 값을 표 단위로 열아홉 줄, 반폭과 함께 적습니다. 한 줄이 entry 하나의 component나 program 하나에 딸린 표(gap, run 또는 block의 표) 하나입니다. 2026-10-17에 `renderer-hidden`의 `Compositor`와 `PerfettoTrace`가 gap과 run 표 둘씩 더해져 열다섯 줄에서 열아홉 줄이 되었습니다(9.15 작업 목록에서 `carried_values`가 그 두 thread를 빠뜨렸다고 적은 항목 W-0898). 두 thread의 값은 `meas-ci:desktop:2026-10-05b`부터 session 사이에서 변하는 값으로 실렸지만(9.10 D156), 그 전까지 corner set이 훑지 않았습니다. 2026-11-21에는 `cpu-batch` `python3`의 두 줄이 11.3의 재측정 값으로 바뀌었습니다(줄 수는 열아홉 그대로). 13.3 뒤로 기록된 thread를 재생하는 entry, `code-editor`와 `game-client`의 여섯 줄은 표가 아니라 재생 흐름에서 옮깁니다(13.3 changelog D44). 줄마다 `threads`가 그 component에 해당하는 기록된 thread를 comm과, component가 역할을 적은 곳에서는 process 종류로 이름 붙입니다(`utility/libuv-worker`는 `utility:node.mojom.NodeService` process의 `libuv-worker` thread들, `game-client`의 넷은 그 comm의 모든 thread). run 표의 값은 그 thread의 run을 그 배율로 바꾸고, 정수 µs로 반올림한 나머지는 thread의 다음 run으로 넘어갑니다. gap 표의 값은 그 thread의 바깥 wake(`WAIT_UNTIL`) 사이 간격을 그 배율로 바꾸고, 간격이 줄어 반복의 steady phase를 넘으면 phase의 처음부터 이어 읽습니다.
-
-| entry | component / 표 | 반폭 | 출처 결정 |
-|---|---|---|---|
-| `code-editor` | `utility/libuv-worker` gap | 5.63 % | 9.5 D57, D99 |
-| `code-editor` | `utility/libuv-worker` run | 2.36 % | 9.5 D57, D99 |
-| `renderer-hidden` | residual gap | 20.2 % | 9.8 D27 (9.10 D156) |
-| `renderer-hidden` | residual run | 61.3 % | 9.8 D27 (9.10 D156) |
-| `renderer-hidden` | `HangWatcher` run | 18.1 % | 9.8 D17 |
-| `renderer-hidden` | `chrome` run | 11.4 % | 9.8 D17 |
-| `renderer-hidden` | `Chrome_ChildIOT` gap | 6.5 % | 9.8 D21, D24, D26 |
-| `renderer-hidden` | `Chrome_ChildIOT` run | 7.5 % | 같음 |
-| `renderer-hidden` | `Compositor` gap | 17.6 % | 9.8 D21, D24, D26 (9.10 D156) |
-| `renderer-hidden` | `Compositor` run | 12.3 % | 같음 |
-| `renderer-hidden` | `PerfettoTrace` gap | 17.6 % | 같음 |
-| `renderer-hidden` | `PerfettoTrace` run | 9.3 % | 같음 |
-| `game-client` | `steamwebhelper` run | 5.3 % | 9.8 D17, D18 |
-| `game-client` | `steam` run | 10.1 % | 같음 |
-| `game-client` | `IPC:CSteamEngin` run | 8.8 % | 같음 |
-| `game-client` | `VizCompositorTh` run | 5.6 % | 같음 |
-| `cpu-batch` (`python3`) | `python3_run` | 5.89 % | 11.3의 재측정(`meas-ci:background:2026-11-20`; 9.10 D87, D88, 9.6 D29의 예외) |
-| `cpu-batch` (`python3`) | `python3_block` | 2.15 % | 11.3의 재측정(`meas-ci:background:2026-11-20`; 9.10 D87, D88) |
-| `module-build-orchestrator` | `tail_block` | 8.35 % | 9.10 D58 |
-
-`variants.yaml` 주석은 이 목록에 없는 예외 값도 적습니다. 세션 daemon의 PID 1과 system bus 값(9.9 D48)은 그 값을 담은 파일이 모두 보고 파일이라 sweep하지 않습니다. 이 주석은 2026-10-16까지 Tracker indexer의 block(9.6 D29)도 그런 값으로 적었지만, 지금의 `file-indexer`는 세 값 모두에서 stability rule을 지키므로(항목의 scope: "the stability rule holds on all three values") 그 구절은 2026-10-17에 주석에서 빠졌습니다.
-
-## 11.6 RQ0 gate spec이 variant를 읽는 방식
-
-RQ0 gate spec의 `files.variants`가 78개를 모두 이름으로 나열하고, `reporting_lines`의 `variant_set` line 여덟 개와 `trace_replay` line 하나가 각 set을 base와 짝지어 읽습니다(예: `files: {c2-p1a: c2-p1a@venue-x0.8, …}`). variant는 primary boot 기본 설정 하나로만 돌고, seed 수는 main run과 같습니다. statement `n-grounding`은 이 때문에 민감도 line들이 "about two and a half times the main judging run in all"이라고 적습니다.
-
-읽는 규칙은 statement `sensitivity-lines`에 있습니다. "A verdict count that moves under any line makes the verdict a range over that axis." 어떤 line에서 통과 파일 수가 바뀌면, RQ0의 결론은 하나의 판정이 아니라 그 축 위의 범위로 보고된다는 뜻입니다.
-
-variant는 base의 term으로 채점됩니다. 9.14 D11(variant 파일은 base의 term으로, 자기 segment 위의 window로 채점된다는 결정, 2026-10-09)이 `scoring.with_variants`를 만들었습니다. 기록된 계기는 "a variant run … would have been aggregated without its windows and never scored — every sensitivity line reading an empty gap"입니다. 이것이 없었다면 variant run은 window 없이 합산되어 채점되지 않았고, 모든 민감도 line이 빈 gap을 읽었을 것이라는 뜻입니다. `segment-length` variant는 segment 경계가 옮겨지므로 window도 variant 자신의 segment를 따라갑니다.
-
-pin은 RQ0 gate spec의 `pins.variants.all`입니다. 2026-10-17의 값은 `8e2948b18812a546375ccd1f67d61604ee06c51d87060b8a1a48f5aa6cd0f1a4`이고(출구 감사 9.16의 re-pin, `harness/CHANGELOG.md`의 2026-10-17 항목 가운데 dataset을 마지막으로 다시 pin한 것), 그때 `shasum -a 256 dataset/build.variants.manifest.json`이 같은 값을 냈습니다. 이 pin은 9.14 D12(2026-10-09)에 처음 걸렸고 그 뒤 9.17, 9.18, 9.22, 9.20, 9.23(D10, D17), 9.15(2026-10-16의 rebuild, 2026-10-17의 묶은 data rebuild와 같은 날의 두 번째 data rebuild), 9.16(2026-10-17, 출구 감사의 data rebuild), 그리고 2026-10-31의 두 data rebuild(측정된 program 자신의 wake를 출처에 따라 `timer:`와 `event:` channel로 나눈 rebuild, 측정된 operation마다 가장 큰 run을 창마다 한 번 싣는 rebuild)를 거치며 다시 걸렸습니다. core manifest가 바뀌면 variants manifest의 `inputs`도 바뀌기 때문입니다. 지금의 값은 2026-10-31의 두 번째 re-pin이 건 `de9802e787cfdb6af1568134dffc28ddf78713e57ab2e3fee41880f073ee4205`이고, RQ0 run(2026-11-16–18)이 읽은 variants manifest가 이것입니다. 2026-11-21에 11.3이 `cpu-batch` `python3`의 block 값 둘을 다시 잰 뒤의 rebuild(둘째 bless)가 variant 78개를 다시 build해(library의 hash 말고도 바뀐 것은 `python3`를 담은 열네 개), 지금의 `dataset/build.variants.manifest.json`은 이 pin과 hash가 같지 않습니다. 실행된 RQ0 gate spec은 고치지 않으므로 그 dataset pin과 variants pin은 RQ0 run이 읽은 build를 가리킨 채 남고, experiment lint는 실행된 spec의 pin을 그 run이 읽은 tree로 읽어 어긋난 pin을 오류가 아니라 note로 찍습니다(2026-11-20부터).
-
----
-
-# 12장 · coverage grid 읽는 법
-
-## 12.1 이 장이 답하는 질문
-
-32개 cell을 모두 채운다는 약속(1.5절)은 누가 지키게 하나요. 사람이 표를 보고 서명하는 방식은 한 번 실패했습니다(13장). 그래서 지금은 표를 timeline에서 자동으로 만들고, 빈 cell이 하나라도 있으면 CI가 실패합니다. 이 장은 그 표, `dataset/coverage-grid.json`이 무엇을 담고, 어떻게 만들어지고, 어떻게 읽는지에 답합니다. building plan §3의 "Balance check"는 이 표를 "The grid ships in the paper as the dataset-design table"이라고 적습니다. 논문의 dataset 설계 표가 바로 이것입니다.
-
-## 12.2 파일의 구성
-
-`coverage-grid.json`의 top-level key는 여섯입니다.
-
-| key | 내용 |
-|---|---|
-| `cells` | 32개 항목. 각 `{mode, background_wanted, segments, tiers: {t1..t5}, pre_committed_miss}` |
-| `empty_cells` | segment가 하나도 없는 cell의 이름 목록. 2026-10-17에 `[]` |
-| `outside` | cell 밖의 segment. `[{file: c6-dual, mode: ambiguous, segment: 0, tier: 3}]` |
-| `per_file` | 51개 파일 각각의 segment 줄 목록. 줄마다 `{mode, tier, scenario, background_wanted, pre_committed_miss?}` |
-| `segments_total` | 67 |
-| `generated` | generated layer 다섯 set의 같은 꼴 표(`cells`, `files`, `segments_total`) |
-
-## 12.3 어떻게 만들어지나
-
-`dataset/tools/wlc/grid.py`의 `build_grid`가 `dataset/timelines/` 아래의 모든 `*.timeline.yaml`을 읽어 segment 하나하나를 cell에 넣습니다.
-
-1. segment의 mode가 `ambiguous`면 `outside`에 넣습니다.
-2. mode가 menu에 없으면 오류입니다(`GridError`).
-3. menu의 mode인데 `background_wanted`가 없으면 오류입니다.
-4. 그 밖에는 (mode, `background_wanted`) cell의 segment 수를 하나 늘리고, tier 열에 하나를 더하고, `pre_committed_miss`가 참이면 miss 수를 하나 늘립니다.
-
-tier는 1.9절에서 말한 `segment_tier`가 정합니다. segment에 `familiarity`가 있으면 그 값이고, 없으면 그 segment에 살아 있는 task들의 이름 가운데 가장 높은 tier입니다. "살아 있다"는 도착이 segment 끝보다 이르고, `depart`가 없거나 `depart`가 segment 시작보다 늦은 것입니다. 이름에는 task의 `name`, orchestrator의 `child_name`, chain constructor가 붙이는 `wineserver`, chain의 `member_names`가 다 들어갑니다. 표에 없는 이름은 tier 5가 됩니다.
-
-이 규칙의 결과 두 가지가 표에 그대로 보입니다. 첫째, `depart`가 없는 finite task는 뒤의 모든 segment에 이름이 셉니다. 그래서 `c3-workday`의 mail segment가 `make`와 `cc1` 때문에 tier 3입니다(6.4절). 둘째, gaming segment는 chain member 이름 때문에 언제나 tier 3이고, office segment는 `soffice.bin` 때문에 언제나 tier 2입니다.
-
-`derive.py`가 이 표를 `coverage-grid.json`에 쓰고, generated layer의 표는 `dataset/tools/gen/coverage.py`가 commit된 generated manifest의 `grid` 기록에서 만들어 같은 파일에 넣습니다.
-
-> **코드로.** `gen/coverage.py`의 docstring은 generated 표가 `wlc` 밖에 사는 이유를 적습니다. "the core set's manifest pins `wlc/*.py` by content: the core set's artifacts and manifest do not move when a generated-layer table changes." core manifest는 compiler의 source(`wlc/*.py`)를 내용으로 pin하므로, `wlc` 안의 파일을 고치면 core manifest가 바뀌고, 그것을 통해 variants manifest와 RQ0 gate spec의 dataset pin까지 바뀝니다(9.21 D2). 같은 이유로 `grid.py`의 `NAME_TIERS`를 손보는 일도 pin을 움직입니다(12.6절).
-
-## 12.4 CI가 강제하는 방식
-
-`dataset/Makefile`의 `check` target 첫 줄은 `$(PY) tools/derive.py --check --require-coverage`입니다. `--check`는 파생 timeline과 grid를 다시 만들어 디스크의 파일과 다르면 실패하고(drift 검사), `--require-coverage`는 빈 cell이 하나라도 있으면 실패합니다. 둘째 줄의 `check_build.py`는 2026-10-15부터 파생 timeline과 `coverage-grid.json`을 commit된 byte(`git show HEAD:<path>`)와도 비교합니다(9.23 D12). 그래서 `make dataset`이 다시 만들고 commit하지 않은 grid나 파생 timeline도 실패합니다. 그 전에는 디스크의 파일이 새로 파생한 결과와 같기만 하면 통과했습니다. CI workflow `.github/workflows/dataset.yml`이 `make -C dataset check`를 돌립니다. 테스트 쪽에서는 `dataset/tools/tests/test_grid.py`가 pre-committed miss cell의 집합을 `MISS_CELLS`로 고정해 둡니다. `{("indexing", True), ("ml-train", False), ("render", False), ("transcode", False), ("backup", False), ("media", True), ("meeting", True), ("browsing", False)}`.
-
-> **왜 이렇게 정했나.** Phase 7 spec decision 11(grid는 driver-table cell마다 한 줄, 32줄에 tier 열 다섯이고 빈 cell이면 CI가 실패한다는 결정)의 기록된 이유는 archive decision 11의 한 문장입니다. "Report-only was rejected as the failure mode of August." 보고만 하는 방식은 8월에 실패한 바로 그 방식이라 기각했다는 뜻입니다. 2026-08-28에 사람이 서명한 표는 mode × tier만 보여 주어 attribute의 `false` 쪽이 두 segment뿐이라는 것을 드러내지 못했습니다(13장). 7.1의 기록은 빈 cell 검사를 7.1부터 매번 보고하되 7.3에서 Makefile이 `--require-coverage`를 쓰기 시작할 때부터 치명적으로 만들어, 그 사이(7.2) CI가 초록으로 남게 했다고 적습니다.
-
-## 12.5 표를 읽어 보기
-
-`python3.12 tools/derive.py --check --require-coverage`를 2026-10-17에 돌리면 다음이 찍힙니다(이 명령은 아무것도 쓰지 않습니다. generated set의 표는 생략).
-
-```text
-verified — 67 segments on the grid
-cell                t1  t2  t3  t4  t5  segs  miss
-browsing/true        5   0   0   0   0     5     0
-browsing/false       2   0   0   0   0     2     1
-office/true          0   3   0   0   0     3     0
-office/false         0   1   0   0   0     1     0
-mail/true            1   0   1   0   0     2     0
-mail/false           1   0   0   0   0     1     0
-dev/true             3   0   0   0   0     3     0
-dev/false            1   0   0   0   0     1     0
-photo/true           2   0   0   0   0     2     0
-photo/false          1   0   0   0   0     1     0
-meeting/true         2   0   0   0   0     2     1
-meeting/false        1   0   0   0   0     1     0
-gaming/true          0   0   8   0   0     8     0
-gaming/false         0   0   2   0   0     2     0
-media/true           2   0   1   1   1     5     1
-media/false          1   0   0   0   0     1     0
-video-edit/true      4   0   0   0   0     4     0
-video-edit/false     1   0   0   0   0     1     0
-compile/true         0   0   3   0   0     3     0
-compile/false        0   0   1   0   0     1     0
-ml-train/true        2   0   0   0   0     2     0
-ml-train/false       1   0   0   0   0     1     1
-render/true          2   0   0   0   0     2     0
-render/false         1   0   0   0   0     1     1
-transcode/true       0   2   0   0   0     2     0
-transcode/false      0   1   0   0   0     1     1
-indexing/true        0   0   1   0   0     1     1
-indexing/false       0   0   2   0   0     2     0
-backup/true          2   0   0   0   0     2     0
-backup/false         1   0   0   0   0     1     1
-idle/true            0   1   0   0   0     1     0
-idle/false           0   1   0   0   0     1     0
-outside the grid: ambiguous ×1 (c6-dual, tier 3)
-total segments: 67 (66 on the grid, 1 outside)
-empty cells: 0
-```
-
-표에서 읽을 수 있는 것을 몇 가지 짚습니다.
-
-**`false` cell은 대부분 하나뿐입니다.** 열여섯 `false` cell 가운데 열셋은 segment가 하나, 곧 그 mode의 C7(attribute counterpart 그룹) counterpart 하나입니다. 셋은 둘입니다. `gaming/false`와 `indexing/false`는 C2(intent pair 그룹) b-파일이 하나씩, `browsing/false`는 `c6-spoof`의 뒤 segment가 더했습니다. generated layer는 `false` cell을 하나도 채우지 않습니다. `gen/coverage.py`의 docstring은 "every C1 task set is the `true` side of its mode, so the generated layer fills the sixteen `true` cells alone"이라고 적습니다. 그러니 attribute의 `false` 쪽은 지금 core set의 19개 segment에만 기대고 있습니다.
-
-> **열린 자리.** 이 사실은 9.20 spec decision 9(원치 않는 job 측정은 backlog에 남고 그 시기를 적는다는 결정, 2026-10-12)와 이어집니다. 지금 interactive counterpart 열 개는 원치 않는 이름 하나(`unattended-upgr`)를 공유합니다. "How many unwanted jobs the attribute claim needs is decided in the RQ1 experiment spec's session; the campaigns run after Phase 10's RQ0 run and before the RQ1 run." 원치 않는 job이 몇 개 필요한지는 RQ1 실험 spec 회의에서 정하고, 측정은 RQ0 run 뒤 RQ1 run 전에 합니다. audit의 backlog는 후보를 우선순위대로 적습니다. `gnome-software`와 `packagekitd`, `snapd` 자동 refresh, `updatedb.plocate`, `update-initramfs`, `mandb`와 `apt-get update`입니다. 9.20 D5는 이것을 "a validity limit for RQ1's attribute accuracy, not for RQ0"이라고 적습니다. 미정.
-
-**tier 4와 5는 `media/true`에만 있습니다.** C5(familiarity ladder 그룹)의 두 파일입니다. 나머지 tier의 분포는 이름이 정합니다. browsing, dev, photo, meeting, video-edit, ml-train, render, backup은 tier 1, office, transcode, idle은 tier 2, gaming, compile, indexing은 tier 3입니다. 생성 ladder가 tier 4와 5를 모든 mode에 늘어놓고, 측정된 job이 뜻을 드러내지 않는 자기 자식의 이름으로 도는 render와 backup에 tier 3 cell을 더한 이유가 이것입니다(8.2절).
-
-**`mail/true`의 tier 3 하나는 `c3-workday`의 mail segment입니다.** 12.3절의 finite task 규칙 때문입니다.
-
-**miss 열.** 여덟 cell에 1이 있습니다. 1.8절의 여덟 segment입니다.
-
-**`ambiguous`는 표 밖에 한 줄로 남습니다.** `c6-dual`입니다.
-
-## 12.6 표 안의 낡은 이름
-
-`grid.py`의 `NAME_TIERS`는 어느 timeline도 묶지 않는 이름을 아직 담고 있습니다. tier 1의 `firefox`, `blender`, `discord`, `thunderbird`, `spotify`, `ffmpeg`, `python3`, `rsync`, `tar`, `xz`, `borg`, `rclone`, `zoom`, `slack`, `vlc`, `game.exe`, `transmission-daemon`, `clamscan`, `evince`, `darktable`, `ollama`, tier 2의 `gamescope`, `steamwebhelper`, `freshclam`, `Xorg`, tier 3의 `updatedb`, `ld`, `cc1plus`입니다. 대부분은 Phase 9 재구축 전의 binding이거나 scenario catalog의 옛 이름입니다. 2026-10-16에 인지오가 이 이름들을 남기기로 했고, `grid.py`의 주석이 이유를 적습니다. 어느 timeline도 묶지 않는 이름은 어떤 segment에도 tier를 주지 않고, tier 5 이름을 뽑을 때 실제 프로그램의 이름과 같으면 다시 뽑게 하는 목록(9.20 decision 7, `gen/cells.py`의 `known_names`)으로 쓰입니다.
-
----
-
-# 13장 · 역사: 24개에서 51개까지, 그리고 낡은 문서들
-
-## 13.1 이 장이 답하는 질문
-
 지금의 51개 파일은 세 번의 큰 변화를 거쳐 왔습니다. 처음 24개(2026-08-28), Phase 7의 50개(2026-09-10), Phase 9 재구축 뒤의 51개(2026-10-09, 2026-10-12에 하나의 이름이 바뀜)입니다. 이 장은 무엇이 언제 왜 바뀌었는지를 기록된 이유와 함께 정리하고, 그 변화를 따라가지 못한 문서가 어디인지를 적습니다. 낡은 문서를 미리 알아 두어야, 그 문서의 숫자와 이름을 읽고 지금의 tree와 혼동하지 않습니다.
 
-## 13.2 처음의 24개 (2026-08-28)
+## 11.2 처음의 24개 (2026-08-28)
 
 core set의 뼈대는 2026-08-23 설계 회의와 2026-08-26 grill에서 정해졌습니다. Q7은 workload를 segment의 목록으로 보는 틀을, Q8은 판정 기준을 세웠습니다. Q8의 문장은 "The set is constructed to force rival hypotheses apart. Each family is a probe aimed at one of them."입니다. 집합은 경쟁하는 가설들을 떼어 놓도록 만들어지고, 각 계열은 그중 하나를 겨냥한 탐침이라는 뜻입니다. 같은 기록은 이 dataset의 범위를 이렇게 적습니다. "it demonstrates that the signal carries information that behaviour and whitelists structurally cannot, on situations constructed to separate those hypotheses — it does not estimate average real-world benefit." 평균적인 실제 이득을 추정하는 것이 아니라, 신호가 행동이나 whitelist가 구조적으로 담지 못하는 정보를 담는다는 것을 그 가설들을 떼어 놓도록 만든 상황에서 보인다는 뜻입니다.
 
@@ -2097,7 +1876,7 @@ task-2.4(core timeline을 처음 쓴 Phase 2 sub-task, 2026-08-28)의 spec은 in
 
 Phase 3(2026-09-06)이 이 집합 위에서 몇 가지를 고정했습니다. 파일별 utilization과 demand class를 manifest에 쓰게 했고(Phase 3 decision 6, "so the paper can cite a committed value"), RQ0 판정 파일을 C2(intent pair 그룹)의 6개로 정했고, `c1-idle`의 빠진 `background_wanted`를 고쳤고, `c6-dual`에서 oracle이 fallback으로 돈다는 것을 확인했고, telemetry의 다섯 snapshot 규칙을 동결했습니다.
 
-## 13.3 Phase 7: 24개에서 50개로 (2026-09-09 → 2026-09-11)
+## 11.3 Phase 7: 24개에서 50개로 (2026-09-09 → 2026-09-11)
 
 Phase 6의 pair review(driver table의 같은 mode 두 row를 짝지어 점검하는 작업)가 finding 2로 coverage grid가 mode × familiarity만 센다는 것을 찾았습니다. Phase 7 archive는 compile된 ground truth에서 다시 세어 17개 cell만 쓰이고, 빠진 것이 `gaming`과 `indexing`을 뺀 `false` cell 열넷과 `indexing/true`였다고 기록합니다. pair review가 처음 적은 "thirteen `false` + `meeting/true`"는 틀렸습니다. `meeting/true`는 `c6-fold`가 이미 담고 있었습니다.
 
@@ -2116,7 +1895,6 @@ Phase 7의 결정 열넷 가운데 core set의 모양을 정한 것을 한 줄�
 | 7 | C7과 C1에서 파생한 여덟 파일은 recipe에 `demand: calibration`을 명시 |
 | 8 | 새 C1 base는 그 mode를 담던 segment에서 task set을 들어 올리고 batch job은 60 s에 맞춤 |
 | 9–10 | base term은 mode 부류별 틀, counterpart는 base term에서 batch term을 뺌 |
-| 11 | grid는 32줄 × tier 다섯, 빈 cell이면 CI 실패 |
 | 12 | generalset도 32개 cell을 모두 채워야 함 |
 | 14 | RQ0 판정 파일 27개(7.7) |
 
@@ -2139,11 +1917,11 @@ memo §8의 숫자표가 변화를 요약합니다.
 
 memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 `c7-media`는 `true` row도 `false` row도 EDF이고, EDF는 주기 task를 deadline class로 먼저 돌리므로 상한이 0.5든 0.05든 tick이 늦지 않아 두 row의 점수가 같다는 것입니다. memo는 이것을 "table의 결함이 아니라 policy space의 성질"이라고 적었습니다. 이 사실은 9.14에서 측정된 통화와 player로 다시 계산되어 `c7-meeting`은 판정 파일로 돌아오고 `c7-media`는 보고 파일로 남았습니다(10.6절).
 
-## 13.4 Phase 9의 계기 (2026-09-13)
+## 11.4 Phase 9의 계기 (2026-09-13)
 
 2026-09-13의 critical findings memo(`_dev/archive/2026-09-13-critical-findings.md`)가 Phase 9를 열었습니다. archetype의 출처를 원문과 대조했더니 여러 값이 출처가 말하지 않는 것이었습니다. 예를 들어 finding A1은 compile archetype의 "kernel build당 2,430 process"라는 값이 사실은 DynamoRio라는 다른 프로젝트의 `make -j8` build였다는 것이고, 실제로 측정한 kernel build는 compiler 계열 process가 중앙값 11,883개였습니다. Phase 9는 dataset을 측정 위에서 다시 짓기로 했고, 그 가운데 timeline과 scenario를 맡은 것이 9.10입니다.
 
-## 13.5 9.10: 모든 stand-in job을 관찰된 job으로 (2026-10-01 → 2026-10-07)
+## 11.5 9.10: 모든 stand-in job을 관찰된 job으로 (2026-10-01 → 2026-10-07)
 
 - **stand-in** — 이 권에서 쓰는 말로, 실제 상황을 관찰하지 않고 비슷한 다른 측정값이나 합성 job으로 대신 채운 자리입니다.
 
@@ -2172,7 +1950,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 
 결과로 파일이 크게 무거워졌습니다. 9.13의 read R4가 그 변화를 기록합니다. 2026-09-26의 single-lane set은 50개 파일에 외부 wake event 531,740개, 84 MB였고, 2026-10-09에는 4,496,190개, 666 MB였으며, 같은 날 bless된 51개 파일 set은 4,522,200개, 681 MB였습니다. R4가 적은 이유는 "the kernel build whole in `c6-dual` …, the transcode whole …, four `renderer-hidden` tasks per Chrome file …, the launch replays …, with every measured wake of every component carried as its own event"입니다. 2026-10-17 tree에서 core 51개 artifact를 직접 합하면 678,172,716 byte, wake event 4,502,685개, arrive event 289개, spawn table 항목 79,772개입니다. bless 뒤의 재build(9.17의 focus track, 9.18의 keystroke slice, 9.23의 program 끝의 WAIT과 TIMER)가 숫자를 조금 바꿨습니다.
 
-## 13.6 9.13: 51번째 파일과 단일 set (2026-10-09)
+## 11.6 9.13: 51번째 파일과 단일 set (2026-10-09)
 
 9.13(dataset을 한 번 다시 build한 sub-task)은 세 가지를 core set에 남겼습니다.
 
@@ -2180,33 +1958,32 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 - **`declared_class`.** 모든 library entry와 모든 task 기록이 scheduling class(`normal` 또는 `idle`)를 가집니다. `file-indexer`와 `incremental-backup`이 `idle`이라서 indexing과 backup 파일 여섯이 9.14에서 보고 파일이 되었습니다.
 - **`c2-p2a-idle`.** 5.6절. 파일 51개, segment 66개가 되었습니다(2026-10-14에 9.23 D2가 `c6-spoof`를 나누어 지금은 67개).
 
-## 13.7 9.14 이후 (2026-10-09 → 2026-10-16)
+## 11.7 9.14 이후 (2026-10-09 → 2026-10-16)
 
-- **9.14**(소비자 쪽 재작업, 2026-10-09/10): demand window를 gate에서 내렸고(decision 4), 판정 파일을 19개, K를 10으로 정했으며(decision 2와 그 수정), 78개 variant를 build해 pin했습니다(decision 12). scoring spec은 49개 파일, term 75개가 되었습니다("78 before" — gaming 셋의 compositor term과 meeting 둘의 video term이 사라지고 `c2-p2a-idle`의 둘이 더해진 결과).
+- **9.14**(소비자 쪽 재작업, 2026-10-09/10): demand window를 gate에서 내렸고(decision 4), 판정 파일을 19개, K를 10으로 정했습니다(decision 2와 그 수정). scoring spec은 49개 파일, term 75개가 되었습니다("78 before" — gaming 셋의 compositor term과 meeting 둘의 video term이 사라지고 `c2-p2a-idle`의 둘이 더해진 결과).
 - **9.17**(focus를 telemetry에 넣은 sub-task, 2026-10-11): keystroke 창의 이름이 `input`이 되고, 창 focus를 적는 새 `focus` track과 workload의 넷째 top-level key가 생겼습니다. `c6-dual`의 688 s 교대가 이때 정해졌습니다.
 - **9.18**(compiler, schema, build gate, 2026-10-11): counterpart의 keystroke가 base의 것이 되었고(`slice_of`), timeline의 모든 bound 값이 `source` map을 갖게 되었습니다.
 - **9.19, 9.20**(generated layer, 2026-10-11/12): C3(transition arc 그룹)와 C4(distractor injection 그룹)와 C5(familiarity ladder 그룹)의 손으로 쓴 파일이 존재 사례가 되었고, `c5-t3`가 `c6-alias`가 되었습니다.
-- **9.21**(generated layer의 소비자 쪽, 2026-10-13): generated 파일의 채점 규칙과 coverage 표를 만들었습니다. core set의 파일은 바뀌지 않았습니다.
 - **9.23**(이 guidebook이 찾은 어긋남, 2026-10-14/15): `c6-fold`의 meeting segment와 `c6-spoof`의 20 s 뒤 segment를 pre-committed miss로 만들었고(D1, D2. segment 67개), 퇴장 전에 할 일이 바닥나던 segment-bound program의 끝에 WAIT이나 TIMER를 붙여 모두 막힌 채로 퇴장을 맞게 했습니다(D16. 모든 artifact의 byte가 바뀌고 demand는 그대로).
 - **9.15**(문서 정정, 2026-10-16): 손으로 쓴 timeline의 머리 주석과 recipe 주석이 파일이 싣지 않는 것(session process, chain 밖의 게임 thread)과 Steam client의 측정된 상태를 적게 되었습니다. task와 label은 바뀌지 않았습니다.
 
-## 13.8 무엇이 어디서 낡았나
+## 11.8 무엇이 어디서 낡았나
 
 2026-10-14에 이 절은 core set을 옛 상태로 묘사하는 문서를 길게 적었습니다(`docs/workload/coreset-guide.md`, `docs/workload/scenario-catalog.md`, `docs/workload/building-plan.md`, `dataset/README.md`, `docs/recognition-vocabulary.md`, `docs/terminology.md`). 9.15(docs, memo, guidebook을 고치는 Phase 9 sub-task)가 2026-10-16–17에 그 문서들을 지금의 tree에 맞게 고쳤습니다. coreset guide는 51개 파일을, scenario catalog는 9.10 D33대로 dataset이 실제로 묶는 이름과 존재 근거를, building plan은 51개 파일·67개 segment와 재구축 뒤의 그룹들을, README는 그룹 표의 unattended upgrade와 "Demand is reported, not held"를, vocabulary는 `initiated`의 `session`과 지금의 `background_wanted` 예, 그리고 2026-10-17부터 Kdenlive의 영상 export까지 담는 `render`의 풀이(1.2절)를, terminology는 판정 파일 19개와 K = 10을 적습니다. 남은 것은 둘입니다.
 
 **`_dev/archive/2026-09-10-coreset-before-and-after-phase-7.md`.** memo라서 그 시점의 기록으로 읽으면 됩니다. 이름과 숫자는 재구축 전의 것입니다.
 
-**tree 안의 작은 것 둘.** 둘 다 2026-10-16에 정해졌습니다. `c2-p3a.timeline.yaml`의 "about 99.5 s"는 참인 상한이라 그대로 두고, 머리 주석의 나머지를 지금의 사실로 고쳤습니다(5.7절). `grid.py`의 `NAME_TIERS`에 남은 옛 이름은 tier 5 추첨을 위해 남기고, 그 이유를 주석으로 적었습니다(12.6절).
+**tree 안의 작은 것 하나.** 2026-10-16에 정해졌습니다. `c2-p3a.timeline.yaml`의 "about 99.5 s"는 참인 상한이라 그대로 두고, 머리 주석의 나머지를 지금의 사실로 고쳤습니다(5.7절).
 
 이 권이 2026-10-14에 새로 찾은 두 가지, 곧 `c6-fold`의 30 s query point(1.8절, 9.5절)와 `c6-spoof`의 label(9.3절)은 9.23 D1, D2가 같은 날 정했습니다.
 
 ---
 
-# 14장 · 용어 정리
+# 12장 · 용어 정리
 
 이 권에서 한 줄 설명을 붙여 쓴 용어를 모았습니다. 앞의 일곱 묶음은 이 프로젝트가 만들었거나 자기 뜻으로 쓰는 말이고, 마지막 묶음은 웹 개발에서 잘 만나지 않는 OS·scheduling 용어입니다.
 
-## 14.1 dataset의 구조
+## 12.1 dataset의 구조
 
 | 용어 | 뜻 |
 |---|---|
@@ -2224,10 +2001,9 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | novel / 파생 파일 | 처음부터 쓴 timeline(23개)과 recipe에서 만든 timeline(28개, 머리에 `GENERATED`) |
 | 그룹 C1–C7 | C1 single-situation calibration, C2 intent pairs, C3 transition arcs, C4 distractor injection, C5 familiarity ladder, C6 resolution limits, C7 attribute counterparts |
 | existence case | 이런 상황이 존재한다는 것만 보이는 손으로 쓴 파일. 통계적 주장을 싣지 않음. C3, C4, C5가 2026-10-11/12부터 이 역할 |
-| generated layer | C1 task set 16개를 규칙대로 조합하거나 이름을 바꿔 만든 다섯 set(1,562개 파일). 모두 design. 요인 하나를 빠짐없이 늘어놓음 |
 | stand-in | 이 권의 말. 실제 상황을 관찰하지 않고 다른 측정값이나 합성 job으로 대신 채운 자리 |
 
-## 14.2 timeline의 field
+## 12.2 timeline의 field
 
 | 용어 | 뜻 |
 |---|---|
@@ -2247,10 +2023,10 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | `focus` | 창 focus track. 사용자가 마지막으로 앞에 띄운 창이 focus를 가짐 |
 | operation | 측정된 archetype의 무거운 동작(`page-load`, `send`, `unsharp-mask`, `preview-render`)을 특정 시각에 일으킴 |
 | launch phase | 중간에 시작한 application의 실행 순간부터 settle 끝까지. 측정된 반복 하나의 wake 순서를 재생 |
-| replay | 분포로 요약하지 않고 측정된 반복 하나를 그대로 재생하는 것. launch phase는 wake 순서를, trace-replay variant(11.3절)는 아직 표로 compile하는 entry에 따라 wake 순서나 batch job의 run과 그 뒤의 block을 재생 |
+| replay | 분포로 요약하지 않고 측정된 반복 하나를 그대로 재생하는 것. launch phase는 wake 순서를 재생 |
 | comm | 15 byte로 잘린 kernel의 process 이름. task의 `name`은 comm(9.10 D25) |
 
-## 14.3 recognition과 label
+## 12.3 recognition과 label
 
 | 용어 | 뜻 |
 |---|---|
@@ -2269,7 +2045,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | telemetry snapshot | recognizer에게 보이는 것: 이름·개수의 multiset과 focus 보유자 |
 | query point | snapshot이 바뀌는 순간. recognizer에게 한 번 물음. core 51개 파일에 147개 |
 
-## 14.4 실험과 채점
+## 12.4 실험과 채점
 
 | 용어 | 뜻 |
 |---|---|
@@ -2296,7 +2072,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | unwanted work carries no term | 원치 않는 job에는 채점 항목이 없다는 규칙(Phase 7 decision 10) |
 | bounding check | `c2-p2a`와 `c2-p2a-idle`을 함께 읽어, 다운로드의 nice-10 작업을 full standing으로 실은 영향의 범위를 보고하는 RQ0 보고 line |
 
-## 14.5 파생, variant, grid
+## 12.5 파생과 variant
 
 | 용어 | 뜻 |
 |---|---|
@@ -2308,15 +2084,11 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | one-diff pair | 한 군데만 다른 두 파일. C7에서는 지금 "앞 C초를 자른다"는 한 결정이 길이·창·operation 시각을 함께 바꿈 |
 | C | counterpart의 길이. 원치 않는 job의 CPU 총량(interactive 26.385 s 등) |
 | `slice_of` | counterpart의 input 창이 base 창의 앞부분이라는 표시. compiler가 base 창으로 시작점을 뽑아 keystroke가 base와 같게 됨 |
-| sensitivity variant | 판정 파일 하나를 한 축에서만 바꾼 workload(`<base>@<set>`). 78개, 민감도 line만 읽음 |
-| transform | variant를 만드는 변환. `scale-runs`, `scale-chain`, `segment-length`, `carried-bounds`, `trace-replay` |
 | stability rule | 측정값을 실을 때의 기준. 95 % 구간 반폭이 평균의 5 % 이하(또는 1 µs), 반복 5회 이상 |
-| exception-carried value | stability rule을 통과하지 못했지만 퍼짐이 기계나 세션에서 온다는 이유로 반폭과 함께 실린 값. `carried_values`에 표 19개 |
-| coverage grid | `dataset/coverage-grid.json`. segment를 32개 cell × tier 다섯으로 센 표. 빈 cell이면 CI 실패 |
-| `NAME_TIERS` | `grid.py`의 이름 → tier 표. 표에 없는 이름은 tier 5 |
+| exception-carried value | stability rule을 통과하지 못했지만 퍼짐이 기계나 세션에서 온다는 이유로 반폭과 함께 실린 값 |
 | 모든 policy에서 끝나는 가장 작은 정수 초 | batch 파일의 길이 규칙. 도착 + job CPU + job block + 다른 task의 CPU를 올림(9.10 D78의 산술, `tools/end_bound.py`) |
 
-## 14.6 archetype 이름
+## 12.6 archetype 이름
 
 | archetype | 무엇을 측정한 것인가 |
 |---|---|
@@ -2343,7 +2115,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | `game-download` / `game-download-idle` | SteamCMD의 10.4 GB 신규 설치 / 같은 표에 class만 idle |
 | `file-archiver` | 7z로 큰 파일 집합을 압축 |
 
-## 14.7 이 권에 나온 phase와 sub-task
+## 12.7 이 권에 나온 phase와 sub-task
 
 | 이름 | 무엇을 한 단계인가 |
 |---|---|
@@ -2366,9 +2138,9 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | 9.11 | scheduler 쪽 상수와 근거. declared class, nice |
 | 9.12 | related work와 proposal 문장의 연구와 결정 |
 | 9.13 | 재build(2026-10-09). native 폐지, `declared_class`, `c2-p2a-idle`, bless |
-| 9.14 | 소비자 쪽 재작업(2026-10-09/10). demand window 폐지, 판정 19, variant 78 |
+| 9.14 | 소비자 쪽 재작업(2026-10-09/10). demand window 폐지, 판정 19 |
 | 9.15 | docs·memo·guidebook 수정(2026-10-15부터)과 그 안에서 정한 dataset 수정(머리 주석의 생략 문장) |
-| 9.16 | 종료 감사(2026-10-17/18). `c7-meeting`의 판정 이유를 맞는 수치로(D1), `c2-p3b`의 backup을 turnaround로(D4), dataset과 variant의 re-pin |
+| 9.16 | 종료 감사(2026-10-17/18). `c7-meeting`의 판정 이유를 맞는 수치로(D1), `c2-p3b`의 backup을 turnaround로(D4), dataset의 re-pin |
 | 9.17 | focus를 telemetry에(2026-10-11). `input`/`focus` 분리 |
 | 9.18 | compiler, schema, build gate(2026-10-11). `slice_of`, `source` |
 | 9.19 / 9.20 / 9.21 | generated layer와 그 소비자 쪽(2026-10-11→13). `c5-t3` → `c6-alias` |
@@ -2379,7 +2151,7 @@ memo §6은 이 시점에 찾은 사실 하나를 적습니다. `c7-meeting`과 
 | Phase 11 | RQ0 실패 절차: 진단(2026-11-18부터) |
 | 11.3 | 재측정과 둘째 bless(2026-11-20/21). `cpu-batch` `python3`의 block 값 둘을 107 repeat로 |
 
-## 14.8 OS와 scheduling 용어
+## 12.8 OS와 scheduling 용어
 
 | 용어 | 뜻 |
 |---|---|

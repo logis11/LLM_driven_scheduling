@@ -9,7 +9,6 @@ import pytest
 from wlc import Timeline, compile_timeline
 from wlc.deriver import DeriveError, apply_ops, run as derive_check
 from wlc.linter import lint_canonical
-from wlc.variants import shifted_timeline
 
 
 def _blessed(build_dir, rel, manifest):
@@ -501,22 +500,6 @@ def test_every_counterpart_keystroke_window_is_its_bases_slice(repo_root):
             assert win["slice_of"]["index"] == 0 and win["slice_of"]["from"] == "2s", path.name
             seen += 1
     assert seen == 12
-
-
-def test_segment_shift_moves_a_slice_with_its_window():
-    """9.18 spec invariant: a shifted derived file keeps its outer windows shifted with their slices, so the slice
-    draws the same keystrokes."""
-    raw = {"meta": {"id": "x", "seed": 1},
-           "segments": [{"from": "0s", "to": "60s", "mode": "office", "attributes": {"background_wanted": True}},
-                        {"from": "60s", "to": "120s", "mode": "office", "attributes": {"background_wanted": True}}],
-           "tasks": [{"id": "ed", "name": "code", "archetype": "code-editor", "arrive": "0s", "depart": "120s"}],
-           "input": [{"from": "2s", "to": "58s", "task": "ed"},
-                     {"from": "62s", "to": "80s", "task": "ed", "slice_of": {"from": "62s", "to": "118s", "index": 1}}],
-           "focus": [{"from": "0s", "to": "120s", "task": "ed"}]}
-    out = shifted_timeline(raw, 0, 90_000_000)   # the first segment lengthened by 30 s: everything at or past 60 s moves
-    assert out["input"][0] == {"from": "2000000us", "to": "58000000us", "task": "ed"}
-    assert out["input"][1] == {"from": "92000000us", "to": "110000000us", "task": "ed",
-                               "slice_of": {"from": "92000000us", "to": "148000000us", "index": 1}}
 
 
 # 9.10 D168: the catalog scenario each bound program shows, as D33's rows name them; cpu-batch by its `program`

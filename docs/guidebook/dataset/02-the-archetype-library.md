@@ -1,6 +1,6 @@
 # 2권 · Archetype library: 프로그램 한 종류를 scheduler의 눈으로 적기
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-19
+> Status: draft · Created 2026-10-14 · Updated 2026-12-20
 
 **`archetypes.yaml`의 29개 항목은 각각 무엇을 어떻게 흉내 내고, 그 숫자들은 어디서 왔나.**
 
@@ -560,7 +560,7 @@ simulator는 이 task를 이렇게 실행합니다. 0.30초에 timer wake가 오
 
 **component 모양.** `components`와 `focus_components`는 비어 있지 않은 목록이어야 하고, 각 component는 `comm`, `gap`, `run`을 가져야 합니다. `operations`는 비어 있지 않은 map이어야 하고, 각 operation은 `duration`과 비어 있지 않은 `components`를 가져야 합니다. `heavy_events`의 각 사건은 `comm`, `count`, `span_s`, `rate_per_s`, `run`을 가져야 하고, `gap`을 가지면 오류입니다.
 
-**파일이 있어야 하는 부품.** `stimulus`의 `stream`은 `dataset/stimulus/<stream>.jsonl`로, `launch`의 `stream`은 `dataset/launch/<stream>.json.gz`로, `replay`의 `stream`은 `dataset/replay/<stream>.json.gz`로 실제 파일이 있어야 합니다. `stimulus`의 `kinds`는 `key`, `click`, `wheel`, `drag` 중에서만 고를 수 있습니다.
+**파일이 있어야 하는 부품.** `stimulus`의 `stream`은 `dataset/stimulus/<stream>.jsonl`로, `launch`의 `stream`은 `dataset/launch/<stream>.json.gz`로 실제 파일이 있어야 합니다. `stimulus`의 `kinds`는 `key`, `click`, `wheel`, `drag` 중에서만 고를 수 있습니다.
 
 **숫자마다 출처.** 모든 distribution object는 `source`를 가져야 하고(없으면 "numeric param without source tag"), tag의 id는 sources.yaml에 있어야 하며, locator는 그 id의 `locator_pattern`에 맞아야 합니다. locator_pattern이 없는 id에 locator를 붙여도 오류입니다.
 
@@ -583,7 +583,6 @@ archetype 항목이 가리키거나, archetype 측정과 관련된 파일들이 
 | `dataset/stimulus/swell-*.jsonl` | 재생할 key 녹화 세 개(`{"t_us", "kind"}` 줄) | compiler(`_load_stream`), linter |
 | `dataset/stimulus/streams.json` | 위 stream들을 어느 SWELL-KW 파일에서 어떤 규칙으로 만들었는지(조건, 파일 목록, "2000 ms per segment or file boundary") | 사람 |
 | `dataset/launch/launch-<entry>.json.gz` | launch phase 녹화 열 개(repeat마다 phase 길이와 wake 목록) | compiler, linter |
-| `dataset/replay/replay-*.json.gz` | trace-replay 변형용 관측 흐름 여섯 개(`code-editor`, `cpu-batch-python3`, `package-upgrade`, `renderer-hidden`, `video-call`, `web-browser`) | compiler(`variants.yaml`의 `replay` 집합이 쓸 때만) |
 | `dataset/meas/streams/` | 측정 campaign이 repeat마다 재생한 600초 key 창들(`word-r<k>.jsonl` 56개, `ie-r<k>` 38개, `outlook-r<k>` 8개, `aalto-r<k>` 78개)과 창 선택 기록(`windows.json`, `aalto-windows.json`) | 측정 도구(`dataset/tools/meas/loop/pool_runs.py` 등) |
 | `dataset/meas/names/` | 재구축 이전의 이름을 검증한 Phase 2와 Phase 7의 기록(`meas-ci:names:2`, Ubuntu·Fedora·Arch에서 이름이 실제로 그렇게 보이는지; `run-2/`는 dkms run). 역사로 남음. 지금 이름의 근거는 campaign이 추적한 `comm`(9.10 D25) | 어떤 도구도 읽지 않음 |
 | (`dataset/meas/summary.json`) | Phase 2(2026-08-28)의 옛 CLI·GUI 측정 요약. 2026-10-16에 지워짐(commit `37c2e233`; 그 전 commit에서 읽을 수 있음) | 어떤 도구도 읽지 않았음. 지금 library의 어떤 값도 이것에서 오지 않음(11장) |
@@ -1290,7 +1289,7 @@ task 이름은 `dkms`이고, 자식들은 관측된 comm을 그대로 씁니다(
 
 **공통 한계.** GNOME Shell은 unit drop-in으로 `--headless --virtual-monitor 1920x1080@60`으로 시작했고 seat에 display 장치도 vblank도 없습니다. 소리 장치가 없어 WirePlumber는 null sink를 씁니다. 측정 CPU에는 CPU별 kernel thread가 함께 돌았고(repeat마다 11,608–15,472번 schedule-in, 보고만 함), 측정 CPU 위의 바깥 사용자 공간 일은 phase의 0.00097–0.0022 %로 2 × 10⁻⁴ 상한 아래였습니다(9.9 D20, D22).
 
-**어디에 쓰이나.** 9.10 D28(2026-10-01)은 core set에서 session process가 idle 파일(`c1-idle`, `c7-idle`)에만 나오고 그 밖의 core 파일은 모두 그것을 생략했다고 밝힌다고 정했습니다. generated layer는 idle을 놓는 곳마다 이 넷을 싣습니다. 182개 파일이 이들을 묶고, 그중 62개에서는 세션이 다른 mode의 프로그램 옆에서 돕니다. 이 62개는 design 조합입니다(인지오의 결정, 2026-10-16; building plan §3a; generated layer를 다루는 5권 2.6절). `Xorg` task는 은퇴했습니다(9.9 D26). Mutter 46.2의 X11 정책이 "on demand"(필요할 때만 띄움)여서 어떤 측정에서도 `Xorg`나 `Xwayland`가 보이지 않았고, `xorg`를 `compositor-shell`에 묶으면 두 번 세게 되기 때문입니다.
+**어디에 쓰이나.** 9.10 D28(2026-10-01)은 core set에서 session process가 idle 파일(`c1-idle`, `c7-idle`)에만 나오고 그 밖의 core 파일은 모두 그것을 생략했다고 밝힌다고 정했습니다. `Xorg` task는 은퇴했습니다(9.9 D26). Mutter 46.2의 X11 정책이 "on demand"(필요할 때만 띄움)여서 어떤 측정에서도 `Xorg`나 `Xwayland`가 보이지 않았고, `xorg`를 `compositor-shell`에 묶으면 두 번 세게 되기 때문입니다.
 
 ## 9.2 네 항목의 숫자
 
@@ -1473,7 +1472,7 @@ decision 2의 직접적인 결과는, 거의 모든 항목이 우리 CI 측정�
 
 # 12장 · 기록이 스스로 밝히는 한계
 
-이 장은 "이 library의 숫자를 어디까지 믿어도 되나"에 답합니다. 이 질문에 대해 기록은 의외로 솔직합니다. 거의 모든 항목의 scope가 "this software on this machine"으로 끝나고, slice들은 한계를 결정마다 적어 두었습니다. 여기서는 그 한계들을 성격별로 모으고, 각 한계에 대해 dataset을 쓰는 쪽(RQ0 판정 spec)이 어떤 민감도 검사를 준비했는지도 함께 적습니다. 민감도 검사의 정의는 `dataset/variants.yaml`(RQ0 gate spec이 쓰는 변형 파일 집합의 정의)에 있습니다. 변형 파일 자체는 다른 권에서 다룹니다.
+이 장은 "이 library의 숫자를 어디까지 믿어도 되나"에 답합니다. 이 질문에 대해 기록은 의외로 솔직합니다. 거의 모든 항목의 scope가 "this software on this machine"으로 끝나고, slice들은 한계를 결정마다 적어 두었습니다. 여기서는 그 한계들을 성격별로 모읍니다.
 
 ## 12.1 library 수준의 scale 한계
 
@@ -1481,7 +1480,7 @@ decision 2의 직접적인 결과는, 거의 모든 항목이 우리 CI 측정�
 
 지금 library에서 이 경계(composition seam)는 한 곳입니다. LAVD 발표의 이름 없는 machine(여러 core)에서 온 `game-task-chain`과, runner의 core 하나에서 잰 나머지 28개 항목이 gaming 파일에서 만납니다. chain은 `lane_share`로 크기를 맞추지만, 그 맞춤은 "our calibration, not the source's"입니다(`modeling_notes`). runner 항목들끼리도 측정 날짜와 프로그램 판이 다르지만, 모두 같은 CPU 모델(EPYC 7763) 위에서 쟀습니다.
 
-> **왜 이렇게 정했나 — 이 문장이 놓인 곳.** decision 13은 이 한계를 "stated once at the library level"이라고 정했지만, 이 권을 처음 쓴 2026-10-14에는 `dataset/archetypes.yaml` 머리 주석, `dataset/README.md`, `docs/` 어디에도 이 문장이 없었습니다(spec과 slice scope card에만 있었음). 2026-10-16에 9.15가 이 문장을 library를 주제로 하는 문서인 `docs/workload/archetype-plan.md` §2의 "Observation venues" 문단에 decision 13의 문장 그대로 적었습니다. `dataset/README.md`와 measurement-overview §11은 이것을 다시 적지 않습니다. `archetypes.yaml` 머리 주석에 넣지 않은 것은, 그 파일을 고치면 일곱 manifest가 모두 다시 bless되고 RQ0 gate spec이 다시 pin되기 때문입니다(9.15 작업 목록 `_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`의 "Settled at merge"). 함께 넘겨진 두 일 가운데 9.14의 민감도 검사는 아래 12.2절의 `venue-x0.8`/`venue-x1.25`와 `chain-x1.2`/`chain-x1.4` 변형으로 들어갔고, 9.16(exit audit)의 "venue mix listed per timeline"은 2026-10-17에 9.16이 timeline마다 묶는 항목의 venue를 나열해 확인했습니다(`_dev/research/jioh/task-9.16-exit-audits/handed/checks.md`). core set 51개 가운데 두 venue(runner와 `lavd-ossna24`)를 섞는 것은 `game-task-chain`을 묶는 여덟 개(`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`)이고, 나머지 43개는 runner만 씁니다. generated layer에서 두 venue를 섞는 파일도 모두 `game-task-chain`을 묶습니다.
+> **왜 이렇게 정했나 — 이 문장이 놓인 곳.** decision 13은 이 한계를 "stated once at the library level"이라고 정했지만, 이 권을 처음 쓴 2026-10-14에는 `dataset/archetypes.yaml` 머리 주석, `dataset/README.md`, `docs/` 어디에도 이 문장이 없었습니다(spec과 slice scope card에만 있었음). 2026-10-16에 9.15가 이 문장을 library를 주제로 하는 문서인 `docs/workload/archetype-plan.md` §2의 "Observation venues" 문단에 decision 13의 문장 그대로 적었습니다. `dataset/README.md`와 measurement-overview §11은 이것을 다시 적지 않습니다. `archetypes.yaml` 머리 주석에 넣지 않은 것은, 그 파일을 고치면 일곱 manifest가 모두 다시 bless되고 RQ0 gate spec이 다시 pin되기 때문입니다(9.15 작업 목록 `_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/work-list.md`의 "Settled at merge"). 함께 넘겨진 일 가운데 9.16(exit audit)의 "venue mix listed per timeline"은 2026-10-17에 9.16이 timeline마다 묶는 항목의 venue를 나열해 확인했습니다(`_dev/research/jioh/task-9.16-exit-audits/handed/checks.md`). core set 51개 가운데 두 venue(runner와 `lavd-ossna24`)를 섞는 것은 `game-task-chain`을 묶는 여덟 개(`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`)이고, 나머지 43개는 runner만 씁니다.
 
 ## 12.2 venue의 한계
 
@@ -1492,8 +1491,6 @@ runner는 실제 desktop이 아닙니다. 항목들의 scope가 적는 venue 한
 - **CPU 모델 하나, 시기 둘.** AMD EPYC 7763 하나만, 2026-09-18부터 2026-10-05 사이에, 그리고 2026-11-20–21의 11.3 재측정(`cpu-batch` `python3`의 block 값 둘). 2026-10-05까지의 runner 커널(6.17.0-1022-azure)은 THP `always`였고, 11.3의 runner(7.0.0-1017-azure)는 기본값이 `madvise`라 job이 `always`를 쓰고 쟀습니다. desktop 기본은 `madvise`입니다(학습 job 1.144배).
 - **tracing 비용.** `perf sched record`가 일부 thread의 run을 길게 만들었고(untraced control의 run 평균 비율 0.72–0.98), SteamCMD의 `perf trace`는 CPU를 약 2.5 % 더 쓰게 했습니다. 실린 값은 traced 값입니다.
 - **사람 없음.** 입력은 2012년 Windows 녹화의 재생이고(key만), 이미지·영상 편집은 script입니다.
-
-> **왜 이렇게 정했나 — 이 한계를 다루는 방식.** 9.6 D32(2026-09-20): "The venue's effect is untested, and the test belongs to the consumer." 그 결과가 RQ0 gate spec의 `venue-x0.8`과 `venue-x1.25` 변형입니다(`dataset/variants.yaml`). judging 파일 19개에서 chain을 뺀 모든 측정 RUN 값을 1/1.25배와 1.25배로 바꿔 다시 판정합니다. 1.25는 design이고, 그 근거로 "a design bracket containing the two measured venue effects — the ×1.144 huge-page ratio … and the tracing overhead's ×1.02 to ×1.16"을 적습니다. 판정 개수가 이 축에서 움직이면 판정을 범위로 보고합니다(9.14 decision 10). chain에는 따로 `chain-x1.2`, `chain-x1.4`가 있습니다(4.1절). 이 괄호는 다른 CPU 기종을 나타내지 않습니다. 다른 CPU는 program마다 다른 배율로 빠르기를 바꾸므로(3.3절의 Intel Xeon: `cc1` 0.72배, `fixdep` 0.50배) 공통 배율 하나로는 재현되지 않습니다. 2026-10-16에 인지오는 괄호를 그대로 두고 이 한계를 적기로 했고, `docs/research-claims.md`의 "What is not claimed"와 measurement-overview §11이 그것을 적습니다.
 
 > **왜 이렇게 정했나 — 실제 desktop 검증은 진술된 한계.** measurement-overview §11: "Real-desktop validation is deferred." 실제 사용자 desktop에서 같은 프로그램을 재어 맞춰 보는 일은 하지 않았습니다. 2026-08-26의 grill 결정(D8)은 "meas-live dropped from the research entirely"였고, 대신 수집 도구와 개인정보 제거 도구를 "open falsification invitation"으로 내놓기로 했는데, critical findings memo(B7)가 그 도구가 repository에 없다고 지적했습니다. 2026-10-14에 repository의 `.py`와 `.sh` 파일을 "scrub"으로 검색했을 때도 그런 도구는 없었습니다(유일하게 걸린 `dataset/tools/meas/campaign/fold_in.py`의 한 줄은 Kdenlive의 clip monitor를 "scrubs"(훑는다)라는 뜻으로 쓴 것임). 2026-10-16에 인지오는 그 도구의 약속을 거두었습니다. 문서들은 약속을 지우고, 실제 desktop 검증은 진술된 한계로 남습니다(measurement-overview §11). 같은 날 인지오는 실제 desktop과의 비교를 열지 않고 runner라는 범위를 논문에 그대로 싣기로 했습니다(`docs/research-claims.md`의 "What is not claimed"). 실제 desktop 검증을 나중에 연다면, 도구는 그 계획 안에서 정합니다.
 
@@ -1508,13 +1505,11 @@ batch-loop 항목의 단계 순서(7.1절), heavy event의 몰림(`CHTTPClientTh
 
 이것은 측정으로 크기가 재어졌습니다. `dataset/tools/meas/burstiness.py`(이 비교를 하는 도구)는 repeat마다 측정된 wake 흐름과, 같은 구간을 compile한 흐름을 1 ms, 10 ms, 100 ms, 1 s bin으로 세어 dispersion(분산/평균; Poisson이면 1, 크면 몰려 옴)을 비교합니다. measurement-overview §8은 이것을 "a stated threat to validity"로 적고, 1–100 ms에서 측정된 것의 dispersion을 compile된 것의 dispersion으로 나눈 비율을 항목마다 적습니다(carried repeat의 중앙값, 2026-09-27에 읽음). `chat-client` 3.3–11배, `code-editor` 2.6–3.4배, `web-browser` 2.8–3.4배, `mail-client` 1.9–3.0배, `game-client` 1.9–3.0배로, 이 다섯 항목에서 실제는 compile된 것보다 1.9–11배 더 몰려서 깹니다. `renderer-hidden`(1.26–1.44배)과 `video-editor`(1.22–1.32배)는 차이가 작고(둘 다 지금 실린 pool, `meas-ci:desktop:2026-10-05b`와 `meas-ci:interactive:2026-10-05`의 유휴 단계에서 2026-10-17에 다시 읽은 값), `audio-server`, `service-manager`, `message-bus`는 약 1이며, `compositor-shell`과 `office-writer`는 오히려 compile된 흐름이 더 몰려 있습니다(1 미만). scheduler에게 몰림은 중요합니다. 같은 평균 부하라도 몰려 오면 대기 시간의 꼬리가 길어지기 때문입니다.
 
-> **왜 이렇게 정했나 — 이 한계를 다루는 방식.** `dataset/variants.yaml`의 `replay` 변형이 이 한계를 위한 것입니다(9.14 decision 12). 네 judging 파일(`c7-dev`, `c7-browsing`, `c7-meeting`, `c2-p1a`)에서, 여섯 항목(`code-editor`, `web-browser`, `renderer-hidden`, `video-call`, `package-upgrade`, `cpu-batch`의 `python3`)의 compile된 흐름을 pooled repeat 하나에서 실제로 관측한 흐름으로 바꿔 넣습니다(`dataset/replay/`, 2.11절). 넣는 흐름은 항목마다 종류가 정해져 있습니다(각 흐름 파일의 `kind`). `code-editor`, `web-browser`, `renderer-hidden`은 관측된 wake를 그 시각과 run 그대로(`wakes`), `package-upgrade`와 `cpu-batch`의 `python3`는 관측된 run과 그 뒤의 block을 시간 순서대로(`runs`), `video-call`은 주기는 그대로 두고 cycle마다 관측된 CPU 양을 차례로(`cycles`) 넣습니다. variants manifest의 `replay` 항목을 보면 네 파일 모두 batch job의 run 흐름(`c7-dev`, `c7-browsing`, `c7-meeting`의 `package-upgrade`, `c2-p1a`의 `python3`)을 바꿔 넣고, `c7-meeting`은 통화의 cycle 흐름도 바꿔 넣습니다. 이유: "one pooled repeat's measured wake sequence in place of the compiled stream, for the four judging files that cover every term shape (… the 2026-09-26 burstiness finding)". 이 이유는 "wake sequence"라고만 적지만, `variants.yaml`의 `trace-replay` 주석은 2026-10-17부터 위의 세 종류를 적습니다. library 항목 자체는 바뀌지 않습니다. 항목에 `replay` param을 넣는 것은 이 변형 집합을 만들 때뿐이고, linter는 그 파일이 `dataset/replay/`에 있는지만 확인합니다. 흐름 파일의 종류가 항목이 요구하는 것과 맞는지는 compiler(`dataset/tools/wlc/compiler.py`의 `_replay_window`)가 확인하고, 맞지 않으면 build가 실패합니다.
-
 ## 12.4 stability rule이 보장하지 않는 것
 
 - **대표성.** stability rule은 "this software on this machine"에서의 정밀도(재현성)를 보장할 뿐입니다(3.7절).
 - **멈춤의 낙관.** 첫 통과에서 멈춰서, 기준선에 붙은 값의 95 % 구간은 실제로 약 91–94 %만 덮습니다(3.4절).
-- **예외로 실린 값.** 다섯 예외 class의 값(3.5절)은 5 % 밖일 수 있고, 반폭이 scope에 적혀 있습니다. 규칙: "no reported result may rest on a difference smaller than a stated half-width." RQ0 gate spec은 이 값들을 모두 95 % 구간의 아래 끝과 위 끝으로 옮긴 `corner-low`, `corner-high` 변형으로 판정이 바뀌는지 봅니다(`variants.yaml`의 `carried_values` 목록, 2026-10-17에 표 19개: `code-editor`의 `libuv-worker`, `renderer-hidden`의 component 여섯(residual, `HangWatcher`, page thread `chrome`, 조용한 thread `Chrome_ChildIOT`, `Compositor`, `PerfettoTrace`), `game-client`의 넷, `cpu-batch` `python3`의 둘, `module-build-orchestrator`의 꼬리 block). `Compositor`와 `PerfettoTrace`는 2026-10-17에 목록에 들어왔습니다. 그 전에는 `meas-ci:desktop:2026-10-05b`부터 session 사이에서 변하는 값으로 실렸는데도(9.10 D156) corner set이 훑지 않았습니다. judging 파일이 담지 않는 항목의 값(session daemon의 pid 1과 system bus)은 훑지 않습니다. `variants.yaml`의 주석은 2026-10-16까지 Tracker의 block도 훑지 않는 값으로 적었지만, 지금의 `file-indexer`는 세 값 모두에서 stability rule을 지키고(항목의 scope: "the stability rule holds on all three values"), 그 구절은 2026-10-17에 주석에서 빠졌습니다. 그 구절은 `cpu-batch`의 옛 `tracker` program(9.6 D29의 예외) 때의 것이었습니다.
+- **예외로 실린 값.** 다섯 예외 class의 값(3.5절)은 5 % 밖일 수 있고, 반폭이 scope에 적혀 있습니다. 규칙: "no reported result may rest on a difference smaller than a stated half-width."
 - **녹화의 끝.** `mail-client`와 `web-browser`의 일부 값은 녹화 창이 바닥나 규칙 밖에 있습니다(5.4절, 5.5절).
 
 ## 12.5 항목별로 기록된 한계 모음
@@ -1657,7 +1652,6 @@ batch-loop 항목의 단계 순서(7.1절), heavy event의 몰림(`CHTTPClientTh
 | bounding check | 같은 다운로드를 normal과 idle로 두 번 점수 매겨 실제를 위아래로 묶는 검사(7.4) |
 | scale 한계 / composition seam | 다른 venue에서 온 항목들의 크기가 서로 맞춰지지 않았다는 library 수준 한계(12.1) |
 | dispersion / burstiness | bin당 wake 수의 분산/평균. 실제 흐름이 compile된 흐름보다 1.9–11배 몰려 옴(12.3) |
-| 민감도 변형 | RQ0 gate spec이 쓰는 변형 파일: `venue-x0.8`·`venue-x1.25`, `chain-x1.2`·`chain-x1.4`, `corner-low`·`corner-high`, `replay`(12.2–12.4) |
 | SWELL-KW | 학생과 인턴 25명이 2012년 Windows 실험실에서 지식 노동 과제를 한 기록. typing 항목의 입력 녹화(2.4) |
 | 136M Keystrokes | 외운 문장을 받아 적는 typing 녹화(`dhakal-chi18`). 민감도 검사에만 씀(3.6) |
 | LAVD | sched_ext 기반 gaming scheduler와 그 발표(`lavd-ossna24`, 2024). game chain의 출처(4.1) |

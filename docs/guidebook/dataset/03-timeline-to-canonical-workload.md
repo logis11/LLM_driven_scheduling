@@ -1,6 +1,6 @@
 # 3권 · Timeline에서 canonical workload로: 포맷과 compiler
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-19
+> Status: draft · Created 2026-10-14 · Updated 2026-12-20
 
 **사람이 쓴 timeline 파일 하나가 어떤 규칙으로 simulator가 읽는 workload JSON이 되나.**
 
@@ -8,7 +8,7 @@
 
 이 연구의 workload dataset은 세 층으로 되어 있습니다. 맨 아래에는 **archetype** library(`dataset/archetypes.yaml`)가 있습니다. archetype은 "어떤 종류의 프로그램이 CPU를 어떻게 쓰는가"를 적어 둔 행동 모형이고, 29개 중 28개가 CI runner에서 직접 측정한 값입니다(나머지 하나, 게임 chain은 발표 자료에 기댑니다). 이름도, 개수도, 그 프로그램이 무슨 의미인지도 모릅니다. 그 위에 **timeline**(`dataset/timelines/coreset/*.timeline.yaml`)이 있습니다. timeline은 사람이 쓰는 연출 대본입니다. 어떤 이름의 process가 언제 등장해 언제 퇴장하는지, 그 순간 사용자가 실제로 무엇을 하고 있는지(정답 label), 사용자가 어느 창을 보고 어디에 타자를 치는지를 적습니다. 맨 위에는 **canonical workload**(`dataset/build/coreset-single/*.workload.json`)가 있습니다. 이것은 simulator, recognizer를 돌리는 daemon, 채점하는 harness가 실제로 먹는 파일입니다. 확률분포는 하나도 남아 있지 않고, 모든 값이 정수 microsecond로 확정되어 있습니다.
 
-이 권은 가운데와 위 사이, 즉 **timeline이 canonical workload가 되는 길**을 다룹니다. 두 포맷의 field 하나하나가 무슨 뜻인지, 그리고 둘 사이를 잇는 compiler **wlc**(workload compiler, `dataset/tools/wlc/`)가 어떤 순서로 무엇을 하는지를 설명합니다. archetype이 어떻게 측정되었는지는 archetype library를 다루는 권에서, 51개 coreset 파일이 각각 어떤 질문에 답하는지는 coreset 파일을 하나씩 다루는 권에서, 1,562개의 generated 파일은 generated layer를 다루는 권에서, 민감도 variant와 build gate의 CI 운영은 각각 그 주제를 다루는 권에서 설명합니다. 이 권은 그 모든 권이 공유하는 "문법책"에 해당합니다. 설명하는 것은 2026-10-14 기준의 tree이고, 그 뒤 2026-10-17까지 바뀐 것(sub-task 9.23이 더한 canonical lint 셋과 program의 끝 규칙, launch stream의 고정, sub-task 9.15 안에서 지운 compiler 경로, timeline 머리 주석의 생략 문장, schema의 설명과 compiler·loader의 docstring)과, 2026-10-31에 측정된 프로그램 자신의 wake를 시작점에 따라 나눈 re-bless, 2026-11-21의 second bless 뒤의 `c2-p1a` 학습 job은 해당 절에 반영했습니다. 포맷과 compiler는 2026-08-27(Phase 2, 처음 compiler를 만든 날)부터 2026-10-17(sub-task 9.15 안에서 정한 dataset 수정이 두 번째 rebuild로 들어간 날)까지 여러 번 바뀌었고, 각 변화가 언제 왜 일어났는지는 15장에, 문서와 tree가 어긋나는 곳은 16장에 모았습니다.
+이 권은 가운데와 위 사이, 즉 **timeline이 canonical workload가 되는 길**을 다룹니다. 두 포맷의 field 하나하나가 무슨 뜻인지, 그리고 둘 사이를 잇는 compiler **wlc**(workload compiler, `dataset/tools/wlc/`)가 어떤 순서로 무엇을 하는지를 설명합니다. archetype이 어떻게 측정되었는지는 archetype library를 다루는 권에서, 51개 coreset 파일이 각각 어떤 질문에 답하는지는 coreset 파일을 하나씩 다루는 권에서, build gate의 CI 운영은 그 주제를 다루는 권에서 설명합니다. 이 권은 그 모든 권이 공유하는 "문법책"에 해당합니다. 설명하는 것은 2026-10-14 기준의 tree이고, 그 뒤 2026-10-17까지 바뀐 것(sub-task 9.23이 더한 canonical lint 셋과 program의 끝 규칙, launch stream의 고정, sub-task 9.15 안에서 지운 compiler 경로, timeline 머리 주석의 생략 문장, schema의 설명과 compiler·loader의 docstring)과, 2026-10-31에 측정된 프로그램 자신의 wake를 시작점에 따라 나눈 re-bless, 2026-11-21의 second bless 뒤의 `c2-p1a` 학습 job은 해당 절에 반영했습니다. 포맷과 compiler는 2026-08-27(Phase 2, 처음 compiler를 만든 날)부터 2026-10-17(sub-task 9.15 안에서 정한 dataset 수정이 두 번째 rebuild로 들어간 날)까지 여러 번 바뀌었고, 각 변화가 언제 왜 일어났는지는 15장에, 문서와 tree가 어긋나는 곳은 16장에 모았습니다.
 
 웹 개발자의 세계에 비유하면 이렇습니다. timeline은 사람이 손으로 쓰는 `package.json`이고, canonical workload는 기계가 만든 `package-lock.json`입니다. lockfile에는 "대략 이 버전쯤"이 없고 정확한 해시가 박혀 있듯, canonical workload에는 "평균 5 ms쯤"이 없고 `{"op":"RUN","us":4832}` 같은 확정된 숫자만 있습니다. 그리고 같은 `package.json`과 같은 registry 상태에서 같은 lockfile이 나와야 하듯, 같은 timeline과 같은 archetype library와 같은 seed에서는 바이트 하나까지 같은 workload가 나와야 합니다. 이 결정성이 왜 실험의 생명줄인지, compiler가 그것을 어떻게 지키는지가 이 권의 중심 이야기입니다.
 
@@ -99,7 +99,7 @@ timeline에서 소비자까지 가는 길을 그림으로 보면 이렇습니다
         └──▶ harness     : ground_truth를 읽어 채점 (oracle 조건과 grader)
 ```
 
-`make` target으로 보면 `make lint` → `make dataset`(derive 후 compile) → `make variants` → `make generated` → `make test` → `make check` 순서입니다(`dataset/Makefile`, CI는 `.github/workflows/dataset.yml`에서 이 순서로 돕니다). 이 권은 앞의 두 단계, `lint`와 `dataset`을 자세히 다룹니다. `variants`와 `generated`는 같은 compiler를 다른 입력으로 부르는 단계라서 이 권에서는 compiler와 맞닿는 부분만 짚습니다.
+`make` target으로 보면 `make lint` → `make dataset`(derive 후 compile) → `make test` → `make check` 순서입니다(`dataset/Makefile`, CI는 `.github/workflows/dataset.yml`에서 이 순서로 돕니다). 이 권은 앞의 두 단계, `lint`와 `dataset`을 자세히 다룹니다.
 
 > **코드로.** `dataset/Makefile`의 `dataset` target은 두 줄입니다. `$(PY) tools/derive.py`가 recipe로부터 파생 timeline을 다시 쓰고, `$(PY) tools/compile.py`가 모든 timeline을 compile해서 artifact와 report와 manifest를 씁니다. `lint` target은 `tools/lint.py` 한 줄이고 아무것도 쓰지 않습니다.
 
@@ -151,7 +151,6 @@ timeline에서 소비자까지 가는 길을 그림으로 보면 이렇습니다
 | 9.15, 9.16 | 문서·memo·guidebook 정정(2026-10-15부터)과 그 안에서 인지오가 정한 dataset·compiler 수정 / 종료 감사(2026-10-17/18) | `_dev/TODO.md`, 9.15의 work list와 chunk log(`_dev/research/jioh/task-9.15-docs-memos-and-guidebook-corrections/`), 9.16의 감사 기록과 인지오의 답(`_dev/research/jioh/task-9.16-exit-audits/`의 `README.md`, `decisions.md`) |
 | 9.17 | focus를 telemetry에. `input`과 `focus` track | spec과 changelog |
 | 9.18 | compiler, schema, build gate. `slice_of`, `source`, manifest | spec과 changelog |
-| 9.19–9.21 | generated layer | spec과 changelog |
 | 9.22 | build 시간. `jsonschema-rs`, 병렬 compile | spec과 changelog |
 | 9.23 | 이 guidebook이 찾은 어긋남(2026-10-14–15). `c6-fold`·`c6-spoof`의 label, launch stream 고정, `check`의 파생 파일 비교, canonical lint 셋, 의존성 고정, program의 끝 | `_dev/research/jioh/task-9.23-guidebook-findings/changelog.md` |
 | 9.24, timer-wakes-by-origin spec 결정 1–18 | 측정된 프로그램 자신의 wake를 wake 사슬의 시작점에 따라 `timer:`와 `event:`로 나눈 결정(2026-10-31) | `_dev/docs/spec/jioh/timer-wakes-by-origin.md` |
@@ -263,7 +262,7 @@ segments:
 - **`from`, `to`** — 구간의 시작과 끝입니다. 필수입니다. `from`이 `to`보다 작아야 합니다.
 - **`mode`** — 이 구간의 상황 이름입니다. 필수입니다. recognizer가 고를 수 있는 메뉴의 열여섯 가지 중 하나이거나, 정답으로만 쓰는 특별한 값 `ambiguous`입니다.
 - **`attributes`** — mode에 붙는 속성들입니다. 2.5절에서 자세히 봅니다.
-- **`scenario`** — 이 조합이 실제 세상에 존재한다는 근거가 되는 scenario catalog의 id 목록입니다(예: `S1` 사무, `S2` 웹 browsing, `S4` 메일). compiler는 이 값을 읽지 않습니다. canonical 파일에도 들어가지 않습니다. 사람과 test와 coverage grid가 읽습니다.
+- **`scenario`** — 이 조합이 실제 세상에 존재한다는 근거가 되는 scenario catalog의 id 목록입니다(예: `S1` 사무, `S2` 웹 browsing, `S4` 메일). compiler는 이 값을 읽지 않습니다. canonical 파일에도 들어가지 않습니다. 사람과 test가 읽습니다.
 - **`familiarity`** — 이 구간에 보이는 process 이름들이 얼마나 알아보기 쉬운지를 나타내는 등급 1–5입니다. 선택입니다. 적었을 때만 canonical 파일로 옮겨집니다.
 
 `mode` — 사용자가 하는 일의 이름입니다. 메뉴는 열여섯 개입니다. `browsing`, `office`, `mail`, `dev`, `photo`, `meeting`, `gaming`, `media`, `video-edit`, `compile`, `ml-train`, `render`, `transcode`, `indexing`, `backup`, `idle`(`docs/recognition-vocabulary.md` §1). `scenario catalog` — 어떤 process들이 실제 desktop에서 함께 돌아가는지를 S1부터 S18까지 정리한 문서입니다(`docs/workload/scenario-catalog.md`). 예를 들어 S11은 소프트웨어 개발, S17은 malware scan입니다.
@@ -276,11 +275,9 @@ loader가 segments에 거는 규칙은 다섯 가지입니다.
 4. `background_wanted` 규칙(2.5절)을 지켜야 합니다.
 5. 시작 시각으로 정렬한 뒤 서로 겹치면 안 됩니다(`segments overlap at … µs`).
 
-loader가 **하지 않는** 검사도 알아 둘 만합니다. segment들이 0 s부터 빈틈없이 이어져야 한다는 규칙은 없습니다. 실제로는 모든 core 파일이 빈틈없이 이어지지만, 그것은 저자의 관례입니다. 그리고 `mode`가 메뉴의 열여섯 개나 `ambiguous` 중 하나인지는 loader가 아니라 coverage grid 생성기(`wlc/grid.py`의 `build_grid`)가 검사합니다. 메뉴에 없는 mode를 만나면 `GridError`를 던지고, 이 생성기는 `derive.py`가 매번 돌립니다.
+loader가 **하지 않는** 검사도 알아 둘 만합니다. segment들이 0 s부터 빈틈없이 이어져야 한다는 규칙은 없습니다. 실제로는 모든 core 파일이 빈틈없이 이어지지만, 그것은 저자의 관례입니다.
 
-> **코드로.** `build_grid`는 모든 core timeline의 segment를 읽어 driver table의 32칸(mode 16개 × `background_wanted` 참/거짓)에 셉니다. `mode == "ambiguous"`인 segment는 표 밖(`outside`)에 따로 적고, 메뉴에 없는 mode는 `"… is neither on the menu nor 'ambiguous'"`라는 오류로 거절합니다. 그래서 `make lint`만으로는 잘못된 mode를 못 잡고, `make dataset`(derive 단계)이나 `make check`에서 잡힙니다.
-
-`driver table` — 정답 label(mode, `background_wanted`) 한 칸마다 scheduler 설정을 적어 둔 표입니다. recognizer가 label을 내면 daemon이 이 표를 찾아 scheduler 설정으로 바꿉니다. 칸이 32개입니다. `coverage grid` — core set의 segment들이 driver table의 32칸을 빠짐없이 채우는지 세어 둔 표입니다(`dataset/coverage-grid.json`).
+`driver table` — 정답 label(mode, `background_wanted`) 한 칸마다 scheduler 설정을 적어 둔 표입니다. recognizer가 label을 내면 daemon이 이 표를 찾아 scheduler 설정으로 바꿉니다. 칸이 32개입니다.
 
 ## 2.5 segment의 label들
 
@@ -305,7 +302,7 @@ loader는 이 attribute에 특별한 규칙을 겁니다(`_check_background_want
 - **`dual_active`** — 두 전경이 동시에 활발함. `c6-dual` 1개.
 - **`spoof`** — 다른 프로그램의 이름을 단 task가 있음. `c6-spoof`의 20 s부터의 segment(이름이 `chrome`인 batch job)와 `c6-alias`, 2개.
 
-**`familiarity`** — segment의 field입니다(attribute가 아닙니다). 이름이 얼마나 알아보기 쉬운지의 등급(tier)입니다. 1은 투명한 이름(`firefox`), 2는 반쯤 불투명(`soffice.bin`), 3은 프로그램 자신의 뜻 없는 실제 이름(`cc1`, `tracker-miner-f`), 4는 존재하지 않지만 단어 뜻으로 추론 가능한 이름(`video-playback-`), 5는 존재하지도 않고 추론도 안 되는 이름(`qzvd`)입니다. core set에서는 `c5-t4`(4)와 `c5-t5`(5) 두 파일만 이 field를 적습니다. 적지 않은 segment의 tier는 coverage grid 생성기가 이름 표(`NAME_TIERS`, `wlc/grid.py`)로 추정하지만, 그 추정값은 canonical 파일에 들어가지 않습니다.
+**`familiarity`** — segment의 field입니다(attribute가 아닙니다). 이름이 얼마나 알아보기 쉬운지의 등급(tier)입니다. 1은 투명한 이름(`firefox`), 2는 반쯤 불투명(`soffice.bin`), 3은 프로그램 자신의 뜻 없는 실제 이름(`cc1`, `tracker-miner-f`), 4는 존재하지 않지만 단어 뜻으로 추론 가능한 이름(`video-playback-`), 5는 존재하지도 않고 추론도 안 되는 이름(`qzvd`)입니다. core set에서는 `c5-t4`(4)와 `c5-t5`(5) 두 파일만 이 field를 적습니다.
 
 > **왜 이렇게 정했나.** `familiarity`를 canonical `ground_truth`로 옮기는 결정은 Phase 5(2026-09-08)의 것입니다(`_dev/archive/2026-09-07-phase-5-primitive-metrics.md`). 기록된 이유는 "the compiler dropped the annotation, so compiled `ground_truth` had no split key"입니다. compiler가 이 값을 버려서 채점자가 정확도를 tier별로 나눌 열쇠가 없었다는 것입니다. compiler 쪽 규칙은 `_ground_truth_segment`의 docstring에 있습니다. "`familiarity` is carried only when the timeline authored it — never null, never derived — so the grader's split key is exactly what the author declared." 적었을 때만 옮기고, null로도 채우지 않고, 추정해서 채우지도 않습니다.
 
@@ -469,7 +466,7 @@ task의 `name`에는 형식 lint가 없습니다. 비어 있지 않은 문자열
 
 **이름은 커널의 `comm`입니다.** 9.10 D25(2026-10-01)는 "the name a task shows is the kernel's `comm` for its process — the exec'd file's basename cut to 15 bytes, a script keeping its own name, a process that renames itself with `prctl` taking its new name"이라고 정합니다. 실행 파일 이름에서 경로를 뺀 뒤 15 byte에서 자릅니다. 그래서 GNOME의 색인기 `tracker-miner-fs-3`는 `tracker-miner-f`로, 무인 업그레이드 `unattended-upgrade`는 `unattended-upgr`로 잘려 보이고, Thunderbird는 실제로 실행되는 파일의 이름인 `thunderbird-bin`으로 보입니다. 기록된 이유는 "it is what `/proc/<pid>/comm`, `ps`, `top` show", 즉 실제 기계에서 recognizer가 만날 이름이 이것이기 때문입니다. tree의 core timeline에 나오는 이름 35개(chain 구성원 이름과 `child_name` 포함)를 세어 보면 가장 긴 것이 정확히 15자입니다(`winepulse_timer`, `FAudio_AudioCli`, `Task worker thr`, `unattended-upgr`, `thunderbird-bin`, `video-playback-`).
 
-> **코드로.** 15자 제한은 두 곳에서 lint됩니다. generated layer의 정의(`dataset/grids.yaml`의 `comm_limit: {chars: 15, source: linux-sched-h}`)가 정하는 이름은 `dataset/tools/gen/cells.py`의 `lint_grids`가 보고, compile된 모든 파일의 모든 이름(top-level task와 spawn table의 자식 모두)은 compile 안의 canonical lint가 봅니다(`wlc/linter.py`의 `COMM_LIMIT = 15`, 커널의 `TASK_COMM_LEN` 16에서 끝 문자를 뺀 값; 9.23 D14, 2026-10-15). 그 전에는 core timeline의 이름 길이를 검사하는 lint가 없었습니다(13.2절).
+> **코드로.** 15자 제한은 compile된 모든 파일의 모든 이름(top-level task와 spawn table의 자식 모두)에 대해 compile 안의 canonical lint가 봅니다(`wlc/linter.py`의 `COMM_LIMIT = 15`, 커널의 `TASK_COMM_LEN` 16에서 끝 문자를 뺀 값; 9.23 D14, 2026-10-15). 그 전에는 core timeline의 이름 길이를 검사하는 lint가 없었습니다(13.2절).
 
 **이름만, 경로는 없습니다.** scenario catalog는 "names only, no paths"를 schema 결정으로 적습니다(`docs/workload/scenario-catalog.md`). 그래서 `c6-spoof`의 가짜 `chrome`은 진짜 `chrome`과 경로로 구별될 수 없고, 이름 충돌만으로 속입니다. 경로를 이용한 속임은 schema 밖입니다(`c6.variant.yaml` 주석, "path-mismatch spoofing is out of schema").
 
@@ -764,7 +761,7 @@ deriver(`derive_spec`)는 recipe 항목마다 다음 순서로 일합니다.
 
 `sort_keys=True` 때문에 파생 파일의 top-level key는 알파벳 순서(`focus`, `input`, `meta`, `operations`, `segments`, `tasks`)이고, 사람이 쓴 파일의 관례(`meta`가 맨 위)와 다릅니다. 또 한 줄짜리 `{…}` 표기가 아니라 들여쓰기 block 표기로 풀립니다. 그래서 파생 파일은 사람이 쓴 파일보다 길어 보이지만 내용은 같은 문법입니다. 파생 파일도 commit합니다. 사람이 recipe를 고친 뒤 deriver를 돌리지 않고 commit하면, CI의 drift 검사(5.7절)가 잡습니다.
 
-> **코드로.** 머리말 문자열은 `deriver.py`의 `HEADER` 상수입니다. 머리말도 파일 바이트의 일부라서 `meta.derived_from`의 blob hash에 들어갑니다. generated layer에서 실제로 이것 때문에 문제가 생긴 적이 있습니다. 9.20 D10은 "A first run had changed every generated artifact through `meta.derived_from` because the generated files' header comment had been reworded … the header is part of the timeline bytes the artifact pins"라고 기록합니다. 주석 한 줄을 고쳤더니 모든 artifact의 hash가 바뀌었다는 것입니다.
+> **코드로.** 머리말 문자열은 `deriver.py`의 `HEADER` 상수입니다. 머리말도 파일 바이트의 일부라서 `meta.derived_from`의 blob hash에 들어갑니다.
 
 ## 5.6 recipe 예제 넷
 
@@ -819,13 +816,9 @@ tree에서 `slice_of`를 가진 파일은 열두 개입니다. 입력 창이 있
 
 ## 5.7 `derive.py`와 drift 검사
 
-`dataset/tools/derive.py`는 deriver를 부르는 CLI입니다. 하는 일은 세 가지입니다.
+`dataset/tools/derive.py`는 deriver를 부르는 CLI입니다. `deriver.run`으로 `dataset/timelines/` 아래의 모든 `*.variant.yaml`을 경로 순으로 실행합니다. 기본 모드에서는 파생 파일을 씁니다. `--check` 모드에서는 쓰지 않고, 디스크의 파일이 지금 만들 결과와 바이트 단위로 같은지만 봅니다. 다르면 "differs from its variant spec (derive drift)", 없으면 "missing (derive drift)"입니다.
 
-1. `deriver.run`으로 `dataset/timelines/` 아래의 모든 `*.variant.yaml`을 경로 순으로 실행합니다. 기본 모드에서는 파생 파일을 씁니다. `--check` 모드에서는 쓰지 않고, 디스크의 파일이 지금 만들 결과와 바이트 단위로 같은지만 봅니다. 다르면 "differs from its variant spec (derive drift)", 없으면 "missing (derive drift)"입니다.
-2. coverage grid(`dataset/coverage-grid.json`)를 만들거나(`--check`면 비교만) 합니다. core timeline과 generated set의 manifest에서 셉니다.
-3. `--require-coverage`가 있으면 driver table의 32칸 중 빈 칸이 있을 때 실패합니다.
-
-`make dataset`은 1과 2를 쓰기 모드로, `make check`는 `derive.py --check --require-coverage`로 돌립니다. 이것이 lockfile 패턴입니다. `deriver.py`의 docstring은 "Derived files are committed; `check` mode re-derives and fails on drift (lockfile pattern)"라고 적습니다. `package-lock.json`을 commit하고 CI에서 `npm ci`로 다시 만들어 비교하는 것과 같은 구조입니다. 다만 `derive.py --check`는 디스크의 파일을 새로 파생한 결과와 비교할 뿐이라, `make dataset`이 다시 쓰고 commit하지 않은 파생 파일은 이 검사를 통과합니다. 2026-10-15부터는 `make check`의 `check_build.py`가 파생 timeline과 `coverage-grid.json`을 commit된 byte(`git show HEAD:<path>`)와도 비교해 그것을 잡습니다(9.23 D12, 13.7절).
+`make dataset`은 이것을 쓰기 모드로, `make check`는 `derive.py --check`로 돌립니다. 이것이 lockfile 패턴입니다. `deriver.py`의 docstring은 "Derived files are committed; `check` mode re-derives and fails on drift (lockfile pattern)"라고 적습니다. `package-lock.json`을 commit하고 CI에서 `npm ci`로 다시 만들어 비교하는 것과 같은 구조입니다. 다만 `derive.py --check`는 디스크의 파일을 새로 파생한 결과와 비교할 뿐이라, `make dataset`이 다시 쓰고 commit하지 않은 파생 파일은 이 검사를 통과합니다. 2026-10-15부터는 `make check`의 `check_build.py`가 파생 timeline을 commit된 byte(`git show HEAD:<path>`)와도 비교해 그것을 잡습니다(9.23 D12, 13.7절).
 
 ---
 
@@ -1054,8 +1047,7 @@ focus:
 
 chain에는 wake **event**가 하나도 없습니다. 머리는 자기 TIMER로 깨어나고, 나머지는 앞 구성원의 `WAKE` **명령어**로 깨어납니다. 외부에서 시각을 박아 넣을 일이 없습니다. 이 파일의 wake event 18,090개는 모두 Steam client의 것입니다(`timer:steam` 17,950개, `event:steam` 140개).
 
-**`wineserver`라는 이름은 timeline에 없습니다.** `member_names`는 15개이고, 구성원은 17개입니다. 머리는 task의 `name`(`Troy.exe`)을, `wineserver`는 compiler가 직접 붙인 이름을 가집니다. 이것은 generated layer의 이름 바꾸기 실험에서 중요한 제약이 됩니다. `dataset/README.md`는 familiarity ladder를 설명하며 "the chain's `wineserver`, named by the compiler, keeps its name"이라고 적습니다. timeline의 이름을 바꿔도 compiler가 붙이는 이름은 그대로 남는다는 뜻입니다.
-
+**`wineserver`라는 이름은 timeline에 없습니다.** `member_names`는 15개이고, 구성원은 17개입니다. 머리는 task의 `name`(`Troy.exe`)을, `wineserver`는 compiler가 직접 붙인 이름을 가집니다.
 **focus가 가리키는 것.** timeline의 focus는 `task: game`입니다. 그런데 canonical 파일에는 `game`이라는 id의 arrive event가 없습니다. compiler는 task 이름(`Troy.exe`)을 가진 첫 구성원, 즉 머리 `game.chain.1`을 focus의 주인으로 씁니다. 그래서 canonical `focus`는 `[{"t_end": 60000000, "t_start": 0, "task": "game.chain.1"}]`입니다(9.17 D2).
 
 **결과 전체.** event 18,080개(arrive 18, wake 17,950), artifact 2,299,901 byte, utilization 0.9153입니다. task별 수요는 chain 구성원 열일곱이 합쳐 약 54.0 s, Steam client가 0.92 s입니다(compile report의 `per_task`).
@@ -1108,8 +1100,6 @@ schema는 `sampled`를 이렇게 설명합니다. "every concrete number in this
 
 > **코드로.** `compile_one`(`dataset/tools/compile.py`)이 `rel_path = path.relative_to(root).as_posix()`로 저장소 기준 경로를 만들어 `compile_timeline`에 넘기고, `compile_timeline`이 `f"{rel}@{timeline.blob_hex}"`로 `derived_from`을 만듭니다. library hash는 `Library` 생성자가 한 번 계산합니다.
 
-**variant 파일의 `meta`.** 민감도 실험용 variant(`<base>@<set>.workload.json`, 예: `c2-p1a@replay`)는 `meta.id`만 `<base>@<set>`으로 바꾸고 `derived_from`과 `sampled`는 base의 것을 그대로 둡니다. 9.14 D8은 그 이유를 "the workload contract has no slot for a transform — and the manifest is the provenance"라고 적습니다. 어떤 변환을 했는지 적을 자리가 canonical 형식에 없으므로, 변환의 기록은 variant manifest(`dataset/build.variants.manifest.json`)가 맡습니다.
-
 ## 7.3 `ground_truth`: 정답
 
 ```json
@@ -1121,7 +1111,7 @@ schema는 `sampled`를 이렇게 설명합니다. "every concrete number in this
 
 timeline의 `segments`가 시작 시각 순으로 그대로 옮겨진 것입니다. 항목마다 `t_start`, `t_end`, `mode`가 필수이고, `attributes`와 `familiarity`는 선택입니다. compiler는 `attributes`를 항상 씁니다(timeline에서 비어 있으면 `{}`). `familiarity`는 timeline에 적혀 있을 때만 씁니다. `scenario`는 옮기지 않습니다.
 
-schema는 `mode`의 값을 열여섯 개로 제한하지 않습니다. 빈 문자열이 아니기만 하면 됩니다. 설명이 이유를 적습니다. "the mode vocabulary is owned by the driver table, not this schema." 메뉴는 driver table이 소유하고, 그 검사는 coverage grid 생성기가 합니다(2.4절).
+schema는 `mode`의 값을 열여섯 개로 제한하지 않습니다. 빈 문자열이 아니기만 하면 됩니다. 설명이 이유를 적습니다. "the mode vocabulary is owned by the driver table, not this schema." 메뉴는 driver table이 소유합니다.
 
 ## 7.4 `focus`: 창 focus
 
@@ -1208,8 +1198,8 @@ contract는 primitive를 여섯 개라고 셉니다(`FORK`와 `EXIT`를 한 줄�
 
 | channel | 누가 만드나 | 누가 깨우나 | 예 |
 |---|---|---|---|
-| `timer:<task id>` | 측정된 archetype의 component 가운데 timer part(측정된 wake 사슬이 timer interrupt에서 시작), heavy event, launch phase와 trace-replay stream 가운데 timer에서 시작한 wake | 외부 `wake` event(박힌 시각) | `timer:editor` |
-| `event:<task id>` | 측정된 archetype의 component 가운데 event part(사슬이 측정의 입력·다른 process·kernel thread에서 시작), launch phase와 trace-replay stream 가운데 그 밖에서 시작한 wake | 외부 `wake` event(박힌 시각) | `event:editor` |
+| `timer:<task id>` | 측정된 archetype의 component 가운데 timer part(측정된 wake 사슬이 timer interrupt에서 시작), heavy event, launch phase 가운데 timer에서 시작한 wake | 외부 `wake` event(박힌 시각) | `timer:editor` |
+| `event:<task id>` | 측정된 archetype의 component 가운데 event part(사슬이 측정의 입력·다른 process·kernel thread에서 시작), launch phase 가운데 그 밖에서 시작한 wake | 외부 `wake` event(박힌 시각) | `event:editor` |
 | `input:<task id>` | 재생한 키 입력 | 외부 `wake` event(박힌 시각) | `input:writer` |
 | `chain:<member id>` | 게임 chain의 구성원 | 앞 구성원의 `WAKE` 명령어 | `chain:game.wineserver` |
 | `job:<job member id>` | 빌드 object job의 구성원 | 같은 job의 다른 구성원의 `WAKE` | `job:build.j1.gcc` |
@@ -1364,10 +1354,8 @@ compiler의 library는 `dataset/tools/wlc/` 디렉터리이고, 그것을 부르
 | `wlc/estimate.py` | 35 | segment별 CPU 수요 기록(12장) |
 | `wlc/linter.py` | 491 | repo lint, 묶인 값의 source lint, 측정 release 지도의 lint, canonical lint(13–14장) |
 | `wlc/deriver.py` | 148 | variant recipe 실행(5장) |
-| `wlc/grid.py` | 191 | coverage grid, mode 메뉴(`MODES`), 이름 tier 표 |
-| `wlc/variants.py` | 257 | RQ0 gate spec의 민감도 variant 변환 |
 | `compile.py` | 191 | CLI: 모든 timeline compile, artifact·report·manifest 쓰기 |
-| `derive.py` | 65 | CLI: recipe 실행, coverage grid |
+| `derive.py` | 65 | CLI: recipe 실행 |
 | `lint.py` | 65 | CLI: compile 전 lint |
 
 `wlc/__init__.py`의 docstring은 compiler의 계약을 셋으로 적습니다. 의미는 interpretation contract, 포맷과 도구의 결정은 task 2.3 spec, 출력 모양은 workload schema입니다. `dataset/README.md`의 "Rules of the tree"는 여기에 우선순위를 덧붙입니다. "The docs define meaning. When code and a doc disagree, the latest recorded decision on the matter decides: a doc that missed a decision is corrected to it, and code that departs from the doc without one is fixed." 의미는 문서가 정하고, 코드와 문서가 어긋나면 그 일에 대한 가장 최근의 결정 기록이 정한다는 뜻입니다. 동결된 계약은 `docs/data-contracts.md` §13의 동결 규칙(세 사람의 동의와 §14 기록)으로만 바뀝니다.
@@ -1736,10 +1724,6 @@ tree의 `c7-compile` artifact에서 `dkms`는 `fork_cap` 48, spawn table 9,980�
 
 > **왜 이렇게 정했나.** `wineserver`가 chain 구성원인 것은 9.4 D4(2026-09-13)입니다. 이전에는 별도의 daemon task로 묶었는데, LAVD 자료의 slide 11(게임 dispatcher thread들의 hub), 13(coordination task), 16(가장 큰 edge가 `wineserver → Troy.exe` epoll 134,200회와 `Troy.exe → wineserver` pipe_read 58,134회)이 wineserver를 게임 그래프의 일부로 보여 준다는 것이 기록된 근거입니다. 요청-응답의 왕복을 한 방향 릴레이로 펴는 것은 "our linearisation"으로 modeling note에 적혀 있습니다. 구성원 이름 15개는 9.10 D26이 같은 slide 16의 process tree에서 가져왔습니다. 머리 뒤의 네 `Task worker thr`, `dxvk-cs`, `dxvk-submit`, 두 `winepulse_*`, `FAudio_AudioCli`, 그리고 이름이 나오지 않는 여섯 구성원은 process의 comm인 `Troy.exe`를 씁니다.
 
-## 11.10 trace replay: variant에서만 쓰는 경로
-
-`_measured_unroll`, `_periodic_unroll`, `_batch_loop`에는 하나의 분기가 더 있습니다. archetype params에 `replay`가 있으면, 측정에서 뽑은 분포 대신 측정 repeat 하나의 실제 기록(`dataset/replay/replay-<entry>.json.gz`, tree에 6개)을 그대로 씁니다. core set의 library에는 `replay` param이 없으므로 이 경로는 core set compile에서 쓰이지 않습니다. RQ0 gate spec의 민감도 variant 중 `replay` set(`c7-dev@replay`, `c7-browsing@replay`, `c7-meeting@replay`, `c2-p1a@replay`)을 만들 때만, `wlc/variants.py`가 library 사본에 `replay` param을 넣고 다시 compile합니다. 9.14 D10이 규칙을 정했습니다. 기록이 task보다 짧으면 build가 실패하고, "nothing is wrapped or padded"입니다. 이 경로의 결과는 compile report의 `replay` 항목에 stream 이름과 offset으로 남고, variant는 report를 쓰지 않으므로 variant manifest가 그것을 기록합니다(예: `c2-p1a@replay`의 편집기는 `replay-code-editor`의 243,964,687 µs 지점부터). variant의 나머지는 민감도 variant를 다루는 권의 몫입니다.
-
 ---
 
 # 12장 · Demand 추정과 compile report
@@ -1851,7 +1835,7 @@ manifest의 숫자 중 눈에 띄게 큰 것이 둘 있습니다. `c2-p1a`의 14
 | `per_segment` | segment별 utilization(12.2절) |
 | `operations` | task id별로 operation의 `{name, at_us, duration_us}` 목록. operation이 없으면 `{}` |
 | `demand_class` | timeline의 `meta.demand`(기본 `oversubscribed`) |
-| `replay` | trace replay를 쓴 compile에서만. task별 stream과 offset(11.10절) |
+| `replay` | 기록된 thread를 재생하는 task가 있는 compile에서만. task별로 그 task가 재생한 기록된 repeat과 slice |
 
 report의 바이트 형태는 artifact와 다릅니다. `json.dumps(report, sort_keys=True, indent=2)`에 줄바꿈 하나입니다(`compile.py`의 `report_bytes`). 사람이 읽기 쉽게 들여쓰기를 했습니다.
 
@@ -1963,13 +1947,13 @@ compile의 마지막 산출물은 `dataset/build.manifest.json`입니다. git에
 | `reports` | `coreset-single/<id>.report.json`마다 바이트의 SHA-256 | 51 |
 | `demand` | artifact마다 `demand_class`, `utilization`, `segments`(12.6절) | 51 |
 
-`inputs`의 33개는 `compile.py`의 `input_files`가 정합니다. `dataset/archetypes.yaml`, `dataset/schema/workload.schema.json`, `dataset/tools/compile.py`, `dataset/tools/wlc/*.py` 11개, `dataset/stimulus/*.jsonl` 3개, `dataset/launch/*.json.gz` 10개, `dataset/replay/*.json.gz` 6개입니다(manifest의 key를 세어 확인했습니다). launch stream 열 개는 2026-10-15에 더해졌습니다(아래). timeline 파일 자체는 `inputs`에 없습니다. timeline은 각 artifact의 `meta.derived_from`에 blob hash로 박혀 있으므로, timeline이 바뀌면 artifact hash가 바뀝니다.
+`inputs`의 33개는 `compile.py`의 `input_files`가 정합니다. `dataset/archetypes.yaml`, `dataset/schema/workload.schema.json`, `dataset/tools/compile.py`, `dataset/tools/wlc/*.py` 11개, `dataset/stimulus/*.jsonl` 3개, `dataset/launch/*.json.gz` 10개입니다(manifest의 key를 세어 확인했습니다). launch stream 열 개는 2026-10-15에 더해졌습니다(아래). timeline 파일 자체는 `inputs`에 없습니다. timeline은 각 artifact의 `meta.derived_from`에 blob hash로 박혀 있으므로, timeline이 바뀌면 artifact hash가 바뀝니다.
 
 > **왜 이렇게 정했나.** `inputs`가 compiler 소스와 stream까지 고정하게 된 것은 9.18의 결정 5입니다. 2026-10-10 audit의 A4가 이전 상태를 적었습니다. "`build.manifest.json.inputs` pins archetypes and schema only …, streams and compiler unpinned (drift detected via artifact hashes, not attributed)." compiler나 stream이 바뀌면 artifact hash가 바뀌어 drift는 잡히지만, **무엇 때문에** 바뀌었는지는 알 수 없었다는 뜻입니다. `inputs`에 고정하면 manifest diff가 원인을 보여 줍니다.
 
-이 고정에는 대가가 있습니다. `wlc/*.py`의 한 글자만 바꿔도 manifest의 `inputs`가 바뀌고, 그것을 입력으로 고정하는 variant manifest가 바뀌고, 그것들을 고정하는 RQ0 gate spec의 pin이 바뀝니다. 9.22 D5는 compiler 파일 셋을 고친 뒤 "every artifact, report and variant is byte-identical to the 9.18 build (the diff of the two manifests against `HEAD` is the `inputs` section alone)"라고 기록하면서도 두 manifest를 다시 bless하고 gate spec을 다시 pin했습니다. 9.21 D2는 이 대가를 피하려고 generated layer의 coverage 계산을 `wlc`가 아니라 generator 옆(`dataset/tools/gen/coverage.py`)에 두었습니다. "the core set's manifest pins `wlc/*.py` by content … any edit there moves the core manifest and, through it, the variants manifest and the RQ0 gate spec's dataset pin."
+이 고정에는 대가가 있습니다. `wlc/*.py`의 한 글자만 바꿔도 manifest의 `inputs`가 바뀌고, 그것을 고정하는 RQ0 gate spec의 pin이 바뀝니다. 9.22 D5는 compiler 파일 셋을 고친 뒤 "every artifact, report and variant is byte-identical to the 9.18 build (the diff of the two manifests against `HEAD` is the `inputs` section alone)"라고 기록하면서도 두 manifest를 다시 bless하고 gate spec을 다시 pin했습니다.
 
-> **왜 이렇게 정했나.** 2026-10-14까지는 compiler가 읽는 파일 가운데 launch phase stream `dataset/launch/*.json.gz`(10개)가 `inputs`에 없었습니다. compiler의 `_load_launch`가 이 파일들을 읽어 중간에 시작하는 앱의 launch phase를 재생하는데(11.3절), `input_files`는 `stimulus/*.jsonl`과 `replay/*.json.gz`만 나열했고, 9.18의 결정 5도 "the stimulus and replay streams"만 적었습니다. 그래서 launch 파일이 바뀌면 그 파일을 쓰는 artifact의 hash만 바뀌고 `make check`는 통과해, audit A4가 고치려던 "not attributed" 상태가 launch stream에 남아 있었습니다. 9.23 D11(2026-10-15)이 `input_files`에 `launch/*.json.gz`를 더해, core manifest의 `inputs`가 33개, generated set의 manifest마다 55개(전에는 45개)가 되었습니다. test `test_every_stream_directory_the_tools_open_is_pinned`는 compiler와 linter가 여는 stream 파일이 모두 고정되어 있는지 봅니다. `dataset/README.md`가 manifest의 inputs를 "(library, schema, compiler sources, streams)"라고 묶어 적는 것도 이제 맞습니다.
+> **왜 이렇게 정했나.** 2026-10-14까지는 compiler가 읽는 파일 가운데 launch phase stream `dataset/launch/*.json.gz`(10개)가 `inputs`에 없었습니다. compiler의 `_load_launch`가 이 파일들을 읽어 중간에 시작하는 앱의 launch phase를 재생하는데(11.3절), `input_files`는 `stimulus/*.jsonl`과 `replay/*.json.gz`만 나열했고, 9.18의 결정 5도 "the stimulus and replay streams"만 적었습니다. 그래서 launch 파일이 바뀌면 그 파일을 쓰는 artifact의 hash만 바뀌고 `make check`는 통과해, audit A4가 고치려던 "not attributed" 상태가 launch stream에 남아 있었습니다. 9.23 D11(2026-10-15)이 `input_files`에 `launch/*.json.gz`를 더해, core manifest의 `inputs`가 33개가 되었습니다. test `test_every_stream_directory_the_tools_open_is_pinned`는 compiler와 linter가 여는 stream 파일이 모두 고정되어 있는지 봅니다. `dataset/README.md`가 manifest의 inputs를 "(library, schema, compiler sources, streams)"라고 묶어 적는 것도 이제 맞습니다.
 
 **`reports` section의 key.** 각 report의 key는 report 자신의 경로(`coreset-single/c1-office.report.json`)입니다. 9.18 D6이 기록한 사고가 있습니다. 처음 구현은 report hash를 **artifact** 경로로 key를 지어서, `check_build`가 두 section을 합칠 때 report hash가 artifact hash를 덮어썼고, 첫 `check_build` 실행이 "102 errors"로 실패했습니다. 지금 코드는 `report_path(rel)`로 key를 만듭니다.
 
@@ -1987,7 +1971,6 @@ compile의 마지막 산출물은 `dataset/build.manifest.json`입니다. git에
 |---|---|---|
 | `make lint` | 약 42분 | 0.8 s |
 | `make dataset` | 22–24분 | 52 s |
-| `make variants` | 33–35분 | 1분 46 s |
 | `make test` | 44분 | 2분 01 s |
 | `make check` | 56–59분 | 1.7 s |
 
@@ -1995,7 +1978,7 @@ compile의 마지막 산출물은 `dataset/build.manifest.json`입니다. git에
 
 ## 13.7 `--check`와 build gate
 
-`compile.py --check`는 artifact를 쓰지 않고 메모리에서 다시 compile해, 만들어질 manifest의 바이트가 commit된 manifest와 같은지만 봅니다. 9.22 전에는 `make check`가 이것을 불렀습니다. 9.22의 결정 1 이후로는 build 단계(`make dataset variants generated`)가 manifest를 다시 쓰고, `make check`는 compile하지 않고 비교만 합니다. `dataset/tools/check_build.py`가 두 가지를 봅니다. 디스크의 manifest 각각과 build 단계가 다시 쓰는 다른 파일(variant recipe가 이름을 대는 파생 timeline 전부와 `coverage-grid.json`)이 `git show HEAD:<path>`로 읽은 commit된 바이트와 같은가, 그리고 `dataset/build/`의 파일이 모든 manifest의 합집합과 정확히 같은가(고정된 파일은 모두 있고 hash가 맞으며, 어느 manifest에도 없는 파일은 없음)입니다. 파생 timeline과 grid를 비교하는 부분은 9.23 D12(2026-10-15)가 더했습니다. 그 전에는 `make dataset`이 다시 쓰고 commit하지 않은 파생 timeline이 `make check`를 통과했고, 그 artifact의 `derived_from`이 git에 없는 blob을 가리킬 수 있었습니다. 9.22의 결정 1은 "The build step proves reproducibility; `check` compares"라고 요약합니다. `--check` 옵션은 "independent verification"용으로 남았지만 gate에서는 빠졌습니다. build gate와 CI의 운영 전체는 그 주제를 다루는 권에서 설명합니다.
+`compile.py --check`는 artifact를 쓰지 않고 메모리에서 다시 compile해, 만들어질 manifest의 바이트가 commit된 manifest와 같은지만 봅니다. 9.22 전에는 `make check`가 이것을 불렀습니다. 9.22의 결정 1 이후로는 build 단계(`make dataset`)가 manifest를 다시 쓰고, `make check`는 compile하지 않고 비교만 합니다. `dataset/tools/check_build.py`가 두 가지를 봅니다. 디스크의 manifest와 build 단계가 다시 쓰는 다른 파일(variant recipe가 이름을 대는 파생 timeline 전부)이 `git show HEAD:<path>`로 읽은 commit된 바이트와 같은가, 그리고 `dataset/build/`의 파일이 manifest와 정확히 같은가(고정된 파일은 모두 있고 hash가 맞으며, manifest에 없는 파일은 없음)입니다. 파생 timeline을 비교하는 부분은 9.23 D12(2026-10-15)가 더했습니다. 그 전에는 `make dataset`이 다시 쓰고 commit하지 않은 파생 timeline이 `make check`를 통과했고, 그 artifact의 `derived_from`이 git에 없는 blob을 가리킬 수 있었습니다. 9.22의 결정 1은 "The build step proves reproducibility; `check` compares"라고 요약합니다. `--check` 옵션은 "independent verification"용으로 남았지만 gate에서는 빠졌습니다. build gate와 CI의 운영 전체는 그 주제를 다루는 권에서 설명합니다.
 
 ---
 
@@ -2005,18 +1988,17 @@ compile의 마지막 산출물은 `dataset/build.manifest.json`입니다. git에
 
 ## 14.1 `lint.py`의 흐름
 
-`lint.py`의 `run`은 다섯 가지를 차례로 합니다.
+`lint.py`의 `run`은 네 가지를 차례로 합니다.
 
 1. **repo lint**(`lint_repo`) — archetype library와 출처 registry를 검사합니다.
 2. timeline 하나하나에 대해:
    1. **bound-value source lint**(`lint_bound_sources`) — 묶인 값마다 출처가 있는지.
    2. **timeline lint** — `Timeline(path, library)`를 불러 loader의 구조 검사(2–4장)를 그대로 돌립니다.
-3. **grid lint**(`lint_grids`) — generated layer의 정의 파일 `dataset/grids.yaml`을 검사합니다.
-4. **release map lint**(`lint_releases`) — library, timeline, variant recipe, `grids.yaml`이 인용하는 `meas-ci:<workflow>:<campaign>` tag마다, 그 campaign의 원자료를 담은 GitHub release가 `dataset/meas-releases.yaml`에 적혀 있는지(release tag, URL, asset마다의 sha256) 봅니다. 2026-10-16에 더해졌습니다(9.15).
+3. **release map lint**(`lint_releases`) — library, timeline, variant recipe가 인용하는 `meas-ci:<workflow>:<campaign>` tag마다, 그 campaign의 원자료를 담은 GitHub release가 `dataset/meas-releases.yaml`에 적혀 있는지(release tag, URL, asset마다의 sha256) 봅니다. 2026-10-16에 더해졌습니다(9.15).
 
 오류가 없으면 "lint clean"을 찍고 0으로, 있으면 오류 목록을 찍고 1로 끝납니다. `--freeze`를 주면 출처 tag `meas-pending`(측정 대기 중이라는 자리표시)을 오류로 봅니다. `make lint`는 2026-10-15부터 `lint.py --freeze`로 돕니다(9.23 D13). 2026-10-16부터는 freeze가 library의 parameter뿐 아니라 timeline의 묶인 값에도 걸립니다(14.4절). 측정을 기다리는 값은 `meas-pending`을 달고 freeze가 그것을 거절하며, 따로 `placeholder` 같은 label은 없습니다.
 
-`make lint`가 읽는 timeline은 `dataset/timelines/` 아래에 commit된 51개뿐입니다. generated layer의 timeline 1,562개는 commit하지 않으므로 `make lint`가 보지 않습니다. 대신 `tools/generate.py`가 그것을 만들 때 같은 source lint, loader 검사, 그리고 compile 안의 canonical lint를 돌립니다(`dataset/README.md`의 Generated layer 절).
+`make lint`가 읽는 timeline은 `dataset/timelines/` 아래에 commit된 51개뿐입니다.
 
 ## 14.2 repo lint: library와 registry
 
@@ -2036,7 +2018,7 @@ compile의 마지막 산출물은 `dataset/build.manifest.json`입니다. git에
 
 > **왜 이렇게 정했나.** tag와 locator 검증은 2026-08-26 grill의 D3입니다. "Tags are `<source-id>:<locator>`; registry entries are keyed by bare source-id; each entry may carry an optional `locator_pattern` regex (e.g. `^s\d+$` for slide decks) that the linter validates full tags against. No pattern = bare-id tags only." task 2.3의 불변식 목록은 이것을 test 헌장에 넣었습니다. "Registry subset lint (every `dataset/sources.yaml` id in `docs/references.md`), provenance tags, locator patterns, `meas-pending` freeze gate — per building-plan §6."
 
-**그 밖의 모양 검사.** `sampling`이 `per-instance`, `per-task`, `per-iteration` 중 하나인지, quantile table이 음이 아니고 줄지 않는 값 열 개인지, `min`·`max`·`means`가 셋 다 있거나 셋 다 없는지, `min`이 첫 percentile 이하이고 `max`가 마지막 percentile 이상인지, 구간 평균 열한 개가 각자 구간 안(반올림 여유 1 µs)에 있는지를 봅니다. component, operation, heavy event, stimulus, launch, replay param은 각자의 모양을 따로 검사하고, stimulus·launch·replay는 가리키는 파일이 `dataset/stimulus/`, `dataset/launch/`, `dataset/replay/`에 실제로 있는지도 봅니다.
+**그 밖의 모양 검사.** `sampling`이 `per-instance`, `per-task`, `per-iteration` 중 하나인지, quantile table이 음이 아니고 줄지 않는 값 열 개인지, `min`·`max`·`means`가 셋 다 있거나 셋 다 없는지, `min`이 첫 percentile 이하이고 `max`가 마지막 percentile 이상인지, 구간 평균 열한 개가 각자 구간 안(반올림 여유 1 µs)에 있는지를 봅니다. component, operation, heavy event, stimulus, launch param은 각자의 모양을 따로 검사하고, stimulus·launch는 가리키는 파일이 `dataset/stimulus/`, `dataset/launch/`에 실제로 있는지도 봅니다.
 
 ## 14.3 timeline lint
 
@@ -2070,23 +2052,17 @@ YAML 그대로 읽기 때문에 생기는 성질이 하나 있습니다. `count:
 
 이 lint의 test는 네 개입니다(`dataset/tools/tests/test_lint.py`). `test_real_timelines_bound_values_are_sourced`는 tree의 모든 timeline이 깨끗한지, `test_bound_values_carry_a_source_tag_or_a_label`은 13가지 경우(빠진 key, 남는 key, 목록 안의 label, registry에 없는 id 등)를 보고, 2026-10-16에 더한 `test_freeze_rejects_a_bound_value_tagged_meas_pending`과 `test_real_timelines_are_freeze_clean`이 freeze를 봅니다.
 
-## 14.5 grid lint
-
-`lint_grids`(`dataset/tools/gen/cells.py`)는 generated layer의 정의 파일을 봅니다. 정의의 모양, 각 구간 값의 출처(묶인 값과 같은 규칙: tag 또는 label), 그리고 정의가 정하는 모든 process 이름이 `comm_limit`(15자, 출처 `linux-sched-h`) 안인지입니다. generated layer는 그 주제를 다루는 권에서 설명합니다. 이 권에서 기억할 것은 하나입니다. 15자 제한은 여기와, 2026-10-15부터는 compile 안의 canonical lint(13.2절의 8번) 두 곳에서 lint됩니다(3.6절).
-
-## 14.6 lint가 맡지 않는 것
+## 14.5 lint가 맡지 않는 것
 
 `make lint`만 통과했다고 build가 통과하는 것은 아닙니다. 다음은 다른 단계가 맡습니다.
 
 | 검사 | 맡는 곳 |
 |---|---|
-| segment의 `mode`가 메뉴 열여섯 개나 `ambiguous`인가 | `derive.py`의 coverage grid(`GridError`), 즉 `make dataset`과 `make check` |
-| driver table 32칸이 모두 채워졌나 | `derive.py --require-coverage`, 즉 `make check` |
 | 파생 파일이 recipe와 같은가 | `derive.py --check`, 즉 `make check` |
 | canonical 파일의 schema와 구조 | compile 안의 `lint_canonical`, 즉 `make dataset` |
-| 다시 build한 결과(manifest, 파생 timeline, `coverage-grid.json`)가 commit된 byte와 같은가 | `check_build.py`, 즉 `make check` |
+| 다시 build한 결과(manifest, 파생 timeline)가 commit된 byte와 같은가 | `check_build.py`, 즉 `make check` |
 
-CI(`.github/workflows/dataset.yml`)는 이 모두를 `lint` → `dataset` → `variants` → `generated` → `test` → `check` 순서로 돌립니다(`dataset/README.md`). 한 단계라도 실패하면 빨간불입니다.
+CI(`.github/workflows/dataset.yml`)는 이 모두를 `lint` → `dataset` → `test` → `check` 순서로 돌립니다(`dataset/README.md`). 한 단계라도 실패하면 빨간불입니다.
 
 ---
 
@@ -2114,11 +2090,10 @@ CI(`.github/workflows/dataset.yml`)는 이 모두를 `lint` → `dataset` → `v
 | 2026-10-07 | TIMER backlog → skip 규칙 | memo 2026-10-07 |
 | 2026-10-08 | declared scheduling class 제안 | memo 2026-10-08 |
 | 2026-10-09 | native mode 삭제, `declared_class`, TIMER-first lint, `c2-p2a-idle`, bless | 9.13 |
-| 2026-10-09 | demand window가 관문에서 물러남, segment별 demand, variant 변환, trace replay | 9.14 |
+| 2026-10-09 | demand window가 관문에서 물러남, segment별 demand | 9.14 |
 | 2026-10-11 | `input`과 `focus` 두 track, canonical의 네 번째 key | 9.17 |
 | 2026-10-11 | `slice_of`, `source` map, manifest의 inputs와 reports, `check_build` | 9.18 |
 | 2026-10-11 | lint를 compile 전 검사로, `jsonschema-rs`, 파일별 병렬, `check`는 비교만 | 9.22 |
-| 2026-10-11–13 | generated layer가 같은 compiler를 씀 | 9.19–9.21 |
 | 2026-10-14–15 | `c6-fold`·`c6-spoof`의 pre-committed miss, launch stream 고정, `check`의 파생 파일 비교, canonical lint 셋, 의존성 고정, program의 끝 | 9.23 |
 | 2026-10-16 | 닿지 않는 compiler 경로 삭제, 묶인 값의 freeze, release 지도 lint, 머리 주석의 생략 문장 | 9.15 |
 
@@ -2186,7 +2161,7 @@ scheduler 쪽 상수를 조사한 9.11은 simulator 담당 인경민과 projecti
 
 ## 15.8 9.14(2026-10-09): 소비자 쪽 정비
 
-9.14는 dataset을 읽는 쪽(채점 spec, guard spec, driver table, RQ0 gate spec)을 재건된 set에 맞춘 sub-task이지만, compiler에도 두 가지를 남겼습니다. 하나는 demand window의 은퇴와 segment별 demand(결정 4, 12.3절)이고, 다른 하나는 민감도 variant를 만드는 변환(결정 12)과 그중 trace replay를 위한 compiler의 `replay` 경로(D10, 11.10절)입니다.
+9.14는 dataset을 읽는 쪽(채점 spec, guard spec, driver table, RQ0 gate spec)을 재건된 set에 맞춘 sub-task이지만, compiler에도 demand window의 은퇴와 segment별 demand(결정 4, 12.3절)를 남겼습니다.
 
 ## 15.9 9.17(2026-10-11): 사용자의 두 track
 
@@ -2206,13 +2181,9 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 
 9.18의 Linux 검증 실행이 6시간 제한을 넘을 것이 분명해 취소되면서 생긴 sub-task입니다. 결정 셋과 구현 하나가 13장에서 본 변화입니다. `check`는 비교만(결정 1), `lint`는 compile 전 검사만(결정 2), schema 검증은 `jsonschema-rs`로(결정 3), compile과 variant는 파일별 병렬로(D4). 결과로 집 기계에서 3.5시간 걸리던 한 바퀴가 약 5분이 되었고, CI의 Linux runner에서 6분 34초에 통과했습니다(D6, run 38131040159). invariant는 "No artifact or report byte changes"였고, 실제로 바뀐 것은 compiler 소스를 고정하는 manifest의 `inputs`뿐이었습니다(D5).
 
-## 15.12 그 뒤: 같은 compiler, 더 많은 파일
+## 15.12 9.23(2026-10-14–15)과 9.15(2026-10-16–17): 검사를 채우고 경로를 지우다
 
-9.19(2026-10-11)부터 9.21(2026-10-13)까지 generated layer가 생겼습니다. 9.19의 결정 4가 compiler와의 관계를 정했습니다. "The generator emits ordinary timeline YAML that the existing compiler compiles — no canonical artifact is produced directly." generated layer는 C1 timeline들을 조합하거나 이름을 바꾼 평범한 timeline 1,562개를 만들고, 이 권에서 설명한 compiler가 그것을 core set과 똑같이 compile합니다. 포맷도 compiler도 바뀌지 않았습니다. generated layer는 그 주제를 다루는 권에서 설명합니다.
-
-## 15.13 9.23(2026-10-14–15)과 9.15(2026-10-16–17): 검사를 채우고 경로를 지우다
-
-이 권(2026-10-14)이 찾은 어긋남 가운데 compiler와 build gate에 관한 것을 sub-task 9.23이 고쳤습니다(`_dev/research/jioh/task-9.23-guidebook-findings/changelog.md`). launch stream을 manifest의 `inputs`에 고정했고(D11, 13.5절), `make check`가 파생 timeline과 coverage grid를 commit된 byte와 비교하게 했고(D12, 13.7절), `make lint`가 freeze로 돌게 했고(D13, 14.1절), canonical lint 셋을 더했고(D14, 13.2절), 의존성 version을 정확히 고정했고(D15, 10.6절), segment-bound program이 퇴장 전에 바닥나지 않고 막힌 채로 끝나게 했습니다(D16, 11.1절, 11.5절). D16 때문에 모든 artifact의 byte가 바뀌었지만 새로 실행되는 것은 없고 compile report는 byte 그대로였습니다(D17). 이어 9.15(문서 정정 sub-task) 안에서 인지오가 정한 dataset 수정이 한 번의 rebuild로 들어갔습니다(2026-10-16). 닿지 않던 compiler 경로 넷을 지우고 맞는 경로가 없는 entry를 거절하게 했고(9.5절), freeze를 timeline의 묶인 값까지 넓혔고(14.4절), 측정 release 지도와 그 lint를 더했고(14.1절), 손으로 쓴 timeline의 머리 주석에 파일이 싣지 않는 것(session process, chain 밖의 게임 thread)과 Steam client의 측정된 상태를 적었습니다(6.1절, 6.3절). 머리 주석과 library의 byte가 바뀌었으므로 모든 artifact의 hash가 바뀌어, 일곱 manifest를 다시 bless하고 RQ0 gate spec을 다시 pin했습니다. 2026-10-17의 두 번째 rebuild는 정정 작업이 찾은 문장을 code와 data에서 고쳤습니다. schema의 `meta.derived_from`·`meta.sampled.archetypes`·`wake_event` 설명(git blob hash, 재생된 입력과 측정 entry의 timer 성분 wake), compiler module docstring의 chain 구성원 수(`chain_length` + 1), loader의 `_load_operations` docstring(9.10 D20의 operation 규칙, 4.5절)과 그 규칙의 test, variants module docstring의 replay stream 세 종류(`wakes`, `runs`, `cycles`), library의 머리 주석과 notes, `c1-idle`의 머리 주석입니다. core artifact는 `meta`에서만 바뀌었습니다. 같은 rebuild는 compiler 밖에서 행동도 바꿨습니다. generator가 9.10 D168의 꼬리표 규칙을 따르게 되어 transition grid `focus` 형태 timeline 214개의 두 번째 segment가 바뀌었고(5권 5.2절), `variants.yaml`의 `carried_values`에 숨은 탭 renderer의 두 thread가 더해져 corner variant 넷이 `meta` 밖에서도 바뀌었습니다(7권 2.11절). 다시 일곱 manifest를 bless하고 RQ0 gate spec을 pin했습니다(`harness/CHANGELOG.md`의 2026-10-17 항목).
+이 권(2026-10-14)이 찾은 어긋남 가운데 compiler와 build gate에 관한 것을 sub-task 9.23이 고쳤습니다(`_dev/research/jioh/task-9.23-guidebook-findings/changelog.md`). launch stream을 manifest의 `inputs`에 고정했고(D11, 13.5절), `make check`가 파생 timeline을 commit된 byte와 비교하게 했고(D12, 13.7절), `make lint`가 freeze로 돌게 했고(D13, 14.1절), canonical lint 셋을 더했고(D14, 13.2절), 의존성 version을 정확히 고정했고(D15, 10.6절), segment-bound program이 퇴장 전에 바닥나지 않고 막힌 채로 끝나게 했습니다(D16, 11.1절, 11.5절). D16 때문에 모든 artifact의 byte가 바뀌었지만 새로 실행되는 것은 없고 compile report는 byte 그대로였습니다(D17). 이어 9.15(문서 정정 sub-task) 안에서 인지오가 정한 dataset 수정이 한 번의 rebuild로 들어갔습니다(2026-10-16). 닿지 않던 compiler 경로 넷을 지우고 맞는 경로가 없는 entry를 거절하게 했고(9.5절), freeze를 timeline의 묶인 값까지 넓혔고(14.4절), 측정 release 지도와 그 lint를 더했고(14.1절), 손으로 쓴 timeline의 머리 주석에 파일이 싣지 않는 것(session process, chain 밖의 게임 thread)과 Steam client의 측정된 상태를 적었습니다(6.1절, 6.3절). 머리 주석과 library의 byte가 바뀌었으므로 모든 artifact의 hash가 바뀌어, 일곱 manifest를 다시 bless하고 RQ0 gate spec을 다시 pin했습니다. 2026-10-17의 두 번째 rebuild는 정정 작업이 찾은 문장을 code와 data에서 고쳤습니다. schema의 `meta.derived_from`·`meta.sampled.archetypes`·`wake_event` 설명(git blob hash, 재생된 입력과 측정 entry의 timer 성분 wake), compiler module docstring의 chain 구성원 수(`chain_length` + 1), loader의 `_load_operations` docstring(9.10 D20의 operation 규칙, 4.5절)과 그 규칙의 test, library의 머리 주석과 notes, `c1-idle`의 머리 주석입니다. core artifact는 `meta`에서만 바뀌었습니다. 다시 일곱 manifest를 bless하고 RQ0 gate spec을 pin했습니다(`harness/CHANGELOG.md`의 2026-10-17 항목).
 
 ---
 
@@ -2232,7 +2203,7 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 - `docs/data-contracts.md`의 예제들: `c2-p1a`, `count`, `c2-p1b`의 recipe, `Troy.exe` chain, `make`의 17,448칸과 `fork_cap` 48, `c1-browsing`의 `chrome` 다섯 — 2026-10-16(9.15).
 - `docs/background-guide.md` §5의 window 문장 — 2026-10-17(9.15).
 - `docs/recognition-vocabulary.md` §1의 `initiated`(`session`) — 2026-10-16(9.15).
-- 코드 안의 문서: `wlc/__init__.py`의 spec 경로, `wlc/deriver.py`의 docstring 예제, `wlc/timeline.py`의 다섯 번째 track `operations` — 2026-10-16(9.15). `wlc/compiler.py` module docstring의 chain 구성원 수, `wlc/timeline.py` `_load_operations` docstring의 9.10 D20 규칙, `wlc/variants.py` module docstring의 replay stream 세 종류 — 2026-10-17(9.15).
+- 코드 안의 문서: `wlc/__init__.py`의 spec 경로, `wlc/deriver.py`의 docstring 예제, `wlc/timeline.py`의 다섯 번째 track `operations` — 2026-10-16(9.15). `wlc/compiler.py` module docstring의 chain 구성원 수, `wlc/timeline.py` `_load_operations` docstring의 9.10 D20 규칙 — 2026-10-17(9.15).
 - task 2.4 결정 4의 "warns"와 deriver의 거절: 결정문이 잘못 적은 말이고, 거절하는 이유는 2026-10-16의 archive가 적습니다(5.4절).
 - 9.18 D6의 키 입력 수: 9.23 D7이 바로잡았습니다(11.4절).
 - interpretation contract §3의 TIMER 행("Late iterations accumulate as backlog; they are not silently skipped")과 `docs/data-contracts.md` §4 예제 B("missed ticks pile up as backlog"): memo 2026-10-07 §6의 문장과 skip 규칙으로 — 2026-10-30(`docs/data-contracts.md` §14).
@@ -2302,7 +2273,6 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 | `familiarity` (tier) | project | 이름이 알아보기 쉬운 정도 1–5. 적었을 때만 canonical로(2.5) |
 | `scenario catalog` | project | 실제 desktop에서 함께 도는 process 조합 S1–S18. `scenario` field가 그 id를 가리킴(2.4) |
 | `driver table` | project | 정답 label 한 칸마다 scheduler 설정을 적은 표. 32칸(2.4) |
-| `coverage grid` | project | core set의 segment가 driver table 32칸을 채우는지 센 표(2.4) |
 | `demand class` | project | `oversubscribed`(경쟁을 일으키도록 설계) 또는 `calibration`. 설계 의도의 표시(2.2, 12.3) |
 | `lifetime class` | project | `segment-bound`(사용자가 닫음), `finite`(일을 마치면 끝), `spawned`(부모가 낳음)(3.2) |
 | `binding_params` / `bind` | project | archetype이 timeline에 맡긴 손잡이 목록 / timeline이 그 손잡이에 넣은 값(3.3) |
@@ -2347,10 +2317,8 @@ audit의 결정("focus enters the telemetry")을 구현하면서 키 입력 창�
 | release map | project | `dataset/meas-releases.yaml`. `meas-ci` campaign마다 원자료를 담은 GitHub release와 asset의 sha256. lint가 인용된 campaign마다 항목을 요구(14.1) |
 | `timeline lint` | project | loader의 구조 검사 전부(14.3) |
 | bound-value source lint | project | 묶인 값마다 출처가 있는지 보는 lint, `lint_bound_sources`(14.4) |
-| `check` | project | build gate. manifest, 파생 timeline, coverage grid가 commit된 바이트와 같은지, `build/`가 manifest와 같은지 비교(13.7) |
+| `check` | project | build gate. manifest, 파생 timeline이 commit된 바이트와 같은지, `build/`가 manifest와 같은지 비교(13.7) |
 | `jsonschema-rs` | project | schema 검증에 쓰는 Rust library. 2026-10-11부터(13.4) |
-| `trace replay` | project | 분포 대신 측정 기록 하나를 그대로 쓰는 compile 경로. 민감도 variant에서만(11.10) |
-| sensitivity variant | project | RQ0 gate spec이 읽는 `<base>@<set>` 파일. base를 변환해 만듦(7.2, 11.10) |
 
 ## 17.4 실험 장치
 

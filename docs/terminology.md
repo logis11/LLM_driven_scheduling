@@ -1,5 +1,5 @@
 # Terminology
-> Status: normative · Created 2026-08-23 · Updated 2026-11-29
+> Status: normative · Created 2026-08-23 · Updated 2026-12-20
 
 Terms this project uses for its own parts. Operating systems vocabulary —
 MLFQ, EDF, preemption, turnaround time — is in Appendix A of
@@ -47,8 +47,7 @@ never hand-edited. Example in section 5.5.
 
 **Timeline** — the human-facing authoring file a workload is compiled from:
 segments with labels, plus (name, archetype) bindings on a time axis. Core
-timelines are hand-authored or derived from one by a recipe; the generated
-layer's timelines are emitted by the generator from `dataset/grids.yaml`.
+timelines are hand-authored or derived from one by a recipe.
 `archetypes.yaml + timeline (+ scenario catalog) + seed → workload`.
 
 **Archetype** — a sourced generative model of how one kind of program behaves,
@@ -64,15 +63,7 @@ and never a trace. Defined in docs/harness/metrics.md.
 
 **Compile mode** — each timeline compiles in one mode, `single`
 (lane-scaled), the compiler's only mode (`dataset/tools/wlc/compiler.py`
-`MODES`); every experiment runs on its output (`build/coreset-single/`, and
-`build/<set>-single/` for the generated sets).
-
-**Sensitivity variants** — the 78 files `<base>@<set>` that `make variants`
-builds from the blessed core files by the transforms in `dataset/variants.yaml`
-(the venue factors, the chain scaling, the first segment's length, the
-corners, the replay streams), recorded in the variants manifest, which the RQ0
-gate spec pins. The RQ0 gate spec's sensitivity lines read them under the
-primary boot default alone; they are never judged.
+`MODES`); every experiment runs on its output (`build/coreset-single/`).
 
 **meas-ci** — the source id for our CI measurement campaigns,
 `meas-ci:<workflow>:<campaign>`: the campaign named by the launch date of its
@@ -180,16 +171,9 @@ calibrated table.
 measurement: one entry per row, one sentence of justification each. Ran the
 first RQ0 gate and is the baseline of RQ5's fragility check. Never tuned.
 
-**Calibrated table** — the driver table tuned per row on the driver table
-tuning set: four entries per row, the default being the algorithm whose tuned
-entry scored best there. Ran the second RQ0 gate and produces every
+**Calibrated table** — the driver table tuned per row: four entries per row,
+the default being the algorithm whose tuned entry scored best. Ran the second RQ0 gate and produces every
 reported result.
-
-**Driver table tuning set** — the workload set the calibrated table is tuned on
-(formerly "the throwaway pool"). Disjoint from the core set and the
-naturalistic set; its composition was fixed with the tuning procedure on
-2026-11-22 (`dataset/build.tuning-set.manifest.json`). Normative home:
-workload building plan §4.
 
 **Harness** — the experiment runner. Executes the matrix, grades recognition
 against ground truth, computes performance metrics from traces, and produces

@@ -1,6 +1,6 @@
 # Harness와 records 이해하기 — trace에서 논문의 숫자까지
 
-> Status: draft · Created 2026-09-08 · Updated 2026-12-19
+> Status: draft · Created 2026-09-08 · Updated 2026-12-20
 
 이 문서는 **공부용 문서**예요. Phase 5(primitive metrics and the records pipeline)를 직접 수행하기 위해, harness가 무엇을 읽고 무엇을 쓰는지, `records`의 row 하나가 무슨 뜻인지, 그리고 그 위에 어떤 score가 올라가는지를 OS/시스템 지식이 거의 없는 사람 기준으로 바닥부터 풀어 쓴 거예요. 규범적(normative)인 정의는 `docs/harness/metrics.md`(metrics doc)가 갖고, 이 문서는 그 문서를 읽을 수 있게 만드는 다리예요. 둘이 다르면 metrics doc이 맞아요.
 
@@ -783,7 +783,7 @@ recognizer, algo_choice_correct, 60000000, 1, predicted=MLFQ, truth=MLFQ
 
 **신뢰구간은 query point가 아니라 workload 파일을 resample해요.** 한 파일 안의 query point들은 같은 process 이름과 같은 상황을 공유하니 독립이 아니에요. 조건끼리 비교할 때는 **같은 draw 위에서 짝지어** 계산해요 — 모든 조건이 똑같은 query point에서 채점되니까요. seed와 반복 횟수는 고정이라 다시 돌려도 bound가 byte 단위로 같아요.
 
-**familiarity tier는 row에 적기만 하고 tier별 aggregate는 안 내요.** 지금 core set에서 tier가 적힌 segment는 2개(C5 파일 둘, `c5-t4`의 tier 4와 `c5-t5`의 tier 5)뿐이고 각각 채점되는 query point가 **1개**예요. tier 1–3은 core set에 없어요(tier 3 파일이던 `c5-t3`은 2026-10-12에 C6의 `c6-alias`가 됐어요). 답 하나로 비율을 내면 안 되니까, tier가 답하는 질문(rule 기반 recognizer의 천장)은 **별도 experiment**로 빼뒀어요. 그 재료는 generated layer의 familiarity ladder(66개 파일)예요.
+**familiarity tier는 row에 적기만 하고 tier별 aggregate는 안 내요.** 지금 core set에서 tier가 적힌 segment는 2개(C5 파일 둘, `c5-t4`의 tier 4와 `c5-t5`의 tier 5)뿐이고 각각 채점되는 query point가 **1개**예요. tier 1–3은 core set에 없어요(tier 3 파일이던 `c5-t3`은 2026-10-12에 C6의 `c6-alias`가 됐어요). 답 하나로 비율을 내면 안 되니까, tier가 답하는 질문(rule 기반 recognizer의 천장)은 **별도 experiment**로 빼뒀어요.
 
 run-to-run consistency(같은 snapshot에 매번 같은 답을 하나)는 같은 query point의 sample이 여러 개 있어야 계산돼요. 지금 log 형식에는 "이게 몇 번째 sample인지"의 index가 없어서 박이안에게 memo로 요청해뒀어요.
 

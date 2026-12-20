@@ -1,5 +1,5 @@
 # Simulator Guide — what to build, what's fixed, what's yours
-> Status: normative · Created 2026-08-28 · Updated 2026-12-19
+> Status: normative · Created 2026-08-28 · Updated 2026-12-20
 
 The second half of the simulator builder's onboarding (read `../background-guide.md` first — this one assumes it). It's a spec, but a deliberately breathing one: the **contract surface** (input format, execution semantics, determinism, output obligations) is fixed and stated here in full; the **inside of the machine** (language details, data structures, code layout, testing) is yours. Fixed things say "must." Everything else is a suggestion you may overrule in your own tree.
 
@@ -178,7 +178,7 @@ Nothing builds intuition for a discrete-event core like tracing one tiny run by 
 ]
 ```
 
-The editor's two wakes meet three WAITs: no program runs out of instructions. A segment-bound program always ends blocked — on a WAIT, a TIMER or an unbounded LOOP — and its depart removes it; a wake-driven program's last WAIT is on its last wake's channel (in the compiled files, for the measured interactive entries usually their timer channel — in the core set and its sensitivity variants always). The hog, finite, ends with EXIT.
+The editor's two wakes meet three WAITs: no program runs out of instructions. A segment-bound program always ends blocked — on a WAIT, a TIMER or an unbounded LOOP — and its depart removes it; a wake-driven program's last WAIT is on its last wake's channel (in the compiled files, for the measured interactive entries usually their timer channel — in the core set always). The hog, finite, ends with EXIT.
 
 Run it under the dumbest legal scheduler — non-preemptive run-until-block ("whoever has the lane keeps it until they block or exit"):
 

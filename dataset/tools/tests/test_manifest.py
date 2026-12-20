@@ -79,7 +79,6 @@ def test_manifest_pins_the_compile_inputs_by_content(repo_root):
     assert {"dataset/archetypes.yaml", "dataset/schema/workload.schema.json", "dataset/tools/compile.py",
             "dataset/tools/wlc/compiler.py", "dataset/tools/wlc/sampling.py"} <= pinned
     assert any(p.startswith("dataset/stimulus/") and p.endswith(".jsonl") for p in pinned)
-    assert any(p.startswith("dataset/replay/") and p.endswith(".json.gz") for p in pinned)
     assert any(p.startswith("dataset/launch/") and p.endswith(".json.gz") for p in pinned)
     assert not any("__pycache__" in p for p in pinned)
     manifest = json.loads((repo_root / "dataset" / "build.manifest.json").read_text())
@@ -95,7 +94,7 @@ def test_every_stream_directory_the_tools_open_is_pinned(repo_root):
     sources = [tools / "compile.py"] + sorted((tools / "wlc").glob("*.py"))
     opened = {m for path in sources
               for m in re.findall(r'(?:parents\[2\]|parent) / "([a-z-]+)" / f"\{\w+\}(\.[\w.]+)"', path.read_text())}
-    assert {("stimulus", ".jsonl"), ("launch", ".json.gz"), ("replay", ".json.gz")} <= opened
+    assert {("stimulus", ".jsonl"), ("launch", ".json.gz")} <= opened
     pinned = {p.relative_to(repo_root).as_posix() for p in compile_tool.input_files(repo_root)}
     for directory, ext in sorted(opened):
         files = sorted((repo_root / "dataset" / directory).glob(f"*{ext}"))

@@ -395,7 +395,7 @@ def test_real_timelines_are_freeze_clean(repo_root):
 
 
 def _cited(dataset):
-    return [dataset / "archetypes.yaml", dataset / "grids.yaml",
+    return [dataset / "archetypes.yaml",
             *sorted((dataset / "timelines").glob("**/*.timeline.yaml")),
             *sorted((dataset / "timelines").glob("**/*.variant.yaml"))]
 

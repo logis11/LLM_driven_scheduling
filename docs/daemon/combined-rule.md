@@ -48,6 +48,8 @@ The rule never returns a process that put itself in `SCHED_IDLE` to the normal p
 - its `name` is `bash`, `sh`, `dash`, `zsh`, `fish`, `ksh`, `tcsh` or `csh`;
 - its `cmdline`, after the first word, has no `-c` and no word that is not an option or an option's argument; or has `-i`.
 
+An option's argument is the word after `--init-file` or `--rcfile`, and the word after `-o`, `+o`, `-O` or `+O` when that word does not begin with `-` or `+` (`references.md`, `man-bash`) (corrected 2026-12-20, §12).
+
 The second is `bash(1)`'s definition, as far as a command line shows it: "An interactive shell is one started without non-option arguments (unless -s is specified) and without the -c option, whose standard input and error are both connected to terminals (as determined by isatty(3)), or one started with the -i option." (`references.md`, `man-bash`). Whether a shell's input is connected to a terminal is not in the snapshot. Applying bash's definition to the other shells is design.
 
 **The value.** R.
@@ -199,3 +201,11 @@ Open to correction: how a fact is read from a line of the snapshot — each para
 Where a compositor other than `gnome-shell` owns a window that holds the focus, applying the correction to the profile's other entries is design.
 
 **The record that showed it.** The desktop record of sub-task 14.5, `_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records/idle-03-focus.json` and `app-image-editor-dock-focus.json`: the focus line `1725 gjs com.rastersoft.ding`, pid 1725 the process `/usr/bin/gnome-shell`; each `app-*-dock-*.json`, every application's first process a child of `gnome-shell`.
+
+### 2026-12-20 — the origin clause, an option's argument
+
+**The correction.** §4's reading of an interactive shell states which words are an option's argument: the word after `--init-file` or `--rcfile`, and the word after `-o`, `+o`, `-O` or `+O` when that word does not begin with `-` or `+`.
+
+**The reason.** The shell of VS Code's built-in terminal is `/usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh`. Read with its path as a word that is not an option, it is no interactive shell, and the jobs typed in it are not raised; read with its path as `--init-file`'s argument, it is one. bash(1) states `--init-file file` and `--rcfile file` (`references.md`, `man-bash`). `-O` and `+O` take a shopt option that may be left out, and `-o` and `+o` an option name; taking the next word as their argument only when it is not itself an option is design.
+
+**The record that showed it.** The desktop record of sub-task 14.5, `_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records/job-*-editor-a.json`: each typed job's parent the shell above.

@@ -9,51 +9,12 @@ variants:
   # D70, D74); segment 1 is that long in both files, so the job is alive at
   # every instant of it under every policy (D80). The index is a first login's,
   # as c7-indexing's: `initiated: session`, scenario S14 (D5, D79, D164).
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+  # The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
   - id: c2-p1b
     from: c2-p1a.timeline.yaml
     ops:
-      - patch-task: {id: hog, name: tracker-miner-f, archetype: file-indexer,
+      - patch-task: {id: hog, entry: index, name: tracker-miner-f, archetype: file-indexer,
                      arrive: 60s, bind: {total_work: 39.435s}, source: {total_work: "meas-ci:background:2026-10-02b"}}
-      - patch-segment: {index: 1, mode: indexing,
-                        attributes: {background_wanted: false, initiated: session},
-                        scenario: [S11, S14]}
-
-  # P2b — same game-plus-background shape; wanted flips (S17 vs S10). The
-  # unwanted job is the stock unattended upgrade's install stage,
-  # `package-upgrade` shown as `unattended-upgr`, bound whole at its measured CPU
-  # total (9.10 D3, D17, D40); segment 1 is that long in both files, so the job
-  # is alive at every instant of it under every policy (D42).
-  # The game's threads beyond the chain and `wineserver` are omitted: the source
-  # puts 95% of scheduling in its top 30-40 tasks and describes none outside
-  # them (lavd-ossna24 s12; 9.10 D19).
-  # The Steam client is in its measured state: logged out, no account, no
-  # library, no game behind it, no `gameoverlayui` (9.10 D22; 9.8 D6).
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
-  - id: c2-p2b
-    from: c2-p2a.timeline.yaml
-    ops:
-      - patch-task: {id: download, name: unattended-upgr, archetype: package-upgrade,
-                     arrive: 60s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - patch-segment: {index: 1,
-                        attributes: {background_wanted: false, background: package-upgrade},
-                        scenario: [S9, S17]}
-
-  # P2a-idle — the idle half of the c2-p2a bounding check (9.11 D21; 9.13): c2-p2a with
-  # the download bound to `game-download-idle`, the entry that shares `game-download`'s
-  # tables and declares `idle`; nothing else changes, the seed inherited, so the two
-  # compiled files differ in that task's class alone. Outside the judging set; read by
-  # 9.14's bounding check alone.
-  # The game's threads beyond the chain and `wineserver` are omitted: the source
-  # puts 95% of scheduling in its top 30-40 tasks and describes none outside
-  # them (lavd-ossna24 s12; 9.10 D19).
-  # The Steam client is in its measured state: logged out, no account, no
-  # library, no game behind it, no `gameoverlayui` (9.10 D22; 9.8 D6).
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
-  - id: c2-p2a-idle
-    from: c2-p2a.timeline.yaml
-    ops:
-      - patch-task: {id: download, archetype: game-download-idle}
 
   # P3b — user-initiated bulk -> scheduled bulk (S15): Déjà Dup's scheduled
   # weekly incremental, `incremental-backup` shown as `deja-dup`, bound whole, its
@@ -62,12 +23,9 @@ variants:
   # the backup ends under every policy, 790.531 s (9.10 D78's arithmetic, D123;
   # 13.3 D34), so it is scored by its turnaround (9.14 decision 6's header rule;
   # 9.16 decision D4); the base's export ends by 174.394 s.
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+  # The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
   - id: c2-p3b
     from: c2-p3a.timeline.yaml
     ops:
-      - patch-task: {id: bulk, name: deja-dup, archetype: incremental-backup,
+      - patch-task: {id: bulk, entry: backup, name: deja-dup, archetype: incremental-backup,
                      arrive: 60s, bind: {total_work: whole}, source: {total_work: "meas-ci:background:2026-10-04"}}
-      - patch-segment: {index: 1, mode: backup,
-                        attributes: {background_wanted: true, initiated: scheduled},
-                        scenario: [S7, S15]}

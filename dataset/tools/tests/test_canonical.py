@@ -1,5 +1,5 @@
 """Canonical-output checks: schema conformance, the schema-declared linter
-invariants, focus-driven wake generation, and the demand estimate."""
+invariants, the process table and the jobs' labels, focus-driven wake generation, and the demand estimate."""
 
 from wlc import Timeline, compile_timeline
 from wlc.compiler import MODES
@@ -13,70 +13,60 @@ def compiled(fixture_path, library, name, mode="single"):
 
 
 def test_fixtures_lint_clean(fixture_path, library, schema):
-    for name in ("fx-mixed.timeline.yaml", "fx-game.timeline.yaml",
-                 "fx-oversub.timeline.yaml"):
+    for name in ("fx-mixed.timeline.yaml", "fx-oversub.timeline.yaml"):
         for mode in MODES:
             _, canonical, report = compiled(fixture_path, library, name, mode)
             assert lint_canonical(canonical, schema, report=report,
                                   mode=mode) == []
 
 
-class _Instances(dict):
-    """instance id -> archetype id; a replayed entry's thread task, `<instance>.t<NN>` (13.3), is its instance's."""
-
-    def __missing__(self, key):
-        head, _, tail = key.rpartition(".")
-        if head in self and tail[:1] == "t" and tail[1:].isdigit():
-            return self[head]
-        raise KeyError(key)
-
-
-def instance_archetypes(timeline):
-    """instance id -> archetype id, as the compiler names instances (`id` or `id.n` for a task group, `<id>.t<NN>`
-    for a replayed entry's thread task)."""
-    out = _Instances()
-    for task in timeline.tasks:
-        ids = [task["id"]] if task["count"] == 1 else [f"{task['id']}.{n}" for n in range(1, task["count"] + 1)]
-        for iid in ids:
-            out[iid] = task["archetype"]
+def _ancestors(procs, pid):
+    out = []
+    while procs[pid]["ppid"] is not None:
+        pid = procs[pid]["ppid"]
+        out.append(pid)
     return out
 
 
-def test_tasks_carry_their_entrys_declared_class(fixture_path, library):
-    """9.13 spec decision 2: every task record carries the class of the entry it binds — a spawn-table entry its
-    child entry's, a chain member its chain entry's."""
-    timeline, canonical, _ = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
-    archetypes = instance_archetypes(timeline)
-    arrivals = [e for e in canonical["events"] if e["op"] == "arrive"]
-    assert arrivals
-    for event in arrivals:
-        assert event["declared_class"] == library.entry(archetypes[event["id"]])["declared_class"]
-        if event.get("spawn_table"):
-            child = library.entry(library.entry(archetypes[event["id"]])["spawns"])
-            assert {s["declared_class"] for s in event["spawn_table"]} == {child["declared_class"]}
-    assert any(e.get("spawn_table") for e in arrivals)   # the fixture exercises the spawn path
+def test_every_task_names_its_listed_process(fixture_path, library):
+    """docs/data-contracts.md §4: every arrive event names, by pid, the listed process its thread belongs to — a
+    replayed entry's thread its recorded process, a hidden tab's renderer its own process under the browser's, a job
+    its first process, the one its ground-truth record names, a build typed in the editor's built-in terminal under the
+    editor; a spawn-table entry, a child started mid-run, names none."""
+    _, canonical, _ = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
+    procs = {p["pid"]: p for p in canonical["processes"]}
+    arrivals = {e["id"]: e for e in canonical["events"] if e["op"] == "arrive"}
+    assert all(e["process"] in procs for e in arrivals.values())
+    of = lambda prefix: {e["process"] for i, e in arrivals.items() if i.startswith(prefix)}
+    editor, browser = of("editor.t"), of("browser.t")
+    assert len(editor) > 1 and {procs[p]["name"] for p in editor} == {"code"}
+    renderers = [arrivals[f"renderers.{n}"]["process"] for n in (1, 2, 3)]
+    assert len(set(renderers)) == 3 and not set(renderers) & browser
+    assert all(procs[p]["name"] == "chrome" and set(_ancestors(procs, p)) & browser for p in renderers)
+    gt = {g["entry"]: g["pid"] for g in canonical["ground_truth"]}
+    build = arrivals["build"]
+    assert procs[build["process"]]["name"] == "make" and gt["build-editor"] == build["process"]
+    assert set(_ancestors(procs, build["process"])) & editor
+    assert all("process" not in s for s in build["spawn_table"])
+    assert of("transcode.t") == {gt["export"]}
 
-    timeline, canonical, _ = compiled(fixture_path, library, "fx-game.timeline.yaml")
-    chain_class = library.entry("game-task-chain")["declared_class"]
-    members = [e for e in canonical["events"] if e["op"] == "arrive"]
-    assert len(members) > 1 and {e["declared_class"] for e in members} == {chain_class}
 
-
-def test_schema_requires_declared_class_on_every_task_record(fixture_path, library, schema):
-    """9.13 spec decision 8: the schema requires `declared_class` on arrive events and spawn entries."""
+def test_schema_requires_process_and_refuses_declared_class(fixture_path, library, schema):
+    """docs/data-contracts.md §4: the schema requires `process` on arrive events and admits no `declared_class` on
+    an arrive event or a spawn entry — a process's values are the process table's."""
     _, canonical, report = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
     assert lint_canonical(canonical, schema, report=report, mode="single") == []
     build = next(e for e in canonical["events"] if e["op"] == "arrive" and e.get("spawn_table"))
-    del build["spawn_table"][0]["declared_class"]
+    build["spawn_table"][0]["declared_class"] = "normal"
     errors = lint_canonical(canonical, schema, report=report, mode="single")
     assert errors and all("declared_class" in e for e in errors)
     # an arrive event sits under the events' oneOf, so the schema reports the event, not the field
     _, canonical, report = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
     index, arrive = next((i, e) for i, e in enumerate(canonical["events"]) if e["op"] == "arrive")
-    del arrive["declared_class"]
+    del arrive["process"]
     errors = lint_canonical(canonical, schema, report=report, mode="single")
     assert errors and all(e.endswith(f"at events/{index}") for e in errors)
-    arrive["declared_class"] = "nice"
+    arrive["process"], arrive["declared_class"] = 1, "normal"
     errors = lint_canonical(canonical, schema, report=report, mode="single")
     assert errors and all(e.endswith(f"at events/{index}") for e in errors)
 
@@ -170,7 +160,7 @@ def test_no_program_runs_out(fixture_path, library):
     """9.23 N1: a segment-bound task's program ends with the blocking step its loop takes next — a WAIT, a TIMER — or
     an unbounded LOOP; a task without a pinned depart, top-level or spawned, ends with EXIT."""
     ends = set()
-    for name in ("fx-mixed.timeline.yaml", "fx-game.timeline.yaml", "fx-oversub.timeline.yaml"):
+    for name in ("fx-mixed.timeline.yaml", "fx-oversub.timeline.yaml"):
         _, canonical, _ = compiled(fixture_path, library, name)
         for event in (e for e in canonical["events"] if e["op"] == "arrive"):
             last = event["program"][-1]
@@ -180,7 +170,7 @@ def test_no_program_runs_out(fixture_path, library):
             else:
                 assert last["op"] == "EXIT", event["id"]
             assert all(s["program"][-1]["op"] == "EXIT" for s in event.get("spawn_table") or [])
-    assert {"WAIT", "LOOP"} <= ends
+    assert "WAIT" in ends
 
 
 def _with_spawn(canonical):
@@ -229,16 +219,16 @@ def test_demand_estimate(fixture_path, library):
     assert abs(report["utilization"] - 1.1076) < 0.005
 
 
-def test_familiarity_annotation_carried_into_ground_truth(fixture_path, library,
-                                                          schema):
-    # authored on the segment -> present in ground_truth, and schema-clean
-    _, canonical, report = compiled(fixture_path, library,
-                                    "fx-mixed.timeline.yaml")
-    assert canonical["ground_truth"][0]["familiarity"] == 3
+def test_jobs_labels_carried_into_ground_truth(fixture_path, library, schema):
+    """Sub-task 14.7 (docs/workload/ground-truth-criteria.md §3): one record per job, its entry of dataset/lists.yaml
+    and its label from the entry's start — here every start the user's action, so every job waited for; no record
+    for an application; schema-clean."""
+    _, canonical, report = compiled(fixture_path, library, "fx-mixed.timeline.yaml")
+    assert sorted((g["entry"], g["label"]) for g in canonical["ground_truth"]) == [
+        ("build-editor", "waited for"), ("export", "waited for")]
     assert lint_canonical(canonical, schema, report=report, mode="single") == []
-    # not authored -> the key is absent, never null or derived
-    _, canonical, _ = compiled(fixture_path, library, "fx-game.timeline.yaml")
-    assert all("familiarity" not in s for s in canonical["ground_truth"])
+    _, canonical, _ = compiled(fixture_path, library, "fx-oversub.timeline.yaml")
+    assert [(g["entry"], g["label"]) for g in canonical["ground_truth"]] == [("train-terminal", "waited for")]
 
 
 def test_cpu_batch_runs_and_blocks_until_total_work(fixture_path, library):
@@ -258,45 +248,45 @@ def test_zero_inclusive_block_table_leaves_the_program_running(library):
     # one RUN; the table's top interval carries the rare blocks measured, and the CPU still sums to total_work.
     # HandBrakeCLI's, re-measured as `video-transcoder` (9.10 D97): about 2 in 100,000 of its runs end in a block
     from wlc import compiler
-    build = compiler._TaskBuild("batch", "HandBrakeCLI", "normal")
+    build = compiler._TaskBuild("batch", "HandBrakeCLI")
     compiler._batch_loop(build, library.entry("video-transcoder")["params"], {"bind": {"total_work": "2s"}}, "seed", "batch")
     ops = [op["op"] for op in build.program]
     assert ops[-1] == "EXIT" and ops.count("RUN") == ops.count("SLEEP") + 1 and ops.count("SLEEP") <= 10
     assert sum(op["us"] for op in build.program if op["op"] == "RUN") == 2_000_000 == build.demand_us
     params = library.entry("cpu-batch")["params"]
-    build = compiler._TaskBuild("hog", "python3", "normal")
+    build = compiler._TaskBuild("hog", "python3")
     compiler._batch_loop(build, params, {"bind": {"program": "python3", "total_work": "2s"}}, "seed", "hog")
     assert "SLEEP" in {op["op"] for op in build.program}          # python3 blocks after every run
     assert sum(op["us"] for op in build.program if op["op"] == "RUN") == 2_000_000
 
 
 def test_a_single_table_set_batch_loop_needs_no_program_binding(library):
-    # 9.7 D29: file-archiver and game-download each carry one table set, taken without a `program` binding;
-    # cpu-batch, with three, still needs one
+    # 9.7 D29: file-archiver and package-upgrade each carry one table set, taken without a `program` binding;
+    # cpu-batch, with two, still needs one
     import pytest
     from wlc import compiler
-    build = compiler._TaskBuild("download", "steam", "normal")
-    compiler._batch_loop(build, library.entry("game-download")["params"], {"bind": {"total_work": "2s"}}, "seed", "download")
-    assert "SLEEP" in {op["op"] for op in build.program}          # SteamCMD blocks after about 5 % of its runs
+    build = compiler._TaskBuild("upgrade", "unattended-upgr")
+    compiler._batch_loop(build, library.entry("package-upgrade")["params"], {"bind": {"total_work": "2s"}}, "seed", "upgrade")
+    assert "SLEEP" in {op["op"] for op in build.program}          # unattended-upgrade blocks between its runs
     assert sum(op["us"] for op in build.program if op["op"] == "RUN") == 2_000_000 == build.demand_us
-    build = compiler._TaskBuild("archive", "7z", "normal")
+    build = compiler._TaskBuild("archive", "7z")
     compiler._batch_loop(build, library.entry("file-archiver")["params"], {"bind": {"total_work": "2s"}}, "seed", "archive")
     assert [op["op"] for op in build.program] == ["RUN", "EXIT"]  # 7-Zip's block is zero at every quantile
     with pytest.raises(ValueError):
-        compiler._batch_loop(compiler._TaskBuild("x", "x", "normal"), library.entry("cpu-batch")["params"],
+        compiler._batch_loop(compiler._TaskBuild("x", "x"), library.entry("cpu-batch")["params"],
                              {"bind": {"total_work": "2s"}}, "seed", "x")
 
 
 def test_an_entry_matching_no_compile_path_is_refused(tmp_path):
-    # 9.15 (W-0746): the compiler has five paths — the chain and module-build constructors, a measured entry, a fork
-    # loop, a batch loop. An entry that is none of them, here a plain loop of a sampled run and a sleep (the shape
+    # 9.15 (W-0746): the compiler has four paths — the module-build constructor, a measured entry, a fork loop, a
+    # batch loop. An entry that is none of them, here a plain loop of a sampled run and a sleep (the shape
     # the deleted unbounded-loop path compiled), is refused at compile time rather than compiled some other way.
     import pytest
     import yaml
     from wlc import Library
     library_path = tmp_path / "archetypes.yaml"
     library_path.write_text(yaml.safe_dump({"archetypes": {"plain-loop": {
-        "category_source": "meas", "declared_class": "normal",
+        "category_source": "meas",
         "pattern": {"program": [{"loop": [{"RUN": "x"}, {"SLEEP": "y"}]}]},
         "params": {"x": {"dist": "constant", "value_us": 5, "sampling": "per-task", "source": "design"},
                    "y": {"dist": "constant", "value_us": 10, "sampling": "per-task", "source": "design"}},
@@ -305,8 +295,7 @@ def test_an_entry_matching_no_compile_path_is_refused(tmp_path):
     library = Library(library_path)
     timeline_path = tmp_path / "probe.timeline.yaml"
     timeline_path.write_text(yaml.safe_dump({
-        "meta": {"id": "probe", "seed": 1},
-        "segments": [{"from": "0s", "to": "10s", "mode": "office", "attributes": {"background_wanted": True}}],
+        "meta": {"id": "probe", "seed": 1, "duration": "10s"},
         "tasks": [{"id": "loop", "name": "x", "archetype": "plain-loop", "arrive": "0s", "depart": "10s"}],
         "focus": []}))
     timeline = Timeline(timeline_path, library)

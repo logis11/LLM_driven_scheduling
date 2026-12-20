@@ -1,0 +1,217 @@
+# dataset/desktop-map.yaml — which process of the desktop record each measured process is, and the parent each has
+# (sub-task 14.7; _dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md, decisions 3, 5, 8, 9, 18, 19).
+# Read by dataset/tools/desktop_fold_in.py, which writes dataset/desktop.yaml from it and from the desktop records under
+# _dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records/ (sub-task 14.5).
+#
+# session: the record of the session with nothing opened, and for each session entry of the library the session
+#   process whose recorded wakes the entry carries (the entry's components: service-manager `pid1/systemd`,
+#   message-bus `system-bus/dbus-daemon`, audio-server `wireplumber/gmain`; compositor-shell's threads `gnome-shell`).
+#
+# programs: for each library entry that replays its recorded processes, each recorded process — `<kind>#<rank>` as
+#   dataset/thread-streams.yaml keys it — with
+#     desktop: the pid of its counterpart in the entry's `record`, whose name, command line, nice value and policy it
+#              carries (decision 5); absent where the record holds no counterpart;
+#     cmdline: where there is no counterpart, the measurement record's command line, cut at 200 characters, from the
+#              9.11 class census (release meas-ci-probes-2026-10-07b, `classes.tsv`, the `census` row named), marked so
+#              (decision 5);
+#     parent:  the recorded process it is a child of, by the class census's tree (decision 3: a program's own
+#              processes stay from the measurement); absent on the entry's first process, whose parent is its start's.
+#   A process the entry holds several of by one kind is matched to its counterpart and its parent by rank, the
+#   record's processes of the kind in pid order; where the record holds fewer of the kind, the rest share its last.
+#   The parent of the entry's first process is its parent in `record`: the process the dock's click starts it under,
+#   `gnome-shell` (sub-task 14.5, "The applications from the dock").
+#   A session entry's recorded process is the session process `session.measured` names.
+#   `under` names, for a first process with no counterpart, the record's process the dock starts it under.
+#   `outside: true` marks a process the record places outside the program's subtree: its parent is the record's.
+#
+# tables: for each library entry compiled from tables, one task one process — its counterpart in `record`, and where
+#   the process is a child of another entry's process, that entry and process (`parent_entry`, `parent`).
+#
+# jobs: for each job of dataset/lists.yaml, the record of its start carried out and the pid of the job's first process
+#   there. Its ancestors up to the first that is a session process — or, for a job typed in an editor's built-in
+#   terminal, up to the editor's first process — are its start's processes (decision 3).
+
+records: _dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records
+
+session:
+  record: idle-02-nothing-opened
+  measured:
+    compositor-shell: 1706
+    audio-server: 1510
+    service-manager: 1
+    message-bus: 635
+
+programs:
+
+  office-writer:
+    record: app-office-writer-dock-second
+    processes:
+      oosplash#0: {desktop: 7842}
+      soffice.bin#0: {desktop: 7860, parent: oosplash#0}
+
+  code-editor:
+    record: app-code-editor-dock-second
+    processes:
+      main#0: {desktop: 8156}
+      zygote#0: {desktop: 8162, parent: main#0}
+      zygote#1: {desktop: 8163, parent: main#0}
+      gpu-process#0: {desktop: 8196, parent: main#0}
+      renderer#0: {desktop: 8234, parent: zygote#1}
+      utility:network.mojom.NetworkService#0: {desktop: 8201, parent: main#0}
+      utility:node.mojom.NodeService#0: {desktop: 8266, parent: main#0}
+      utility:node.mojom.NodeService#1: {desktop: 8284, parent: main#0}
+      utility:node.mojom.NodeService#2: {desktop: 8285, parent: main#0}
+      utility:node.mojom.NodeService#3: {desktop: 8320, parent: main#0}
+      main:copilot-linux-x64/index.js#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3747"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login"
+        parent: utility:node.mojom.NodeService#0
+      main:tsse#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3828"
+        cmdline: "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --serverMode partialSemantic --useInferredProjectPerProjectRoot --disabl"
+        parent: utility:node.mojom.NodeService#1
+      main:tsse#1:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3829"
+        cmdline: "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --useInferredProjectPerProjectRoot --enableTelemetry --cancellationPipeN"
+        parent: utility:node.mojom.NodeService#1
+      main:typingsInstaller.js#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3844"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/typingsInstaller.js --globalTypingsCacheLocation /home/runner/.cache/typescript/6.0 --enableTelemetry --typesM"
+        parent: main:tsse#1
+      main:jsonServerMain#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3879"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=3756"
+        parent: utility:node.mojom.NodeService#1
+
+  mail-client:
+    record: app-mail-client-dock-second
+    processes:
+      thunderbird-bin#0: {desktop: 8752}
+      RDD Process#0: {desktop: 8932, parent: thunderbird-bin#0}
+      WebExtensions#0: {desktop: 8969, parent: thunderbird-bin#0}
+      crashhelper#0: {desktop: 8824, outside: true}
+      thunderbird-bin#1:
+        census: "meas-interactive-thunderbird-send-r1-dry-37605116943 pid 7024"
+        cmdline: "/snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runner/tbprofile -compose to=someone@example.invalid,subject=measure,body=measure"
+        parent: thunderbird-bin#0
+
+  web-browser:
+    record: app-web-browser-dock-second
+    processes:
+      main:page.html#0: {desktop: 9335}
+      zygote#0: {desktop: 9353, parent: main:page.html#0}
+      zygote#1: {desktop: 9354, parent: main:page.html#0}
+      gpu-process#0: {desktop: 9386, parent: zygote#0}
+      utility:network.mojom.NetworkService#0: {desktop: 9387, parent: main:page.html#0}
+      utility:storage.mojom.StorageService#0: {desktop: 9398, parent: zygote#1}
+      utility:on_device_model.mojom.OnDeviceModelService#0:
+        census: "meas-interactive-chrome-r1-dry-37605116943 pid 4390"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDeviceModelService --lang=en-US --service-sandbox-type=on_device_model_execution --no-sandbox --crashpad-handler-pid"
+        parent: zygote#0
+      renderer#0: {desktop: 9435, parent: zygote#1}
+      renderer#1: {desktop: 9446, parent: zygote#1}
+      renderer#2: {desktop: 9447, parent: zygote#1}
+      renderer#3: {desktop: 9525, parent: zygote#1}
+      renderer#4: {desktop: 9537, parent: zygote#1}
+      chrome_crashpad#0: {desktop: 9345, outside: true}
+
+  video-call:   # not compared on the desktop (dataset/lists.yaml, chrome-call): every command line the measurement's
+    record: app-web-browser-dock-second
+    processes:
+      main#0:
+        under: 1730   # gnome-shell, the browser's parent in the record
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3215"
+        cmdline: "/usr/bin/google-chrome --no-sandbox --disable-gpu --no-first-run --user-data-dir=/tmp/chrome-data --use-fake-device-for-media-stream --use-fake-ui-for-media-stream --allow-file-access-from-files file:"
+      zygote#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3248"
+        cmdline: "/opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --no-sandbox --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable"
+        parent: main#0
+      zygote#1:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3249"
+        cmdline: "/opt/google/chrome/chrome --type=zygote --no-sandbox --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable"
+        parent: main#0
+      gpu-process#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3276"
+        cmdline: "/opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --chang"
+        parent: zygote#0
+      utility:network.mojom.NetworkService#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3281"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-pid"
+        parent: main#0
+      utility:storage.mojom.StorageService#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3295"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-"
+        parent: zygote#1
+      utility:on_device_model.mojom.OnDeviceModelService#0:
+        census: "meas-interactive-chrome-r1-dry-37605116943 pid 4390"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDeviceModelService --lang=en-US --service-sandbox-type=on_device_model_execution --no-sandbox --crashpad-handler-pid"
+        parent: zygote#0
+      utility:video_capture.mojom.VideoCaptureService#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3398"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=video_capture.mojom.VideoCaptureService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --message-l"
+        parent: main#0
+      utility:audio.mojom.AudioService#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3410"
+        cmdline: "/opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-pid=324"
+        parent: main#0
+      renderer#0:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3323"
+        cmdline: "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --u"
+        parent: zygote#1
+      renderer#1:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3331"
+        cmdline: "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --use-fake-ui-for-medi"
+        parent: zygote#1
+      renderer#2:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3350"
+        cmdline: "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --use-fake-ui-for-medi"
+        parent: zygote#1
+      renderer#3:
+        census: "meas-playback-webrtc-r1-dry-37605116900 pid 3352"
+        cmdline: "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --extension-process --change-stack-guard-on-fork=enable --no-sandbox --"
+        parent: zygote#1
+
+  image-editor:
+    record: app-image-editor-dock-second
+    processes:
+      gimp#0: {desktop: 9905}
+      script-fu#0: {desktop: 9929, parent: gimp#0}
+      script-fu#1: {desktop: 9929, parent: gimp#0}
+      script-fu#2: {desktop: 9929, parent: gimp#0}
+
+  video-editor:
+    record: app-video-editor-dock-second
+    processes:
+      kdenlive#0: {desktop: 10214}
+      kdenlive_render#0:
+        census: "meas-interactive-kdenlive-r1-dry-37605116943 pid 9592"
+        cmdline: "/usr/bin/kdenlive_render preview-chunks /home/runner/.cache/kdenlive/1758000000000/preview/preview.mlt /home/runner/.cache/kdenlive/1758000000000/preview 0-575 24 atsc_1080p_30 mov r=30 s=1920x1080 vb"
+        parent: kdenlive#0
+
+  video-player:
+    record: app-video-player-dock-second
+    processes:
+      mpv#0: {desktop: 10591}
+
+  audio-player:
+    record: app-video-player-dock-second
+    processes:
+      mpv#0: {desktop: 10591}
+
+tables:
+  renderer-hidden: {record: app-web-browser-dock-second, desktop: 9446, parent_entry: web-browser, parent: zygote#1}
+
+jobs:
+  build-terminal: {record: job-build-terminal-a, first: 13661}
+  build-editor: {record: job-build-editor-a, first: 29018}
+  train-terminal: {record: job-mnist-terminal-a, first: 27387}
+  train-editor: {record: job-mnist-editor-a, first: 37760}
+  archive-terminal: {record: job-archive-terminal-a, first: 40571}
+  archive-editor: {record: job-archive-editor-a, first: 41288}
+  transcode-terminal: {record: job-transcode-terminal-a, first: 28312}
+  transcode-editor: {record: job-transcode-editor-a, first: 39783}
+  export: {record: app-kdenlive-as-harness, first: 11909}
+  index: {record: job-index-unit-a, first: 42088}
+  backup: {record: job-backup-monitor-a, first: 3581}
+  upgrade: {record: job-upgrade-timer-unit/1, first: 6342}
+  module-build: {record: job-module-build-timer-unit/6, first: 23178}

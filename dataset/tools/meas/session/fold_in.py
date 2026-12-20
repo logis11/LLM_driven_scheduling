@@ -275,7 +275,7 @@ def cron_text(e):
 def entry(prog, e, run, within):
     comp = e["components"]
     k = len(e["repeats"])
-    out = [f"  {IDS[prog]}:", "    category_source: meas", "    declared_class: normal", "    pattern:", "      program:",
+    out = [f"  {IDS[prog]}:", "    category_source: meas", "    pattern:", "      program:",
            "        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)",
            "            - WAIT: timer", "            - RUN: event", "    params:",
            *THREADS.get(IDS[prog], []), "      components:"]   # 13.3: the per-thread replay, ahead of the tables

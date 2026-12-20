@@ -1,5 +1,5 @@
 """The task-2.3 spec's invariant charter: determinism, keyed isolation,
-one-entry diffs, and the single-lane scaling rule (the native mode left in 9.13)."""
+one-entry diffs, and the one compile mode (the native mode left in 9.13)."""
 
 import pytest
 import yaml
@@ -58,7 +58,8 @@ def test_keyed_isolation_unrelated_task(fixture_path, library, tmp_path):
 def test_one_entry_diff(fixture_path, library, tmp_path):
     """C2 discipline: a one-field edit changes exactly that task's event — for a replayed job (the fixture's
     `kdenlive_render` export, 13.3 D29–D31) its thread tasks, the name on those that carry the recorded process's own
-    comm, and its process's name (`dataset/tools/wlc/compiler.py`, `_thread_tasks`)."""
+    comm (`dataset/tools/wlc/compiler.py`, `_thread_tasks`); the process table, whose job's first process takes its
+    name from its desktop record (docs/data-contracts.md §4), the wakes and the ground truth stay as they were."""
     base_path = fixture_path("fx-mixed.timeline.yaml")
     base, _ = compile_fixture(base_path, library, "single")
 
@@ -80,9 +81,7 @@ def test_one_entry_diff(fixture_path, library, tmp_path):
         else:
             assert variant_arrivals[task_id] == base_arrivals[task_id]
     assert any(job(t) and a["name"] == "HandBrakeCLI" for t, a in variant_arrivals.items())
-    named = lambda c: [{**q, "name": None} if q["id"].startswith("transcode:") else q for q in c.get("processes") or []]
-    assert named(variant) == named(base)
-    assert {q["name"] for q in variant["processes"] if q["id"].startswith("transcode:")} >= {"HandBrakeCLI"}
+    assert variant["processes"] == base["processes"]
     assert wakes(variant) == wakes(base)
     assert variant["ground_truth"] == base["ground_truth"]
 
@@ -92,50 +91,3 @@ def test_single_is_the_only_mode(fixture_path, library):
     assert MODES == ("single",)
     with pytest.raises(ValueError, match="mode must be one of"):
         compile_fixture(fixture_path("fx-mixed.timeline.yaml"), library, "native")
-
-
-def test_lane_scaling_lands_chain_on_lane_share(fixture_path, library):
-    """The lane-scaling pass: the chain's aggregate demand per frame is lane_share of the lane."""
-    single, _ = compile_fixture(fixture_path("fx-game.timeline.yaml"), library, "single")
-    single_run_total = 0
-    frame = None
-    for event in arrivals_by_id(single).values():
-        for op in event["program"][0]["body"]:
-            if op["op"] == "RUN":
-                single_run_total += op["us"]
-            if op["op"] == "TIMER":
-                frame = op["period_us"]
-    assert abs(single_run_total / frame - 0.6) < 0.01
-
-
-def test_chain_population(fixture_path, library):
-    canonical, _ = compile_fixture(fixture_path("fx-game.timeline.yaml"),
-                                   library, "single")
-    arrivals = arrivals_by_id(canonical)
-    chain = [i for i in arrivals if ".chain." in i]
-    wine = [i for i in arrivals if i.endswith(".wineserver")]
-    assert len(chain) == 16 and len(wine) == 1 and len(arrivals) == 17  # no tail
-    names = [arrivals[i]["name"] for i in sorted(chain, key=lambda i: int(i.rsplit(".", 1)[1]))]
-    assert names == ["Troy.exe", "Task worker thr", "Task worker thr", "Task worker thr", "Task worker thr",
-                     "dxvk-cs", "dxvk-submit", "winepulse_mainl", "winepulse_timer", "FAudio_AudioCli"] + \
-        ["Troy.exe"] * 6   # 9.10 D26: the head is the task's name, the members the bound member_names
-    assert arrivals[wine[0]]["name"] == "wineserver"
-    # 13.3 spec, decision 2 (lavd-ossna24 slide 16): head -> wineserver -> the four task workers at once -> each on
-    # its own event: channel of dxvk-cs, which waits for all four before it runs -> dxvk-submit -> ... -> chain.16
-    def body(i):
-        return arrivals[f"game.{i}"]["program"][0]["body"]
-    assert body("chain.1") == [{"op": "TIMER", "period_us": 16667}, body("chain.1")[1],
-                               {"op": "WAKE", "target": "game.wineserver"}]
-    fan = [f"game.chain.{k}" for k in (2, 3, 4, 5)]
-    assert [op for op in body("wineserver") if op["op"] == "WAKE"] == [{"op": "WAKE", "target": f} for f in fan]
-    for f in fan:
-        ops = body(f.split(".", 1)[1])
-        assert ops[0] == {"op": "WAIT", "channel": f"chain:{f}"} and ops[1]["op"] == "RUN"
-        assert ops[2:] == [{"op": "WAKE", "target": "game.chain.6", "channel": f"event:game.chain.6@{f}"}]
-    join = body("chain.6")
-    assert join[:4] == [{"op": "WAIT", "channel": f"event:game.chain.6@{f}"} for f in fan]
-    assert [op["op"] for op in join[4:]] == ["RUN", "WAKE"] and join[5] == {"op": "WAKE", "target": "game.chain.7"}
-    for k in range(7, 16):
-        assert body(f"chain.{k}")[0] == {"op": "WAIT", "channel": f"chain:game.chain.{k}"}
-        assert body(f"chain.{k}")[-1] == {"op": "WAKE", "target": f"game.chain.{k + 1}"}
-    assert [op["op"] for op in body("chain.16")] == ["WAIT", "RUN"]   # the tail wakes no one

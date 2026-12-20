@@ -101,7 +101,7 @@ CONTROL_RAN = {
     **{aid: ((ALL_PHASES, "six jobs each ran every carried phase but the launch phase (9.10 D133, after the "
                           "2026-09-27 control) twice"),)
        for aid in ("office-writer", "mail-client", "web-browser", "video-player", "audio-player", "video-call",
-                   "chat-client", "game-client")},
+                   "chat-client")},
     "video-editor": ((ALL_PHASES,
                       "six jobs each ran twice the driven and operation phases and the idle phase as 9.5 carried it, "
                       "120 s past a 30 s settle (the carried idle phase, past a 240 s settle, 9.10 D146, and the "

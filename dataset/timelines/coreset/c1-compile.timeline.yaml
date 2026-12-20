@@ -4,20 +4,17 @@
 # (meas-ci:build:2026-09-18; 9.6 D5, D30, D31; 9.10 D17, D18). The segment is
 # the smallest whole second by which the build ends under every policy,
 # 1,716.906 s (9.10 D78's arithmetic, D90's form; 13.3 D40).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-compile
   seed: 103
+  duration: 1717s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 1717s, mode: compile, attributes: {background_wanted: true},
-     scenario: [S11]}
-
 tasks:
-  - {id: editor, name: code, archetype: code-editor,
+  - {id: editor, name: code, archetype: code-editor, entry: code,
      arrive: 0s, depart: 1717s}
-  - {id: build, name: make, archetype: build-orchestrator, arrive: 2s,
+  - {id: build, name: make, archetype: build-orchestrator, entry: build-editor, arrive: 2s,
      bind: {spawn_count: 2908, parallelism_cap: 8, child_name: cc1},
      source: {spawn_count: "meas-ci:build:2026-09-18", parallelism_cap: convention, child_name: "meas-ci:build:2026-09-18"}}
 

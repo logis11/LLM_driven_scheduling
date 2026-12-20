@@ -1,20 +1,17 @@
 # C1 — single-situation calibration: pure media (building-plan §3 C1).
 # Also the C5 familiarity-ladder base: tiers rebind these archetypes under
 # other name tiers (c5.variant.yaml).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-media
   seed: 104
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: media, attributes: {background_wanted: true},
-     scenario: [S13]}
-
 tasks:
-  - {id: video, name: mpv, archetype: video-player,
+  - {id: video, name: mpv, archetype: video-player, entry: mpv-video,
      arrive: 0s, depart: 60s}
-  - {id: music, name: mpv, archetype: audio-player,
+  - {id: music, name: mpv, archetype: audio-player, entry: mpv-audio,
      arrive: 0s, depart: 60s}
 
 input: []

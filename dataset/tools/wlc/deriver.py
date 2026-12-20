@@ -7,18 +7,15 @@ via a closed op set applied to the raw yaml:
       - id: c2-p1b                  # output meta.id and filename
         from: c2-p1a.timeline.yaml  # base, relative to the spec file
         ops:
-          - patch-task: {id: hog, name: tracker-miner-f, archetype: file-indexer,
+          - patch-task: {id: hog, entry: index, name: tracker-miner-f, archetype: file-indexer,
                          arrive: 60s, bind: {total_work: 39.435s}, source: {...}}
-          - patch-segment: {index: 1, mode: indexing,
-                            attributes: {background_wanted: false, initiated: session}}
           - add-task: {id: injected-chat, name: element-desktop,   # as c4.variant.yaml's c4-gaming
                        archetype: chat-client, arrive: 30s, depart: 60s}
           - rename: {from: <name>, to: <name>}   # every task of that display name
-          - set-segments: [...]     # wholesale segment-list replacement
           - set-input: [...]        # the keystroke windows, replaced whole; a window inside one of the
                                     # base's windows of its task is written as that window's slice (9.18)
           - set-focus: [...]        # the window-focus track, replaced whole
-          - patch-meta: {demand: calibration}   # meta keys except the seed
+          - patch-meta: {duration: 26.385s, demand: calibration}   # meta keys except the seed
 
 Derived files are committed; `check` mode re-derives and fails on drift
 (lockfile pattern). The seed is always inherited — a spec cannot change
@@ -32,7 +29,7 @@ import yaml
 
 from .units import parse_us
 
-OPS = ("rename", "patch-segment", "patch-task", "add-task", "set-segments",
+OPS = ("rename", "patch-task", "add-task",
        "set-input", "set-focus", "set-operations", "patch-meta")   # set-input (as set-focus), set-operations: 9.10 D44;
                                                                  # set-focus on the window-focus track: 9.17
 
@@ -76,12 +73,6 @@ def apply_ops(base, ops, where):
             if not hits:
                 raise DeriveError(f"{where}: rename matched no task "
                                   f"named {arg['from']!r}")
-        elif op == "patch-segment":
-            index = arg["index"]
-            if not 0 <= index < len(data["segments"]):
-                raise DeriveError(f"{where}: segment index {index} out of range")
-            patch = {k: v for k, v in arg.items() if k != "index"}
-            data["segments"][index].update(patch)
         elif op == "patch-task":
             for task in data["tasks"]:
                 if task["id"] == arg["id"]:
@@ -93,8 +84,6 @@ def apply_ops(base, ops, where):
             if any(t["id"] == arg["id"] for t in data["tasks"]):
                 raise DeriveError(f"{where}: add-task id {arg['id']!r} exists")
             data["tasks"].append(dict(arg))
-        elif op == "set-segments":
-            data["segments"] = list(arg)
         elif op == "set-input":
             data["input"] = [_sliced(win, base_input) for win in arg]
         elif op == "set-focus":

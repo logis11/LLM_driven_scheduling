@@ -32,10 +32,9 @@ def test_quantiles_are_keyed_and_deterministic():
 
 
 def _timeline(tmp_path, tasks, windows, seed=3):
-    """A one-segment timeline whose keystroke windows are `windows`; each is also its task's focus interval
+    """A 20 s timeline whose keystroke windows are `windows`; each is also its task's focus interval
     (9.17: the `input` track for the keystrokes, the `focus` track for the window in front)."""
-    data = {"meta": {"id": "x-measured", "seed": seed, "demand": "calibration"},
-            "segments": [{"from": "0s", "to": "20s", "mode": "office", "attributes": {"background_wanted": True}}],
+    data = {"meta": {"id": "x-measured", "seed": seed, "duration": "20s", "demand": "calibration"},
             "tasks": tasks, "input": windows, "focus": [dict(w) for w in windows]}
     path = tmp_path / "x-measured.timeline.yaml"
     path.write_text(yaml.safe_dump(data))
@@ -44,7 +43,7 @@ def _timeline(tmp_path, tasks, windows, seed=3):
 
 def test_measured_task_is_one_explicit_stream(tmp_path, tables_library):
     library = tables_library
-    path = _timeline(tmp_path, [{"id": "ed", "name": "soffice.bin", "archetype": "office-writer",
+    path = _timeline(tmp_path, [{"id": "ed", "name": "soffice.bin", "archetype": "office-writer", "entry": "writer",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "2s", "to": "12s", "task": "ed"}])
     canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
@@ -69,7 +68,7 @@ def test_stimulus_slice_preserves_recorded_gaps(tmp_path, tables_library):
     library = tables_library
     # mail-client replays its stream's keys alone, as office-writer, web-browser and code-editor do (9.5 D71, D72, D79):
     # every simulated gap is a gap between two consecutive keys of the recording (a contiguous slice of its keys)
-    path = _timeline(tmp_path, [{"id": "ed", "name": "thunderbird", "archetype": "mail-client",
+    path = _timeline(tmp_path, [{"id": "ed", "name": "thunderbird", "archetype": "mail-client", "entry": "thunderbird",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "0s", "to": "20s", "task": "ed"}])
     canonical, _ = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
@@ -82,7 +81,7 @@ def test_stimulus_slice_preserves_recorded_gaps(tmp_path, tables_library):
 
 
 def test_measured_stream_is_deterministic_and_seed_dependent(tmp_path, library):
-    tasks = [{"id": "ed", "name": "code", "archetype": "code-editor", "arrive": "0s", "depart": "20s"}]
+    tasks = [{"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code", "arrive": "0s", "depart": "20s"}]
     focus = [{"from": "1s", "to": "6s", "task": "ed"}]
     a, _ = compile_timeline(Timeline(_timeline(tmp_path, tasks, focus, seed=3), library), library, "single", rel_path="fx")
     b, _ = compile_timeline(Timeline(_timeline(tmp_path, tasks, focus, seed=3), library), library, "single", rel_path="fx")
@@ -92,7 +91,7 @@ def test_measured_stream_is_deterministic_and_seed_dependent(tmp_path, library):
 
 def test_cadence_archetype_swaps_components_in_focus(tmp_path, tables_library):
     library = tables_library   # the pooled tables' path: GIMP replays its recorded threads since 13.3 (changelog D17)
-    path = _timeline(tmp_path, [{"id": "px", "name": "gimp", "archetype": "image-editor",
+    path = _timeline(tmp_path, [{"id": "px", "name": "gimp", "archetype": "image-editor", "entry": "gimp",
                                  "arrive": "0s", "depart": "20s"}],
                      [{"from": "5s", "to": "15s", "task": "px"}])
     canonical, _ = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
@@ -103,7 +102,7 @@ def test_cadence_archetype_swaps_components_in_focus(tmp_path, tables_library):
 
 def test_playback_archetype_runs_the_whole_lifetime(tmp_path, tables_library):
     library = tables_library   # the pooled tables' path: mpv replays its recorded threads since 13.3 (changelog D22)
-    path = _timeline(tmp_path, [{"id": "v", "name": "mpv", "archetype": "video-player",
+    path = _timeline(tmp_path, [{"id": "v", "name": "mpv", "archetype": "video-player", "entry": "mpv-video",
                                  "arrive": "0s", "depart": "20s"}], [])
     canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
     arrive = next(e for e in canonical["events"] if e["op"] == "arrive")
@@ -156,9 +155,8 @@ def _library_with_operation(tmp_path, repo_root):
 
 def test_operation_replaces_components_for_its_measured_duration(tmp_path, repo_root):
     lib = _library_with_operation(tmp_path, repo_root)
-    data = {"meta": {"id": "x-op", "seed": 5, "demand": "calibration"},
-            "segments": [{"from": "0s", "to": "20s", "mode": "photo", "attributes": {"background_wanted": True}}],
-            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "arrive": "0s", "depart": "20s"}],
+    data = {"meta": {"id": "x-op", "seed": 5, "duration": "20s", "demand": "calibration"},
+            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "entry": "gimp", "arrive": "0s", "depart": "20s"}],
             "focus": [{"from": "1s", "to": "19s", "task": "g"}],
             "operations": [{"at": "5s", "task": "g", "name": "unsharp-mask"}]}
     path = tmp_path / "x-op.timeline.yaml"
@@ -181,9 +179,8 @@ def test_an_operation_window_s_start_takes_one_run_of_its_largest_run_table(tmp_
     # timer wakes by origin, decision 17: one wake at the window's start, on the largest run's channel, its run drawn
     # from the table — every window, not by chance
     lib = _library_with_operation(tmp_path, repo_root)
-    data = {"meta": {"id": "x-op3", "seed": 5, "demand": "calibration"},
-            "segments": [{"from": "0s", "to": "20s", "mode": "photo", "attributes": {"background_wanted": True}}],
-            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "arrive": "0s", "depart": "20s"}],
+    data = {"meta": {"id": "x-op3", "seed": 5, "duration": "20s", "demand": "calibration"},
+            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "entry": "gimp", "arrive": "0s", "depart": "20s"}],
             "focus": [{"from": "1s", "to": "19s", "task": "g"}],
             "operations": [{"at": "5s", "task": "g", "name": "unsharp-mask"}, {"at": "12s", "task": "g", "name": "unsharp-mask"}]}
     path = tmp_path / "x-op3.timeline.yaml"
@@ -201,9 +198,8 @@ def test_an_operation_window_s_start_takes_one_run_of_its_largest_run_table(tmp_
 
 def test_operation_must_exist_on_the_archetype(tmp_path, repo_root):
     lib = _library_with_operation(tmp_path, repo_root)
-    data = {"meta": {"id": "x-op2", "seed": 5, "demand": "calibration"},
-            "segments": [{"from": "0s", "to": "20s", "mode": "photo", "attributes": {"background_wanted": True}}],
-            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "arrive": "0s", "depart": "20s"}],
+    data = {"meta": {"id": "x-op2", "seed": 5, "duration": "20s", "demand": "calibration"},
+            "tasks": [{"id": "g", "name": "gimp", "archetype": "image-editor", "entry": "gimp", "arrive": "0s", "depart": "20s"}],
             "operations": [{"at": "5s", "task": "g", "name": "render"}]}
     path = tmp_path / "x-op2.timeline.yaml"
     path.write_text(yaml.safe_dump(data))

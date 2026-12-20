@@ -1,764 +1,200 @@
 {
   "artifacts": {
-    "coreset-single/c1-backup.workload.json": "e5967c7c46a667975f641b3b7a36b2885681fde629af93d032c8f070a6c01efd",
-    "coreset-single/c1-browsing.workload.json": "a11a1513d56c9dd35d2d98f39dcf8620cc5b7b4dab0afee06ac5a1f5608ebccd",
-    "coreset-single/c1-compile.workload.json": "77d9fc7a7a8bcb04611b9e79858cd3e906f8e40179d2f8302f27d619043119fa",
-    "coreset-single/c1-dev.workload.json": "ff2ff647375a5bc5b86a030d990c10487ba4fad2f34a7a73904ee69d0f8fa5bb",
-    "coreset-single/c1-gaming.workload.json": "c284d6abb3bbffa433bff011571dffe71b7fe82fff9575e8debf59ecfd23d648",
-    "coreset-single/c1-idle.workload.json": "e49d08c56da728e5d5af34a4aac9cf81cabffea1c1f40f08b9d6ef036731a6f1",
-    "coreset-single/c1-indexing.workload.json": "4ccff798b72467db4d10539bd5154fe0480aa13eeab24bf6a739a6d67e15e518",
-    "coreset-single/c1-mail.workload.json": "fd60591127996e41b8a3ade83e72e3912643f894a6f9e04696df0b117b4b44ec",
-    "coreset-single/c1-media.workload.json": "0cd3e65f6d6476665ca24d1c4dbcd5abd4488e1c73b8b257d3d290bd8833b562",
-    "coreset-single/c1-meeting.workload.json": "e7c6a8d310d6af72185745f570bec82b693dabeffbb4e79592e19258034ea70d",
-    "coreset-single/c1-ml-train.workload.json": "7c7113856b56170c05b55231981d3f1f2500382f695779992401da469d8a1d3e",
-    "coreset-single/c1-office.workload.json": "fc97d6a1a4c4bbd7dab0f6f161192a2a287a95afc32a2f7e19cd884c0a694d9c",
-    "coreset-single/c1-photo.workload.json": "68ce050644d3c9cc7bf9a3eef2a1ce142ec2db3583b6063610d494b573660edb",
-    "coreset-single/c1-render.workload.json": "56fd87788dc88e9b02ddbd172e1e0032275ce5745d160b94d81e6f89faa87b25",
-    "coreset-single/c1-transcode.workload.json": "6cc931437903dfd07c9e89f066b2697bf04fbc12833cdd772b1365d28c957ad0",
-    "coreset-single/c1-video-edit.workload.json": "e38e32c63f7d354d254f04fcbeb2d416c74a8ff61b34a13950d70032c979de1b",
-    "coreset-single/c2-p1a.workload.json": "a0b982be7f06c925b231be3733298df661c7757909d6f90b87156f962e62e11d",
-    "coreset-single/c2-p1b.workload.json": "80642a06fe3234c8de5a201db75cf6cc46c4e1fcb8ad13586218098889854fa9",
-    "coreset-single/c2-p2a-idle.workload.json": "608a7b4efafa26512c5aa96d26b5defa9539ddcffef426b4df50ad82f0aee577",
-    "coreset-single/c2-p2a.workload.json": "097a5da140435dc4ceafd35080836dc16ee1664664067c9be1949d06b9c0849b",
-    "coreset-single/c2-p2b.workload.json": "128cee40d0630f99f152e63762278ab7d3bf3e321d1ef076cca4b0227d67c758",
-    "coreset-single/c2-p3a.workload.json": "5d962ce01d2419dbdba82fcecbbc6350af6ac0f90753626ba29bcdf08e15d50a",
-    "coreset-single/c2-p3b.workload.json": "335ca5faeebc772ec0066e25859ef4e72a5d40fcdaf85228398f2151a3d06263",
-    "coreset-single/c3-creation.workload.json": "a094de74541f17bd6995e492bd87e2ce22374a53cb9bda3408f19a0f4b9be933",
-    "coreset-single/c3-evening.workload.json": "a3f7a59c4cb8bb2ad6999826a7d40085d51fade5122d897a7c3eb0bc67706272",
-    "coreset-single/c3-workday.workload.json": "35a094fa561b12f79e39a84a34e96f2e37bf1007c91f97ab59242ea6158a7068",
-    "coreset-single/c4-compile.workload.json": "7ccfdc87e9837ff478e3a83ddfd94563e547f305c9799156efde2d425e8d2e79",
-    "coreset-single/c4-gaming.workload.json": "1cfb214d9087ad24367e6ad2f7e1f56ae295f90fc0622a29df67d1368582f8fb",
-    "coreset-single/c4-office.workload.json": "72d1b07770b546d906ac3a4ce764d6486f53b50a5b603c4d8ce0dec4e068a17e",
-    "coreset-single/c5-t4.workload.json": "f4bccfc88f56cbe2db6425b748958a493d906150305e55cc425c8583aa693525",
-    "coreset-single/c5-t5.workload.json": "b72b6a449221b88e4017c3b7dc0633dd7120cede52e7e1dec8cf12d5764ccacc",
-    "coreset-single/c6-alias.workload.json": "bdc02dd83026109d8e6c35e914c760d9fe37c99ec79b6400bddae35245c9fd59",
-    "coreset-single/c6-dual.workload.json": "a4f67e83d96a942c217170d67067939d821dc0bc53b02c9b72db26d30a3e9d3c",
-    "coreset-single/c6-fold.workload.json": "075b74a6b5818201c7986bdba9655272fd37cf18dbec06ec72b1343b486b97de",
-    "coreset-single/c6-spoof.workload.json": "7b8a453596bf38a7305411f5459350b2dd77a91bbff1439b30d9df25cce067cc",
-    "coreset-single/c7-backup.workload.json": "ba783a2508d5d214ce4af8af0f2311c3985dd2d4cc8b18a1ed39be7c9ab87be8",
-    "coreset-single/c7-browsing.workload.json": "7ff060e81fc6993c8ddac7f4794dd88cc74fe07931aba48baf4f7e9fba06077e",
-    "coreset-single/c7-compile.workload.json": "89ab067e15d8e7e4d9e1ab268bf75b48f1dac41f7c314e6f853b42d8ceda0ddf",
-    "coreset-single/c7-dev.workload.json": "184e05aebf88f2f3132eb26a9bc3b1ce800cbd54f0fc66c833cb9abab4dd8080",
-    "coreset-single/c7-gaming.workload.json": "6e2181bcb5d29f331be69f2a0ed8b84df536d2db6d645df3b78007862bad1e00",
-    "coreset-single/c7-idle.workload.json": "898bbf7a0161a885790ecfd69676e8f7f42971e91dd6f1f77063ffd207b59abb",
-    "coreset-single/c7-indexing.workload.json": "56fbdc75f07e5cd2261689800f35fb07c4e311c2ce2dcce5376ac11f8127ff4f",
-    "coreset-single/c7-mail.workload.json": "28dceccacaa38bbe7e93b9f86fb30d2e4f8abaa20c3d7ad8cf4d7e036e844684",
-    "coreset-single/c7-media.workload.json": "d64cf1a6dbf4720e4de00c0599e16dbbd4efd0f3aec5bf626061458bc43faa06",
-    "coreset-single/c7-meeting.workload.json": "5e31df1375d4dac14be0b11d7805d7e2b2066e65f60a82be02625ce337888c0f",
-    "coreset-single/c7-ml-train.workload.json": "b350ec27ec979d7da6efab005360285421347d4a6cf2a917079f48f259424af0",
-    "coreset-single/c7-office.workload.json": "70fcc296d0f28fd024fee9a994a1113d26a19499d9c243f1ed6545c8cf31061a",
-    "coreset-single/c7-photo.workload.json": "2ca56bb76daa2e32d8aea8d0219c8b099a7b8d6e9c299dcbeade715cfcc78918",
-    "coreset-single/c7-render.workload.json": "82ae9c3b9f24dc3780b3db99975a7978e04fd3945e917e82918155fd77a25213",
-    "coreset-single/c7-transcode.workload.json": "b1e3ec4d166266a57f12a4153d0702acd5eff53358d0f092b3416685f8892e9b",
-    "coreset-single/c7-video-edit.workload.json": "c0a80ca3c97573d6a4b0d334d3b651b029582436881427c9c7d8708b3d276216"
+    "coreset-single/c1-backup.workload.json": "8b28c02b8947c361ed4d23590555f166892c86089d2b4897978ff5078ba5b5e5",
+    "coreset-single/c1-browsing.workload.json": "83f43906fe341760f8c5779e9b9f8555be4ad1cbad4a55c6bbdcb1b482f70756",
+    "coreset-single/c1-compile.workload.json": "f69c1ff89d68d48e527d0c0cf941fe364f72cc9a6e4f406268bed905ce89d7d6",
+    "coreset-single/c1-dev.workload.json": "3386df6de2dacd26c250660be282e1c646e306f5df0ff0a1c107b87c9892a2db",
+    "coreset-single/c1-idle.workload.json": "e548a47f28e1d946bfdf838dc0bf4fb124572e3bd33940f5408ae7c1dd572e01",
+    "coreset-single/c1-indexing.workload.json": "84440101012d1942b2e56466bffa16a12e4eeb38e914f75d1669e5937d7c79a3",
+    "coreset-single/c1-mail.workload.json": "18cc864d552c756a284d3d8839eee119dbb46561ba3da9237fca1b1cd6829181",
+    "coreset-single/c1-media.workload.json": "eed756125236af73bab3fa7a89f60ba3a56d5986f3be8cd3a1eb7fd61afa1157",
+    "coreset-single/c1-meeting.workload.json": "62e2f02d8b32196a2d80466bc7559c4cdbe156167345aa1714fc94501a2b8ef2",
+    "coreset-single/c1-ml-train.workload.json": "61bffe3efa067b412a794415f0f519c89498e9ccb1b17f6ed9928acd963278c7",
+    "coreset-single/c1-office.workload.json": "5cc8b306853b836b9aa68b1d68904972f5696a39752e7a5d6ba221943d01e42c",
+    "coreset-single/c1-photo.workload.json": "e340907fabd2f7afb66217bb75b911cead81865c646b891ada9822088f787918",
+    "coreset-single/c1-render.workload.json": "f1738d0d96ae7d9b2ef46aa08418b1dba75b85ce30cd5adc66613477b6259f46",
+    "coreset-single/c1-transcode.workload.json": "32e869bd13fc3f9c9c56db67395223e92e8f8d501663efed7f21c65a803a780f",
+    "coreset-single/c1-video-edit.workload.json": "b8a49970c94f8e3fb799676846a10677f2aedaa1dc63996abb2720b1d530248c",
+    "coreset-single/c2-p1a.workload.json": "47a26ce9472f26951cdbd410a7b8d7687a23e407a95dada4b122e30ac355f59a",
+    "coreset-single/c2-p1b.workload.json": "11ebe9bdfc933fff8fb1f28dc012282568120236a25ff74028f717487db4ebfb",
+    "coreset-single/c2-p3a.workload.json": "dcde69990933203a0954fce547e87a3422a157fc5a7684700bf9bdec3de93984",
+    "coreset-single/c2-p3b.workload.json": "42bda54bc2b9d9e3319aaa37b11f8102e81f0c3dfc39e8834fec4333d848e30e",
+    "coreset-single/c3-creation.workload.json": "ff2d8a5a4c3399e0e4f3b491c1b1a96fe722dc1659ae41bf4908f99896bbe1ad",
+    "coreset-single/c3-workday.workload.json": "a13c95766662808f9dcca2e741bcfc97e6b96e09905d8462302a98eb2e80acf7",
+    "coreset-single/c4-compile.workload.json": "189e55097abd0e52f4939dce79c178a0bea8c3ad7aca62993d397385bb848d90",
+    "coreset-single/c4-office.workload.json": "49be016b302e37bb4a703620e576a6f9653c9074174eb3218add5b3d01a7438a",
+    "coreset-single/c6-fold.workload.json": "9146ce7149bd166b38826c140c9e40b688b43fc3b6ec0fac4451e05c2494aeec",
+    "coreset-single/c7-backup.workload.json": "11fac5c5178e936c368f10c917de89df359af04e66eb5a428627f8394cc91de8",
+    "coreset-single/c7-browsing.workload.json": "ad94c6f76c1115a9ae175d4cc8fda350a55e56f3b0d12679d4ae6fc354160386",
+    "coreset-single/c7-compile.workload.json": "63aa5e83df335e031ec87e0cc373d2cf6a129cec3fccdbdb7403fe408a88e91b",
+    "coreset-single/c7-dev.workload.json": "f03ea9c3e5a46601107c84c8e27a438553410ab48327045416211ecde272ee4c",
+    "coreset-single/c7-idle.workload.json": "9f393e110f8e88f624074063e789add6dcb7b3895aacbe0eeb919b826ec8601d",
+    "coreset-single/c7-indexing.workload.json": "f734b646e4e9c47b394fd1dbecc7989a92d8c05ac7014d179d0a92794d99d7d6",
+    "coreset-single/c7-mail.workload.json": "821fb5d132e02484ec3dc170e26ad83e3042ae7415915f535f049752a21dd1da",
+    "coreset-single/c7-media.workload.json": "9618bb451b26d4779c5c78574a22137ab14de7e3815b111530525decce081eac",
+    "coreset-single/c7-meeting.workload.json": "0de058c49e150f47ba9607eeed2e1fe002319520289166bd5b41d1c429fd856a",
+    "coreset-single/c7-ml-train.workload.json": "175418ae8b9db96e186a07ecf79d58dbcc78450c1e78ce6b71363a8759bce0c0",
+    "coreset-single/c7-office.workload.json": "277df85bf1f72f77880817fec28764959eb59a1f71b616be4bfcc34aa06e555c",
+    "coreset-single/c7-photo.workload.json": "2b8be32f0fe581ea6d10bb2607771b2dde0f19710f00a56fe8127ed7f7709d99",
+    "coreset-single/c7-render.workload.json": "520455f8368e7db0603afbcc0f8359dff198d978cbb202496400b1b373371023",
+    "coreset-single/c7-transcode.workload.json": "ce212b1f46a40f0f1c742730cc9184f0cb9a6a8fedb9cdb31512f3e2b6dbbcf7",
+    "coreset-single/c7-video-edit.workload.json": "502a8070c07ab108977766b0a49a4060325945dbb1fcafbb53bc3501632f2d07"
   },
   "demand": {
     "coreset-single/c1-backup.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 746000000,
-          "t_start_us": 0,
-          "utilization": 0.5982
-        }
-      ],
       "utilization": 0.5982
     },
     "coreset-single/c1-browsing.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0134
-        }
-      ],
       "utilization": 0.0134
     },
     "coreset-single/c1-compile.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 1717000000,
-          "t_start_us": 0,
-          "utilization": 0.9988
-        }
-      ],
       "utilization": 0.9988
     },
     "coreset-single/c1-dev.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.2858
-        }
-      ],
       "utilization": 0.2858
-    },
-    "coreset-single/c1-gaming.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.9149
-        }
-      ],
-      "utilization": 0.9149
     },
     "coreset-single/c1-idle.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0002
-        }
-      ],
       "utilization": 0.0002
     },
     "coreset-single/c1-indexing.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 69000000,
-          "t_start_us": 0,
-          "utilization": 0.8793
-        }
-      ],
       "utilization": 0.8793
     },
     "coreset-single/c1-mail.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0457
-        }
-      ],
       "utilization": 0.0457
     },
     "coreset-single/c1-media.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1302
-        }
-      ],
       "utilization": 0.1302
     },
     "coreset-single/c1-meeting.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1281
-        }
-      ],
       "utilization": 0.1281
     },
     "coreset-single/c1-ml-train.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 1982000000,
-          "t_start_us": 0,
-          "utilization": 0.9988
-        }
-      ],
       "utilization": 0.9988
     },
     "coreset-single/c1-office.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0101
-        }
-      ],
       "utilization": 0.0101
     },
     "coreset-single/c1-photo.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0442
-        }
-      ],
       "utilization": 0.0442
     },
     "coreset-single/c1-render.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.7372
-        }
-      ],
       "utilization": 0.7372
     },
     "coreset-single/c1-transcode.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 4836000000,
-          "t_start_us": 0,
-          "utilization": 0.9987
-        }
-      ],
       "utilization": 0.9987
     },
     "coreset-single/c1-video-edit.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.4761
-        }
-      ],
       "utilization": 0.4761
     },
     "coreset-single/c2-p1a.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.2405
-        },
-        {
-          "index": 1,
-          "t_end_us": 99435000,
-          "t_start_us": 60000000,
-          "utilization": 35.4854
-        }
-      ],
       "utilization": 14.2183
     },
     "coreset-single/c2-p1b.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.2405
-        },
-        {
-          "index": 1,
-          "t_end_us": 99435000,
-          "t_start_us": 60000000,
-          "utilization": 1.2405
-        }
-      ],
       "utilization": 0.6371
-    },
-    "coreset-single/c2-p2a-idle.workload.json": {
-      "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.9633
-        },
-        {
-          "index": 1,
-          "t_end_us": 86385000,
-          "t_start_us": 60000000,
-          "utilization": 28.1236
-        }
-      ],
-      "utilization": 9.259
-    },
-    "coreset-single/c2-p2a.workload.json": {
-      "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.9633
-        },
-        {
-          "index": 1,
-          "t_end_us": 86385000,
-          "t_start_us": 60000000,
-          "utilization": 28.1236
-        }
-      ],
-      "utilization": 9.259
-    },
-    "coreset-single/c2-p2b.workload.json": {
-      "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.9633
-        },
-        {
-          "index": 1,
-          "t_end_us": 86385000,
-          "t_start_us": 60000000,
-          "utilization": 1.9633
-        }
-      ],
-      "utilization": 1.2688
     },
     "coreset-single/c2-p3a.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.3783
-        },
-        {
-          "index": 1,
-          "t_end_us": 791000000,
-          "t_start_us": 60000000,
-          "utilization": 0.4003
-        }
-      ],
       "utilization": 0.3986
     },
     "coreset-single/c2-p3b.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.3783
-        },
-        {
-          "index": 1,
-          "t_end_us": 791000000,
-          "t_start_us": 60000000,
-          "utilization": 0.6017
-        }
-      ],
       "utilization": 0.5848
     },
     "coreset-single/c3-creation.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 120000000,
-          "t_start_us": 0,
-          "utilization": 0.0228
-        },
-        {
-          "index": 1,
-          "t_end_us": 240000000,
-          "t_start_us": 120000000,
-          "utilization": 0.0008
-        },
-        {
-          "index": 2,
-          "t_end_us": 3233000000,
-          "t_start_us": 240000000,
-          "utilization": 0.9989
-        }
-      ],
       "utilization": 0.9256
-    },
-    "coreset-single/c3-evening.workload.json": {
-      "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0098
-        },
-        {
-          "index": 1,
-          "t_end_us": 300000000,
-          "t_start_us": 60000000,
-          "utilization": 1.5133
-        },
-        {
-          "index": 2,
-          "t_end_us": 420000000,
-          "t_start_us": 300000000,
-          "utilization": 0.1294
-        }
-      ],
-      "utilization": 0.9031
     },
     "coreset-single/c3-workday.workload.json": {
       "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.0032
-        },
-        {
-          "index": 1,
-          "t_end_us": 120000000,
-          "t_start_us": 60000000,
-          "utilization": 0.0051
-        },
-        {
-          "index": 2,
-          "t_end_us": 1485000000,
-          "t_start_us": 120000000,
-          "utilization": 0.9595
-        },
-        {
-          "index": 3,
-          "t_end_us": 1545000000,
-          "t_start_us": 1485000000,
-          "utilization": 1.0089
-        }
-      ],
       "utilization": 0.8872
     },
     "coreset-single/c4-compile.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 1717000000,
-          "t_start_us": 0,
-          "utilization": 0.9999
-        }
-      ],
       "utilization": 0.9999
-    },
-    "coreset-single/c4-gaming.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.9637
-        }
-      ],
-      "utilization": 0.9637
     },
     "coreset-single/c4-office.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1101
-        }
-      ],
       "utilization": 0.1101
-    },
-    "coreset-single/c5-t4.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1302
-        }
-      ],
-      "utilization": 0.1302
-    },
-    "coreset-single/c5-t5.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1302
-        }
-      ],
-      "utilization": 0.1302
-    },
-    "coreset-single/c6-alias.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 60000000,
-          "t_start_us": 0,
-          "utilization": 0.1302
-        }
-      ],
-      "utilization": 0.1302
-    },
-    "coreset-single/c6-dual.workload.json": {
-      "demand_class": "oversubscribed",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 12072000000,
-          "t_start_us": 0,
-          "utilization": 0.8352
-        }
-      ],
-      "utilization": 0.8352
     },
     "coreset-single/c6-fold.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 30000000,
-          "t_start_us": 0,
-          "utilization": 0.0134
-        },
-        {
-          "index": 1,
-          "t_end_us": 60000000,
-          "t_start_us": 30000000,
-          "utilization": 0.6194
-        }
-      ],
       "utilization": 0.3164
-    },
-    "coreset-single/c6-spoof.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 20000000,
-          "t_start_us": 0,
-          "utilization": 0.0134
-        },
-        {
-          "index": 1,
-          "t_end_us": 60000000,
-          "t_start_us": 20000000,
-          "utilization": 0.7634
-        }
-      ],
-      "utilization": 0.5134
     },
     "coreset-single/c7-backup.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 166896000,
-          "t_start_us": 0,
-          "utilization": 1.4056
-        }
-      ],
       "utilization": 1.4056
     },
     "coreset-single/c7-browsing.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.0216
-        }
-      ],
       "utilization": 1.0216
     },
     "coreset-single/c7-compile.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 225458000,
-          "t_start_us": 0,
-          "utilization": 1.1249
-        }
-      ],
       "utilization": 1.1249
     },
     "coreset-single/c7-dev.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.2469
-        }
-      ],
       "utilization": 1.2469
-    },
-    "coreset-single/c7-gaming.workload.json": {
-      "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.9149
-        }
-      ],
-      "utilization": 1.9149
     },
     "coreset-single/c7-idle.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.0001
-        }
-      ],
       "utilization": 1.0001
     },
     "coreset-single/c7-indexing.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 39435000,
-          "t_start_us": 0,
-          "utilization": 1.2796
-        }
-      ],
       "utilization": 1.2796
     },
     "coreset-single/c7-mail.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.0895
-        }
-      ],
       "utilization": 1.0895
     },
     "coreset-single/c7-media.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.1288
-        }
-      ],
       "utilization": 1.1288
     },
     "coreset-single/c7-meeting.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.1274
-        }
-      ],
       "utilization": 1.1274
     },
     "coreset-single/c7-ml-train.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 1389885000,
-          "t_start_us": 0,
-          "utilization": 1.3082
-        }
-      ],
       "utilization": 1.3082
     },
     "coreset-single/c7-office.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.01
-        }
-      ],
       "utilization": 1.01
     },
     "coreset-single/c7-photo.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.0964
-        }
-      ],
       "utilization": 1.0964
     },
     "coreset-single/c7-render.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 16341000,
-          "t_start_us": 0,
-          "utilization": 1.6508
-        }
-      ],
       "utilization": 1.6508
     },
     "coreset-single/c7-transcode.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 3023757000,
-          "t_start_us": 0,
-          "utilization": 1.3698
-        }
-      ],
       "utilization": 1.3698
     },
     "coreset-single/c7-video-edit.workload.json": {
       "demand_class": "calibration",
-      "segments": [
-        {
-          "index": 0,
-          "t_end_us": 26385000,
-          "t_start_us": 0,
-          "utilization": 1.5976
-        }
-      ],
       "utilization": 1.5976
     }
   },
@@ -797,11 +233,6 @@
         "threads-code-editor-r11.json.gz",
         "threads-code-editor-r19.json.gz",
         "threads-code-editor-r40.json.gz"
-      ]
-    },
-    "coreset-single/c1-gaming.workload.json": {
-      "game-client": [
-        "threads-game-client-r05.json.gz"
       ]
     },
     "coreset-single/c1-idle.workload.json": {
@@ -917,27 +348,6 @@
         "threads-code-editor-r28.json.gz"
       ]
     },
-    "coreset-single/c2-p2a-idle.workload.json": {
-      "game-client": [
-        "threads-game-client-r02.json.gz"
-      ],
-      "game-download": [
-        "threads-game-download-r09.json.gz"
-      ]
-    },
-    "coreset-single/c2-p2a.workload.json": {
-      "game-client": [
-        "threads-game-client-r02.json.gz"
-      ],
-      "game-download": [
-        "threads-game-download-r09.json.gz"
-      ]
-    },
-    "coreset-single/c2-p2b.workload.json": {
-      "game-client": [
-        "threads-game-client-r02.json.gz"
-      ]
-    },
     "coreset-single/c2-p3a.workload.json": {
       "cpu-batch-kdenlive_render": [
         "threads-cpu-batch-kdenlive_render-r13.json.gz"
@@ -985,29 +395,6 @@
         "threads-video-transcoder-r02.json.gz"
       ]
     },
-    "coreset-single/c3-evening.workload.json": {
-      "audio-player": [
-        "threads-audio-player-launch-r04.json.gz",
-        "threads-audio-player-r19.json.gz"
-      ],
-      "chat-client": [
-        "threads-chat-client-launch-r05.json.gz",
-        "threads-chat-client-r16.json.gz"
-      ],
-      "game-client": [
-        "threads-game-client-launch-r05.json.gz"
-      ],
-      "video-player": [
-        "threads-video-player-launch-r05.json.gz",
-        "threads-video-player-r20.json.gz"
-      ],
-      "web-browser": [
-        "threads-web-browser-r04.json.gz",
-        "threads-web-browser-r07.json.gz",
-        "threads-web-browser-r08.json.gz",
-        "threads-web-browser-r09.json.gz"
-      ]
-    },
     "coreset-single/c3-workday.workload.json": {
       "mail-client": [
         "threads-mail-client-launch-r02.json.gz"
@@ -1045,14 +432,6 @@
         "threads-web-browser-launch-r05.json.gz"
       ]
     },
-    "coreset-single/c4-gaming.workload.json": {
-      "chat-client": [
-        "threads-chat-client-launch-r01.json.gz"
-      ],
-      "game-client": [
-        "threads-game-client-r05.json.gz"
-      ]
-    },
     "coreset-single/c4-office.workload.json": {
       "file-archiver": [
         "threads-file-archiver-r02.json.gz"
@@ -1069,68 +448,10 @@
         "threads-web-browser-r36.json.gz"
       ]
     },
-    "coreset-single/c5-t4.workload.json": {
-      "audio-player": [
-        "threads-audio-player-r08.json.gz"
-      ],
-      "video-player": [
-        "threads-video-player-r24.json.gz"
-      ]
-    },
-    "coreset-single/c5-t5.workload.json": {
-      "audio-player": [
-        "threads-audio-player-r08.json.gz"
-      ],
-      "video-player": [
-        "threads-video-player-r24.json.gz"
-      ]
-    },
-    "coreset-single/c6-alias.workload.json": {
-      "audio-player": [
-        "threads-audio-player-r08.json.gz"
-      ],
-      "video-player": [
-        "threads-video-player-r24.json.gz"
-      ]
-    },
-    "coreset-single/c6-dual.workload.json": {
-      "code-editor": [
-        "threads-code-editor-r02.json.gz",
-        "threads-code-editor-r04.json.gz",
-        "threads-code-editor-r05.json.gz",
-        "threads-code-editor-r07.json.gz",
-        "threads-code-editor-r09.json.gz",
-        "threads-code-editor-r12.json.gz",
-        "threads-code-editor-r13.json.gz",
-        "threads-code-editor-r15.json.gz",
-        "threads-code-editor-r16.json.gz",
-        "threads-code-editor-r20.json.gz",
-        "threads-code-editor-r21.json.gz",
-        "threads-code-editor-r22.json.gz",
-        "threads-code-editor-r24.json.gz",
-        "threads-code-editor-r25.json.gz",
-        "threads-code-editor-r31.json.gz",
-        "threads-code-editor-r32.json.gz",
-        "threads-code-editor-r36.json.gz",
-        "threads-code-editor-r37.json.gz",
-        "threads-code-editor-r39.json.gz",
-        "threads-code-editor-r40.json.gz",
-        "threads-code-editor-r42.json.gz",
-        "threads-code-editor-r43.json.gz"
-      ]
-    },
     "coreset-single/c6-fold.workload.json": {
       "video-call": [
         "threads-video-call-launch-r01.json.gz"
       ],
-      "web-browser": [
-        "threads-web-browser-r03.json.gz",
-        "threads-web-browser-r04.json.gz",
-        "threads-web-browser-r19.json.gz",
-        "threads-web-browser-r26.json.gz"
-      ]
-    },
-    "coreset-single/c6-spoof.workload.json": {
       "web-browser": [
         "threads-web-browser-r03.json.gz",
         "threads-web-browser-r04.json.gz",
@@ -1169,11 +490,6 @@
         "threads-code-editor-r11.json.gz",
         "threads-code-editor-r19.json.gz",
         "threads-code-editor-r40.json.gz"
-      ]
-    },
-    "coreset-single/c7-gaming.workload.json": {
-      "game-client": [
-        "threads-game-client-r05.json.gz"
       ]
     },
     "coreset-single/c7-idle.workload.json": {
@@ -1273,10 +589,10 @@
     }
   },
   "inputs": {
-    "dataset/archetypes.yaml": "9d43dda0239a9377f6389d6e00cfae2486bfa71633184865114b82aa4ecff8c6",
+    "dataset/archetypes.yaml": "38b16cdf13616a07ae0693b7d1a9b321d50deb5427b4e162b47d309e05086c39",
+    "dataset/desktop.yaml": "a038da390bf800cec53b1ec76e6a097ef7acccacda817ddc9f877a79868167de",
     "dataset/launch/launch-audio-player.json.gz": "61a2aa4f2fe4d64b51f0b6677bcb6b2cae320879837327bc2403e706c74223f5",
     "dataset/launch/launch-chat-client.json.gz": "3614bde6d824c9feacfbd0f239a5e61c363baea692cc9202244d99dd23be9025",
-    "dataset/launch/launch-game-client.json.gz": "3fd3311e021453c308d119e0cff048f748226f0b9ea56fdd5d76a03baf84dbbb",
     "dataset/launch/launch-mail-client.json.gz": "746a441ab1fcc26edf27d6187846b505ed99347167f62f83fc4af8304123a43e",
     "dataset/launch/launch-office-writer.json.gz": "0219c1fc93de1e4fb7ce0d6ea97ecdad40c9e6aaf421caf85cad4f9537ce754b",
     "dataset/launch/launch-renderer-hidden.json.gz": "1b77ffb6e4d4777deda2886ed0951d0e09a98033818c30bbfabb48e4a09bb2b3",
@@ -1284,74 +600,63 @@
     "dataset/launch/launch-video-editor.json.gz": "9b6374bf3e9b9ba5612e8a3d4ca50287da980ea2724a776d63190daeb1aba075",
     "dataset/launch/launch-video-player.json.gz": "aa52a2ece4a0715e43a6897726fe173aec234b7a25589879daff4104e8a18ee1",
     "dataset/launch/launch-web-browser.json.gz": "bedad79fe26556bb49a6dc7960ac394310cfa705e79fa5cf14ce22e589a4af24",
-    "dataset/schema/workload.schema.json": "c12b812559e4493b3d17fa3a1f6eebfc59a12475772877f35fcbe3c824be477f",
+    "dataset/lists.yaml": "aeebc4844b9dea02a70315288ca44781a7975bb32675650be3ad38988e1306b9",
+    "dataset/schema/workload.schema.json": "a1ff2483a857c5e583d2f5697893916f787195b8746a32b68e0d4dd0dd5cbe75",
     "dataset/stimulus/swell-ie-c1.jsonl": "ebdf895722978516da3e5a51aa6b44251e45de80c0a42c8bb90b90783729c260",
     "dataset/stimulus/swell-outlook-c23.jsonl": "491d6ead5277617b6cc8057bdc597ca27a11fcb60b47e40d645575cb8053dac2",
     "dataset/stimulus/swell-word-c1.jsonl": "1175db0cd291df40f49950e8a8b377243c0148bf2fddaf9daf8e2fddc68062ff",
-    "dataset/thread-streams.yaml": "ab165967ca0177c54a75aa166c06961ec04fe2b1259dca23b18da1cc4f426215",
-    "dataset/tools/compile.py": "fdd68e141e03ef949c3920cf122a9001206580bf59e2e2e53f77e7be892ae75f",
-    "dataset/tools/wlc/__init__.py": "887fd71d43e1822a2b0db0fe81c7e915634bde1df58a268d0c7eb7f817e8d13f",
-    "dataset/tools/wlc/compiler.py": "a1f4de4cadce6b2cd166c51d415f4b98e72875ed306ba0dfc93028cbd5dfc507",
-    "dataset/tools/wlc/deriver.py": "b8e3991397afc31a9007f682b38d3d61e4c3248e62a401337bc1368c9e1d1546",
-    "dataset/tools/wlc/estimate.py": "746294053801a55facba2e91dc9bdbe4040d618a2d72ce128a7691f7e38f5e5f",
+    "dataset/thread-streams.yaml": "6fd3670cdbd83dd1c4bb349ee51fbb78e0680b7097e18f536c2e19f8a55d164e",
+    "dataset/tools/compile.py": "07ded547be5904391c111f5cf152063c9bde364ffc3bbd69830d97855e1c1f47",
+    "dataset/tools/wlc/__init__.py": "a60a86b1aadb013835933a87ad4745a34ba962005bfb6707ed18669c79e04aba",
+    "dataset/tools/wlc/compiler.py": "a7b5eedaa39b4d3d82516e340fc809d7613b9eaf9e80efca9f4a890f7a064e3b",
+    "dataset/tools/wlc/deriver.py": "63723c4039f68298942255538e43b8ff773b033b7622c397a1ec01b3cbbe7f6d",
     "dataset/tools/wlc/library.py": "9ada360cbe79c1dfcf3c36c5856a60e8ce68bc8af753f7b925138e4e22e0a66b",
-    "dataset/tools/wlc/linter.py": "3d99976cd7af48d8d7c2a5fb1bd46a12dc8fa03fd768d5bc09593aa99b281336",
+    "dataset/tools/wlc/linter.py": "278b721d104a646c6df565a1823eaf60986c12b49311b4b179ffb64b14844485",
+    "dataset/tools/wlc/process_table.py": "5996168394819a9d62c57a4782942f2376e4cb079d7dd13d162e2136d08c5ed7",
     "dataset/tools/wlc/sampling.py": "93d9b773490a2d5c6162d0654963d21a9d802da2c2b4d059f16ca95fcb59dc0d",
     "dataset/tools/wlc/threads.py": "03132af8db18e14f3ebb0879299d68e5805dea569ea6987a0e29f5c8328cbc54",
-    "dataset/tools/wlc/timeline.py": "93ed7ca661f1993668a596360e3823bd3f087cc153eac6a52708c9af00c9c498",
+    "dataset/tools/wlc/timeline.py": "c6286c41b4fb7dd947b6c710f582964bafa3bf73f43528db8e770c8012bfea7f",
     "dataset/tools/wlc/units.py": "2c32e9ee9ed08615769a15fdb7406c4b5a2eb6588dcc9acc09c30b6fb9ab2778"
   },
   "reports": {
-    "coreset-single/c1-backup.report.json": "617fe26ff97ddf0e0eab324682078610574797f416e70131511b49e2525d1dbd",
-    "coreset-single/c1-browsing.report.json": "bbb66ccd16a32667bcca5112fe3b0e955b4d2861dd17027be3b7be487e4e180c",
-    "coreset-single/c1-compile.report.json": "398045b21c2f645097ff40a4ddc991c12de12ba3ff8e5c309aa8837b3585c3fc",
-    "coreset-single/c1-dev.report.json": "f6fde1f6652619167d599beec00dd2fddba9fd69a3d117a9dc3ab4df84691a98",
-    "coreset-single/c1-gaming.report.json": "a368af20f7998caed912349a45a92c6fabc39b538492379e1b1e02c0be9976ef",
-    "coreset-single/c1-idle.report.json": "268fa211ff447b36f33d3b1fedd182b8bbb9d6a1b058371feefc833bb4b15427",
-    "coreset-single/c1-indexing.report.json": "ef0144d572180f4bfeb0dc4f2eae51f79432918ac6bacdf50d7cb72004cd15e4",
-    "coreset-single/c1-mail.report.json": "c21ad903eceaf7fb396cf58d5412806ec471dc4f2c5ae754bd945f976f86c88a",
-    "coreset-single/c1-media.report.json": "dbdd0f1025e98e236c71fc37f781bb1b147f2cfff44a4523673c9db57da450f9",
-    "coreset-single/c1-meeting.report.json": "f607b98e50b395918756afd8fc3e60e465986fa6009bd0e38c3e5b3edc2f834d",
-    "coreset-single/c1-ml-train.report.json": "5144b9986b9663e718ee77fbb7ff2d56dee4b37e9532a33e43effab3a66f180c",
-    "coreset-single/c1-office.report.json": "06879b399e34d394381ceb3c0850cf2546b74bfaac190c5ad64ccb2b7326e4d5",
-    "coreset-single/c1-photo.report.json": "a9758f48a104d86fe11905f6341a10ca107740e8f5e902d74337f3562b75013f",
-    "coreset-single/c1-render.report.json": "0cec1b568a68f2cbf42395662e81fbce9abaf6716931d356ec8715a51e32df6c",
-    "coreset-single/c1-transcode.report.json": "2d6194bd3705f1e00f5ef3042b408371a4aee7e42b11dbca4b29668175196552",
-    "coreset-single/c1-video-edit.report.json": "de709c2315d4075517906b7cc62327a034019db9aa4341bea347d304723f13ba",
-    "coreset-single/c2-p1a.report.json": "9c426c02f5d857363e51cb12b23c69e7b646660121e6ac9463b95d7b3ef79447",
-    "coreset-single/c2-p1b.report.json": "5212105b490dc0d25991caec6810e95d85f271bd9f1e907dc4f29e9e8f9e3e1f",
-    "coreset-single/c2-p2a-idle.report.json": "a4e24934147e0a44a140881d9cadb3d8aebf90bbe652475209013591752ca746",
-    "coreset-single/c2-p2a.report.json": "a4e24934147e0a44a140881d9cadb3d8aebf90bbe652475209013591752ca746",
-    "coreset-single/c2-p2b.report.json": "f4bb13c88de13957477e280c3c7954994bcf6028433b9284dd4b74cba757803d",
-    "coreset-single/c2-p3a.report.json": "5f522d271a34a7fe220c95b81f13775eb54da841e6c11e8c134c08fcac6b7125",
-    "coreset-single/c2-p3b.report.json": "a49881b6e0cdc3fbaaa48b00d2e27344222dcc5185703d5270945f540d7a344e",
-    "coreset-single/c3-creation.report.json": "ff0249344724abba784f8e1473aace863ec3a3abc3d33084bf73b2e8aaf356c0",
-    "coreset-single/c3-evening.report.json": "372bd9f930b2ceab1aa3743e0e43a786128118f4a89ea53238427fc0a2df8c5e",
-    "coreset-single/c3-workday.report.json": "1838872d848516cbfb74f5600bb5f454ab3f364a411e965d2e3acc793367a265",
-    "coreset-single/c4-compile.report.json": "8332a3f57800efc6de73b0ceff99bb011fabf21004f2dcc59cf482e6dde553ac",
-    "coreset-single/c4-gaming.report.json": "9873273120858b1dbc893beb959030266c1e67e2ea4fa543827737ddc7ea9316",
-    "coreset-single/c4-office.report.json": "560b99fde4367125accf055774d28537f46b5c2f8dec9d39f68307a1ab796437",
-    "coreset-single/c5-t4.report.json": "dbdd0f1025e98e236c71fc37f781bb1b147f2cfff44a4523673c9db57da450f9",
-    "coreset-single/c5-t5.report.json": "dbdd0f1025e98e236c71fc37f781bb1b147f2cfff44a4523673c9db57da450f9",
-    "coreset-single/c6-alias.report.json": "dbdd0f1025e98e236c71fc37f781bb1b147f2cfff44a4523673c9db57da450f9",
-    "coreset-single/c6-dual.report.json": "2a5bab17321f8a80e9a30fd3b56e805aef2b5883bb2e0dbaae142a95cdb0b0f7",
-    "coreset-single/c6-fold.report.json": "3b7a211c504d86520adae874db70d5073df7bcab503332e34dfd38bb10673ba5",
-    "coreset-single/c6-spoof.report.json": "31e52e9b3afacdb3cfc96860d650db25787e26da32c1d062ec3fc61e655b3f80",
-    "coreset-single/c7-backup.report.json": "f70da391839743a3c305801223528e744296d99958b8a1a5a1be54c1c3a1ba9c",
-    "coreset-single/c7-browsing.report.json": "7b4b823dcb0917ee542f0d45ffe8d2398f78df5b44a241969c70afb2601548f0",
-    "coreset-single/c7-compile.report.json": "361cc3b5a520e4b9cdee9aba9026a14d121a070d37d065a3125108d68ad8154f",
-    "coreset-single/c7-dev.report.json": "5437c31906b26f0ceb9e3a164fa196dca77ed37b02d16294ad39c96b3205de62",
-    "coreset-single/c7-gaming.report.json": "93f1e34d8a85badc9261b5c051e800a5ba227b3622dc90b83cd6d4f635557551",
-    "coreset-single/c7-idle.report.json": "e5a6a43991418ecc91fb49f4b54c60196bdabe9b2ffe1161a5b9a6d9219637f8",
-    "coreset-single/c7-indexing.report.json": "eea7a442f00a7e307a6d76809d49e0bdd651e5d0fded8487f59403690e6d3af2",
-    "coreset-single/c7-mail.report.json": "0f16afc911e313a565a504e23607203925947eea9f79704c9df2ade7cd239164",
-    "coreset-single/c7-media.report.json": "9c3f6a6a92555f979cad391530591224eea07e613934bda8c9effc7c555737c5",
-    "coreset-single/c7-meeting.report.json": "38e58e1a41fb95828de2a09d6c918e23d6c92a5e360a9ef6ee7237f70113f79a",
-    "coreset-single/c7-ml-train.report.json": "90b4caccd6be73852a48cc30a5001775d40399af2427426ddf2240a81760792e",
-    "coreset-single/c7-office.report.json": "726dcb94f749a1870f3b1a621a6cb2e14add9af263843406caa8249ed20bb482",
-    "coreset-single/c7-photo.report.json": "1d6eb2bca18fffce1017eae43f8655a35b9f75dc7e8d452555bbd5f3a46aae04",
-    "coreset-single/c7-render.report.json": "dc1322f1bc9d14efb16423fad25846186a99da100779dd795b58a32f76354f17",
-    "coreset-single/c7-transcode.report.json": "ce665ad717e698946ee47a64c64b3d7b8a9f53e66cff7cb91613498a496e78ed",
-    "coreset-single/c7-video-edit.report.json": "0d92005dc8c11d04a1a5440c5eeb041855259a97141a1937eff91c426d724ae7"
+    "coreset-single/c1-backup.report.json": "8272c3f54467a849710c7e43acfce81ef8a09117ab834729f1bf21646be0d149",
+    "coreset-single/c1-browsing.report.json": "0a8a7aa675929c5ecae44cf84bcaf4356ccea5507410e90c4c83aefa7e8b0429",
+    "coreset-single/c1-compile.report.json": "92612e9d5b6f1b8f91d093bcdbc1b7064a683a7b28033b580c44888754194d4d",
+    "coreset-single/c1-dev.report.json": "a6da9c3fd8c513846b9642631d9bb3510a776c931563e85f38fabbd8d640b564",
+    "coreset-single/c1-idle.report.json": "51ca9132fb87ea1bc303aedbb16c3abfb7366cd9544e36fc158aa3eeb2d1a322",
+    "coreset-single/c1-indexing.report.json": "a23f43faebd38ebfd515787152e04c1d0ab785470cd9ef3691cafd0fee6a109e",
+    "coreset-single/c1-mail.report.json": "63a460f92c2a938ec3acb345f2ac7da287078c121011776d43b65b1eea0ddad8",
+    "coreset-single/c1-media.report.json": "eb0198a284faac96a3191a31fbc2ce705f0f4c00f4ba7576f9186e9581b7f6cd",
+    "coreset-single/c1-meeting.report.json": "b5094229ed5ce82297780b9f23c8a40e8d271a2144606df44d95f687eb98a887",
+    "coreset-single/c1-ml-train.report.json": "b457c7f952c058bf967e6e1f131671c35205ec50c0065a5d8d5d45b6dcd782b8",
+    "coreset-single/c1-office.report.json": "57ebd72a56eb6b263d9dc058eeaefab22d283b8e142da0047519a0f16f72fb2d",
+    "coreset-single/c1-photo.report.json": "e579ca8a44e5e5277811076dad6326161e9e856979a09349e3752f75cd202600",
+    "coreset-single/c1-render.report.json": "a3ee218b9150ada2ac68594caefc1256b28ef6a62d974ed2af97c6e158c2c0b0",
+    "coreset-single/c1-transcode.report.json": "b3328068fd74ae5db054d8c845b4ea1307e432ffec8108d916e7cc7a517d4bf7",
+    "coreset-single/c1-video-edit.report.json": "e33a712360f89d030355916a9084f43baf6281000f33bc3aba66c20cc0029e74",
+    "coreset-single/c2-p1a.report.json": "a75319ef0a10775d983b161b799eb5918cffc709253db7a71634162c6bc155c0",
+    "coreset-single/c2-p1b.report.json": "1116200a1452665389bead6f758e0a2ac419e498ff36ec097830190303e3aaa3",
+    "coreset-single/c2-p3a.report.json": "7df45812ecc2be647c776ba4fa7830db5b4cd1cdde12f5e183e21e0db3b58a6c",
+    "coreset-single/c2-p3b.report.json": "54366b7138d5893b1caa4cf3e37223a919474662471dadac9ebb61c3ebc528e1",
+    "coreset-single/c3-creation.report.json": "4a3fb6cb9abdf4cf59c277533f13ca40c62b86c12d39083453f67e71c9c26f59",
+    "coreset-single/c3-workday.report.json": "5478046c26f178b57f0031aeb2d1fc27803d950a979ed485b6eb18ab03b6327f",
+    "coreset-single/c4-compile.report.json": "eab4aa9990161180cb20a023c3217622ecb3f9abb6ed3458902b451462fc2448",
+    "coreset-single/c4-office.report.json": "918fa5910f46313231d37d8f8a6bb37ccbbe074ff85564d5ed7ca745c8c0ebf0",
+    "coreset-single/c6-fold.report.json": "efccc4f509444f9f3e16a733b592dc8690cfb0da54edc27cc08ccf6f080d8830",
+    "coreset-single/c7-backup.report.json": "db0dde2615c2fd1ec82d4e354ce71f7b6de1990ef620f4b3c3ef7bae6e2996e5",
+    "coreset-single/c7-browsing.report.json": "ee6abd714769a3c5e29d1e2f827b6f1f295709e7600ca9a20e3d9d3b805b709b",
+    "coreset-single/c7-compile.report.json": "83d899ebed749559f3d3f84acf1b9fa54e968f478bfe87e56ab3299f72db1117",
+    "coreset-single/c7-dev.report.json": "137029410ff3f89335f9b977c168b1e0da656c60d589054f0c66ef490def8752",
+    "coreset-single/c7-idle.report.json": "118d89d55c7cc23da85bdc985be42928a86fe4cf59799d58c88d93ec46b0ed1c",
+    "coreset-single/c7-indexing.report.json": "d910f0d1aa0b6cedab167b52894bab60c610e2dcfcf3a6305d7569186c97f01c",
+    "coreset-single/c7-mail.report.json": "3f2cd95fc6acb845f9409c344bab125ed5fb20193d2f7733b93f951477180a78",
+    "coreset-single/c7-media.report.json": "293066bea29a26f52d31cf2c0a7003530b43419575ec638fdaec0a3971d5cec0",
+    "coreset-single/c7-meeting.report.json": "6ca615ddb668678ac10b264e1f43623a149a59cec0b3868e5065277ebc45e637",
+    "coreset-single/c7-ml-train.report.json": "dd7bb3698392802197e1c574ba5a59504d5b9f5123565099e7d0a2fb0932599a",
+    "coreset-single/c7-office.report.json": "d77278a1fcfa291073f5ec1b5ab8152df96c1b30306be317199ecc2f176e5425",
+    "coreset-single/c7-photo.report.json": "9028c33df495389c45a5d1f01cead8f5ec0e3ec80806c05800d66073e583af94",
+    "coreset-single/c7-render.report.json": "d48ddb75d279d5a362528b1d89547deb5d23e1cd9cec9d61f82c56d899fc114d",
+    "coreset-single/c7-transcode.report.json": "3d7e127ac76a785ad85c9840fae1fd6ad57227d276fc54af32cbbe388f89a3c5",
+    "coreset-single/c7-video-edit.report.json": "2e7f2a466507a57bf4dbf4a6686f9d7d9cd0bbf84b8897e9b0a0958fd73a43fc"
   }
 }

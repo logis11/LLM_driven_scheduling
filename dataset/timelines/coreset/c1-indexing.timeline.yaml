@@ -7,21 +7,17 @@
 # smallest whole second by which it ends (D78's arithmetic, D90's form; 13.3 D40). The label
 # differs from the unwanted case by intent alone, which names and behaviour
 # cannot show — a pre-committed miss.
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-indexing
   seed: 115
+  duration: 69s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 69s, mode: indexing,
-     attributes: {background_wanted: true, initiated: user, pre_committed_miss: true},
-     scenario: [S11, S14]}
-
 tasks:
-  - {id: editor, name: code, archetype: code-editor,
+  - {id: editor, name: code, archetype: code-editor, entry: code,
      arrive: 0s, depart: 69s}
-  - {id: hog, name: tracker-miner-f, archetype: file-indexer, arrive: 2s,
+  - {id: hog, name: tracker-miner-f, archetype: file-indexer, entry: index, arrive: 2s,
      bind: {total_work: 39.435s},
      source: {total_work: "meas-ci:background:2026-10-02b"}}
 

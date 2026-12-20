@@ -3,13 +3,11 @@
 meta:
   id: fx-oversub
   seed: 3
-
-segments:
-  - {from: 0s, to: 60s, mode: office, attributes: {background_wanted: true}}
+  duration: 60s
 
 tasks:
-  - {id: player, name: mpv, archetype: audio-player, arrive: 0s, depart: 60s}
-  - {id: train, name: python3, archetype: cpu-batch, arrive: 0s, bind: {total_work: 66s, program: python3}}
+  - {id: player, name: mpv, archetype: audio-player, entry: mpv-audio, arrive: 0s, depart: 60s}
+  - {id: train, name: python3, archetype: cpu-batch, entry: train-terminal, arrive: 0s, bind: {total_work: 66s, program: python3}}
 
 focus:
   - {from: 0s, to: 60s, task: player}

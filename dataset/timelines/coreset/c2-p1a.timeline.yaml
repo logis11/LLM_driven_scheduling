@@ -6,21 +6,16 @@
 # `tracker-miner-f` (D6, D80). Segment 1 is as long as the index's measured CPU
 # total, 39.435 s, in both files, so each job is alive at every instant of it
 # under every policy; the training runs on past the file's end (D80, D86).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c2-p1a
   seed: 201
-
-segments:
-  - {from: 0s, to: 60s, mode: dev, attributes: {background_wanted: true},
-     scenario: [S11]}
-  - {from: 60s, to: 99.435s, mode: ml-train, attributes: {background_wanted: true},
-     scenario: [S11, S12]}
+  duration: 99.435s
 
 tasks:
-  - {id: editor, name: code, archetype: code-editor,
+  - {id: editor, name: code, archetype: code-editor, entry: code,
      arrive: 0s, depart: 99.435s}
-  - {id: hog, name: python, archetype: cpu-batch, arrive: 60s,
+  - {id: hog, name: python, archetype: cpu-batch, entry: train-editor, arrive: 60s,
      bind: {total_work: 1389.885s, program: python3},
      source: {total_work: "meas-ci:background:2026-10-03", program: [pytorch-examples, "meas-ci:background:2026-10-03"]}}
 

@@ -29,13 +29,13 @@ TAG = "meas-ci:desktop:2026-09-20"
 # the campaigns an entry may be folded from: 9.8's, and 9.10 D152's for the hidden renderer past its page thread's
 # settling, whose entry 9.8's record no longer writes (9.10 D156). The pooled record's tag picks the campaign; its
 # subjects alone are folded (--only narrows them further).
-CAMPAIGNS = {"meas-ci:desktop:2026-09-20": ("element", "steam"),
+CAMPAIGNS = {"meas-ci:desktop:2026-09-20": ("element",),
              "meas-ci:desktop:2026-10-05b": ("chrome-hidden",)}
 CARRIED = {"chrome-hidden": "steady", "chrome-visible": "steady-notimer", "element": "idle", "steam": "shown"}
 CONTROL = {}   # archetype id -> the untraced control's reading for its notes
 # the entries the library carries: chrome-visible's values stay in the pooled record, its entry `renderer-visible`
 # left the library when no timeline bound it (9.10 D16)
-FOLDED = ("chrome-hidden", "element", "steam")
+FOLDED = ("chrome-hidden", "element")
 IDS = {"chrome-hidden": "renderer-hidden", "chrome-visible": "renderer-visible", "element": "chat-client",
        "steam": "game-client"}
 # 13.3 spec, decisions 4–10: the entries that replay their recorded threads (dataset/tools/wlc/threads.py), each the
@@ -48,14 +48,6 @@ THREADS = {
         '      # the 13.3 spec, decisions 9 and 23; changelog D1, D13, D27)',
         '      threads:',
         '        {entry: chat-client, deliver: [main, 0, element-desktop, 0], sampling: per-task, source: "meas-ci:desktop:2026-09-20"}',
-    ],
-    "game-client": [
-        '      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from',
-        '      # the 12 pooled repeats, its shown phase over its lifetime, a task arriving mid-file first replaying one of the 5',
-        "      # pooled launches; the `steam` client's main thread is the one the focus names (dataset/thread-streams.yaml;",
-        '      # the 13.3 spec, decisions 9 and 23; changelog D1, D13, D27, D28)',
-        '      threads:',
-        '        {entry: game-client, deliver: [steam, 0, steam, 0], sampling: per-task, source: "meas-ci:desktop:2026-09-20"}',
     ],
 }
 LABEL = {"wakes/s": "wake rate", "gap mean (ms)": "gap mean", "run mean (ms)": "run mean"}
@@ -300,7 +292,7 @@ def entry(app, e):
     comp = ph["components"]
     k = len(e["repeats"])
     renderer = app.startswith("chrome")
-    out = [f"  {IDS[app]}:", "    category_source: meas", "    declared_class: normal", "    pattern:", "      program:",
+    out = [f"  {IDS[app]}:", "    category_source: meas", "    pattern:", "      program:",
            "        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)",
            "            - WAIT: timer", "            - RUN: event", "    params:",
            *THREADS.get(IDS[app], []), "      components:"]   # 13.3: the per-thread replay, ahead of the tables

@@ -9,20 +9,17 @@
 # compiled under the file's seed, 4,835.935 s — so the turnaround term reads a
 # finished job (D78's arithmetic; 13.3 D34); focus keeps the 2 s margins and the preview
 # render sits at the window's middle, as the base's 30 s in 2–58 s (D96).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-transcode
   seed: 114
+  duration: 4836s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 4836s, mode: transcode,
-     attributes: {background_wanted: true, initiated: user}, scenario: [S8, S7]}
-
 tasks:
-  - {id: video-editor, name: kdenlive, archetype: video-editor,
+  - {id: video-editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 0s, depart: 4836s}
-  - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, arrive: 2s,
+  - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, entry: transcode-terminal, arrive: 2s,
      bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-03b"}}
 

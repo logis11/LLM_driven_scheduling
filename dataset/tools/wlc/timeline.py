@@ -1,8 +1,9 @@
 """Timeline loader + structural validation (task-2.3 spec §1–§4).
 
-A timeline is meta + four tracks and an optional fifth:
-  segments:   [{from, to, mode, attributes?, scenario?}]   -> ground_truth
-  tasks:      [{id, name, archetype, arrive, depart?, bind?, count?}]
+A timeline is meta + three tracks and an optional fourth:
+  meta:       {id, seed, duration, demand?}   `duration` the file's length
+  tasks:      [{id, name, archetype, entry?, arrive, depart?, bind?, count?}]   `entry` the task's entry of
+              dataset/lists.yaml (sub-task 14.7), absent on a session entry's task
   input:      [{from, to, task, slice_of?}]   the keystroke windows — where the replayed stimulus lands (one user, one
               typing hand); `slice_of: {from, to, index}` names the stream window this one is a slice of (9.18)
   focus:      [{from, to, task}]   the window-focus track — which top-level task holds the focus (9.17); -> canonical
@@ -31,7 +32,6 @@ class Timeline:
         self.blob_hex = git_blob_hex(self.path)
         raw = yaml.safe_load(self.path.read_text())
         self._load_meta(raw)
-        self._load_segments(raw)
         self._load_tasks(raw, library)
         self._load_input(raw, library)
         self._load_focus(raw)
@@ -42,54 +42,21 @@ class Timeline:
 
     def _load_meta(self, raw):
         meta = raw.get("meta") or self._err("missing meta block")
-        for field in ("id", "seed"):
+        for field in ("id", "seed", "duration"):
             if field not in meta:
                 self._err(f"meta missing {field!r}")
         if not isinstance(meta["seed"], int):
             self._err("meta.seed must be an integer")
+        if "segments" in raw:
+            self._err("a segments track (a timeline carries none; each job names its entry)")
         self.id = meta["id"]
         self.seed = meta["seed"]
+        self.duration = parse_us(meta["duration"])
+        if self.duration <= 0:
+            self._err("meta.duration must be positive")
         self.demand_class = meta.get("demand", "oversubscribed")
         if self.demand_class not in DEMAND_CLASSES:
             self._err(f"meta.demand must be one of {DEMAND_CLASSES}")
-
-    def _load_segments(self, raw):
-        self.segments = []
-        for seg in raw.get("segments") or self._err("missing segments track"):
-            for field in ("from", "to", "mode"):
-                if field not in seg:
-                    self._err(f"segment missing {field!r}")
-            entry = {
-                "t_start": parse_us(seg["from"]),
-                "t_end": parse_us(seg["to"]),
-                "mode": seg["mode"],
-                "attributes": seg.get("attributes") or {},
-                "scenario": seg.get("scenario") or [],
-                "familiarity": seg.get("familiarity"),
-            }
-            if entry["t_start"] >= entry["t_end"]:
-                self._err(f"segment {seg['mode']!r}: from >= to")
-            if entry["familiarity"] is not None and \
-                    entry["familiarity"] not in (1, 2, 3, 4, 5):
-                self._err(f"segment {seg['mode']!r}: familiarity must be 1-5")
-            self._check_background_wanted(seg["mode"], entry["attributes"])
-            self.segments.append(entry)
-        self.segments.sort(key=lambda s: s["t_start"])
-        for a, b in zip(self.segments, self.segments[1:]):
-            if a["t_end"] > b["t_start"]:
-                self._err(f"segments overlap at {b['t_start']} µs")
-
-    def _check_background_wanted(self, mode, attributes):
-        """Every segment carries the graded attribute — except `ambiguous`,
-        whose label is the explicit marker that no legal value exists."""
-        present = "background_wanted" in attributes
-        if mode == "ambiguous":
-            if present:
-                self._err(f"segment {mode!r}: background_wanted must be absent")
-        elif not present:
-            self._err(f"segment {mode!r}: background_wanted missing")
-        elif not isinstance(attributes["background_wanted"], bool):
-            self._err(f"segment {mode!r}: background_wanted must be a boolean")
 
     def _load_tasks(self, raw, library):
         self.tasks = []
@@ -127,6 +94,10 @@ class Timeline:
                     f"task {tid!r}: depart {'missing' if not has_depart else 'present'}"
                     f" but archetype lifetime is {lifetime!r} (depart iff segment-bound)")
 
+            entry_name = task.get("entry")
+            if entry_name is not None and not (isinstance(entry_name, str) and entry_name):
+                self._err(f"task {tid!r}: entry must name an entry of dataset/lists.yaml")
+
             count = task.get("count", 1)
             if not isinstance(count, int) or count < 1:
                 self._err(f"task {tid!r}: count must be a positive integer")
@@ -145,6 +116,7 @@ class Timeline:
                 "id": tid,
                 "name": task["name"],
                 "archetype": archetype,
+                "entry": entry_name,
                 "arrive": parse_us(task["arrive"]),
                 "depart": parse_us(task["depart"]) if has_depart else None,
                 "bind": bind,
@@ -154,6 +126,8 @@ class Timeline:
             }
             if entry["depart"] is not None and entry["depart"] <= entry["arrive"]:
                 self._err(f"task {tid!r}: depart <= arrive")
+            if entry["arrive"] >= self.duration or (entry["depart"] or 0) > self.duration:
+                self._err(f"task {tid!r}: outside the file's duration")
             self.tasks.append(entry)
         self.task_by_id = {t["id"]: t for t in self.tasks}
 
@@ -262,6 +236,4 @@ class Timeline:
 
     @property
     def duration_us(self):
-        ends = [s["t_end"] for s in self.segments]
-        ends += [t["depart"] for t in self.tasks if t["depart"] is not None]
-        return max(ends)
+        return self.duration

@@ -1,18 +1,15 @@
 # C1 — single-situation calibration: pure video-edit (building-plan §3 C1;
 # Phase 7 spec decision 8). Task set lifted from c2-p3a segment 0 (kdenlive
 # alone).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-video-edit
   seed: 108
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: video-edit, attributes: {background_wanted: true},
-     scenario: [S7]}
-
 tasks:
-  - {id: editor, name: kdenlive, archetype: video-editor,
+  - {id: editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 0s, depart: 60s}
 
 input:

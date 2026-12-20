@@ -27,7 +27,6 @@ PROBE_ENTRY = (
     "archetypes:\n"
     "  probe:\n"
     "    category_source: meas\n"
-    "    declared_class: {declared_class}\n"
     "    pattern: {{program: []}}\n"
     "    params:\n"
     "      x: {{dist: constant, value_us: 1, sampling: per-task,\n"
@@ -41,7 +40,7 @@ PROBE_ENTRY = (
 
 def test_freeze_rejects_meas_pending(repo_root, tmp_path):
     archetypes = tmp_path / "archetypes.yaml"
-    archetypes.write_text(PROBE_ENTRY.format(declared_class="normal", source="meas-pending"))
+    archetypes.write_text(PROBE_ENTRY.format(source="meas-pending"))
     sources = repo_root / "dataset" / "sources.yaml"
     references = repo_root / "docs" / "references.md"
     assert lint_repo(archetypes, sources, references, freeze=False) == []
@@ -49,18 +48,17 @@ def test_freeze_rejects_meas_pending(repo_root, tmp_path):
     assert errors == ["probe.x: meas-pending after freeze"]
 
 
-def test_repo_lint_requires_declared_class(repo_root, tmp_path):
-    """9.13 spec decisions 2 and 8: every entry carries `declared_class` from the closed set; no default."""
+def test_repo_lint_refuses_declared_class(repo_root, tmp_path):
+    """Sub-task 14.7: no entry carries `declared_class` — a process's values are the process table's."""
     sources = repo_root / "dataset" / "sources.yaml"
     references = repo_root / "docs" / "references.md"
     archetypes = tmp_path / "archetypes.yaml"
-    text = PROBE_ENTRY.format(declared_class="normal", source="meas-ci:background:2026-09-19")
-    archetypes.write_text(text.replace("    declared_class: normal\n", ""))
-    assert lint_repo(archetypes, sources, references) == ["probe: missing field 'declared_class'"]
-    archetypes.write_text(PROBE_ENTRY.format(declared_class="nice", source="meas-ci:background:2026-09-19"))
-    assert lint_repo(archetypes, sources, references) == ["probe: bad declared_class 'nice'"]
-    archetypes.write_text(PROBE_ENTRY.format(declared_class="idle", source="meas-ci:background:2026-09-19"))
+    text = PROBE_ENTRY.format(source="meas-ci:background:2026-09-19")
+    archetypes.write_text(text)
     assert lint_repo(archetypes, sources, references) == []
+    archetypes.write_text(text.replace("    category_source: meas\n", "    category_source: meas\n    declared_class: idle\n"))
+    errors = lint_repo(archetypes, sources, references)
+    assert len(errors) == 1 and errors[0].startswith("probe: declared_class"), errors
 
 
 def test_repo_lint_requires_each_operation_s_largest_run_and_its_channel(repo_root, tmp_path):
@@ -79,17 +77,22 @@ def test_repo_lint_requires_each_operation_s_largest_run_and_its_channel(repo_ro
 
 
 def canonical_of(program, spawned=None):
-    """A minimal schema-valid file around one task's program — with `spawned`, the task forks one child carrying it."""
-    task = {"t": 0, "op": "arrive", "id": "a", "name": "x", "declared_class": "normal", "program": program}
+    """A minimal schema-valid file around one task's program — with `spawned`, the task forks one child carrying it.
+    The process table holds the root (pid 1) and the task's process (pid 2), the latter closed at 1 s."""
+    task = {"t": 0, "op": "arrive", "id": "a", "name": "x", "process": 2, "program": program}
     if spawned is not None:
         task["program"] = [{"op": "FORK"}, {"op": "WAIT", "channel": "children:a"}, {"op": "EXIT"}]
-        task["spawn_table"] = [{"id": "a.c", "name": "y", "declared_class": "normal", "program": spawned}]
+        task["spawn_table"] = [{"id": "a.c", "name": "y", "program": spawned}]
         task["fork_cap"] = 1
     else:
         task["depart"] = 1_000_000
     return {"meta": {"id": "t", "derived_from": "t.timeline.yaml@abcdef1",
-                     "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
-            "ground_truth": [], "focus": [], "events": [task]}
+                     "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}, "duration_us": 1_000_000},
+            "ground_truth": [], "focus": [],
+            "processes": [{"pid": 1, "ppid": None, "name": "systemd", "cmdline": "/sbin/init", "t_arrive": 0},
+                          {"pid": 2, "ppid": 1, "name": "x", "cmdline": "/usr/bin/x", "t_arrive": 0,
+                           "t_depart": 1_000_000}],
+            "events": [task]}
 
 
 TIMER, RUN = {"op": "TIMER", "period_us": 10}, {"op": "RUN", "us": 5}
@@ -118,18 +121,6 @@ def test_timer_first_invariant_covers_spawned_tasks(schema):
     assert lint_canonical(canonical_of(None, spawned=[TIMER, RUN, {"op": "EXIT"}]), schema) == []
 
 
-def test_library_declared_classes(library):
-    """9.13 spec decisions 2 and 4: `idle` on `file-indexer` and `incremental-backup` and on the bounding check's
-    `game-download-idle`, `normal` on every other entry; the variant shares its base's tables by reference."""
-    classes = {aid: library.entry(aid)["declared_class"] for aid in library.entries}
-    assert {aid for aid, c in classes.items() if c == "idle"} == {"file-indexer", "incremental-backup",
-                                                                   "game-download-idle"}
-    assert set(classes.values()) <= {"normal", "idle"}
-    base, idle = library.entry("game-download"), library.entry("game-download-idle")
-    for field in ("params", "pattern", "lifetime", "binding_params", "scalable", "validation_stats"):
-        assert idle[field] == base[field]
-
-
 def test_registry_subset_rule(repo_root, tmp_path):
     sources = tmp_path / "sources.yaml"
     sources.write_text((repo_root / "dataset" / "sources.yaml").read_text()
@@ -142,17 +133,14 @@ def test_registry_subset_rule(repo_root, tmp_path):
 
 
 BASE = {
-    "meta": {"id": "bad", "seed": 1, "demand": "calibration"},
-    "segments": [{"from": "0s", "to": "10s", "mode": "office",
-                  "attributes": {"background_wanted": True}}],
-    "tasks": [{"id": "player", "name": "mpv", "archetype": "audio-player",
+    "meta": {"id": "bad", "seed": 1, "duration": "10s", "demand": "calibration"},
+    "tasks": [{"id": "player", "name": "mpv", "archetype": "audio-player", "entry": "mpv-audio",
                "arrive": "0s", "depart": "10s"}],
 }
 
 
 def load_bad(tmp_path, mutate):
     data = {"meta": dict(BASE["meta"]),
-            "segments": [dict(s) for s in BASE["segments"]],
             "tasks": [dict(t) for t in BASE["tasks"]], "input": [], "focus": []}
     mutate(data)
     path = tmp_path / "bad.timeline.yaml"
@@ -167,34 +155,43 @@ def load_bad(tmp_path, mutate):
      lambda d: d["tasks"][0].update(bind={"burst_len": 5})),
     ("missing bind keys",
      lambda d: d["tasks"].append({"id": "job", "name": "7z",
-                                  "archetype": "file-archiver", "arrive": "0s"})),
+                                  "archetype": "file-archiver", "entry": "archive-terminal",
+                                  "arrive": "0s"})),
     ("depart missing but archetype lifetime is 'segment-bound'",
      lambda d: d["tasks"][0].pop("depart")),
     ("depart present but archetype lifetime is 'finite'",
      lambda d: d["tasks"].append({"id": "job", "name": "python3",
-                                  "archetype": "cpu-batch", "arrive": "0s",
-                                  "depart": "5s",
+                                  "archetype": "cpu-batch", "entry": "train-terminal",
+                                  "arrive": "0s", "depart": "5s",
                                   "bind": {"total_work": "1s", "program": "python3"}})),
     ("spawned-only",
      lambda d: d["tasks"].append({"id": "kid", "name": "cc1",
                                   "archetype": "compiler-child", "arrive": "0s"})),
     ("duplicate task id",
      lambda d: d["tasks"].append(dict(d["tasks"][0]))),
-    ("segments overlap",
-     lambda d: d["segments"].append({"from": "5s", "to": "15s", "mode": "x",
-                                     "attributes": {"background_wanted": True}})),
+    # sub-task 14.7: the file's length is meta.duration; no segments track; a task names its entry of the lists
+    ("meta missing 'duration'",
+     lambda d: d["meta"].pop("duration")),
+    ("meta.duration must be positive",
+     lambda d: d["meta"].update(duration="0s")),
+    ("a segments track",
+     lambda d: d.update(segments=[{"from": "0s", "to": "10s", "mode": "office"}])),
+    ("outside the file's duration",
+     lambda d: d["tasks"][0].update(depart="11s")),
+    ("entry must name an entry of dataset/lists.yaml",
+     lambda d: d["tasks"][0].update(entry=7)),
     ("no input channel",
      lambda d: d["input"].append({"from": "1s", "to": "2s", "task": "player"})),
     ("input windows overlap",
      lambda d: (d["tasks"].append({"id": "ed", "name": "code",
-                                   "archetype": "code-editor",
+                                   "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
                 d["input"].extend([{"from": "1s", "to": "5s", "task": "ed"},
                                    {"from": "4s", "to": "6s", "task": "ed"}]))),
     ("input window outside task",
      lambda d: (d["tasks"].append({"id": "ed", "name": "code",
-                                   "archetype": "code-editor",
+                                   "archetype": "code-editor", "entry": "code",
                                    "arrive": "2s", "depart": "10s"}),
                 d["focus"].append({"from": "2s", "to": "10s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed"}))),
@@ -205,47 +202,40 @@ def load_bad(tmp_path, mutate):
      lambda d: d["focus"].append({"from": "1s", "to": "2s", "task": "nobody"})),
     ("a counted task",
      lambda d: (d["tasks"].append({"id": "tabs", "name": "chrome", "archetype": "renderer-hidden",
-                                   "arrive": "0s", "depart": "10s", "count": 3}),
+                                   "entry": "chrome", "arrive": "0s", "depart": "10s", "count": 3}),
                 d["focus"].append({"from": "0s", "to": "10s", "task": "tabs"}))),
     ("focus interval outside task",
      lambda d: d["focus"].append({"from": "0s", "to": "11s", "task": "player"})),
     ("focus intervals overlap",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor",
+     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].extend([{"from": "0s", "to": "6s", "task": "player"},
                                    {"from": "5s", "to": "10s", "task": "ed"}]))),
     ("lies outside its focus intervals",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor",
+     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "4s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed"}))),
     # 9.18: a window that is a slice of a stream window
     ("slice_of missing 'index'",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor",
+     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed", "slice_of": {"from": "1s", "to": "9s"}}))),
     ("slice_of.index must be a non-negative integer",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor",
+     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed",
                                    "slice_of": {"from": "1s", "to": "9s", "index": -1}}))),
     ("lies outside the stream window it names as slice_of",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor",
+     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed",
                                    "slice_of": {"from": "2s", "to": "9s", "index": 0}}))),
     ("meta.demand",
      lambda d: d["meta"].update(demand="whatever")),
-    ("segment 'office': background_wanted missing",
-     lambda d: d["segments"][0].pop("attributes")),
-    ("segment 'office': background_wanted must be a boolean",
-     lambda d: d["segments"][0].update(attributes={"background_wanted": "yes"})),
-    ("segment 'ambiguous': background_wanted must be absent",
-     lambda d: d["segments"][0].update(
-         mode="ambiguous", attributes={"background_wanted": True})),
 ])
 def test_timeline_rules(tmp_path, library, expect, mutate):
     with pytest.raises(TimelineError, match=expect):
@@ -266,7 +256,7 @@ REGISTRY = {"meas-ci": {"type": "measurement", "locator_pattern": r"^[a-z0-9_-]+
 
 
 def bound_task(bind=None, count=None, source=None):
-    task = {"id": "job", "name": "x", "archetype": "cpu-batch", "arrive": "0s"}
+    task = {"id": "job", "name": "x", "archetype": "cpu-batch", "entry": "train-terminal", "arrive": "0s"}
     if bind is not None:
         task["bind"] = bind
     if count is not None:
@@ -299,7 +289,7 @@ def test_bound_values_carry_a_source_tag_or_a_label(tmp_path, task, expect):
     """9.18 spec, decision 4: `source` mirrors the bound values — the `bind` keys and `count` when stated — each a
     registry tag, a list of tags, or one of the labels design / convention / arithmetic."""
     path = tmp_path / "probe.timeline.yaml"
-    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1}, "segments": [], "tasks": [task],
+    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1, "duration": "10s"}, "tasks": [task],
                                     "input": [], "focus": []}))
     errors = lint_bound_sources(path, REGISTRY)
     assert len(errors) == len(expect)
@@ -309,11 +299,9 @@ def test_bound_values_carry_a_source_tag_or_a_label(tmp_path, task, expect):
 
 def test_no_demand_window_gates_a_file(tmp_path, library, schema):
     """9.14 decision 4: the demand window is retired as a gate — an underloaded default-class file lints clean, its
-    demand a measured fact the compile report states per segment."""
-    data = {"meta": {"id": "under", "seed": 1},
-            "segments": [{"from": "0s", "to": "60s", "mode": "office",
-                          "attributes": {"background_wanted": True}}],
-            "tasks": [{"id": "job", "name": "python3", "archetype": "cpu-batch",
+    demand a measured fact the compile report states."""
+    data = {"meta": {"id": "under", "seed": 1, "duration": "60s"},
+            "tasks": [{"id": "job", "name": "python3", "archetype": "cpu-batch", "entry": "train-terminal",
                        "arrive": "0s",
                        "bind": {"total_work": "20s", "program": "python3"}}],
             "focus": []}
@@ -324,7 +312,7 @@ def test_no_demand_window_gates_a_file(tmp_path, library, schema):
     canonical, report = compile_timeline(timeline, library, "single")
     assert lint_canonical(canonical, schema, report=report, mode="single") == []
     assert report["demand_class"] == "oversubscribed" and report["utilization"] == 20 / 60
-    assert [s["utilization"] for s in report["per_segment"]] == [20 / 60]
+    assert "per_segment" not in report
 
 
 def test_a_heavy_event_states_its_runs_and_no_gap(tmp_path):
@@ -351,17 +339,17 @@ def test_a_heavy_event_states_its_runs_and_no_gap(tmp_path):
 
 
 @pytest.mark.parametrize("focus,expect", [
-    ([{"t_start": 0, "t_end": 1_000_000, "task": "a"}], None),
-    ([{"t_start": 0, "t_end": 1_000_000, "task": "nobody"}], "not a top-level task"),
-    ([{"t_start": 0, "t_end": 2_000_000, "task": "a"}], "outside its pinned lifetime"),
-    ([{"t_start": 500_000, "t_end": 1_000_000, "task": "a"}, {"t_start": 0, "t_end": 400_000, "task": "a"}],
+    ([{"t_start": 0, "t_end": 1_000_000, "pid": 2}], None),
+    ([{"t_start": 0, "t_end": 1_000_000, "pid": 9}], "not a listed process"),
+    ([{"t_start": 0, "t_end": 2_000_000, "pid": 2}], "outside its pinned lifetime"),
+    ([{"t_start": 500_000, "t_end": 1_000_000, "pid": 2}, {"t_start": 0, "t_end": 400_000, "pid": 2}],
      "not sorted"),
-    ([{"t_start": 0, "t_end": 600_000, "task": "a"}, {"t_start": 500_000, "t_end": 1_000_000, "task": "a"}],
+    ([{"t_start": 0, "t_end": 600_000, "pid": 2}, {"t_start": 500_000, "t_end": 1_000_000, "pid": 2}],
      "overlap"),
 ])
-def test_canonical_focus_track_names_live_top_level_tasks_in_order(schema, focus, expect):
-    """9.17 spec decisions 2 and 3: the canonical focus list names top-level tasks within their pinned lifetimes, in
-    time order, never overlapping."""
+def test_canonical_focus_track_names_live_listed_processes_in_order(schema, focus, expect):
+    """9.17 spec decisions 2 and 3 (docs/data-contracts.md §4): the canonical focus list names listed processes by pid
+    within their pinned lifetimes, in time order, never overlapping."""
     doc = canonical_of([{"op": "WAIT", "channel": "input:a"}, {"op": "RUN", "us": 5}, {"op": "WAIT", "channel": "input:a"}])
     doc["focus"] = focus
     errors = lint_canonical(doc, schema)
@@ -371,12 +359,46 @@ def test_canonical_focus_track_names_live_top_level_tasks_in_order(schema, focus
         assert len(errors) == 1 and expect in errors[0], errors
 
 
+def _proc(pid, ppid, t_arrive=0, **extra):
+    return {"pid": pid, "ppid": ppid, "name": f"p{pid}", "cmdline": f"/usr/bin/p{pid}", "t_arrive": t_arrive, **extra}
+
+
+def _table(*procs):
+    return lambda d: d.update(processes=list(procs))
+
+
+@pytest.mark.parametrize("mutate,expect", [
+    (lambda d: None, None),
+    (_table(_proc(1, None), _proc(2, 1, t_depart=1_000_000), _proc(2, 1)), "pid 2 listed more than once"),
+    (_table(_proc(1, None), _proc(3, 1), _proc(2, 1, t_depart=1_000_000)), "processes not sorted by pid"),
+    (_table(_proc(1, None), _proc(2, None, t_depart=1_000_000)), "2 processes without a parent"),
+    (_table(_proc(1, None), _proc(2, 5, t_depart=1_000_000)), "process 2: its parent 5 is not listed"),
+    (_table(_proc(1, None, t_arrive=10), _proc(2, 1, t_depart=1_000_000)), "process 2 starts before its parent 1"),
+    (_table(_proc(1, None), _proc(2, 1, t_depart=0)), "process 2: t_depart <= t_arrive"),
+    (_table(_proc(1, None), _proc(3, 1, t_depart=1_000_000)), "a: process 2 is not listed"),
+    (_table(_proc(1, None), _proc(2, 1, t_arrive=10, t_depart=1_000_000)), "a: arrives before its process 2"),
+    (lambda d: d.update(ground_truth=[{"pid": 7, "entry": "index", "label": "can be put off"}]),
+     "ground_truth names 7"),
+])
+def test_canonical_process_table(schema, mutate, expect):
+    """docs/data-contracts.md §4: each pid listed once, sorted by pid; one root, the only process without a parent;
+    every parent listed and started no later than its child; a closed process closed after it starts; every thread
+    names a listed process started by its arrival; every ground_truth record names a listed process."""
+    doc = canonical_of([{"op": "WAIT", "channel": "input:a"}, {"op": "RUN", "us": 5}, {"op": "WAIT", "channel": "input:a"}])
+    mutate(doc)
+    errors = lint_canonical(doc, schema)
+    if expect is None:
+        assert errors == []
+    else:
+        assert any(expect in e for e in errors), errors
+
+
 def test_freeze_rejects_a_bound_value_tagged_meas_pending(tmp_path):
     """9.15 (W-0750): a value awaiting measurement carries meas-pending, which the freeze rejects in a timeline's bound
     values as in the library's params."""
     registry = dict(REGISTRY, **{"meas-pending": {"type": "measurement"}})
     path = tmp_path / "probe.timeline.yaml"
-    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1}, "segments": [], "input": [], "focus": [],
+    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1, "duration": "10s"}, "input": [], "focus": [],
                                     "tasks": [bound_task({"total_work": "1s", "program": "p"},
                                                          source={"total_work": "meas-pending",
                                                                  "program": ["glam", "meas-pending"]})]}))
@@ -448,7 +470,7 @@ def test_a_channel_wake_names_its_target_s_own_awaited_channel(schema, channel, 
     """13.3 changelog D3 (the simulator's stage AG): a WAKE naming a channel names its top-level target's own input:
     or event: channel, one the target's program waits on."""
     doc = canonical_of([RUN, {"op": "WAKE", "target": "b", "channel": channel}, {"op": "WAIT", "channel": "input:a"}])
-    doc["events"].append({"t": 0, "op": "arrive", "id": "b", "name": "y", "declared_class": "normal",
+    doc["events"].append({"t": 0, "op": "arrive", "id": "b", "name": "y", "process": 2,
                           "depart": 1_000_000, "program": [{"op": "WAIT", "channel": "event:b"}, RUN,
                                                            {"op": "WAIT", "channel": "event:b@a"}]})
     errors = lint_canonical(doc, schema)

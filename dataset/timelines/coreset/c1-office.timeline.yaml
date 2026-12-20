@@ -3,25 +3,22 @@
 # five-tab window: five tabs from Firefox's Linux telemetry (glam; 9.10 D15,
 # D16), one renderer per tab observed in Chrome (meas-ci:desktop:2026-10-04;
 # 9.10 D126-D129, D131).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-office
   seed: 101
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: office, attributes: {background_wanted: true},
-     scenario: [S1, S2, S4]}
-
 tasks:
-  - {id: writer, name: soffice.bin, archetype: office-writer,
+  - {id: writer, name: soffice.bin, archetype: office-writer, entry: writer,
      arrive: 0s, depart: 60s}
-  - {id: browser, name: chrome, archetype: web-browser,
+  - {id: browser, name: chrome, archetype: web-browser, entry: chrome,
      arrive: 0s, depart: 60s}
-  - {id: renderers, name: chrome, archetype: renderer-hidden,
+  - {id: renderers, name: chrome, archetype: renderer-hidden, entry: chrome,
      arrive: 0s, depart: 60s, count: 4,
      source: {count: [glam, "meas-ci:desktop:2026-10-04"]}}
-  - {id: mail, name: thunderbird-bin, archetype: mail-client,
+  - {id: mail, name: thunderbird-bin, archetype: mail-client, entry: thunderbird,
      arrive: 0s, depart: 60s}
 
 input:

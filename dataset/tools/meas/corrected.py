@@ -101,13 +101,6 @@ CORRECTED = {
         "one task per recorded thread, each its own stream from a seed-drawn pooled repeat, its idle phase over its "
         "lifetime, a task arriving mid-file first replaying a pooled launch, every wake at its recorded time",
         "D1, D2, D9, D12–D14, D16, D24, D27, D41"),
-    "game-client": (
-        "defect in demand at once only",
-        "defect in demand at once only — two or more threads runnable in 15 % of its steady phase",
-        "one task per recorded thread, each its own stream from a seed-drawn pooled repeat, its shown phase over its "
-        "lifetime, a task arriving mid-file first replaying a pooled launch, every wake at its recorded time; the "
-        "focus names the `steam` client process",
-        "D1, D2, D9, D12–D14, D16, D24, D27, D28, D41"),
     "compositor-shell": (
         "defect, tiny in CPU",
         "defect, tiny in CPU — the main thread's wakes of its four JS helper threads were not carried",
@@ -124,13 +117,6 @@ BATCH_READS = ("one task per recorded thread of one seed-drawn pooled repeat of 
                "wake falls before the recorded switch-out, each thread exiting after its last run; `total_work` whole "
                "replays the repeat whole, a fraction of whole or a duration cuts it in the record's order; the job's "
                "terms its instance's")
-STEAMCMD_READS = ("SteamCMD's untraced install as its recording holds it: one task per recorded thread of one "
-                  "seed-drawn pooled repeat of the job, a recorded wake between two threads of the job a `WAKE`, every "
-                  "other block ending at its recorded time from the job's arrival, each thread exiting after its last "
-                  "run; `total_work` whole replays the repeat whole, a fraction of whole or a duration cuts it in the "
-                  "record's order; the job's terms its instance's")
-STEAMCMD_VERDICT = ("defect — two or more threads runnable in 93–94 % of busy time (mean 2.65), where the merged task "
-                    "asked for one")
 CORRECTED.update({
     "cpu-batch": (
         "defect in the `kdenlive_render` binding, faithful in the `python3` binding",
@@ -157,8 +143,6 @@ CORRECTED.update({
         "CPU past the 10 ms slice against the compiled task's 98.1–98.5 %",
         BATCH_READS,
         "D9, D29–D31, D33, D34"),
-    "game-download": ("defect", STEAMCMD_VERDICT, STEAMCMD_READS, "D9, D29–D33, D37"),
-    "game-download-idle": ("defect", STEAMCMD_VERDICT, STEAMCMD_READS, "D9, D29–D33, D37"),
 })
 
 # where an entry's tables are not all left uncompiled, what its notes and scope say in place of the plain statement
@@ -172,16 +156,6 @@ SCOPE_STATED = {
                   "repeats and not compiled (the 13.3 spec, decision 16); the `python3` binding compiles from its "
                   "values as before"),
 }
-
-# the game chain, no measured tree: corrected in its wiring, valued from the literature as before (decision 2)
-GAME_CHAIN = (f"13.3, the correction answering {AUDIT}, whose verdict on the entry is unsettled — valued from the "
-              "literature, not measured, and the compiler running the source's four parallel task workers one after "
-              "another: the four workers fan out from wineserver and join at `dxvk-cs`, each waking it on its own "
-              "`event:` channel, as slide 16 of `lavd-ossna24` draws (the 13.3 spec, decision 2; 13.3 changelog D38); "
-              "no value changed. Unsettled, a stated limit for the third RQ0 gate spec (the 13.3 spec, decision 27; "
-              "13.2's audit, open measurement 7): which of the game's threads are runnable together within a frame, the "
-              "about 40,400 wakes into `dxvk-cs` from the four workers against its 30,970 out, and what wakes the "
-              "workers.")
 
 INTERACTIVE = {"code-editor", "office-writer", "mail-client", "web-browser", "image-editor", "video-editor"}
 
@@ -198,7 +172,7 @@ CLOSING = {
 
 def notes(aid, extra="", closing=True):
     """The statement that opens a corrected entry's notes; `extra` what the entry's replay states beside it; `closing`
-    false where the statement closes the notes instead (`game-download-idle`, whose notes are its own class's)."""
+    false where the statement closes the notes instead."""
     _short, verdict, reads, numbers = CORRECTED[aid]
     text = (f"13.3, the correction answering {AUDIT}, whose verdict on the entry is {verdict}: the compiler reads the "
             f"entry's recorded threads, the `threads` param — {reads} (13.3 changelog {numbers}). ")

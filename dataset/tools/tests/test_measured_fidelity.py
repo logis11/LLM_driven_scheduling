@@ -183,9 +183,9 @@ def test_a_heavy_event_is_compiled_at_its_rate(tmp_path, repo_root):
     lib_path = tmp_path / "archetypes.yaml"
     lib_path.write_text(yaml.safe_dump(data))
     lib = Library(lib_path)
-    tl = {"meta": {"id": "x-heavy", "seed": 9, "demand": "calibration"},
-          "segments": [{"from": "0s", "to": "5000s", "mode": "office", "attributes": {"background_wanted": True}}],
-          "tasks": [{"id": "b", "name": "chrome", "archetype": "web-browser", "arrive": "0s", "depart": "5000s"}],
+    tl = {"meta": {"id": "x-heavy", "seed": 9, "duration": "5000s", "demand": "calibration"},
+          "tasks": [{"id": "b", "name": "chrome", "archetype": "web-browser", "entry": "chrome", "arrive": "0s",
+                     "depart": "5000s"}],
           "focus": []}
     path = tmp_path / "x-heavy.timeline.yaml"
     path.write_text(yaml.safe_dump(tl))
@@ -340,12 +340,12 @@ def test_a_numpy_sample_gives_the_same_table():
 
 
 def test_the_batch_tables_regenerate_from_the_pooled_records(repo_root):
-    # the compile, background, package-upgrade, file-indexer and video-transcoder entries' 30 tables and the module build's 59 (9.10 D52–D54, D70, D97;
+    # the compile, background, package-upgrade, file-indexer and video-transcoder entries' 26 tables and the module build's 59 (9.10 D52–D54, D70, D97;
     # cpu-batch's kdenlive_render in place of ffmpeg, D105; clamscan's two left, bound nowhere, D163) are
     # batch_fold_in.py's output on the committed pooled records
     from meas import batch_fold_in
     text = (repo_root / "dataset" / "archetypes.yaml").read_text()
-    assert len(batch_fold_in.TABLES) == 87
+    assert len(batch_fold_in.TABLES) == 85
     assert batch_fold_in.rewrite(text, batch_fold_in.load_pools(repo_root)) == text
     # every listed table is written: one the library no longer holds fails the rewrite
     with pytest.raises(SystemExit, match="file-indexer.tracker_block"):   # 9.10 D70: cpu-batch's tracker set left

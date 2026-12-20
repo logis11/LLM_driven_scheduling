@@ -9,39 +9,25 @@ input:
   task: editor
   to: 789s
 meta:
+  duration: 791s
   id: c2-p3b
   seed: 203
 operations:
 - at: 30s
   name: preview-render
   task: editor
-segments:
-- attributes:
-    background_wanted: true
-  from: 0s
-  mode: video-edit
-  scenario:
-  - S7
-  to: 60s
-- attributes:
-    background_wanted: true
-    initiated: scheduled
-  from: 60s
-  mode: backup
-  scenario:
-  - S7
-  - S15
-  to: 791s
 tasks:
 - archetype: video-editor
   arrive: 0s
   depart: 791s
+  entry: kdenlive
   id: editor
   name: kdenlive
 - archetype: incremental-backup
   arrive: 60s
   bind:
     total_work: whole
+  entry: backup
   id: bulk
   name: deja-dup
   source:

@@ -10,39 +10,25 @@ input:
   to: 58s
 meta:
   demand: calibration
+  duration: 60s
   id: c6-fold
   seed: 105
 operations:
 - at: 30s
   name: page-load
   task: browser
-segments:
-- attributes:
-    background_wanted: true
-  from: 0s
-  mode: browsing
-  scenario:
-  - S2
-  to: 30s
-- attributes:
-    background_wanted: true
-    pre_committed_miss: true
-  from: 30s
-  mode: meeting
-  scenario:
-  - S3
-  - S2
-  to: 60s
 tasks:
 - archetype: web-browser
   arrive: 0s
   depart: 60s
+  entry: chrome
   id: browser
   name: chrome
 - archetype: renderer-hidden
   arrive: 0s
   count: 4
   depart: 60s
+  entry: chrome
   id: renderers
   name: chrome
   source:
@@ -52,5 +38,6 @@ tasks:
 - archetype: video-call
   arrive: 30s
   depart: 60s
+  entry: chrome-call
   id: call
   name: chrome

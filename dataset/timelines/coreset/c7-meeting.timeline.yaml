@@ -7,28 +7,21 @@ focus:
 input: []
 meta:
   demand: calibration
+  duration: 26.385s
   id: c7-meeting
   seed: 111
-segments:
-- attributes:
-    background: package-upgrade
-    background_wanted: false
-  from: 0s
-  mode: meeting
-  scenario:
-  - S3
-  - S17
-  to: 26.385s
 tasks:
 - archetype: video-call
   arrive: 0s
   depart: 26.385s
+  entry: chrome-call
   id: voice
   name: chrome
 - archetype: package-upgrade
   arrive: 0s
   bind:
     total_work: 26.385s
+  entry: upgrade
   id: upgrade
   name: unattended-upgr
   source:

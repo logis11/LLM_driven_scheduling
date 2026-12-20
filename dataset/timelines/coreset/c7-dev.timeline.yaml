@@ -14,28 +14,21 @@ input:
   to: 24.385s
 meta:
   demand: calibration
+  duration: 26.385s
   id: c7-dev
   seed: 107
-segments:
-- attributes:
-    background: package-upgrade
-    background_wanted: false
-  from: 0s
-  mode: dev
-  scenario:
-  - S11
-  - S17
-  to: 26.385s
 tasks:
 - archetype: code-editor
   arrive: 0s
   depart: 26.385s
+  entry: code
   id: editor
   name: code
 - archetype: package-upgrade
   arrive: 0s
   bind:
     total_work: 26.385s
+  entry: upgrade
   id: upgrade
   name: unattended-upgr
   source:

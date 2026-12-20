@@ -57,12 +57,12 @@ def report_bytes(report):
 
 def input_files(root):
     """The files the compile reads besides the timelines, pinned by content in the manifest's `inputs` (9.18 spec,
-    decision 5): the library, the schema, the compiler's sources, the stimulus and launch streams (the launch
-    streams 9.23 B1), and the per-thread streams' registry, which pins each stream by its SHA-256 (13.3 spec, decision
+    decision 5): the library, the schema, the compiler's sources, the desktop record and the lists the process
+    table is made from (sub-task 14.7), the stimulus and launch streams (the launch streams 9.23 B1), and the per-thread streams' registry, which pins each stream by its SHA-256 (13.3 spec, decision
     13; the streams themselves are fetched into dataset/threads/ and verified against it)."""
     dataset = root / "dataset"
     files = [dataset / "archetypes.yaml", dataset / "schema" / "workload.schema.json",
-             dataset / "tools" / "compile.py"]
+             dataset / "tools" / "compile.py", dataset / "desktop.yaml", dataset / "lists.yaml"]
     if (dataset / "thread-streams.yaml").exists():
         files.append(dataset / "thread-streams.yaml")
     files += sorted((dataset / "tools" / "wlc").glob("*.py"))
@@ -100,11 +100,7 @@ def compile_one(root, path):
                                      name=f"{timeline.id}[{mode}]"))
         out = f"{artifact_set(timelines_dir, path)}-{mode}/{timeline.id}.workload.json"
         demand = {"utilization": round(report["utilization"], 4),
-                  "demand_class": report["demand_class"],
-                  "segments": [{"index": seg["index"], "t_start_us": seg["t_start_us"],
-                                "t_end_us": seg["t_end_us"],
-                                "utilization": round(seg["utilization"], 4)}
-                               for seg in report["per_segment"]]}
+                  "demand_class": report["demand_class"]}
         built.append((out, canonical_bytes(canonical), demand, report, timeline.id, mode))
     return errors, built
 

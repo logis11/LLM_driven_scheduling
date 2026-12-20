@@ -14,26 +14,18 @@ input:
   to: 14.341s
 meta:
   demand: calibration
+  duration: 16.341s
   id: c7-render
   seed: 113
 operations:
 - at: 8.1705s
   name: preview-render
   task: editor
-segments:
-- attributes:
-    background_wanted: false
-    initiated: scheduled
-    pre_committed_miss: true
-  from: 0s
-  mode: render
-  scenario:
-  - S7
-  to: 16.341s
 tasks:
 - archetype: video-editor
   arrive: 0s
   depart: 16.341s
+  entry: kdenlive
   id: editor
   name: kdenlive
 - archetype: cpu-batch
@@ -41,6 +33,7 @@ tasks:
   bind:
     program: kdenlive_render
     total_work: whole
+  entry: export
   id: bulk
   name: kdenlive_render
   source:

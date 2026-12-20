@@ -771,19 +771,15 @@ def test_every_corrected_entry_states_the_correction_and_the_audit_verdict_it_an
     lib = yaml.safe_load(text)["archetypes"]
     replayed = {e["params"]["threads"]["entry"].split("-kdenlive_render")[0]
                 for e in lib.values() if (e.get("params") or {}).get("threads")}
-    assert replayed | {"game-download-idle"} == set(corrected.CORRECTED)   # every replayed entry, and no other
+    assert replayed == set(corrected.CORRECTED)   # every replayed entry, and no other
     for aid in corrected.CORRECTED:
         notes = lib[aid]["modeling_notes"]
-        if aid == "game-download-idle":   # its notes are its own class's; the statement closes them
-            assert notes.endswith(corrected.notes(aid, closing=False)), aid
-        else:   # the verdict first, then what the compiler reads with the changelog's numbers
-            verdict, reads = corrected.notes(aid, "").split(": the compiler reads", 1)
-            assert notes.startswith(verdict) and reads.split(" (13.3 changelog")[0] in notes, aid
+        # the verdict first, then what the compiler reads with the changelog's numbers
+        verdict, reads = corrected.notes(aid, "").split(": the compiler reads", 1)
+        assert notes.startswith(verdict) and reads.split(" (13.3 changelog")[0] in notes, aid
         assert ("13.2's audit" in notes and "13.3 changelog D" in notes
                 and (corrected.LIMIT in notes) == (aid in corrected.INTERACTIVE)), aid
-        assert lib[aid]["validation_stats"]["scope"].endswith(corrected.scope(
-            "game-download" if aid == "game-download-idle" else aid)), aid
-    assert lib["game-task-chain"]["modeling_notes"].startswith(corrected.GAME_CHAIN)
+        assert lib[aid]["validation_stats"]["scope"].endswith(corrected.scope(aid)), aid
     for aid in ("code-editor", "office-writer", "mail-client", "web-browser"):
         block = text[text.index(f"\n  {aid}:\n"):]
         assert corrected.INPUT_RUN + "\n      input_run:" in block[:block.index("\n    lifetime:")], aid

@@ -55,11 +55,7 @@ def test_manifest_records_demand_per_artifact(built):
                      if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
         assert entry["utilization"] == round(report["utilization"], 4)
         assert entry["demand_class"] == report["demand_class"]
-        # 9.14 decision 4: demand per ground-truth segment, each task's demand spread over its lifetime
-        assert [s["index"] for s in entry["segments"]] == list(range(len(report["per_segment"])))
-        for seg, rep in zip(entry["segments"], report["per_segment"]):
-            assert (seg["t_start_us"], seg["t_end_us"]) == (rep["t_start_us"], rep["t_end_us"])
-            assert seg["utilization"] == round(rep["utilization"], 4) >= 0
+        assert set(entry) == {"utilization", "demand_class"}   # 9.14 decision 4: the file's demand, over its length
     # 9.18 spec, decision 8: the compile report beside each artifact, pinned by hash
     assert set(manifest["reports"]) == {compile_tool.report_path(rel) for rel in artifacts}
     # 13.3 spec, decisions 11 and 12: per artifact, the recorded repeats each replayed entry replays

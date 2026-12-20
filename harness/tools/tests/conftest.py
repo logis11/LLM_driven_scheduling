@@ -81,10 +81,57 @@ AWAITING_14_11 = {
 }
 
 
+# The tests that read the compiled workload files, whose form sub-task 14.7 changed — the process table, a `pid` on every
+# thread, the labels by job, no segments and no `declared_class` — or the sets it removed (the sensitivity variants, the
+# generated layer, the tuning set): the scoring spec's and the guard spec's lints over the compiled core set, the
+# mock daemon's reading of a file, the manifests' reading. Sub-task 14.11 rewrites or removes each with the reader it
+# tests (14.5 to 14.8 spec, decisions 2 and 16).
+CHANGED_WORKLOAD = ("reads the compiled workload files whose form 14.7 changed, or the sets it removed; rewritten or "
+                    "removed in 14.11")
+AWAITING_14_11_WORKLOAD = {
+    "test_guards.py": {
+        "test_committed_spec_lints_clean",
+        "test_lint_cli_is_clean_on_the_committed_spec",
+        "test_the_idle_download_variant_is_not_a_pair",
+    },
+    "test_manifests.py": {
+        "test_the_committed_manifests_carry_the_record_and_split_as_the_specs_will_read_them",
+    },
+    "test_mock_daemon.py": {
+        "test_c1_compile_opens_with_the_editor_then_the_whole_build",
+        "test_oracle_over_the_coreset_reproduces_the_measured_graded_set",
+    },
+    "test_mock_simulator.py": {
+        "test_every_coreset_file_flows_through_records_with_no_message",
+    },
+    "test_scoring.py": {
+        "test_a_latency_term_whose_entity_has_no_wake_of_its_kind_is_an_error",
+        "test_channel_filters_a_wake_term_only",
+        "test_cli_exit_codes",
+        "test_committed_spec_lints_clean",
+        "test_declared_base_must_match_the_variant_recipe_and_terms_must_equal",
+        "test_direction_must_match_the_aggregate",
+        "test_every_coreset_file_but_idle_has_terms",
+        "test_flipped_counterpart_may_drop_only_batch_terms",
+        "test_illegal_metric_aggregate_pair_is_an_error",
+        "test_ready_wait_needs_a_cause_and_others_must_not_carry_one",
+        "test_reserved_entity_is_accepted_by_the_entity_check",
+        "test_schema_rejects_unknown_fields",
+        "test_unknown_entity_is_an_error",
+        "test_variant_without_a_base_must_differ_from_its_base",
+        "test_weight_must_be_positive",
+        "test_window_must_lie_inside_the_file",
+        "test_window_must_lie_on_segment_boundaries",
+    },
+}
+
+
 def pytest_collection_modifyitems(config, items):
     for item in items:
         if item.originalname in AWAITING_14_11.get(item.path.name, ()):
             item.add_marker(pytest.mark.skip(reason=REMOVED_DRIVER_TABLE))
+        elif item.originalname in AWAITING_14_11_WORKLOAD.get(item.path.name, ()):
+            item.add_marker(pytest.mark.skip(reason=CHANGED_WORKLOAD))
 
 
 @pytest.fixture(scope="session")

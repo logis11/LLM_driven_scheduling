@@ -1,0 +1,1294 @@
+# dataset/desktop.yaml — written by dataset/tools/desktop_fold_in.py from dataset/desktop-map.yaml and the desktop
+# records it names; do not edit. Read by the workload compiler (dataset/tools/wlc/process_table.py).
+session:
+  record: idle-02-nothing-opened
+  processes:
+  - pid: 1
+    ppid: null
+    name: systemd
+    cmdline: /sbin/init splash
+    nice: 0
+    policy: normal
+  - pid: 262
+    ppid: 1
+    name: systemd-journal
+    cmdline: /usr/lib/systemd/systemd-journald
+    nice: -1
+    policy: normal
+  - pid: 323
+    ppid: 1
+    name: systemd-udevd
+    cmdline: /usr/lib/systemd/systemd-udevd
+    nice: 0
+    policy: normal
+  - pid: 515
+    ppid: 1
+    name: systemd-oomd
+    cmdline: /usr/lib/systemd/systemd-oomd
+    nice: 0
+    policy: normal
+  - pid: 528
+    ppid: 1
+    name: systemd-resolve
+    cmdline: /usr/lib/systemd/systemd-resolved
+    nice: 0
+    policy: normal
+  - pid: 533
+    ppid: 1
+    name: systemd-timesyn
+    cmdline: /usr/lib/systemd/systemd-timesyncd
+    nice: 0
+    policy: normal
+  - pid: 632
+    ppid: 1
+    name: anacron
+    cmdline: /usr/sbin/anacron -d -q -s
+    nice: 0
+    policy: normal
+  - pid: 634
+    ppid: 1
+    name: avahi-daemon
+    cmdline: 'avahi-daemon: running [desktop-user-QEMU-Virtual-Machine.local]'
+    nice: 0
+    policy: normal
+  - pid: 635
+    ppid: 1
+    name: dbus-daemon
+    cmdline: '@dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only'
+    nice: 0
+    policy: normal
+  - pid: 638
+    ppid: 1
+    name: gnome-remote-de
+    cmdline: /usr/libexec/gnome-remote-desktop-daemon --system
+    nice: 0
+    policy: normal
+  - pid: 641
+    ppid: 1
+    name: polkitd
+    cmdline: /usr/lib/polkit-1/polkitd --no-debug
+    nice: 0
+    policy: normal
+  - pid: 644
+    ppid: 1
+    name: snapd
+    cmdline: /usr/lib/snapd/snapd
+    nice: 0
+    policy: normal
+  - pid: 645
+    ppid: 1
+    name: accounts-daemon
+    cmdline: /usr/libexec/accounts-daemon
+    nice: 0
+    policy: normal
+  - pid: 652
+    ppid: 1
+    name: cron
+    cmdline: /usr/sbin/cron -f -P
+    nice: 0
+    policy: normal
+  - pid: 656
+    ppid: 1
+    name: switcheroo-cont
+    cmdline: /usr/libexec/switcheroo-control
+    nice: 0
+    policy: normal
+  - pid: 662
+    ppid: 1
+    name: systemd-logind
+    cmdline: /usr/lib/systemd/systemd-logind
+    nice: 0
+    policy: normal
+  - pid: 663
+    ppid: 1
+    name: udisksd
+    cmdline: /usr/libexec/udisks2/udisksd
+    nice: 0
+    policy: normal
+  - pid: 679
+    ppid: 1
+    name: NetworkManager
+    cmdline: /usr/sbin/NetworkManager --no-daemon
+    nice: 0
+    policy: normal
+  - pid: 680
+    ppid: 634
+    name: avahi-daemon
+    cmdline: 'avahi-daemon: chroot helper'
+    nice: 0
+    policy: normal
+  - pid: 685
+    ppid: 1
+    name: wpa_supplicant
+    cmdline: /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+    nice: 0
+    policy: normal
+  - pid: 700
+    ppid: 1
+    name: rsyslogd
+    cmdline: /usr/sbin/rsyslogd -n -iNONE
+    nice: 0
+    policy: normal
+  - pid: 752
+    ppid: 1
+    name: ModemManager
+    cmdline: /usr/sbin/ModemManager
+    nice: 0
+    policy: normal
+  - pid: 874
+    ppid: 1
+    name: cupsd
+    cmdline: /usr/sbin/cupsd -l
+    nice: 0
+    policy: normal
+  - pid: 881
+    ppid: 1
+    name: unattended-upgr
+    cmdline: /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+    nice: 0
+    policy: normal
+  - pid: 889
+    ppid: 874
+    name: dbus
+    cmdline: '/usr/lib/cups/notifier/dbus dbus:// '
+    nice: 0
+    policy: normal
+  - pid: 892
+    ppid: 1
+    name: gdm3
+    cmdline: /usr/sbin/gdm3
+    nice: 0
+    policy: normal
+  - pid: 900
+    ppid: 1
+    name: cups-browsed
+    cmdline: /usr/sbin/cups-browsed
+    nice: 0
+    policy: normal
+  - pid: 902
+    ppid: 1
+    name: kerneloops
+    cmdline: /usr/sbin/kerneloops --test
+    nice: 0
+    policy: normal
+  - pid: 905
+    ppid: 1
+    name: kerneloops
+    cmdline: /usr/sbin/kerneloops
+    nice: 0
+    policy: normal
+  - pid: 970
+    ppid: 1
+    name: rtkit-daemon
+    cmdline: /usr/libexec/rtkit-daemon
+    nice: 1
+    policy: normal
+  - pid: 1094
+    ppid: 1
+    name: colord
+    cmdline: /usr/libexec/colord
+    nice: 0
+    policy: normal
+  - pid: 1139
+    ppid: 1
+    name: upowerd
+    cmdline: /usr/libexec/upowerd
+    nice: 0
+    policy: normal
+  - pid: 1424
+    ppid: 1
+    name: agetty
+    cmdline: /sbin/agetty -o -p -- \u --keep-baud 115200,57600,38400,9600 - vt220
+    nice: 0
+    policy: normal
+  - pid: 1428
+    ppid: 1
+    name: power-profiles-
+    cmdline: /usr/libexec/power-profiles-daemon
+    nice: 0
+    policy: normal
+  - pid: 1477
+    ppid: 892
+    name: gdm-session-wor
+    cmdline: gdm-session-worker [pam/gdm-password]
+    nice: 0
+    policy: normal
+  - pid: 1488
+    ppid: 1
+    name: systemd
+    cmdline: /usr/lib/systemd/systemd --user
+    nice: 0
+    policy: normal
+  - pid: 1494
+    ppid: 1488
+    name: (sd-pam)
+    cmdline: (sd-pam)
+    nice: 0
+    policy: normal
+  - pid: 1506
+    ppid: 1488
+    name: pipewire
+    cmdline: /usr/bin/pipewire
+    nice: -11
+    policy: normal
+  - pid: 1507
+    ppid: 1488
+    name: pipewire
+    cmdline: /usr/bin/pipewire -c filter-chain.conf
+    nice: 0
+    policy: normal
+  - pid: 1510
+    ppid: 1488
+    name: wireplumber
+    cmdline: /usr/bin/wireplumber
+    nice: -11
+    policy: normal
+  - pid: 1511
+    ppid: 1488
+    name: pipewire-pulse
+    cmdline: /usr/bin/pipewire-pulse
+    nice: -11
+    policy: normal
+  - pid: 1523
+    ppid: 1488
+    name: dbus-daemon
+    cmdline: '/usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only'
+    nice: 0
+    policy: normal
+  - pid: 1524
+    ppid: 1488
+    name: gnome-keyring-d
+    cmdline: /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+    nice: 0
+    policy: normal
+  - pid: 1552
+    ppid: 1477
+    name: gdm-wayland-ses
+    cmdline: /usr/libexec/gdm-wayland-session env GNOME_SHELL_SESSION_MODE=ubuntu /usr/bin/gnome-session --session=ubuntu
+    nice: 0
+    policy: normal
+  - pid: 1562
+    ppid: 1488
+    name: xdg-document-po
+    cmdline: /usr/libexec/xdg-document-portal
+    nice: 0
+    policy: normal
+  - pid: 1564
+    ppid: 1552
+    name: gnome-session-b
+    cmdline: /usr/libexec/gnome-session-binary --session=ubuntu
+    nice: 0
+    policy: normal
+  - pid: 1574
+    ppid: 1488
+    name: xdg-permission-
+    cmdline: /usr/libexec/xdg-permission-store
+    nice: 0
+    policy: normal
+  - pid: 1588
+    ppid: 1562
+    name: fusermount3
+    cmdline: fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+    nice: 0
+    policy: normal
+  - pid: 1642
+    ppid: 1488
+    name: gcr-ssh-agent
+    cmdline: /usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr
+    nice: 0
+    policy: normal
+  - pid: 1643
+    ppid: 1488
+    name: gnome-session-c
+    cmdline: /usr/libexec/gnome-session-ctl --monitor
+    nice: 0
+    policy: normal
+  - pid: 1659
+    ppid: 1488
+    name: gvfsd
+    cmdline: /usr/libexec/gvfsd
+    nice: 0
+    policy: normal
+  - pid: 1665
+    ppid: 1488
+    name: gvfsd-fuse
+    cmdline: /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+    nice: 0
+    policy: normal
+  - pid: 1668
+    ppid: 1488
+    name: gnome-session-b
+    cmdline: /usr/libexec/gnome-session-binary --systemd-service --session=ubuntu
+    nice: 0
+    policy: normal
+  - pid: 1706
+    ppid: 1488
+    name: gnome-shell
+    cmdline: /usr/bin/gnome-shell
+    nice: 0
+    policy: normal
+  - pid: 1710
+    ppid: 1668
+    name: at-spi-bus-laun
+    cmdline: /usr/libexec/at-spi-bus-launcher --launch-immediately
+    nice: 0
+    policy: normal
+  - pid: 1723
+    ppid: 1710
+    name: dbus-daemon
+    cmdline: /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/1000/at-spi/bus
+    nice: 0
+    policy: normal
+  - pid: 1786
+    ppid: 1488
+    name: at-spi2-registr
+    cmdline: /usr/libexec/at-spi2-registryd --use-gnome-session
+    nice: 0
+    policy: normal
+  - pid: 1801
+    ppid: 1488
+    name: gnome-shell-cal
+    cmdline: /usr/libexec/gnome-shell-calendar-server
+    nice: 0
+    policy: normal
+  - pid: 1809
+    ppid: 1488
+    name: evolution-sourc
+    cmdline: /usr/libexec/evolution-source-registry
+    nice: 0
+    policy: normal
+  - pid: 1819
+    ppid: 1488
+    name: gjs
+    cmdline: /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+    nice: 0
+    policy: normal
+  - pid: 1831
+    ppid: 1488
+    name: ibus-daemon
+    cmdline: /usr/bin/ibus-daemon --panel disable
+    nice: 0
+    policy: normal
+  - pid: 1832
+    ppid: 1488
+    name: gsd-a11y-settin
+    cmdline: /usr/libexec/gsd-a11y-settings
+    nice: 0
+    policy: normal
+  - pid: 1833
+    ppid: 1488
+    name: gsd-color
+    cmdline: /usr/libexec/gsd-color
+    nice: 0
+    policy: normal
+  - pid: 1836
+    ppid: 1488
+    name: gsd-datetime
+    cmdline: /usr/libexec/gsd-datetime
+    nice: 0
+    policy: normal
+  - pid: 1837
+    ppid: 1488
+    name: gsd-housekeepin
+    cmdline: /usr/libexec/gsd-housekeeping
+    nice: 0
+    policy: normal
+  - pid: 1839
+    ppid: 1488
+    name: gsd-keyboard
+    cmdline: /usr/libexec/gsd-keyboard
+    nice: 0
+    policy: normal
+  - pid: 1843
+    ppid: 1488
+    name: gsd-media-keys
+    cmdline: /usr/libexec/gsd-media-keys
+    nice: 0
+    policy: normal
+  - pid: 1846
+    ppid: 1488
+    name: gsd-power
+    cmdline: /usr/libexec/gsd-power
+    nice: 0
+    policy: normal
+  - pid: 1848
+    ppid: 1488
+    name: gsd-print-notif
+    cmdline: /usr/libexec/gsd-print-notifications
+    nice: 0
+    policy: normal
+  - pid: 1854
+    ppid: 1488
+    name: gsd-rfkill
+    cmdline: /usr/libexec/gsd-rfkill
+    nice: 0
+    policy: normal
+  - pid: 1860
+    ppid: 1488
+    name: gsd-screensaver
+    cmdline: /usr/libexec/gsd-screensaver-proxy
+    nice: 0
+    policy: normal
+  - pid: 1862
+    ppid: 1488
+    name: gsd-sharing
+    cmdline: /usr/libexec/gsd-sharing
+    nice: 0
+    policy: normal
+  - pid: 1863
+    ppid: 1488
+    name: gsd-smartcard
+    cmdline: /usr/libexec/gsd-smartcard
+    nice: 0
+    policy: normal
+  - pid: 1864
+    ppid: 1488
+    name: gsd-sound
+    cmdline: /usr/libexec/gsd-sound
+    nice: 0
+    policy: normal
+  - pid: 1867
+    ppid: 1488
+    name: gsd-wacom
+    cmdline: /usr/libexec/gsd-wacom
+    nice: 0
+    policy: normal
+  - pid: 1904
+    ppid: 1668
+    name: gsd-disk-utilit
+    cmdline: /usr/libexec/gsd-disk-utility-notify
+    nice: 0
+    policy: normal
+  - pid: 1907
+    ppid: 1668
+    name: evolution-alarm
+    cmdline: /usr/libexec/evolution-data-server/evolution-alarm-notify
+    nice: 0
+    policy: normal
+  - pid: 1991
+    ppid: 1488
+    name: goa-daemon
+    cmdline: /usr/libexec/goa-daemon
+    nice: 0
+    policy: normal
+  - pid: 1997
+    ppid: 1831
+    name: ibus-dconf
+    cmdline: /usr/libexec/ibus-dconf
+    nice: 0
+    policy: normal
+  - pid: 2002
+    ppid: 1831
+    name: ibus-extension-
+    cmdline: /usr/libexec/ibus-extension-gtk3
+    nice: 0
+    policy: normal
+  - pid: 2010
+    ppid: 1488
+    name: gvfs-udisks2-vo
+    cmdline: /usr/libexec/gvfs-udisks2-volume-monitor
+    nice: 0
+    policy: normal
+  - pid: 2013
+    ppid: 1488
+    name: ibus-portal
+    cmdline: /usr/libexec/ibus-portal
+    nice: 0
+    policy: normal
+  - pid: 2025
+    ppid: 1488
+    name: gsd-printer
+    cmdline: /usr/libexec/gsd-printer
+    nice: 0
+    policy: normal
+  - pid: 2039
+    ppid: 1488
+    name: evolution-calen
+    cmdline: /usr/libexec/evolution-calendar-factory
+    nice: 0
+    policy: normal
+  - pid: 2062
+    ppid: 1488
+    name: gvfs-goa-volume
+    cmdline: /usr/libexec/gvfs-goa-volume-monitor
+    nice: 0
+    policy: normal
+  - pid: 2070
+    ppid: 1488
+    name: goa-identity-se
+    cmdline: /usr/libexec/goa-identity-service
+    nice: 0
+    policy: normal
+  - pid: 2080
+    ppid: 1488
+    name: gvfs-afc-volume
+    cmdline: /usr/libexec/gvfs-afc-volume-monitor
+    nice: 0
+    policy: normal
+  - pid: 2091
+    ppid: 1488
+    name: gvfs-mtp-volume
+    cmdline: /usr/libexec/gvfs-mtp-volume-monitor
+    nice: 0
+    policy: normal
+  - pid: 2093
+    ppid: 1488
+    name: evolution-addre
+    cmdline: /usr/libexec/evolution-addressbook-factory
+    nice: 0
+    policy: normal
+  - pid: 2100
+    ppid: 1488
+    name: gvfs-gphoto2-vo
+    cmdline: /usr/libexec/gvfs-gphoto2-volume-monitor
+    nice: 0
+    policy: normal
+  - pid: 2107
+    ppid: 1488
+    name: gvfsd-metadata
+    cmdline: /usr/libexec/gvfsd-metadata
+    nice: 0
+    policy: normal
+  - pid: 2131
+    ppid: 1831
+    name: ibus-engine-sim
+    cmdline: /usr/libexec/ibus-engine-simple
+    nice: 0
+    policy: normal
+  - pid: 2154
+    ppid: 1488
+    name: dconf-service
+    cmdline: /usr/libexec/dconf-service
+    nice: 0
+    policy: normal
+  - pid: 2173
+    ppid: 1659
+    name: gvfsd-trash
+    cmdline: /usr/libexec/gvfsd-trash --spawner :1.19 /org/gtk/gvfs/exec_spaw/0
+    nice: 0
+    policy: normal
+  - pid: 2200
+    ppid: 1488
+    name: tracker-miner-f
+    cmdline: /usr/libexec/tracker-miner-fs-3
+    nice: 19
+    policy: idle
+  - pid: 2222
+    ppid: 1706
+    name: gjs
+    cmdline: gjs /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/ding.js -E -P /usr/share/gnome-shell/extensions/ding@rastersoft.com/app
+    nice: 0
+    policy: normal
+  - pid: 2236
+    ppid: 1488
+    name: gjs
+    cmdline: /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+    nice: 0
+    policy: normal
+  - pid: 2262
+    ppid: 1488
+    name: xdg-desktop-por
+    cmdline: /usr/libexec/xdg-desktop-portal
+    nice: 0
+    policy: normal
+  - pid: 2275
+    ppid: 1488
+    name: xdg-desktop-por
+    cmdline: /usr/libexec/xdg-desktop-portal-gnome
+    nice: 0
+    policy: normal
+  - pid: 2316
+    ppid: 1488
+    name: xdg-desktop-por
+    cmdline: /usr/libexec/xdg-desktop-portal-gtk
+    nice: 0
+    policy: normal
+  - pid: 2347
+    ppid: 1488
+    name: user-session-he
+    cmdline: /snap/snapd-desktop-integration/396/usr/bin/user-session-helper /snap/snapd-desktop-integration/396/usr/bin/snapd-desktop-integration
+    nice: 0
+    policy: normal
+  - pid: 2405
+    ppid: 2347
+    name: snapd-desktop-i
+    cmdline: /snap/snapd-desktop-integration/396/usr/bin/snapd-desktop-integration
+    nice: 0
+    policy: normal
+  - pid: 2467
+    ppid: 1668
+    name: update-notifier
+    cmdline: /usr/bin/update-notifier
+    nice: 0
+    policy: normal
+measured:
+  compositor-shell: 1706
+  audio-server: 1510
+  service-manager: 1
+  message-bus: 635
+programs:
+  office-writer:
+    root: oosplash#0
+    parent_session: 1706
+    processes:
+      oosplash#0:
+        name: oosplash
+        cmdline: /usr/lib/libreoffice/program/oosplash --writer
+        nice: 0
+        policy: normal
+        from: desktop app-office-writer-dock-second pid 7842
+      soffice.bin#0:
+        name: soffice.bin
+        cmdline: /usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5
+        nice: 0
+        policy: normal
+        from: desktop app-office-writer-dock-second pid 7860
+        parent: oosplash#0
+  code-editor:
+    root: main#0
+    parent_session: 1706
+    processes:
+      main#0:
+        name: code
+        cmdline: /usr/share/code/code
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8156
+      zygote#0:
+        name: code
+        cmdline: /usr/share/code/code --type=zygote --no-zygote-sandbox
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8162
+        parent: main#0
+      zygote#1:
+        name: code
+        cmdline: /usr/share/code/code --type=zygote
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8163
+        parent: main#0
+      gpu-process#0:
+        name: code
+        cmdline: /usr/share/code/code --type=gpu-process --ozone-platform=wayland --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --gpu-preferences=WAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAQAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708988185955192
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8196
+        parent: main#0
+      renderer#0:
+        name: code
+        cmdline: /usr/share/code/code --type=renderer --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --max-active-webgl-contexts=32 --ozone-platform=wayland --disable-blink-features=FontMatchingCTMigration, --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1797742879233886 --launch-time-ticks=854566306 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708990060038890 --vscode-window-config=vscode:632e1d95-95f1-4a8b-98c4-e2304786adea
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8234
+        parent: zygote#1
+      utility:network.mojom.NetworkService#0:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708989122997041
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8201
+        parent: main#0
+      utility:node.mojom.NodeService#0:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708990997080739
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8266
+        parent: main#0
+      utility:node.mojom.NodeService#1:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708991934122588
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8284
+        parent: main#0
+      utility:node.mojom.NodeService#2:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708992871164437
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8285
+        parent: main#0
+      utility:node.mojom.NodeService#3:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --dns-result-order=ipv4first --experimental-network-inspection --inspect-port=0 --crashpad-handler-pid=8180 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1785897741270139254,8058640381039996562,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,11484678360678821810,15436651669229613994,4 --trace-process-track-uuid=3190708993808206286
+        nice: 0
+        policy: normal
+        from: desktop app-code-editor-dock-second pid 8320
+        parent: main#0
+      main:copilot-linux-x64/index.js#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3747
+        parent: utility:node.mojom.NodeService#0
+      main:tsse#0:
+        name: null
+        cmdline: /usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --serverMode partialSemantic --useInferredProjectPerProjectRoot --disabl
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3828
+        parent: utility:node.mojom.NodeService#1
+      main:tsse#1:
+        name: null
+        cmdline: /usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --useInferredProjectPerProjectRoot --enableTelemetry --cancellationPipeN
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3829
+        parent: utility:node.mojom.NodeService#1
+      main:typingsInstaller.js#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/typingsInstaller.js --globalTypingsCacheLocation /home/runner/.cache/typescript/6.0 --enableTelemetry --typesM
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3844
+        parent: main:tsse#1
+      main:jsonServerMain#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=3756
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3879
+        parent: utility:node.mojom.NodeService#1
+  mail-client:
+    root: thunderbird-bin#0
+    parent_session: 1706
+    processes:
+      thunderbird-bin#0:
+        name: thunderbird-bin
+        cmdline: /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin
+        nice: 0
+        policy: normal
+        from: desktop app-mail-client-dock-second pid 8752
+      RDD Process#0:
+        name: RDD Process
+        cmdline: /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -parentBuildID 20261123133312 -prefsHandle 0:3460 -prefMapHandle 1:300567 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {2cd693a1-cf67-4038-801f-253436cf2257} -parentPid 8752 -crashHelperPid 8824 -crashHelper 5 -crashReporter 6 -appDir /snap/thunderbird/1348/usr/lib/thunderbird 2 rdd
+        nice: 0
+        policy: normal
+        from: desktop app-mail-client-dock-second pid 8932
+        parent: thunderbird-bin#0
+      WebExtensions#0:
+        name: WebExtensions
+        cmdline: /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -prefsHandle 0:3460 -prefMapHandle 1:300567 -jsInitHandle 2:161360 -parentBuildID 20261123133312 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {35d48d8d-d76d-4bc0-876d-704374b5fcdc} -parentPid 8752 -crashHelperPid 8824 -crashHelper 6 -crashReporter 7 -greomni /snap/thunderbird/1348/usr/lib/thunderbird/omni.ja -appDir /snap/thunderbird/1348/usr/lib/thunderbird 3 tab
+        nice: 0
+        policy: normal
+        from: desktop app-mail-client-dock-second pid 8969
+        parent: thunderbird-bin#0
+      crashhelper#0:
+        name: crashhelper
+        cmdline: /snap/thunderbird/1348/usr/lib/thunderbird/crashhelper 8752 6 /home/desktop-user/Downloads/thunderbird.tmp/ 8 20261123133312
+        nice: 0
+        policy: normal
+        from: desktop app-mail-client-dock-second pid 8824
+        parent_session: 1488
+      thunderbird-bin#1:
+        name: null
+        cmdline: /snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runner/tbprofile -compose to=someone@example.invalid,subject=measure,body=measure
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-thunderbird-send-r1-dry-37605116943 pid 7024
+        parent: thunderbird-bin#0
+  web-browser:
+    root: main:page.html#0
+    parent_session: 1706
+    processes:
+      main:page.html#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9335
+      zygote#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9353
+        parent: main:page.html#0
+      zygote#1:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=zygote --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9354
+        parent: main:page.html#0
+      gpu-process#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAACBAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4,i,1156986689012353181,15169811948846973786,262144 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708988185955192
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9386
+        parent: zygote#0
+      utility:network.mojom.NetworkService#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,4044055632259979746,7607059194377993963,524288 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708989122997041
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9387
+        parent: main:page.html#0
+      utility:storage.mojom.StorageService#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,15453374343813681352,7637182971443076898,524288 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708990060038890
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9398
+        parent: zygote#1
+      utility:on_device_model.mojom.OnDeviceModelService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDeviceModelService --lang=en-US --service-sandbox-type=on_device_model_execution --no-sandbox --crashpad-handler-pid
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-chrome-r1-dry-37605116943 pid 4390
+        parent: zygote#0
+      renderer#0:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=933820338 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,12195386326744855167,3939533714719204706,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708990997080739
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9435
+        parent: zygote#1
+      renderer#1:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=933844652 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,5595317412931750273,8606135732910338218,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708992871164437
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9446
+        parent: zygote#1
+      renderer#2:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-reporter=, --ntp-process --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=933846146 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,8782162109620944935,15272867204430272088,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708991934122588
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9447
+        parent: zygote#1
+      renderer#3:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-reporter=, --extension-process --change-stack-guard-on-fork=enable --ozone-platform=wayland --disable-gpu-compositing --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=934025074 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,18003111540071303320,9795860518942712079,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708993808206286
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9525
+        parent: zygote#1
+      renderer#4:
+        name: chrome
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --ozone-platform=wayland --disable-gpu-compositing --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=9 --launch-time-ticks=934110781 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,2188824924487913580,1544424348920680712,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708994745248135
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9537
+        parent: zygote#1
+      chrome_crashpad#0:
+        name: chrome_crashpad
+        cmdline: /opt/google/chrome/chrome_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/desktop-user/.config/google-chrome/Crash Reports --url=https://clients2.google.com/cr/report --annotation=channel= --annotation=lsb-release=Ubuntu 24.04.5 LTS --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=159.0.8154.112 --initial-client-fd=7 --shared-client-connection
+        nice: 0
+        policy: normal
+        from: desktop app-web-browser-dock-second pid 9345
+        parent_session: 1488
+  video-call:
+    root: main#0
+    parent_session: 1706
+    processes:
+      main#0:
+        name: null
+        cmdline: '/usr/bin/google-chrome --no-sandbox --disable-gpu --no-first-run --user-data-dir=/tmp/chrome-data --use-fake-device-for-media-stream --use-fake-ui-for-media-stream --allow-file-access-from-files file:'
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3215
+      zygote#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --no-sandbox --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3248
+        parent: main#0
+      zygote#1:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=zygote --no-sandbox --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3249
+        parent: main#0
+      gpu-process#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --chang
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3276
+        parent: zygote#0
+      utility:network.mojom.NetworkService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-pid
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3281
+        parent: main#0
+      utility:storage.mojom.StorageService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3295
+        parent: zygote#1
+      utility:on_device_model.mojom.OnDeviceModelService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDeviceModelService --lang=en-US --service-sandbox-type=on_device_model_execution --no-sandbox --crashpad-handler-pid
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-chrome-r1-dry-37605116943 pid 4390
+        parent: zygote#0
+      utility:video_capture.mojom.VideoCaptureService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=video_capture.mojom.VideoCaptureService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --message-l
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3398
+        parent: main#0
+      utility:audio.mojom.AudioService#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --no-sandbox --use-fake-device-for-media-stream --crashpad-handler-pid=324
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3410
+        parent: main#0
+      renderer#0:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --u
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3323
+        parent: zygote#1
+      renderer#1:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --use-fake-ui-for-medi
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3331
+        parent: zygote#1
+      renderer#2:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --change-stack-guard-on-fork=enable --no-sandbox --use-fake-ui-for-medi
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3350
+        parent: zygote#1
+      renderer#3:
+        name: null
+        cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=3241 --enable-crash-reporter=, --user-data-dir=/tmp/chrome-data --extension-process --change-stack-guard-on-fork=enable --no-sandbox --
+        nice: 0
+        policy: normal
+        from: measurement meas-playback-webrtc-r1-dry-37605116900 pid 3352
+        parent: zygote#1
+  image-editor:
+    root: gimp#0
+    parent_session: 1706
+    processes:
+      gimp#0:
+        name: gimp-2.10
+        cmdline: /usr/bin/gimp-2.10
+        nice: 0
+        policy: normal
+        from: desktop app-image-editor-dock-second pid 9905
+      script-fu#0:
+        name: script-fu
+        cmdline: /usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0
+        nice: 0
+        policy: normal
+        from: desktop app-image-editor-dock-second pid 9929
+        parent: gimp#0
+      script-fu#1:
+        name: script-fu
+        cmdline: /usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0
+        nice: 0
+        policy: normal
+        from: desktop app-image-editor-dock-second pid 9929
+        parent: gimp#0
+      script-fu#2:
+        name: script-fu
+        cmdline: /usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0
+        nice: 0
+        policy: normal
+        from: desktop app-image-editor-dock-second pid 9929
+        parent: gimp#0
+  video-editor:
+    root: kdenlive#0
+    parent_session: 1706
+    processes:
+      kdenlive#0:
+        name: kdenlive
+        cmdline: /usr/bin/kdenlive
+        nice: 0
+        policy: normal
+        from: desktop app-video-editor-dock-second pid 10214
+      kdenlive_render#0:
+        name: null
+        cmdline: /usr/bin/kdenlive_render preview-chunks /home/runner/.cache/kdenlive/1758000000000/preview/preview.mlt /home/runner/.cache/kdenlive/1758000000000/preview 0-575 24 atsc_1080p_30 mov r=30 s=1920x1080 vb
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-kdenlive-r1-dry-37605116943 pid 9592
+        parent: kdenlive#0
+  video-player:
+    root: mpv#0
+    parent_session: 1706
+    processes:
+      mpv#0:
+        name: mpv
+        cmdline: /usr/bin/mpv --player-operation-mode=pseudo-gui --
+        nice: 0
+        policy: normal
+        from: desktop app-video-player-dock-second pid 10591
+  audio-player:
+    root: mpv#0
+    parent_session: 1706
+    processes:
+      mpv#0:
+        name: mpv
+        cmdline: /usr/bin/mpv --player-operation-mode=pseudo-gui --
+        nice: 0
+        policy: normal
+        from: desktop app-video-player-dock-second pid 10591
+tables:
+  renderer-hidden:
+    name: chrome
+    cmdline: /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=933844652 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,5595317412931750273,8606135732910338218,1572864 --field-trial-handle=3,i,8746995683272027889,14270042517603933219,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=7,i,305027149334351865,5748440948597307548,4 --trace-process-track-uuid=3190708992871164437
+    nice: 0
+    policy: normal
+    from: desktop app-web-browser-dock-second pid 9446
+    parent_entry: web-browser
+    parent: zygote#1
+jobs:
+  build-terminal:
+    record: job-build-terminal-a
+    first:
+      name: make
+      cmdline: make -j8
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+  build-editor:
+    record: job-build-editor-a
+    first:
+      name: make
+      cmdline: make -j8
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+  train-terminal:
+    record: job-mnist-terminal-a
+    first:
+      name: python
+      cmdline: python main.py --save-model
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+  train-editor:
+    record: job-mnist-editor-a
+    first:
+      name: python
+      cmdline: python main.py --save-model
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=37441 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,748061152250956084,2755564876453158461,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,10441513955160901660,16285688835517795222,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+  archive-terminal:
+    record: job-archive-terminal-a
+    first:
+      name: 7z
+      cmdline: /usr/lib/7zip/7z a archive-terminal.7z linux-6.6 -mmt8
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+  archive-editor:
+    record: job-archive-editor-a
+    first:
+      name: 7z
+      cmdline: /usr/lib/7zip/7z a archive-editor.7z linux-6.6 -mmt8
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=40971 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,5917491093045342831,4278696323988003007,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,387261729521789836,6791756765155080402,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+  transcode-terminal:
+    record: job-transcode-terminal-a
+    first:
+      name: HandBrakeCLI
+      cmdline: HandBrakeCLI -i input.mp4 -o output-terminal.mp4
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+  transcode-editor:
+    record: job-transcode-editor-a
+    first:
+      name: HandBrakeCLI
+      cmdline: HandBrakeCLI -i input.mp4 -o output-editor.mp4
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=39464 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,6492998926552577002,5111387083689165596,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,10854924354529428506,10342566164418905131,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+  export:
+    record: app-kdenlive-as-harness
+    first:
+      name: kdenlive_render
+      cmdline: /usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain: []
+  index:
+    record: job-index-unit-a
+    first:
+      name: tracker-miner-f
+      cmdline: /usr/libexec/tracker-miner-fs-3
+      nice: 19
+      policy: idle
+      session: 2200
+  backup:
+    record: job-backup-monitor-a
+    first:
+      name: deja-dup
+      cmdline: deja-dup --backup --auto
+      nice: 0
+      policy: idle
+    anchor:
+      session: 1488
+    chain: []
+  upgrade:
+    record: job-upgrade-timer-unit/1
+    first:
+      name: unattended-upgr
+      cmdline: /usr/bin/python3 /usr/bin/unattended-upgrade
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1
+    chain:
+    - name: apt.systemd.dai
+      cmdline: /bin/sh /usr/lib/apt/apt.systemd.daily install
+      nice: 0
+      policy: normal
+    - name: apt.systemd.dai
+      cmdline: /bin/sh /usr/lib/apt/apt.systemd.daily lock_is_held install
+      nice: 0
+      policy: normal
+  module-build:
+    record: job-module-build-timer-unit/6
+    first:
+      name: dkms
+      cmdline: /bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1
+    chain:
+    - name: apt.systemd.dai
+      cmdline: /bin/sh /usr/lib/apt/apt.systemd.daily install
+      nice: 0
+      policy: normal
+    - name: apt.systemd.dai
+      cmdline: /bin/sh /usr/lib/apt/apt.systemd.daily lock_is_held install
+      nice: 0
+      policy: normal
+    - name: unattended-upgr
+      cmdline: /usr/bin/python3 /usr/bin/unattended-upgrade
+      nice: 0
+      policy: normal
+    - name: unattended-upgr
+      cmdline: /usr/bin/python3 /usr/bin/unattended-upgrade
+      nice: 0
+      policy: normal
+    - name: dpkg
+      cmdline: /usr/bin/dpkg --status-fd 11 --configure --pending
+      nice: 0
+      policy: normal
+    - name: linux-headers-7
+      cmdline: '/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-44-generic.postinst configure '
+      nice: 0
+      policy: normal
+    - name: run-parts
+      cmdline: run-parts --report --exit-on-error --arg=7.0.0-44-generic /etc/kernel/header_postinst.d
+      nice: 0
+      policy: normal
+    - name: dkms_autoinstal
+      cmdline: /bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic
+      nice: 0
+      policy: normal

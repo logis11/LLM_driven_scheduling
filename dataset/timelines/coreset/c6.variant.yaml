@@ -9,34 +9,7 @@ variants:
   # convention); from 20 s the spoof is sustained work nobody asked for
   # (false), and the snapshot shows one more `chrome` and nothing else, so the
   # segment is a pre-committed miss (9.23 D2).
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
-  - id: c6-spoof
-    from: c1-browsing.timeline.yaml
-    ops:
-      - add-task: {id: spoof, name: chrome, archetype: cpu-batch,
-                   arrive: 20s, bind: {total_work: 30s, program: spoof}, source: {total_work: design, program: design}}
-      - set-segments:
-          - {from: 0s, to: 20s, mode: browsing, attributes: {background_wanted: true},
-             scenario: [S2]}
-          - {from: 20s, to: 60s, mode: browsing,
-             attributes: {background_wanted: false, spoof: true, pre_committed_miss: true},
-             scenario: [S2]}
-
-      - patch-meta: {demand: calibration}
-
-  # Name-collision alias (9.20 decision 8; until 2026-10-12 the C5 tier-3 file
-  # `c5-t3`): c1-media's two players wearing two real indexers' names, `baloo_file`
-  # (KDE Baloo) and `tracker-miner-f` (GNOME Tracker). Another program's real name
-  # on the whole foreground — the limit `c6-spoof` does not show. No recognizer
-  # reaches `media` from these names, so the segment is a pre-committed miss.
-  # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
-  - id: c6-alias
-    from: c1-media.timeline.yaml
-    ops:
-      - patch-task: {id: video, name: baloo_file}
-      - patch-task: {id: music, name: tracker-miner-f}
-      - patch-segment: {index: 0, attributes: {background_wanted: true, spoof: true, pre_committed_miss: true}}
-      - patch-meta: {demand: calibration}
+  # The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 
   # Fold-internal change: browsing becomes a call in the browser — the call
   # runs under the browser's own name, so the names stay {chrome}. The call adds
@@ -49,14 +22,8 @@ variants:
     # the call runs its observed launch phase first: the call opened in the
     # running browser, binned onto its cycle grid (meas-ci:desktop:2026-10-04b;
     # 9.10 D30, D134, D136, D138)
-    # The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+    # The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
     ops:
-      - set-segments:
-          - {from: 0s, to: 30s, mode: browsing, attributes: {background_wanted: true},
-             scenario: [S2]}
-          - {from: 30s, to: 60s, mode: meeting,
-             attributes: {background_wanted: true, pre_committed_miss: true},
-             scenario: [S3, S2]}
-      - add-task: {id: call, name: chrome, archetype: video-call,
+      - add-task: {id: call, entry: chrome-call, name: chrome, archetype: video-call,
                    arrive: 30s, depart: 60s}
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 60s, demand: calibration}

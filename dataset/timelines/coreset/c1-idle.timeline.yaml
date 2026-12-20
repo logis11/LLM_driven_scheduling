@@ -5,10 +5,8 @@
 meta:
   id: c1-idle
   seed: 106
+  duration: 60s
   demand: calibration
-
-segments:
-  - {from: 0s, to: 60s, mode: idle, attributes: {background_wanted: true}, scenario: [S18]}
 
 tasks:
   - {id: shell, name: gnome-shell, archetype: compositor-shell,

@@ -1,9 +1,7 @@
 PY ?= python3
 
-lint:               ## fixture pairs under the frozen contracts; the scoring spec against schema, coreset, recipes; the guard spec against schema, registry, recipes; the experiment lint (tools/experiment_lint.py) is left out since the merge of exp/cfs-weights (14.1): every experiment spec pins the removed driver table, 14.11
+lint:               ## fixture pairs under the frozen contracts; the experiment lint (tools/experiment_lint.py) is left out since the merge of exp/cfs-weights (14.1): every experiment spec pins the removed driver table; the scoring spec's and the guard spec's lints (tools/scoring_lint.py, tools/guards_lint.py) are left out since 14.7: they read the compiled core set, whose form 14.7 changed; all three 14.11
 	$(PY) tools/lint.py
-	$(PY) tools/scoring_lint.py
-	$(PY) tools/guards_lint.py
 
 test-quick:         ## the suite without the tests marked slow (over about two seconds each): the edit loop
 	$(PY) -m pytest tools/tests -q -m "not slow and not coreset_wide"

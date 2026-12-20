@@ -8,20 +8,17 @@
 # policy — 2 s + its CPU and blocks + the editor's CPU as compiled under the
 # file's seed — so the turnaround term reads a finished job and the segment
 # keeps its length (D78's form).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-render
   seed: 113
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: render,
-     attributes: {background_wanted: true, initiated: user}, scenario: [S7]}
-
 tasks:
-  - {id: editor, name: kdenlive, archetype: video-editor,
+  - {id: editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 0s, depart: 60s}
-  - {id: bulk, name: kdenlive_render, archetype: cpu-batch, arrive: 2s,
+  - {id: bulk, name: kdenlive_render, archetype: cpu-batch, entry: export, arrive: 2s,
      bind: {total_work: whole, program: kdenlive_render},
      source: {total_work: "meas-ci:background:2026-10-03c", program: [kdenlive, "meas-ci:background:2026-10-03c"]}}
 

@@ -9,16 +9,8 @@
 # values and described structure, never field names):
 #   - top-level key = archetype id
 #   - `category_source`: the Tier-1 ground of the entry's existence — `meas`
-#     (a behavior class observed in our measurement of a named program), or
-#     the published characterization the entry rests on (`lavd-ossna24` for
-#     `game-task-chain`; archetype-plan §2)
-#   - `declared_class`: the scheduling class the program declares for itself
-#     (9.11 D4–D6, D16; 9.13): `normal`, or `idle` where the program sets
-#     SCHED_IDLE on itself (`file-indexer`, `incremental-backup`); batch and
-#     real-time values are added only when an entry carries work in that
-#     class. Required on every entry, no default. The compiler copies it onto
-#     every task that binds the entry and onto every spawned child from the
-#     child entry; a task's class is its entry's, never read from its name
+#     (a behavior class observed in our measurement of a named program;
+#     archetype-plan §2)
 #   - `pattern.program`: program over the six grammar primitives
 #     (RUN/SLEEP/TIMER/WAIT/WAKE/FORK+EXIT), referencing `params` by name
 #   - `params`: every numeric is a distribution object
@@ -57,7 +49,7 @@
 #     task's timer channel with no deadline (D74). The playback and call
 #     entries carry instead one periodic job per medium cycle — a constant
 #     `period` and a measured per-cycle `cycle_run` (D75); TIMER, with its
-#     period-implicit deadline, is theirs and the game chain's alone. The measured session and system
+#     period-implicit deadline, is theirs alone. The measured session and system
 #     processes (9.9) carry `components` alone, one per process instance and
 #     thread comm (`<instance>/<comm>`) where one task holds several processes
 #     of a program
@@ -71,7 +63,7 @@
 #   - `threads` (13.3; the 13.3 spec, decisions 4–10 and 16): an entry that
 #     replays its recorded threads — the interactive, playback and desktop
 #     applications, GNOME Shell, and the batch jobs of HandBrake, 7-Zip,
-#     Déjà Dup, SteamCMD and `cpu-batch`'s `kdenlive_render` binding — names
+#     Déjà Dup and `cpu-batch`'s `kdenlive_render` binding — names
 #     its per-thread streams (dataset/thread-streams.yaml, fetched into
 #     dataset/threads/). The compiler makes one task per recorded thread from
 #     them (wlc/threads.py); the entry's pattern and its other params — the
@@ -92,7 +84,6 @@ archetypes:
 
   office-writer:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -132,7 +123,6 @@ archetypes:
 
   code-editor:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -267,7 +257,6 @@ archetypes:
 
   mail-client:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -511,7 +500,6 @@ archetypes:
 
   web-browser:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -747,7 +735,6 @@ archetypes:
 
   image-editor:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -814,7 +801,6 @@ archetypes:
 
   video-editor:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # merged event stream, explicit at compile time (D9): replayed stimulus in focus windows (D18) + components (D16), each own wake on the timer or event channel by its origin (timer wakes by origin, decision 4)
@@ -931,7 +917,6 @@ archetypes:
 
   video-player:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # one periodic job per medium cycle, its deadline the next cycle's start (D74, D75)
@@ -962,7 +947,6 @@ archetypes:
 
   audio-player:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # one periodic job per medium cycle, its deadline the next cycle's start (D74, D75)
@@ -993,7 +977,6 @@ archetypes:
 
   video-call:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # one periodic job per medium cycle, its deadline the next cycle's start (D74, D75)
@@ -1024,7 +1007,6 @@ archetypes:
 
   renderer-hidden:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
@@ -1080,7 +1062,6 @@ archetypes:
 
   chat-client:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
@@ -1172,160 +1153,8 @@ archetypes:
     modeling_notes: >-
       13.3, the correction answering 13.2's audit (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`), whose verdict on the entry is defect — two or more threads runnable in 40–41 % of its runnable time, its busy stretches chains of threads waking each other: the compiler reads the entry's recorded threads, the `threads` param — one task per recorded thread, each its own stream from a seed-drawn pooled repeat, its idle phase over its lifetime, a task arriving mid-file first replaying a pooled launch, every wake at its recorded time (13.3 changelog D1, D2, D9, D12–D14, D16, D24, D27, D41). Its pattern and its other params describe the pooled repeats and are not compiled (the 13.3 spec, decision 16). The pooled model, as compiled before 13.3: Per-application archetype (9.5 D2): one task carries the whole process tree merged (9.5 D14). Timer components are per thread comm (9.5 D16), each sampled from its measured gap and run quantiles (9.5 D17) over the task's lifetime and merged into one explicit event stream at compile time (9.5 D9); the pooled residual stands for the comms below the coverage cut. No focus_components and no stimulus: the state is unattended by construction (D10). Untraced control (the 9.5 untraced-control spec): six jobs each ran every carried phase but the launch phase (9.10 D133, after the 2026-09-27 control) twice, traced under `perf sched record` and untraced, read by the 95 % interval of the per-job ratios, untraced over traced; 12 intervals read, about 0.6 differences by chance alone. Perf's effect on the carried values, which stay the traced ones — idle phase: `Chrome_ChildIOT` run mean 0.931 (0.910–0.952), `Chrome_IOThread` run mean 0.843 (0.809–0.877), `ThreadPoolForeg` run mean 0.909 (0.861–0.958), `ThreadPoolServi` run mean 0.880 (0.807–0.952). The second idle run wakes `Chrome_IOThread` and `Chrome_ChildIOT` about 3–4 % more than the first, traced or not; the control ran Element 1.12.29, the carried pool 1.12.28.
 
-  game-client:
-    category_source: meas
-    declared_class: normal
-    pattern:
-      program:
-        - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
-            - WAIT: timer
-            - RUN: event
-    params:
-      # 13.3: the entry replays its recorded threads (wlc/threads.py) — one task per thread, each its own stream from
-      # the 12 pooled repeats, its shown phase over its lifetime, a task arriving mid-file first replaying one of the 5
-      # pooled launches; the `steam` client's main thread is the one the focus names (dataset/thread-streams.yaml;
-      # the 13.3 spec, decisions 9 and 23; changelog D1, D13, D27, D28)
-      threads:
-        {entry: game-client, deliver: [steam, 0, steam, 0], sampling: per-task, source: "meas-ci:desktop:2026-09-20"}
-      launch:
-        {stream: launch-game-client, sampling: per-task, source: "meas-ci:desktop:2026-10-04b"}
-      components:
-        - comm: "steamwebhelper"
-          threads: [4, 6]
-          wakes_per_s: 70.658
-          gap: {dist: quantiles, p: [269, 586, 4906, 16132, 16155, 16164, 16178, 16197, 16241, 16867], min: 4, max: 549203, means: [112.714, 448.098, 2432.347, 12484.842, 16148.34, 16158.695, 16168.101, 16186.362, 16212.948, 16308.36, 32679.047], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [15, 37, 48, 58, 62, 69, 97, 114, 221, 313], min: 4, max: 40935, means: [10.975, 21.725, 45.85, 52.71, 59.799, 65.268, 80.59, 104.019, 151.469, 250.922, 1470.293], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "steam"
-          threads: 3
-          wakes_per_s: 69.365
-          gap: {dist: quantiles, p: [19, 156, 169, 190, 231, 34716, 50139, 50146, 50159, 50274], min: 6, max: 599609, means: [14.915, 129.283, 163.247, 182.491, 208.976, 8706.447, 47496.393, 50142.863, 50150.874, 50176.099, 57490.504], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [11, 15, 17, 38, 49, 70, 99, 115, 144, 248], min: 4, max: 3399, means: [9.491, 13.473, 16.294, 28.764, 43.548, 58.579, 80.106, 106.632, 122.97, 176.118, 275.691], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "IPC:CSteamEngin"
-          threads: 2
-          wakes_per_s: 43.856
-          gap: {dist: quantiles, p: [43, 51, 59, 89, 16416, 49119, 49217, 49251, 49367, 50016], min: 9, max: 574587, means: [36.854, 48.079, 54.51, 74.314, 2604.87, 39237.48, 49160.352, 49233.5, 49274.694, 49762.455, 70584.845], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [12, 15, 17, 19, 40, 91, 121, 136, 163, 208], min: 4, max: 4278, means: [10.35, 13.679, 15.644, 17.857, 23.722, 71.051, 105.345, 127.849, 146.428, 176.814, 350.6], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "CJobMgr::m_Work"
-          threads: 3
-          wakes_per_s: 35.545
-          gap: {dist: quantiles, p: [12, 14, 16, 19, 39514, 49210, 49252, 49289, 49926, 54957], min: 7, max: 565177, means: [11.832, 13.397, 15.148, 16.824, 14678.233, 48338.174, 49229.365, 49266.636, 49619.298, 50050.282, 92446.737], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [6, 8, 8, 10, 15, 24, 29, 32, 52, 70], min: 5, max: 435, means: [5.959, 7.074, 8, 8.947, 12.512, 18.233, 26.682, 30.567, 37.917, 57.155, 135.781], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "Compositor"
-          threads: 1
-          wakes_per_s: 18.573
-          gap: {dist: quantiles, p: [10, 11, 13, 93, 231, 15894, 198917, 374937, 382209, 383630], min: 9, max: 599680, means: [9.71, 10.829, 12.523, 38.41, 168.194, 4425.563, 112886.266, 335033.089, 378721.042, 382900.039, 407526.015], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [4, 5, 6, 20, 48, 79, 126, 153, 203, 285], min: 4, max: 555, means: [4, 4.782, 5.601, 10.841, 32.392, 60.392, 97.323, 142.027, 169.54, 243.082, 314.381], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "Chrome_ChildIOT"
-          threads: [3, 4]
-          wakes_per_s: 13.406
-          gap: {dist: quantiles, p: [52, 80, 93, 123, 380, 15693, 568542, 576178, 581326, 582224], min: 14, max: 701045, means: [36.89, 69.904, 86.701, 104.454, 207.882, 4648.535, 105059.062, 572393.234, 578867.665, 581810.092, 584756.815], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [15, 17, 20, 23, 29, 34, 49, 53, 73, 89], min: 8, max: 776, means: [13.859, 16.388, 18.547, 21.515, 25.999, 31, 40.2, 50.864, 59.792, 78.448, 171.91], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "VizCompositorTh"
-          threads: 1
-          wakes_per_s: 10.529
-          gap: {dist: quantiles, p: [137, 240, 265, 722, 14142, 17147, 554733, 560406, 564252, 565020], min: 35, max: 1161589, means: [99.449, 203.46, 255.588, 386.704, 4176.637, 16444.305, 224712.502, 557680.565, 562415.594, 564635.793, 575199.234], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [25, 28, 32, 37, 63, 93, 203, 220, 245, 282], min: 18, max: 1079, means: [23.451, 26.879, 30.169, 33.914, 48.616, 76.36, 134.152, 210.99, 230.633, 255.623, 459.648], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "CNet Encrypt:0"
-          threads: 2
-          wakes_per_s: 8.0279
-          gap: {dist: quantiles, p: [6338, 15997, 21021, 30544, 122216, 215466, 228969, 233578, 243557, 250079], min: 9, max: 772268, means: [1852.777, 11015.102, 17963.698, 25560.402, 89627.166, 158859.839, 224326.322, 231843.018, 238348.935, 246059.287, 263010.724], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [8, 10, 11, 14, 16, 18, 20, 22, 28, 36], min: 4, max: 176, means: [7.059, 9.291, 10.724, 12.69, 15.141, 17.07, 18.497, 20.76, 24.763, 30.631, 44.598], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "CHTTPClientThre"
-          threads: 2
-          wakes_per_s: 8.0158
-          gap: {dist: quantiles, p: [1854, 7483, 13419, 39449, 118415, 210080, 236394, 242554, 247776, 250108], min: 9, max: 774024, means: [432.49, 4886.232, 10926.761, 23036.087, 78374.969, 170747.5, 226722.027, 238992.965, 245026.302, 249383.552, 267904.925], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [8, 10, 11, 14, 16, 17, 19, 21, 28, 146], min: 4, max: 533, means: [7.329, 9.395, 10.713, 12.401, 14.877, 16.769, 18.092, 19.685, 23.563, 43.61, 245.953], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "ThreadPoolForeg"
-          threads: [5, 8]
-          wakes_per_s: 6.0843
-          gap: {dist: quantiles, p: [10, 11, 13, 15, 19389, 567769, 577744, 580724, 582905, 599777], min: 4, max: 1179227, means: [9.534, 10.751, 11.783, 13.591, 3600.704, 77409.574, 572776.093, 579331.227, 581802.304, 592656.519, 613137.241], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [4, 5, 6, 7, 16, 23, 28, 39, 66, 453], min: 3, max: 3702, means: [3.993, 4.876, 5.463, 6.175, 9.735, 18.966, 24.716, 31.85, 45.927, 141.835, 957.687], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "residual"
-          comms: ["CSystemManager:", "CHTTPCacheFileT", "CSteamControlle", "IPC:CServiceEng", "CGamepadAPITask", "HangWatcher", "SteamUIWatchdog", "SteamEngineWatc", "Chrome_IOThread", "IOCP Thread 0", "CFileWriterThre", "MemoryInfra", "ThreadPoolServi", "GpuWatchdog", "CacheThread_Blo", "libusb", "ThreadPoolSingl", "HTMLController ", "srt-logger", "WebCrypto"]
-          threads: [24, 28]
-          wakes_per_s: 13.109
-          gap: {dist: quantiles, p: [91, 3852, 10230, 26228, 60125, 115779, 168540, 197571, 236300, 248918], min: 5, max: 573045, means: [27.586, 1668.683, 6896.702, 18191.079, 42678.152, 85141.148, 140301.51, 182279.232, 214806.036, 242709.255, 253212.355], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [9, 12, 13, 16, 18, 30, 40, 59, 164, 489], min: 3, max: 1778, means: [6.951, 10.66, 12.564, 14.858, 17.074, 22.694, 34.254, 46.714, 86.644, 201.039, 755.92], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        # 10 comms cover 95.6 % of 297.169 timer-caused wakes/s (9.5 D16, target 95 %); the rest pooled as `residual`
-        - comm: "CSystemManager:"
-          channel: event
-          threads: 1
-          wakes_per_s: 1.0037
-          gap: {dist: quantiles, p: [166, 188, 203, 238, 500232, 2018800, 2020415, 2021122, 2022194, 2023204], min: 144, max: 2026443, means: [156.273, 182.244, 194.449, 223.913, 1799.296, 1962845.346, 2019515.363, 2020765.853, 2021542.985, 2022543.086, 2023764.769], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [44, 49, 53, 58, 67, 73, 81, 84, 90, 106], min: 6, max: 120, means: [33.484, 46.341, 51.332, 55.97, 61.845, 70.139, 76.842, 82.01, 85.824, 95.51, 109.874], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "IPC:CSteamEngin"
-          channel: event
-          threads: 2
-          wakes_per_s: 0.64
-          gap: {dist: quantiles, p: [29, 113, 301, 1379735, 1971602, 2019606, 2021021, 2021594, 2022468, 2023179], min: 8, max: 2023646, means: [17.802, 69.27, 194.201, 557576.79, 1892393.359, 2002170.442, 2020301.146, 2021289.208, 2021931.139, 2022748.153, 2023407.797], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [11, 15, 16, 17, 20, 25, 55, 91, 136, 196], min: 4, max: 1371, means: [8.873, 14.318, 15.954, 16.94, 18.91, 22.26, 31.887, 71.76, 111.998, 153.546, 534.078], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "steam"
-          channel: event
-          threads: 3
-          wakes_per_s: 0.10181
-          gap: {dist: quantiles, p: [9, 10, 18, 139, 569, 11066477, 34000169, 49673439, 79553550, 147874236], min: 8, max: 223204433, means: [8.864, 9.568, 14.158, 45.351, 194.034, 3827804.973, 21189194.047, 40434709.101, 62662306.831, 103984445.592, 223204433], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [4, 4, 8, 14, 38, 60, 84, 107, 135, 257], min: 4, max: 512, means: [4, 4, 5.533, 10.542, 27.424, 47.629, 70.048, 95.207, 118.86, 160.768, 512], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "steamwebhelper"
-          channel: event
-          threads: [1, 3]
-          wakes_per_s: 0.090833
-          gap: {dist: quantiles, p: [11, 90, 2218, 73053, 5338706, 15090095, 30599010, 42408594, 63885190, 90034884], min: 9, max: 90194362, means: [10.083, 33.351, 600.055, 18459.998, 2489263.076, 9570043.3, 22047531.373, 36657315.208, 52162698.798, 74987307.032, 90194362], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [5, 20, 39, 48, 58, 77, 104, 142, 246, 393], min: 4, max: 398, means: [4.083, 11.594, 28.581, 45.07, 52.55, 67.239, 89.316, 114.532, 190.267, 341.102, 398], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "ThreadPoolForeg"
-          channel: event
-          threads: [3, 4]
-          wakes_per_s: 0.088889
-          gap: {dist: quantiles, p: [10, 12, 47, 97, 126, 268, 51387281, 109001237, 120055831, 120058956], min: 9, max: 120059042, means: [9.531, 11.016, 21.594, 82.094, 111.531, 157.194, 10196731.25, 74782650.25, 119518278.805, 120058172.347, 120059042], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [3, 3, 4, 4, 5, 7, 43, 85, 161, 215], min: 3, max: 237, means: [3, 3, 3.969, 4, 4.619, 5.675, 17.021, 63.531, 113.312, 184.986, 237], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "CJobMgr::m_Work"
-          channel: event
-          threads: [2, 3]
-          wakes_per_s: 0.083889
-          gap: {dist: quantiles, p: [13, 15, 17, 48716, 6249336, 18976363, 32875321, 40998292, 53772245, 58602639], min: 11, max: 58618995, means: [12.172, 13.886, 15.821, 8760.687, 2722339.768, 11982684.629, 25968534.4, 36925568.404, 48328338.725, 56631807.951, 58618995], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [6, 8, 9, 14, 23, 108, 161, 187, 216, 263], min: 4, max: 272, means: [5.007, 7.175, 8.146, 10.965, 18.291, 42.735, 140.72, 175.907, 198.955, 232.037, 272], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "Compositor"
-          channel: event
-          threads: 1
-          wakes_per_s: 0.028333
-          gap: {dist: quantiles, p: [9, 10, 10, 13, 128, 364566, 111611524, 254435909, 464234241, 526965782], min: 9, max: 540601996, means: [9, 9.76, 10, 11.275, 48.275, 1051.137, 44897847.752, 174353614.392, 369489149.789, 502381167.503, 540601996], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [4, 4, 4, 6, 20, 58, 97, 140, 188, 199], min: 4, max: 199, means: [4, 4, 4, 4.784, 12.529, 39.392, 76.758, 116.882, 157.044, 198.76, 199], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "Chrome_ChildIOT"
-          channel: event
-          threads: [2, 3]
-          wakes_per_s: 0.022917
-          gap: {dist: quantiles, p: [45, 68, 96, 178, 1466, 29872141, 143656245, 251258248, 442230265, 499541806], min: 44, max: 503028419, means: [44.394, 51.932, 82, 131.152, 442.582, 5106727.606, 88343197.929, 207958690.152, 344093525.076, 493722767.754, 503028419], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [16, 18, 20, 25, 34, 78, 134, 199, 250, 263], min: 16, max: 265, means: [16, 16.833, 18.97, 22.717, 28.842, 52.473, 100.97, 162.273, 223.424, 258.872, 265], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        - comm: "residual"
-          channel: event
-          comms: ["CHTTPClientThre", "IOCP Thread 0", "VizCompositorTh", "CNet Encrypt:0", "CHTTPCacheFileT", "CSteamControlle", "Chrome_IOThread", "CFileWriterThre", "IPC:CServiceEng", "CGamepadAPITask", "HangWatcher", "srt-logger", "SteamEngineWatc", "SteamUIWatchdog", "steam:disk$0", "Controller Work", "gmain", "HTMLController ", "libusb", "threaded-ml", "libusb_event", "gdbus", "SteamUpdater", "SteamUdevContex", "pool-spawner"]
-          threads: [7, 30]
-          wakes_per_s: 0.087222
-          gap: {dist: quantiles, p: [11, 14, 21, 126, 16618, 11982773, 35760276, 54434787, 99405326, 247214562], min: 4, max: 259328260, means: [8.771, 12.521, 17.561, 55.987, 1867.051, 3736298.076, 23866052.361, 45277750.28, 74892124.742, 159071845.011, 259328260], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-          run: {dist: quantiles, p: [4, 5, 6, 11, 17, 45, 124, 172, 262, 329], min: 3, max: 358, means: [3.841, 4.653, 5.503, 8.325, 13.866, 28.898, 75.522, 144.076, 219.871, 286.238, 358], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        # 8 comms cover 95.9 % of 2.148 wakes/s of other origins, queued on the event channel (9.5 D16 per channel); the rest pooled as its `residual`
-      heavy_events:
-        - comm: "CHTTPClientThre"
-          run_floor_ms: 1
-          count: 62
-          span_s: 7200.0
-          rate_per_s: 0.008611
-          run: {dist: quantiles, p: [2114, 2640, 5638, 5814, 12376, 16968, 24863, 48771, 49871, 50189], min: 2016, max: 50224, means: [2016.01, 2286.238, 4679.033, 5721.364, 8435.434, 12998.695, 20752.214, 39952.35, 49644.547, 50188.681, 50224], sampling: per-iteration, source: "meas-ci:desktop:2026-09-20"}
-        # D33 (9.5 D64): 62 runs of at least 1 ms over 7200 s of shown phase, 2.0–50.2 ms, 12–18 in one burst in 4 of 12 repeats; their runs leave the component's wakes, each placed at the carried rate, the burst's clustering not carried.
-    lifetime: segment-bound
-    binding_params: []
-    scalable: []
-    validation_stats:
-      referee: meas-ci
-      run: "desktop:2026-09-20, repeats [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], runs 35506882547, 35508871434, 35510066832, 35592897185, 35593348663"
-      stats: ["shown wakes/s 298.0720\u2013301.9440", "shown cpu-share 0.01295\u20130.01755"]
-      scope: >-
-        One observation (phase decision 2; D10): the Steam desktop client, build 1788652215 (steam-installer), logged out — no account is used, and none may be (D6) — its window shown; launch-settle 900 s (D15), a 600 s shown phase, under Xvfb with openbox so the window can be minimised; on a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 6.17.0-1022-azure), the subject pinned to one CPU and the harness, page server and homeserver pinned away from it, perf sched record -a from the harness CPUs; 12 same-machine repeats, every landing pooled (D24). Not covered: a client that is logged in, holds a library, downloads, or runs behind a game — the state the gaming timelines depict (D6). Stability rule (9.5 D78): every value on the list — a table read by the mean it carries, over every repeat's samples — holds within 5 % or 1 µs except these, carried over the repeats obtained with their half-widths and ranges. Run means whose spread is the runner's speed, every thread of a repeat moving together while wake rates hold (D17, D18): `steamwebhelper` run mean 0.0695 ms ±5.3 % (0.063–0.082 ms); `steam` run mean 0.0554 ms ±10.1 % (0.044–0.068 ms); `IPC:CSteamEngin` run mean 0.0578 ms ±8.8 % (0.048–0.069 ms); `CJobMgr::m_Work` run mean 0.0175 ms ±5.8 % (0.015–0.02 ms); `VizCompositorTh` run mean 0.0818 ms ±5.6 % (0.066–0.089 ms); `IPC:CSteamEngin [event]` run mean 0.0291 ms ±5.6 % (0.026–0.035 ms); `ThreadPoolForeg [event]` run mean 0.0157 ms ±7.3 % (0.013–0.019 ms); `residual` run mean 0.0268 ms ±5.5 % (0.0221–0.029 ms). Their runs hold 32.4 %, 25.3 %, 16.7 %, 4.1 %, 5.7 %, 0.1 %, 0.0 % and 2.3 % of the phase's CPU, 86.6 % together (D37). A rare event within a run (9.5 D64; D33): `CHTTPClientThre`'s runs of 1 ms or more — 62 over the 12 repeats' 7200 s, 2.0–50.2 ms, 12–18 in one burst within 2.8 s in 4 of the repeats (4, 5, 6, 12), 1.5–594.9 s into the phase — leave the component, which is read without them, and are carried as a stated event at their rate, 0.008611 a second; the burst's clustering is not carried. Event parts whose spread lies in part within one run, their values carried together (9.5 D57 as D21 extends it; timer wakes by origin, decision 14): `steam [event]` wake rate 0.1018 wakes/s ±30.0 % (0.05167–0.1733 wakes/s), gap mean 9823 ms ±30.0 % (5769–19355 ms), run mean 0.0428 ms ±12.3 % (0.034–0.063 ms); within one run its wake rate ±79.3 % (0.075–0.650 a second over 600 s windows of the probe every 60 s), across the repeats ±54.1 %; 31–104 wakes a phase; `steamwebhelper [event]` wake rate 0.0908 wakes/s ±23.9 % (0.06–0.1867 wakes/s), gap mean 11.0 s ±23.9 % (5.4–16.7 s), run mean 0.0688 ms ±7.6 % (0.056–0.087 ms); within one run its wake rate ±63.2 % (0.088–0.392 a second, the same windows), across the repeats ±51.4 %; 36–112 wakes a phase; `CJobMgr::m_Work [event]` wake rate 0.0839 wakes/s ±9.7 % (0.06833–0.1033 wakes/s), gap mean 11.9 s ±9.7 % (9.7–14.6 s), run mean 0.0579 ms ±5.3 % (0.049–0.063 ms); within one run its wake rate ±35.8 % (0.088–0.187 a second, the same windows), across the repeats ±20.4 %; 41–62 wakes a phase; `Compositor [event]` wake rate 0.0283 wakes/s ±36.0 % (0.003333–0.06167 wakes/s), gap mean 35.3 s ±36.0 % (16.2–300.0 s), run mean 0.0397 ms ±18.1 % (0.025–0.071 ms); within one run its wake rate ±32.2 % (0.033–0.065 a second, the same windows), across the repeats ±89.7 %; 2–37 wakes a phase; `Chrome_ChildIOT [event]` wake rate 0.0229 wakes/s ±24.3 % (0.01–0.03667 wakes/s), gap mean 43.6 s ±24.3 % (27.3–100.0 s), run mean 0.0603 ms ±11.6 % (0.046–0.091 ms); within one run its wake rate ±86.9 % (0.007–0.095 a second, the same windows), across the repeats ±57.1 %; 6–22 wakes a phase; `residual [event]` wake rate 0.0872 wakes/s ±39.4 % (0.04–0.2383 wakes/s), gap mean 11.5 s ±39.4 % (4.2–25.0 s), run mean 0.0427 ms ±16.3 % (0.0322–0.0552 ms); within one run its wake rate ±87.6 % (0.052–0.778 a second, the same windows), across the repeats ±71.3 %; 24–143 wakes a phase. Each class was taken after its values were seen failing, once the wakes were split by origin (D28). Measured beside it, shown against minimised (D5): wake rate 299.316 against 244.386 (1.225×), the comparison D5 rests on; the CPU share ratio, 1.27×, is reported with its spread and no effect rests on it (D18). Values are this software on this machine, not desktop truth (9.5 D10). Corrected in 13.3 (13.3 changelog D1, D2, D9, D12–D14, D16, D24, D27, D28, D41): the entry replays its recorded threads; 13.2's audit gave its merge the verdict defect in demand at once only. The values above describe the pooled repeats and are not compiled (the 13.3 spec, decision 16).
-    modeling_notes: >-
-      13.3, the correction answering 13.2's audit (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`), whose verdict on the entry is defect in demand at once only — two or more threads runnable in 15 % of its steady phase: the compiler reads the entry's recorded threads, the `threads` param — one task per recorded thread, each its own stream from a seed-drawn pooled repeat, its shown phase over its lifetime, a task arriving mid-file first replaying a pooled launch, every wake at its recorded time; the focus names the `steam` client process (13.3 changelog D1, D2, D9, D12–D14, D16, D24, D27, D28, D41). Its pattern and its other params describe the pooled repeats and are not compiled (the 13.3 spec, decision 16). The pooled model, as compiled before 13.3: Per-application archetype (9.5 D2): one task carries the whole process tree merged (9.5 D14). Timer components are per thread comm (9.5 D16), each sampled from its measured gap and run quantiles (9.5 D17) over the task's lifetime and merged into one explicit event stream at compile time (9.5 D9); the pooled residual stands for the comms below the coverage cut. No focus_components and no stimulus: the state is unattended by construction (D10). Untraced control (the 9.5 untraced-control spec): six jobs each ran every carried phase but the launch phase (9.10 D133, after the 2026-09-27 control) twice, traced under `perf sched record` and untraced, read by the 95 % interval of the per-job ratios, untraced over traced; 22 intervals read, about 1.1 differences by chance alone. Perf's effect on the carried values, which stay the traced ones — shown phase: `CJobMgr::m_Work` run mean 0.857 (0.778–0.935), `Chrome_ChildIOT` run mean 0.871 (0.844–0.899) and wake rate 0.996 (0.993–1.000), `Compositor` run mean 0.952 (0.915–0.988) and wake rate 0.979 (0.973–0.985), `ThreadPoolForeg` run mean 0.816 (0.746–0.886) and wake rate 1.076 (1.013–1.139), `VizCompositorTh` run mean 0.972 (0.947–0.998) and wake rate 0.988 (0.977–0.998), `steamwebhelper` wake rate 0.996 (0.993–0.999).
-
   cpu-batch:
     category_source: meas
-    declared_class: normal
     pattern:
       constructor: batch-loop      # D21: a run between voluntary blocks, then the block that followed it
       program:
@@ -1417,7 +1246,7 @@ archetypes:
       one task: runs pooled over its threads, blocks the program's own off-CPU time, so the task alternates the
       threads' long and short runs in one sequence and cannot show a main thread demoted while its workers keep
       their level (D22). `total_work` binds in the timeline; a file binding `python3` binds its measured CPU
-      total, the whole job (9.10 D17). The `chrome` spoof is one uninterrupted RUN by construction (D7). The
+      total, the whole job (9.10 D17). The
       `python3` binding is PyTorch's basic MNIST example, an actual training run on the CPU (9.10 D12, D85); its
       process shows `python`, the name the venv executes (9.10 D84). Tracker's index, bound here as `tracker` until 9.10, is the entry `file-indexer`, measured as
       a first index of a home (9.10 D70); the rescan this entry carried, read from the miner's first schedule-in to
@@ -1433,7 +1262,6 @@ archetypes:
 
   compiler-child:
     category_source: meas
-    declared_class: normal
     pattern:
       program:                 # D19: one object job, six members forked together, woken in D2's order; the
         # compiler builds the members (a spawned child has no spawn table of its own), so this states their shape
@@ -1507,7 +1335,6 @@ archetypes:
 
   build-orchestrator:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # consumes the pre-sampled spawn table, six entries per object job (D19)
@@ -1554,7 +1381,6 @@ archetypes:
 
   module-build-orchestrator:
     category_source: meas
-    declared_class: normal
     pattern:
       constructor: module-build   # 9.10 D52-D57: the measured jobs in their order, then the serial tail
       program:
@@ -1624,7 +1450,6 @@ archetypes:
 
   module-compiler-child:
     category_source: meas
-    declared_class: normal
     pattern:
       # 9.10 D53, D55: the build's job kinds, each one process tree (a member id, or {member id: [children]},
       # children in fork order); `letters` code the kinds in the orchestrator's job_order; `names` the members' comms
@@ -1793,7 +1618,6 @@ archetypes:
 
   file-archiver:
     category_source: meas
-    declared_class: normal
     pattern:
       constructor: batch-loop      # 9.7 D29
       program:
@@ -1857,118 +1681,10 @@ archetypes:
       1 246–1 575 wakes at 0.40–0.74 ms in repeats 3, 4 and 5 — for a cause not identified (D23). It describes a
       cached file set (D8); the cold figures are in the campaign results.
 
-  game-download: &game-download
-    category_source: meas
-    declared_class: normal
-    pattern:
-      constructor: batch-loop      # 9.7 D29
-      program:
-        - loop:                    # until total_work of CPU is spent
-            - RUN: steamcmd_run
-            - SLEEP: steamcmd_block
-        - EXIT: {}
-    params:                        # D29: the program's runs, pooled over its threads, and the block after each
-      threads: {entry: game-download, blocks: recorded-time, sampling: per-task, source: "meas-ci:background:2026-09-19"}   # 13.3 D37
-      steamcmd_run:
-        {dist: quantiles, p: [6, 6, 6, 12, 23, 29, 39, 59, 424, 4061], min: 0, max: 62812110, means: [5.945, 6, 6, 8.759, 17.403, 26.162, 32.625, 45.724, 142.399, 1191.913, 126337.235], sampling: per-iteration, source: "meas-ci:background:2026-09-19"}
-      steamcmd_block:
-        {dist: quantiles, p: [0, 0, 0, 0, 0, 0, 0, 0, 246, 834], min: 0, max: 50082, means: [0, 0, 0, 0, 0, 0, 0, 0, 66.739, 419.634, 2860.139], sampling: per-iteration, source: "meas-ci:background:2026-09-19"}
-    lifetime: finite
-    binding_params: [total_work]
-    scalable: []
-    validation_stats:
-      referee: meas-ci
-      run: "background:2026-09-19; repeats [1-20, 22, 24-31, 34]"
-      stats: ["run between voluntary blocks mean 162.7 us (+-2.21 %), block per run mean 9.31 us (+-0.90 us, inside the 1 us floor)",
-              "share of runs followed by a block 0.019-0.051",
-              "CPU over the job 0.907-0.958: 697-761 s of CPU in 760-822 s",
-              "83-84 threads, one component (D28)",
-              "reported, not carried: network wait 220.6 us (+-4.18 %), bytes per wake 3 937 B (+-3.56 %), run per wake 162.7 us",
-              "10.59-10.68 GB received at a byte-weighted median of 115.3-115.8 Mbps payload",
-              "tracing check (D15 b, D36): untraced against traced, CPU total 0.975 (0.970-0.981) and duration 0.991 (0.988-0.995) over the per-repeat ratios — differences"]
-      scope: >-
-        One observation (phase decision 2; 9.7 D2, D4, D10–D12): SteamCMD (build 1788292693) logged in anonymously,
-        installing the Team Fortress 2 Dedicated Server depot (app 232250, build 24245063) fresh — 10.4 GB
-        downloaded, 14.9 GB installed — over a link shaped at 121.0 Mbps, the byte-weighted median of Valve's
-        per-country download rates (D11), with an `htb` root and an `fq_codel` leaf at the kernel's defaults (D25).
-        Pinned to one CPU of a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 6.17.0-1022-azure),
-        the rest of the machine idealised; the runner's agent processes share the measured CPU outside the process
-        tree; no human and no desktop session. `perf sched record -a` from the harness CPUs and a taskstats listener
-        on the measured CPU, with `perf trace` on its socket calls. 30 same-machine repeats under the machine gate;
-        the stability rule holds (D19, D29). Four repeats are left out: 21 ran unshaped (D27), 23 was wrongly launched
-        (D27), 32's and 33's check phases failed (D32, D33). The link is design, not a population-representative link:
-        `fq_codel` holds queue delay at its 5 ms target, so the per-wake pattern follows that setpoint, and no source
-        here establishes that consumer equipment manages its queue this way; the link's delay is the runner's own path
-        to Valve's servers, neither controlled nor recorded (D10, D25). Those paths differ: the repeats split by
-        the Steam site the runner drew — 14 west (`sea1`, `lax1`, `lax2`), 13 east (`iad1`, `atl3`), 3 central
-        (`ord1`) — and the region holds 64 % of the variance of network wait (west 202.2 us, central 220.8, east
-        246.0) and 45 % of the block per run (7.73, 9.36, 11.28 us). Values are this software on this machine, not
-        desktop truth (9.5 D10).
-        Corrected in 13.3 (13.3 changelog D9, D29–D33, D37): the entry replays its recorded threads; 13.2's audit gave
-        its merge the verdict defect. The values above describe the pooled repeats and are not compiled (the 13.3
-        spec, decision 16).
-    modeling_notes: >-
-      13.3, the correction answering 13.2's audit (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`),
-      whose verdict on the entry is defect — two or more threads runnable in 93–94 % of busy time (mean 2.65), where
-      the merged task asked for one: the compiler reads the entry's recorded threads, the `threads` param — SteamCMD's
-      untraced install as its recording holds it: one task per recorded thread of one seed-drawn pooled repeat of the
-      job, a recorded wake between two threads of the job a `WAKE`, every other block ending at its recorded time from
-      the job's arrival, each thread exiting after its last run; `total_work` whole replays the repeat whole, a
-      fraction of whole or a duration cuts it in the record's order; the job's terms its instance's (13.3 changelog
-      D9, D29–D33, D37). Its pattern and its other params describe the pooled repeats and are not compiled (the 13.3
-      spec, decision 16). The pooled model, as compiled before 13.3:
-      The class is what the measurement shows (D1, D4): a chunked download that keeps its CPU 91-96 % busy at a
-      consumer rate, fetching ~1 MB chunks, decrypting, decompressing and writing them. The task is `cpu-batch`'s
-      batch loop (D29) — a run drawn from SteamCMD's runs between voluntary blocks, pooled over its threads, then
-      the block that followed such a run — until `total_work` of CPU is spent; `total_work` is scenario design and
-      binds in the timeline (D13 (v)). The block is zero after 95-98 % of runs: another thread of the program runs
-      on, and the loop emits those runs as one RUN. One task, one component (D28): the two content-update threads'
-      long runs (about 71 % of the CPU in runs of ~14 ms) and the five HTTP threads' short ones (36 % of the wakes,
-      6 % of the CPU) are flattened into one pooled table, their shape kept only in the quantiles, and the task
-      alternates them in one sequence (9.6 D22). The `steam` binding carries SteamCMD's numbers by stated
-      approximation (D4): the desktop client was not observed — it needs a logged-in account, and no Steam account
-      is used — so what it does that SteamCMD does not (its Chromium-based interface process, a game's depot rather
-      than a server's) is outside these values; SteamCMD's own connection limit is undocumented. The search records
-      hold no observation of the desktop client's download CPU at a stated rate (D4), so the direction of the error
-      is not measured; the binding is design. The archetype
-      describes a fresh install (D12); a timeline that is to show a background update needs its own measurement,
-      since no earlier public build of the app could be staged anonymously (D20). Link-model sensitivity (D25):
-      against the committed token bucket the same download's network wait is 43 % higher, its bytes per wake 35 %
-      higher and its run per wake 17 % higher, a far larger effect than 9.5 D23's stimulus sensitivity (+1 % to
-      +12 %), so the queue discipline moves this archetype more than the choice of recording moved those.
-      Tracing cost (D15 (b), D36), a stated limitation of these values: they come from the phase run under `perf
-      trace`, which records every socket read and write; beside it the same install without it spends 0.975 of the
-      program's CPU (95 % interval 0.970-0.981 over 30 repeats, 29 of them below 1) and takes 0.991 of the time
-      (0.988-0.995), so the carried runs are read under about 2.5 % more CPU than the untraced program spends. Where
-      in the runs the added CPU lands is not measured.
-
-  # The idle half of the `c2-p2a` bounding check (9.11 D6, D20, D21; 9.13): `game-download`'s tables, lifetime,
-  # scaling rule and validation record by reference — the merge key below — under the declared class `idle`.
-  game-download-idle:
-    <<: *game-download
-    declared_class: idle
-    modeling_notes: >-
-      `game-download` with the declared class `idle` in place of the measured download's `normal`; every table and the
-      validation record are the base entry's own, shared by reference, so the two entries cannot drift apart. The
-      measured download runs 75 % of its CPU at nice 10 and the rest at nice 0 (9.11 D20), a weight the task model
-      does not carry (9.11 D6); this entry and the base bracket a stock desktop's treatment of that work. Bound by
-      `c2-p2a-idle` alone — `c2-p2a` with the download rebound here — outside the judging set; 9.14's pre-registered
-      bounding check scores the two files and states the difference as the reach of the nice-10 limitation.
-      13.3, the correction answering 13.2's audit (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`),
-      whose verdict on the entry is defect — two or more threads runnable in 93–94 % of busy time (mean 2.65), where
-      the merged task asked for one: the compiler reads the entry's recorded threads, the `threads` param — SteamCMD's
-      untraced install as its recording holds it: one task per recorded thread of one seed-drawn pooled repeat of the
-      job, a recorded wake between two threads of the job a `WAKE`, every other block ending at its recorded time from
-      the job's arrival, each thread exiting after its last run; `total_work` whole replays the repeat whole, a
-      fraction of whole or a duration cuts it in the record's order; the job's terms its instance's (13.3 changelog
-      D9, D29–D33, D37). Its pattern and its other params describe the pooled repeats and are not compiled (the 13.3
-      spec, decision 16).
-
   # ---- system jobs — 9.10 unattended-upgrade campaign ---------------------
 
   package-upgrade:
     category_source: meas
-    declared_class: normal
     pattern:
       constructor: batch-loop      # 9.7 D29; 9.10 D39: over the job's whole process tree
       program:
@@ -2027,7 +1743,6 @@ archetypes:
 
   file-indexer:
     category_source: meas
-    declared_class: idle
     pattern:
       constructor: batch-loop      # 9.7 D29; 9.10 D70: over the miner's whole process tree
       program:
@@ -2088,18 +1803,11 @@ archetypes:
       the extractor's, and the name stands for the tree. One measured state serves both labels: a first login's
       index and the same work after the user's `tracker3 reset --filesystem` (D5); the registry scan, 93-106 ms, is
       first-login work a reset may not repeat (D73). Every thread of the miner and the extractor declares itself
-      background work, SCHED_IDLE at nice 19 (9.6 D17), so the entry carries the declared class `idle` (9.11 D5,
-      D6; 9.13): the task runs only when no task of another class is runnable and is preempted at once when one
-      wakes, under every algorithm. Nice is not carried. A limitation of the strict class, stated (9.11 D16): on the
-      depicted Ubuntu 24.04 desktop the miner's unit runs in `background.slice`, a separate CPU group from the
-      editor's `app.slice`, where the slice weights give it about 23 % of the CPU against the editor's while both are
-      runnable; the idle policy acts only among siblings of one group. The simulated indexer therefore interferes
-      with the editor less than the depicted desktop's does, and the headroom the indexer files can show is
-      understated. Its idle I/O class is not carried: the simulator schedules one CPU lane (9.11 D33).
+      background work, SCHED_IDLE at nice 19 (9.6 D17); the process table carries the miner's values, the desktop
+      record's (sub-task 14.7). Its idle I/O class is not carried: the simulator schedules one CPU lane (9.11 D33).
 
   video-transcoder:
     category_source: meas
-    declared_class: normal
     pattern:
       constructor: batch-loop      # 9.6 D21, D22, D25; 9.10 D97: over the encoder's threads
       program:
@@ -2161,11 +1869,10 @@ archetypes:
       threads runs on — until `total_work` of CPU is spent; `total_work` binds the measured whole, the CPU total
       above (9.10 D17). One task carries the process, so it alternates the threads' long and short runs in one
       sequence (9.6 D22). The task shows `HandBrakeCLI` (9.10 D98), the process's `comm`. Every thread runs at
-      the default policy and nice 0: the encode declares no class.
+      the default policy and nice 0: the encode sets no value on itself.
 
   incremental-backup:
     category_source: meas
-    declared_class: idle
     pattern:
       constructor: batch-loop      # 9.10 D119: over every process of the tree
       program:
@@ -2234,163 +1941,16 @@ archetypes:
       `comm` of the process the monitor starts; most of the CPU under that name is duplicity's and gpg's. The run
       between voluntary blocks pools two ways deja-dup reads duplicity's log in the dry run, after nearly every write
       or in batches, the interleaving of a pipe's writer and reader on one CPU (9.10 D122). Every process of the tree
-      runs in SCHED_IDLE and the idle I/O class, as the monitor starts it (9.10 D112), so the entry carries the
-      declared class `idle` (9.11 D5, D6; 9.13): the task runs only when no task of another class is runnable and is
-      preempted at once when one wakes, under every algorithm. Nice is not carried. The backup runs in the editor's
-      own CPU group — the monitor's autostart scope under `app.slice` — so the strict class matches the depicted
-      desktop's treatment, an idle weight of 3 against 1 024 and preemption at once (9.11 D16). Its idle I/O class
-      is not carried: the simulator schedules one CPU lane (9.11 D33). The two-monthly restore test, with a fresh cache and the password asked, about one
+      runs in SCHED_IDLE and the idle I/O class, as the monitor starts it (9.10 D112); the process table carries
+      `deja-dup`'s policy, the desktop record's, and its children inherit it (sub-task 14.7). Its idle I/O class is
+      not carried: the simulator schedules one CPU lane (9.11 D33). The two-monthly restore test, with a fresh cache and the password asked, about one
       weekly run in nine, is not depicted (9.10 D118). `file-backup`, borg's first backup into a new repository, left
       the library when the backup files bound this entry (9.10 D119).
-
-  # ---- the frame chain — grounded in lavd-ossna24 -------------------------
-
-  game-task-chain:
-    category_source: lavd-ossna24
-    declared_class: normal
-    pattern:
-      constructor: chain           # expanded at load time, interpretation-contract §6
-      program:                     # per constructed chain member; the
-        - loop:                    # wineserver member runs wineserver_run
-            - WAIT: upstream
-            - RUN: per_schedule_run
-            - WAKE: downstream
-    params:
-      wineserver_run:
-        {dist: constant, value_us: 260, sampling: per-instance,
-         source: "lavd-ossna24:s13"}
-      per_schedule_run:
-        {dist: lognormal, anchor_min_us: 260, anchor_max_us: 1650,
-         sampling: per-task, source: "lavd-ossna24:s13"}
-      frame_period:
-        {dist: constant, value_us: 16667, sampling: per-instance,
-         source: "steamos-refresh"}
-      chain_length:
-        {dist: constant, value: 16, sampling: per-instance,
-         source: "lavd-ossna24:s12"}
-      fan_width:                   # the members wineserver wakes at once; the one after them joins them
-        {dist: constant, value: 4, sampling: per-instance,
-         source: "lavd-ossna24:s16"}
-    lifetime: segment-bound
-    binding_params: [lane_share, member_names]   # 9.10 D26: the members' names, after the head and wineserver
-    scalable:
-      - fields: [chain aggregate demand]
-        rule: scale the chain's aggregate demand per frame to lane_share of
-          the lane (building-plan §5a).
-    validation_stats:
-      referee: none
-      reason: validation against LAVD would be circular — LAVD is also the
-        parameter source (stated as such, building-plan §7) — and a CI
-        runner cannot observe a Proton game's Wine, DXVK or audio structure
-        (no GPU; Proton is documented only as a tool for use with the Steam
-        client), so no own measurement referees it.
-    modeling_notes: >-
-      13.3, the correction answering 13.2's audit
-      (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`),
-      whose verdict on the entry is unsettled — valued from the literature,
-      not measured, and the compiler running the source's four parallel task
-      workers one after another: the four workers fan out from wineserver
-      and join at `dxvk-cs`, each waking it on its own `event:` channel, as
-      slide 16 of `lavd-ossna24` draws (the 13.3 spec, decision 2; 13.3
-      changelog D38); no value changed. Unsettled, a stated limit for the
-      third RQ0 gate spec (the 13.3 spec, decision 27; 13.2's audit, open
-      measurement 7): which of the game's threads are runnable together
-      within a frame, the about 40,400 wakes into `dxvk-cs` from the four
-      workers against its 30,970 out, and what wakes the workers.
-      Source: lavd-ossna24 slides 12-17 taken as one observation of an
-      unnamed game on an unnamed machine; the deck names no trace tool
-      (perf sched record is what Min's later analysis tool, VaporMark, reads,
-      as edge-lwn26 reports his LPC 2025 session); the deck's figures draw on at least three process trees and the text
-      does not say which feeds slides 12-14 (recorded decision). frame_period
-      is not in the deck: the game is modelled as display-paced at the Steam
-      Deck LCD default refresh with the 1:1 frame limit (steamos-refresh:
-      60 Hz; 16667 us is 1/60 s arithmetic) — design, ours.
-      The only entry whose topology is a parameter: the compiler's chain
-      constructor expands it into chain_length members plus the wineserver
-      member, chain_length + 1 ordinary tasks, wired from the head to the
-      last member, standing in for the source's "from a user input to
-      display update" (s17), which names no intermediate stage. The fan and
-      its join are s16's: four Task worker thr threads each wake dxvk-cs,
-      which wakes dxvk-submit (process 7781: 10,438, 9,404, 10,354 and
-      10,202 wakes from the four workers, 30,970 from dxvk-cs; no edge into
-      the workers is drawn); fan_width is their count. Wineserver wakes the
-      fan_width members after it at once, each of them wakes the member after
-      the fan on that member's event: channel named for it, and that member
-      waits for one wake on each before it runs (the frame's join); the
-      members after it relay one to the next, ending at the last member.
-      Ours: wineserver as the fan's waker, the relay after the join, the
-      join's one wake per worker per frame (s16's ~40,400 wakes into dxvk-cs
-      are not one for each of its 30,970 out), and every field name. Not
-      modelled: the 2-cycles among the audio threads and pipewire-pulse
-      (s16), the hub around wineserver of another process tree's dispatcher
-      threads (s11, process 6340), and s17's statement that the majority of
-      game tasks are individually periodic, whereas here only the head is
-      timer-driven. Neither slide states which threads are runnable together
-      within a frame; the fan's are by the wiring, ours. per_schedule_run: the anchors are the source's two named
-      per-schedule runtimes, a coordination task (wineserver, 260 us) and a
-      work task (a task worker, 1.65 ms), spanning its stated "a few 100s
-      usec on average to a few msec maximum" (s13); the statistic behind the
-      two examples is not labelled on the slide, and the slide's plot of
-      per-task runtime averages (one game, ~128 tasks, median ~0.04 ms) is a
-      different population from the chain's most-scheduled tasks and is not
-      used. Reading the anchors as a p05/p95 span, the lognormal family
-      (OQ-5 convention; the compiler derives median/sigma from the span) and
-      the one draw per member are ours; the per-member draw rests on the
-      source's "Task execution time is very stable and is predictable using
-      its average" (s13). The source's per-schedule runtime is taken as the
-      per-wake RUN: a schedule that ends by preemption is one wake cut in
-      pieces, so the RUN under-states one wake's demand; the deck's own
-      s14 bounds the size (preemption 25-30 % of scheduling events,
-      sched_preempt 28.78 % on the pie), about 1.4 schedules per wake on
-      average, larger for the long-running work tasks whose runs approach
-      the scheduler's slice (s13: 1.65 ms worker; scx_lavd's source comment
-      divides a 15 ms targeted latency among 10 runnable tasks, 1.5 ms each,
-      scx) and near 1 for short coordination tasks. Direction downward,
-      no value changed; 9.14 sweeps chain-member RUNs over that factor.
-      Sampled scheduler logs of four other games under
-      scx_lavd show game threads at tens of us per schedule (different
-      accounting; not a source here). chain_length 16 is a point chosen inside the
-      source's "15-20 game-specific tasks" (s12) — design within a source
-      range; the wineserver member is outside that count (the source files
-      wine among the system tasks). The entry models the chain only: the source
-      counts ~300 tasks scheduled system-wide while a game runs (s12,
-      including system tasks) and says nothing about what the tasks outside
-      its top 30-40 do, so no tail population is constructed here. The game's
-      threads beyond the chain and wineserver are omitted, here and in every
-      timeline that binds the entry: the source puts 95% of scheduling in its
-      top 30-40 tasks (s12) and describes none outside them (9.10 D19). Two
-      source facts the encoding does not model: "Around 90% are long-living
-      tasks; only 10% of tasks are terminated" (s12, window
-      unstated) — every member here lives for the whole segment; "70-75% of
-      scheduling is initiated by waiting system calls" against 25-30%
-      preemption (s14) — the wake mix here is fixed by the wiring (one
-      TIMER head, WAIT members), not sampled. Lane-scaling: the concentration statistics (top 30-40
-      tasks = 95% of scheduling; 15-20 game-specific tasks take 60-70%, s12)
-      are scheduling-frequency shares; scaling the chain's RUN values so its
-      per-frame demand equals lane_share is our calibration, not the
-      source's. Wineserver is a member of the constructed chain, named
-      `wineserver`, placed right after the head with RUN = wineserver_run:
-      the source names it as a coordination task at 260 us per schedule
-      (s13), draws it as the hub of the game's dispatcher threads (s11), and
-      gives its edges to and from the game process the largest counts in the
-      s16 graph (epoll from wineserver to the game, pipe_read from the game
-      to wineserver). Those edges are a request/reply round trip (each Wine
-      call is a request write and a blocking reply read); the constructed
-      members do not return to a node, so wineserver passes the wake on to
-      the fan instead, ours. Its RUN scales with the chain in -single mode (design). The
-      timelines' member_names are slide 16's thread names, but six members
-      carry the process name Troy.exe: slide 16 shows one Troy.exe node, and
-      a Wine thread that sets no name of its own keeps its process's comm
-      (9.10 D26), a rule that is ours. declared_class normal is design: the
-      9.13 rebuild's default for an entry with no measured class
-      (lavd-ossna24 records none, and the 9.11 class census holds no
-      measurement of this entry).
 
   # ---- session and system processes — 9.9 campaign (meas-ci:session:2026-09-24) ----
 
   compositor-shell:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
@@ -2433,7 +1993,6 @@ archetypes:
 
   audio-server:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
@@ -2468,7 +2027,6 @@ archetypes:
 
   service-manager:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)
@@ -2498,7 +2056,6 @@ archetypes:
 
   message-bus:
     category_source: meas
-    declared_class: normal
     pattern:
       program:
         - loop:                    # measured components merged at compile time, each wake on the task's timer or event channel by its origin (9.5 D9, D16, D74; timer wakes by origin, decision 4)

@@ -3,21 +3,21 @@
 meta:
   id: fx-mixed
   seed: 7
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: compile, attributes: {background_wanted: true}, scenario: [S11], familiarity: 3}
-
 tasks:
-  - {id: player, name: mpv, archetype: audio-player, arrive: 0s, depart: 60s}
-  - {id: editor, name: code, archetype: code-editor, arrive: 0s, depart: 60s}
+  - {id: player, name: mpv, archetype: audio-player, entry: mpv-audio, arrive: 0s, depart: 60s}
+  - {id: editor, name: code, archetype: code-editor, entry: code, arrive: 0s, depart: 60s}
+  - {id: browser, name: chrome, archetype: web-browser, entry: chrome, arrive: 0s, depart: 60s}
   - id: build
     name: make
     archetype: build-orchestrator
+    entry: build-editor
     arrive: 5s
     bind: {spawn_count: 6, parallelism_cap: 2, child_name: cc1}
-  - {id: transcode, name: ffmpeg, archetype: cpu-batch, arrive: 2s, bind: {total_work: 500ms, program: kdenlive_render}}
-  - {id: renderers, name: chrome, archetype: renderer-hidden, arrive: 0s, depart: 60s, count: 3}
+  - {id: transcode, name: ffmpeg, archetype: cpu-batch, entry: export, arrive: 2s, bind: {total_work: 500ms, program: kdenlive_render}}
+  - {id: renderers, name: chrome, archetype: renderer-hidden, entry: chrome, arrive: 0s, depart: 60s, count: 3}
 
 input:
   - {from: 1s, to: 20s, task: editor}

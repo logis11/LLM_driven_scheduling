@@ -6,21 +6,16 @@
 # blocks + the editor's CPU after 60 s as compiled under the files' seed (9.10
 # D78's arithmetic, D123; 13.3 D34) — so it is scored by its turnaround (9.14
 # decision 6's header rule; 9.16 decision D4); the export ends by 174.394 s.
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c2-p3a
   seed: 203
-
-segments:
-  - {from: 0s, to: 60s, mode: video-edit, attributes: {background_wanted: true},
-     scenario: [S7]}
-  - {from: 60s, to: 791s, mode: render,
-     attributes: {background_wanted: true, initiated: user}, scenario: [S7]}
+  duration: 791s
 
 tasks:
-  - {id: editor, name: kdenlive, archetype: video-editor,
+  - {id: editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 0s, depart: 791s}
-  - {id: bulk, name: kdenlive_render, archetype: cpu-batch, arrive: 60s,
+  - {id: bulk, name: kdenlive_render, archetype: cpu-batch, entry: export, arrive: 60s,
      bind: {total_work: whole, program: kdenlive_render},
      source: {total_work: "meas-ci:background:2026-10-03c", program: [kdenlive, "meas-ci:background:2026-10-03c"]}}
 

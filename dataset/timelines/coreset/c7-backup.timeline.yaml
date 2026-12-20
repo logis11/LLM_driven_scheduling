@@ -14,33 +14,25 @@ input:
   to: 164.896s
 meta:
   demand: calibration
+  duration: 166.896s
   id: c7-backup
   seed: 116
 operations:
 - at: 83.448s
   name: preview-render
   task: editor
-segments:
-- attributes:
-    background_wanted: false
-    initiated: scheduled
-    pre_committed_miss: true
-  from: 0s
-  mode: backup
-  scenario:
-  - S7
-  - S15
-  to: 166.896s
 tasks:
 - archetype: video-editor
   arrive: 0s
   depart: 166.896s
+  entry: kdenlive
   id: editor
   name: kdenlive
 - archetype: incremental-backup
   arrive: 0s
   bind:
     total_work: whole
+  entry: backup
   id: bulk
   name: deja-dup
   source:

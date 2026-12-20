@@ -5,20 +5,17 @@
 # D119, D120). The segment is the smallest whole second by which the backup ends
 # under every policy, 745.714 s (9.10 D78's arithmetic, D90's form; 13.3 D34); the preview render sits
 # at the focus window's middle (D96).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-backup
   seed: 116
+  duration: 746s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 746s, mode: backup,
-     attributes: {background_wanted: true, initiated: scheduled}, scenario: [S7, S15]}
-
 tasks:
-  - {id: editor, name: kdenlive, archetype: video-editor,
+  - {id: editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 0s, depart: 746s}
-  - {id: bulk, name: deja-dup, archetype: incremental-backup, arrive: 2s,
+  - {id: bulk, name: deja-dup, archetype: incremental-backup, entry: backup, arrive: 2s,
      bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-04"}}
 

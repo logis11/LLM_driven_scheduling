@@ -19,10 +19,9 @@ import yaml
 from .timeline import Timeline, TimelineError
 
 REQUIRED_ARCHETYPE_FIELDS = (
-    "category_source", "declared_class", "pattern", "params", "lifetime", "binding_params",
+    "category_source", "pattern", "params", "lifetime", "binding_params",
     "scalable", "validation_stats", "modeling_notes")
 LIFETIMES = {"segment-bound", "finite", "spawned"}
-DECLARED_CLASSES = {"normal", "idle"}   # 9.13 spec decision 2: widened only when an entry carries batch or real-time work
 COMM_LIMIT = 15   # TASK_COMM_LEN 16 less the terminator (linux-sched-h)
 SAMPLING = {"per-instance", "per-task", "per-iteration"}
 
@@ -51,8 +50,8 @@ def lint_repo(archetypes_path, sources_path, references_md, freeze=False):
                 errors.append(f"{aid}: missing field {field!r}")
         if entry.get("lifetime") not in LIFETIMES:
             errors.append(f"{aid}: bad lifetime {entry.get('lifetime')!r}")
-        if "declared_class" in entry and entry["declared_class"] not in DECLARED_CLASSES:
-            errors.append(f"{aid}: bad declared_class {entry['declared_class']!r}")
+        if "declared_class" in entry:
+            errors.append(f"{aid}: declared_class — a process's values are the process table's (sub-task 14.7)")
         if entry.get("lifetime") == "spawned" and "spawned_by" not in entry:
             errors.append(f"{aid}: spawned but no spawned_by")
         for pname, param in (entry.get("params") or {}).items():
@@ -447,41 +446,48 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
                 errors.append(f"{prefix}{record['id']}: the program ends with {ends_with}, so it runs out "
                               + ("before its depart" if bound else "without EXIT"))
 
-    # 13.3 D9: the processes listed once each; a thread task names one of them; no thread task without the list
-    processes = canonical.get("processes") or []
-    proc_ids = [p["id"] for p in processes]
-    for pid in sorted({p for p in proc_ids if proc_ids.count(p) > 1}):
-        errors.append(f"{prefix}process {pid!r} listed more than once")
-    by_proc = {p["id"]: p for p in processes}
-    for entry in arrivals:
-        if entry.get("process") is not None and entry["process"] not in by_proc:
-            errors.append(f"{prefix}{entry['id']}: process {entry['process']!r} is not in the processes list")
-    # 13.3 D41: a child is counted under a listed entry, one with pinned times, never under another child
+    # docs/data-contracts.md §4: the process table — each pid once; every parent listed and started no later than
+    # its child; the root alone without one; every thread naming a listed process started by its arrival
+    processes = canonical["processes"]
+    by_pid = {}
     for p in processes:
-        if "parent" in p and "t_arrive" not in by_proc.get(p["parent"], {}):
-            errors.append(f"{prefix}process {p['id']!r}: its parent {p['parent']!r} is not a listed entry")
+        if p["pid"] in by_pid:
+            errors.append(f"{prefix}pid {p['pid']} listed more than once")
+        by_pid[p["pid"]] = p
+    if [p["pid"] for p in processes] != sorted(by_pid):
+        errors.append(f"{prefix}processes not sorted by pid")
+    roots = [p["pid"] for p in processes if p["ppid"] is None]
+    if len(roots) != 1:
+        errors.append(f"{prefix}{len(roots)} processes without a parent, the root alone has none")
+    for p in processes:
+        parent = by_pid.get(p["ppid"]) if p["ppid"] is not None else None
+        if p["ppid"] is not None and parent is None:
+            errors.append(f"{prefix}process {p['pid']}: its parent {p['ppid']} is not listed")
+        elif parent is not None and parent["t_arrive"] > p["t_arrive"]:
+            errors.append(f"{prefix}process {p['pid']} starts before its parent {p['ppid']}")
+        if "t_depart" in p and p["t_depart"] <= p["t_arrive"]:
+            errors.append(f"{prefix}process {p['pid']}: t_depart <= t_arrive")
+    for entry in arrivals:
+        p = by_pid.get(entry["process"])
+        if p is None:
+            errors.append(f"{prefix}{entry['id']}: process {entry['process']} is not listed")
+        elif entry["t"] < p["t_arrive"]:
+            errors.append(f"{prefix}{entry['id']}: arrives before its process {entry['process']}")
+    for g in canonical["ground_truth"]:
+        if g["pid"] not in by_pid:
+            errors.append(f"{prefix}ground_truth names {g['pid']}, which is not listed")
 
-    # 9.17: the focus track names top-level tasks within their pinned lifetimes, in time order, never overlapping;
-    # 13.3 D9: or a listed process within its pinned lifetime
-    by_id = {e["id"]: e for e in arrivals}
-    focus = canonical.get("focus") or []
+    # 9.17: the focus track names a listed process within its pinned lifetime, in time order, never overlapping
+    focus = canonical["focus"]
     for win in focus:
-        if "process" in win:
-            what, held = win["process"], by_proc.get(win["process"])
-            held = held if held and "t_arrive" in held else None   # a child has no pinned lifetime to hold it in
-            life = (held["t_arrive"], held.get("t_depart")) if held else None
-            missing = f"{prefix}focus names {what!r}, not a listed process with pinned times"
-        else:
-            what, held = win["task"], by_id.get(win["task"])
-            life = (held["t"], held.get("depart")) if held else None
-            missing = f"{prefix}focus names {what!r}, not a top-level task"
+        held = by_pid.get(win["pid"])
         if held is None:
-            errors.append(missing)
+            errors.append(f"{prefix}focus names {win['pid']}, not a listed process")
             continue
         if win["t_start"] >= win["t_end"]:
-            errors.append(f"{prefix}focus interval of {what!r}: t_start >= t_end")
-        if win["t_start"] < life[0] or (life[1] is not None and win["t_end"] > life[1]):
-            errors.append(f"{prefix}focus interval of {what!r} lies outside its pinned lifetime")
+            errors.append(f"{prefix}focus interval of {win['pid']}: t_start >= t_end")
+        if win["t_start"] < held["t_arrive"] or ("t_depart" in held and win["t_end"] > held["t_depart"]):
+            errors.append(f"{prefix}focus interval of {win['pid']} lies outside its pinned lifetime")
     starts = [w["t_start"] for w in focus]
     if starts != sorted(starts):
         errors.append(f"{prefix}focus intervals not sorted by t_start")

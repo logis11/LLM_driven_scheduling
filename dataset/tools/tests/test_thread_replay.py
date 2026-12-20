@@ -108,25 +108,34 @@ def test_a_thread_s_outside_waits_take_its_wake_times_in_order_across_a_seam(str
 
 
 def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
+    """13.3 D9 (docs/data-contracts.md §4): each thread task carries its recorded process, which the file's process
+    table lists and the arrive event names by pid; the file lints clean, and the lint refuses a pid listed twice, a
+    thread naming a pid the table lacks and a focus on one."""
     wakes = []
-    builds, inst = compiler._thread_tasks(TIMELINE, TASK, "e", {"declared_class": "normal"}, PARAMS, wakes)
+    builds, inst = compiler._thread_tasks(TIMELINE, TASK, "e", {}, PARAMS, wakes)
     assert {b.process for b in builds} == {"e:main#0", "e:renderer#0", "e:utility#0"} and sum(b.head for b in builds) == 1
+    # the table: the root, the main process under it, every other recorded process under the main one
+    pid = {p["id"]: n for n, p in enumerate(inst["processes"], start=2)}
+    for b in builds:
+        b.process = pid[b.process]
     events = [compiler._arrive_event(b) for b in builds] + \
         [{"t": t, "op": "wake", "target": target, "channel": ch} for t, target, ch in wakes]
     events.sort(key=lambda e: (e["t"], e["op"], e.get("id", e.get("target", ""))))
+    processes = [{"pid": 1, "ppid": None, "name": "systemd", "cmdline": "/sbin/init", "t_arrive": 0}] + [
+        {"pid": pid[p["id"]], "ppid": 1 if p["id"] == "e:main#0" else pid["e:main#0"], "name": p["name"],
+         "cmdline": "/usr/share/code/code", "t_arrive": 0, "t_depart": 3000} for p in inst["processes"]]
     doc = {"meta": {"id": "t", "derived_from": "t.timeline.yaml@abcdef1",
-                    "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
-           "ground_truth": [], "focus": [{"t_start": 0, "t_end": 3000, "process": "e:main#0"}], "events": events,
-           "processes": [{**p, "declared_class": "normal", "t_arrive": 0, "t_depart": 3000}
-                         for p in inst["processes"]]}
+                    "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}, "duration_us": 3000},
+           "ground_truth": [], "focus": [{"t_start": 0, "t_end": 3000, "pid": pid[inst["focus_process"]]}],
+           "processes": processes, "events": events}
     assert lint_canonical(doc, schema) == []
-    # a thread task naming a process the list lacks, a process listed twice, a focus on an unknown process
+    # a thread task naming a process the table lacks, a process listed twice, a focus on an unknown process
     bad = json.loads(json.dumps(doc))
-    bad["processes"] = bad["processes"][:1] + bad["processes"][:1]
-    bad["focus"][0]["process"] = "e:nobody#0"
+    bad["processes"] = bad["processes"][:2] + bad["processes"][1:2]
+    bad["focus"][0]["pid"] = 99
     errors = lint_canonical(bad, schema)
     assert any("listed more than once" in e for e in errors)
-    assert any("'e:renderer#0' is not in the processes list" in e for e in errors)
+    assert any(f"process {pid['e:renderer#0']} is not listed" in e for e in errors)
     assert any("not a listed process" in e for e in errors)
 
 
@@ -575,7 +584,9 @@ def test_a_batch_jobs_root_is_an_entry_and_its_other_processes_children_under_it
 def test_a_placement_none_of_whose_threads_runs_lists_its_processes_and_holds_the_focus(tmp_path, monkeypatch,
                                                                                          library, schema):
     """Decision 23 (D41): GIMP's idle phase runs no thread; placed with no input and no operation it compiles to no
-    task, its processes listed with its times, the focus on the process input reaches, its draw in the report."""
+    task, its processes listed with its times — their names and parents the desktop record's (docs/data-contracts.md
+    §4), the first under the session process the dock starts it under — the focus on the process input reaches, its
+    draw in the report."""
     import yaml
     from wlc import Timeline, compile_timeline
     (tmp_path / "threads").mkdir()
@@ -589,39 +600,46 @@ def test_a_placement_none_of_whose_threads_runs_lists_its_processes_and_holds_th
     threads._DOCS.clear()
     path = tmp_path / "x-photo.timeline.yaml"
     path.write_text(yaml.safe_dump({
-        "meta": {"id": "x-photo", "seed": 3, "demand": "calibration"},
-        "segments": [{"from": "0s", "to": "10s", "mode": "photo", "attributes": {"background_wanted": True}}],
-        "tasks": [{"id": "photo", "name": "gimp", "archetype": "image-editor", "arrive": "0s", "depart": "10s"}],
+        "meta": {"id": "x-photo", "seed": 3, "duration": "10s", "demand": "calibration"},
+        "tasks": [{"id": "photo", "name": "gimp", "archetype": "image-editor", "entry": "gimp",
+                   "arrive": "0s", "depart": "10s"}],
         "input": [], "focus": [{"from": "0s", "to": "10s", "task": "photo"}]}))
     canonical, report = compile_timeline(Timeline(path, library), library, "single", rel_path="fx")
     threads._DOCS.clear()
     assert [e for e in canonical["events"] if e["op"] == "arrive"] == []
-    assert canonical["processes"] == [
-        {"id": "photo:gimp#0", "name": "gimp", "declared_class": "normal", "t_arrive": 0, "t_depart": 10_000_000},
-        {"id": "photo:script-fu#0", "name": "script-fu", "declared_class": "normal", "t_arrive": 0,
-         "t_depart": 10_000_000}]
-    assert canonical["focus"] == [{"t_start": 0, "t_end": 10_000_000, "process": "photo:gimp#0"}]
+    from wlc.process_table import load_desktop
+    shown = load_desktop()["programs"]["image-editor"]
+    gimp, script_fu = [p for p in canonical["processes"] if "t_depart" in p]
+    assert (gimp["name"], gimp["ppid"]) == (shown["processes"]["gimp#0"]["name"], shown["parent_session"])
+    assert (script_fu["name"], script_fu["ppid"]) == ("script-fu", gimp["pid"])
+    assert all((p["t_arrive"], p["t_depart"]) == (0, 10_000_000) for p in (gimp, script_fu))
+    assert canonical["focus"] == [{"t_start": 0, "t_end": 10_000_000, "pid": gimp["pid"]}]
     assert threads.drawn(report) == {"image-editor": ["g.json.gz"]}
     assert lint_canonical(canonical, schema) == []
 
 
-def test_a_child_is_counted_under_a_listed_entry_and_the_focus_holds_no_child(schema):
-    doc = {"meta": {"id": "t", "derived_from": "t.timeline.yaml@abcdef1",
-                    "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}},
-           "ground_truth": [], "events": [],
-           "focus": [{"t_start": 0, "t_end": 10, "process": "w:sh#0"}],
-           "processes": [{"id": "w:main#0", "name": "soffice.bin", "declared_class": "normal", "t_arrive": 0},
-                         {"id": "w:sh#0", "name": "sh", "declared_class": "normal", "parent": "w:main#0"},
-                         {"id": "w:sed#0", "name": "sed", "declared_class": "normal", "parent": "w:sh#0"},
-                         {"id": "w:grep#0", "name": "grep", "declared_class": "normal", "parent": "w:nobody#0"}]}
-    errors = lint_canonical(doc, schema)
-    assert any("'w:sed#0': its parent 'w:sh#0' is not a listed entry" in e for e in errors)
-    assert any("'w:grep#0': its parent 'w:nobody#0' is not a listed entry" in e for e in errors)
-    assert any("focus names 'w:sh#0', not a listed process with pinned times" in e for e in errors)
-    assert not any("w:sh#0': its parent" in e for e in errors)
-    timed = json.loads(json.dumps(doc))
-    timed["processes"][1]["t_arrive"] = 0   # a child carries no times (the schema's two forms)
-    assert any("processes" in e for e in lint_canonical(timed, schema))
+def test_a_child_started_mid_run_is_not_listed_and_its_threads_name_its_nearest_listed_ancestor():
+    """D41 (docs/data-contracts.md §4): an application's lasting process is a listed process under the session process
+    the dock starts it under; a child it starts mid-run, and that child's own child, are not listed, each naming the
+    nearest listed ancestor."""
+    from wlc import process_table
+    rec = lambda pid, ppid, name: {"pid": pid, "ppid": ppid, "name": name, "cmdline": f"/usr/bin/{name}", "nice": 0,
+                                   "policy": "normal"}
+    desktop = {"session": {"processes": [rec(1, None, "systemd"), rec(5, 1, "gnome-shell")]}, "measured": {},
+               "programs": {"office-writer": {"root": "main#0", "parent_session": 5, "processes": {
+                   "main#0": {"name": "soffice.bin", "cmdline": "/usr/lib/libreoffice/program/soffice.bin", "nice": 0,
+                              "policy": "normal"}}}},
+               "tables": {}, "jobs": {}}
+    lists = {"writer": {"id": "writer", "library": ["office-writer"], "kind": "applications"}}
+    task = {"id": "w", "archetype": "office-writer", "entry": "writer", "arrive": 0, "depart": 10}
+    recorded = [{"id": "w:main#0", "name": "soffice.bin"}, {"id": "w:sh#0", "name": "sh", "parent": "w:main#0"},
+                {"id": "w:sed#0", "name": "sed", "parent": "w:sh#0"}]
+    table, pids, _starts, ground_truth = process_table.build(types.SimpleNamespace(id="t"), [(task, "w", recorded)],
+                                                             desktop=desktop, lists=lists)
+    assert [(p["pid"], p["ppid"], p["name"]) for p in table] == [(1, None, "systemd"), (5, 1, "gnome-shell"),
+                                                                 (6, 5, "soffice.bin")]
+    assert pids["w:main#0"] == pids["w:sh#0"] == pids["w:sed#0"] == 6
+    assert table[2]["t_depart"] == 10 and ground_truth == []
 
 
 def test_a_renamed_task_shows_its_name_on_every_process_bearing_the_focus_name_and_its_process_names():

@@ -9,25 +9,18 @@
 # D162; 13.3 D34). kdenlive, started at 120 s, runs its observed launch phase first,
 # replayed, traced to its 240 s settle (meas-ci:desktop:2026-10-05; 9.10 D21,
 # D132-D138, D146).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c3-creation
   seed: 303
-
-segments:
-  - {from: 0s, to: 120s, mode: photo, attributes: {background_wanted: true},
-     scenario: [S6]}
-  - {from: 120s, to: 240s, mode: video-edit, attributes: {background_wanted: true},
-     scenario: [S7]}
-  - {from: 240s, to: 3233s, mode: transcode,
-     attributes: {background_wanted: true, initiated: user}, scenario: [S8, S7]}
+  duration: 3233s
 
 tasks:
-  - {id: photo-editor, name: gimp, archetype: image-editor,
+  - {id: photo-editor, name: gimp, archetype: image-editor, entry: gimp,
      arrive: 0s, depart: 120s}
-  - {id: video-editor, name: kdenlive, archetype: video-editor,
+  - {id: video-editor, name: kdenlive, archetype: video-editor, entry: kdenlive,
      arrive: 120s, depart: 3233s}
-  - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, arrive: 240s,
+  - {id: batch, name: HandBrakeCLI, archetype: video-transcoder, entry: transcode-terminal, arrive: 240s,
      bind: {total_work: whole},
      source: {total_work: "meas-ci:background:2026-10-03b"}}
 

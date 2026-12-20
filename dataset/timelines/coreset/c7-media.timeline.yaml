@@ -7,33 +7,27 @@ focus:
 input: []
 meta:
   demand: calibration
+  duration: 26.385s
   id: c7-media
   seed: 104
-segments:
-- attributes:
-    background: package-upgrade
-    background_wanted: false
-  from: 0s
-  mode: media
-  scenario:
-  - S13
-  - S17
-  to: 26.385s
 tasks:
 - archetype: video-player
   arrive: 0s
   depart: 26.385s
+  entry: mpv-video
   id: video
   name: mpv
 - archetype: audio-player
   arrive: 0s
   depart: 26.385s
+  entry: mpv-audio
   id: music
   name: mpv
 - archetype: package-upgrade
   arrive: 0s
   bind:
     total_work: 26.385s
+  entry: upgrade
   id: upgrade
   name: unattended-upgr
   source:

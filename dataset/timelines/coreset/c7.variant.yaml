@@ -78,139 +78,96 @@ variants:
     from: c1-browsing.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: browsing,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S2, S17]}]
       - patch-task: {id: browser, depart: 26.385s}
       - patch-task: {id: renderers, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: browser}]
       - set-operations: [{at: 13.1925s, task: browser, name: page-load}]
       - set-focus: [{from: 0s, to: 26.385s, task: browser}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-office
     from: c1-office.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: office,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S1, S2, S4, S17]}]
       - patch-task: {id: writer, depart: 26.385s}
       - patch-task: {id: browser, depart: 26.385s}
       - patch-task: {id: renderers, depart: 26.385s}
       - patch-task: {id: mail, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: writer}]
       - set-focus: [{from: 0s, to: 26.385s, task: writer}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-mail
     from: c1-mail.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: mail,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S4, S17]}]
       - patch-task: {id: mailer, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: mailer}]
       - set-operations: [{at: 17.189821s, task: mailer, name: send}]
       - set-focus: [{from: 0s, to: 26.385s, task: mailer}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-dev
     from: c1-dev.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: dev,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S11, S17]}]
       - patch-task: {id: editor, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: editor}]
       - set-focus: [{from: 0s, to: 26.385s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-photo
     from: c1-photo.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: photo,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S6, S17]}]
       - patch-task: {id: photo-editor, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: photo-editor}]
       - set-operations: [{at: 13.1925s, task: photo-editor, name: unsharp-mask}]
       - set-focus: [{from: 0s, to: 26.385s, task: photo-editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-meeting
     from: c1-meeting.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: meeting,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S3, S17]}]
       - patch-task: {id: voice, depart: 26.385s}
       - set-focus: [{from: 0s, to: 26.385s, task: voice}]
-      - patch-meta: {demand: calibration}
-
-  - id: c7-gaming
-    from: c1-gaming.timeline.yaml
-    # the game's threads beyond the chain and `wineserver` are omitted: the source
-    # puts 95% of scheduling in its top 30-40 tasks and describes none outside
-    # them (lavd-ossna24 s12; 9.10 D19)
-    # the Steam client is in its measured state: logged out, no account, no
-    # library, no game behind it, no `gameoverlayui` (9.10 D22; 9.8 D6)
-    # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
-    ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
-                   arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: gaming,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S9, S17]}]
-      - patch-task: {id: game, depart: 26.385s}
-      - patch-task: {id: steam, depart: 26.385s}
-      - set-focus: [{from: 0s, to: 26.385s, task: game}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-media
     from: c1-media.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: media,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S13, S17]}]
       - patch-task: {id: video, depart: 26.385s}
       - patch-task: {id: music, depart: 26.385s}
       - set-focus: [{from: 0s, to: 26.385s, task: video}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-video-edit
     from: c1-video-edit.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: video-edit,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S7, S17]}]
       - patch-task: {id: editor, depart: 26.385s}
       - set-input: [{from: 2s, to: 24.385s, task: editor}]
       - set-operations: [{at: 13.1925s, task: editor, name: preview-render}]
       - set-focus: [{from: 0s, to: 26.385s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-idle
     from: c1-idle.timeline.yaml
@@ -221,100 +178,75 @@ variants:
     # running its generators (31 processes in 63 ms), and apt's PackageKit hook
     # starts `packagekitd`. The file carries none of it (9.10 D165, D173)
     ops:
-      - add-task: {id: upgrade, name: unattended-upgr, archetype: package-upgrade,
+      - add-task: {id: upgrade, entry: upgrade, name: unattended-upgr, archetype: package-upgrade,
                    arrive: 0s, bind: {total_work: 26.385s}, source: {total_work: "meas-ci:background:2026-10-01"}}
-      - set-segments: [{from: 0s, to: 26.385s, mode: idle,
-                         attributes: {background_wanted: false, background: package-upgrade},
-                         scenario: [S18, S17]}]
       - patch-task: {id: shell, depart: 26.385s}
       - patch-task: {id: audio-srv, depart: 26.385s}
       - patch-task: {id: init, depart: 26.385s}
       - patch-task: {id: bus, depart: 26.385s}
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 26.385s, demand: calibration}
 
   - id: c7-compile
     from: c1-compile.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
-      - patch-task: {id: build, name: dkms, archetype: module-build-orchestrator, arrive: 0s,
+      - patch-task: {id: build, entry: module-build, name: dkms, archetype: module-build-orchestrator, arrive: 0s,
                      bind: {parallelism_cap: 8, child_name: cc1},
                      source: {parallelism_cap: convention, child_name: "meas-ci:background:2026-10-02"}}
-      - set-segments: [{from: 0s, to: 225.458s, mode: compile,
-                         attributes: {background_wanted: false, initiated: scheduled},
-                         scenario: [S11]}]
       - patch-task: {id: editor, depart: 225.458s}
       - set-input: [{from: 2s, to: 223.458s, task: editor}]
       - set-focus: [{from: 0s, to: 225.458s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 225.458s, demand: calibration}
 
   - id: c7-indexing
     from: c1-indexing.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: hog, arrive: 0s}
-      - set-segments: [{from: 0s, to: 39.435s, mode: indexing,
-                         attributes: {background_wanted: false, initiated: session},
-                         scenario: [S11, S14]}]
       - patch-task: {id: editor, depart: 39.435s}
       - set-input: [{from: 2s, to: 37.435s, task: editor}]
       - set-focus: [{from: 0s, to: 39.435s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 39.435s, demand: calibration}
 
   - id: c7-ml-train
     from: c1-ml-train.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: hog, arrive: 0s}
-      - set-segments: [{from: 0s, to: 1389.885s, mode: ml-train,
-                         attributes: {background_wanted: false, initiated: scheduled,
-                                      pre_committed_miss: true},
-                         scenario: [S11, S12]}]
       - patch-task: {id: editor, depart: 1389.885s}
       - set-input: [{from: 2s, to: 1387.885s, task: editor}]
       - set-focus: [{from: 0s, to: 1389.885s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 1389.885s, demand: calibration}
 
   - id: c7-render
     from: c1-render.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: bulk, arrive: 0s}
-      - set-segments: [{from: 0s, to: 16.341s, mode: render,
-                         attributes: {background_wanted: false, initiated: scheduled,
-                                      pre_committed_miss: true},
-                         scenario: [S7]}]
       - patch-task: {id: editor, depart: 16.341s}
       - set-input: [{from: 2s, to: 14.341s, task: editor}]
       - set-operations: [{at: 8.1705s, task: editor, name: preview-render}]
       - set-focus: [{from: 0s, to: 16.341s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 16.341s, demand: calibration}
 
   - id: c7-transcode
     from: c1-transcode.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: batch, arrive: 0s}
-      - set-segments: [{from: 0s, to: 3023.757s, mode: transcode,
-                         attributes: {background_wanted: false, initiated: scheduled,
-                                      pre_committed_miss: true},
-                         scenario: [S8, S7]}]
       - patch-task: {id: video-editor, depart: 3023.757s}
       - set-input: [{from: 2s, to: 3021.757s, task: video-editor}]
       - set-operations: [{at: 1511.8785s, task: video-editor, name: preview-render}]
       - set-focus: [{from: 0s, to: 3023.757s, task: video-editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 3023.757s, demand: calibration}
 
   - id: c7-backup
     from: c1-backup.timeline.yaml
     # the desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28)
     ops:
       - patch-task: {id: bulk, arrive: 0s}
-      - set-segments: [{from: 0s, to: 166.896s, mode: backup,
-                         attributes: {background_wanted: false, initiated: scheduled,
-                                      pre_committed_miss: true},
-                         scenario: [S7, S15]}]
       - patch-task: {id: editor, depart: 166.896s}
       - set-input: [{from: 2s, to: 164.896s, task: editor}]
       - set-operations: [{at: 83.448s, task: editor, name: preview-render}]
       - set-focus: [{from: 0s, to: 166.896s, task: editor}]
-      - patch-meta: {demand: calibration}
+      - patch-meta: {duration: 166.896s, demand: calibration}

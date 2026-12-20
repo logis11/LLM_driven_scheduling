@@ -6,20 +6,17 @@
 # policy — 2 s + the job's CPU and blocks + the editor's CPU as compiled under
 # the file's seed, 1,981.579 s — so the turnaround term reads a finished job
 # (D78's arithmetic; 13.3 D40); focus keeps the 2 s margins.
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-ml-train
   seed: 112
+  duration: 1982s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 1982s, mode: ml-train, attributes: {background_wanted: true},
-     scenario: [S11, S12]}
-
 tasks:
-  - {id: editor, name: code, archetype: code-editor,
+  - {id: editor, name: code, archetype: code-editor, entry: code,
      arrive: 0s, depart: 1982s}
-  - {id: hog, name: python, archetype: cpu-batch, arrive: 2s,
+  - {id: hog, name: python, archetype: cpu-batch, entry: train-editor, arrive: 2s,
      bind: {total_work: 1389.885s, program: python3},
      source: {total_work: "meas-ci:background:2026-10-03", program: [pytorch-examples, "meas-ci:background:2026-10-03"]}}
 

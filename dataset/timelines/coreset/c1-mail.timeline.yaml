@@ -2,18 +2,15 @@
 # spec decision 8). Task set lifted from c3-workday segment 3: the mode-defining
 # task only (thunderbird-bin), not the arc's still-open browser and writer. One
 # send, an operation of the mail-client task inside its focus window (design).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-mail
   seed: 110
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: mail, attributes: {background_wanted: true},
-     scenario: [S4]}
-
 tasks:
-  - {id: mailer, name: thunderbird-bin, archetype: mail-client,
+  - {id: mailer, name: thunderbird-bin, archetype: mail-client, entry: thunderbird,
      arrive: 0s, depart: 60s}
 
 input:

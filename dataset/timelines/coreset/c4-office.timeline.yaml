@@ -10,34 +10,27 @@ input:
   to: 58s
 meta:
   demand: calibration
+  duration: 60s
   id: c4-office
   seed: 101
-segments:
-- attributes:
-    background_wanted: true
-  from: 0s
-  mode: office
-  scenario:
-  - S1
-  - S2
-  - S4
-  - S16
-  to: 60s
 tasks:
 - archetype: office-writer
   arrive: 0s
   depart: 60s
+  entry: writer
   id: writer
   name: soffice.bin
 - archetype: web-browser
   arrive: 0s
   depart: 60s
+  entry: chrome
   id: browser
   name: chrome
 - archetype: renderer-hidden
   arrive: 0s
   count: 4
   depart: 60s
+  entry: chrome
   id: renderers
   name: chrome
   source:
@@ -47,12 +40,14 @@ tasks:
 - archetype: mail-client
   arrive: 0s
   depart: 60s
+  entry: thunderbird
   id: mail
   name: thunderbird-bin
 - archetype: file-archiver
   arrive: 30s
   bind:
     total_work: 6s
+  entry: archive-terminal
   id: injected-burst
   name: 7z
   source:

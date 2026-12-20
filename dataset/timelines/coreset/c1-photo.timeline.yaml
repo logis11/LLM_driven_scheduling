@@ -1,17 +1,14 @@
 # C1 — single-situation calibration: pure photo (building-plan §3 C1; Phase 7
 # spec decision 8). Task set lifted from c3-creation segment 0 (gimp alone).
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c1-photo
   seed: 109
+  duration: 60s
   demand: calibration
 
-segments:
-  - {from: 0s, to: 60s, mode: photo, attributes: {background_wanted: true},
-     scenario: [S6]}
-
 tasks:
-  - {id: photo-editor, name: gimp, archetype: image-editor,
+  - {id: photo-editor, name: gimp, archetype: image-editor, entry: gimp,
      arrive: 0s, depart: 60s}
 
 input:

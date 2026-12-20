@@ -12,33 +12,24 @@
 # (meas-ci:build:2026-09-18; 9.10 D17, D18); the compile segment ends at the
 # smallest whole second by which it ends under every policy (9.10 D78's
 # arithmetic, D100's form), the mail segment after it.
-# The desktop's session processes are omitted, their active state unobservable on the runner (9.10 D28).
+# The desktop's session processes are listed, with no thread where no session task carries them (9.10 D28).
 meta:
   id: c3-workday
   seed: 301
-
-segments:
-  - {from: 0s, to: 60s, mode: browsing, attributes: {background_wanted: true},
-     scenario: [S2]}
-  - {from: 60s, to: 120s, mode: office, attributes: {background_wanted: true},
-     scenario: [S1, S2]}
-  - {from: 120s, to: 1485s, mode: compile, attributes: {background_wanted: true},
-     scenario: [S11, S1, S2]}
-  - {from: 1485s, to: 1545s, mode: mail, attributes: {background_wanted: true},
-     scenario: [S4, S1, S2]}
+  duration: 1545s
 
 tasks:
-  - {id: browser, name: chrome, archetype: web-browser,
+  - {id: browser, name: chrome, archetype: web-browser, entry: chrome,
      arrive: 0s, depart: 1545s}
-  - {id: renderers, name: chrome, archetype: renderer-hidden,
+  - {id: renderers, name: chrome, archetype: renderer-hidden, entry: chrome,
      arrive: 0s, depart: 1545s, count: 4,
      source: {count: [glam, "meas-ci:desktop:2026-10-04"]}}
-  - {id: writer, name: soffice.bin, archetype: office-writer,
+  - {id: writer, name: soffice.bin, archetype: office-writer, entry: writer,
      arrive: 60s, depart: 1545s}
-  - {id: build, name: make, archetype: build-orchestrator, arrive: 120s,
+  - {id: build, name: make, archetype: build-orchestrator, entry: build-terminal, arrive: 120s,
      bind: {spawn_count: 2908, parallelism_cap: 8, child_name: cc1},
      source: {spawn_count: "meas-ci:build:2026-09-18", parallelism_cap: convention, child_name: "meas-ci:build:2026-09-18"}}
-  - {id: mailer, name: thunderbird-bin, archetype: mail-client,
+  - {id: mailer, name: thunderbird-bin, archetype: mail-client, entry: thunderbird,
      arrive: 1485s, depart: 1545s}
 
 input:

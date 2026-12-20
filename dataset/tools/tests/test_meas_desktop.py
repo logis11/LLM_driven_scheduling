@@ -485,28 +485,6 @@ def test_the_steam_clients_http_burst_leaves_its_component_as_a_stated_event(tmp
     assert "steam" not in pool.SESSION_SPREAD
 
 
-def test_the_game_client_carries_the_http_burst_as_a_heavy_event(repo_root, tmp_path):
-    # changelog D33: the fold-in emits the event as 9.5's web-browser carries its MemoryInfra pass — the runs' table,
-    # count, span and rate — and the scope states it where D30's two modes stood
-    import sys
-    from meas.desktop import fold_in
-    out = tmp_path / "fold.yaml"
-    pooled = repo_root / "_dev" / "research" / "jioh" / "task-9.8-browser-comms" / "campaign" / "results" / "pooled.json"
-    argv, sys.argv = sys.argv, ["fold_in.py", str(pooled), str(out)]
-    try:
-        fold_in.main()
-    finally:
-        sys.argv = argv
-    import yaml
-    entry = yaml.safe_load("archetypes:\n" + out.read_text())["archetypes"]["game-client"]
-    ev = entry["params"]["heavy_events"]
-    assert [e["comm"] for e in ev] == ["CHTTPClientThre"] and ev[0]["run_floor_ms"] == 1 and ev[0]["count"] == 62
-    assert abs(ev[0]["rate_per_s"] - 62 / ev[0]["span_s"]) < 1e-6 and "gap" not in ev[0]
-    scope = entry["validation_stats"]["scope"]
-    assert "A rare event within a run (9.5 D64; D33): `CHTTPClientThre`'s runs of 1 ms or more" in scope
-    assert "in 4 of the repeats (4, 5, 6, 12)" in scope and "two modes" not in scope
-
-
 def test_the_build_census_orders_repeats_keyed_by_landing():
     # 9.5 D69 in 9.8: an index that landed more than once is keyed "<index>@<run id>" (D24); the census counts every
     # landing and orders by the index
@@ -522,8 +500,8 @@ def test_the_fold_in_regenerates_the_library_s_entries_from_the_pooled_record(re
     from meas.desktop import fold_in
     research = repo_root / "_dev" / "research" / "jioh"
     control = research / "task-9.8-browser-comms" / "campaign" / "results-control" / "control.json"
-    # 9.8's record writes the chat and Steam clients; 9.10 D152's writes renderer-hidden past its page thread's settling
-    records = {research / "task-9.8-browser-comms" / "campaign" / "results" / "pooled.json": ("chat-client", "game-client"),
+    # 9.8's record writes the chat client; 9.10 D152's writes renderer-hidden past its page thread's settling
+    records = {research / "task-9.8-browser-comms" / "campaign" / "results" / "pooled.json": ("chat-client",),
                research / "task-9.10-scenarios-timelines" / "campaign" / "renderer-hidden" / "results" / "pooled.json":
                    ("renderer-hidden",)}
     # each entry's `launch` param is launch_fold_in.py's (9.10 D136), checked by its own --check
@@ -569,7 +547,7 @@ def test_the_renderer_scopes_state_the_chrome_builds_they_pool(repo_root, tmp_pa
 
 def test_the_run_means_excepted_for_the_runner_s_speed_state_their_share_of_the_phase_s_cpu(repo_root, tmp_path):
     # D37: the workflow asks a value whose spread follows the machine to state the share of the job's time it holds
-    # (9.6 D29); each excepted run mean's runs over the phase's, the heavy event's runs counted in the phase
+    # (9.6 D29); each excepted run mean's runs over the phase's
     import sys
     from meas.desktop import fold_in
     out = tmp_path / "fold.yaml"
@@ -581,9 +559,6 @@ def test_the_run_means_excepted_for_the_runner_s_speed_state_their_share_of_the_
         sys.argv = argv
     import yaml
     doc = yaml.safe_load("archetypes:\n" + out.read_text())["archetypes"]
-    # the timer wakes by origin (decision 14): the event parts' run means and the residual's join the class's list
-    assert ("`residual` run mean 0.0268 ms ±5.5 % (0.0221–0.029 ms). Their runs hold 32.4 %, 25.3 %, 16.7 %, 4.1 %, "
-            "5.7 %, 0.1 %, 0.0 % and 2.3 % of the phase's CPU, 86.6 % together (D37).") in doc["game-client"]["validation_stats"]["scope"]
     # D17 covers every run mean of the chat client: split by origin, its `Chrome_IOThread` timer part and its event
     # residual fall under it
     assert ("`Chrome_IOThread` run mean 0.0488 ms ±7.7 % (0.038–0.065 ms); `residual [event]` run mean 0.0474 ms ±7.2 % "

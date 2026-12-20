@@ -67,7 +67,7 @@ Installed with the network up, the installer brought the kernel from the image's
 | `app-NAME-dock-first` | each application's first start from the dock, 30 s after the click |
 | `app-NAME-dock-second` | the second start, after the first start's dialogs were answered |
 | `app-NAME-dock-focus` | a third start, with the focus line; `app-image-editor-dock-focus-clicked` after a click in GIMP's window; `app-terminal-dock-focus` the Terminal |
-| `app-{code,thunderbird,gimp}-as-harness` | spec decision 7's runs |
+| `app-{code,thunderbird,gimp,kdenlive}-as-harness` | spec decision 7's runs |
 | `job-JOB-WHERE-{a,b}` | the typed jobs, JOB `build` (`make -j8` in linux-6.6 after `make defconfig`), `mnist` (`python main.py --save-model` in `pytorch/examples` `mnist` at `acc295d`, its venv activated), `archive` (`7z a … linux-6.6 -mmt8`), `transcode` (`HandBrakeCLI -i input.mp4 -o …`, a 60 s 1080p30 file); WHERE `terminal` or `editor` |
 | `job-index-unit-{a,b}` | Tracker's index after `tracker3 reset --filesystem`, the miner started by its user unit |
 | `job-backup-monitor-{a,b}` | Déjà Dup's weekly backup started by its monitor after login, the last backup set 8 days back |
@@ -136,7 +136,9 @@ Started again as the harness started them (spec decision 7, `compare/NAME-as-har
 - GIMP: the name is `gimp` and the tree `gimp` → `script-fu` as measured; `file-png`, the plug-in that loads the image and exits, is missing. The architecture is not the cause; the name follows the start (the dock's `Exec=gimp-2.10`).
 - VS Code: still differs as above. The desktop's is 1.151.1, the measured 1.138.0.
 - Thunderbird: only `thunderbird-bin` and `crashhelper`; the measured `RDD Process` and `WebExtensions` are missing. The desktop's is 161.0, the measured 156.0.1.
-- Kdenlive: not started again; its differences are the measured render and the venue's sound (no sound server on the runner).
+- Kdenlive: started with `kdenlive /tmp/project.kdenlive`, a 20 s 1080p30 clip on its timeline, and rendered from the Render dialog at its default, MP4-H264/AAC. The measured `kdenlive_render` ×4 are `kdenlive_render preview-chunks …`, the timeline's preview renders, children of `kdenlive`; the render here is `kdenlive_render delivery /usr/bin/melt-7 <playlist> --pid <kdenlive's pid>`, started detached: `systemd --user` → `kdenlive_render` → `melt-7`, not a descendant of `kdenlive`. The architecture is not the cause; the difference is which render runs. The thread values differ by the venue's sound: the runner had no sound server.
+
+The four were typed one after another in one Terminal window, the dock's click raising the open window; each comparison reads its own program's subtree.
 
 **What the table carries** (decided with 인지오, 2026-12-20). For VS Code, Thunderbird, GIMP and Kdenlive the table carries the measurement record's subtree, its processes and threads; a process with a counterpart in the desktop record carries that counterpart's command line (spec decision 5), GIMP's root `/usr/bin/gimp-2.10` with it. Stated as limits: the processes the desktop record alone holds — VS Code's `copilot-runtime` and `dconf`, Thunderbird's two `Isolated Web Content` — and the versions, VS Code 1.151.1 against 1.138.0 and Thunderbird 161.0 against 156.0.1. The threads whose values differ from their process's — the `disk$0` threads, Thunderbird's `AudioIP~allback`, Kdenlive's `PulseHotplug` and `SDLAudioP2` — take spec decision 19.
 

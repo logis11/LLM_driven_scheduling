@@ -1,0 +1,18 @@
+measurement: 1 roots ['kdenlive /tmp/project.kdenlive'], 5 processes
+desktop:     2 roots ['kdenlive /tmp/project.kdenlive', '/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --p'], 3 processes
+-- process names (count; marked only where one side lacks it)
+    kdenlive: meas 1  desktop 1
+    kdenlive_render: meas 4  desktop 1
+  ≠ melt-7: meas —  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('kdenlive', 'kdenlive_render'): meas 4  desktop —
+  ≠ ('kdenlive_render', 'melt-7'): meas —  desktop 1
+-- own values (nice, policy)
+    kdenlive: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    kdenlive_render: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ melt-7: meas —  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('kdenlive', 'PulseHotplug'): meas —  desktop [(19, 'normal')]
+  ≠ ('kdenlive', 'SDLAudioP2'): meas —  desktop [(-15, 'normal')]
+  ≠ ('kdenlive', 'SDLHotplugALSA'): meas [(19, 'normal')]  desktop —
+    ('kdenlive', 'kdenliv:disk$0'): meas [(19, 'batch')]  desktop [(19, 'batch')]

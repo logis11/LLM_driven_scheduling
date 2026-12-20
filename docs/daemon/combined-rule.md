@@ -1,5 +1,5 @@
 # The combined rule
-> Status: normative · Created 2026-12-19 · Updated 2026-12-19
+> Status: normative · Created 2026-12-19 · Updated 2026-12-20
 
 The combined rule (종합 규칙) is the hand-written condition the LLM is compared with: the rules a person can write, joined. It sees the snapshot the LLM sees (`data-contracts.md` §5) and gives each process a nice value or a policy. This document also fixes the whole-app focus rule (§9). Both were fixed on 2026-12-19, before the dataset they are run on is built; §10 states what fixing means.
 
@@ -127,7 +127,7 @@ The origin clause standing before it, the name clause decides the processes unde
 
 **The fact read.** The process belongs to the application holding the focus.
 
-**How it is read.** The process is the one the snapshot's `focus` names, or a descendant of it.
+**How it is read.** The process is the one the snapshot's `focus` names, or a descendant of it. A `focus` naming a process that an entry of the `desktop-environment` profile matches (§5, "How a name is matched") names no application, and no process is under the clause (corrected 2026-12-20, §12).
 
 **The value.** F.
 
@@ -190,4 +190,12 @@ Open to correction: how a fact is read from a line of the snapshot — each para
 
 ## 12. Corrections
 
-None.
+### 2026-12-20 — the focus clause, a focus on the compositor
+
+**The correction.** §6's reading: a `focus` naming a process the `desktop-environment` profile matches names no application, and no process is under the clause. The whole-app focus rule (§9) reads the focus by §6 and takes the correction with it.
+
+**The reason.** On Ubuntu 24.04's GNOME session, with no window of an application open, the desktop's icons window (the `ding@rastersoft.com` extension's `gjs` process) holds the focus, and Mutter reports `gnome-shell`'s pid as that window's owner. Every application started from the dock is a child of `gnome-shell`. Read as written, the clause took the focus on the desktop for a focus on `gnome-shell` and raised every application and every process under them. The fact the clause reads, the process belonging to the application holding the focus, holds for none of them.
+
+Where a compositor other than `gnome-shell` owns a window that holds the focus, applying the correction to the profile's other entries is design.
+
+**The record that showed it.** The desktop record of sub-task 14.5, `_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/records/idle-03-focus.json` and `app-image-editor-dock-focus.json`: the focus line `1725 gjs com.rastersoft.ding`, pid 1725 the process `/usr/bin/gnome-shell`; each `app-*-dock-*.json`, every application's first process a child of `gnome-shell`.

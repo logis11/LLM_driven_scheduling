@@ -1,0 +1,6 @@
+{
+  "uuid": "focus-recorder@llmsched",
+  "name": "Focus recorder",
+  "description": "Writes the focused window's pid, WM class and app id to $XDG_RUNTIME_DIR/focus-recorder.",
+  "shell-version": ["46"]
+}

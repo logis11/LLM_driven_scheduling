@@ -1,0 +1,12 @@
+measurement: 12 roots ['@dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activati', '@dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activati', '/usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd'], 20 processes
+desktop:     3 roots ['@dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activati', '/usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd', '/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.con'], 3 processes
+-- process names (count; marked only where one side lacks it)
+    dbus-daemon: meas 16  desktop 3
+  ≠ gjs: meas 4  desktop —
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('dbus-daemon', 'dbus-daemon'): meas 4  desktop —
+  ≠ ('dbus-daemon', 'gjs'): meas 4  desktop —
+-- own values (nice, policy)
+    dbus-daemon: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ gjs: meas [(0, 'normal')]  desktop —
+-- threads whose values differ from their process's

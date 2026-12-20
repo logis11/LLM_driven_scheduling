@@ -1,0 +1,247 @@
+measurement: 5 roots ['/usr/lib/systemd/systemd --user', '/usr/lib/systemd/systemd --user', '/usr/lib/systemd/systemd --user'], 165 processes
+desktop:     1 roots ['/usr/lib/systemd/systemd --user'], 66 processes
+-- process names (count; marked only where one side lacks it)
+    (sd-pam): meas 5  desktop 1
+  ≠ 00-xrdb: meas 1  desktop —
+  ≠ Xwayland: meas 1  desktop —
+  ≠ apport-checkrep: meas 1  desktop —
+    at-spi-bus-laun: meas 2  desktop 1
+    at-spi2-registr: meas 2  desktop 1
+  ≠ cat: meas 1  desktop —
+  ≠ check-new-relea: meas 1  desktop —
+    dbus-daemon: meas 9  desktop 2
+    dconf-service: meas 2  desktop 1
+    evolution-addre: meas 2  desktop 1
+    evolution-alarm: meas 2  desktop 1
+    evolution-calen: meas 2  desktop 1
+    evolution-sourc: meas 2  desktop 1
+    fusermount3: meas 2  desktop 1
+    gcr-ssh-agent: meas 2  desktop 1
+    gjs: meas 8  desktop 3
+  ≠ gnome-initial-s: meas 1  desktop —
+    gnome-keyring-d: meas 2  desktop 1
+    gnome-session-b: meas 2  desktop 1
+    gnome-session-c: meas 2  desktop 1
+    gnome-shell: meas 2  desktop 1
+    gnome-shell-cal: meas 2  desktop 1
+    goa-daemon: meas 2  desktop 1
+    goa-identity-se: meas 2  desktop 1
+    gsd-a11y-settin: meas 2  desktop 1
+    gsd-color: meas 2  desktop 1
+    gsd-datetime: meas 2  desktop 1
+    gsd-disk-utilit: meas 2  desktop 1
+    gsd-housekeepin: meas 2  desktop 1
+    gsd-keyboard: meas 2  desktop 1
+    gsd-media-keys: meas 2  desktop 1
+    gsd-power: meas 2  desktop 1
+    gsd-print-notif: meas 2  desktop 1
+    gsd-printer: meas 2  desktop 1
+    gsd-rfkill: meas 2  desktop 1
+    gsd-screensaver: meas 2  desktop 1
+    gsd-sharing: meas 2  desktop 1
+    gsd-smartcard: meas 2  desktop 1
+    gsd-sound: meas 2  desktop 1
+    gsd-wacom: meas 2  desktop 1
+  ≠ gsd-xsettings: meas 1  desktop —
+    gvfs-afc-volume: meas 2  desktop 1
+    gvfs-goa-volume: meas 2  desktop 1
+    gvfs-gphoto2-vo: meas 2  desktop 1
+    gvfs-mtp-volume: meas 2  desktop 1
+    gvfs-udisks2-vo: meas 2  desktop 1
+    gvfsd: meas 2  desktop 1
+    gvfsd-fuse: meas 2  desktop 1
+    gvfsd-metadata: meas 2  desktop 1
+    gvfsd-trash: meas 2  desktop 1
+    ibus-daemon: meas 2  desktop 1
+  ≠ ibus-dconf: meas —  desktop 1
+    ibus-engine-sim: meas 2  desktop 1
+    ibus-extension-: meas 2  desktop 1
+  ≠ ibus-memconf: meas 2  desktop —
+    ibus-portal: meas 2  desktop 1
+  ≠ ibus-x11: meas 1  desktop —
+  ≠ mutter-x11-fram: meas 1  desktop —
+  ≠ nautilus: meas 3  desktop —
+    pipewire: meas 8  desktop 2
+    pipewire-pulse: meas 4  desktop 1
+  ≠ sh: meas 1  desktop —
+  ≠ snapd-desktop-i: meas —  desktop 1
+    systemd: meas 5  desktop 1
+  ≠ tracker-extract: meas 2  desktop —
+    tracker-miner-f: meas 2  desktop 1
+  ≠ ubuntu-advantag: meas 1  desktop —
+    update-notifier: meas 2  desktop 1
+  ≠ user-session-he: meas —  desktop 1
+    wireplumber: meas 4  desktop 1
+    xdg-desktop-por: meas 6  desktop 3
+    xdg-document-po: meas 2  desktop 1
+    xdg-permission-: meas 2  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('00-xrdb', 'cat'): meas 1  desktop —
+    ('at-spi-bus-laun', 'dbus-daemon'): meas 2  desktop 1
+  ≠ ('dbus-daemon', 'dbus-daemon'): meas 3  desktop —
+  ≠ ('dbus-daemon', 'gjs'): meas 3  desktop —
+  ≠ ('gjs', 'nautilus'): meas 1  desktop —
+    ('gnome-session-b', 'at-spi-bus-laun'): meas 2  desktop 1
+    ('gnome-session-b', 'evolution-alarm'): meas 2  desktop 1
+    ('gnome-session-b', 'gsd-disk-utilit'): meas 2  desktop 1
+  ≠ ('gnome-session-b', 'ubuntu-advantag'): meas 1  desktop —
+    ('gnome-session-b', 'update-notifier'): meas 2  desktop 1
+  ≠ ('gnome-shell', 'Xwayland'): meas 1  desktop —
+    ('gnome-shell', 'gjs'): meas 2  desktop 1
+  ≠ ('gnome-shell', 'mutter-x11-fram'): meas 1  desktop —
+  ≠ ('gsd-xsettings', '00-xrdb'): meas 1  desktop —
+    ('gvfsd', 'gvfsd-trash'): meas 2  desktop 1
+  ≠ ('ibus-daemon', 'ibus-dconf'): meas —  desktop 1
+    ('ibus-daemon', 'ibus-engine-sim'): meas 2  desktop 1
+    ('ibus-daemon', 'ibus-extension-'): meas 2  desktop 1
+  ≠ ('ibus-daemon', 'ibus-memconf'): meas 2  desktop —
+  ≠ ('sh', 'check-new-relea'): meas 1  desktop —
+    ('systemd', '(sd-pam)'): meas 5  desktop 1
+    ('systemd', 'at-spi2-registr'): meas 2  desktop 1
+    ('systemd', 'dbus-daemon'): meas 4  desktop 1
+    ('systemd', 'dconf-service'): meas 2  desktop 1
+    ('systemd', 'evolution-addre'): meas 2  desktop 1
+    ('systemd', 'evolution-calen'): meas 2  desktop 1
+    ('systemd', 'evolution-sourc'): meas 2  desktop 1
+    ('systemd', 'gcr-ssh-agent'): meas 2  desktop 1
+    ('systemd', 'gjs'): meas 3  desktop 2
+  ≠ ('systemd', 'gnome-initial-s'): meas 1  desktop —
+    ('systemd', 'gnome-keyring-d'): meas 2  desktop 1
+    ('systemd', 'gnome-session-b'): meas 2  desktop 1
+    ('systemd', 'gnome-session-c'): meas 2  desktop 1
+    ('systemd', 'gnome-shell'): meas 2  desktop 1
+    ('systemd', 'gnome-shell-cal'): meas 2  desktop 1
+    ('systemd', 'goa-daemon'): meas 2  desktop 1
+    ('systemd', 'goa-identity-se'): meas 2  desktop 1
+    ('systemd', 'gsd-a11y-settin'): meas 2  desktop 1
+    ('systemd', 'gsd-color'): meas 2  desktop 1
+    ('systemd', 'gsd-datetime'): meas 2  desktop 1
+    ('systemd', 'gsd-housekeepin'): meas 2  desktop 1
+    ('systemd', 'gsd-keyboard'): meas 2  desktop 1
+    ('systemd', 'gsd-media-keys'): meas 2  desktop 1
+    ('systemd', 'gsd-power'): meas 2  desktop 1
+    ('systemd', 'gsd-print-notif'): meas 2  desktop 1
+    ('systemd', 'gsd-printer'): meas 2  desktop 1
+    ('systemd', 'gsd-rfkill'): meas 2  desktop 1
+    ('systemd', 'gsd-screensaver'): meas 2  desktop 1
+    ('systemd', 'gsd-sharing'): meas 2  desktop 1
+    ('systemd', 'gsd-smartcard'): meas 2  desktop 1
+    ('systemd', 'gsd-sound'): meas 2  desktop 1
+    ('systemd', 'gsd-wacom'): meas 2  desktop 1
+  ≠ ('systemd', 'gsd-xsettings'): meas 1  desktop —
+    ('systemd', 'gvfs-afc-volume'): meas 2  desktop 1
+    ('systemd', 'gvfs-goa-volume'): meas 2  desktop 1
+    ('systemd', 'gvfs-gphoto2-vo'): meas 2  desktop 1
+    ('systemd', 'gvfs-mtp-volume'): meas 2  desktop 1
+    ('systemd', 'gvfs-udisks2-vo'): meas 2  desktop 1
+    ('systemd', 'gvfsd'): meas 2  desktop 1
+    ('systemd', 'gvfsd-fuse'): meas 2  desktop 1
+    ('systemd', 'gvfsd-metadata'): meas 2  desktop 1
+    ('systemd', 'ibus-daemon'): meas 2  desktop 1
+    ('systemd', 'ibus-portal'): meas 2  desktop 1
+  ≠ ('systemd', 'ibus-x11'): meas 1  desktop —
+  ≠ ('systemd', 'nautilus'): meas 2  desktop —
+    ('systemd', 'pipewire'): meas 8  desktop 2
+    ('systemd', 'pipewire-pulse'): meas 4  desktop 1
+  ≠ ('systemd', 'sh'): meas 1  desktop —
+    ('systemd', 'tracker-miner-f'): meas 2  desktop 1
+  ≠ ('systemd', 'user-session-he'): meas —  desktop 1
+    ('systemd', 'wireplumber'): meas 4  desktop 1
+    ('systemd', 'xdg-desktop-por'): meas 6  desktop 3
+    ('systemd', 'xdg-document-po'): meas 2  desktop 1
+    ('systemd', 'xdg-permission-'): meas 2  desktop 1
+  ≠ ('tracker-miner-f', 'tracker-extract'): meas 2  desktop —
+  ≠ ('update-notifier', 'apport-checkrep'): meas 1  desktop —
+  ≠ ('user-session-he', 'snapd-desktop-i'): meas —  desktop 1
+    ('xdg-document-po', 'fusermount3'): meas 2  desktop 1
+-- own values (nice, policy)
+    (sd-pam): meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ 00-xrdb: meas [(0, 'normal')]  desktop —
+  ≠ Xwayland: meas [(0, 'normal')]  desktop —
+  ≠ apport-checkrep: meas [(0, 'normal')]  desktop —
+    at-spi-bus-laun: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    at-spi2-registr: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ cat: meas [(0, 'normal')]  desktop —
+  ≠ check-new-relea: meas [(0, 'normal')]  desktop —
+    dbus-daemon: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    dconf-service: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    evolution-addre: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    evolution-alarm: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    evolution-calen: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    evolution-sourc: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    fusermount3: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gcr-ssh-agent: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gjs: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ gnome-initial-s: meas [(0, 'normal')]  desktop —
+    gnome-keyring-d: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gnome-session-b: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gnome-session-c: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gnome-shell: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gnome-shell-cal: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    goa-daemon: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    goa-identity-se: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-a11y-settin: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-color: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-datetime: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-disk-utilit: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-housekeepin: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-keyboard: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-media-keys: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-power: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-print-notif: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-printer: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-rfkill: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-screensaver: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-sharing: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-smartcard: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-sound: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gsd-wacom: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ gsd-xsettings: meas [(0, 'normal')]  desktop —
+    gvfs-afc-volume: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfs-goa-volume: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfs-gphoto2-vo: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfs-mtp-volume: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfs-udisks2-vo: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfsd: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfsd-fuse: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfsd-metadata: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gvfsd-trash: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ibus-daemon: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ibus-dconf: meas —  desktop [(0, 'normal')]
+    ibus-engine-sim: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ibus-extension-: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ibus-memconf: meas [(0, 'normal')]  desktop —
+    ibus-portal: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ibus-x11: meas [(0, 'normal')]  desktop —
+  ≠ mutter-x11-fram: meas [(0, 'normal')]  desktop —
+  ≠ nautilus: meas [(0, 'normal')]  desktop —
+    pipewire: meas [(-11, 'normal'), (0, 'normal')]  desktop [(-11, 'normal'), (0, 'normal')]
+    pipewire-pulse: meas [(-11, 'normal')]  desktop [(-11, 'normal')]
+  ≠ sh: meas [(0, 'normal')]  desktop —
+  ≠ snapd-desktop-i: meas —  desktop [(0, 'normal')]
+    systemd: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ tracker-extract: meas [(19, 'idle')]  desktop —
+    tracker-miner-f: meas [(19, 'idle')]  desktop [(19, 'idle')]
+  ≠ ubuntu-advantag: meas [(0, 'normal')]  desktop —
+    update-notifier: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ user-session-he: meas —  desktop [(0, 'normal')]
+    wireplumber: meas [(-11, 'normal')]  desktop [(-11, 'normal')]
+    xdg-desktop-por: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    xdg-document-po: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    xdg-permission-: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('gnome-initial-s', 'gnome-i:disk$0'): meas [(19, 'batch')]  desktop —
+    ('gnome-shell', 'KMS thread'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('gnome-shell', 'gnome-s:disk$0'): meas [(19, 'batch')]  desktop [(19, 'batch')]
+  ≠ ('gnome-shell', 'gnome-s:disk$1'): meas [(19, 'batch')]  desktop —
+  ≠ ('mutter-x11-fram', 'mutter-:disk$0'): meas [(19, 'batch')]  desktop —
+    ('pipewire', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('pipewire', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('pipewire-pulse', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('pipewire-pulse', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('wireplumber', 'gdbus'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'gmain'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'pool-spawner'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ('wireplumber', 'pool-wireplumbe'): meas [(0, 'normal')]  desktop —
+    ('wireplumber', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]

@@ -1,0 +1,208 @@
+# 14.5 to 14.8 — the dataset's material
+
+Research for sub-tasks 14.5 to 14.8 of 인지오's Phase 14 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`). This file holds sub-task 14.5, the desktop record: Ubuntu 24.04 installed from Canonical's arm64 desktop image in a virtual machine, and the whole machine's process tree recorded with nothing opened and with each start carried out (spec decisions 3 to 9 and 21), recorded 2026-12-20.
+
+## Files
+
+- `records/` — the desktop record, below.
+- `scripts/desktop-record/` — the recorder and the readings of the records.
+- `scripts/threads-own-values/` — the scripts behind the spec's decision 19 and 20 figures.
+- `sources/` (local only, not in git):
+  - `casper-1.498/`, `gdm3/` — the spec's decision 6 sources.
+  - `manifests/` — `ubuntu-24.04.5-desktop-arm64.manifest` from `https://cdimage.ubuntu.com/ubuntu/releases/24.04/release/` and `ubuntu-24.04.5.1-desktop-amd64.manifest` from `https://releases.ubuntu.com/24.04/`, read 2026-12-20.
+  - `meas-ci-probes-2026-10-07b/` — the fourteen assets of the GitHub release `meas-ci-probes-2026-10-07b`, the 9.11 class census (`_dev/research/jioh/task-9.11-scheduler-constants/classes/audit.md`, part two), downloaded 2026-12-20 with `gh release download`.
+
+## The installed system
+
+**The image.** `ubuntu-24.04.5-desktop-arm64.iso`, 3 967 463 424 bytes, SHA-256 `2be09ca883921bff6d8e6b0bfbafd13e32436553b7086f33bce3a4c5bad8bd14`, the value of Canonical's `SHA256SUMS` beside it.
+
+**The virtual machine.** QEMU 11.2.0 (Homebrew) on the home machine (Apple M1 Pro), `-machine virt -accel hvf -cpu host`, 4 vCPUs, 6 GiB, UEFI from QEMU's `edk2-aarch64-code.fd`, a 64 GB virtio disk, `virtio-gpu-pci`, a USB keyboard and tablet, user-mode networking. No SPICE channel and no guest agent. The screen is read and the keyboard and pointer driven through QMP (`~/vms/ubuntu-2404-desktop-arm64/vmctl.py`, outside the repository).
+
+**The installation.** The installer's every default, with these entries:
+
+| Screen | Taken |
+|---|---|
+| Language, accessibility, keyboard | English, none, English (US) — the defaults |
+| Internet | wired — the default |
+| "An update is available for the installer" | Skip, so the installer is the image's |
+| Install or try | Install — the default |
+| Type of installation | Interactive — the default |
+| Applications | **Default selection** — the default |
+| Proprietary software | both unticked — the default |
+| Disk | erase disk — the default; no encryption |
+| Account | name `Desktop User`, user `desktop-user`, computer `desktop-user-QEMU-Virtual-Machine` (filled in by the installer), password required — the default |
+| Time zone | Asia/Seoul — the default the installer found |
+
+Installed with the network up, the installer brought the kernel from the image's `7.0.0-31` to `7.0.0-44`. At the first login the welcome tour was answered Ubuntu Pro: skip (the default), "Help improve Ubuntu": No (the default is Yes).
+
+**The session.** The one the login screen starts: **Wayland** (`loginctl show-session`: `Type=wayland`, `Service=gdm-password`). systemd 255.4-1ubuntu8.18.
+
+**The package list of the installed system** (`records/installed-system-dpkg.tsv`, `records/installed-system-snaps.txt`, read after `openssh-server` and before any program of the lists was installed): 1 496 packages. Of the live image manifest's packages (snaps aside), 319 are not installed: the image's kernel `7.0.0-31` (replaced by `7.0.0-44`), LibreOffice, Thunderbird, Rhythmbox, Totem, Shotwell, Transmission, Remmina, Déjà Dup and `duplicity`, `zfs-zed`, every language pack but English, among them. Installed and not in the manifest: `grub-efi-arm64`, `grub-common`, `shim-signed`, `efibootmgr`, `os-prober`, `mokutil`, the `7.0.0-44` kernel, and `openssh-server` with its two dependencies.
+
+**What was changed for the recording.**
+
+- `openssh-server` installed; every record is read over SSH. The SSH daemon and every process under it are the recorder's and are left out of the table (`tree.py` marks them `[recorder]`). An SSH login starts the user's service manager when no other session has, so every session was logged in at the login screen before the first SSH connection.
+- The screen blank and the lock turned off (`org.gnome.desktop.session idle-delay 0`, `org.gnome.desktop.screensaver lock-enabled false`), after `idle-02-nothing-opened` was taken.
+- The dock's favourites set to the eight applications and the Terminal, after `idle-02`.
+- From `idle-03-focus` on: the extension `scripts/desktop-record/focus-recorder@llmsched`, which runs inside `gnome-shell` and writes the focused window's pid, WM class and application id to `/run/user/1000/focus-recorder` on every change of focus; `org.gnome.shell development-tools` set true (it did not open Introspect's `GetWindows`, which answers "GetWindows is not allowed").
+
+## The recorder
+
+- `snapshot.py` — one snapshot of `/proc`, run in the guest as root: each process's pid, parent, name, command line uncut (`argv`), uid, cgroup, nice, policy, real-time priority, start time, and each thread's tid, name, nice, policy and CPU ticks; the focus line when the extension writes it.
+- `record.sh LABEL` — `snapshot.py` over SSH into `records/LABEL.json`, the sessions into `records/LABEL.session.txt`.
+- `stop-app-scopes.sh baseline|stop FILE` — stops the scopes a start added, the session's own autostart scopes left.
+- `run-typed.sh JOB WHERE` — a typed job typed in a terminal opened from the dock (`terminal`) or in VS Code's built-in terminal opened with Ctrl+\` (`editor`); records at 15 s and 60 s later.
+- `poll-unit.sh UNIT LABEL INTERVAL` — starts a system unit and snapshots every INTERVAL seconds while it runs, in the guest.
+- `run-as-harness.sh NAME` — a program started as the measurement harness started it, its command line from the class census typed in a terminal (spec decision 7).
+- `census.sh` — the census of mechanisms (spec decision 21).
+- Readings: `tree.py` (the tree), `chain.py` (a process's ancestors), `terminal-cpu.py` (spec decision 9), `compare.py` (spec decision 4), `names-check.py` (14.4's fourth check).
+
+## The records
+
+| Record | What |
+|---|---|
+| `idle-01-updater-shown` | the session 5 min after login, Software Updater's window open on its own |
+| `idle-02-nothing-opened` | the same session 2 min after "Remind Me Later": **the session with nothing opened** |
+| `idle-03-focus` | nothing opened, with the focus line |
+| `app-NAME-dock-first` | each application's first start from the dock, 30 s after the click |
+| `app-NAME-dock-second` | the second start, after the first start's dialogs were answered |
+| `app-NAME-dock-focus` | a third start, with the focus line; `app-image-editor-dock-focus-clicked` after a click in GIMP's window; `app-terminal-dock-focus` the Terminal |
+| `app-{code,thunderbird,gimp}-as-harness` | spec decision 7's runs |
+| `job-JOB-WHERE-{a,b}` | the typed jobs, JOB `build` (`make -j8` in linux-6.6 after `make defconfig`), `mnist` (`python main.py --save-model` in `pytorch/examples` `mnist` at `acc295d`, its venv activated), `archive` (`7z a … linux-6.6 -mmt8`), `transcode` (`HandBrakeCLI -i input.mp4 -o …`, a 60 s 1080p30 file); WHERE `terminal` or `editor` |
+| `job-index-unit-{a,b}` | Tracker's index after `tracker3 reset --filesystem`, the miner started by its user unit |
+| `job-backup-monitor-{a,b}` | Déjà Dup's weekly backup started by its monitor after login, the last backup set 8 days back |
+| `job-upgrade-timer-unit/N` | `apt-daily-upgrade.service` started, its stamps aged, `wget` held one security update behind; snapshots every 0.3 s |
+| `job-module-build-timer-unit/N` | the same unit installing the security kernel `7.0.0-44` with `nvidia-dkms-595-open` installed; snapshots every 2 s |
+| `census.txt` | the census of mechanisms |
+| `compare/` | `compare.py`'s and `names-check.py`'s outputs |
+
+Program versions as installed (`apt`/`snap`, 2026-12-20): LibreOffice 24.2.7, VS Code 1.151.1 (Microsoft's arm64 `.deb`), Thunderbird 161.0 (snap), Google Chrome 159.0.8154.112 (Google's arm64 `.deb`), GIMP 2.10.36, Kdenlive 23.08.5, mpv 0.37.0, Element Desktop 1.12.38 (Element's repository), 7-Zip 23.01, HandBrakeCLI 1.7.2, Déjà Dup 45.2, torch from the PyTorch CPU index, `nvidia-dkms-595-open` 595.112.07.
+
+**The DKMS start.** No kernel newer than the running `7.0.0-44` was published, so the system was taken back: `7.0.0-34`'s signed image and its three meta packages from Launchpad's librarian (`https://launchpad.net/ubuntu/+archive/primary/+files/`, the sources `linux-signed-hwe-7.0` and `linux-meta-hwe-7.0` at `7.0.0-34.34~24.04.1`, superseded in noble-security), its modules and headers from the ports pool; booted into `7.0.0-34`; `7.0.0-44`'s packages purged; then `nvidia-dkms-595-open` installed, which built the module for `7.0.0-34`. The ports snapshot archive answers 401 (`https://snapshot.ubuntu.com/ubuntu-ports/…`).
+
+**Records not kept.** A snapshot at the login screen, taken over SSH before any login: the SSH login had started the user's service manager. The first round of dock starts in the first session, after the scope stopper had stopped the session's autostart scopes with the application's. The first 7z runs, whose input ended before the first snapshot. The first upgrade runs, whose stamps were fresh or whose snapshots missed it.
+
+## Findings
+
+### The session with nothing opened (spec decision 8)
+
+`idle-02-nothing-opened`: 109 processes with a command line, 6 of them the recorder's, **103** left. The values a unit or a program sets, the rest nice 0 and normal:
+
+| Process | Process value | Threads whose value differs |
+|---|---|---|
+| `systemd-journald` | nice -1 | |
+| `rtkit-daemon` | nice 1 | one thread `SCHED_RR` 99, one nice 0 |
+| `pipewire`, `wireplumber`, `pipewire-pulse` | nice -11 (`pipewire -c filter-chain.conf`: 0) | `pw-data-loop` `SCHED_RR` 20; `module-rt` and others nice 0 |
+| `gnome-shell` | 0 | `KMS thread` `SCHED_RR` 20; `gnome-s:disk$0` `SCHED_BATCH` nice 19 |
+| `tracker-miner-fs-3` | nice 19, `SCHED_IDLE` | |
+
+No process is there only because the machine is virtual. `spice-vdagent`, in the default selection, is started by its autostart entry at login and exits at once: "vdagent virtio channel /dev/virtio-ports/com.redhat.spice.0 does not exist, exiting". With nothing opened, `anacron`, `unattended-upgrade-shutdown`, `update-notifier` and `snapd-desktop-integration` run.
+
+### The architectures (spec decision 7)
+
+**The session's processes.** The two live images' manifests differ by 11 packages arm64 alone holds and 42 amd64 alone holds. Of these, three ship a unit (the package's file lists at `packages.ubuntu.com/noble`): `grub-common` (`grub-common.service`, `grub-initrd-fallback.service`), `thermald` (`thermald.service`) and `usb-creator-common` (a D-Bus system service), all amd64's. The installed arm64 system holds `grub-common` as well, so the live manifests do not tell the installed systems apart; `thermald` is Intel's thermal daemon and `usb-creator-common` D-Bus-activated.
+
+**A program's subtree.** One difference is of the architecture: the linux-6.6 `defconfig` build on arm64 compiles device trees (`dtc`), which x86-64's does not, and DKMS's compiler runs as `aarch64-linux-gnu-gcc-13`.
+
+**The command lines.** Lines that carry the architecture's directory: `/usr/lib/aarch64-linux-gnu/…`, `/usr/libexec/gcc/aarch64-linux-gnu/13/cc1`, `aarch64-linux-gnu-gcc-13`.
+
+### The applications from the dock
+
+Every application's first process is a child of `gnome-shell`: `systemd` → `systemd --user` → `gnome-shell` → the application, its cgroup `app-gnome-<desktop id>-<pid>.scope` (Chrome's, VS Code's and Element's moved to `app-<app id>-<pid>.scope`; Thunderbird's `snap.thunderbird.thunderbird-<uuid>.scope`). The Terminal is the exception: the dock's click reaches `gnome-terminal-server` over D-Bus, and its parent is `systemd --user`.
+
+An X11 client (LibreOffice, GIMP, Kdenlive) starts `Xwayland` and `mutter-x11-frames` under `gnome-shell` on demand. Chrome's `chrome_crashpad_handler` and Thunderbird's `crashhelper` are children of `systemd --user`, outside the application's subtree. Element's window did not show in the virtual machine; its processes run.
+
+First starts differ from the second only by their dialogs: LibreOffice's "Tip of the Day", Thunderbird's account set-up (shown at every start while no account is set), Chrome's "Additional Terms of Service", "Welcome to Google Chrome" (usage statistics unticked) and sign-in (stayed signed out).
+
+### Each program's subtree against its measurement record (spec decision 4)
+
+The measurement side is the 9.11 class census's dry job of the same program (`classes.tsv`: pid, ppid, name, every thread's nice and policy, the command line cut at 200); the desktop side `app-NAME-dock-second`. `compare/NAME.txt` holds each comparison.
+
+| Program | Result | What differs |
+|---|---|---|
+| LibreOffice Writer | confirmed | |
+| Chrome | confirmed but a thread | `chrome:disk$0` `SCHED_BATCH` nice 19 on the desktop |
+| mpv | confirmed but a thread | `mpv:disk$0` `SCHED_BATCH` nice 19 on the desktop |
+| Element | confirmed but a thread | `element:disk$0` `SCHED_BATCH` nice 19 on the desktop |
+| VS Code | differs | measurement: `git`, `gsettings`, `exe`; desktop: `copilot-runtime`, `dconf`, `code:disk$0` `SCHED_BATCH` nice 19 |
+| Thunderbird | differs | measurement: `crashreporter`, `Chroot Helper`; desktop: `Isolated Web Content` ×2, the thread `AudioIP~allback` `SCHED_RR` |
+| GIMP | differs | the name: `gimp` against `gimp-2.10`; measurement: `file-png` |
+| Kdenlive | differs | measurement: `kdenlive_render` ×4; threads: measurement `SDLHotplugALSA` nice 19, desktop `PulseHotplug` nice 19 and `SDLAudioP2` nice -15 |
+
+The `disk$0` threads are Mesa's shader-cache thread, which the desktop's GL context starts and the measurement venue (Xvfb, `--disable-gpu`) did not.
+
+Started again as the harness started them (spec decision 7, `compare/NAME-as-harness.txt`):
+
+- GIMP: the name is `gimp` and the tree `gimp` → `script-fu` as measured; `file-png`, the plug-in that loads the image and exits, is missing. The architecture is not the cause; the name follows the start (the dock's `Exec=gimp-2.10`).
+- VS Code: still differs as above. The desktop's is 1.151.1, the measured 1.138.0.
+- Thunderbird: only `thunderbird-bin` and `crashhelper`; the measured `RDD Process` and `WebExtensions` are missing. The desktop's is 161.0, the measured 156.0.1.
+- Kdenlive: not started again; its differences are the measured render and the venue's sound (no sound server on the runner).
+
+The session's processes against the session campaign (`meas-session-session-r96`): `pipewire`, `wireplumber` and `pipewire-pulse` agree but one thread; `gnome-shell`'s, `systemd --user`'s and `dbus-daemon`'s children differ by what the campaign's job ran over its logins (a headless shell, the first-login tour, Nautilus, `Xwayland`).
+
+### The typed jobs (spec decisions 9 and 11)
+
+| Start | Chain above the job |
+|---|---|
+| a terminal application | `systemd` → `systemd --user` → `gnome-terminal-server` → `bash` → the job; cgroup `app-org.gnome.Terminal.slice/vte-spawn-<uuid>.scope` |
+| an editor's built-in terminal | `systemd` → `systemd --user` → `gnome-shell` → `code` → `code --type=utility --utility-sub-type=node.mojom.NodeService …` → `/usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh` → the job; cgroup VS Code's scope |
+
+The job's own processes at nice 0 and normal in both. The built-in terminal's shell is a descendant of the editor.
+
+The terminal's CPU over 60 s while the job runs (`terminal-cpu.py`, threads alive in both snapshots; the editor's figure is every VS Code process but the job's subtree, its own idle work included):
+
+| Job | `gnome-terminal-server` | VS Code |
+|---|---|---|
+| `make -j8` | 0.77 s, 1.27 % of one CPU | 6.27 s, 10.37 % |
+| `python main.py --save-model` | 0.15 s, 0.25 % | 2.19 s, 3.62 % |
+| `7z a … -mmt8` | 0.11 s, 0.18 % | 1.49 s, 2.46 % |
+| `HandBrakeCLI` | 0.19 s, 0.31 % | 2.10 s, 3.47 % |
+
+### The jobs a mechanism starts
+
+| Job | Chain | Values |
+|---|---|---|
+| Tracker's index | `systemd --user` → `tracker-miner-fs-3`, cgroup `background.slice/tracker-miner-fs-3.service` | nice 19, `SCHED_IDLE`, set by the program: the unit sets `Nice=0`, `CPUSchedulingPolicy=0` |
+| Déjà Dup's weekly backup | `systemd --user` → `deja-dup --backup --auto` → `duplicity … incremental …` → `gpg … --symmetric`, cgroup the monitor's scope `app-gnome-org.gnome.DejaDup.Monitor-<pid>.scope`; the monitor (`/usr/libexec/deja-dup/deja-dup-monitor`) a child of `gnome-session-binary`, started 120 s after login (`X-GNOME-Autostart-Delay=120`) | `deja-dup` `SCHED_IDLE`, set by the program; inherited |
+| The unattended upgrade | `systemd` → `apt.systemd.daily install` → `apt.systemd.daily lock_is_held install` → `unattended-upgrade` → `unattended-upgrade` → `dpkg --configure --pending`; `… unattended-upgrade` → `sh` → `update-motd-updates-available` → `apt-check`; cgroup `apt-daily-upgrade.service` | `apt-check` nice 19; the first `unattended-upgrade`'s main thread nice 19 in snapshots 2 to 7 and 0 from 8 on |
+| DKMS after the kernel | `… dpkg --configure --pending` → `linux-headers-7.0.0-44-generic.postinst configure` → `run-parts … /etc/kernel/header_postinst.d` → `dkms_autoinstaller start 7.0.0-44-generic` → `dkms autoinstall --kernelver 7.0.0-44-generic` → `dkms` ×3 → `make -j4 …` → … → `aarch64-linux-gnu-gcc-13` → `cc1` | nice 0, normal |
+
+`apt.systemd.daily install` runs a stage only when its stamp under `/var/lib/apt/periodic/` is older than its period; the runs here aged the stamps by three days.
+
+### The census of mechanisms (spec decision 21)
+
+`census.txt`, read after the programs of the lists were installed; a unit or entry is the desktop's when its package is in `installed-system-dpkg.tsv` or a snap's own. Added by the programs: `deja-dup`'s monitor entry, three KDE user services with Kdenlive (`plasma-kactivitymanagerd`, `plasma-kded`, `plasma-kglobalaccel`), `/etc/cron.daily/google-chrome` with Chrome.
+
+The desktop's system timers and the values their services set:
+
+| Timer → service | Nice | I/O class | Calendar |
+|---|---|---|---|
+| `anacron` | 0 | best effort | hourly 07–23:30 |
+| `apport-autoreport` | 0 | best effort | |
+| `apt-daily` | 0 | best effort | 06:00, 18:00 |
+| `apt-daily-upgrade` | 0 | best effort | 06:00 |
+| `dpkg-db-backup` | 0 | best effort | daily |
+| `e2scrub_all` | 0 | best effort | Sunday 03:10 |
+| `fstrim` | 0 | best effort | Monday |
+| `fwupd-refresh` | 0 | best effort | hourly |
+| `logrotate` | **19** | best effort | daily |
+| `man-db` | **19** | **idle** | daily |
+| `motd-news` | 0 | best effort | 00:00, 12:00 |
+| `snapd.snap-repair` | 0 | best effort | 05, 11, 17, 23:00 |
+| `sysstat-collect`, `sysstat-summary` | 0 | best effort | every 10 min; 00:07 |
+| `systemd-tmpfiles-clean` | 0 | **idle** | |
+| `ua-timer` | 0 | best effort | |
+| `update-notifier-download`, `update-notifier-motd` | 0 | best effort | ; Sunday 06:00 |
+
+No unit sets a CPU policy. The user timer: `launchpadlib-cache-clean`, nice 0. Cron: `/etc/crontab` runs `/etc/cron.{daily,weekly,monthly}` through anacron (`cron.daily`: `0anacron apport apt-compat dpkg logrotate man-db sysstat`), `/etc/cron.d/` `anacron`, `e2scrub_all`, `sysstat`, each a no-op under systemd. 38 autostart entries in `/etc/xdg/autostart`. The single runs on the CI runner are not made.
+
+### 14.4's four checks (`docs/daemon/combined-rule.md` §10)
+
+1. **The shell of an editor's built-in terminal.** A descendant of the editor (above). Its line, `/usr/bin/bash --init-file <path>`, is an interactive shell's by §4's reading when `--init-file`'s argument is read as an option's argument; read as a word that is not an option, it is not.
+2. **The chain of an application started from the dock.** It passes through no system service: every application's chain reaches the root through `systemd --user`.
+3. **Whether a process holding the focus is not the root of its application.**
+   - LibreOffice: the focused process is `soffice.bin`; the application's first process, `oosplash`, is its parent, not its descendant.
+   - With nothing opened, the desktop's icons window (DING, `gjs … ding.js`) holds the focus and Mutter reports `gnome-shell`'s pid for it. Every application started from the dock is a descendant of `gnome-shell`.
+   - The Terminal: the focused process is `gnome-terminal-server`, every shell and typed job its descendant. VS Code: `code`, its built-in terminal's shells and jobs its descendants.
+   - VS Code, Thunderbird, Chrome, Kdenlive, mpv: the focused process is the application's first process. GIMP: after a click in its window. Element: its window did not show.
+4. **Whether the names of the rule's list match the lines** (`compare/names-check.txt`). Matched by the command line's first word: `pipewire`, `pipewire-pulse`, `wireplumber`, `gnome-shell`, `dpkg`, `dpkg-deb`, `fwupd`, `packagekitd`, `7z`, `make`, `gcc`, `tracker-miner-fs-3`, `deja-dup`, `gnome-session-binary`, `gvfsd`, `rtkit-daemon`, `systemd`. Matched only by the kernel's name: `apt-check` (first word `python3`), `dpkg-preconfigure` (`perl`), `update-initramfs` (`sh`), `systemd` as pid 1 (`/sbin/init`). Matched by neither: DKMS's compiler, `aarch64-linux-gnu-gcc-13` (kernel name `aarch64-linux-g`), against `gcc`. Chrome's, VS Code's and Element's child processes write their command line as one string with spaces in `/proc/<pid>/cmdline`, its first word read by splitting at spaces.

@@ -1,0 +1,14 @@
+measurement: 1 roots ['gimp --no-splash --new-instance -b (plug-in-script-fu-server RUN-NONINTERACTIVE '], 5 processes
+desktop:     1 roots ['gimp --no-splash --new-instance -b (plug-in-script-fu-server RUN-NONINTERACTIVE '], 4 processes
+-- process names (count; marked only where one side lacks it)
+  ≠ file-png: meas 1  desktop —
+    gimp: meas 1  desktop 1
+    script-fu: meas 3  desktop 3
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('gimp', 'file-png'): meas 1  desktop —
+    ('gimp', 'script-fu'): meas 3  desktop 3
+-- own values (nice, policy)
+  ≠ file-png: meas [(0, 'normal')]  desktop —
+    gimp: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    script-fu: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's

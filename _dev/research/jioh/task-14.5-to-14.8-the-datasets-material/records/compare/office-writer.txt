@@ -1,0 +1,11 @@
+measurement: 2 roots ['/usr/lib/libreoffice/program/oosplash --headless --infilter=HTML (StarWriter) --', '/usr/lib/libreoffice/program/oosplash --norestore --nologo --nofirststartwizard '], 4 processes
+desktop:     1 roots ['/usr/lib/libreoffice/program/oosplash --writer'], 2 processes
+-- process names (count; marked only where one side lacks it)
+    oosplash: meas 2  desktop 1
+    soffice.bin: meas 2  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+    ('oosplash', 'soffice.bin'): meas 2  desktop 1
+-- own values (nice, policy)
+    oosplash: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    soffice.bin: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's

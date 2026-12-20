@@ -1,0 +1,66 @@
+                   added deja-dup             by first word  [('deja-dup', 'deja-dup')]
+                   batch 7z                   by first word  [('7z', '7z')]
+                   batch gcc                  by first word  [('gcc', 'gcc')]
+                   batch make                 by first word  [('make', 'make')]
+                   batch tracker-miner-fs-3   by first word  [('tracker-miner-fs-3', 'tracker-miner-f')]
+     desktop-environment gnome-shell          by first word  [('gnome-shell', 'gnome-shell')]
+              exceptions dbus                 by first word  [('dbus', 'dbus')]
+              exceptions rtkit-daemon         by first word  [('rtkit-daemon', 'rtkit-daemon')]
+              exceptions systemd              by kernel name [('init', 'systemd')]
+              exceptions systemd              by first word  [('systemd', 'systemd')]
+         package-manager apt-*                by kernel name [('python3', 'apt-check')]
+         package-manager dpkg                 by first word  [('dpkg', 'dpkg')]
+         package-manager dpkg-*               by kernel name [('perl', 'dpkg-preconfigu')]
+         package-manager dpkg-*               by first word  [('dpkg-deb', 'dpkg-deb')]
+         package-manager fwupd                by first word  [('fwupd', 'fwupd')]
+         package-manager packagekitd          by first word  [('packagekitd', 'packagekitd')]
+         package-manager update-initramfs     by kernel name [('sh', 'update-initramf')]
+               recording wireplumber          by first word  [('wireplumber', 'wireplumber')]
+ session-services parent gnome-session-binary by first word  [('gnome-session-binary', 'gnome-session-b')]
+ session-services parent gvfsd                by first word  [('gvfsd', 'gvfsd')]
+            sound-server pipewire             by first word  [('pipewire', 'pipewire')]
+            sound-server pipewire-pulse       by first word  [('pipewire-pulse', 'pipewire-pulse')]
+
+-- toolchain and build processes: name, first word's basename, matched entries
+   name='aarch64-linux-g'  base='aarch64-linux-gnu-gcc-13'   matched nothing
+   name='as'               base='as'                         matched nothing
+   name='cc1'              base='cc1'                        matched nothing
+   name='dtc'              base='dtc'                        matched nothing
+   name='gcc'              base='gcc'                        matched ['gcc']
+   name='make'             base='make'                       matched ['make']
+
+-- first word's basename differs from the kernel name (the cases the 15-char fallback decides):
+   base='@dbus-daemon'               name='dbus-daemon'      @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslo
+   base='avahi-daemon:'              name='avahi-daemon'     avahi-daemon: chroot helper
+   base='avahi-daemon:'              name='avahi-daemon'     avahi-daemon: running [desktop-user-QEMU-Virtual-Machine.local]
+   base='bash'                       name='dkms'             /bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic
+   base='init'                       name='systemd'          /sbin/init splash
+   base='perl'                       name='dpkg-preconfigu'  /usr/bin/perl /usr/sbin/dpkg-preconfigure --apt
+   base='python3'                    name='apt-check'        /usr/bin/python3 /usr/lib/update-notifier/apt-check
+   base='python3'                    name='apt-check'        /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable 
+   base='python3'                    name='unattended-upgr'  /usr/bin/python3 /usr/bin/unattended-upgrade
+   base='python3'                    name='unattended-upgr'  /usr/bin/python3 /usr/bin/unattended-upgrade --dry-run -v
+   base='python3'                    name='unattended-upgr'  /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-sig
+   base='python3'                    name='update-manager'   /usr/bin/python3 /usr/bin/update-manager --no-update --no-focus-on-map
+   base='python3.12'                 name='duplicity'        /usr/bin/python3.12 /usr/bin/duplicity --log-fd=14 incremental --include=/home/desktop-use
+   base='sh'                         name='00_header'        /bin/sh /etc/grub.d/00_header
+   base='sh'                         name='apt.systemd.dai'  /bin/sh /usr/lib/apt/apt.systemd.daily install
+   base='sh'                         name='apt.systemd.dai'  /bin/sh /usr/lib/apt/apt.systemd.daily lock_is_held install
+   base='sh'                         name='dkms_autoinstal'  /bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic
+   base='sh'                         name='grub-mkconfig'    /bin/sh /usr/sbin/grub-mkconfig -o /boot/grub/grub.cfg
+   base='sh'                         name='initramfs-tools'  /bin/sh -e /etc/kernel/postinst.d/initramfs-tools 7.0.0-44-generic /boot/vmlinuz-7.0.0-44-
+   base='sh'                         name='linux-headers-7'  /bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-44-generic.postinst configure 
+   base='sh'                         name='linux-image-7.0'  /bin/sh /var/lib/dpkg/info/linux-image-7.0.0-44-generic.postinst triggered linux-update-7.
+   base='sh'                         name='linux-main-modu'  /bin/sh /var/lib/dpkg/info/linux-main-modules-zfs-7.0.0-44-generic.postinst configure 
+   base='sh'                         name='linux-modules-7'  /bin/sh /var/lib/dpkg/info/linux-modules-7.0.0-44-generic.postinst configure 
+   base='sh'                         name='man-db.postinst'  /bin/sh /var/lib/dpkg/info/man-db.postinst triggered /usr/share/man
+   base='sh'                         name='mkinitramfs'      /bin/sh /usr/sbin/mkinitramfs -o /boot/initrd.img-7.0.0-44-generic.new 7.0.0-44-generic
+   base='sh'                         name='plymouth'         /bin/sh /usr/share/initramfs-tools/hooks/plymouth
+   base='sh'                         name='update-initramf'  /bin/sh /usr/sbin/update-initramfs -c -k 7.0.0-44-generic -b /boot
+   base='sh'                         name='update-motd-upd'  /bin/sh -e /usr/lib/update-notifier/update-motd-updates-available
+   base='sshd:'                      name='sshd'             sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   base='sshd:'                      name='sshd'             sshd: desktop-user [priv]
+   base='sshd:'                      name='sshd'             sshd: desktop-user@notty
+   base='thunderbird-bin'            name='Isolated Web Co'  /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -pre
+   base='thunderbird-bin'            name='RDD Process'      /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -parentBuildID 202
+   base='thunderbird-bin'            name='WebExtensions'    /snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -pre

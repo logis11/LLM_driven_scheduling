@@ -1,0 +1,10 @@
+Name                       Version                         Rev    Tracking         Publisher    Notes
+bare                       1.0                             5      latest/stable    canonical**  base
+core24                     20260410                        1644   latest/stable    canonical**  base
+firefox                    155.0.1-1                       8862   latest/stable/…  mozilla**    -
+gnome-46-2404              0+git.f1cd5fa-sdk0+git.ca9c59c  154    latest/stable/…  canonical**  -
+gtk-common-themes          0.1-81-g442e511                 1535   latest/stable/…  canonical**  -
+mesa-2404                  25.2.8-snap288                  1836   latest/stable/…  canonical**  -
+snap-store                 0+git.8334e2e4                  1391   2/stable/…       canonical**  -
+snapd                      2.76.3                          27740  latest/stable    canonical**  snapd
+snapd-desktop-integration  0.9                             396    latest/stable/…  canonical**  -

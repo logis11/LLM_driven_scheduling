@@ -1,0 +1,9 @@
+measurement: 2 roots ['mpv --version', 'mpv --no-config --vo=x11 --ao=null --loop=inf /tmp/test.mp4'], 2 processes
+desktop:     1 roots ['/usr/bin/mpv --player-operation-mode=pseudo-gui --'], 1 processes
+-- process names (count; marked only where one side lacks it)
+    mpv: meas 2  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+-- own values (nice, policy)
+    mpv: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('mpv', 'mpv:disk$0'): meas —  desktop [(19, 'batch')]

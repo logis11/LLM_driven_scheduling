@@ -1,0 +1,1620 @@
+### system timers
+== anacron.timer -> anacron.service
+    TimersCalendar={ OnCalendar=*-*-* 07..23:30:00 ; next_elapse=Sun 2026-12-20 14:30:00 KST }
+    RandomizedDelayUSec=5min
+    Persistent=yes
+    UnitFileState=enabled
+    Type=simple
+    ExecStart={ path=/usr/sbin/anacron ; argv[]=/usr/sbin/anacron -d -q $ANACRON_ARGS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=anacron.timer
+    FragmentPath=/usr/lib/systemd/system/anacron.service
+== apport-autoreport.timer -> apport-autoreport.service
+    TimersMonotonic={ OnUnitActiveUSec=3h ; next_elapse=0 }
+    TimersMonotonic={ OnStartupUSec=1h ; next_elapse=0 }
+    RandomizedDelayUSec=0
+    Persistent=no
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/share/apport/whoopsie-upload-all ; argv[]=/usr/share/apport/whoopsie-upload-all --timeout 20 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=apport-autoreport.timer apport-autoreport.path
+    FragmentPath=/usr/lib/systemd/system/apport-autoreport.service
+== apt-daily.timer -> apt-daily.service
+    TimersCalendar={ OnCalendar=*-*-* 06,18:00:00 ; next_elapse=Sun 2026-12-20 18:00:00 KST }
+    RandomizedDelayUSec=12h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily update ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=apt-daily.timer
+    FragmentPath=/usr/lib/systemd/system/apt-daily.service
+== apt-daily-upgrade.timer -> apt-daily-upgrade.service
+    TimersCalendar={ OnCalendar=*-*-* 06:00:00 ; next_elapse=Mon 2026-12-21 06:00:00 KST }
+    RandomizedDelayUSec=1h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/apt/apt.systemd.daily ; argv[]=/usr/lib/apt/apt.systemd.daily install ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=apt-daily-upgrade.timer
+    FragmentPath=/usr/lib/systemd/system/apt-daily-upgrade.service
+== dpkg-db-backup.timer -> dpkg-db-backup.service
+    TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Mon 2026-12-21 00:00:00 KST }
+    RandomizedDelayUSec=0
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/libexec/dpkg/dpkg-db-backup ; argv[]=/usr/libexec/dpkg/dpkg-db-backup ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=dpkg-db-backup.timer
+    FragmentPath=/usr/lib/systemd/system/dpkg-db-backup.service
+== e2scrub_all.timer -> e2scrub_all.service
+    TimersCalendar={ OnCalendar=Sun *-*-* 03:10:00 ; next_elapse=Sun 2026-12-27 03:10:00 KST }
+    RandomizedDelayUSec=1min
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/sbin/e2scrub_all ; argv[]=/sbin/e2scrub_all ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=e2scrub_all.timer
+    FragmentPath=/usr/lib/systemd/system/e2scrub_all.service
+== fstrim.timer -> fstrim.service
+    TimersCalendar={ OnCalendar=Mon *-*-* 00:00:00 ; next_elapse=Mon 2026-12-21 00:00:00 KST }
+    RandomizedDelayUSec=1h 40min
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/sbin/fstrim ; argv[]=/sbin/fstrim --listed-in /etc/fstab:/proc/self/mountinfo --verbose --quiet-unsupported ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=fstrim.timer
+    FragmentPath=/usr/lib/systemd/system/fstrim.service
+== fwupd-refresh.timer -> fwupd-refresh.service
+    TimersCalendar={ OnCalendar=*-*-* *:00:00 ; next_elapse=Sun 2026-12-20 14:01:20 KST }
+    RandomizedDelayUSec=1h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/bin/fwupdmgr ; argv[]=/usr/bin/fwupdmgr refresh ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=fwupd-refresh.timer
+    FragmentPath=/usr/lib/systemd/system/fwupd-refresh.service
+== logrotate.timer -> logrotate.service
+    TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Mon 2026-12-21 00:00:00 KST }
+    RandomizedDelayUSec=0
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/sbin/logrotate ; argv[]=/usr/sbin/logrotate /etc/logrotate.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=19
+    IOSchedulingClass=2
+    IOSchedulingPriority=7
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=logrotate.timer
+    FragmentPath=/usr/lib/systemd/system/logrotate.service
+== man-db.timer -> man-db.service
+    TimersCalendar={ OnCalendar=*-*-* 00:00:00 ; next_elapse=Mon 2026-12-21 00:00:00 KST }
+    RandomizedDelayUSec=12h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/bin/install ; argv[]=/usr/bin/install -d -o man -g man -m 0755 /var/cache/man ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    ExecStart={ path=/usr/bin/mandb ; argv[]=/usr/bin/mandb --quiet ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=19
+    IOSchedulingClass=3
+    IOSchedulingPriority=7
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=man-db.timer
+    FragmentPath=/usr/lib/systemd/system/man-db.service
+== motd-news.timer -> motd-news.service
+    TimersMonotonic={ OnStartupUSec=1min ; next_elapse=1min 961.864ms }
+    TimersCalendar={ OnCalendar=*-*-* 00,12:00:00 ; next_elapse=Mon 2026-12-21 00:00:00 KST }
+    RandomizedDelayUSec=12h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/etc/update-motd.d/50-motd-news ; argv[]=/etc/update-motd.d/50-motd-news --force ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=motd-news.timer
+    FragmentPath=/usr/lib/systemd/system/motd-news.service
+== snapd.snap-repair.timer -> snapd.snap-repair.service
+    TimersMonotonic={ OnStartupUSec=15min ; next_elapse=0 }
+    TimersCalendar={ OnCalendar=*-*-* 05,11,17,23:00:00 ; next_elapse=(null) }
+    RandomizedDelayUSec=2h
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/snapd/snap-repair ; argv[]=/usr/lib/snapd/snap-repair run ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=snapd.snap-repair.timer
+    FragmentPath=/usr/lib/systemd/system/snapd.snap-repair.service
+== sysstat-collect.timer -> sysstat-collect.service
+    TimersCalendar={ OnCalendar=*-*-* *:00/10:00 ; next_elapse=Sun 2026-12-20 14:30:00 KST }
+    RandomizedDelayUSec=0
+    Persistent=no
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/sysstat/sa1 ; argv[]=/usr/lib/sysstat/sa1 1 1 ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:20:00 KST] ; stop_time=[Sun 2026-12-20 14:20:00 KST] ; pid=10515 ; code=exited ; status=0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=sysstat-collect.timer
+    FragmentPath=/usr/lib/systemd/system/sysstat-collect.service
+== sysstat-summary.timer -> sysstat-summary.service
+    TimersCalendar={ OnCalendar=*-*-* 00:07:00 ; next_elapse=Mon 2026-12-21 00:07:00 KST }
+    RandomizedDelayUSec=0
+    Persistent=no
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/sysstat/sa2 ; argv[]=/usr/lib/sysstat/sa2 -A ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=sysstat-summary.timer
+    FragmentPath=/usr/lib/systemd/system/sysstat-summary.service
+== systemd-tmpfiles-clean.timer -> systemd-tmpfiles-clean.service
+    TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=1d 15min 1.815821s }
+    TimersMonotonic={ OnBootUSec=15min ; next_elapse=15min }
+    RandomizedDelayUSec=0
+    Persistent=no
+    UnitFileState=static
+    Type=oneshot
+    ExecStart={ path=systemd-tmpfiles ; argv[]=systemd-tmpfiles --clean ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:16:21 KST] ; stop_time=[Sun 2026-12-20 14:16:21 KST] ; pid=9041 ; code=exited ; status=0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=3
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=systemd-tmpfiles-clean.timer
+    FragmentPath=/usr/lib/systemd/system/systemd-tmpfiles-clean.service
+== ua-timer.timer -> ua-timer.service
+    TimersMonotonic={ OnStartupUSec=1min ; next_elapse=0 }
+    TimersMonotonic={ OnUnitActiveUSec=6h ; next_elapse=0 }
+    RandomizedDelayUSec=1h
+    Persistent=no
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 /usr/lib/ubuntu-advantage/timer.py ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=ua-timer.timer
+    FragmentPath=/usr/lib/systemd/system/ua-timer.service
+== update-notifier-download.timer -> update-notifier-download.service
+    TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=1d 5min 2.758828s }
+    TimersMonotonic={ OnStartupUSec=5min ; next_elapse=5min 961.864ms }
+    RandomizedDelayUSec=0
+    Persistent=no
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/update-notifier/package-data-downloader ; argv[]=/usr/lib/update-notifier/package-data-downloader ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:06:21 KST] ; stop_time=[Sun 2026-12-20 14:06:22 KST] ; pid=2729 ; code=exited ; status=0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=update-notifier-download.timer
+    FragmentPath=/usr/lib/systemd/system/update-notifier-download.service
+== update-notifier-motd.timer -> update-notifier-motd.service
+    TimersCalendar={ OnCalendar=Sun *-*-* 06:00:00 ; next_elapse=Sun 2026-12-27 06:00:00 KST }
+    RandomizedDelayUSec=1w
+    Persistent=yes
+    UnitFileState=enabled
+    Type=oneshot
+    ExecStart={ path=/usr/lib/ubuntu-release-upgrader/release-upgrade-motd ; argv[]=/usr/lib/ubuntu-release-upgrader/release-upgrade-motd ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=system.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=update-notifier-motd.timer
+    FragmentPath=/usr/lib/systemd/system/update-notifier-motd.service
+
+### user timers
+== launchpadlib-cache-clean.timer -> launchpadlib-cache-clean.service
+    TimersMonotonic={ OnUnitActiveUSec=1d ; next_elapse=1d 6min 37.826347s }
+    TimersMonotonic={ OnStartupUSec=5min ; next_elapse=6min 36.186122s }
+    RandomizedDelayUSec=0
+    Persistent=no
+    Type=oneshot
+    ExecStart={ path=find ; argv[]=find /home/desktop-user/.launchpadlib/api.launchpad.net/cache -type f -mtime +30 -delete ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=launchpadlib-cache-clean.timer
+    FragmentPath=/usr/lib/systemd/user/launchpadlib-cache-clean.service
+
+### user services, enabled or static, and their state
+== at-spi-dbus-bus.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/at-spi-bus-launcher ; argv[]=/usr/libexec/at-spi-bus-launcher ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/at-spi-dbus-bus.service
+== colord-session.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/colord-session ; argv[]=/usr/libexec/colord-session ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/colord-session.service
+== dbus.service (static, active)
+    Type=notify
+    ExecStart={ path=/usr/bin/dbus-daemon ; argv[]=/usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1533 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=dbus.socket
+    FragmentPath=/usr/lib/systemd/user/dbus.service
+== dconf.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/dconf-service ; argv[]=/usr/libexec/dconf-service ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2161 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/dconf.service
+== dirmngr.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/bin/dirmngr ; argv[]=/usr/bin/dirmngr --supervised --honor-http-proxy ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=dirmngr.socket
+    FragmentPath=/usr/lib/systemd/user/dirmngr.service
+== evolution-addressbook-factory.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/evolution-addressbook-factory ; argv[]=/usr/libexec/evolution-addressbook-factory ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2100 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/evolution-addressbook-factory.service
+== evolution-calendar-factory.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/evolution-calendar-factory ; argv[]=/usr/libexec/evolution-calendar-factory ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2081 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/evolution-calendar-factory.service
+== evolution-source-registry.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/evolution-source-registry ; argv[]=/usr/libexec/evolution-source-registry ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1830 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/evolution-source-registry.service
+== evolution-user-prompter.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/evolution-user-prompter ; argv[]=/usr/libexec/evolution-user-prompter ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/evolution-user-prompter.service
+== filter-chain.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/pipewire ; argv[]=/usr/bin/pipewire -c filter-chain.conf ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1513 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/filter-chain.service
+== gcr-ssh-agent.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/libexec/gcr-ssh-agent ; argv[]=/usr/libexec/gcr-ssh-agent --base-dir /run/user/1000/gcr ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1662 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=gcr-ssh-agent.socket
+    FragmentPath=/usr/lib/systemd/user/gcr-ssh-agent.service
+== glib-pacrunner.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/glib-pacrunner ; argv[]=/usr/libexec/glib-pacrunner ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/glib-pacrunner.service
+== gnome-initial-setup-copy-worker.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/libexec/gnome-initial-setup-copy-worker ; argv[]=/usr/libexec/gnome-initial-setup-copy-worker ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-initial-setup-copy-worker.service
+== gnome-initial-setup-first-login.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/libexec/gnome-initial-setup ; argv[]=/usr/libexec/gnome-initial-setup --existing-user ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-initial-setup-first-login.service
+== gnome-keyring-daemon.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/gnome-keyring-daemon ; argv[]=/usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1534 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=gnome-keyring-daemon.socket
+    FragmentPath=/usr/lib/systemd/user/gnome-keyring-daemon.service
+== gnome-session-failed.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/libexec/gnome-session-failed ; argv[]=/usr/libexec/gnome-session-failed --allow-logout ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-session-failed.service
+== gnome-session-monitor.service (static, active)
+    Type=notify
+    ExecStart={ path=/usr/libexec/gnome-session-ctl ; argv[]=/usr/libexec/gnome-session-ctl --monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1663 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-session-monitor.service
+== gnome-session-restart-dbus.service (static, inactive)
+    Type=notify
+    ExecStart={ path=/usr/libexec/gnome-session-ctl ; argv[]=/usr/libexec/gnome-session-ctl --restart-dbus ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=-.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-session-restart-dbus.service
+== gnome-session-signal-init.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/libexec/gnome-session-ctl ; argv[]=/usr/libexec/gnome-session-ctl --signal-init ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[Sun 2026-12-20 14:02:56 KST] ; pid=1840 ; code=exited ; status=0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-session-signal-init.service
+== gnome-terminal-server.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gnome-terminal-server ; argv[]=/usr/libexec/gnome-terminal-server ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app-org.gnome.Terminal.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gnome-terminal-server.service
+== gpg-agent.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/bin/gpg-agent ; argv[]=/usr/bin/gpg-agent --supervised ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=gpg-agent-ssh.socket gpg-agent-extra.socket gpg-agent.socket gpg-agent-browser.socket
+    FragmentPath=/usr/lib/systemd/user/gpg-agent.service
+== gvfs-afc-volume-monitor.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfs-afc-volume-monitor ; argv[]=/usr/libexec/gvfs-afc-volume-monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2123 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-afc-volume-monitor.service
+== gvfs-daemon.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfsd ; argv[]=/usr/libexec/gvfsd ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1675 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-daemon.service
+== gvfs-goa-volume-monitor.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfs-goa-volume-monitor ; argv[]=/usr/libexec/gvfs-goa-volume-monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2113 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-goa-volume-monitor.service
+== gvfs-gphoto2-volume-monitor.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfs-gphoto2-volume-monitor ; argv[]=/usr/libexec/gvfs-gphoto2-volume-monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2137 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-gphoto2-volume-monitor.service
+== gvfs-metadata.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfsd-metadata ; argv[]=/usr/libexec/gvfsd-metadata ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:58 KST] ; stop_time=[n/a] ; pid=2342 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-metadata.service
+== gvfs-mtp-volume-monitor.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfs-mtp-volume-monitor ; argv[]=/usr/libexec/gvfs-mtp-volume-monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2129 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-mtp-volume-monitor.service
+== gvfs-udisks2-volume-monitor.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gvfs-udisks2-volume-monitor ; argv[]=/usr/libexec/gvfs-udisks2-volume-monitor ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=2096 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/gvfs-udisks2-volume-monitor.service
+== keyboxd.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/lib/gnupg/keyboxd ; argv[]=/usr/lib/gnupg/keyboxd --supervised ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=keyboxd.socket
+    FragmentPath=/usr/lib/systemd/user/keyboxd.service
+== launchpadlib-cache-clean.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=find ; argv[]=find /home/desktop-user/.launchpadlib/api.launchpad.net/cache -type f -mtime +30 -delete ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=launchpadlib-cache-clean.timer
+    FragmentPath=/usr/lib/systemd/user/launchpadlib-cache-clean.service
+== obex.service (enabled, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/bluetooth/obexd ; argv[]=/usr/libexec/bluetooth/obexd ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/obex.service
+== org.freedesktop.IBus.session.generic.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=sh ; argv[]=sh -c exec /usr/bin/ibus-daemon $IBUS_DAEMON_ARGS ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.freedesktop.IBus.session.generic.service
+== org.freedesktop.IBus.session.GNOME.service (enabled, active)
+    Type=dbus
+    ExecStart={ path=sh ; argv[]=sh -c exec /usr/bin/ibus-daemon --panel disable $([ "$XDG_SESSION_TYPE" = "x11" ] && echo "--xim") ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1843 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.freedesktop.IBus.session.GNOME.service
+== org.gnome.Evince.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/evinced ; argv[]=/usr/libexec/evinced ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.Evince.service
+== org.gnome.SettingsDaemon.A11ySettings.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-a11y-settings ; argv[]=/usr/libexec/gsd-a11y-settings ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1850 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.A11ySettings.service
+== org.gnome.SettingsDaemon.Color.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-color ; argv[]=/usr/libexec/gsd-color ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1854 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Color.service
+== org.gnome.SettingsDaemon.Datetime.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-datetime ; argv[]=/usr/libexec/gsd-datetime ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1859 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Datetime.service
+== org.gnome.SettingsDaemon.Housekeeping.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-housekeeping ; argv[]=/usr/libexec/gsd-housekeeping ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1860 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Housekeeping.service
+== org.gnome.SettingsDaemon.Keyboard.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-keyboard ; argv[]=/usr/libexec/gsd-keyboard ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1863 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Keyboard.service
+== org.gnome.SettingsDaemon.MediaKeys.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-media-keys ; argv[]=/usr/libexec/gsd-media-keys ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1866 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.MediaKeys.service
+== org.gnome.SettingsDaemon.Power.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-power ; argv[]=/usr/libexec/gsd-power ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1868 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Power.service
+== org.gnome.SettingsDaemon.PrintNotifications.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-print-notifications ; argv[]=/usr/libexec/gsd-print-notifications ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1869 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.PrintNotifications.service
+== org.gnome.SettingsDaemon.Rfkill.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-rfkill ; argv[]=/usr/libexec/gsd-rfkill ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1873 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Rfkill.service
+== org.gnome.SettingsDaemon.ScreensaverProxy.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-screensaver-proxy ; argv[]=/usr/libexec/gsd-screensaver-proxy ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1874 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.ScreensaverProxy.service
+== org.gnome.SettingsDaemon.Sharing.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-sharing ; argv[]=/usr/libexec/gsd-sharing ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1875 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sharing.service
+== org.gnome.SettingsDaemon.Smartcard.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-smartcard ; argv[]=/usr/libexec/gsd-smartcard ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1876 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Smartcard.service
+== org.gnome.SettingsDaemon.Sound.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-sound ; argv[]=/usr/libexec/gsd-sound ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1879 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Sound.service
+== org.gnome.SettingsDaemon.UsbProtection.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-usb-protection ; argv[]=/usr/libexec/gsd-usb-protection ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.UsbProtection.service
+== org.gnome.SettingsDaemon.Wacom.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-wacom ; argv[]=/usr/libexec/gsd-wacom ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:56 KST] ; stop_time=[n/a] ; pid=1880 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Wacom.service
+== org.gnome.SettingsDaemon.Wwan.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-wwan ; argv[]=/usr/libexec/gsd-wwan ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.Wwan.service
+== org.gnome.SettingsDaemon.XSettings.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/gsd-xsettings ; argv[]=/usr/libexec/gsd-xsettings ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:06:07 KST] ; stop_time=[n/a] ; pid=2666 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.SettingsDaemon.XSettings.service
+== org.gnome.Shell-disable-extensions.service (static, inactive)
+    Type=simple
+    ExecStart={ path=gsettings ; argv[]=gsettings set org.gnome.shell disable-user-extensions true ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.Shell-disable-extensions.service
+== org.gnome.Shell@wayland.service (static, active)
+    Type=notify
+    ExecStart={ path=/usr/bin/gnome-shell ; argv[]=/usr/bin/gnome-shell ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1730 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.Shell@wayland.service
+== org.gnome.Shell@x11.service (static, inactive)
+    Type=notify
+    ExecStart={ path=/usr/bin/gnome-shell ; argv[]=/usr/bin/gnome-shell ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/org.gnome.Shell@x11.service
+== pipewire-pulse.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/pipewire-pulse ; argv[]=/usr/bin/pipewire-pulse ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1532 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=pipewire-pulse.socket
+    FragmentPath=/usr/lib/systemd/user/pipewire-pulse.service
+== pipewire.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/pipewire ; argv[]=/usr/bin/pipewire ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1512 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=pipewire.socket
+    FragmentPath=/usr/lib/systemd/user/pipewire.service
+== pk-debconf-helper.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/libexec/pk-debconf-helper ; argv[]=/usr/libexec/pk-debconf-helper ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=pk-debconf-helper.socket
+    FragmentPath=/usr/lib/systemd/user/pk-debconf-helper.service
+== plasma-kactivitymanagerd.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/lib/aarch64-linux-gnu/libexec/kactivitymanagerd ; argv[]=/usr/lib/aarch64-linux-gnu/libexec/kactivitymanagerd ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=background.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/plasma-kactivitymanagerd.service
+== plasma-kded.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/bin/kded5 ; argv[]=/usr/bin/kded5 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/plasma-kded.service
+== plasma-kglobalaccel.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/bin/kglobalaccel5 ; argv[]=/usr/bin/kglobalaccel5 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=background.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/plasma-kglobalaccel.service
+== session-migration.service (enabled, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/bin/session-migration ; argv[]=/usr/bin/session-migration ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[Sun 2026-12-20 14:02:55 KST] ; pid=1664 ; code=exited ; status=0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/session-migration.service
+== snap.snap-store.packagekit-session-installer.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run snap-store.packagekit-session-installer ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/etc/xdg/systemd/user/snap.snap-store.packagekit-session-installer.service
+== snap.snapd-desktop-integration.snapd-desktop-integration.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap run snapd-desktop-integration ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:03:01 KST] ; stop_time=[n/a] ; pid=2376 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/etc/xdg/systemd/user/snap.snapd-desktop-integration.snapd-desktop-integration.service
+== snapd.session-agent.service (static, inactive)
+    Type=notify
+    ExecStart={ path=/usr/bin/snap ; argv[]=/usr/bin/snap userd --agent ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=snapd.session-agent.socket
+    FragmentPath=/usr/lib/systemd/user/snapd.session-agent.service
+== speech-dispatcher.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/bin/speech-dispatcher ; argv[]=/usr/bin/speech-dispatcher -s -t 0 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=speech-dispatcher.socket
+    FragmentPath=/usr/lib/systemd/user/speech-dispatcher.service
+== spice-vdagent.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/bin/spice-vdagent ; argv[]=/usr/bin/spice-vdagent -x ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/spice-vdagent.service
+== ssh-agent.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/lib/openssh/agent-launch ; argv[]=/usr/lib/openssh/agent-launch start ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[Sun 2026-12-20 14:02:55 KST] ; pid=1665 ; code=exited ; status=0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/ssh-agent.service
+== systemd-exit.service (static, inactive)
+    Type=oneshot
+    Slice=-.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/systemd-exit.service
+== systemd-tmpfiles-clean.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=systemd-tmpfiles ; argv[]=systemd-tmpfiles --user --clean ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=background.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=3
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/systemd-tmpfiles-clean.service
+== tracker-miner-fs-3.service (enabled, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/tracker-miner-fs-3 ; argv[]=/usr/libexec/tracker-miner-fs-3 ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:57 KST] ; stop_time=[n/a] ; pid=2237 ; code=(null) ; status=0/0 }
+    Slice=background.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/tracker-miner-fs-3.service
+== tracker-miner-fs-control-3.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/tracker-miner-fs-control-3 ; argv[]=/usr/libexec/tracker-miner-fs-control-3 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/tracker-miner-fs-control-3.service
+== tracker-writeback-3.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/tracker-writeback-3 ; argv[]=/usr/libexec/tracker-writeback-3 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=background.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/tracker-writeback-3.service
+== tracker-xdg-portal-3.service (static, inactive)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/tracker-xdg-portal-3 ; argv[]=/usr/libexec/tracker-xdg-portal-3 ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/tracker-xdg-portal-3.service
+== ubuntu-report.service (static, inactive)
+    Type=simple
+    ExecStart={ path=/usr/bin/ubuntu-report ; argv[]=/usr/bin/ubuntu-report service ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=ubuntu-report.path
+    FragmentPath=/usr/lib/systemd/user/ubuntu-report.service
+== update-notifier-crash.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/lib/update-notifier/update-notifier-crash ; argv[]=/usr/lib/update-notifier/update-notifier-crash ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=update-notifier-crash.path
+    FragmentPath=/usr/lib/systemd/user/update-notifier-crash.service
+== update-notifier-livepatch.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/lib/update-notifier/livepatch-notification ; argv[]=/usr/lib/update-notifier/livepatch-notification ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/update-notifier-livepatch.service
+== update-notifier-release.service (static, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/lib/ubuntu-release-upgrader/check-new-release-gtk ; argv[]=/usr/lib/ubuntu-release-upgrader/check-new-release-gtk ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=update-notifier-release.path
+    FragmentPath=/usr/lib/systemd/user/update-notifier-release.service
+== wireplumber.service (enabled, active)
+    Type=simple
+    ExecStart={ path=/usr/bin/wireplumber ; argv[]=/usr/bin/wireplumber ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1516 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/wireplumber.service
+== xdg-desktop-portal-gnome.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/xdg-desktop-portal-gnome ; argv[]=/usr/libexec/xdg-desktop-portal-gnome ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:57 KST] ; stop_time=[n/a] ; pid=2262 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-desktop-portal-gnome.service
+== xdg-desktop-portal-gtk.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/xdg-desktop-portal-gtk ; argv[]=/usr/libexec/xdg-desktop-portal-gtk ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:58 KST] ; stop_time=[n/a] ; pid=2341 ; code=(null) ; status=0/0 }
+    Slice=app.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-desktop-portal-gtk.service
+== xdg-desktop-portal-rewrite-launchers.service (enabled, inactive)
+    Type=oneshot
+    ExecStart={ path=/usr/libexec/xdg-desktop-portal-rewrite-launchers ; argv[]=/usr/libexec/xdg-desktop-portal-rewrite-launchers ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[Sun 2026-12-20 14:02:55 KST] ; pid=1668 ; code=exited ; status=0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-desktop-portal-rewrite-launchers.service
+== xdg-desktop-portal.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/xdg-desktop-portal ; argv[]=/usr/libexec/xdg-desktop-portal ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:57 KST] ; stop_time=[n/a] ; pid=2256 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-desktop-portal.service
+== xdg-document-portal.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/xdg-document-portal ; argv[]=/usr/libexec/xdg-document-portal ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1569 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-document-portal.service
+== xdg-permission-store.service (static, active)
+    Type=dbus
+    ExecStart={ path=/usr/libexec/xdg-permission-store ; argv[]=/usr/libexec/xdg-permission-store ; ignore_errors=no ; start_time=[Sun 2026-12-20 14:02:55 KST] ; stop_time=[n/a] ; pid=1584 ; code=(null) ; status=0/0 }
+    Slice=session.slice
+    CPUWeight=[not set]
+    IOWeight=[not set]
+    Nice=0
+    IOSchedulingClass=2
+    IOSchedulingPriority=4
+    CPUSchedulingPolicy=0
+    CPUSchedulingPriority=0
+    TriggeredBy=
+    FragmentPath=/usr/lib/systemd/user/xdg-permission-store.service
+
+### autostart entries (/etc/xdg/autostart, ~/.config/autostart)
+== /etc/xdg/autostart/at-spi-dbus-bus.desktop
+    Exec=/usr/libexec/at-spi-bus-launcher --launch-immediately
+    X-GNOME-AutoRestart=true
+    X-GNOME-Autostart-Phase=Initialization
+== /etc/xdg/autostart/geoclue-demo-agent.desktop
+    Exec=/usr/libexec/geoclue-2.0/demos/agent
+    NotShowIn=GNOME;
+== /etc/xdg/autostart/gnome-initial-setup-copy-worker.desktop
+    Exec=/usr/libexec/gnome-initial-setup-copy-worker
+    OnlyShowIn=GNOME;
+    X-GNOME-AutoRestart=false
+    X-GNOME-Autostart-Phase=EarlyInitialization
+    AutostartCondition=unless-exists gnome-initial-setup-done
+== /etc/xdg/autostart/gnome-initial-setup-first-login.desktop
+    Exec=/usr/libexec/gnome-initial-setup --existing-user
+    OnlyShowIn=GNOME;Unity;
+    AutostartCondition=unless-exists gnome-initial-setup-done
+== /etc/xdg/autostart/gnome-keyring-pkcs11.desktop
+    Exec=/usr/bin/gnome-keyring-daemon --start --components=pkcs11
+    OnlyShowIn=GNOME;Unity;MATE;
+    X-GNOME-Autostart-Phase=PreDisplayServer
+    X-GNOME-AutoRestart=false
+== /etc/xdg/autostart/gnome-keyring-secrets.desktop
+    Exec=/usr/bin/gnome-keyring-daemon --start --components=secrets
+    OnlyShowIn=GNOME;Unity;MATE;
+    X-GNOME-Autostart-Phase=PreDisplayServer
+    X-GNOME-AutoRestart=false
+== /etc/xdg/autostart/gnome-keyring-ssh.desktop
+    Exec=/usr/bin/gnome-keyring-daemon --start --components=ssh
+    OnlyShowIn=GNOME;Unity;MATE;
+    X-GNOME-Autostart-Phase=PreDisplayServer
+    X-GNOME-AutoRestart=false
+== /etc/xdg/autostart/im-launch.desktop
+    Exec=sh -c 'IM_CONFIG_CHECK_ENV=1 im-launch true'
+== /etc/xdg/autostart/nm-applet.desktop
+    Exec=nm-applet
+    NotShowIn=KDE;GNOME;
+== /etc/xdg/autostart/orca-autostart.desktop
+    Exec=orca
+    AutostartCondition=GSettings org.gnome.desktop.a11y.applications screen-reader-enabled
+    X-GNOME-AutoRestart=true
+    OnlyShowIn=GNOME;MATE;Unity;Cinnamon;
+== /etc/xdg/autostart/org.gnome.DejaDup.Monitor.desktop
+    Exec=/usr/libexec/deja-dup/deja-dup-monitor
+    X-GNOME-Autostart-Delay=120
+== /etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop
+    Exec=/usr/libexec/evolution-data-server/evolution-alarm-notify
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.A11ySettings.desktop
+    Exec=/usr/libexec/gsd-a11y-settings
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Color.desktop
+    Exec=/usr/libexec/gsd-color
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Datetime.desktop
+    Exec=/usr/libexec/gsd-datetime
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.DiskUtilityNotify.desktop
+    Exec=/usr/libexec/gsd-disk-utility-notify
+    OnlyShowIn=GNOME;
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Housekeeping.desktop
+    Exec=/usr/libexec/gsd-housekeeping
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Keyboard.desktop
+    Exec=/usr/libexec/gsd-keyboard
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.MediaKeys.desktop
+    Exec=/usr/libexec/gsd-media-keys
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Power.desktop
+    Exec=/usr/libexec/gsd-power
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.PrintNotifications.desktop
+    Exec=/usr/libexec/gsd-print-notifications
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Rfkill.desktop
+    Exec=/usr/libexec/gsd-rfkill
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.ScreensaverProxy.desktop
+    Exec=/usr/libexec/gsd-screensaver-proxy
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Sharing.desktop
+    Exec=/usr/libexec/gsd-sharing
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Smartcard.desktop
+    Exec=/usr/libexec/gsd-smartcard
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Sound.desktop
+    Exec=/usr/libexec/gsd-sound
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.UsbProtection.desktop
+    Exec=/usr/libexec/gsd-usb-protection
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Wacom.desktop
+    Exec=/usr/libexec/gsd-wacom
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.Wwan.desktop
+    Exec=/usr/libexec/gsd-wwan
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/org.gnome.SettingsDaemon.XSettings.desktop
+    Exec=/usr/libexec/gsd-xsettings
+    OnlyShowIn=GNOME;
+    X-GNOME-Autostart-Phase=Initialization
+    X-GNOME-AutoRestart=true
+== /etc/xdg/autostart/snap-userd-autostart.desktop
+    Exec=/usr/bin/snap userd --autostart
+== /etc/xdg/autostart/spice-vdagent.desktop
+    Exec=/usr/bin/spice-vdagent
+    X-GNOME-Autostart-Phase=WindowManager
+== /etc/xdg/autostart/tracker-miner-fs-3.desktop
+    Exec=/usr/libexec/tracker-miner-fs-3
+    X-GNOME-Autostart-enabled=true
+    OnlyShowIn=GNOME;KDE;XFCE;X-IVI;Unity;
+    X-systemd-skip=true
+== /etc/xdg/autostart/ubuntu-advantage-notification.desktop
+    Exec=/usr/lib/update-notifier/ubuntu-advantage-notification
+    X-GNOME-Autostart-Delay=60
+== /etc/xdg/autostart/ubuntu-report-on-upgrade.desktop
+    Exec=/usr/bin/ubuntu-report send upgrade
+== /etc/xdg/autostart/update-notifier.desktop
+    Exec=update-notifier
+    NotShowIn=KDE;
+    X-GNOME-Autostart-Delay=60
+== /etc/xdg/autostart/user-dirs-update-gtk.desktop
+    Exec=xdg-user-dirs-gtk-update
+    NotShowIn=KDE;LXQt;
+== /etc/xdg/autostart/xdg-user-dirs.desktop
+    Exec=xdg-user-dirs-update
+    X-GNOME-Autostart-Phase=Initialization
+
+### cron
+== /etc/crontab
+    SHELL=/bin/sh
+    17 *	* * *	root	cd / && run-parts --report /etc/cron.hourly
+    25 6	* * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }
+    47 6	* * 7	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }
+    52 6	1 * *	root	test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }
+== /etc/cron.d/anacron
+    SHELL=/bin/sh
+    30 7-23 * * *   root	[ -x /etc/init.d/anacron ] && if [ ! -d /run/systemd/system ]; then /usr/sbin/invoke-rc.d anacron start >/dev/null; fi
+== /etc/cron.d/e2scrub_all
+    30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/lib/aarch64-linux-gnu/e2fsprogs/e2scrub_all_cron
+    10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r
+== /etc/cron.d/sysstat
+    PATH=/usr/lib/sysstat:/usr/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+    5-55/10 * * * * root command -v debian-sa1 > /dev/null && debian-sa1 1 1
+    59 23 * * * root command -v debian-sa1 > /dev/null && debian-sa1 60 2
+== /etc/cron.hourly: 
+== /etc/cron.daily: 0anacron apport apt-compat dpkg google-chrome logrotate man-db sysstat 
+== /etc/cron.weekly: 0anacron man-db 
+== /etc/cron.monthly: 0anacron 
+== user crontab: no crontab for desktop-user
+
+### anacron
+    SHELL=/bin/sh
+    HOME=/root
+    LOGNAME=root
+    1	5	cron.daily	run-parts --report /etc/cron.daily
+    7	10	cron.weekly	run-parts --report /etc/cron.weekly
+    @monthly	15	cron.monthly	run-parts --report /etc/cron.monthly

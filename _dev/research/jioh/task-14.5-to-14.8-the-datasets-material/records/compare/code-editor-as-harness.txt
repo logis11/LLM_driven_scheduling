@@ -1,0 +1,27 @@
+measurement: 3 roots ['/usr/share/code/bin/../code /usr/share/code/bin/../resources/app/out/cli.js --no', '/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@g', '/usr/share/code/bin/../code /usr/share/code/bin/../resources/app/out/cli.js --us'], 23 processes
+desktop:     1 roots ['/usr/share/code/code --no-sandbox --disable-gpu --user-data-dir=/tmp/vscode-data'], 16 processes
+-- process names (count; marked only where one side lacks it)
+    code: meas 20  desktop 14
+  ≠ copilot-runtime: meas —  desktop 1
+  ≠ dconf: meas —  desktop 1
+  ≠ exe: meas 1  desktop —
+  ≠ git: meas 1  desktop —
+  ≠ gsettings: meas 1  desktop —
+-- tree form (parent -> child: count; marked only where one side lacks it)
+    ('code', 'code'): meas 17  desktop 13
+  ≠ ('code', 'copilot-runtime'): meas —  desktop 1
+  ≠ ('code', 'dconf'): meas —  desktop 1
+  ≠ ('code', 'exe'): meas 1  desktop —
+  ≠ ('code', 'git'): meas 1  desktop —
+  ≠ ('code', 'gsettings'): meas 1  desktop —
+  ≠ ('exe', 'code'): meas 1  desktop —
+-- own values (nice, policy)
+    code: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ copilot-runtime: meas —  desktop [(0, 'normal')]
+  ≠ dconf: meas —  desktop [(0, 'normal')]
+  ≠ exe: meas [(0, 'normal')]  desktop —
+  ≠ git: meas [(0, 'normal')]  desktop —
+  ≠ gsettings: meas [(0, 'normal')]  desktop —
+-- threads whose values differ from their process's
+-- measurement change rows within the subtree: 1
+    (3724, 'code', 'code', (0, 'normal'), '113.894')

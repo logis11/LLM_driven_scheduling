@@ -1,0 +1,14 @@
+ 2 1000 desktop-user seat0 tty2 active no -
+44 1000 desktop-user -     -    active no -
+Id=2
+Remote=no
+Service=gdm-password
+Leader=1485
+Type=wayland
+Class=user
+Id=44
+Remote=yes
+Service=sshd
+Leader=5995
+Type=tty
+Class=user

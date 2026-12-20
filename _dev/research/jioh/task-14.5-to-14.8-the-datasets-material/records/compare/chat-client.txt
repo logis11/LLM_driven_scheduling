@@ -1,0 +1,10 @@
+measurement: 5 roots ['/opt/Element/element-desktop --type=zygote --no-zygote-sandbox --no-sandbox', '/opt/Element/element-desktop --type=zygote --no-sandbox', '/opt/Element/element-desktop --type=gpu-process --disable-gpu-sandbox --disable-'], 6 processes
+desktop:     1 roots ['/opt/Element/element-desktop'], 7 processes
+-- process names (count; marked only where one side lacks it)
+    element-desktop: meas 6  desktop 7
+-- tree form (parent -> child: count; marked only where one side lacks it)
+    ('element-desktop', 'element-desktop'): meas 1  desktop 6
+-- own values (nice, policy)
+    element-desktop: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('element-desktop', 'element:disk$0'): meas —  desktop [(19, 'batch')]

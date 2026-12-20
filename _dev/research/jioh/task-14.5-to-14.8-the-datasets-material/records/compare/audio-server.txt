@@ -1,0 +1,22 @@
+measurement: 16 roots ['/usr/bin/pipewire', '/usr/bin/pipewire -c filter-chain.conf', '/usr/bin/wireplumber'], 16 processes
+desktop:     4 roots ['/usr/bin/pipewire', '/usr/bin/pipewire -c filter-chain.conf', '/usr/bin/wireplumber'], 4 processes
+-- process names (count; marked only where one side lacks it)
+    pipewire: meas 8  desktop 2
+    pipewire-pulse: meas 4  desktop 1
+    wireplumber: meas 4  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+-- own values (nice, policy)
+    pipewire: meas [(-11, 'normal'), (0, 'normal')]  desktop [(-11, 'normal'), (0, 'normal')]
+    pipewire-pulse: meas [(-11, 'normal')]  desktop [(-11, 'normal')]
+    wireplumber: meas [(-11, 'normal')]  desktop [(-11, 'normal')]
+-- threads whose values differ from their process's
+    ('pipewire', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('pipewire', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('pipewire-pulse', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('pipewire-pulse', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('wireplumber', 'gdbus'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'gmain'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'module-rt'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+    ('wireplumber', 'pool-spawner'): meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ('wireplumber', 'pool-wireplumbe'): meas [(0, 'normal')]  desktop —
+    ('wireplumber', 'pw-data-loop'): meas [(0, 'rr')]  desktop [(0, 'rr')]

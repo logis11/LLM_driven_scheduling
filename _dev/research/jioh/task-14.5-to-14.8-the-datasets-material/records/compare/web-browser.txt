@@ -1,0 +1,13 @@
+measurement: 2 roots ['/usr/bin/google-chrome --version', '/usr/bin/google-chrome --no-sandbox --disable-gpu --no-first-run --user-data-dir'], 23 processes
+desktop:     1 roots ['/opt/google/chrome/chrome'], 14 processes
+-- process names (count; marked only where one side lacks it)
+    cat: meas 4  desktop 2
+    chrome: meas 19  desktop 12
+-- tree form (parent -> child: count; marked only where one side lacks it)
+    ('chrome', 'cat'): meas 4  desktop 2
+    ('chrome', 'chrome'): meas 17  desktop 11
+-- own values (nice, policy)
+    cat: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    chrome: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('chrome', 'chrome:disk$0'): meas —  desktop [(19, 'batch')]

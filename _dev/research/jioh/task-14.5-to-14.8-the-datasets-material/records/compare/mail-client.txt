@@ -1,0 +1,26 @@
+measurement: 2 roots ['/snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runne', '/snap/thunderbird/1282/usr/lib/thunderbird/crashhelper 7024 6 /home/runner/snap/'], 6 processes
+desktop:     2 roots ['/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin', '/snap/thunderbird/1348/usr/lib/thunderbird/crashhelper 8752 6 /home/desktop-user'], 6 processes
+-- process names (count; marked only where one side lacks it)
+  ≠ Chroot Helper: meas 1  desktop —
+  ≠ Isolated Web Co: meas —  desktop 2
+    RDD Process: meas 1  desktop 1
+    WebExtensions: meas 1  desktop 1
+    crashhelper: meas 1  desktop 1
+  ≠ crashreporter: meas 1  desktop —
+    thunderbird-bin: meas 1  desktop 1
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('RDD Process', 'Chroot Helper'): meas 1  desktop —
+  ≠ ('thunderbird-bin', 'Isolated Web Co'): meas —  desktop 2
+    ('thunderbird-bin', 'RDD Process'): meas 1  desktop 1
+    ('thunderbird-bin', 'WebExtensions'): meas 1  desktop 1
+  ≠ ('thunderbird-bin', 'crashreporter'): meas 1  desktop —
+-- own values (nice, policy)
+  ≠ Chroot Helper: meas [(0, 'normal')]  desktop —
+  ≠ Isolated Web Co: meas —  desktop [(0, 'normal')]
+    RDD Process: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    WebExtensions: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    crashhelper: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ crashreporter: meas [(0, 'normal')]  desktop —
+    thunderbird-bin: meas [(0, 'normal')]  desktop [(0, 'normal')]
+-- threads whose values differ from their process's
+  ≠ ('thunderbird-bin', 'AudioIP~allback'): meas —  desktop [(0, 'rr')]

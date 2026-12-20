@@ -1,0 +1,27 @@
+measurement: 4 roots ['/usr/bin/gnome-shell --headless --virtual-monitor 1920x1080@60', '/usr/bin/gnome-shell', '/usr/bin/gnome-shell --headless --virtual-monitor 1920x1080@60'], 12 processes
+desktop:     1 roots ['/usr/bin/gnome-shell'], 2 processes
+-- process names (count; marked only where one side lacks it)
+  ≠ Xwayland: meas 3  desktop —
+    gjs: meas 2  desktop 1
+    gnome-shell: meas 4  desktop 1
+  ≠ ibus-daemon: meas 1  desktop —
+  ≠ mutter-x11-fram: meas 1  desktop —
+  ≠ nautilus: meas 1  desktop —
+-- tree form (parent -> child: count; marked only where one side lacks it)
+  ≠ ('gjs', 'nautilus'): meas 1  desktop —
+  ≠ ('gnome-shell', 'Xwayland'): meas 3  desktop —
+    ('gnome-shell', 'gjs'): meas 2  desktop 1
+  ≠ ('gnome-shell', 'ibus-daemon'): meas 1  desktop —
+  ≠ ('gnome-shell', 'mutter-x11-fram'): meas 1  desktop —
+-- own values (nice, policy)
+  ≠ Xwayland: meas [(0, 'normal')]  desktop —
+    gjs: meas [(0, 'normal')]  desktop [(0, 'normal')]
+    gnome-shell: meas [(0, 'normal')]  desktop [(0, 'normal')]
+  ≠ ibus-daemon: meas [(0, 'normal')]  desktop —
+  ≠ mutter-x11-fram: meas [(0, 'normal')]  desktop —
+  ≠ nautilus: meas [(0, 'normal')]  desktop —
+-- threads whose values differ from their process's
+    ('gnome-shell', 'KMS thread'): meas [(0, 'rr')]  desktop [(0, 'rr')]
+    ('gnome-shell', 'gnome-s:disk$0'): meas [(19, 'batch')]  desktop [(19, 'batch')]
+  ≠ ('gnome-shell', 'gnome-s:disk$1'): meas [(19, 'batch')]  desktop —
+  ≠ ('mutter-x11-fram', 'mutter-:disk$0'): meas [(19, 'batch')]  desktop —

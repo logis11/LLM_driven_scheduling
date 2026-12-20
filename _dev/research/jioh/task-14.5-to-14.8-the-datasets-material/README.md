@@ -159,6 +159,9 @@ The terminal's CPU over 60 s while the job runs (`terminal-cpu.py`, threads aliv
 | `python main.py --save-model` | 0.15 s, 0.25 % | 2.19 s, 3.62 % |
 | `7z a … -mmt8` | 0.11 s, 0.18 % | 1.49 s, 2.46 % |
 | `HandBrakeCLI` | 0.19 s, 0.31 % | 2.10 s, 3.47 % |
+| no job, the terminal open (`job-none-WHERE`) | 0.00 s, 0.00 % | 1.65 s, 2.73 % |
+
+Less its idle, VS Code's CPU while it draws a job's output is about 7.6 % of one CPU under `make -j8`, about 0.9 % under the training, 0.7 % under the transcode and none under 7z. The terminal application's CPU is stated as a limit. VS Code is measured with `make -j8` typed in its built-in terminal in sub-task 14.8 (decided with 인지오, 2026-12-20).
 
 ### The jobs a mechanism starts
 

@@ -1,7 +1,7 @@
 {
   "note": "Trigger for meas-interactive.yml and meas-playback.yml (9.5 campaign). Dispatch is unavailable off the default branch, so a push that changes this file starts the runs it names. Set a family's apps to [] to skip it.",
   "mode": "full",
-  "attempt": 695,
+  "attempt": 696,
   "cpu_model": "EPYC 7763",
   "interactive": {
     "apps": [
@@ -9,30 +9,15 @@
     ],
     "repeats": {
       "code-terminal-typed": [
-        289,
-        329,
-        344,
-        369,
-        372,
-        384,
-        399,
-        424,
-        427,
-        439,
-        454,
-        479,
-        482,
-        494,
-        509,
-        534,
-        537,
-        549,
-        564,
-        589,
-        592,
-        604,
-        644,
-        647
+        659,
+        714,
+        769,
+        824,
+        879,
+        934,
+        989,
+        1044,
+        1099
       ]
     }
   },

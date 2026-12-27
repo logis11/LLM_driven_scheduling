@@ -9,6 +9,7 @@ Three lint layers, each returning a list of error strings:
                    JSON-Schema validation
 """
 
+import collections
 import json
 import pathlib
 import re
@@ -16,6 +17,7 @@ import re
 import jsonschema_rs
 import yaml
 
+from .program import Program
 from .timeline import Timeline, TimelineError
 
 REQUIRED_ARCHETYPE_FIELDS = (
@@ -335,7 +337,11 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
     errors = []
     prefix = f"{name}: " if name else ""
 
-    for err in _validator(schema).iter_errors(canonical):
+    # a program written as text is checked by one op of each kind it holds
+    checked = canonical if not any(isinstance(e.get("program"), Program) for e in canonical["events"]) else {
+        **canonical, "events": [{**e, "program": e["program"].sample()} if isinstance(e.get("program"), Program) else e
+                                for e in canonical["events"]]}
+    for err in _validator(schema).iter_errors(checked):
         errors.append(f"{prefix}schema: {err.message} at "
                       f"{'/'.join(map(str, err.instance_path))}")
     if errors:
@@ -350,7 +356,7 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
     ids = [e["id"] for e in arrivals]
     for entry in arrivals:
         ids.extend(s["id"] for s in entry.get("spawn_table") or [])
-    duplicates = {i for i in ids if ids.count(i) > 1}
+    duplicates = {i for i, n in collections.Counter(ids).items() if n > 1}
     if duplicates:
         errors.append(f"{prefix}duplicate task ids: {sorted(duplicates)}")
 
@@ -410,6 +416,11 @@ def lint_canonical(canonical, schema, report=None, mode=None, name=""):
     # arrival on; no step or wake names an `until:` channel, the simulator's own for it (stage AH)
     for entry in arrivals:
         last = entry["t"]
+        if isinstance(entry["program"], Program):
+            first = entry["program"].sample()[0]
+            if first["op"] == "WAIT_UNTIL" and (first["t"] < last or not entry["program"].until_in_order):
+                errors.append(f"{prefix}{entry['id']}: WAIT_UNTIL at {first['t']} before its arrival, or out of order")
+            continue
         for op in entry["program"]:
             if op["op"] == "WAIT_UNTIL":
                 if op["t"] < last:
@@ -508,11 +519,16 @@ def _walk(program):
 
 
 def _count_ops(program, op):
+    if isinstance(program, Program):
+        return program.counts[op]
     return sum(1 for i in _walk(program) if i["op"] == op)
 
 
 def _first_executed(program):
     """The first instruction a program executes, descending LOOP heads; None for an empty program."""
+    if isinstance(program, Program):
+        program.settle()
+        return program.first
     while program:
         head = program[0]
         if head["op"] != "LOOP":
@@ -533,7 +549,7 @@ def _timer_first_violation(program):
 
 def _end_violation(program, bound):
     """None when the program ends as its lifetime requires; otherwise what it ends with instead."""
-    last = program[-1] if program else None
+    last = program.ends_with() if isinstance(program, Program) else program[-1] if program else None
     if bound:
         if last is not None and (last["op"] in ("WAIT", "WAIT_UNTIL", "TIMER")
                                  or (last["op"] == "LOOP" and last.get("count") == "unbounded")):
@@ -544,12 +560,18 @@ def _end_violation(program, bound):
 
 
 def _wait_channels(program):
+    if isinstance(program, Program):
+        return program.channels
     return {i["channel"] for i in _walk(program) if i["op"] == "WAIT"}
 
 
 def _wake_targets(program):
+    if isinstance(program, Program):
+        return {t for t, _c in program.sent}
     return {i["target"] for i in _walk(program) if i["op"] == "WAKE"}
 
 
 def _channel_wakes(program):
+    if isinstance(program, Program):
+        return {(t, c) for t, c in program.sent if c is not None}
     return {(i["target"], i["channel"]) for i in _walk(program) if i["op"] == "WAKE" and "channel" in i}

@@ -1,0 +1,68 @@
+# dataset/shapes.yaml — the rule the dataset's files are composed by (Phase 14, sub-task 14.9;
+# _dev/docs/spec/jioh/task-14.9-the-eleven-shapes.md). Read with dataset/lists.yaml by dataset/tools/wlc/compose.py, which
+# gives every file: a situation is the application in front, or none, and the jobs taken from the lists.
+
+# ---- the applications (decisions 2, 6, 7) ------------------------------------
+# `tasks`: what a file binds for the application, `[task id, archetype, name(, count)]`.
+# `front`: how it is in use in front — `input`, driven inside input windows by the stream or the pointer loop it was
+#   measured with; `plays`, a video or a call — absent where it is never in front.
+# `behind`: it has a measured state out of use, and is opened behind in the level with everything else open.
+# `needs`: the application it runs in, open with it.
+
+applications:
+  writer: {front: input, behind: true, tasks: [[writer, office-writer, soffice.bin]]}
+  code: {front: input, behind: true, tasks: [[code, code-editor, code]]}
+  thunderbird: {front: input, behind: true, tasks: [[thunderbird, mail-client, thunderbird-bin]]}
+  # the hidden tabs of a five-tab window: five tabs from Firefox's Linux telemetry (glam; 9.10 D15, D16), one renderer a
+  # tab observed in Chrome (meas-ci:desktop:2026-10-04; 9.10 D126-D131)
+  chrome: {front: input, behind: true, tasks: [[chrome, web-browser, chrome], [chrome-tabs, renderer-hidden, chrome, 4]],
+           count_source: [glam, "meas-ci:desktop:2026-10-04"]}
+  chrome-call: {front: plays, needs: chrome, tasks: [[chrome-call, video-call, chrome]]}
+  gimp: {front: input, behind: true, tasks: [[gimp, image-editor, gimp]]}
+  kdenlive: {front: input, behind: true, tasks: [[kdenlive, video-editor, kdenlive]]}
+  mpv-video: {front: plays, tasks: [[mpv-video, video-player, mpv]]}
+  mpv-audio: {behind: true, tasks: [[mpv-audio, audio-player, mpv]]}
+  element: {behind: true, tasks: [[element, chat-client, element-desktop]]}
+
+# where a build prints in VS Code's built-in terminal (decision 12), its task's archetype
+prints: {application: code, job: build-editor, archetype: code-editor-build-output}
+
+# ---- what may not be in one file (decision 8) ----------------------------------
+# A pair whose second start a mechanism keeps from running while the first does, by the entry each start begins with.
+# Two entries of one measured run — a typed job's two starts — are never in one file, by the lists' `library`.
+
+apart:
+  - first: [upgrade-terminal, upgrade-editor, upgrade]
+    second: [upgrade-terminal, upgrade-editor, upgrade, package-lists]
+    mechanism: >-
+      dpkg's frontend lock, held for the whole run: a typed `apt upgrade` waits for it without limit
+      (apt-private/private-cmndline.cc:500-501, apt-pkg/deb/debsystem.cc:80-134), unattended-upgrade exits where it is
+      taken (usr/bin/unattended-upgrade:2101-2109), and apt.systemd.daily ends before either stage where `apt-get check`
+      cannot take it (debian/apt.systemd.daily:384-387)
+    references: [apt, unattended-upgrades]
+  - first: [package-lists]
+    second: [upgrade]
+    mechanism: >-
+      apt.systemd.daily holds one lock for its two stages and waits for it, up to an hour, before it does any work
+      (debian/apt.systemd.daily:323-335); apt-daily-upgrade.service is ordered after apt-daily.service
+    references: [apt]
+  - first: [backup, backup-now]
+    second: [backup, backup-now]
+    mechanism: >-
+      Déjà Dup is one process a session, and that process makes one backup at a time: a second command line ends with
+      "An operation is already in progress" (app/main.vala:106-111), and the button shows the running one (:375-382)
+    references: [deja-dup]
+
+# the start that is the session's own, so never the second (decision 13)
+first_only: [index]
+
+# ---- the timing (decisions 9 to 11, 16) ----------------------------------------
+lead_in: 60s        # design (decision 10)
+stay: 9.1s          # the median time the focus stayed on one application, SWELL-KW (decision 11)
+alone: 600s         # design: a file with no job, one recorded driven phase's length
+
+# an operation's rate per hour of use (decision 16; _dev/research/jioh/task-14.9-the-eleven-shapes/search/operation-rates.md)
+operations:
+  chrome: {task: chrome, name: page-load, per_hour: 163.2}
+  thunderbird: {task: thunderbird, name: send, per_hour: 5.3}
+  gimp: {task: gimp, name: unsharp-mask, per_hour: 3.7}

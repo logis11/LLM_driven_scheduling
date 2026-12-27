@@ -235,6 +235,20 @@ programs:
     processes:
       mpv#0: {desktop: 10591}
 
+  chat-client:
+    record: app-chat-client-dock-second
+    processes:
+      main#0: {desktop: 10941}
+      zygote#0: {desktop: 10947, parent: main#0}
+      zygote#1: {desktop: 10948, parent: main#0}
+      gpu-process#0: {desktop: 10982, parent: zygote#0}
+      renderer#0: {desktop: 10992, parent: zygote#1}
+      utility:network.mojom.NetworkService#0: {desktop: 10985, parent: main#0}
+      utility:audio.mojom.AudioService#0:
+        census: "meas-desktop-element-r1-dry-37605116858 pid 4976"
+        cmdline: "/opt/Element/element-desktop --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --enable-crash-reporter=acf27f2a-b969-4dd7-8bc0"
+        parent: main#0
+
 tables:
   renderer-hidden: {record: app-web-browser-dock-second, desktop: 9446, parent_entry: web-browser, parent: zygote#1}
 

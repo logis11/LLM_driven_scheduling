@@ -68,7 +68,7 @@ def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_in
     ths, head, report, processes = threads.unroll(TIMELINE, TASK, "e", PARAMS, wakes)
     assert processes == [{"id": "e:main#0", "name": "code"}, {"id": "e:renderer#0", "name": "code"},
                          {"id": "e:utility#0", "name": "code"}, {"id": "e:zygote#0", "name": "code"}] and report["focus_process"] == "e:main#0"
-    prog = {t.id: t.program for t in ths}
+    prog = {t.id: t.program.ops() for t in ths}
     assert head == ID["D"] and report["serve"] == ID["S"] and report["keystrokes_marked"] == 2
     # the first keystroke: the X wake on input:<deliver>, the recorded hops on the chain's input channels
     assert prog[ID["D"]][:3] == [{"op": "WAIT", "channel": "input:e.t000"}, {"op": "RUN", "us": 40},
@@ -89,11 +89,11 @@ def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_in
     # a recorded wake off every keystroke's chain keeps its recorded time, as an outside wake does (D10): no WAKE
     assert prog[ID["U"]] == [{"op": "WAIT_UNTIL", "t": 240}, {"op": "RUN", "us": 20},
                              {"op": "WAIT", "channel": "event:e.t003"}]
-    assert not any(i["op"] == "WAKE" and i["target"] == ID["U"] for t in ths for i in t.program)
+    assert not any(i["op"] == "WAKE" and i["target"] == ID["U"] for t in ths for i in t.program.ops())
     assert sorted(wakes) == [(100, ID["D"], "input:e.t000"), (1000, ID["D"], "input:e.t000"),
                              (1200, ID["S"], "app:e.t002")]
     assert [op for op in prog[ID["D"]] if op["op"] == "WAIT_UNTIL"] == [{"op": "WAIT_UNTIL", "t": 2500}]
-    assert all(t.program[-1] == {"op": "WAIT", "channel": f"event:{t.id}"} for t in ths)
+    assert all(t.program.ops()[-1] == {"op": "WAIT", "channel": f"event:{t.id}"} for t in ths)
 
 
 def test_a_thread_s_outside_waits_take_its_wake_times_in_order_across_a_seam(stream):
@@ -103,7 +103,7 @@ def test_a_thread_s_outside_waits_take_its_wake_times_in_order_across_a_seam(str
     timeline = types.SimpleNamespace(seed=1, duration_us=3000, input=[{"from": 0, "to": 1050, "task": "e"}])
     ths, *_ = threads.unroll(timeline, TASK, "e", PARAMS, [])
     for t in ths:
-        until = [op["t"] for op in t.program if op["op"] == "WAIT_UNTIL"]
+        until = [op["t"] for op in t.program.ops() if op["op"] == "WAIT_UNTIL"]
         assert until == sorted(until), (t.id, until)
 
 
@@ -128,7 +128,11 @@ def test_the_thread_tasks_carry_their_process_and_lint_clean(stream, schema):
                     "sampled": {"seed": 1, "archetypes": "archetypes.yaml@abcdef1"}, "duration_us": 3000},
            "ground_truth": [], "focus": [{"t_start": 0, "t_end": 3000, "pid": pid[inst["focus_process"]]}],
            "processes": processes, "events": events}
-    assert lint_canonical(doc, schema) == []
+    assert lint_canonical(doc, schema) == []   # the programs as the text they were written as
+    for e in events:
+        if "program" in e:
+            e["program"] = e["program"].ops()
+    assert lint_canonical(doc, schema) == []   # and as ops
     # a thread task naming a process the table lacks, a process listed twice, a focus on an unknown process
     bad = json.loads(json.dumps(doc))
     bad["processes"] = bad["processes"][:2] + bad["processes"][1:2]
@@ -225,7 +229,7 @@ def _app_unroll(tmp_path, monkeypatch, placed=False):
     slices = [{"file_from": 0, "take": 1000, "asset": "k.json.gz", "repeat": 1, "phase": "driven", "q": 0, "end": 2000}]
     ths, _head, report, _procs = threads.unroll(tl, task, "k", params, wakes, slices=slices)
     threads._DOCS.clear()
-    return {t.key: t.program for t in ths}, wakes, report
+    return {t.key: t.program.ops() for t in ths}, wakes, report
 
 
 def test_an_injected_event_and_a_timer_wake_mark_their_chains_on_app_channels(tmp_path, monkeypatch):
@@ -270,7 +274,7 @@ def test_a_keystroke_s_served_run_keeps_its_input_wait_whatever_its_chain_s_orig
     ph["threads"][2]["runs"][0][3] = "swapper"   # the keystroke's served run, as if a timer woke it
     ph.pop("_timer_runs", None)
     ths, _head, report, _p = threads.unroll(TIMELINE, TASK, "e", PARAMS, [])
-    prog = {t.id: t.program for t in ths}
+    prog = {t.id: t.program.ops() for t in ths}
     assert prog[ID["S"]][0] == {"op": "WAIT", "channel": "input:e.t002"} and report["keystrokes_marked"] == 2
 
 
@@ -297,7 +301,7 @@ def test_a_periodic_entry_marks_its_reference_thread_s_cycle_starts_and_plays_ov
                                                                          "sampling": "per-task", "source": "t"}}, wakes)
     threads._DOCS.clear()
     vo = next(t for t in ths if t.key[2] == "vo")
-    waits = [op for op in vo.program if op["op"].startswith("WAIT")]
+    waits = [op for op in vo.program.ops() if op["op"].startswith("WAIT")]
     assert [w.get("channel", "until") for w in waits][:4] == [f"cycle:{vo.id}", f"cycle:{vo.id}", "until", f"cycle:{vo.id}"]
     assert report["cycles_marked"] == 3 and {s["phase"] for s in report["slices"]} == {"play"}
     assert sorted(t for t, tg, ch in wakes if ch.startswith("cycle:")) == [100, 1100, 2100] and head == ths[0].id
@@ -347,7 +351,7 @@ def _scaled_unroll(scale):
     task = {"id": "w", "name": "code", "archetype": "x", "arrive": 0, "depart": 1000, "count": 1}
     params = {"threads": {"entry": "w", "deliver": D, "sampling": "per-task", "source": "t", "scale": scale}}
     built, _head, _report, _procs = threads.unroll(timeline, task, "w", params, [])
-    return {t.name: t.program for t in built}
+    return {t.name: t.program.ops() for t in built}
 
 
 def test_a_corner_set_scales_the_named_threads_runs_carrying_the_rounding_to_the_next(scaled):
@@ -416,9 +420,9 @@ def test_a_batch_job_hands_off_by_wake_sleeps_its_other_blocks_and_exits(job):
     SLEEP of its recorded length; D31: each thread exits after its last run, the job whole under `whole`."""
     ths, head, report, procs = _batch("whole")
     main, worker = ths
-    assert main.program == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+    assert main.program.ops() == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
                             {"op": "RUN", "us": 70}, {"op": "SLEEP", "us": 300}, {"op": "RUN", "us": 100}, {"op": "EXIT"}]
-    assert worker.program == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
+    assert worker.program.ops() == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
                               {"op": "SLEEP", "us": 300}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
     assert head == "b.t000" and report["job_us"] == report["replayed_us"] == 450 and procs == [{"id": "b:enc#0", "name": "enc"}]
 
@@ -431,9 +435,9 @@ def test_a_job_whose_blocks_end_at_their_recorded_time_waits_until_them_from_its
             "bind": {"total_work": "whole"}}
     spec = {"entry": "j", "blocks": "recorded-time", "sampling": "per-task", "source": "t"}
     main, worker = threads.unroll_batch(tl, task, "b", {"threads": spec}, [])[0]
-    assert main.program == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
+    assert main.program.ops() == [{"op": "RUN", "us": 30}, {"op": "WAKE", "target": "b.t001", "channel": "event:b.t001@b.t000"},
                             {"op": "RUN", "us": 70}, {"op": "WAIT_UNTIL", "t": 1400}, {"op": "RUN", "us": 100}, {"op": "EXIT"}]
-    assert worker.program == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
+    assert worker.program.ops() == [{"op": "WAIT", "channel": "event:b.t001@b.t000"}, {"op": "RUN", "us": 200},
                               {"op": "WAIT_UNTIL", "t": 1600}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
     with pytest.raises(ValueError, match="blocks"):
         threads.unroll_batch(tl, task, "b", {"threads": {**spec, "blocks": "until"}}, [])
@@ -444,8 +448,8 @@ def test_a_design_bound_cuts_the_job_in_the_record_s_order_and_a_fraction_of_who
     fraction of `whole` is that share of the repeat's own total."""
     ths, _h, report, _p = _batch("0.000250s")
     assert report["replayed_us"] == 250
-    assert [op for op in ths[1].program if op["op"] == "RUN"] == [{"op": "RUN", "us": 150}]
-    assert ths[0].program[-1] == {"op": "EXIT"} and sum(op["us"] for op in ths[0].program if op["op"] == "RUN") == 100
+    assert [op for op in ths[1].program.ops() if op["op"] == "RUN"] == [{"op": "RUN", "us": 150}]
+    assert ths[0].program.ops()[-1] == {"op": "EXIT"} and sum(op["us"] for op in ths[0].program.ops() if op["op"] == "RUN") == 100
     assert _batch("0.5 whole")[2]["replayed_us"] == 225
     with pytest.raises(ValueError, match="more than the drawn repeat"):
         _batch("0.001s")
@@ -457,7 +461,7 @@ def test_a_hand_off_whose_sending_run_the_cut_leaves_out_sleeps_its_block(job):
                                            {"id": "b", "name": "enc", "archetype": "x", "arrive": 0, "depart": None,
                                             "count": 1, "bind": {"total_work": "0.000100s"}},
                                            "b", {"threads": {"entry": "j", "sampling": "per-task", "source": "t"}}, [])
-    assert [t.id for t in ths] == ["b.t000"] and ths[0].program == [{"op": "RUN", "us": 100}, {"op": "EXIT"}]
+    assert [t.id for t in ths] == ["b.t000"] and ths[0].program.ops() == [{"op": "RUN", "us": 100}, {"op": "EXIT"}]
 
 
 def test_a_block_whose_wake_precedes_its_switch_out_sleeps_zero(tmp_path, monkeypatch):
@@ -477,7 +481,7 @@ def test_a_block_whose_wake_precedes_its_switch_out_sleeps_zero(tmp_path, monkey
         (main,), _h, _r, _p = _batch("whole")
     finally:
         threads._DOCS.clear()
-    assert main.program == [{"op": "RUN", "us": 100}, {"op": "SLEEP", "us": 0}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
+    assert main.program.ops() == [{"op": "RUN", "us": 100}, {"op": "SLEEP", "us": 0}, {"op": "RUN", "us": 50}, {"op": "EXIT"}]
 
 
 def test_the_bound_forms():
@@ -634,7 +638,7 @@ def test_a_child_started_mid_run_is_not_listed_and_its_threads_name_its_nearest_
     task = {"id": "w", "archetype": "office-writer", "entry": "writer", "arrive": 0, "depart": 10}
     recorded = [{"id": "w:main#0", "name": "soffice.bin"}, {"id": "w:sh#0", "name": "sh", "parent": "w:main#0"},
                 {"id": "w:sed#0", "name": "sed", "parent": "w:sh#0"}]
-    table, pids, _starts, ground_truth = process_table.build(types.SimpleNamespace(id="t"), [(task, "w", recorded)],
+    table, pids, _starts, ground_truth, _windows = process_table.build(types.SimpleNamespace(id="t"), [(task, "w", recorded)],
                                                              desktop=desktop, lists=lists)
     assert [(p["pid"], p["ppid"], p["name"]) for p in table] == [(1, None, "systemd"), (5, 1, "gnome-shell"),
                                                                  (6, 5, "soffice.bin")]

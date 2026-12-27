@@ -2,12 +2,14 @@
 
 A timeline is meta + three tracks and an optional fourth:
   meta:       {id, seed, duration, demand?}   `duration` the file's length
-  tasks:      [{id, name, archetype, entry?, arrive, depart?, bind?, count?}]   `entry` the task's entry of
-              dataset/lists.yaml (sub-task 14.7), absent on a session entry's task
+  tasks:      [{id, name, archetype, entry?, arrive, depart?, bind?, count?, after?, prints?}]   `entry` the task's
+              entry of dataset/lists.yaml (sub-task 14.7), absent on a session entry's task; `after` the job this one is
+              the second part of, one start's (14.9 spec, decision 3): it begins when that job's work is done; `prints`
+              the job whose output the editor draws, from that job's arrival (decision 12)
   input:      [{from, to, task, slice_of?}]   the keystroke windows — where the replayed stimulus lands (one user, one
               typing hand); `slice_of: {from, to, index}` names the stream window this one is a slice of (9.18)
-  focus:      [{from, to, task}]   the window-focus track — which top-level task holds the focus (9.17); -> canonical
-              `focus`
+  focus:      [{from, to, task|window_of}]   the window-focus track — which top-level task holds the focus (9.17), or
+              the window a job was started in (14.9 spec, decisions 2 and 11); -> canonical `focus`
   operations: [{at, task, name}]   optional — a measured archetype's operation placed at a point in time (9.5
               follow-ups spec, decisions 8–9)
 """
@@ -29,8 +31,18 @@ class TimelineError(Exception):
 class Timeline:
     def __init__(self, path, library):
         self.path = pathlib.Path(path)
-        self.blob_hex = git_blob_hex(self.path)
-        raw = yaml.safe_load(self.path.read_text())
+        self._load(yaml.safe_load(self.path.read_text()), git_blob_hex(self.path), library)
+
+    @classmethod
+    def of(cls, raw, path, blob_hex, library):
+        """A timeline composed in memory, `path` the name it has or would have."""
+        self = cls.__new__(cls)
+        self.path = pathlib.Path(path)
+        self._load(raw, blob_hex, library)
+        return self
+
+    def _load(self, raw, blob_hex, library):
+        self.blob_hex = blob_hex
         self._load_meta(raw)
         self._load_tasks(raw, library)
         self._load_input(raw, library)
@@ -123,6 +135,8 @@ class Timeline:
                 "count": count,
                 "source": task.get("source") or {},   # the bound values' provenance (9.18); checked by the linter
                 "process_names": process_names,
+                "after": task.get("after"),
+                "prints": task.get("prints"),
             }
             if entry["depart"] is not None and entry["depart"] <= entry["arrive"]:
                 self._err(f"task {tid!r}: depart <= arrive")
@@ -130,6 +144,11 @@ class Timeline:
                 self._err(f"task {tid!r}: outside the file's duration")
             self.tasks.append(entry)
         self.task_by_id = {t["id"]: t for t in self.tasks}
+        for t in self.tasks:
+            for field in ("after", "prints"):
+                other = self.task_by_id.get(t[field]) if t[field] is not None else None
+                if t[field] is not None and (other is None or other["arrive"] > t["arrive"] and field == "after"):
+                    self._err(f"task {t['id']!r}: {field} names {t[field]!r}, no task that started before it")
 
     def _load_input(self, raw, library):
         """input: [{from, to, task, slice_of?}] — the keystroke windows. The replayed stimulus lands inside them
@@ -185,13 +204,20 @@ class Timeline:
             self._err("missing focus track (an empty list when no window holds the focus)")
         self.focus = []
         for win in raw.get("focus") or []:
-            for field in ("from", "to", "task"):
+            for field in ("from", "to"):
                 if field not in win:
                     self._err(f"focus interval missing {field!r}")
+            if ("task" in win) == ("window_of" in win):
+                self._err("focus interval names a task or the window of a job, one of the two")
             entry = {"from": parse_us(win["from"]), "to": parse_us(win["to"]),
-                     "task": win["task"]}
+                     "task": win.get("task"), "window_of": win.get("window_of")}
             if entry["from"] >= entry["to"]:
                 self._err("focus interval: from >= to")
+            if entry["window_of"] is not None:
+                if entry["window_of"] not in self.task_by_id:
+                    self._err(f"focus names the window of unknown task {entry['window_of']!r}")
+                self.focus.append(entry)   # the window's own lifetime is the process table's (wlc/linter.py)
+                continue
             task = self.task_by_id.get(entry["task"]) or self._err(
                 f"focus targets unknown task {win['task']!r}")
             if task["count"] != 1:

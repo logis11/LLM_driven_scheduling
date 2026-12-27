@@ -18,7 +18,10 @@ process, the `pid` each thread names, the `focus` pid and the jobs' labels.
   record: its name, command line and values (`jobs`); its ancestors between it and the session, or the editor's first
   process for a job typed in an editor's built-in terminal, are its start's processes, each a listed process with no
   thread (decisions 3, 9). A start typed in a terminal or an editor's built-in terminal is open from the file's start,
-  an editor's closing with the editor; a mechanism's processes start with the job. A job whose first process is a session process (Tracker's miner) is that
+  an editor's closing with the editor; a mechanism's processes start with the job. Two jobs typed in one application
+  have a shell each under its one terminal host, as the desktop record of two shows (14.9 spec, decision 17). A job
+  that is the second part of one start (`after`) hangs under the first part's processes, its own ancestors past them
+  starting with it. A job run by its window's own process (Déjà Dup's button) has that process from the file's start. A job whose first process is a session process (Tracker's miner) is that
   process, started with the job.
 - **A child started mid-run** — a process the compile lists as a child, and a spawn table's entries — is not listed.
   Each of its threads names its nearest listed ancestor (§4, §7).
@@ -31,6 +34,7 @@ process, the `pid` each thread names, the `focus` pid and the jobs' labels.
   the user's action is waited for, one by a mechanism can be put off (decision 17).
 """
 
+import functools
 import pathlib
 import re
 
@@ -41,12 +45,15 @@ SESSION_ENTRIES = ("compositor-shell", "audio-server", "service-manager", "messa
 POLICIES = ("normal", "idle")
 LABEL = {"user": "waited for", "mechanism": "can be put off"}
 TYPED = ("terminal", "editor")
+HOST = {"editor": "code-editor", "kdenlive": "video-editor"}   # the application whose window a start's action takes place in
 
 
+@functools.lru_cache(maxsize=4)
 def load_desktop(path=None):
     return yaml.safe_load(pathlib.Path(path or DATASET / "desktop.yaml").read_text())
 
 
+@functools.lru_cache(maxsize=4)
 def load_lists(path=None):
     doc = yaml.safe_load(pathlib.Path(path or DATASET / "lists.yaml").read_text())
     out = {}
@@ -95,7 +102,8 @@ class _Proc:
 
 def build(timeline, instances, desktop=None, lists=None):
     """`instances`: [(task, iid, processes)], `processes` the instance's recorded processes as the compile lists them.
-    Returns (processes, {recorded id: pid} for every listed and every child process, {pid: t_arrive}, ground_truth)."""
+    Returns (processes, {recorded id: pid} for every listed and every child process, {pid: t_arrive}, ground_truth,
+    {job's task id: the pid of the window it was started in, an application's archetype where that is the window})."""
     desktop = desktop or load_desktop()
     lists = lists or load_lists()
     session = {p["pid"]: p for p in desktop["session"]["processes"]}
@@ -122,6 +130,7 @@ def build(timeline, instances, desktop=None, lists=None):
     def session_proc(pid):
         return by_ref[("session", pid)]
 
+    hosts, chains, windows = {}, {}, {}   # a terminal's host by its parent; a job's ancestors and first process; its window
     apps = {}   # archetype -> [(task, iid, {key: _Proc})] — for an editor's start and the hidden tabs' parent
     deferred = []
     for task, iid, recorded in instances:
@@ -208,11 +217,34 @@ def build(timeline, instances, desktop=None, lists=None):
                 host = desktop["programs"][arch_e].get("terminal")
                 if host is not None:   # an entry that replays the terminal's host lists it: the start's first process
                     parent, chain = owner[2][host], chain[1:]
-            t_start = 0 if start.get("where") in TYPED else task["arrive"]
+            typed = start.get("where") in TYPED
+            t_start = 0 if typed else task["arrive"]
             t_end = parent.t_depart if "entry" in anchor else None   # an editor's terminal closes with the editor
+            line = [] if len(chain) == len(job["chain"]) else [parent]
+            if typed and chain and not line:
+                host = hosts.get(id(parent))
+                if host is None:
+                    host = hosts[id(parent)] = add(None, parent, chain[0], t_start, t_end)
+                line, parent, chain = [host], host, chain[1:]
+            if task.get("after") is not None:   # one start's second part: under the first part's processes
+                line = chains[task["after"]]
+                names = [c["name"] for c in job["chain"]]
+                if names[:len(line)] != [p.name for p in line]:
+                    raise ValueError(f"{iid}: its ancestors {names} do not begin with {task['after']}'s "
+                                     f"{[p.name for p in line]}")
+                parent, chain, t_start = line[-1], job["chain"][len(line):], task["arrive"]
             for c in chain:
                 parent = add(None, parent, c, t_start, t_end)
-            first = add(("rec", iid), parent, job["first"], task["arrive"])
+                line = line + [parent]
+            window = start.get("where") == "window"
+            first = add(("rec", iid), parent, job["first"], 0 if window else task["arrive"])
+            chains[iid] = line + [first]
+            if typed:
+                windows[iid] = line[0] if start["where"] == "terminal" else anchor["entry"]
+            elif window:
+                windows[iid] = first
+            elif start["by"] == "user":
+                windows[iid] = HOST[start["where"]]
         roots = [r for r in recorded if "parent" not in r] if recorded else []
         if len(roots) > 1:
             raise ValueError(f"{iid}: a job of {len(roots)} first processes")
@@ -255,7 +287,7 @@ def build(timeline, instances, desktop=None, lists=None):
         table.append(rec)
     ground_truth = [{"pid": p.pid, "entry": e, "label": lab} for p, e, lab in sorted(gt, key=lambda g: g[0].pid)]
     starts = {p.pid: p.t_arrive for p in procs}
-    return table, pids, starts, ground_truth
+    return table, pids, starts, ground_truth, {j: w if isinstance(w, str) else w.pid for j, w in windows.items()}
 
 
 def _depth(prog, key):

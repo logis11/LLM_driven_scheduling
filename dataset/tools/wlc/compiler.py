@@ -23,6 +23,9 @@ desktop record and the lists (wlc/process_table.py).
 """
 
 import bisect
+import collections
+import copy
+import functools
 import gzip
 import json
 import math
@@ -31,6 +34,7 @@ import pathlib
 from . import sampling
 from . import threads as thread_replay
 from . import process_table
+from .program import Program
 from .units import parse_us
 
 MODES = ("single",)
@@ -50,8 +54,9 @@ class _TaskBuild:
         self.head = False    # 13.3: the thread task the focus track names (decision 23's process, its delivering thread)
 
 
-def compile_timeline(timeline, library, mode, rel_path=None):
-    """Returns (canonical_dict, demand_report)."""
+def compile_timeline(timeline, library, mode, rel_path=None, text=False):
+    """Returns (canonical_dict, demand_report). `text`: a replayed thread's program stays the text it was written as
+    (wlc/program.py), which `canonical_chunks` and the linter read; without it, a list of ops as any other."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     builds, wakes, instances, focus_ref, unheaded = [], [], [], {}, {}
@@ -72,7 +77,7 @@ def compile_timeline(timeline, library, mode, rel_path=None):
                 for b in own:
                     b.process = iid
             focus_ref.setdefault(task["id"], iid)
-    processes, pids, starts, ground_truth = process_table.build(timeline, instances)
+    processes, pids, starts, ground_truth, windows = process_table.build(timeline, instances)
     woken = {}
     for t, target, _channel in wakes:
         woken[target] = min(t, woken.get(target, t))
@@ -84,10 +89,26 @@ def compile_timeline(timeline, library, mode, rel_path=None):
             if woken.get(b.id, starts[b.process]) < starts[b.process]:
                 raise ValueError(f"{b.id}: woken before its process {b.process} starts")
             b.arrive = starts[b.process]
+    holder = []
     for w in timeline.focus:
-        if w["task"] not in focus_ref:
-            raise ValueError(f"the focus names {w['task']!r}, which compiles to no task and no process")
+        task = w["task"]
+        if w.get("window_of") is not None:   # the window a job was started in: a process, or an application's own
+            window = windows.get(w["window_of"])
+            if isinstance(window, int):
+                holder.append(window)
+                continue
+            library_of = next((e["library"] for e in process_table.load_lists().values()
+                               if e["kind"] == "applications" and window in e["library"]), ())
+            task = next((t["id"] for t in timeline.tasks if t["archetype"] in library_of), None)
+        if task not in focus_ref:
+            raise ValueError(f"the focus names {w!r}, which compiles to no task and no process")
+        holder.append(pids[focus_ref[task]])
 
+    if not text:
+        for b in builds:
+            if isinstance(b.program, Program):
+                b.program = b.program.ops()
+            b.spawn_table = copy.deepcopy(b.spawn_table)   # the caller's own, not the kept job's
     events = [_arrive_event(b) for b in builds]
     events += [{"t": t, "op": "wake", "target": target, "channel": channel}
                for (t, target, channel) in wakes]
@@ -105,8 +126,7 @@ def compile_timeline(timeline, library, mode, rel_path=None):
             "duration_us": duration,
         },
         "ground_truth": ground_truth,
-        "focus": [{"t_start": w["from"], "t_end": w["to"], "pid": pids[focus_ref[w["task"]]]}
-                  for w in timeline.focus],
+        "focus": [{"t_start": w["from"], "t_end": w["to"], "pid": pid} for w, pid in zip(timeline.focus, holder)],
         "processes": processes,
         "events": events,
     }
@@ -125,10 +145,53 @@ def compile_timeline(timeline, library, mode, rel_path=None):
     return canonical, report
 
 
+def _join_parts(timeline, task, build):
+    """One start's two parts (14.9 spec, decision 3): the second begins when the first's work is done, and the first's
+    process, which started it, ends once it has ended. The second's task arrives no later than the first can be done and
+    waits for it; each is woken by the other on an `event:` channel of its own."""
+    second = next((t for t in timeline.tasks if t.get("after") == task["id"]), None)
+    first = task.get("after")
+    if first is None and second is None:
+        return
+    if build.program[-1] != {"op": "EXIT"}:
+        raise ValueError(f"{build.id}: a part of one start is one finite task compiled from its tables")
+    if second is not None:
+        if second["arrive"] > task["arrive"] + build.demand_us:
+            raise ValueError(f"{second['id']}: arrives after {task['id']} can have ended")
+        build.program[-1:] = [{"op": "WAKE", "target": second["id"], "channel": f"event:{second['id']}@{task['id']}"},
+                              {"op": "WAIT", "channel": f"event:{task['id']}@{second['id']}"}, {"op": "EXIT"}]
+    if first is not None:
+        build.program.insert(0, {"op": "WAIT", "channel": f"event:{task['id']}@{first}"})
+        build.program[-1:] = [{"op": "WAKE", "target": first, "channel": f"event:{first}@{task['id']}"}, {"op": "EXIT"}]
+
+
+def canonical_chunks(canonical):
+    """The byte form the manifest hashes and the invariants diff, in pieces: one event at a time, a program written as
+    text spliced in where it stands."""
+    dump = functools.partial(json.dumps, sort_keys=True, separators=(",", ":"))
+    for n, key in enumerate(sorted(canonical)):
+        yield ("," if n else "{").encode() + dump(key).encode() + b":"
+        if key != "events":
+            yield dump(canonical[key]).encode()
+            continue
+        yield b"["
+        for i, event in enumerate(canonical["events"]):
+            if i:
+                yield b","
+            program = event.get("program")
+            if not isinstance(program, Program):
+                yield dump(event).encode()
+                continue
+            head, tail = dump({**event, "program": 0}).split('"program":0', 1)
+            yield (head + '"program":').encode()
+            yield from program.parts()
+            yield tail.encode()
+        yield b"]"
+    yield b"}\n"
+
+
 def canonical_bytes(canonical):
-    """The byte form the manifest hashes and the invariants diff."""
-    return (json.dumps(canonical, sort_keys=True, separators=(",", ":"))
-            + "\n").encode()
+    return b"".join(canonical_chunks(canonical))
 
 
 def _arrive_event(build):
@@ -150,6 +213,15 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
     params = entry.get("params") or {}
     if replay_spec(library, task) is not None:   # 13.3: a replayed entry is its recorded threads, one task each
         return _thread_tasks(timeline, task, iid, entry, params, wakes)
+    # a finite job compiled from its tables is the same program wherever its file starts it
+    finite = task["depart"] is None
+    key = (timeline.seed, iid, json.dumps([task["archetype"], task["bind"], task["name"], task.get("process_names"), task.get("after")]),
+           next((t["id"] for t in timeline.tasks if t.get("after") == task["id"]), None), id(library))
+    if finite and key in _FINITE:
+        _FINITE.move_to_end(key)
+        build = copy.copy(_FINITE[key])
+        build.arrive = task["arrive"]
+        return [build], None
     build = _TaskBuild(iid, task["name"])
     build.arrive = task["arrive"]
     build.depart = task["depart"]
@@ -170,7 +242,16 @@ def _compile_instance(timeline, library, task, iid, mode, wakes):
     shown = task.get("process_names") or {}
     for child in build.spawn_table or ():   # 13.3 D43: a spawned member shows the name the task's map gives it
         child["name"] = shown.get(child["name"], child["name"])
+    if finite:
+        _join_parts(timeline, task, build)
+        build.program = Program.of(build.program)
+        _FINITE[key] = copy.copy(build)
+        while len(_FINITE) > 4:
+            _FINITE.popitem(last=False)
     return [build], None
+
+
+_FINITE = collections.OrderedDict()   # the last finite jobs compiled
 
 
 def spawned_names(library, task):

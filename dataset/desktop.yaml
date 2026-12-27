@@ -1162,6 +1162,58 @@ programs:
         nice: 0
         policy: normal
         from: desktop app-video-player-dock-second pid 10591
+  chat-client:
+    root: main#0
+    parent_session: 1706
+    processes:
+      main#0:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10941
+      zygote#0:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop --type=zygote --no-zygote-sandbox
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10947
+        parent: main#0
+      zygote#1:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop --type=zygote
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10948
+        parent: main#0
+      gpu-process#0:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=wayland --enable-crash-reporter=f8af474a-c2e8-4339-ad76-f18b2a57884b,no_channel --user-data-dir=/home/desktop-user/.config/Element --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,1787785804463443403,17299639676167224549,262144 --enable-features=GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,HardwareMediaKeyHandling,LocalNetworkAccessChecks,MediaSessionService,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16003904611960570438,11769779177157615136,4 --trace-process-track-uuid=3190708988185955192
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10982
+        parent: zygote#0
+      renderer#0:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop --type=renderer --enable-crash-reporter=f8af474a-c2e8-4339-ad76-f18b2a57884b,no_channel --user-data-dir=/home/desktop-user/.config/Element --standard-schemes=vector --enable-sandbox --secure-schemes=vector --fetch-schemes=vector --app-path=/opt/Element/resources/app.asar --enable-sandbox --allow-file-access-from-files --ozone-platform=wayland --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=1181762745 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1787785804463443403,17299639676167224549,262144 --enable-features=GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,HardwareMediaKeyHandling,LocalNetworkAccessChecks,MediaSessionService,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16003904611960570438,11769779177157615136,4 --trace-process-track-uuid=3190708990060038890
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10992
+        parent: zygote#1
+      utility:network.mojom.NetworkService#0:
+        name: element-desktop
+        cmdline: /opt/Element/element-desktop --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=f8af474a-c2e8-4339-ad76-f18b2a57884b,no_channel --user-data-dir=/home/desktop-user/.config/Element --standard-schemes=vector --enable-sandbox --secure-schemes=vector --fetch-schemes=vector --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,1787785804463443403,17299639676167224549,262144 --enable-features=GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,HardwareMediaKeyHandling,LocalNetworkAccessChecks,MediaSessionService,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,16003904611960570438,11769779177157615136,4 --trace-process-track-uuid=3190708989122997041
+        nice: 0
+        policy: normal
+        from: desktop app-chat-client-dock-second pid 10985
+        parent: main#0
+      utility:audio.mojom.AudioService#0:
+        name: null
+        cmdline: /opt/Element/element-desktop --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --disable-dev-shm-usage --enable-crash-reporter=acf27f2a-b969-4dd7-8bc0
+        nice: 0
+        policy: normal
+        from: measurement meas-desktop-element-r1-dry-37605116858 pid 4976
+        parent: main#0
 tables:
   renderer-hidden:
     name: chrome

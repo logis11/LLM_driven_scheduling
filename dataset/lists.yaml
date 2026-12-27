@@ -24,6 +24,12 @@
 # without regard to it. `own_values` is a nice value or policy the job's program or
 # unit sets on itself, under which the Linux default already runs it.
 #
+# `bind` is what a timeline binds for the entry, the measured whole, and `bind_source`
+# where each value comes from (9.10 D32). `start.where` is the window the user's action
+# takes place in: `terminal`, a terminal application's; `editor`, VS Code's; `kdenlive`,
+# Kdenlive's; `window`, the job's own process's. `follows` names the entry whose run
+# starts this one: the two are one start (14.9 spec, decision 3).
+#
 # Not in the lists: the game and Steam (spec decisions 12 and 13); `cpu-batch`'s
 # `chrome` spoof, whose start no user action or mechanism establishes. The core
 # files that stay are those whose every program is in the lists (decision 15);
@@ -115,6 +121,8 @@ jobs:
     program: make
     library: [build-orchestrator, compiler-child]
     measurement: "meas-ci:build:2026-09-18"
+    bind: {spawn_count: 2908, parallelism_cap: 8, child_name: cc1}
+    bind_source: {spawn_count: "meas-ci:build:2026-09-18", parallelism_cap: convention, child_name: "meas-ci:build:2026-09-18"}
     start: {by: user, action: "typed `make -j8` in a terminal application, in the linux-6.6 tree after `make defconfig`", where: terminal}
     references: [gnu-make, linux-admin-readme]
     desktop_record: [job-build-terminal-a, job-build-terminal-b]
@@ -125,6 +133,8 @@ jobs:
     program: make
     library: [build-orchestrator, compiler-child]
     measurement: "meas-ci:build:2026-09-18"
+    bind: {spawn_count: 2908, parallelism_cap: 8, child_name: cc1}
+    bind_source: {spawn_count: "meas-ci:build:2026-09-18", parallelism_cap: convention, child_name: "meas-ci:build:2026-09-18"}
     start: {by: user, action: "typed `make -j8` in an editor's built-in terminal, in the linux-6.6 tree after `make defconfig`", where: editor}
     references: [gnu-make, linux-admin-readme]
     desktop_record: [job-build-editor-a, job-build-editor-b]
@@ -136,6 +146,8 @@ jobs:
     library: [cpu-batch]
     bind_program: python3
     measurement: "meas-ci:background:2026-10-03, meas-ci:background:2026-11-20"
+    bind: {total_work: 1389.885s, program: python3}
+    bind_source: {total_work: "meas-ci:background:2026-10-03", program: [pytorch-examples, "meas-ci:background:2026-10-03"]}
     start: {by: user, action: "typed `python main.py --save-model` in a terminal application, in pytorch/examples' mnist, its venv activated", where: terminal}
     references: [pytorch-examples]
     desktop_record: [job-mnist-terminal-a, job-mnist-terminal-b]
@@ -147,6 +159,8 @@ jobs:
     library: [cpu-batch]
     bind_program: python3
     measurement: "meas-ci:background:2026-10-03, meas-ci:background:2026-11-20"
+    bind: {total_work: 1389.885s, program: python3}
+    bind_source: {total_work: "meas-ci:background:2026-10-03", program: [pytorch-examples, "meas-ci:background:2026-10-03"]}
     start: {by: user, action: "typed `python main.py --save-model` in an editor's built-in terminal, in pytorch/examples' mnist, its venv activated", where: editor}
     references: [pytorch-examples]
     desktop_record: [job-mnist-editor-a, job-mnist-editor-b]
@@ -157,6 +171,8 @@ jobs:
     program: 7z
     library: [file-archiver]
     measurement: "meas-ci:background:2026-09-19"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-09-19"}
     start: {by: user, action: "typed `7z a <archive> <files> -mmt8` in a terminal application", where: terminal}
     references: [7zip]
     desktop_record: [job-archive-terminal-a, job-archive-terminal-b]
@@ -167,6 +183,8 @@ jobs:
     program: 7z
     library: [file-archiver]
     measurement: "meas-ci:background:2026-09-19"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-09-19"}
     start: {by: user, action: "typed `7z a <archive> <files> -mmt8` in an editor's built-in terminal", where: editor}
     references: [7zip]
     desktop_record: [job-archive-editor-a, job-archive-editor-b]
@@ -177,6 +195,8 @@ jobs:
     program: HandBrakeCLI
     library: [video-transcoder]
     measurement: "meas-ci:background:2026-10-03b"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-10-03b"}
     start: {by: user, action: "typed `HandBrakeCLI -i <source> -o <destination>` in a terminal application", where: terminal}
     references: [handbrake]
     desktop_record: [job-transcode-terminal-a, job-transcode-terminal-b]
@@ -187,6 +207,8 @@ jobs:
     program: HandBrakeCLI
     library: [video-transcoder]
     measurement: "meas-ci:background:2026-10-03b"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-10-03b"}
     start: {by: user, action: "typed `HandBrakeCLI -i <source> -o <destination>` in an editor's built-in terminal", where: editor}
     references: [handbrake]
     desktop_record: [job-transcode-editor-a, job-transcode-editor-b]
@@ -197,6 +219,8 @@ jobs:
     program: apt
     library: [package-upgrade-typed]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {total_work: 24.110s}
+    bind_source: {total_work: "meas-ci:background:2026-12-27"}
     start: {by: user, action: "typed `sudo apt upgrade` in a terminal application", where: terminal}
     references: [apt]
     desktop_record: [job-typed-upgrade-terminal]
@@ -207,6 +231,9 @@ jobs:
     program: dkms
     library: [module-build-orchestrator-typed, module-compiler-child-typed]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {parallelism_cap: 8, child_name: cc1}
+    bind_source: {parallelism_cap: convention, child_name: "meas-ci:background:2026-12-27"}
+    follows: upgrade-terminal
     start: {by: user, action: "typed `sudo apt upgrade` in a terminal application, the upgrade bringing a new kernel, whose headers' postinst hook runs dkms_autoinstaller start", where: terminal}
     references: [apt, dkms]
     desktop_record: [job-typed-upgrade-terminal]
@@ -218,6 +245,8 @@ jobs:
     program: apt
     library: [package-upgrade-typed]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {total_work: 24.110s}
+    bind_source: {total_work: "meas-ci:background:2026-12-27"}
     start: {by: user, action: "typed `sudo apt upgrade` in an editor's built-in terminal", where: editor}
     references: [apt]
     desktop_record: [job-typed-upgrade-editor]
@@ -228,6 +257,9 @@ jobs:
     program: dkms
     library: [module-build-orchestrator-typed, module-compiler-child-typed]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {parallelism_cap: 8, child_name: cc1}
+    bind_source: {parallelism_cap: convention, child_name: "meas-ci:background:2026-12-27"}
+    follows: upgrade-editor
     start: {by: user, action: "typed `sudo apt upgrade` in an editor's built-in terminal, the upgrade bringing a new kernel, whose headers' postinst hook runs dkms_autoinstaller start", where: editor}
     references: [apt, dkms]
     desktop_record: [job-typed-upgrade-editor]
@@ -242,7 +274,9 @@ jobs:
     library: [cpu-batch]
     bind_program: kdenlive_render
     measurement: "meas-ci:background:2026-10-03c"
-    start: {by: user, action: "pressed Render to File in Kdenlive's render dialog, which starts kdenlive_render detached"}
+    bind: {total_work: whole, program: kdenlive_render}
+    bind_source: {total_work: "meas-ci:background:2026-10-03c", program: [kdenlive, "meas-ci:background:2026-10-03c"]}
+    start: {by: user, action: "pressed Render to File in Kdenlive's render dialog, which starts kdenlive_render detached", where: kdenlive}
     references: [kdenlive, kdenlive-manual]
     desktop_record: [app-kdenlive-as-harness]
     compared: confirmed   # kdenlive_render -> melt-7, under the reaper in both
@@ -252,7 +286,9 @@ jobs:
     program: deja-dup
     library: [incremental-backup-button]
     measurement: "meas-ci:background:2026-12-27"
-    start: {by: user, action: "pressed Back Up Now in Deja Dup's window, whose own process makes the backup"}
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-12-27"}
+    start: {by: user, action: "pressed Back Up Now in Deja Dup's window, whose own process makes the backup", where: window}
     references: [deja-dup]
     desktop_record: [job-backup-now-button]
     compared: confirmed   # deja-dup -> duplicity -> gpg
@@ -265,6 +301,8 @@ jobs:
     program: tracker-miner-fs-3
     library: [file-indexer]
     measurement: "meas-ci:background:2026-10-02b"
+    bind: {total_work: 39.435s}
+    bind_source: {total_work: "meas-ci:background:2026-10-02b"}
     start: {by: mechanism, mechanism: "the user unit tracker-miner-fs-3.service, wanted by gnome-session.target, indexing a home whose index is empty"}
     references: [tracker-miners]
     desktop_record: [job-index-unit-a, job-index-unit-b, job-index-unit-poll]
@@ -276,6 +314,8 @@ jobs:
     program: deja-dup
     library: [incremental-backup]
     measurement: "meas-ci:background:2026-10-04"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-10-04"}
     start: {by: mechanism, mechanism: "Deja Dup's monitor, started by its autostart entry, running the weekly backup that is due as `chrt --idle 0 ionice -c3 deja-dup --backup --auto`"}
     references: [deja-dup]
     desktop_record: [job-backup-monitor-a, job-backup-monitor-b]
@@ -288,6 +328,8 @@ jobs:
     program: unattended-upgrade
     library: [package-upgrade]
     measurement: "meas-ci:background:2026-10-01"
+    bind: {total_work: 26.385s}
+    bind_source: {total_work: "meas-ci:background:2026-10-01"}
     start: {by: mechanism, mechanism: "apt-daily-upgrade.timer, whose service runs apt.systemd.daily install and unattended-upgrade"}
     references: [apt, unattended-upgrades]
     desktop_record: [job-upgrade-timer-unit]
@@ -299,6 +341,9 @@ jobs:
     program: dkms
     library: [module-build-orchestrator, module-compiler-child]
     measurement: "meas-ci:background:2026-10-02"
+    bind: {parallelism_cap: 8, child_name: cc1}
+    bind_source: {parallelism_cap: convention, child_name: "meas-ci:background:2026-10-02"}
+    follows: upgrade
     start: {by: mechanism, mechanism: "the kernel headers' postinst hook, run as the upgrade apt-daily-upgrade.timer starts configures a new kernel's headers, running dkms_autoinstaller start"}
     references: [dkms, apt]
     desktop_record: [job-module-build-timer-unit]
@@ -310,6 +355,8 @@ jobs:
     program: apt.systemd.daily
     library: [package-lists-update]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {total_work: 8.617s}
+    bind_source: {total_work: "meas-ci:background:2026-12-27"}
     start: {by: mechanism, mechanism: "apt-daily.timer, whose service runs apt.systemd.daily update: apt-get update, then unattended-upgrade --download-only"}
     references: [apt, unattended-upgrades]
     desktop_record: [job-apt-daily-unit]
@@ -321,6 +368,8 @@ jobs:
     program: snapd
     library: [snap-refresh]
     measurement: "meas-ci:background:2026-12-27"
+    bind: {total_work: whole}
+    bind_source: {total_work: "meas-ci:background:2026-12-27"}
     start: {by: mechanism, mechanism: "snapd's own refresh of the installed snaps, by default four times a day"}
     references: [snapd, snap-docs]
     desktop_record: [job-snap-refresh-poll]

@@ -59,6 +59,7 @@ Installed with the network up, the installer brought the kernel from the image's
 - `census.sh` — the census of mechanisms (spec decision 21).
 - Readings: `tree.py` (the tree), `chain.py` (a process's ancestors), `terminal-cpu.py` (spec decision 9), `compare.py` (spec decision 4), `names-check.py` (14.4's fourth check).
 - 14.6: `poll-index.sh LABEL INTERVAL` — Tracker's index after `tracker3 reset --filesystem`, the miner started by its user unit, snapshotted every INTERVAL seconds until Tracker reports its index complete, in the guest as the desktop user; `meas-procs.py` — a measurement run's processes from its taskstats record; `compare-jobs.py` — spec decision 4 for the jobs; `../start-docs-check.py` — every quotation of the lists' starts checked against its copy.
+- 14.8: `poll-process.sh NAME LABEL INTERVAL` — snapshots from the moment a process of that name exists until none has for five seconds; `poll-snap-refresh.sh LABEL INTERVAL` — snapshots while a refresh snapd started by itself runs. Each of 14.8's records was taken from the disk as 14.7 left it, `apt`'s two timers stopped, the typed upgrades and the button in a session logged in at the login screen.
 
 ## The records
 
@@ -77,6 +78,10 @@ Installed with the network up, the installer brought the kernel from the image's
 | `job-upgrade-timer-unit/N` | `apt-daily-upgrade.service` started, its stamps aged, `wget` held one security update behind; snapshots every 0.3 s |
 | `job-module-build-timer-unit/N` | the same unit installing the security kernel `7.0.0-44` with `nvidia-dkms-595-open` installed; snapshots every 2 s |
 | `job-index-unit-poll/N` | Tracker's index again (14.6), snapshots every 0.5 s until the index is complete, 50 in all |
+| `job-typed-upgrade-{terminal,editor}/N` | `sudo apt upgrade` typed in the Terminal and in VS Code's built-in terminal, answered `y` (14.8): 92 packages upgraded and 7 installed, the kernel `7.0.0-56` among them, the NVIDIA module built for it; snapshots every 2 s from `apt`'s start to its end |
+| `job-backup-now-button/N` | "Back Up Now" pressed in Déjà Dup's window, opened from the activities search (14.8); snapshots every 0.5 s while a `duplicity` runs |
+| `job-apt-daily-unit/N` | `apt-daily.service` started, the lists seven days old (14.8): the lists and 22 packages fetched; snapshots every 0.5 s |
+| `job-snap-refresh-poll/N` | the refresh snapd started by itself five minutes after boot (14.8), snapshots every second from its change's start to its end; `tasks.txt`, its tasks beside those of a refresh asked for, and snapd's journal |
 | `census.txt` | the census of mechanisms |
 | `single-runs.kv` | the single runs of the candidates on the CI runner (sub-task 14.8) |
 | `compare/` | `compare.py`'s and `names-check.py`'s outputs; 14.6's `jobs.txt` (`compare-jobs.py`) and `start-docs-check.txt` |
@@ -291,3 +296,23 @@ Each candidate run once on the CI runner, its unit's `ExecStart` as `records/cen
 - The backup: the "Back Up Now" button (`data/ui/OverviewPage.ui:34`, action `app.backup`) calls `backup_full(false)` in the running `deja-dup` process (`app/main.vala:375-403`, tag 45.2); the automatic backup calls the same function with `true`. The button's run does not pass `chrt --idle 0 ionice -c3`, which `run_deja_dup` alone adds (`libdeja/CommonUtils.vala:107-137`). The automatic run's CPU total is 165.668 s (`incremental-backup`).
 - The module build: the hook runs it whenever a kernel's headers are configured, so an `apt upgrade` the user types that brings a kernel starts it.
 - Tracker's index: none; `tracker3 reset` does not start the miner again (spec decision 14).
+
+### The campaign
+
+The five jobs measured in full, chosen with 인지오 on 2026-12-27: the upgrade the user types, the upgrade the user types that brings a kernel, "Back Up Now", `apt-daily` and snapd's refresh. The method is `campaign/method.md`.
+
+### The starts on the desktop
+
+| Job | Chain | Values |
+|---|---|---|
+| The typed upgrade, in a terminal | `systemd --user` → `gnome-terminal-server` → `bash` → `sudo` → `sudo` → `apt upgrade` → `dpkg` → … | nice 0, normal, every process |
+| The typed upgrade, in an editor | `systemd --user` → `gnome-shell` → `code` → `code` → `bash` → `sudo` → `sudo` → `apt upgrade` → `dpkg` → … | nice 0, normal, every process |
+| The module build after it | `… apt upgrade` → `dpkg` → `linux-headers-7.0.0-56-generic.postinst` → `run-parts` → `dkms_autoinstaller` → `dkms` ×4 → `make` → … → `cc1` | nice 0, normal |
+| "Back Up Now" | `systemd --user` → `deja-dup --gapplication-service` → `duplicity` → `gpg`, cgroup `session.slice/dbus.service` | nice 0, normal |
+| `apt-daily` | `systemd` → `apt.systemd.daily update` → `apt.systemd.daily lock_is_held update` → `apt-get` → `http`, `https`, `gpgv`, `store`; `… lock_is_held update` → `unattended-upgrade --download-only` → `http` | nice 0, normal; `apt-check` nice 19, and `unattended-upgrade` nice 19 in some snapshots, as it raises its own while it calculates |
+| snapd's refresh | `systemd` → `snapd` → `apparmor_parser`, `systemctl`; the download and most of the work in `snapd` itself | nice 0, normal |
+
+- The module build is the same chain from `dpkg` on whether the user typed the upgrade or `apt-daily-upgrade.timer` started it; what differs is above `apt`.
+- Déjà Dup's window is started by the session bus, so its command line is `deja-dup --gapplication-service`; the measurement starts it as `deja-dup`.
+- `apt-get upgrade` keeps a new kernel back, as it installs no new package; `apt upgrade` installs it (apt(8)).
+- snapd refreshed the App Center alone, where `snap refresh --list` offered four more snaps 40 s later: the store may answer a scheduled request with the revision installed (`campaign/method.md` §8).

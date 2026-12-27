@@ -49,7 +49,8 @@ COVERAGE = 0.95  # D16: components in descending wake rate until this share of i
 # D26: the headline per application; under D30 the playback CPU share stays on the list beside every carried table
 HEADLINE = {"soffice": "input_run", "code": "input_run", "thunderbird": "input_run", "thunderbird-send": "input_run",
             "chrome": "op_duration", "gimp": "op_duration", "kdenlive": "op_duration",
-            "mpv-video": "play_cpu_share", "mpv-audio": "play_cpu_share", "webrtc": "play_cpu_share"}
+            "mpv-video": "play_cpu_share", "mpv-audio": "play_cpu_share", "webrtc": "play_cpu_share",
+            "code-terminal": "play_cpu_share"}   # 14.8: the editor while a build prints in its terminal
 # D26: SWELL-KW's Outlook conditions (c2, c3) hold 4 761 s of recorded time — eight windows, the eighth 561 s
 WINDOW_LIMIT = {"thunderbird": 8, "thunderbird-send": 8,   # D31: the re-observation reads the same Outlook windows
                 # D32 names chrome too: SWELL-KW's Internet Explorer condition (c1) holds 38 windows, the 38th 338.6 s,
@@ -114,6 +115,7 @@ CYCLES = {("mpv-audio", "play"): ("ao", "silence_ms", 5.0, 0.0),                
           # the frame copy: one run of 1 ms or more per frame, a second one inside half a frame (16.7 ms) the same frame's
           ("mpv-video", "play"): ("vo", "min_run_ms", 1.0, 16.7),
           ("webrtc", "play"): ("utility/AudioWorkerThre", "silence_ms", 5.0, 0.0)}  # one wake per 10 ms audio frame
+PLAY_CARRIED = {"code-terminal"}   # 14.8: its idle phase, the terminal open and nothing running, is reported, not carried
 FOCUS_COMPONENTS = {"gimp", "kdenlive"}  # fold_in.py's pointer-loop archetypes carry the driven phase as focus_components
 # D38: a component keyed by the thread's name with a trailing " #<n>" removed — Gecko names a pool's threads
 # "<pool> #<n>", n counting up per spawn (nsThreadPoolNaming::GetNextThreadName), so each pool is one component
@@ -252,7 +254,7 @@ def criterion(app, entry):
     name, values = headline(app, entry)
     if name == "play CPU share":
         add("play CPU share", values, None)
-    carried = ["idle" if "idle" in ph else "play"] + (["driven"] if app in FOCUS_COMPONENTS else []) \
+    carried = ["idle" if "idle" in ph and app not in PLAY_CARRIED else "play"] + (["driven"] if app in FOCUS_COMPONENTS else []) \
         + (["op"] if ph.get("op", {}).get("operation") else [])
     for p in carried:
         if p not in ph:

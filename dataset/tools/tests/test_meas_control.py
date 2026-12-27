@@ -888,3 +888,10 @@ def test_a_phase_with_its_fork_rows_holds_the_processes_no_snapshot_caught(tmp_p
                            ("1.3", "make", 330, 500), ("1.4", "make", 500, 501)):
             f.write(row.format(t=t, a=a, p=p, c=c))
     assert forked(str(path), {310, 311}) == {400, 401, 402}
+
+
+def test_the_rule_covers_the_editors_build_phase_not_its_idle_one():
+    # 14.8: code-terminal's idle phase is reported beside the build's; every other app with one carries its idle phase
+    src = _src("campaign", "pool.py")
+    assert 'PLAY_CARRIED = {"code-terminal"}' in src
+    assert '"code-terminal": "play_cpu_share"' in src

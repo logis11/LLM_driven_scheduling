@@ -48,3 +48,4 @@ Software drawing on Xvfb; one build, one terminal size; the build on one CPU, wh
 ## 7. Amendments
 
 - 2026-12-27, the dry runs (Xeon 6975P-C, a 60 s phase; not repeats). Run 52051941484: the editor on the measured CPU alone, the build on CPU 0 alone, 5.7 % of one CPU by the snapshots' processes; the CPU of `cpuUsage.sh` and what it starts, about 1.5 % more, held by no snapshot. Adding §5's fork rows. Run 52052713910, with them: 8.64 % of one CPU over the build's first minute against 0.81 % idle, 7.8 % more.
+- 2026-12-27, the first batch (run 52053315092, indices 1–35): five landings (17, 21, 22, 27, 33), all valid, each the whole build — 1,428–1,525 s, 4,368 outputs from 13 — with the editor at 6.4–6.9 % of one CPU over it, ±3.7 %, and 0.5–0.6 % idle by the snapshots. Nineteen component values fail the rule; the pool projects 19 repeats. Indices 36–100 launched.

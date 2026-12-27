@@ -79,9 +79,9 @@ mech_job() {
   # snapd's own refresh, which no timer or unit starts (the census does not hold it): Firefox, the desktop's largest
   # application snap, taken from its ESR channel to the desktop's
   sudo snap install firefox --channel=esr/stable > "$OUT/snap.install.log" 2>&1; rec snap.install.rc "$?"
-  snap list > "$OUT/snap.before.txt" 2>&1
+  /usr/bin/snap list > "$OUT/snap.before.txt" 2>&1
   mech_daemon snap-refresh snapd.service /usr/bin/snap refresh firefox --channel=latest/stable
-  snap list > "$OUT/snap.after.txt" 2>&1
+  /usr/bin/snap list > "$OUT/snap.after.txt" 2>&1
 
   # ---- the user's own upgrade, last: it changes the layer ----
   mech typed-apt-update "$r" apt update

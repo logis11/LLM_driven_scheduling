@@ -78,6 +78,7 @@ Installed with the network up, the installer brought the kernel from the image's
 | `job-module-build-timer-unit/N` | the same unit installing the security kernel `7.0.0-44` with `nvidia-dkms-595-open` installed; snapshots every 2 s |
 | `job-index-unit-poll/N` | Tracker's index again (14.6), snapshots every 0.5 s until the index is complete, 50 in all |
 | `census.txt` | the census of mechanisms |
+| `single-runs.kv` | the single runs of the candidates on the CI runner (sub-task 14.8) |
 | `compare/` | `compare.py`'s and `names-check.py`'s outputs; 14.6's `jobs.txt` (`compare-jobs.py`) and `start-docs-check.txt` |
 
 Program versions as installed (`apt`/`snap`, 2026-12-20): LibreOffice 24.2.7, VS Code 1.151.1 (Microsoft's arm64 `.deb`), Thunderbird 161.0 (snap), Google Chrome 159.0.8154.112 (Google's arm64 `.deb`), GIMP 2.10.36, Kdenlive 23.08.5, mpv 0.37.0, Element Desktop 1.12.38 (Element's repository), 7-Zip 23.01, HandBrakeCLI 1.7.2, Déjà Dup 45.2, torch from the PyTorch CPU index, `nvidia-dkms-595-open` 595.112.07.
@@ -205,7 +206,7 @@ The desktop's system timers and the values their services set:
 | `ua-timer` | 0 | best effort | |
 | `update-notifier-download`, `update-notifier-motd` | 0 | best effort | ; Sunday 06:00 |
 
-No unit sets a CPU policy. The user timer: `launchpadlib-cache-clean`, nice 0. Cron: `/etc/crontab` runs `/etc/cron.{daily,weekly,monthly}` through anacron (`cron.daily`: `0anacron apport apt-compat dpkg logrotate man-db sysstat`), `/etc/cron.d/` `anacron`, `e2scrub_all`, `sysstat`, each a no-op under systemd. 38 autostart entries in `/etc/xdg/autostart`. The single runs on the CI runner are not made.
+No unit sets a CPU policy. The user timer: `launchpadlib-cache-clean`, nice 0. Cron: `/etc/crontab` runs `/etc/cron.{daily,weekly,monthly}` through anacron (`cron.daily`: `0anacron apport apt-compat dpkg logrotate man-db sysstat`), `/etc/cron.d/` `anacron`, `e2scrub_all`, `sysstat`, each a no-op under systemd. 38 autostart entries in `/etc/xdg/autostart`. The single runs on the CI runner are in sub-task 14.8's section.
 
 ### 14.4's four checks (`docs/daemon/combined-rule.md` §10)
 
@@ -259,3 +260,34 @@ Every quotation checked by `scripts/start-docs-check.py` against its copy in `so
 ### The core files that stay (spec decision 15)
 
 39 of the 51 (written 38 at first; corrected in 14.7). Out: the eight with the game or Steam (`c1-gaming`, `c2-p2a`, `c2-p2a-idle`, `c2-p2b`, `c3-evening`, `c4-gaming`, `c6-dual`, `c7-gaming`), `c6-spoof`, and the three above. `c1-idle` holds the session's processes alone: no application and no job.
+
+## Sub-task 14.8, the new measurements
+
+### The single runs (spec decision 21)
+
+Each candidate run once on the CI runner, its unit's `ExecStart` as `records/census.txt` holds it, by `dataset/tools/meas/background/mechanisms.sh` (run 52046308990, 2026-12-27); the record is `records/single-runs.kv`. The runner drew an Intel Xeon Platinum 8573C, not the campaigns' EPYC 7763: the machine gate stopped the three jobs before it (run 52046127848), and this one ran with no gate. The totals are for size alone and are no value of the library. The packages' candidates ran in the default layer's chroot, installed at 2026-07-27T00:00Z with the archive at 2026-07-28T00:00Z, `package-upgrade`'s day.
+
+| Candidate | CPU total | Elapsed |
+|---|---|---|
+| snapd's refresh of one snap, Firefox from its ESR channel to the latest | 18.84 s (`snapd.service` 18.29 s, the `snap` command 0.55 s) | 49.5 s |
+| `apt-daily`, the lists and four packages fetched | 11.06 s | 44.8 s |
+| `fwupd-refresh` | 1.16 s (`fwupd.service` 1.07 s) | 1.5 s |
+| `update-notifier-motd` | 0.33 s | 1.0 s |
+| `ua-timer` | 0.12 s | 0.1 s |
+| `apport-autoreport` | 0.10 s | 0.1 s |
+| `session-migration` | 0.09 s | 0.1 s |
+| `update-notifier-download` | 0.07 s | 0.1 s |
+| `sysstat-summary`, `fstrim`, `dpkg-db-backup`, `anacron`, `e2scrub_all`, `snapd.snap-repair`, `systemd-tmpfiles-clean`, `sysstat-collect`, `xdg-desktop-portal-rewrite-launchers`, `launchpadlib-cache-clean`, `xdg-user-dirs-update`, `motd-news` | under 0.04 s each | under 1 s |
+| the user's `apt update`, after `apt-daily` fetched the lists | 1.65 s | 3.2 s |
+| the user's `apt upgrade`, the same four packages as `package-upgrade` | 20.77 s | 21.4 s |
+
+- snapd's refresh is not in `records/census.txt`: snapd starts it by itself, with no timer, unit or cron job of its own. snapd runs at nice 0 and the normal policy (`records/idle-02-nothing-opened.json`; its unit has `Nice=-5` commented out). The run here was the user's command `snap refresh`, which hands the work to the daemon; a refresh snapd starts itself was not run.
+- `apt-daily` ran on a layer with no package lists, so it read every list; a desktop that updated the day before fetches fewer.
+- Not run: `ubuntu-report`, which posts a report to Canonical; Chrome's `cron.daily` script; `gsd-housekeeping` and `update-notifier`, which stay in the session.
+
+### The waited-for counterparts
+
+- The upgrade: the user's `apt upgrade`, above.
+- The backup: the "Back Up Now" button (`data/ui/OverviewPage.ui:34`, action `app.backup`) calls `backup_full(false)` in the running `deja-dup` process (`app/main.vala:375-403`, tag 45.2); the automatic backup calls the same function with `true`. The button's run does not pass `chrt --idle 0 ionice -c3`, which `run_deja_dup` alone adds (`libdeja/CommonUtils.vala:107-137`). The automatic run's CPU total is 165.668 s (`incremental-backup`).
+- The module build: the hook runs it whenever a kernel's headers are configured, so an `apt upgrade` the user types that brings a kernel starts it.
+- Tracker's index: none; `tracker3 reset` does not start the miner again (spec decision 14).

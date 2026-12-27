@@ -36,7 +36,7 @@ POOLS = {"build": os.path.join(RESEARCH, "task-9.6-compile", "campaign", "result
          "dejadup": os.path.join(RESEARCH, "task-9.10-scenarios-timelines", "campaign", "dejadup", "results", "pooled.json"),
          # 14.8: the jobs named for how their run starts (meas-ci:background:2026-12-27)
          **{a: os.path.join(RESEARCH, "task-14.5-to-14.8-the-datasets-material", "campaign", a, "results", "pooled.json")
-            for a in ("typed-upgrade", "typed-kernel", "apt-daily")}}
+            for a in ("typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh")}}
 
 # (archetype, param) -> (record, path to the pooled table)
 # 9.6's cpu-batch programs have all left: tracker for file-indexer (9.10 D70), handbrakecli for video-transcoder (9.10 D97),
@@ -72,8 +72,9 @@ for _suffix, _rec, _path in (("", "dkms", _MB), ("-typed", "typed-kernel", _MB_T
     TABLES[(f"module-build-orchestrator{_suffix}", "dispatch_overhead")] = (_rec, _path + ("dispatch_us",))
     TABLES[(f"module-build-orchestrator{_suffix}", "tail_run")] = (_rec, _path + ("tail_run_us",))
     TABLES[(f"module-build-orchestrator{_suffix}", "tail_block")] = (_rec, _path + ("tail_block_us",))
-# 14.8: the upgrade the user types and the daily package-list update
-for _aid, _app in (("package-upgrade-typed", "typed-upgrade"), ("package-lists-update", "apt-daily")):
+# 14.8: the upgrade the user types, the daily package-list update, the button's backup and the snap refresh
+for _aid, _app in (("package-upgrade-typed", "typed-upgrade"), ("package-lists-update", "apt-daily"),
+                   ("incremental-backup-button", "backup-now"), ("snap-refresh", "snap-refresh")):
     for _t in ("run", "block"):
         TABLES[(_aid, f"{_app.replace('-', '_')}_{_t}")] = (_app, ("runs", _app, "phases", _app, "all", f"batch_{_t}_us"))
 # the tail's CPU budget (D54): the mean over the landings of the tail's CPU, every comm's summed, in µs

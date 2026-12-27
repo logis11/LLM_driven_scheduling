@@ -106,6 +106,8 @@ def sources():
             ("module-build-orchestrator-typed", P["typed-kernel"], "typed-kernel", lambda n: " step " not in n, ""),
             ("module-compiler-child-typed", P["typed-kernel"], "typed-kernel", lambda n: " step " in n, ""),
             ("package-lists-update", P["apt-daily"], "apt-daily", lambda n: True, ""),
+            ("incremental-backup-button", P["backup-now"], "backup-now", lambda n: True, ""),
+            ("snap-refresh", P["snap-refresh"], "snap-refresh", lambda n: True, ""),
             ("file-indexer", P["tracker"], "tracker", lambda n: True, ""),
             ("cpu-batch (python3)", P["mnist"], "mnist", lambda n: True, ""),
             ("cpu-batch (kdenlive_render)", P["kdenlive"], "kdenlive", lambda n: True, ""),

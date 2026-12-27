@@ -2246,6 +2246,100 @@ archetypes:
       weekly run in nine, is not depicted (9.10 D118). `file-backup`, borg's first backup into a new repository, left
       the library when the backup files bound this entry (9.10 D119).
 
+  incremental-backup-button:
+    category_source: meas
+    pattern:
+      constructor: batch-loop      # describes the pooled repeats; the recorded threads are compiled
+      program:
+        - loop:                    # until total_work of CPU is spent
+            - RUN: backup_now_run
+            - SLEEP: backup_now_block
+        - EXIT: {}
+    params:                        # the job's runs, pooled over its processes and threads, and the block after each
+      threads: {entry: incremental-backup-button, sampling: per-task, source: "meas-ci:background:2026-12-27"}
+      backup_now_run:
+        {dist: quantiles, p: [6, 19, 23, 46, 49, 54, 147, 646, 1560, 12332], min: 3, max: 47429698, means: [5.338, 15.067, 20.914, 36.463, 47.49, 50.489, 65.866, 307.711, 1137.792, 2377.968, 130327.34], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      backup_now_block:
+        {dist: quantiles, p: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], min: 0, max: 56239, means: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 460.118], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+    lifetime: finite
+    binding_params: [total_work]
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [4, 5, 16, 37, 58, 63, 65, 74, 75, 81, 82, 86]; runs 52050554341, 52056600801"
+      stats: ["run between voluntary blocks mean 254.2 us (+-2.15 %), block per run mean 0.46 us (+-0.03 us, within the 1 us floor)",
+              "CPU total 214.400 s (+-0.80 %), 209.59-218.88 s over the repeats: the job's measured whole",
+              "54 processes of 115-120 threads: duplicity 0.527-0.532 of the CPU, deja-dup 0.356-0.361, gpg 0.106-0.110",
+              "788,930-888,167 runs between voluntary blocks a job, 0.34-0.47 s of blocks; the window's process some 789,000 of them at the median",
+              "two or more threads runnable in 77-78 % of the job's runnable time in the two repeats read",
+              "30.2 % more CPU than the automatic backup measured again on the same runner (95 % interval 29.0-31.3 %)"]
+      scope: >-
+        One observation (sub-task 14.8): Déjà Dup 45.2 and duplicity 2.1.4, in the state `incremental-backup` was
+        measured in — the same set, first backup, seven days of changes, drive and warm start — making the incremental
+        after `Back Up Now` is pressed in Déjà Dup's open window. The job is the tree of the window's process from the
+        press to the end of its last `duplicity` run, its own drawing inside it. The window is drawn with cairo on
+        Xvfb, no compositor. Pinned to one CPU of a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel
+        7.0.0-1020-azure, transparent huge pages `always`), the rest of the machine idealised; the runner's agent
+        processes share the measured CPU outside the job. `perf sched record -a` from the harness CPUs and a taskstats
+        listener on the measured CPU. 12 same-machine repeats pooled; five landings that started with less than 99 %
+        of the set in the page cache are not repeats; the stability rule holds on all three values. Values are this
+        software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      The compiler reads the entry's recorded threads, the `threads` param, as `incremental-backup`'s (13.3 D29-D31,
+      D33): one task per recorded thread of one seed-drawn pooled repeat of the job, a recorded wake between two
+      threads of the job a `WAKE`, every other block a sleep of its recorded length, each thread exiting after its
+      last run; `total_work` whole replays the repeat whole. The pattern and the other params describe the pooled
+      repeats and are not compiled. The waited-for counterpart of `incremental-backup`: the same backup, `gpg`'s CPU
+      alike. The window's process takes 76.8 s of CPU against 46.9 s and blocks about 789,000 times against 36,000.
+      The two starts differ in the CPU policy, normal against `SCHED_IDLE`, and in the open window; how much each
+      makes is not measured. The task shows `deja-dup`, the `comm` of the window's process.
+
+  snap-refresh:
+    category_source: meas
+    pattern:
+      constructor: batch-loop      # describes the pooled repeats; the recorded threads are compiled
+      program:
+        - loop:                    # until total_work of CPU is spent
+            - RUN: snap_refresh_run
+            - SLEEP: snap_refresh_block
+        - EXIT: {}
+    params:                        # the job's runs, pooled over its processes and threads, and the block after each
+      threads: {entry: snap-refresh, blocks: recorded-time, sampling: per-task, source: "meas-ci:background:2026-12-27"}
+      snap_refresh_run:
+        {dist: quantiles, p: [5, 5, 5, 6, 8, 16, 78, 135, 3982, 33738], min: 3, max: 2723535, means: [4.087, 5, 5, 5.58, 6.53, 11.09, 28.268, 117.016, 1011.958, 6531.054, 455342.216], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      snap_refresh_block:
+        {dist: quantiles, p: [0, 0, 0, 0, 0, 69, 175, 556, 2582, 89345], min: 0, max: 490509, means: [0, 0, 0, 0, 0, 26.255, 86.57, 380.215, 827.839, 19141.229, 154573.454], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+    lifetime: finite
+    binding_params: [total_work]
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [1, 4, 10, 12, 26, 27, 29, 32, 33]; run 52051106251"
+      stats: ["CPU total 8.645 s (+-1.32 %), 8.49-8.96 s over the repeats: the job's measured whole",
+              "run between voluntary blocks mean 570 us, +-16.65 % over 9 repeats, per-repeat means 451-771 us, and block per run mean 399 us, +-23.82 %, per-repeat means 260-648 us: carried with their half-widths, their spread the network's and the server's (9.6 D29); no result may rest on a smaller difference in them",
+              "11,135-19,367 runs between voluntary blocks a job, 5.0-7.3 s of blocks",
+              "105-108 processes: snapd 0.425-0.440 of the CPU, xdelta3 0.316-0.331, apparmor_parser 0.199-0.211",
+              "two or more threads runnable in 8.0-8.9 % of the job's runnable time in the two repeats read"]
+      scope: >-
+        One observation (sub-task 14.8): snapd 2.78 refreshing one snap, Firefox revision 9362 to 9387, asked of the
+        daemon, where a desktop's snapd starts it by itself: the tasks are the same. The snap is fetched as the
+        difference from the installed revision, 45.8 MB, over a link shaped to 121 Mbit/s, and put together by
+        `xdelta3`. The job is snapd's tree from the request to the change's end. No desktop session, so no
+        notification and no running Firefox that would hold its refresh back. Pinned to one CPU of a GitHub-hosted
+        ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure, transparent huge pages `always`), the rest
+        of the machine idealised; the runner's agent processes share the measured CPU outside the job. `perf sched
+        record -a` from the harness CPUs and a taskstats listener on the measured CPU. 9 same-machine repeats under
+        the machine gate, all valid. Values are this software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      The compiler reads the entry's recorded threads, the `threads` param, as `incremental-backup`'s (13.3 D29-D31,
+      D33): one task per recorded thread of one seed-drawn pooled repeat of the job, a recorded wake between two
+      threads of the job a `WAKE`, every other block ending at its recorded time from the job's start (`blocks:
+      recorded-time`, as SteamCMD's, 13.3 D37: the server and the link pace the job, and with blocks of recorded
+      length repeat 1 alone on a lane ends at 19.7 s against the record's 15.9 s), each thread exiting after its last
+      run; `total_work` whole replays the repeat whole. The pattern and the other params describe the pooled repeats
+      and are not compiled. All the variation in the runs' count is the download task's: the same bytes at the same
+      CPU, read in 1,828 to 4,793 wakes. The task shows `snapd`. Another snap, or a day with several, is another job.
+
   # ---- session and system processes — 9.9 campaign (meas-ci:session:2026-09-24) ----
 
   compositor-shell:

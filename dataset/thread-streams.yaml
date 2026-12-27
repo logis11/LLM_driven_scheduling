@@ -7143,6 +7143,522 @@ entries:
     release: threads-office-writer-2026-11-30c
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-18
+  snap-refresh:
+    assets:
+    - bytes: 158527
+      name: threads-snap-refresh-r01.json.gz
+      phases:
+        job: 17903063
+      repeat: 1
+      sha256: 67d831020b65843d667b8db396fce9b9ffa604c951704bbce0bf6d7439c89547
+    - bytes: 155145
+      name: threads-snap-refresh-r02.json.gz
+      phases:
+        job: 15835912
+      repeat: 2
+      sha256: 2522bdf52932bbee74ae86db444549e812b95c884d7393ad119d5fd623fa9514
+    - bytes: 175975
+      name: threads-snap-refresh-r03.json.gz
+      phases:
+        job: 16326304
+      repeat: 3
+      sha256: a2138afcb5f239186c37e0d34c1793caac8a34ddf8f8bbb5b520e841d04645e8
+    - bytes: 141864
+      name: threads-snap-refresh-r04.json.gz
+      phases:
+        job: 16364717
+      repeat: 4
+      sha256: eebfc0e0faee36fcaf76bdfd28708698b5a5aa299b85b404795638ddc4d8bf78
+    - bytes: 227996
+      name: threads-snap-refresh-r05.json.gz
+      phases:
+        job: 16712555
+      repeat: 5
+      sha256: d1fa7c6dd59fa432b42284a8107ae0f58a4ed4201bab328dc5bd5ec27c9d9feb
+    - bytes: 195159
+      name: threads-snap-refresh-r06.json.gz
+      phases:
+        job: 16708482
+      repeat: 6
+      sha256: 9ab98578c14b52cdd1cdf041ab6f95c0be78bb8a18d0c8d403dfc50602267e81
+    - bytes: 143747
+      name: threads-snap-refresh-r07.json.gz
+      phases:
+        job: 17812835
+      repeat: 7
+      sha256: 696ea7afb9239acb8ee4068c3835cb7e883a9194d8c61b5ee03c95ba90cbd601
+    - bytes: 223806
+      name: threads-snap-refresh-r08.json.gz
+      phases:
+        job: 15869403
+      repeat: 8
+      sha256: fe16219610c111e1c1192c953dfd9f6d9d73eab4283637c3a62b4e9207daf35e
+    - bytes: 231284
+      name: threads-snap-refresh-r09.json.gz
+      phases:
+        job: 17128427
+      repeat: 9
+      sha256: d42c01a288c5c066b48a607ae78bf5f0014d41aebe2c1112b9f6d04d453d4641
+    keys:
+    - - apparmor_parser
+      - 0
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 1
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 2
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 3
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 4
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 5
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 6
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 7
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 8
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 9
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 10
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 11
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 12
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 13
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 14
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 15
+      - apparmor_parser
+      - 0
+    - - apparmor_parser
+      - 16
+      - apparmor_parser
+      - 0
+    - - basename
+      - 0
+      - basename
+      - 0
+    - - cat
+      - 0
+      - cat
+      - 0
+    - - configure
+      - 0
+      - configure
+      - 0
+    - - configure
+      - 0
+      - snap
+      - 0
+    - - configure
+      - 0
+      - snap
+      - 1
+    - - configure
+      - 0
+      - snap
+      - 2
+    - - configure
+      - 0
+      - snap-exec
+      - 0
+    - - configure
+      - 0
+      - snap-exec
+      - 1
+    - - configure
+      - 0
+      - snap-exec
+      - 2
+    - - cp
+      - 0
+      - cp
+      - 0
+    - - cp
+      - 1
+      - cp
+      - 0
+    - - fc-cache
+      - 0
+      - fc-cache
+      - 0
+    - - find
+      - 0
+      - find
+      - 0
+    - - find
+      - 1
+      - find
+      - 0
+    - - ln
+      - 0
+      - ln
+      - 0
+    - - ln
+      - 1
+      - ln
+      - 0
+    - - post-refresh
+      - 0
+      - post-refresh
+      - 0
+    - - post-refresh
+      - 0
+      - snap
+      - 0
+    - - post-refresh
+      - 0
+      - snap
+      - 1
+    - - post-refresh
+      - 0
+      - snap
+      - 2
+    - - post-refresh
+      - 0
+      - snap
+      - 3
+    - - post-refresh
+      - 0
+      - snap-exec
+      - 0
+    - - post-refresh
+      - 0
+      - snap-exec
+      - 1
+    - - readlink
+      - 0
+      - readlink
+      - 0
+    - - readlink
+      - 1
+      - readlink
+      - 0
+    - - rm
+      - 0
+      - rm
+      - 0
+    - - snap-confine
+      - 0
+      - snap-confine
+      - 0
+    - - snap-confine
+      - 1
+      - snap-confine
+      - 0
+    - - snap-confine
+      - 2
+      - snap-confine
+      - 0
+    - - snap-discard-ns
+      - 0
+      - snap-discard-ns
+      - 0
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 0
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 1
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 2
+    - - snap-seccomp
+      - 0
+      - snap-seccomp
+      - 3
+    - - snap-seccomp
+      - 1
+      - snap-seccomp
+      - 0
+    - - snap-seccomp
+      - 1
+      - snap-seccomp
+      - 1
+    - - snap-seccomp
+      - 1
+      - snap-seccomp
+      - 2
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 0
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 1
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 2
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 3
+    - - snap-update-ns
+      - 0
+      - snap-update-ns
+      - 4
+    - - snapd
+      - 0
+      - snapd
+      - 0
+    - - snapd
+      - 0
+      - snapd
+      - 1
+    - - snapd
+      - 0
+      - snapd
+      - 2
+    - - snapd
+      - 0
+      - snapd
+      - 3
+    - - snapd
+      - 0
+      - snapd
+      - 4
+    - - snapd
+      - 0
+      - snapd
+      - 5
+    - - sync
+      - 0
+      - sync
+      - 0
+    - - sync
+      - 1
+      - sync
+      - 0
+    - - systemctl
+      - 0
+      - systemctl
+      - 0
+    - - systemctl
+      - 1
+      - systemctl
+      - 0
+    - - systemctl
+      - 2
+      - systemctl
+      - 0
+    - - systemctl
+      - 3
+      - systemctl
+      - 0
+    - - systemd-detect-
+      - 0
+      - systemd-detect-
+      - 0
+    - - unsquashfs
+      - 0
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 1
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 2
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 3
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 4
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 5
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 1
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 2
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 3
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 4
+    - - unsquashfs
+      - 6
+      - unsquashfs
+      - 5
+    - - unsquashfs
+      - 7
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 8
+      - unsquashfs
+      - 0
+    - - unsquashfs
+      - 9
+      - unsquashfs
+      - 0
+    - - xargs
+      - 0
+      - xargs
+      - 0
+    - - xdelta3
+      - 0
+      - xdelta3
+      - 0
+    release: threads-snap-refresh-2026-12-27
+    repo: logis11/LLM_driven_scheduling
+    source: meas-ci:background:2026-12-27
   video-call:
     assets:
     - bytes: 4740891

@@ -249,7 +249,7 @@ sources:
     notes: >-
       Deja Dup 45.2's monitor, which runs the backup that is due under
       `chrt --idle 0 ionice -c3`: the mechanism the weekly backup's start
-      names. Existence only.
+      names; its window's Back Up Now, the user's (14.8). Existence only.
 
   apt:
     type: deployed-system
@@ -266,6 +266,18 @@ sources:
       unattended-upgrades 2.9.1, enabled by default on Ubuntu 24.04, the
       program the apt timer's service runs: with apt, the mechanism the
       unattended upgrade's start names. Existence only.
+
+  snapd:
+    type: deployed-system
+    notes: >-
+      snapd 2.76.3, which refreshes the installed snaps on its own schedule:
+      the mechanism the snap refresh's start names (14.8). Existence only.
+
+  snap-docs:
+    type: deployed-system
+    notes: >-
+      Snap's documentation of automatic updates, checked for four times a day
+      by default: with snapd, the snap refresh's start (14.8). Existence only.
 
   dkms:
     type: deployed-system

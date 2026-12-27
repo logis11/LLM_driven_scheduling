@@ -1360,6 +1360,16 @@ jobs:
     anchor:
       session: 1488
     chain: []
+  backup-now:
+    record: job-backup-now-button/1
+    first:
+      name: deja-dup
+      cmdline: /usr/bin/deja-dup --gapplication-service
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain: []
   index:
     record: job-index-unit-a
     first:
@@ -1448,3 +1458,11 @@ jobs:
     anchor:
       session: 1
     chain: []
+  snap-refresh:
+    record: job-snap-refresh-poll/1
+    first:
+      name: snapd
+      cmdline: /usr/lib/snapd/snapd
+      nice: 0
+      policy: normal
+      session: 644

@@ -201,7 +201,7 @@ jobs:
     references: [apt]
     desktop_record: [job-typed-upgrade-terminal]
     compared: confirmed   # the desktop's upgrade brings a kernel, so its record alone holds the kernel's hooks and DKMS's build
-    name_list: {first_process: none, others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager); not apt"}
+    name_list: {first_process: "apt (package-manager)", others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager)"}
 
   - id: module-build-terminal
     program: dkms
@@ -222,7 +222,7 @@ jobs:
     references: [apt]
     desktop_record: [job-typed-upgrade-editor]
     compared: confirmed   # the desktop's upgrade brings a kernel, so its record alone holds the kernel's hooks and DKMS's build
-    name_list: {first_process: none, others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager); not apt"}
+    name_list: {first_process: "apt (package-manager)", others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager)"}
 
   - id: module-build-editor
     program: dkms
@@ -247,6 +247,17 @@ jobs:
     desktop_record: [app-kdenlive-as-harness]
     compared: confirmed   # kdenlive_render -> melt-7, under the reaper in both
     name_list: {first_process: "kdenlive_render (added, raised)", others: "not melt-7"}
+
+  - id: backup-now
+    program: deja-dup
+    library: [incremental-backup-button]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: user, action: "pressed Back Up Now in Deja Dup's window, whose own process makes the backup"}
+    references: [deja-dup]
+    desktop_record: [job-backup-now-button]
+    compared: confirmed   # deja-dup -> duplicity -> gpg
+    name_list: {first_process: "none, without --backup --auto", others: "not duplicity, gpg"}
+    premise: "Deja Dup installed by the user, not in the installer's default selection"
 
   # ---- a mechanism -----------------------------------------------------------
 
@@ -303,5 +314,15 @@ jobs:
     references: [apt, unattended-upgrades]
     desktop_record: [job-apt-daily-unit]
     compared: confirmed
-    name_list: {first_process: none, others: "dpkg, apt-check, apt-config (package-manager); not apt.systemd.daily, apt-get, unattended-upgrade"}
+    name_list: {first_process: none, others: "apt-get, apt-check, apt-config, apt-helper, apt-key, dpkg (package-manager), tar (batch); not apt.systemd.daily, unattended-upgrade"}
     own_values: "apt-check nice 19"
+
+  - id: snap-refresh
+    program: snapd
+    library: [snap-refresh]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: mechanism, mechanism: "snapd's own refresh of the installed snaps, by default four times a day"}
+    references: [snapd, snap-docs]
+    desktop_record: [job-snap-refresh-poll]
+    compared: confirmed   # snapd -> apparmor_parser; the record's poll holds the children alive at its snapshots alone
+    name_list: {first_process: none, others: "not xdelta3, apparmor_parser"}

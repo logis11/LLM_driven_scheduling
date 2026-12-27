@@ -113,6 +113,21 @@ def load_rows(path, pids, comm_rx=None, keep_comms=False):
     return rows, (t_min or 0.0, t_max or 0.0), sorted(extra)
 
 
+FORK = re.compile(r"sched_process_fork:\s+comm=.*?\s+pid=(\d+)\s+child_comm=.*?\s+child_pid=(\d+)")
+
+
+def forked(path, tids):
+    """The tasks forked under `tids` in a phase's fork rows, in time order (14.8): the processes a tree starts and ends
+    between two snapshots, and its new threads."""
+    tree = set(tids)
+    with open_text(path) as handle:
+        for line in handle:
+            m = FORK.search(line)
+            if m and int(m.group(1)) in tree:
+                tree.add(int(m.group(2)))
+    return tree - set(tids)
+
+
 WAKE = re.compile(r"^\s*(\d+\.\d+)\s+\[(\d+)\]\s+(.*?)\s+awakened:\s+(.*?)\s*$")
 
 
@@ -448,12 +463,20 @@ def _analyze(args):
         th = next((p for p in (f"perf.{phase}.timehist.txt.gz", f"perf.{phase}.timehist.txt") if os.path.exists(os.path.join(D, p))), None)
         if not th:
             continue
-        pids = set()
+        pids, tids = set(), set()
         for snap in (f"snap.{phase}.before.json", f"snap.{phase}.after.json"):
             p = os.path.join(D, snap)
             if os.path.exists(p):
-                pids |= {pr["pid"] for pr in json.load(open(p))["procs"]}
-        segments, (t0, t1), extra_pids = load_rows(os.path.join(D, th), pids, report.get("rx") if phase == "op" else None)
+                procs = json.load(open(p))["procs"]
+                pids |= {pr["pid"] for pr in procs}
+                tids |= {t["tid"] for pr in procs for t in pr.get("tasks", [])}
+        # 14.8: a phase with its fork rows (code-terminal's) is read as the whole tree, the processes no snapshot caught
+        # among them; the harness starts nothing under it, so no comm is dropped
+        fk = os.path.join(D, f"perf.{phase}.forks.txt.gz")
+        by_forks = os.path.exists(fk)
+        if by_forks:
+            pids |= forked(fk, tids)
+        segments, (t0, t1), extra_pids = load_rows(os.path.join(D, th), pids, report.get("rx") if phase == "op" else None, keep_comms=by_forks)
         if phase == "idle" and getattr(args, "idle_from_s", 0.0):   # D83: the idle phase read past its launch work
             t0 += args.idle_from_s
             segments = [r for r in segments if r.t_in >= t0]
@@ -476,7 +499,7 @@ def _analyze(args):
             wake_def = "state" if by_state else wake_def
         else:
             rows, merged, wake_def = segments, 0, "row"
-        ph = {"pids": sorted(pids), "transient_pids": {p: sorted({r.comm for r in segments if r.pid == p}) for p in extra_pids},
+        ph = {"pids": sorted({r.pid for r in segments} if by_forks else pids), "transient_pids": {p: sorted({r.comm for r in segments if r.pid == p}) for p in extra_pids},
               "rows": len(rows), "segments": len(segments), "resumes_merged": merged,
               "wake_definition": wake_def, "span_s": round(span, 2),
               "wake_check": check or None,   # the row against the switch-out state, where recorded (D39)

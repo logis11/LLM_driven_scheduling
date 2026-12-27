@@ -873,3 +873,18 @@ def test_a_control_job_s_validity_names_what_would_leave_it_out(tmp_path):
     assert "driven: the two runs replayed 100 and 90 events" in probs
     assert "prelude driven.traced: rc 1" in probs and "prelude driven.traced: its dialog stayed up" in probs
     assert "op-untraced: a snapshot is missing" in probs
+
+
+def test_a_phase_with_its_fork_rows_holds_the_processes_no_snapshot_caught(tmp_path):
+    # 14.8: the editor's cpuUsage.sh and its cat, started and gone between the two snapshots; the build's stay out
+    import gzip
+    import sys
+    sys.path.insert(0, str(MEAS.parent))
+    from meas.campaign.analyze import forked
+    path = tmp_path / "forks.txt.gz"
+    row = "  {t}: sched:sched_process_fork: comm={a} pid={p} child_comm={a} child_pid={c}\n"
+    with gzip.open(path, "wt") as f:
+        for t, a, p, c in (("1.0", "code", 311, 400), ("1.1", "sh", 400, 401), ("1.2", "cpuUsage.sh", 401, 402),
+                           ("1.3", "make", 330, 500), ("1.4", "make", 500, 501)):
+            f.write(row.format(t=t, a=a, p=p, c=c))
+    assert forked(str(path), {310, 311}) == {400, 401, 402}

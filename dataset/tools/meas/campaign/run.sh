@@ -348,6 +348,10 @@ build_phase() {
   screenshot after-play
   rec build.outputs_after "$(build_outputs)"
   phase_summary play
+  # every fork, for the short-lived processes the editor starts while the terminal prints, which no snapshot catches
+  # (its cpuUsage.sh and that script's cat, ps and sed)
+  sudo perf script -i "$OUT/perf.play.data" -F time,event,trace 2>> "$OUT/perf.play.log" | grep sched_process_fork | gzip > "$OUT/perf.play.forks.txt.gz"
+  rec perf.play.forks.rows "$(gzip -dc "$OUT/perf.play.forks.txt.gz" | wc -l)"
   phase_convert play
 }
 

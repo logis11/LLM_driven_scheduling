@@ -54,6 +54,10 @@ JOBS = [
     ("DKMS after the kernel (meas-ci:background:2026-10-02, run 36984969195)",
      M + "x-meas-background-dkms-r1-full-36984969195/taskstats.dkms-install.tsv", "dkms",
      sorted(glob.glob("records/job-module-build-timer-unit/*.json")), "dkms"),
+    # 14.8: the jobs named for how their run starts
+    ("the upgrade the user types (run 52050554341, repeat 24), the desktop's in a terminal",
+     M + "x-meas-background-typed-upgrade-r24-full/taskstats.typed-upgrade.tsv", "apt",
+     sorted(glob.glob("records/job-typed-upgrade-terminal/*.json")), "apt"),
 ]
 
 

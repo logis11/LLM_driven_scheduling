@@ -130,6 +130,10 @@ def validity(family, dirs, entry):
             want, sent = alt.get(r["stream_alt_file"].removesuffix(".jsonl"), {}).get("keys"), lines(os.path.join(d, "replay-alt.jsonl"))
             if want is not None and sent is not None and sent < want - 2:   # a 136M window may run a key past 600 s
                 notes.append(f"driven-alt sent {sent} of {want}")
+        if r.get("replay_build.sent") == "0":   # 14.9: the editor typed into while the build prints
+            notes.append("nothing typed while the build printed")
+        if r.get("build.running_after", "0") != "0":
+            notes.append(f"make still running at the phase's end ({r['build.running_after']})")
         if op and k in reps and op["n_failed"][reps.index(k)]:
             notes.append(f"operations failed {op['n_failed'][reps.index(k)]} of {op['n_ok'][reps.index(k)] + op['n_failed'][reps.index(k)]}")
         if family == "build":   # 9.6 D27: the repeats whose clamscan is pooled read one signature database

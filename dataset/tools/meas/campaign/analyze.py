@@ -435,6 +435,10 @@ def per_thread(rows, span_s, roles=None, t0=None):
     return out
 
 
+# driven-build (14.9): VS Code typed into while a build prints in its built-in terminal
+PHASES = ("idle", "driven", "driven-alt", "driven-build", "play", "op")
+
+
 def phase_span(rows):
     return (rows[0].t_in, rows[-1].t_end) if rows else (0, 0)
 
@@ -459,7 +463,7 @@ def _analyze(args):
     result = {"app": report.get("app"), "repeat": report.get("repeat"), "mode": report.get("mode"),
               "version": report.get("version"), "phases": {}}
     idle_rate = None
-    for phase in ("idle", "driven", "driven-alt", "play", "op"):
+    for phase in PHASES:
         th = next((p for p in (f"perf.{phase}.timehist.txt.gz", f"perf.{phase}.timehist.txt") if os.path.exists(os.path.join(D, p))), None)
         if not th:
             continue
@@ -511,7 +515,7 @@ def _analyze(args):
         if xwakes:
             ph["x_wakes_per_s"] = round(len(xwakes) / span, 2)
             ph["x_wakes_by_comm"] = {c: n for c, n in sorted(((c, sum(1 for w in xwakes if w[1] == c)) for c in {w[1] for w in xwakes}), key=lambda kv: -kv[1])[:8]}
-        replay = {"driven": "replay.jsonl", "driven-alt": "replay-alt.jsonl"}.get(phase)
+        replay = {"driven": "replay.jsonl", "driven-alt": "replay-alt.jsonl", "driven-build": "replay-build.jsonl"}.get(phase)
         if phase == "op" and os.path.exists(os.path.join(D, "ops.jsonl")):
             ops = [json.loads(l) for l in open(os.path.join(D, "ops.jsonl")) if l.strip()]
             ow = operation_windows(rows, ops)

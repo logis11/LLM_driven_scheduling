@@ -28,7 +28,7 @@ import sys
 from array import array
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analyze import EVENT_SUFFIX, analyze_run, component_name, pct, wake_channel  # noqa: E402
+from analyze import EVENT_SUFFIX, PHASES, analyze_run, component_name, pct, wake_channel  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from stability import stability, ratio_stability, ratio_repeats_needed, TOLERANCE, t975  # noqa: E402
 from distribution import circular_gaps, quantile_table  # noqa: E402
@@ -50,7 +50,8 @@ COVERAGE = 0.95  # D16: components in descending wake rate until this share of i
 HEADLINE = {"soffice": "input_run", "code": "input_run", "thunderbird": "input_run", "thunderbird-send": "input_run",
             "chrome": "op_duration", "gimp": "op_duration", "kdenlive": "op_duration",
             "mpv-video": "play_cpu_share", "mpv-audio": "play_cpu_share", "webrtc": "play_cpu_share",
-            "code-terminal": "play_cpu_share"}   # 14.8: the editor while a build prints in its terminal
+            "code-terminal": "play_cpu_share",   # 14.8: the editor while a build prints in its terminal
+            "code-terminal-typed": "input_run"}  # 14.9: the same, typed into
 # D26: SWELL-KW's Outlook conditions (c2, c3) hold 4 761 s of recorded time — eight windows, the eighth 561 s
 WINDOW_LIMIT = {"thunderbird": 8, "thunderbird-send": 8,   # D31: the re-observation reads the same Outlook windows
                 # D32 names chrome too: SWELL-KW's Internet Explorer condition (c1) holds 38 windows, the 38th 338.6 s,
@@ -115,6 +116,8 @@ CYCLES = {("mpv-audio", "play"): ("ao", "silence_ms", 5.0, 0.0),                
           # the frame copy: one run of 1 ms or more per frame, a second one inside half a frame (16.7 ms) the same frame's
           ("mpv-video", "play"): ("vo", "min_run_ms", 1.0, 16.7),
           ("webrtc", "play"): ("utility/AudioWorkerThre", "silence_ms", 5.0, 0.0)}  # one wake per 10 ms audio frame
+TYPED_CARRIED = {"code-terminal-typed"}   # 14.9: the phase typed into while a build prints, its components and CPU share; its idle
+#                                           phase, the terminal open and nothing running, and the typing before the build, reported
 PLAY_CARRIED = {"code-terminal"}   # 14.8: its idle phase, the terminal open and nothing running, is reported, not carried
 FOCUS_COMPONENTS = {"gimp", "kdenlive"}  # fold_in.py's pointer-loop archetypes carry the driven phase as focus_components
 # D38: a component keyed by the thread's name with a trailing " #<n>" removed — Gecko names a pool's threads
@@ -254,7 +257,9 @@ def criterion(app, entry):
     name, values = headline(app, entry)
     if name == "play CPU share":
         add("play CPU share", values, None)
-    carried = ["idle" if "idle" in ph and app not in PLAY_CARRIED else "play"] + (["driven"] if app in FOCUS_COMPONENTS else []) \
+    if app in TYPED_CARRIED:
+        add("driven-build CPU share", ph["driven-build"]["cpu_share"], None)
+    carried = ["driven-build" if app in TYPED_CARRIED else "idle" if "idle" in ph and app not in PLAY_CARRIED else "play"] + (["driven"] if app in FOCUS_COMPONENTS else []) \
         + (["op"] if ph.get("op", {}).get("operation") else [])
     for p in carried:
         if p not in ph:
@@ -273,7 +278,7 @@ def criterion(app, entry):
             add(f"{p} {comm} wakes/s", c["wakes_per_s"], None)
             add_table(f"{p} {comm} gap mean (ms)", c["gap_ms"], ABS_FLOOR_MS)
             add_table(f"{p} {comm} run mean (ms)", c["run_ms"], ABS_FLOOR_MS)
-    for p, label in (("driven", "SWELL-KW"), ("driven-alt", "136M")):
+    for p, label in (("driven", "SWELL-KW"), ("driven-alt", "136M"), ("driven-build", "SWELL-KW, a build printing")):
         if "per_input" in ph.get(p, {}):
             add_table(f"input_run mean, {label} (ms)", ph[p]["per_input"]["window"]["run_ms_minus_idle"], ABS_FLOOR_MS)
     if ph.get("op", {}).get("operation"):
@@ -526,7 +531,7 @@ def main():
                  "version": {r: results[r].get("version") for r in reps}, "phases": {}}
         if app in IDLE_FROM_S:
             entry["idle_from_s"] = IDLE_FROM_S[app]
-        for phase in ("idle", "driven", "driven-alt", "play", "op"):
+        for phase in PHASES:
             # D32: each phase over the repeats that have it — a repeat past the recording's end runs the idle phase alone
             preps = [r for r in reps if phase in raws[r]["phases"]]
             if not preps:
@@ -583,7 +588,7 @@ def main():
                                    "largest_run_channels": {c: sum(ops[r]["largest_channels"].count(c) for r in preps)
                                                             for c in ("timer", "event")},
                                    "largest_offset_ms": summary([ops[r]["largest_offsets_ms"] for r in preps])}
-            if phase in ("driven", "driven-alt") and all(raws[r]["phases"][phase].get("per_input") for r in preps):
+            if phase in ("driven", "driven-alt", "driven-build") and all(raws[r]["phases"][phase].get("per_input") for r in preps):
                 pi = {r: raws[r]["phases"][phase]["per_input"] for r in preps}
                 ph["per_input"] = {
                     "events": [len(pi[r]["win_run"]) for r in preps],

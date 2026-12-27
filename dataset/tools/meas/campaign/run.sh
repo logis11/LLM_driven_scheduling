@@ -19,7 +19,8 @@ PROBE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../probe" && pwd)"
 source "$PROBE_DIR/common.sh"
 source "$TOOLS/../pin.sh"
 # 14.8: the build typed in the editor's terminal runs on a CPU of its own, off the editor's physical core
-if [ "$1" = code-terminal ] && ! pin_split_job; then echo "no CPU for the job beside the editor's core" >&2; exit 1; fi
+case "$1" in code-terminal*) SPLIT=1 ;; *) SPLIT=0 ;; esac
+if [ "$SPLIT" = 1 ] && ! pin_split_job; then echo "no CPU for the job beside the editor's core" >&2; exit 1; fi
 pin_self_harness
 # 9.11 D4: in a dry job only — a repeat's venue stays as its pool's — every thread's scheduling policy, real-time
 # priority and nice over the job, logged when first seen and on each change (sched/classes.py), on the harness CPUs
@@ -51,7 +52,7 @@ settle_for() {
     thunderbird-send) echo 390 ;;   # D44: its launch work ends ~340 s into a 30 s-settled idle phase (long-phase probe)
     chrome) echo 420 ;;             # D58: that run lands 95–300 s after the window over seven sessions (D51's 270 s
                                     # caught it in one repeat of five); the slice profile guards the rest
-    code-terminal) echo 240 ;;      # 14.8: past code's two launch episodes, the last 150–175 s into a phase opened at 30 s
+    code-terminal|code-terminal-typed) echo 240 ;;   # 14.8, 14.9: past code's two launch episodes, the last 150–175 s into a phase opened at 30 s
                                     # (9.5 D83), so its idle phase and the build open after them
     code) echo 30 ;;                # D53: at its baseline within 10 s of the phase's start — no launch work to settle past
     webrtc) echo 210 ;;             # D54: its call's dense ramp-up episodes end by 170 s, the 240 s cadence holds after
@@ -147,7 +148,7 @@ if [ -n "$POSTLAUNCH" ]; then
   if [ -n "$W2" ]; then WID="$W2"; fi
   screenshot after-postlaunch
 fi
-if [ "$DRIVER" = build ]; then
+if [ "$DRIVER" = build ] || [ "$DRIVER" = build-typed ]; then
   # the terminal's shell, by the script VS Code starts it with
   SHELL_PID=$(pgrep -o -f 'bash --init-file .*shellIntegration-bash.sh'); rec terminal.shell_pid "${SHELL_PID:-none}"
   if [ -z "$SHELL_PID" ]; then screenshot no-terminal; rec finished_utc "$(date -u +%FT%TZ)"; finish_report; exit 0; fi
@@ -324,35 +325,80 @@ driven_windows() {
 # is moved to the job's CPU before the command is typed, so make and everything under it start there; the snapshots
 # leave the shell's subtree out ($SNAP_WITHOUT), and play.tree holds the whole tree once, 15 s into the build.
 build_outputs() { find /tmp/linux-6.6 -name '.*.cmd' | wc -l; }   # kbuild writes one for every target it reports
+# build_phase [name] [driver-cmd]: the phase's name, play unless given, and what types into the editor while the build
+# prints (14.9): started once the editor has the focus back, a second after the build's Enter, stopped when make exits
 build_phase() {
+  local name="${1:-play}" driver="${2:-}" drv_pid=""
   local limit=3600; [ "$MODE" = dry ] && limit="$PLAY"
   xdotool windowactivate --sync "$WID" 2>/dev/null
   xdotool type --clearmodifiers --delay 80 "cd /tmp/linux-6.6"; xdotool key --clearmodifiers Return; sleep 2
   xdotool type --clearmodifiers --delay 80 "make -j8"; sleep 5
-  screenshot before-play
+  screenshot "before-$name"
   rec build.outputs_before "$(build_outputs)"
-  snap "$PAT" "" play.before
-  pin_harness sudo perf sched record -k CLOCK_MONOTONIC -a -o "$OUT/perf.play.data" -- bash -c \
-    "for i in \$(seq 1 300); do p=\$(pgrep -o -x make) && break; sleep 0.1; done; [ -n \"\$p\" ] && timeout $limit tail --pid=\$p -s 0.2 -f /dev/null; sleep 1" > "$OUT/perf.play.log" 2>&1 &
+  snap "$PAT" "" "$name.before"
+  pin_harness sudo perf sched record -k CLOCK_MONOTONIC -a -o "$OUT/perf.$name.data" -- bash -c \
+    "for i in \$(seq 1 300); do p=\$(pgrep -o -x make) && break; sleep 0.1; done; [ -n \"\$p\" ] && timeout $limit tail --pid=\$p -s 0.2 -f /dev/null; sleep 1" > "$OUT/perf.$name.log" 2>&1 &
   local perf_pid=$!
   sleep 1
   rec build.enter_us "$(python3 -c 'import time; print(time.monotonic_ns() // 1000)')"
   xdotool key --clearmodifiers Return
+  if [ -n "$driver" ]; then
+    sleep 1; focus_editor
+    $PH "$name-driver" -- bash -c "exec $driver" > "$OUT/driver.$name.log" 2>&1 &
+    drv_pid=$!
+  fi
   sleep 15
   rec build.affinity "$(taskset -p "$(pgrep -o -x make)" 2>/dev/null | sed 's/.*: //')"
-  SNAP_WITHOUT="" snap "$PAT" "" play.tree; screenshot during-play
-  wait "$perf_pid"; rec perf.play.record.rc "$?"
+  SNAP_WITHOUT="" snap "$PAT" "" "$name.tree"; screenshot "during-$name"
+  wait "$perf_pid"; rec "perf.$name.record.rc" "$?"
+  if [ -n "$drv_pid" ]; then pkill -INT -f "replay_stream.py $OUT/stream-build.jsonl"; wait "$drv_pid"; fi   # the log is closed on SIGINT
   rec build.end_us "$(python3 -c 'import time; print(time.monotonic_ns() // 1000)')"
   rec build.running_after "$(pgrep -c -x make)"
-  snap "$PAT" "" play.after
-  screenshot after-play
+  snap "$PAT" "" "$name.after"
+  screenshot "after-$name"
   rec build.outputs_after "$(build_outputs)"
-  phase_summary play
+  phase_summary "$name"
   # every fork, for the short-lived processes the editor starts while the terminal prints, which no snapshot catches
   # (its cpuUsage.sh and that script's cat, ps and sed)
-  sudo perf script -i "$OUT/perf.play.data" -F time,event,trace 2>> "$OUT/perf.play.log" | grep sched_process_fork | gzip > "$OUT/perf.play.forks.txt.gz"
-  rec perf.play.forks.rows "$(gzip -dc "$OUT/perf.play.forks.txt.gz" | wc -l)"
-  phase_convert play
+  sudo perf script -i "$OUT/perf.$name.data" -F time,event,trace 2>> "$OUT/perf.$name.log" | grep sched_process_fork | gzip > "$OUT/perf.$name.forks.txt.gz"
+  rec "perf.$name.forks.rows" "$(gzip -dc "$OUT/perf.$name.forks.txt.gz" | wc -l)"
+  phase_convert "$name"
+}
+
+# focus_editor: the keyboard focus from the terminal to the editor, the caret at the file's end (14.9)
+focus_editor() {
+  xdotool key --clearmodifiers ctrl+1; sleep 0.5; xdotool key --clearmodifiers ctrl+End; sleep 0.5
+}
+
+# build_typed: the editor typed into with its terminal open and nothing running in it, then typed into while the build
+# prints (14.9). A repeat types the stream's windows from its own index on, round and round: the first in `driven`, the
+# next three, 1,800 s, as one stream in `driven-build`. The Word condition's windows 1 to 56, the 43rd empty.
+build_typed() {
+  local all=() k w files=""
+  for k in $(seq 1 56); do [ -s "$STREAMS/$STREAM-r$k.jsonl" ] && all+=("$k"); done
+  rec stream.windows_usable "${#all[@]}"
+  w="${all[$(( (REPEAT - 1) % ${#all[@]} ))]}"
+  SFILE="$STREAMS/$STREAM-r$w.jsonl"; rec stream_file "$(basename "$SFILE")"; rec stream_kinds "$KINDS"
+  focus_editor; screenshot before-driven
+  $PH driven -- bash -c "true"
+  phase driven "$((DRIVEN + 5))" "python3 $TOOLS/replay_stream.py $SFILE $WID $OUT/replay.jsonl --seconds $DRIVEN --area $AREA --kinds $KINDS"
+  rec replay.sent "$(wc -l < "$OUT/replay.jsonl" 2>/dev/null || echo 0)"
+  sleep 10; bash -c "$ALTPRELUDE" > "$OUT/altprelude.log" 2>&1; rec altprelude.rc "$?"; screenshot after-altprelude; sleep 5
+  for k in 0 1 2; do files="$files $STREAM-r${all[$(( (REPEAT + k) % ${#all[@]} ))]}"; done
+  rec stream_build_files "$files"
+  # each window its own segment, so the replay joins two with its 2,000 ms segment gap
+  python3 - "$STREAMS" "$OUT/stream-build.jsonl" $files <<'PY'
+import json, sys
+with open(sys.argv[2], "w") as out:
+    for seg, name in enumerate(sys.argv[3:]):
+        for line in open(f"{sys.argv[1]}/{name}.jsonl"):
+            if line.strip():
+                out.write(json.dumps({**json.loads(line), "seg": seg}) + "\n")
+PY
+  xdotool key --clearmodifiers ctrl+grave; sleep 2   # the open terminal takes the focus
+  $PH driven-build -- bash -c "true"
+  build_phase driven-build "python3 $TOOLS/replay_stream.py $OUT/stream-build.jsonl $WID $OUT/replay-build.jsonl --area $AREA --kinds $KINDS"
+  rec replay_build.sent "$(wc -l < "$OUT/replay-build.jsonl" 2>/dev/null || echo 0)"
 }
 
 # window_state: whether this job's recorded-input window is cut and holds events — ok, empty or uncut
@@ -430,6 +476,9 @@ case "$DRIVER" in
   build)
     $PH idle -- bash -c "true"; phase idle "$IDLE" ""
     sleep 10; build_phase ;;
+  build-typed)
+    $PH idle -- bash -c "true"; phase idle "$IDLE" ""
+    sleep 10; build_typed ;;
   none)
     phase play "$PLAY" "" ;;
 esac

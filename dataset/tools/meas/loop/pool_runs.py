@@ -44,7 +44,9 @@ STARTED_WANTS = {
                               ("dkms.state.status", "nvidia/595.91.07, 7.0.0-31-generic, x86_64: installed"),
                               ("upgrade.changed", "22"), ("dkms.after.installed_new", "1"), ("dkms.after.modules", "5")),
     "apt-daily": (("upgrade.layer.missing", "0"), ("upgrade.layer.extra", "0"), ("apt-daily.t0_update.rc", "0"),
-                  ("apt-daily.lists.before", "110"), ("apt-daily.downloaded", "4")),
+                  ("apt-daily.lists.before", "110"), ("apt-daily.downloaded", "4"),
+                  ("apt-daily.cnf_t0.rc", "0"), ("apt-daily.stamp_t0.rc", "0"),
+                  ("apt-daily.cnf_rebuilt", "0"), ("apt-daily.apt_check_ran", "1")),   # as the desktop's day
     "snap-refresh": (("snap.refresh_all.rc", "0"), ("snap.install.rc", "0"), ("snap.from", "9362"), ("snap.to", "9387"),
                      ("snap.target", "ok")),
     "backup-now": _LAYER + (("dejadup.state.install.rc", "0"), ("dejadup.pkg.deja-dup", "45.2-1build2"),

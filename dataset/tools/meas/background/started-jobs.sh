@@ -67,12 +67,21 @@ apt_daily_job() {
   l="$r/var/lib/apt/lists"
   for f in $(sudo ls "$l" | grep "$UPG_T0"); do sudo mv "$l/$f" "$l/${f/$UPG_T0/$UPG_T1}"; done
   sudo ls -l "$l" > "$OUT/apt-daily.lists.before.txt"; rec apt-daily.lists.before "$(sudo ls "$l" | grep -c "$UPG_T1")"
+  # what yesterday's update left beside its lists. command-not-found's database: its record names the lists it was made
+  # from, so it is made again from the renamed ones, and the run finds it current where the day changed no Commands list.
+  # update-notifier's check: its stamp takes T0, as the day's lists carry the archive's own times and are read against it
+  sudo chroot "$r" /usr/lib/cnf-update-db > /dev/null 2>&1; rec apt-daily.cnf_t0.rc "$?"
+  sudo touch -d "${UPG_T0:0:4}-${UPG_T0:4:2}-${UPG_T0:6:2} 00:00:00 UTC" "$r/var/lib/update-notifier/updates-available"; rec apt-daily.stamp_t0.rc "$?"
+  local cnf stamp; cnf="$(sudo stat -c %i:%Y "$r/var/lib/command-not-found/commands.db")"
+  stamp="$(sudo stat -c %i:%Y "$r/var/lib/update-notifier/updates-available")"
   upg_sources "$r" "$UPG_T1"
   export MEAS_PIN=none
   shaped_phase apt-daily sudo taskset -c "$MEAS_CPU" chroot "$r" /usr/bin/env -i PATH="$CHROOT_PATH" LANG=en_US.UTF-8 \
     /usr/lib/apt/apt.systemd.daily update < /dev/null
   export MEAS_PIN=load
   sudo ls -l "$l" > "$OUT/apt-daily.lists.after.txt"
+  [ "$(sudo stat -c %i:%Y "$r/var/lib/command-not-found/commands.db")" = "$cnf" ]; rec apt-daily.cnf_rebuilt "$?"
+  [ "$(sudo stat -c %i:%Y "$r/var/lib/update-notifier/updates-available")" = "$stamp" ]; rec apt-daily.apt_check_ran "$?"
   ls -l "$r/var/cache/apt/archives/" > "$OUT/apt-daily.archives.txt" 2>&1
   rec apt-daily.downloaded "$(ls "$r/var/cache/apt/archives/" | grep -c '\.deb$')"
   sudo cp "$r/var/log/unattended-upgrades/unattended-upgrades.log" "$OUT/apt-daily.uu.log" 2>/dev/null

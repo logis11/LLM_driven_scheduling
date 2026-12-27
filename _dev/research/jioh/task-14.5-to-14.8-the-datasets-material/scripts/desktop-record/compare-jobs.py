@@ -64,6 +64,15 @@ JOBS = [
     ("the same, the desktop's after one typed in an editor's terminal",
      M + "x-meas-background-typed-kernel-r24-full/taskstats.typed-kernel.tsv", "dkms",
      sorted(glob.glob("records/job-typed-upgrade-editor/*.json")), "dkms"),
+    ("apt-daily (run 52050554341, repeat 2)",
+     M + "x-meas-background-apt-daily-r2-full/taskstats.apt-daily.tsv", "apt.systemd.dai",
+     sorted(glob.glob("records/job-apt-daily-unit/*.json")), "apt.systemd.dai"),
+    ("\"Back Up Now\" (run 52050554341, repeat 5); the window's own process, open after the job, has no row",
+     M + "x-meas-background-backup-now-r5-full/taskstats.backup-now.tsv", "duplicity",
+     sorted(glob.glob("records/job-backup-now-button/*.json")), "duplicity"),
+    ("snapd's refresh (run 52051106251, repeat 10); snapd, running after the job, has no row, its children's",
+     M + "x-meas-background-snap-refresh-r10-full/taskstats.snap-refresh.tsv", "apparmor_parser",
+     sorted(glob.glob("records/job-snap-refresh-poll/[0-9]*.json")), "apparmor_parser"),
 ]
 
 

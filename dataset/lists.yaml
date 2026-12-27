@@ -193,6 +193,48 @@ jobs:
     compared: confirmed
     name_list: {first_process: none}
 
+  - id: upgrade-terminal
+    program: apt
+    library: [package-upgrade-typed]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: user, action: "typed `sudo apt upgrade` in a terminal application", where: terminal}
+    references: [apt]
+    desktop_record: [job-typed-upgrade-terminal]
+    compared: confirmed   # the desktop's upgrade brings a kernel, so its record alone holds the kernel's hooks and DKMS's build
+    name_list: {first_process: none, others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager); not apt"}
+
+  - id: module-build-terminal
+    program: dkms
+    library: [module-build-orchestrator-typed, module-compiler-child-typed]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: user, action: "typed `sudo apt upgrade` in a terminal application, the upgrade bringing a new kernel, whose headers' postinst hook runs dkms_autoinstaller start", where: terminal}
+    references: [apt, dkms]
+    desktop_record: [job-typed-upgrade-terminal]
+    compared: confirmed   # the compiler aarch64-linux-gnu-gcc-13 against x86_64-linux-gnu-gcc-13
+    name_list: {first_process: none, others: "make (batch); not dkms, cc1, the compiler"}
+    premise: "a DKMS module package installed by the user (nvidia-dkms-595-open on the desktop record)"
+
+  - id: upgrade-editor
+    program: apt
+    library: [package-upgrade-typed]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: user, action: "typed `sudo apt upgrade` in an editor's built-in terminal", where: editor}
+    references: [apt]
+    desktop_record: [job-typed-upgrade-editor]
+    compared: confirmed   # the desktop's upgrade brings a kernel, so its record alone holds the kernel's hooks and DKMS's build
+    name_list: {first_process: none, others: "dpkg, dpkg-deb, dpkg-preconfigure, apt-check, apt-config (package-manager); not apt"}
+
+  - id: module-build-editor
+    program: dkms
+    library: [module-build-orchestrator-typed, module-compiler-child-typed]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: user, action: "typed `sudo apt upgrade` in an editor's built-in terminal, the upgrade bringing a new kernel, whose headers' postinst hook runs dkms_autoinstaller start", where: editor}
+    references: [apt, dkms]
+    desktop_record: [job-typed-upgrade-editor]
+    compared: confirmed   # the compiler aarch64-linux-gnu-gcc-13 against x86_64-linux-gnu-gcc-13
+    name_list: {first_process: none, others: "make (batch); not dkms, cc1, the compiler"}
+    premise: "a DKMS module package installed by the user (nvidia-dkms-595-open on the desktop record)"
+
   # ---- a button -------------------------------------------------------------
 
   - id: export
@@ -252,3 +294,14 @@ jobs:
     compared: confirmed   # the compiler aarch64-linux-gnu-gcc-13 against x86_64-linux-gnu-gcc-13
     name_list: {first_process: none, others: "make (batch); not dkms, cc1, the compiler"}
     premise: "a DKMS module package installed by the user (nvidia-dkms-595-open on the desktop record)"
+
+  - id: package-lists
+    program: apt.systemd.daily
+    library: [package-lists-update]
+    measurement: "meas-ci:background:2026-12-27"
+    start: {by: mechanism, mechanism: "apt-daily.timer, whose service runs apt.systemd.daily update: apt-get update, then unattended-upgrade --download-only"}
+    references: [apt, unattended-upgrades]
+    desktop_record: [job-apt-daily-unit]
+    compared: confirmed
+    name_list: {first_process: none, others: "dpkg, apt-check, apt-config (package-manager); not apt.systemd.daily, apt-get, unattended-upgrade"}
+    own_values: "apt-check nice 19"

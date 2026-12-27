@@ -376,7 +376,9 @@ def read_batch(D, phase):
     forks, _exits = bg.load_forks(base + ".forks.txt.gz")
     exec_rows = bg.load_exec_rows(base + ".forks.txt.gz")
     execs = {pid: f for _t, pid, f in exec_rows}
-    root, tids, _tid2pid, last_comm, _out = bg.phase_tree(job, segs, forks, meas_cpu, bg.launched_root(job, exec_rows))
+    held = bg.window_process(D, job)   # 14.8: Déjà Dup's open window, by the driver's record
+    root, tids, _tid2pid, last_comm, _out = bg.phase_tree(job, segs, forks, meas_cpu, held or bg.launched_root(job, exec_rows),
+                                                          held is not None)
     rows = [s for s in segs if s.cpu == meas_cpu and s.tid in tids]
     del segs
     if not rows:

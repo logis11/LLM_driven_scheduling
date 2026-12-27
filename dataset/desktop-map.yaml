@@ -210,8 +210,13 @@ jobs:
   archive-editor: {record: job-archive-editor-a, first: 41288}
   transcode-terminal: {record: job-transcode-terminal-a, first: 28312}
   transcode-editor: {record: job-transcode-editor-a, first: 39783}
+  upgrade-terminal: {record: job-typed-upgrade-terminal/1, first: 5629}
+  upgrade-editor: {record: job-typed-upgrade-editor/1, first: 5935}
+  module-build-terminal: {record: job-typed-upgrade-terminal/85, first: 10052}
+  module-build-editor: {record: job-typed-upgrade-editor/37, first: 10568}
   export: {record: app-kdenlive-as-harness, first: 11909}
   index: {record: job-index-unit-a, first: 42088}
   backup: {record: job-backup-monitor-a, first: 3581}
   upgrade: {record: job-upgrade-timer-unit/1, first: 6342}
   module-build: {record: job-module-build-timer-unit/6, first: 23178}
+  package-lists: {record: job-apt-daily-unit/1, first: 2806}

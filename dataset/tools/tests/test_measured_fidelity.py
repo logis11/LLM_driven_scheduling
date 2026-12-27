@@ -341,11 +341,12 @@ def test_a_numpy_sample_gives_the_same_table():
 
 def test_the_batch_tables_regenerate_from_the_pooled_records(repo_root):
     # the compile, background, package-upgrade, file-indexer and video-transcoder entries' 26 tables and the module build's 59 (9.10 D52–D54, D70, D97;
-    # cpu-batch's kdenlive_render in place of ffmpeg, D105; clamscan's two left, bound nowhere, D163) are
+    # cpu-batch's kdenlive_render in place of ffmpeg, D105; clamscan's two left, bound nowhere, D163), and 14.8's 63 —
+    # the typed upgrade's two, the package-list update's two, the module build's 59 after the user's upgrade — are
     # batch_fold_in.py's output on the committed pooled records
     from meas import batch_fold_in
     text = (repo_root / "dataset" / "archetypes.yaml").read_text()
-    assert len(batch_fold_in.TABLES) == 85
+    assert len(batch_fold_in.TABLES) == 148
     assert batch_fold_in.rewrite(text, batch_fold_in.load_pools(repo_root)) == text
     # every listed table is written: one the library no longer holds fails the rewrite
     with pytest.raises(SystemExit, match="file-indexer.tracker_block"):   # 9.10 D70: cpu-batch's tracker set left
@@ -357,7 +358,7 @@ def test_the_module_build_s_tail_work_is_the_landings_mean_tail_cpu(repo_root):
     # summed; batch_fold_in.py writes it, so --check covers it (class F6 of the 9.16 measurement audit)
     from meas import batch_fold_in
     text = (repo_root / "dataset" / "archetypes.yaml").read_text()
-    assert set(batch_fold_in.CONSTANTS) == {("module-build-orchestrator", "tail_work")}
+    assert set(batch_fold_in.CONSTANTS) == {("module-build-orchestrator", "tail_work"), ("module-build-orchestrator-typed", "tail_work")}
     assert "{dist: constant, value_us: 10027983, sampling: per-task," in text
     moved = text.replace("value_us: 10027983,", "value_us: 10027984,")
     assert batch_fold_in.rewrite(moved, batch_fold_in.load_pools(repo_root)) == text

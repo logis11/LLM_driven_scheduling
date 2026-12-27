@@ -223,6 +223,10 @@ BATCH = {
                            "dejadup-incremental", (12, 25)),
     "game-download": ("meas-ci-background-2026-09-19", "meas-ci:background:2026-09-19", "steamcmd",
                       "steam-fresh-untraced", (21, 23, 32, 33)),
+    # 14.8: five landings started with less than 99 % of the set in the page cache (its campaign's method §8)
+    "incremental-backup-button": ("meas-ci-background-2026-12-27", "meas-ci:background:2026-12-27", "backup-now",
+                                  "backup-now", (40, 46, 48, 52, 55)),
+    "snap-refresh": ("meas-ci-background-2026-12-27", "meas-ci:background:2026-12-27", "snap-refresh", "snap-refresh", ()),
 }
 for _entry, (_rel, _src, _prog, _phase, _ex) in BATCH.items():
     _assets = _full_landings(_rel, _prog, _ex)

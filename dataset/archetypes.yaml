@@ -1333,6 +1333,96 @@ archetypes:
       same relative weight on Linux, no number transcribed (D2). Spawn-table entries sample per-instance
       (interpretation-contract §5).
 
+  package-upgrade-typed:
+    category_source: meas
+    pattern:
+      constructor: batch-loop
+      program:
+        - loop:                    # until total_work of CPU is spent
+            - RUN: typed_upgrade_run
+            - SLEEP: typed_upgrade_block
+        - EXIT: {}
+    params:                        # the tree's runs, pooled over every process, and the block after each
+      typed_upgrade_run:
+        {dist: quantiles, p: [4, 4, 4, 4, 7, 50, 271, 728, 3296, 1043009], min: 3, max: 1149185, means: [3.734, 4, 4, 4, 4.558, 24.533, 119.28, 516.918, 1116.903, 44894.497, 1083900.351], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      typed_upgrade_block:
+        {dist: quantiles, p: [0, 0, 0, 0, 0, 0, 28, 34, 141, 666], min: 0, max: 4017, means: [0, 0, 0, 0, 0, 0, 3.454, 29.986, 66.856, 220.772, 1184.175], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+    lifetime: finite
+    binding_params: [total_work]
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [6, 10, 20-25, 38, 39, 46]; run 52050554341"
+      stats: ["run between voluntary blocks mean 1.585 ms (+-2.28 %), block per run mean 7.86 us (+-0.41 us, inside the 1 us floor)",
+              "CPU total 24.110 s (+-1.86 %), 23.12-24.93 s over the repeats: the job's measured whole",
+              "share of runs followed by a block 0.946-0.948; blocks 0.10-0.13 s a job",
+              "799 processes in every repeat; two or more threads runnable in 3.4 % of the job's runnable time",
+              "8.4 % less CPU than the unattended upgrade measured again on the same runner (95 % interval 6.0-10.8 %)"]
+      scope: >-
+        One observation (sub-task 14.8): `apt upgrade` as a user types it, its question answered by `-y`, in the state
+        `package-upgrade` was measured in, installing the same update: glibc 2.39-0ubuntu8.7 to 2.39-0ubuntu8.8, four
+        binaries, `libc-bin`, `libc6`, `libc6-dbg`, `locales`, their packages already fetched. The terminal
+        application that draws the output is outside the job. Pinned to one CPU of a GitHub-hosted ubuntu-24.04 runner
+        (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure, transparent huge pages `always`), the rest of the machine
+        idealised; the runner's agent processes share the measured CPU outside the process tree; no desktop session.
+        `perf sched record -a` from the harness CPUs and a taskstats listener on the measured CPU. 11 same-machine
+        repeats under the machine gate, all valid; the stability rule holds on all three values. Values are this
+        software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      `package-upgrade`'s form, for the same reason: one saturated chain of short-lived processes, `apt` working out
+      the upgrade, `dpkg` unpacking and configuring the four packages, `locale-gen`'s 18 `localedef` runs back to
+      back. The task is the batch loop — a run drawn from the tree's runs between voluntary blocks, then the block
+      that followed such a run — until `total_work` of CPU is spent; `total_work` binds the measured whole. The
+      stages' order and the process count are not carried. The task shows `apt`, the `comm` of the program the user
+      runs. The waited-for counterpart of `package-upgrade`: `apt` in place of `unattended-upgrade` and its `apt-get`
+      makes the difference in CPU, 0.6 s of user CPU against 2.8 s; `localedef`'s 18 runs are alike.
+
+  package-lists-update:
+    category_source: meas
+    pattern:
+      constructor: batch-loop
+      program:
+        - loop:                    # until total_work of CPU is spent
+            - RUN: apt_daily_run
+            - SLEEP: apt_daily_block
+        - EXIT: {}
+    params:                        # the tree's runs, pooled over every process, and the block after each
+      apt_daily_run:
+        {dist: quantiles, p: [7, 11, 12, 17, 41, 98, 214, 768, 4108, 275630], min: 4, max: 2062332, means: [6.259, 9.899, 11.498, 14.152, 25.773, 59.423, 127.358, 415.618, 1699.787, 39962.3, 788194.243], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      apt_daily_block:
+        {dist: quantiles, p: [0, 0, 0, 0, 60, 355, 981, 1522, 8532, 197192], min: 0, max: 500540, means: [0, 0, 0, 0, 6.475, 151.371, 616.724, 1203.999, 2958.294, 71195.341, 296012.991], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+    lifetime: finite
+    binding_params: [total_work]
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [122, 125, 137, 138, 144, 147, 148, 152-155, 159, 163, 176, 186, 189, 191, 202, 207, 214, 221, 229, 247, 248]; runs 52059906936, 52062681311"
+      stats: ["run between voluntary blocks mean 1.280 ms (+-4.90 %)",
+              "block per run mean 1.247 ms, +-9.43 % over 24 repeats, per-repeat means 0.955-2.089 ms: carried with its half-width, its spread the network's and the server's (9.6 D29); no result may rest on a smaller difference in it",
+              "CPU total 8.617 s (+-3.79 %), 7.73-10.68 s over the repeats: the job's measured whole",
+              "blocks 5.6-12.7 s a job, 37-58 % of it, following its elapsed time of 13.9-21.8 s at a correlation of 0.93",
+              "two or more threads runnable in 3.8-4.1 % of the job's runnable time in the two repeats read",
+              "half of the CPU total's spread is unattended-upgrade's, 1.5 s in the five lowest repeats and 2.6 s in the five highest, its cause not known"]
+      scope: >-
+        One observation (sub-task 14.8): the stock Ubuntu 24.04 daily package-list update, `apt.systemd.daily update`
+        (apt-daily.service's ExecStart), on a desktop updated the day before: `apt-get update` fetching the lists that
+        changed from 2026-07-27 to 2026-07-28, its hooks (`appstreamcli`, `cnf-update-db`, which finds its database
+        current, and `apt-check`), then `unattended-upgrade --download-only` fetching the day's four packages. The
+        state is a chroot of the default layer of an English 24.04.5.1 desktop install, 1,445 packages, built from
+        Ubuntu's snapshot service, which stands in for the archive; every byte over a link shaped to 121 Mbit/s.
+        Pinned to one CPU of a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure,
+        transparent huge pages `always`), the rest of the machine idealised; the runner's agent processes share the
+        measured CPU outside the process tree; no desktop session. `perf sched record -a` from the harness CPUs and a
+        taskstats listener on the measured CPU. 24 same-machine repeats under the machine gate, all valid. Values are
+        this software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      A chain of short-lived processes, 378 in the dry run, beside `apt`'s download methods, which wait for the
+      server. The task is `package-upgrade`'s batch loop — a run drawn from the tree's runs between voluntary blocks,
+      then the block that followed such a run, the tree's own off-CPU time — until `total_work` of CPU is spent;
+      `total_work` binds the measured whole. The stages' order is not carried, so the waits for the server fall
+      anywhere in the job. The task shows `apt.systemd.dai`, the `comm` of the script the unit runs, cut at 15
+      characters. Another day's lists and packages are another job.
+
   build-orchestrator:
     category_source: meas
     pattern:
@@ -1613,6 +1703,215 @@ archetypes:
       in which it was forked (D53): a test that compiled twice is drawn as one, `objtool`'s CPU in its six object jobs
       folds into `sh`. The compiler driver shows its comm, `x86_64-linux-gn` (D55); `cc1` takes the orchestrator's
       `child_name`.
+
+  module-build-orchestrator-typed:
+    category_source: meas
+    pattern:
+      constructor: module-build   # 9.10 D52-D57: the measured jobs in their order, then the serial tail
+      program:
+        - loop:                    # the job order below, one entry per job (D53)
+            - RUN: dispatch_overhead
+            - FORK: {}             # x the job's members; blocks on wait-for-slot at parallelism_cap x 6 (D57)
+        - WAIT: children
+        - loop:                    # the serial tail (D54), until tail_work of CPU is spent
+            - RUN: tail_run
+            - SLEEP: tail_block
+        - EXIT: {}
+      job_order: "p21 C2 c p4 c p5 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p3 c p6 c p3 c p5 C p4 c p4 c p4 c p4 c p4 C p3 C p4 c p5 C p4 C p4 c p4 c p4 C p4 c p4 c p4 C p4 c p4 C p3 c p4 c p5 C p4 c p4 C p4 c p4 C p4 c p4 C p4 c p4 c p4 c p4 C p4 c p4 c p4 C p4 c p4 c p4 C p4 C p4 c p4 c p4 C p4 c p4 c p4 C p4 C p4 C p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 c p4 C p3 c p4 c p5 c p4 c p4 C p4 c p4 c p4 C p4 C p4 C p4 c p4 c p4 C p4 C p4 c p4 c p4 c p4 C p4 c p4 c p4 c p4 C p80 C p3 c p9 c p4 c p12 C p68 c p4 C p4 C p4 c p4 C p4 c p4 c p4 C p4 c p4 C p4 c p4 C p4 c p4 c p4 c p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 c p4 C p4 C p4 c p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 C p4 c p4 C p4 c p4 C p4 C p4 C p4 c p4 C p4 c p4 c p4 c p4 c p4 C p4 c p4 C p4 C p4 C p4 c p4 C p4 c p4 C p4 c p4 c p4 c p4 c p4 c p4 C p4 c p4 c p4 c p4 c p4 c p4 C p4 C p4 c p4 C p4 C p3 c p4 c p5 c p4 C p4 C p4 c p19 C p5 c p4 C p3 C p5 C p4 C p3 C p9 c p4 c p12 C p10 o194 C o6"   # 9.10 D53: landing 23's order, the medoid of the 26
+    params:
+      dispatch_overhead:
+        {dist: quantiles, p: [70, 81, 91, 129, 152, 197, 520, 1802, 2603, 208823], min: 23, max: 273749, means: [65.756, 76.757, 86.443, 108.402, 143.395, 167.494, 350.621, 1511.535, 1863.151, 22965.44, 240080.382], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      tail_run:
+        {dist: quantiles, p: [4, 4, 5, 11, 40, 102, 427, 956, 23145, 1588988], min: 4, max: 5956537, means: [4, 4, 4.296, 8.493, 32.207, 63.671, 209.936, 558.483, 3350.588, 198716.019, 3899280.429], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      tail_block:
+        {dist: quantiles, p: [0, 0, 0, 0, 26, 30, 36, 49, 137, 2364], min: 0, max: 40104, means: [0, 0, 0, 0, 0.889, 28.114, 31.386, 41.661, 66.715, 322.81, 22821.274], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
+      tail_work:
+        {dist: constant, value_us: 9937804, sampling: per-task, source: "meas-ci:background:2026-12-27"}
+    lifetime: finite
+    spawns: module-compiler-child-typed
+    binding_params: [parallelism_cap, child_name]
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [11, 20, 24, 25, 27, 36, 37, 41, 42, 45, 49, 63-65, 76, 84, 88, 93, 96, 97, 103]; runs 52050554341, 52054127320, 52057105827"
+      stats: ["jobs per build in every repeat: 200 object, 1 125 kbuild probes, 145 and 87 conftest tests without and with as, module-build-orchestrator's own numbers",
+              "CPU total carried (jobs, make, tail) 223.497 s (+-1.51 %), 211.0-240.2 s over the repeats: the job's measured whole but for 4.00-4.45 s unmodelled",
+              "carried share of the hook run's CPU 0.9812-0.9819; the hook run 215.0-244.6 s of CPU",
+              "dispatch run mean 751.5 us (+-0.75 %); the tail's run between voluntary blocks mean 5.907 ms (+-1.42 %), the tail 9.26-10.57 s; the tail's block per run mean 42.4 us (+-4.56 %)"]
+      scope: >-
+        One observation (sub-task 14.8): DKMS's autoinstall of `nvidia-dkms-595-open` 595.91.07 for the kernel
+        `7.0.0-34-generic`, run by an `apt upgrade` a user types, in the state `module-build-orchestrator` was
+        measured in: 22 packages, the new kernel's among them, the typed command taking the updates pocket where the
+        unattended upgrade takes the security pocket. The job is every process under the two DKMS kernel hooks of that
+        upgrade; the headers' hook built the module in every repeat. The build runs at -j8 through
+        `OMP_NUM_THREADS=8`, as the counterpart's (9.10 D50), and no module is signed. Pinned to one CPU of a
+        GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure, transparent huge pages
+        `always`), the rest of the machine idealised; the runner's agent processes share the measured CPU outside the
+        process tree; no desktop session. `perf sched record -a` from the harness CPUs and a taskstats listener on the
+        measured CPU. 21 same-machine repeats under the machine gate, all valid; the stability rule holds on all 60
+        values. Values are this software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      `module-build-orchestrator`'s form and reading (9.10 D52-D57), its tables and `tail_work` from this measurement:
+      the jobs in the order repeat 25 ran them (`job_order`; the repeats' orders at most 1 jobs of a kind apart at any
+      point), one dispatch run before each job's FORKs, `fork_cap` `parallelism_cap` x 6, then the serial tail until
+      `tail_work` is spent. Unmodelled as there: the helper and link jobs, the dkms script before the make, the
+      image's hook. The waited-for counterpart of `module-build-orchestrator`: the same jobs in the same numbers, its
+      CPU 0.5 % less, inside both half-widths, and the two kernels of the runner differ. The premise is the same: the
+      user installed the driver's DKMS package. The task shows `dkms`.
+
+  module-compiler-child-typed:
+    category_source: meas
+    pattern:
+      # 9.10 D53, D55: the build's job kinds, each one process tree (a member id, or {member id: [children]},
+      # children in fork order); `letters` code the kinds in the orchestrator's job_order; `names` the members' comms
+      trees:
+        object: {sh: [{gcc: [cc1, as]}, fixdep, rm]}
+        kprobe: {sh: [mkdir, {gcc: [cc1, as]}, rm]}
+        conftest_a: {sh: [{csh: [dirname, {gcc: [cc1]}, rm, tsh1, tsh2]}]}
+        conftest_b: {sh: [{csh: [dirname, {gcc: [cc1, as]}, rm, rm2, tsh1, tsh2]}]}
+      letters: {o: object, p: kprobe, c: conftest_a, C: conftest_b}
+      names: {gcc: x86_64-linux-gn, csh: sh, tsh1: sh, tsh2: sh, rm2: rm}
+      program: []                # the compiler builds each member's program from its tree (D53)
+    params:
+      object_sh_step_1:
+        {dist: quantiles, p: [716, 740, 760, 803, 858, 911, 949, 974, 1028, 1184], min: 695, max: 1347, means: [709.357, 730.202, 750.252, 784.495, 831.348, 885.244, 928.36, 960.357, 993.375, 1086.693, 1295.476], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_sh_step_2:
+        {dist: quantiles, p: [112, 122, 129, 141, 152, 163, 178, 193, 2998, 3447], min: 93, max: 3604, means: [107.833, 117.744, 126.062, 135.537, 146.562, 157.197, 168.689, 184.095, 1522.083, 3157.175, 3575.667], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_sh_step_3:
+        {dist: quantiles, p: [54, 60, 65, 77, 83, 89, 93, 98, 114, 130], min: 45, max: 284, means: [51.214, 57.048, 62.757, 72.222, 80.323, 85.91, 90.635, 95.39, 103.589, 121.534, 186.19], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_sh_step_4:
+        {dist: quantiles, p: [109, 119, 123, 128, 137, 148, 159, 167, 183, 204], min: 96, max: 387, means: [105.262, 115.78, 121.214, 125.598, 132.959, 142.348, 153.005, 162.662, 173.387, 190.032, 258.048], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_gcc_step_1:
+        {dist: quantiles, p: [1680, 1865, 1911, 1952, 1993, 2055, 2125, 2165, 2260, 2606], min: 1542, max: 2666, means: [1659.738, 1787.065, 1891.781, 1934.441, 1972.597, 2021.89, 2085.859, 2144.171, 2199.923, 2381.598, 2653.714], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_gcc_step_2:
+        {dist: quantiles, p: [115, 133, 141, 155, 163, 171, 179, 184, 197, 217], min: 103, max: 300, means: [110.976, 126.232, 137.414, 149.084, 159.408, 167.041, 174.417, 180.862, 188.405, 202.788, 241.81], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_gcc_step_3:
+        {dist: quantiles, p: [313, 340, 366, 478, 552, 630, 734, 872, 1116, 2216], min: 277, max: 2482, means: [302.143, 329.167, 353.371, 418.517, 519.452, 587.567, 676.538, 793.705, 962.78, 1561.593, 2383.048], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_cc1_step_1:
+        {dist: quantiles, p: [144812, 307357, 374737, 540299, 646144, 804865, 1097666, 1398812, 1938989, 4488665], min: 9502, max: 4662664, means: [16285.5, 259720.774, 349369.448, 463744.097, 593699.569, 710905.023, 917597.967, 1208546.876, 1599852.417, 3027502.709, 4627498], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_as_step_1:
+        {dist: quantiles, p: [2361, 2762, 3730, 14162, 20534, 33028, 54225, 79385, 135473, 329729], min: 1929, max: 335198, means: [2212.095, 2543.125, 3138.995, 9182.13, 17190.385, 25752.144, 42086.759, 64981.657, 100311.202, 219875.354, 333292.524], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_fixdep_step_1:
+        {dist: quantiles, p: [3474, 5524, 5929, 8227, 8961, 9295, 9516, 9644, 10041, 10766], min: 695, max: 13077, means: [832.476, 4883.429, 5767.895, 6788.781, 8613.976, 9147.39, 9393.513, 9576.429, 9773.411, 10252.593, 11627.143], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      object_rm_step_1:
+        {dist: quantiles, p: [646, 684, 729, 808, 836, 864, 896, 920, 970, 1155], min: 610, max: 1870, means: [633.286, 667.25, 706.162, 780.956, 823.156, 848.891, 877.73, 905.824, 935.863, 1042.529, 1387.476], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_sh_step_1:
+        {dist: quantiles, p: [523, 565, 573, 587, 606, 632, 667, 696, 765, 882], min: 466, max: 2435, means: [503.732, 555.45, 569.346, 580.675, 596.591, 617.611, 645.977, 679.454, 720.276, 803.449, 1158.852], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_sh_step_2:
+        {dist: quantiles, p: [83, 86, 88, 93, 100, 110, 127, 142, 170, 343], min: 0, max: 37315, means: [81.785, 84.691, 87.028, 90.726, 96.138, 104.38, 116.648, 133.776, 153.905, 185.308, 30168.354], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_sh_step_3:
+        {dist: quantiles, p: [68, 74, 77, 81, 91, 99, 106, 111, 127, 167], min: 0, max: 417, means: [64.626, 70.804, 75.498, 79.18, 86.183, 94.932, 102.278, 107.859, 115.252, 138.65, 216.058], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_sh_step_4:
+        {dist: quantiles, p: [92, 96, 98, 109, 120, 131, 141, 148, 167, 198], min: 0, max: 453, means: [79.661, 94.343, 96.869, 103.562, 114.268, 125.013, 135.462, 144.28, 154.79, 176.16, 243.333], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_mkdir_step_1:
+        {dist: quantiles, p: [758, 782, 793, 820, 854, 884, 921, 953, 1051, 1235], min: 695, max: 3555, means: [743.651, 773.49, 787.881, 806.824, 837.924, 868.279, 899.338, 935.086, 987.741, 1110.244, 1606.354], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_gcc_step_1:
+        {dist: quantiles, p: [1415, 1618, 1641, 1682, 1725, 1773, 1854, 1949, 2106, 2547], min: 0, max: 4472, means: [1054.821, 1585.231, 1630.042, 1662.942, 1704.513, 1745.753, 1805.938, 1896.071, 2009.911, 2219.747, 2989.153], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_gcc_step_2:
+        {dist: quantiles, p: [87, 96, 98, 102, 117, 135, 148, 155, 176, 216], min: 0, max: 467, means: [74.754, 93.375, 96.666, 99.702, 109.015, 125.181, 141.047, 150.87, 161.968, 187.62, 315.312], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_gcc_step_3:
+        {dist: quantiles, p: [236, 243, 249, 268, 298, 327, 355, 372, 402, 464], min: 0, max: 961, means: [210.269, 240.264, 245.579, 258.527, 283.253, 312.029, 339.763, 362.93, 383.692, 417.269, 583.228], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_cc1_step_1:
+        {dist: quantiles, p: [4020, 4115, 4193, 4423, 4619, 4788, 4991, 5166, 5554, 6858], min: 0, max: 12728, means: [3609.414, 4074.991, 4153.498, 4315.966, 4529.58, 4699.617, 4870.258, 5070.324, 5314.462, 5881.312, 8395.534], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_as_step_1:
+        {dist: quantiles, p: [1594, 1638, 1666, 1742, 1860, 1977, 2087, 2146, 2248, 2666], min: 0, max: 4605, means: [1426.119, 1620.856, 1652.767, 1704.308, 1799.848, 1921.028, 2024.787, 2114.557, 2185.573, 2339.035, 3253.238], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      kprobe_rm_step_1:
+        {dist: quantiles, p: [629, 651, 662, 687, 735, 799, 845, 869, 927, 1123], min: 576, max: 4237, means: [611.358, 643.264, 656.946, 674.292, 708.537, 768.03, 820.994, 855.765, 889.413, 980.335, 1602.418], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_sh_step_1:
+        {dist: quantiles, p: [566, 580, 591, 616, 651, 697, 746, 775, 835, 947], min: 504, max: 1343, means: [550.532, 574.641, 585.054, 604.279, 632.506, 674.477, 718.518, 759.141, 796.346, 880.647, 1097.739], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_sh_step_2:
+        {dist: quantiles, p: [86, 95, 98, 102, 112, 121, 132, 142, 162, 189], min: 0, max: 198, means: [81.599, 90.706, 96.836, 100.338, 106.65, 116.507, 126.426, 136.338, 149.586, 172.355, 196.882], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_1:
+        {dist: quantiles, p: [575, 585, 594, 611, 628, 647, 674, 697, 749, 856], min: 562, max: 1407, means: [570.337, 581.121, 589.851, 602.791, 620.209, 636.589, 657.127, 683.69, 714.903, 781.227, 1057.642], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_2:
+        {dist: quantiles, p: [2091, 2110, 2121, 2141, 2173, 2212, 2262, 2295, 2459, 3465], min: 2065, max: 4363, means: [2083.775, 2101.113, 2116.558, 2131.207, 2157.351, 2191.742, 2232.801, 2275.575, 2331.829, 2809.77, 3822.411], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_3:
+        {dist: quantiles, p: [55, 59, 63, 67, 79, 186, 196, 203, 223, 293], min: 0, max: 649, means: [50.928, 56.872, 60.99, 65.312, 72.905, 112.214, 190.606, 199.292, 209.593, 240.692, 446.038], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_4:
+        {dist: quantiles, p: [16, 17, 17, 20, 218, 234, 250, 261, 291, 330], min: 14, max: 402, means: [15.376, 16.043, 17, 18.063, 152.345, 225.754, 240.826, 255.21, 272.519, 304.417, 361.856], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_5:
+        {dist: quantiles, p: [0, 0, 0, 0, 22, 175, 201, 214, 240, 284], min: 0, max: 342, means: [0, 0, 0, 0, 16.409, 64.616, 189.167, 206.936, 224.438, 251.712, 317.841], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_csh_step_6:
+        {dist: quantiles, p: [0, 0, 133, 142, 157, 182, 206, 221, 618, 1054], min: 0, max: 1106, means: [0, 0, 9.14, 138.754, 150.133, 167.631, 193.652, 213.989, 269.539, 889.182, 1080.929], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_dirname_step_1:
+        {dist: quantiles, p: [641, 652, 657, 670, 685, 706, 730, 749, 806, 966], min: 625, max: 1503, means: [634.957, 647.18, 654.69, 663.514, 677.411, 695.166, 716.599, 738.383, 767.842, 871.8, 1165.672], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_gcc_step_1:
+        {dist: quantiles, p: [1170, 1198, 1213, 1239, 1286, 1665, 2619, 2692, 2940, 3979], min: 1115, max: 4073, means: [1151.511, 1187.874, 1205.373, 1226.319, 1260.415, 1357.86, 2523.143, 2651.596, 2774.779, 3570.25, 4018.782], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_gcc_step_2:
+        {dist: quantiles, p: [185, 194, 201, 215, 234, 278, 335, 373, 467, 742], min: 175, max: 1809, means: [180.632, 190.675, 197.872, 208.552, 224.032, 251.094, 304.983, 352.481, 402.275, 632.868, 1140.686], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_cc1_step_1:
+        {dist: quantiles, p: [7261, 8188, 14119, 16219, 158502, 296730, 346267, 373112, 605544, 933655], min: 6936, max: 979707, means: [7118.135, 7817.355, 9428.992, 14970.734, 84502.856, 217681.322, 319163.806, 355897.284, 423109.6, 806584.218, 963483.977], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_rm_step_1:
+        {dist: quantiles, p: [0, 0, 0, 0, 652, 711, 784, 817, 1434, 2231], min: 0, max: 2354, means: [0, 0, 0, 0, 464.051, 676.899, 744.091, 798.632, 978.131, 1915.034, 2292.741], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_tsh1_step_1:
+        {dist: quantiles, p: [0, 140, 143, 149, 163, 2000, 2097, 2155, 2296, 2549], min: 0, max: 3558, means: [0, 125.361, 141.836, 146.077, 156.187, 658.293, 2047.673, 2123.88, 2203.773, 2391.37, 2970.346], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_a_tsh2_step_1:
+        {dist: quantiles, p: [0, 143, 166, 187, 201, 252, 306, 322, 546, 921], min: 0, max: 958, means: [0, 127.182, 151.962, 181.906, 194.278, 214.365, 289.762, 313.724, 353.775, 762.461, 943.003], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_sh_step_1:
+        {dist: quantiles, p: [557, 591, 611, 635, 675, 713, 759, 784, 835, 958], min: 536, max: 961, means: [546.381, 577.935, 602.494, 623.917, 655.525, 691.993, 733.342, 770.289, 807.248, 880.981, 961], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_sh_step_2:
+        {dist: quantiles, p: [96, 99, 101, 105, 115, 124, 134, 141, 164, 190], min: 88, max: 197, means: [93.099, 97.957, 99.902, 102.792, 110.438, 119.333, 128.59, 136.327, 148.838, 173.549, 195.189], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_1:
+        {dist: quantiles, p: [588, 597, 605, 620, 633, 652, 679, 696, 763, 904], min: 562, max: 1158, means: [578.257, 593.298, 600.553, 613.518, 626.571, 641.383, 663.582, 686.926, 719.572, 824.559, 1047.1], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_2:
+        {dist: quantiles, p: [2111, 2128, 2139, 2160, 2189, 2228, 2279, 2322, 2545, 3414], min: 2093, max: 3503, means: [2102.571, 2120.619, 2134.138, 2150.234, 2174.917, 2206.274, 2248.753, 2296.602, 2374.157, 2906.585, 3465.43], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_3:
+        {dist: quantiles, p: [54, 57, 59, 65, 70, 79, 88, 97, 185, 246], min: 8, max: 260, means: [48.91, 55.52, 57.661, 62.928, 67.125, 74.283, 83.254, 91.775, 127.34, 203.524, 256.379], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_4:
+        {dist: quantiles, p: [41, 46, 48, 52, 56, 63, 74, 136, 768, 874], min: 37, max: 958, means: [39.905, 44.212, 47.055, 50.12, 53.747, 59.509, 67.168, 90.07, 383.547, 813.765, 920.43], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_5:
+        {dist: quantiles, p: [0, 120, 194, 203, 213, 226, 241, 255, 280, 323], min: 0, max: 676, means: [0, 69.02, 159.377, 199.647, 208.193, 218.487, 231.818, 246.683, 264.349, 297.372, 519.381], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_6:
+        {dist: quantiles, p: [0, 0, 0, 0, 20, 22, 25, 57, 751, 923], min: 0, max: 943, means: [0, 0, 0, 0, 7.516, 20.982, 23.543, 37.521, 300.957, 795.003, 935.305], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_csh_step_7:
+        {dist: quantiles, p: [0, 136, 138, 142, 153, 165, 182, 211, 2811, 3070], min: 0, max: 3191, means: [0, 128.799, 136.738, 139.529, 148.018, 158.084, 171.694, 190.782, 1249.883, 2895.897, 3137.134], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_dirname_step_1:
+        {dist: quantiles, p: [649, 656, 661, 674, 691, 711, 737, 759, 818, 990], min: 630, max: 1754, means: [645.442, 653.33, 658.469, 668.341, 682.583, 700.261, 721.99, 747.523, 780.895, 885.784, 1454.795], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_gcc_step_1:
+        {dist: quantiles, p: [936, 1190, 1204, 1224, 1256, 1315, 1436, 1650, 3773, 4148], min: 839, max: 4178, means: [882.68, 1172.509, 1197.606, 1215.089, 1240.291, 1279.989, 1361.84, 1489.72, 3148.101, 3901.661, 4166.231], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_gcc_step_2:
+        {dist: quantiles, p: [80, 89, 94, 101, 108, 121, 137, 176, 568, 641], min: 69, max: 689, means: [77.427, 85.393, 91.14, 98.449, 104.719, 113.875, 128.039, 146.028, 428.435, 593.024, 689], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_gcc_step_3:
+        {dist: quantiles, p: [244, 260, 268, 283, 303, 324, 349, 364, 399, 502], min: 230, max: 717, means: [239.348, 253.45, 264.331, 276.226, 292.544, 312.555, 334.722, 355.784, 378.768, 422.45, 654.986], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_cc1_step_1:
+        {dist: quantiles, p: [8715, 18687, 19862, 119981, 289343, 345571, 369423, 404265, 881901, 955277], min: 7761, max: 979634, means: [8089.253, 16753.109, 19364.676, 40651.9, 199174.151, 314974.604, 355020.239, 383410.198, 475084.065, 914117.825, 971219.151], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_as_step_1:
+        {dist: quantiles, p: [1660, 1714, 1749, 1806, 1875, 1974, 2092, 2165, 2504, 2922], min: 1609, max: 3687, means: [1644.565, 1693.861, 1734.557, 1780.216, 1838.157, 1921.261, 2026.831, 2126.707, 2257.541, 2658.804, 3585.605], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_rm_step_1:
+        {dist: quantiles, p: [607, 618, 625, 640, 665, 711, 775, 809, 866, 1072], min: 595, max: 2003, means: [604.263, 612.964, 621.765, 633.288, 651.907, 683.784, 740.944, 789.681, 831.025, 922.091, 1593.8], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_rm2_step_1:
+        {dist: quantiles, p: [599, 612, 617, 628, 646, 681, 746, 869, 2005, 2305], min: 589, max: 2444, means: [595.004, 607.437, 615.049, 622.934, 637.544, 660.108, 703.209, 789.196, 1652.946, 2108.634, 2400.998], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_tsh1_step_1:
+        {dist: quantiles, p: [0, 139, 142, 146, 153, 163, 173, 181, 197, 232], min: 0, max: 401, means: [0, 53.17, 140.49, 143.865, 148.963, 158.302, 166.887, 176.995, 186.893, 204.342, 336.723], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+      conftest_b_tsh2_step_1:
+        {dist: quantiles, p: [0, 176, 180, 187, 197, 210, 222, 233, 495, 580], min: 0, max: 609, means: [0, 67.51, 178.559, 183.953, 192.513, 202.953, 214.819, 226.129, 260.203, 537.387, 595.873], sampling: per-instance, source: "meas-ci:background:2026-12-27"}
+    lifetime: spawned
+    spawned_by: module-build-orchestrator-typed
+    binding_params: []
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "background:2026-12-27; repeats [11, 20, 24, 25, 27, 36, 37, 41, 42, 45, 49, 63-65, 76, 84, 88, 93, 96, 97, 103]; runs 52050554341, 52054127320, 52057105827"
+      stats: ["56 per-(kind, member, step) CPU tables, half-widths +-0.56 to 4.02 %",
+              "cc1 per job mean: object 717.7 ms, conftest 169.5 ms (without as) and 237.0 ms (with as), kbuild probe 4.62 ms",
+              "jobs fitting their tree exactly in every repeat: object 194 of 200, kbuild probes 1 124 of 1 125, conftest 95 of 145 and 82 of 87; the rest folded (9.10 D53)"]
+      scope: >-
+        One observation (sub-task 14.8): DKMS's autoinstall of `nvidia-dkms-595-open` 595.91.07 for the kernel
+        `7.0.0-34-generic`, run by an `apt upgrade` a user types, in the state `module-build-orchestrator` was
+        measured in: 22 packages, the new kernel's among them, the typed command taking the updates pocket where the
+        unattended upgrade takes the security pocket. The job is every process under the two DKMS kernel hooks of that
+        upgrade; the headers' hook built the module in every repeat. The build runs at -j8 through
+        `OMP_NUM_THREADS=8`, as the counterpart's (9.10 D50), and no module is signed. Pinned to one CPU of a
+        GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure, transparent huge pages
+        `always`), the rest of the machine idealised; the runner's agent processes share the measured CPU outside the
+        process tree; no desktop session. `perf sched record -a` from the harness CPUs and a taskstats listener on the
+        measured CPU. 21 same-machine repeats under the machine gate, all valid; the stability rule holds on all 60
+        values. Values are this software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      `module-compiler-child`'s form and reading (9.10 D53, D55), its tables from this measurement: one make job is
+      the chain of processes it runs, one task per member of its kind's tree, a member's CPU per structural step its
+      CPU between its own children's exits. Nine shell steps of 0.03-0.2 ms are 11-28 % longer than the counterpart's;
+      the runner's kernel differs between the two, so the difference is not read as the start's.
 
   # ---- file and download jobs — 9.7 background campaign -----------------------
 

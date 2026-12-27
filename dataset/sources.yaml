@@ -256,7 +256,9 @@ sources:
     notes: >-
       APT's apt-daily-upgrade.timer and its service, which runs
       unattended-upgrade: the mechanism the unattended upgrade's start names,
-      and with dkms the module build's. Existence only.
+      and with dkms the module build's; its apt-daily.timer and service, the
+      package-list update's; apt(8), the `apt upgrade` a user types (14.8).
+      Existence only.
 
   unattended-upgrades:
     type: deployed-system

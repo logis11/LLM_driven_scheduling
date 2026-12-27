@@ -1204,6 +1204,152 @@ jobs:
       cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
       nice: 0
       policy: normal
+  upgrade-terminal:
+    record: job-typed-upgrade-terminal/1
+    first:
+      name: apt
+      cmdline: apt upgrade
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+  upgrade-editor:
+    record: job-typed-upgrade-editor/1
+    first:
+      name: apt
+      cmdline: apt upgrade
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=4504 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,14522671220684476420,1645400918924121621,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6999964653862809812,3927290210571879629,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+  module-build-terminal:
+    record: job-typed-upgrade-terminal/85
+    first:
+      name: dkms
+      cmdline: /bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1488
+    chain:
+    - name: gnome-terminal-
+      cmdline: /usr/libexec/gnome-terminal-server
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: bash
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: apt
+      cmdline: apt upgrade
+      nice: 0
+      policy: normal
+    - name: dpkg
+      cmdline: /usr/bin/dpkg --status-fd 46 --configure --pending
+      nice: 0
+      policy: normal
+    - name: linux-headers-7
+      cmdline: '/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure '
+      nice: 0
+      policy: normal
+    - name: run-parts
+      cmdline: run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d
+      nice: 0
+      policy: normal
+    - name: dkms_autoinstal
+      cmdline: /bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic
+      nice: 0
+      policy: normal
+  module-build-editor:
+    record: job-typed-upgrade-editor/37
+    first:
+      name: dkms
+      cmdline: /bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic
+      nice: 0
+      policy: normal
+    anchor:
+      entry: code-editor
+      process: main#0
+    chain:
+    - name: code
+      cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=4504 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,14522671220684476420,1645400918924121621,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,6999964653862809812,3927290210571879629,4 --trace-process-track-uuid=3190708994745248135
+      nice: 0
+      policy: normal
+    - name: bash
+      cmdline: /usr/bin/bash --init-file /usr/share/code/resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-bash.sh
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: sudo
+      cmdline: sudo apt upgrade
+      nice: 0
+      policy: normal
+    - name: apt
+      cmdline: apt upgrade
+      nice: 0
+      policy: normal
+    - name: dpkg
+      cmdline: /usr/bin/dpkg --status-fd 46 --configure --pending
+      nice: 0
+      policy: normal
+    - name: linux-headers-7
+      cmdline: '/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure '
+      nice: 0
+      policy: normal
+    - name: run-parts
+      cmdline: run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d
+      nice: 0
+      policy: normal
+    - name: dkms_autoinstal
+      cmdline: /bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic
+      nice: 0
+      policy: normal
   export:
     record: app-kdenlive-as-harness
     first:
@@ -1292,3 +1438,13 @@ jobs:
       cmdline: /bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic
       nice: 0
       policy: normal
+  package-lists:
+    record: job-apt-daily-unit/1
+    first:
+      name: apt.systemd.dai
+      cmdline: /bin/sh /usr/lib/apt/apt.systemd.daily update
+      nice: 0
+      policy: normal
+    anchor:
+      session: 1
+    chain: []

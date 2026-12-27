@@ -33,7 +33,10 @@ POOLS = {"build": os.path.join(RESEARCH, "task-9.6-compile", "campaign", "result
          "mnist": os.path.join(RESEARCH, "task-11.3-the-re-measurement", "campaign", "results", "pooled.json"),
          "handbrake": os.path.join(RESEARCH, "task-9.10-scenarios-timelines", "campaign", "handbrake", "results", "pooled.json"),
          "kdenlive": os.path.join(RESEARCH, "task-9.10-scenarios-timelines", "campaign", "kdenlive", "results", "pooled.json"),
-         "dejadup": os.path.join(RESEARCH, "task-9.10-scenarios-timelines", "campaign", "dejadup", "results", "pooled.json")}
+         "dejadup": os.path.join(RESEARCH, "task-9.10-scenarios-timelines", "campaign", "dejadup", "results", "pooled.json"),
+         # 14.8: the jobs named for how their run starts (meas-ci:background:2026-12-27)
+         **{a: os.path.join(RESEARCH, "task-14.5-to-14.8-the-datasets-material", "campaign", a, "results", "pooled.json")
+            for a in ("typed-upgrade", "typed-kernel", "apt-daily")}}
 
 # (archetype, param) -> (record, path to the pooled table)
 # 9.6's cpu-batch programs have all left: tracker for file-indexer (9.10 D70), handbrakecli for video-transcoder (9.10 D97),
@@ -59,16 +62,23 @@ for _aid, _app, _phase in (("file-archiver", "7z", "7z-mmt8-warm"),
 
 # 9.10 D52–D54: the module build's per-(kind, member, step) CPU, make's dispatch run and the serial tail's batch loop
 _MB = ("runs", "dkms", "phases", "dkms-install", "module_build")
-for _kind, _tree in modbuild.TREES.items():
-    for _mid, _role, _n in modbuild.members(_tree):
-        for _i in range(1, _n + 1):
-            TABLES[("module-compiler-child", f"{_kind.replace('-', '_')}_{_mid}_step_{_i}")] = (
-                "dkms", _MB + ("steps", f"{_kind} {_mid} {_i}/{_n}"))
-TABLES[("module-build-orchestrator", "dispatch_overhead")] = ("dkms", _MB + ("dispatch_us",))
-TABLES[("module-build-orchestrator", "tail_run")] = ("dkms", _MB + ("tail_run_us",))
-TABLES[("module-build-orchestrator", "tail_block")] = ("dkms", _MB + ("tail_block_us",))
+_MB_TYPED = ("runs", "typed-kernel", "phases", "typed-kernel", "module_build")   # 14.8: the build after the user's upgrade
+for _suffix, _rec, _path in (("", "dkms", _MB), ("-typed", "typed-kernel", _MB_TYPED)):
+    for _kind, _tree in modbuild.TREES.items():
+        for _mid, _role, _n in modbuild.members(_tree):
+            for _i in range(1, _n + 1):
+                TABLES[(f"module-compiler-child{_suffix}", f"{_kind.replace('-', '_')}_{_mid}_step_{_i}")] = (
+                    _rec, _path + ("steps", f"{_kind} {_mid} {_i}/{_n}"))
+    TABLES[(f"module-build-orchestrator{_suffix}", "dispatch_overhead")] = (_rec, _path + ("dispatch_us",))
+    TABLES[(f"module-build-orchestrator{_suffix}", "tail_run")] = (_rec, _path + ("tail_run_us",))
+    TABLES[(f"module-build-orchestrator{_suffix}", "tail_block")] = (_rec, _path + ("tail_block_us",))
+# 14.8: the upgrade the user types and the daily package-list update
+for _aid, _app in (("package-upgrade-typed", "typed-upgrade"), ("package-lists-update", "apt-daily")):
+    for _t in ("run", "block"):
+        TABLES[(_aid, f"{_app.replace('-', '_')}_{_t}")] = (_app, ("runs", _app, "phases", _app, "all", f"batch_{_t}_us"))
 # the tail's CPU budget (D54): the mean over the landings of the tail's CPU, every comm's summed, in µs
-CONSTANTS = {("module-build-orchestrator", "tail_work"): ("dkms", _MB + ("tail_cpu_by_comm_ms",))}
+CONSTANTS = {("module-build-orchestrator", "tail_work"): ("dkms", _MB + ("tail_cpu_by_comm_ms",)),
+             ("module-build-orchestrator-typed", "tail_work"): ("typed-kernel", _MB_TYPED + ("tail_cpu_by_comm_ms",))}
 
 
 def tail_work_us(by_landing):

@@ -102,6 +102,10 @@ def sources():
             ("package-upgrade", P["upgrade"], "upgrade", lambda n: True, ""),
             ("module-build-orchestrator", P["dkms"], "dkms", lambda n: " step " not in n, ""),
             ("module-compiler-child", P["dkms"], "dkms", lambda n: " step " in n, ""),
+            ("package-upgrade-typed", P["typed-upgrade"], "typed-upgrade", lambda n: True, ""),   # 14.8
+            ("module-build-orchestrator-typed", P["typed-kernel"], "typed-kernel", lambda n: " step " not in n, ""),
+            ("module-compiler-child-typed", P["typed-kernel"], "typed-kernel", lambda n: " step " in n, ""),
+            ("package-lists-update", P["apt-daily"], "apt-daily", lambda n: True, ""),
             ("file-indexer", P["tracker"], "tracker", lambda n: True, ""),
             ("cpu-batch (python3)", P["mnist"], "mnist", lambda n: True, ""),
             ("cpu-batch (kdenlive_render)", P["kdenlive"], "kdenlive", lambda n: True, ""),

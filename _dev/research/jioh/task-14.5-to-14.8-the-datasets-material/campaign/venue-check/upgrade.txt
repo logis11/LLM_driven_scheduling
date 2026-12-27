@@ -1,0 +1,19 @@
+timer 6.17 k 9 cpu 26.385 ± 0.998 range 25.25 29.15 run mean,n (1797.76, 14676) block (8.9, 13760) {'6.17.0-1022-azure'} procs {916}
+timer 7.0 k 8 cpu 26.316 ± 0.526 range 25.43 27.23 run mean,n (1661.59, 15838) block (8.14, 14922) {'7.0.0-1020-azure'} procs {915, 916}
+typed 7.0 k 11 cpu 24.11 ± 0.448 range 23.12 24.93 run mean,n (1584.63, 15215) block (7.86, 14416) {'7.0.0-1020-azure'} procs {799}
+timer 7.0 less timer 6.17: -0.068 s (-0.3 %), 95 % interval -4.3 to 3.8 %
+typed 7.0 less timer 7.0: -2.206 s (-8.4 %), 95 % interval -10.8 to -6.0 %
+typed 7.0 less timer 6.17: -2.274 s (-8.6 %), 95 % interval -12.6 to -4.6 %
+user CPU by program, us a job, and its processes; totals 23445875.0 21463909.09090909
+unattended-upgr    timer (2635000.0, 3.0)  typed (0, 0)
+apt                timer (0, 0)  typed (557636.3636363636, 2.0)
+localedef          timer (18516125.0, 18.0)  typed (18797909.09090909, 18.0)
+apt-get            timer (180250.0, 1.0)  typed (0, 0)
+dpkg-preconfigu    timer (174375.0, 4.0)  typed (95272.72727272728, 2.0)
+apt-check          timer (593375.0, 1.0)  typed (641000.0, 1.0)
+frontend           timer (208750.0, 3.0)  typed (243545.45454545456, 3.0)
+apt-config         timer (37250.0, 27.0)  typed (7454.545454545455, 5.0)
+apt-esm-json-ho    timer (0, 0)  typed (16818.18181818182, 4.0)
+apt-extracttemp    timer (26750.0, 2.0)  typed (13000.0, 1.0)
+gzip               timer (195625.0, 18.0)  typed (204090.9090909091, 18.0)
+dpkg               timer (230125.0, 54.875)  typed (237090.9090909091, 31.0)

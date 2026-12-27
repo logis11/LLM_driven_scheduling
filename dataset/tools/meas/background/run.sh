@@ -28,6 +28,8 @@
 #   dejadup   dejadup-incremental — 9.10's Déjà Dup backup campaign (9.10 changelog D8, D112–D118): Déjà Dup 45.2 as
 #             Ubuntu 24.04 packages it making its scheduled weekly incremental, started by its own monitor, of a home
 #             holding Mahoney's set after seven days of Cumulus's change rates, to a loop-mounted drive, in that chroot
+#   mechanisms  14.8's single runs: each candidate of the census of mechanisms once, its CPU total read (mechanisms.sh);
+#             never a repeat
 # Every measured phase is one command pinned to the measured CPU (pin.sh,
 # phase.sh MEAS_PIN=load), observed over the whole phase from the harness CPUs
 # by `perf sched record -a` — with the exec rows that name each process's
@@ -155,7 +157,7 @@ case "$APP" in
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y steamcmd > "$OUT/apt.app.log" 2>&1; rec apt.app.rc "$?"
         STEAMCMD="$( [ -x /usr/games/steamcmd ] && echo /usr/games/steamcmd || command -v steamcmd)"; rec steamcmd.binary "$STEAMCMD"
         rec steamcmd.package "$(dpkg-query -W -f '${Version}' steamcmd 2>/dev/null)" ;;
-  upgrade|dkms|tracker|mnist|mnist-madvise|handbrake|kdenlive|dejadup)
+  upgrade|dkms|tracker|mnist|mnist-madvise|handbrake|kdenlive|dejadup|mechanisms)
         # tracker: util-linux-extra for fincore, the cold start's check (D75; the runner's image lacks it, run #126);
         # mnist, handbrake, kdenlive and dejadup: the same, for the warm start's check (D83); kdenlive and dejadup: 9.5's
         # display and driver tools (probe/apps.sh) and tesseract, which finds the dialogs' buttons in their screenshots
@@ -1434,6 +1436,8 @@ dd_job() {
   df -B1 --output=target,avail "$WORK" > "$OUT/df.dejadup.txt" 2>&1
 }
 
+source "$HERE/mechanisms.sh"   # 14.8's single runs
+
 # ---- the job ----------------------------------------------------------------------
 case "$APP" in
   borg)
@@ -1482,6 +1486,7 @@ case "$APP" in
   handbrake) hb_job ;;
   kdenlive) kd_job ;;
   dejadup) dd_job ;;
+  mechanisms) mech_job ;;
   *) rec error "unknown app $APP" ;;
 esac
 

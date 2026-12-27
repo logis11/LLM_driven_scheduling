@@ -144,6 +144,8 @@ A core file stays only if every program in it is in the lists. Sub-task 14.7 com
 
 The dataset's composition comes anew from the lists and the shapes. What is kept from before is the measured library. The number of core files is no longer set beforehand.
 
+*Amended 2026-12-27 (sub-task 14.9, `_dev/docs/spec/jioh/task-14.9-the-eleven-shapes.md`, decision 4): no existing core file stays. The 39 files this decision kept are replaced by the files one rule of composition gives for all eleven shapes.*
+
 ### 16. The sets outside the core are removed
 
 The 78 sensitivity variants, the five generated grids' 1,560 files and the tuning set's 160 files are removed with the schema change: their definitions, their tools, their manifests, their `make` targets and their tests. The commit before the removal is tagged, so that the dataset the RQ0 runs name can be built again from the tag.

@@ -69,6 +69,8 @@ Every shape is built from the same lists of applications and jobs, the lists cho
 
 *Amended 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decisions 12, 13, 15 and 16): the existing 51 core files do not all stay. A core file stays only if every program in it is in the lists, and the game and Steam are not in the lists. The dataset's composition comes anew from the lists and the shapes, the measured library reused, and the number of core files is not set beforehand. The sensitivity variants, the generated grids and the tuning set are removed.*
 
+*Amended 2026-12-27 (sub-task 14.9, `_dev/docs/spec/jioh/task-14.9-the-eleven-shapes.md`, decisions 1 to 7 and 15): no existing core file stays. All eleven shapes are composed anew by one rule: a situation is the application in front, or none, and the jobs taken from the lists; the starts of the applications and jobs decide what may be in one file, and every combination is a file, each built once with nothing else open and once with the lists' other applications open behind. A shape belongs to a file, and one start is one job.*
+
 ### 8. Results are reported per shape, with no overall average
 
 How often each shape occurs on a real desktop is not known, so no average over shapes is given. The centre of the report is the effect where a waited-for job and a job that can be put off compete; the other shapes are measured as well. The claim is limited to what the shapes show: where what matters is contested the LLM is compared with the rules, and elsewhere with the Linux default.

@@ -18,6 +18,8 @@ export PROBE_OUT="${MEAS_OUT:-/tmp/meas}"
 PROBE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../probe" && pwd)"
 source "$PROBE_DIR/common.sh"
 source "$TOOLS/../pin.sh"
+# 14.8: the build typed in the editor's terminal runs on a CPU of its own, off the editor's physical core
+if [ "$1" = code-terminal ] && ! pin_split_job; then echo "no CPU for the job beside the editor's core" >&2; exit 1; fi
 pin_self_harness
 # 9.11 D4: in a dry job only — a repeat's venue stays as its pool's — every thread's scheduling policy, real-time
 # priority and nice over the job, logged when first seen and on each change (sched/classes.py), on the harness CPUs
@@ -49,6 +51,8 @@ settle_for() {
     thunderbird-send) echo 390 ;;   # D44: its launch work ends ~340 s into a 30 s-settled idle phase (long-phase probe)
     chrome) echo 420 ;;             # D58: that run lands 95–300 s after the window over seven sessions (D51's 270 s
                                     # caught it in one repeat of five); the slice profile guards the rest
+    code-terminal) echo 240 ;;      # 14.8: past code's two launch episodes, the last 150–175 s into a phase opened at 30 s
+                                    # (9.5 D83), so its idle phase and the build open after them
     code) echo 30 ;;                # D53: at its baseline within 10 s of the phase's start — no launch work to settle past
     webrtc) echo 210 ;;             # D54: its call's dense ramp-up episodes end by 170 s, the 240 s cadence holds after
     *) echo "" ;;
@@ -143,6 +147,14 @@ if [ -n "$POSTLAUNCH" ]; then
   if [ -n "$W2" ]; then WID="$W2"; fi
   screenshot after-postlaunch
 fi
+if [ "$DRIVER" = build ]; then
+  # the terminal's shell, by the script VS Code starts it with
+  SHELL_PID=$(pgrep -o -f 'bash --init-file .*shellIntegration-bash.sh'); rec terminal.shell_pid "${SHELL_PID:-none}"
+  if [ -z "$SHELL_PID" ]; then screenshot no-terminal; rec finished_utc "$(date -u +%FT%TZ)"; finish_report; exit 0; fi
+  rec terminal.shell_cmd "$(tr '\0' ' ' < "/proc/$SHELL_PID/cmdline")"
+  taskset -cp "$MEAS_JOB_CPU" "$SHELL_PID" > /dev/null; rec terminal.shell_affinity "$(taskset -p "$SHELL_PID" | sed 's/.*: //')"
+  export SNAP_WITHOUT="$SHELL_PID"
+fi
 rec area "$AREA"
 sleep "$SETTLE"; screenshot after-settle
 snap "$PAT" "" launch
@@ -160,13 +172,19 @@ phase() {
   wait "$perf_pid"; rec "perf.$name.record.rc" "$?"
   snap "$PAT" "" "$name.after"
   screenshot "after-$name"
+  phase_summary "$name"
+  phase_convert "$name"
+}
+
+# phase_convert <name>: a phase's perf data into its two row files
+phase_convert() {
+  local name="$1"
   # --state: each row's switch-out state, the cross-check of the wakeup-row wake (9.5 D39)
   sudo perf sched timehist --state -i "$OUT/perf.$name.data" 2>> "$OUT/perf.$name.log" | gzip > "$OUT/perf.$name.timehist.txt.gz"
   rec "perf.$name.timehist.rc" "${PIPESTATUS[0]}"
   rec "perf.$name.rows_matching" "$(gzip -dc "$OUT/perf.$name.timehist.txt.gz" | grep -cE "$RX" || echo 0)"
   sudo perf sched timehist -w -i "$OUT/perf.$name.data" 2>> "$OUT/perf.$name.log" | grep -E "awakened|wakeup|\bwaker\b|^\s*[0-9]+\.[0-9]+ +\[[0-9]+\] +\S.*\[[0-9/]+\] +awakened" | gzip > "$OUT/perf.$name.wakeups.txt.gz"
   rec "perf.$name.wakeups.rows" "$(gzip -dc "$OUT/perf.$name.wakeups.txt.gz" | wc -l)"
-  phase_summary "$name"
   if [ "$MODE" = dry ]; then gzip -f "$OUT/perf.$name.data"; else rm -f "$OUT/perf.$name.data"; fi
 }
 
@@ -301,6 +319,38 @@ driven_windows() {
   wait $WINDOW_JOBS
 }
 
+# build_phase: the job typed in the editor's terminal (14.8) — perf from a second before the command's Enter to the exit
+# of its make (a dry run: $PLAY s of it). The phase is named play, as every phase that runs with no input is. The shell
+# is moved to the job's CPU before the command is typed, so make and everything under it start there; the snapshots
+# leave the shell's subtree out ($SNAP_WITHOUT), and play.tree holds the whole tree once, 15 s into the build.
+build_outputs() { find /tmp/linux-6.6 -name '.*.cmd' | wc -l; }   # kbuild writes one for every target it reports
+build_phase() {
+  local limit=3600; [ "$MODE" = dry ] && limit="$PLAY"
+  xdotool windowactivate --sync "$WID" 2>/dev/null
+  xdotool type --clearmodifiers --delay 80 "cd /tmp/linux-6.6"; xdotool key --clearmodifiers Return; sleep 2
+  xdotool type --clearmodifiers --delay 80 "make -j8"; sleep 5
+  screenshot before-play
+  rec build.outputs_before "$(build_outputs)"
+  snap "$PAT" "" play.before
+  pin_harness sudo perf sched record -k CLOCK_MONOTONIC -a -o "$OUT/perf.play.data" -- bash -c \
+    "for i in \$(seq 1 300); do p=\$(pgrep -o -x make) && break; sleep 0.1; done; [ -n \"\$p\" ] && timeout $limit tail --pid=\$p -s 0.2 -f /dev/null; sleep 1" > "$OUT/perf.play.log" 2>&1 &
+  local perf_pid=$!
+  sleep 1
+  rec build.enter_us "$(python3 -c 'import time; print(time.monotonic_ns() // 1000)')"
+  xdotool key --clearmodifiers Return
+  sleep 15
+  rec build.affinity "$(taskset -p "$(pgrep -o -x make)" 2>/dev/null | sed 's/.*: //')"
+  SNAP_WITHOUT="" snap "$PAT" "" play.tree; screenshot during-play
+  wait "$perf_pid"; rec perf.play.record.rc "$?"
+  rec build.end_us "$(python3 -c 'import time; print(time.monotonic_ns() // 1000)')"
+  rec build.running_after "$(pgrep -c -x make)"
+  snap "$PAT" "" play.after
+  screenshot after-play
+  rec build.outputs_after "$(build_outputs)"
+  phase_summary play
+  phase_convert play
+}
+
 # window_state: whether this job's recorded-input window is cut and holds events — ok, empty or uncut
 window_state() {
   python3 -c 'import json, sys; w = json.load(open(sys.argv[1]))["windows"].get(sys.argv[2]); print("uncut" if w is None else "ok" if w.get("events") else "empty")' "$STREAMS/windows.json" "$STREAM-r$REPEAT"
@@ -373,6 +423,9 @@ case "$DRIVER" in
     DRV="$(pointer_loop)"
     $PH driven -- bash -c "true"; phase driven "$((DRIVEN + 5))" "$DRV"
     fi ;;
+  build)
+    $PH idle -- bash -c "true"; phase idle "$IDLE" ""
+    sleep 10; build_phase ;;
   none)
     phase play "$PLAY" "" ;;
 esac
@@ -385,6 +438,7 @@ if [ -n "$OP" ]; then
 fi
 fi
 rec window.name_after "$(xdotool getwindowname "$WID" 2>/dev/null | tr -d '\n' | head -c 120)"
+[ -n "${SHELL_PID:-}" ] && kill -HUP "$SHELL_PID" 2>/dev/null
 kill -- "-$APP_PID" 2>/dev/null; sleep 2; kill -9 -- "-$APP_PID" 2>/dev/null; appdef_cleanup; kill "$(cat "$OUT/xvfb.pid")" 2>/dev/null
 rec finished_utc "$(date -u +%FT%TZ)"
 finish_report

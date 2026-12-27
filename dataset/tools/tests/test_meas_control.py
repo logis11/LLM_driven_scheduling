@@ -1,8 +1,10 @@
 """The untraced control's collection tooling (`_dev/docs/spec/jioh/task-9.5-untraced-control.md`)."""
 
 import importlib.util
+import os
 import pathlib
 import re
+import subprocess
 
 MEAS = pathlib.Path(__file__).resolve().parents[1] / "meas"
 
@@ -77,6 +79,36 @@ def test_the_tree_totals_are_kept(tmp_path, monkeypatch):
     snap = snapshot.snapshot("soffice", None)
     assert snap["n_procs"] == 2 and snap["n_threads"] == 4
     assert snap["vol_switches"] == 30 + 2 + 1 + 0 and snap["nonvol_switches"] == 12 + 1
+
+
+def test_a_jobs_subtree_is_left_out_of_the_editors(tmp_path, monkeypatch):
+    # 14.8: the shell of the editor's terminal and every process under it, make's jobs among them
+    for pid, comm, ppid in ((300, "code", 1), (310, "code", 300), (320, "bash", 310), (330, "make", 320), (340, "cc1", 330),
+                            (350, "code", 300)):
+        _process(tmp_path, pid, comm, comm, "/user.slice", {pid: (comm, 10, 5, 0, 1, 1, 0)}, ppid=ppid)
+    monkeypatch.setattr(snapshot, "PROC", str(tmp_path))
+    assert [p["pid"] for p in snapshot.snapshot("^code$", None)["procs"]] == [300, 310, 320, 330, 340, 350]
+    assert [p["pid"] for p in snapshot.snapshot("^code$", None, without=320)["procs"]] == [300, 310, 350]
+
+
+def _split(tmp_path, siblings, nproc=4):
+    top = tmp_path / f"cpu{nproc - 1}" / "topology"
+    top.mkdir(parents=True, exist_ok=True)
+    if siblings is not None:
+        (top / "thread_siblings_list").write_text(siblings + "\n")
+    r = subprocess.run(["bash", "-c", f"source {MEAS}/pin.sh; pin_split_job && echo $MEAS_JOB_CPU $MEAS_HARNESS_CPUS"],
+                       capture_output=True, text=True,
+                       env={"PATH": os.environ["PATH"], "MEAS_NPROC": str(nproc), "MEAS_SYSFS_CPU": str(tmp_path)})
+    return r.returncode, r.stdout.split()
+
+
+def test_the_job_beside_the_load_takes_a_cpu_of_another_core(tmp_path):
+    # 14.8: the build runs off the editor's physical core, and the harness off the build's CPU
+    assert _split(tmp_path, "2-3") == (0, ["0", "1,2"])
+    assert _split(tmp_path, "2,3") == (0, ["0", "1,2"])
+    assert _split(tmp_path, "0,3") == (0, ["1", "0,2"])
+    assert _split(tmp_path, "3") == (0, ["0", "1,2"])
+    assert _split(tmp_path, "0-3")[0] != 0                     # one core: no CPU for the job
 
 
 def _src(*p):

@@ -3,7 +3,7 @@
 # probe (apps.sh) and the campaign (campaign/run.sh). `appdef <app>` installs
 # the application and sets LAUNCH, CLASS (window class/name regex), PAT
 # (process-tree pattern for snapshot.py), RX (comm regex for perf rows),
-# DRIVER (type | pointer | stream | none), STREAM (word | outlook | ie) and,
+# DRIVER (type | pointer | stream | build | none), STREAM (word | outlook | ie) and,
 # for an application with a heavy operation (9.5 follow-ups spec decisions
 # 7–10), OP (the operation name ops_driver.py implements).
 # Requires common.sh sourced and Xvfb running (version checks need a display).
@@ -25,7 +25,7 @@ appdef() {
   STREAM=""; AREA="0,0,0,0"; POSTLAUNCH=""; POSTCLASS=""; OP=""; ALTPRELUDE=""; CTRLPRELUDE=""; KINDS="key,click,drag,wheel"
   BUILD_WANT=""; APP_VERSION=""
   case "$app" in
-    code)
+    code|code-terminal)
       # D69: the build is pinned and gated. `latest` served 1.138.0 through repeat 28 and 1.139.0 from 2026-09-23,
       # whose copilot-runtime process wakes ~50 times a second in the idle phase — a different workload, pooled with
       # the rest unnoticed. update.code.visualstudio.com serves any released version at its own path.
@@ -63,7 +63,19 @@ appdef() {
       KINDS="key"
       POSTLAUNCH="sleep 20; xdotool key ctrl+b; sleep 1; xdotool key ctrl+alt+b; sleep 1; xdotool key ctrl+End"
       # (D63) every key with --clearmodifiers, Escape again and Ctrl+End twice: in D61's window 5 the caret stayed on line 16
-      ALTPRELUDE="xdotool key --clearmodifiers Escape; sleep 1; cp /tmp/index.ts.orig /tmp/project/source/index.ts; code --user-data-dir=/tmp/vscode-data --reuse-window /tmp/project/source/index.ts; sleep 4; xdotool key --clearmodifiers ctrl+alt+shift+r; sleep 8; xdotool key --clearmodifiers Escape; sleep 1; xdotool key --clearmodifiers ctrl+End; sleep 1; xdotool key --clearmodifiers ctrl+End; sleep 1" ;;
+      ALTPRELUDE="xdotool key --clearmodifiers Escape; sleep 1; cp /tmp/index.ts.orig /tmp/project/source/index.ts; code --user-data-dir=/tmp/vscode-data --reuse-window /tmp/project/source/index.ts; sleep 4; xdotool key --clearmodifiers ctrl+alt+shift+r; sleep 8; xdotool key --clearmodifiers Escape; sleep 1; xdotool key --clearmodifiers ctrl+End; sleep 1; xdotool key --clearmodifiers ctrl+End; sleep 1"
+      # 14.8: the same editor, its built-in terminal opened (Ctrl+`) and `make -j8` typed in it — linux-6.6 under
+      # defconfig, the build campaign's corpus (build/run.sh) and the desktop record's (run-typed.sh)
+      if [ "$app" = code-terminal ]; then
+        apt_install flex bison libssl-dev libelf-dev bc xz-utils linux-libc-dev build-essential
+        wget -q --tries=5 --waitretry=15 --retry-connrefused https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz -O /tmp/linux-6.6.tar.xz; rec corpus.wget.rc "$?"
+        rec corpus.sha256 "$(sha256sum /tmp/linux-6.6.tar.xz | cut -d' ' -f1)"
+        tar -xf /tmp/linux-6.6.tar.xz -C /tmp; rec corpus.untar.rc "$?"
+        make -C /tmp/linux-6.6 defconfig > "$OUT/defconfig.log" 2>&1; rec corpus.defconfig.rc "$?"
+        rec gcc.version "$(gcc --version | head -1)"; rec make.version "$(make --version | head -1)"
+        DRIVER=build; STREAM=""; ALTPRELUDE=""; POSTCLASS="$CLASS"
+        POSTLAUNCH="$POSTLAUNCH; sleep 1; xdotool key ctrl+grave; sleep 8"
+      fi ;;
     soffice)
       apt_install libreoffice-writer libreoffice-gtk3; ver soffice --version
       # setup state (design): a large document — 100 pages of running text (≈ 50 000 words) with ten

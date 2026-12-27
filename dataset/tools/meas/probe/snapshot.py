@@ -58,14 +58,16 @@ def matching_roots(pattern):
         read(f"{PROC}/{p}/comm").strip())]
 
 
-def descendants(roots):
-    roots = set(roots)
+def descendants(roots, without=None):
+    """The roots and every process under them; the subtree of `without`, a pid, left out (14.8: the job typed in an
+    editor's terminal, which is not the editor's work)."""
+    roots = set(roots) - {without}
     found = set(roots)
     changed = True
     while changed:
         changed = False
         for p in pids():
-            if p in found:
+            if p in found or p == without:
                 continue
             par = parent(p)
             if par in found:
@@ -103,11 +105,11 @@ def task_counters(pid, tid):
             "wait_ns": int(sched[1]), "slices": int(sched[2]), "vol": vol, "invol": nonvol}
 
 
-def snapshot(pattern, exclude=None):
+def snapshot(pattern, exclude=None, without=None):
     exclude = re.compile(exclude) if exclude else None
     roots = [p for p in matching_roots(pattern)
              if p != os.getpid() and not (exclude and exclude.search(cmdline(p)))]
-    procs = descendants(roots)
+    procs = descendants(roots, without)
     out = {"t_mono": time.monotonic(), "pattern": pattern, "roots": roots,
            "n_procs": len(procs), "n_threads": 0, "cpu_s": 0.0,
            "vol_switches": 0, "nonvol_switches": 0, "procs": []}
@@ -134,7 +136,8 @@ def snapshot(pattern, exclude=None):
 
 
 def main():
-    print(json.dumps(snapshot(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)))
+    without = os.environ.get("SNAP_WITHOUT")
+    print(json.dumps(snapshot(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None, int(without) if without else None)))
 
 
 if __name__ == "__main__":

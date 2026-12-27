@@ -13,7 +13,7 @@ A campaign runs in four stages:
 
 | Tool | Stage | What it is |
 |---|---|---|
-| `pin.sh` | run | sourced by the campaigns' `run.sh` (all but `llm/run.sh`, whose server runs on every CPU): each measured load pinned to one CPU, the harness on the others |
+| `pin.sh` | run | sourced by the campaigns' `run.sh` (all but `llm/run.sh`, whose server runs on every CPU): each measured load pinned to one CPU, the harness on the others; `pin_split_job` takes one more CPU, off the load's physical core, for a job beside the load (`code-terminal`: the build typed in the editor's terminal) |
 | `phase.sh` | run | runs a command inside a named measurement phase, appending its start, end and return code to the phases file |
 | `machine_gate.sh` | run | sourced: stops a job whose runner drew another CPU model before it measures anything |
 | `runner_spec.py` | run | records the runner's spec beside each repeat |

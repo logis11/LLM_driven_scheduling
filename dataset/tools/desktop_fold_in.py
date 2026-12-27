@@ -116,7 +116,10 @@ def fold_program(records, index, entry, spec):
         parent = procs[procs[first["desktop"]]["ppid"]]
     else:   # no counterpart: the record's process the map names as the one the dock starts it under
         parent = procs[first["under"]]
-    return {"root": root, "parent_session": as_session(index, parent, entry), "processes": out}
+    if spec.get("terminal") not in (None, *out):
+        raise SystemExit(f"{entry}: the built-in terminal's host {spec['terminal']} is not one of the entry's processes")
+    return {"root": root, "parent_session": as_session(index, parent, entry), "processes": out,
+            **({"terminal": spec["terminal"]} if spec.get("terminal") else {})}   # the shell's parent (14.8)
 
 
 def fold_job(records, index, roots, job, spec):

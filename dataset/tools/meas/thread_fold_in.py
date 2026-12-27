@@ -68,6 +68,15 @@ from meas.threads.match import keys  # noqa: E402
 from meas.threads.quiet import busy_stretches, next_quiescent  # noqa: E402
 from meas.threads.read import operations, read_batch, read_launch, read_phase  # noqa: E402
 
+def _landed(release, prefix):
+    """The full landings of one application a release holds, as dataset/meas-releases.yaml lists them."""
+    import yaml
+    reg = yaml.safe_load(open(os.path.join(TOOLS, "..", "meas-releases.yaml")))["campaigns"]
+    pat = re.compile(rf"^{re.escape(prefix)}-r(\d+)-full-\d+\.zip$")
+    names = {a["name"] for rels in reg.values() for r in rels if r["release"] == release for a in r["assets"] if pat.match(a["name"])}
+    return sorted(names, key=lambda n: int(pat.match(n).group(1)))
+
+
 # entry -> its release and pool. `exclude`: the landings the pool leaves out, as (repeat, run id) — code's second copy
 # of window 42 (9.5 D66, `pool_runs.py interactive/code --since 566 --exclude 42@36126168885`). `serve`: the
 # input-serving thread's key (D1); the delivering thread is the one the X server wakes most in each repeat.
@@ -77,6 +86,13 @@ ENTRIES = {
                     "landing": "meas-interactive-code-r*-full", "exclude": {(42, "36126168885")}, "repeats": 44,
                     "phases": {"idle": 200.0, "driven": 0.0}, "serve": ("renderer", 0, "code", 0),
                     "kind": "chromium"},
+    # 14.8: VS Code while a build prints in its built-in terminal, no key typed; `short`, the processes it starts and
+    # ends to read the terminal's processes' CPU, joined under the script that starts most of them
+    "code-editor-build-output": {"release": "meas-ci-interactive-2026-12-27", "source": "meas-ci:interactive:2026-12-27",
+                                 "assets": _landed("meas-ci-interactive-2026-12-27", "meas-interactive-code-terminal"),
+                                 "landing": "meas-interactive-code-terminal-r*-full", "exclude": set(), "repeats": 30,
+                                 "phases": {"play": 0.0}, "deliver": ("renderer", 0, "code", 0), "kind": "chromium",
+                                 "short": "cpuUsage.sh"},
     # Writer's main thread delivers and serves its keystrokes (13.2's audit: one thread holds 99.97 % of each
     # keystroke window's CPU); the 14 pooled repeats of `pool-soffice` (9.5), every landing the release holds
     "office-writer": {"release": "meas-ci-2026-09-18", "source": "meas-ci:interactive:2026-09-18",
@@ -304,7 +320,7 @@ def read_landing(D, spec, work):
         phases["job"] = read_batch(D, spec["job_phase"])
     for phase, from_s in ({} if spec.get("batch") else spec["phases"]).items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
-            phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"))
+            phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"), spec.get("short"))
     tkey, prank = keys(list(phases.values()))
     sent = [json.loads(l) for l in open(os.path.join(D, "replay.jsonl")) if l.strip()] \
         if os.path.exists(os.path.join(D, "replay.jsonl")) else []

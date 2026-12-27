@@ -255,6 +255,145 @@ archetypes:
     modeling_notes: >-
       13.3, the correction answering 13.2's audit (`_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`), whose verdict on the entry is defect — of the 84–93 ms of tree CPU charged per keystroke, the renderer's main thread, the input-serving thread, does about 20 ms — with the window rule's two defects, each keystroke's run drawn independently of the gap after it (W1) and a window's bursts of the input-serving thread joined into one run (W2): the compiler reads the entry's recorded threads, the `threads` param — one task per recorded thread, each its own stream from a seed-drawn pooled repeat, the recordings joined at quiescent points; a keystroke's chain from the X server's wake of the main process's main thread to the renderer's main thread's service on `input:` channels, a hop the record does not show placed on the recorded path, every other wake at its recorded time (13.3 changelog D1–D4, D8–D10, D12, D14, D17, D19, D41). Its pattern and its other params describe the pooled repeats and are not compiled (the 13.3 spec, decision 16). Limit (the 13.3 spec, decision 9): a wake from outside the tree keeps its recorded time, so a reply from outside arrives at its recorded time even where the thread that asked was delayed. The pooled model, as compiled before 13.3: Per-application archetype (D2): one task carries the whole process tree merged (D14). A component is its process's role and the thread comm together (D67), so one comm naming a thread of several processes — chrome's Chrome_ChildIOT runs in the GPU process and in each utility process — is several components; a single-process tree's components carry the comm alone. Timer components are per thread comm (D16), each sampled from its measured gap and run quantiles (D17) over the task's lifetime and merged, with the input wakes, into one explicit event stream at compile time (D9); the pooled residual stands for the comms below the coverage cut. Each timer wake is a WAIT on the task's timer channel, woken at its sampled absolute time, with no deadline (D74). Input wakes: a contiguous slice of swell-word-c1 equal to each focus window, at a seed-drawn offset (D18); the slice preserves the recording's burst-and-pause structure. Word streams drive this editor as the nearest recording: no code-editing keystroke dataset with timestamps exists (D4). Sporadic wakes, not carried as components (D43): `renderer/ThreadPoolForeg` (event) in the idle phase, repeats [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44] of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], 0.0253 wakes/s; `utility/code` (event) in the idle phase, repeats [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44] of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], 0.0183 wakes/s. Untraced control (the 9.5 untraced-control spec): six jobs each ran every carried phase twice, traced under `perf sched record` and untraced, read by the 95 % interval of the per-job ratios, untraced over traced; 19 intervals read, about 1.0 differences by chance alone. Perf's effect on the carried values, which stay the traced ones — idle phase: `gpu/Chrome_ChildIOT` run mean 0.884 (0.836–0.932), `renderer/Compositor` run mean 0.948 (0.925–0.970), `utility/libuv-worker` run mean 0.716 (0.639–0.792). The second idle run, 915–1815 s after the first began, differs from the first whichever is traced — the main thread wakes about 7 % less and its runs are about 40 % shorter, the residual's about 70 % shorter — which keeps those ratios from resolving; the first run holds VS Code's launch work, which the carried idle values leave out (D83). Read from 200 s into each run as the carried values are, the first run agrees with the carried pool, every value within 2.1 standard deviations of its spread, and the second differs in the residual's run mean alone, about 35 % longer (0.060–0.066 against 0.046 ms).
 
+  code-editor-build-output:
+    category_source: meas
+    pattern:
+      program:
+        - loop:                    # the pooled components; the recorded threads are compiled
+            - WAIT: timer
+            - RUN: event
+    params:
+      threads:
+        {entry: code-editor-build-output, deliver: [renderer, 0, code, 0], sampling: per-task, source: "meas-ci:interactive:2026-12-27"}
+      components:
+        - comm: "renderer/code"
+          threads: 1
+          wakes_per_s: 54.18
+          gap: {dist: quantiles, p: [10, 11, 14, 185, 4396, 18844, 50112, 50133, 201290, 487328], min: 8, max: 922889, means: [9.978, 10.889, 12.504, 42.756, 1313.217, 12920.088, 38209.145, 50121.613, 83651.471, 313270.242, 502054.834], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 4, 5, 14, 37, 92, 415, 1575, 2948, 7374], min: 3, max: 69284, means: [3.981, 4, 4.894, 7.994, 24.086, 55.634, 225.035, 597.449, 2342.391, 3488.38, 24526.894], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "renderer/Compositor"
+          threads: 1
+          wakes_per_s: 53.921
+          gap: {dist: quantiles, p: [16, 46, 102, 338, 2094, 15784, 17242, 92133, 333047, 476806], min: 10, max: 882350, means: [14.99, 29.087, 66.685, 215.863, 883.498, 8931.252, 16549.162, 42805.719, 181526.394, 410789.059, 480569.583], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [6, 8, 9, 15, 38, 130, 292, 365, 476, 632], min: 4, max: 3125, means: [5.993, 6.971, 8.106, 11.08, 24.872, 71.84, 219.273, 325.744, 410.027, 527.613, 725.932], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "utility/code"
+          threads: 12
+          wakes_per_s: 48.272
+          gap: {dist: quantiles, p: [9, 11, 12, 16, 62, 14921, 75740, 133068, 200264, 250685], min: 4, max: 583543, means: [8.541, 10.229, 11.484, 13.998, 26.609, 2051.767, 40926.56, 101867.166, 171176.163, 202949.401, 306304.668], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 5, 6, 8, 20, 76, 172, 211, 321, 2411], min: 3, max: 17061, means: [3.95, 4.627, 5.125, 6.725, 12.008, 39.913, 111.369, 191.337, 242.274, 1016.654, 2856.554], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "gpu/VizCompositorTh"
+          threads: 1
+          wakes_per_s: 40.537
+          gap: {dist: quantiles, p: [53, 95, 168, 378, 3221, 16114, 17266, 134793, 469037, 480918], min: 10, max: 970707, means: [47.983, 69.063, 129.329, 273.966, 1125.288, 12042.82, 16563.556, 49785.846, 289690.858, 474883.386, 488084.356], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [18, 22, 24, 29, 51, 88, 300, 454, 1110, 5787], min: 4, max: 13257, means: [16.216, 20.03, 23.244, 26.798, 38.334, 65.647, 198.625, 369.158, 536.788, 4322.546, 6456.141], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "gpu/Chrome_ChildIOT"
+          threads: 1
+          wakes_per_s: 24.219
+          gap: {dist: quantiles, p: [46, 65, 520, 3337, 15927, 16972, 97350, 288002, 474046, 481540], min: 18, max: 970674, means: [34.383, 57.453, 150.005, 1774.058, 11310.03, 16461.298, 28212.295, 181553.912, 399577.53, 477751.164, 488169.827], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [11, 14, 15, 20, 28, 37, 44, 49, 77, 104], min: 4, max: 2696, means: [9.374, 12.522, 14.695, 17.551, 23.653, 32.769, 40.319, 45.998, 58.619, 85.273, 122.687], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "renderer/Chrome_ChildIOT"
+          threads: 1
+          wakes_per_s: 8.8729
+          gap: {dist: quantiles, p: [24, 30, 36, 53, 16989, 50920, 362919, 676418, 1343473, 2244207], min: 10, max: 4636764, means: [23.05, 27.132, 33.028, 43.644, 1224.212, 46825.296, 140742.54, 504508.305, 930755.306, 1622316.749, 2673701.295], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [10, 14, 16, 20, 27, 45, 57, 67, 91, 131], min: 4, max: 1902, means: [8.718, 12.564, 14.604, 17.49, 23.213, 35.412, 50.066, 61.832, 74.299, 106.145, 153.991], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "utility/libuv-worker"
+          threads: [4, 5]
+          wakes_per_s: 8.6611
+          gap: {dist: quantiles, p: [7, 10, 11, 13, 14, 17, 4172, 494678, 3484667, 4373235], min: 3, max: 5009502, means: [5.223, 9.442, 10.847, 11.745, 13.536, 15.472, 57.056, 185853.307, 1698850.674, 3739992.188, 4594228.161], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [3, 4, 4, 5, 6, 7, 12, 14, 20, 37], min: 3, max: 3332, means: [3, 3.684, 4, 4.663, 5.356, 6.508, 8.493, 13.129, 15.799, 25.004, 66.565], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "code"
+          threads: [4, 28]
+          wakes_per_s: 8.6267
+          gap: {dist: quantiles, p: [13, 20, 26, 374, 16927, 130431, 385120, 575869, 970413, 1444603], min: 5, max: 2430522, means: [11.284, 16.515, 23.182, 116.63, 9219.642, 55131.641, 237278.465, 470322.537, 725765.952, 1123269.891, 1656204.289], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [5, 7, 16, 42, 59, 138, 164, 193, 293, 601], min: 4, max: 4443, means: [4.973, 6.371, 11.554, 32.603, 50.148, 97.455, 149.225, 175.197, 236.706, 388.335, 1236.539], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "renderer/ThreadPoolForeg"
+          threads: [3, 5]
+          wakes_per_s: 8.1032
+          gap: {dist: quantiles, p: [8, 10, 11, 12, 238, 101016, 455582, 698425, 1260535, 1834240], min: 4, max: 3577674, means: [5.919, 9.881, 10.641, 11.436, 56.335, 30065.243, 241613.148, 547077.062, 930546.215, 1461485.534, 2109066.331], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 4, 4, 5, 15, 166, 210, 299, 20533, 40137], min: 3, max: 52250, means: [3.996, 4, 4, 4.529, 8.024, 87.242, 185.184, 233.849, 3979.266, 33581.55, 42567.153], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "Chrome_IOThread"
+          threads: 1
+          wakes_per_s: 7.2351
+          gap: {dist: quantiles, p: [41, 48, 52, 69, 12775, 89707, 490869, 809107, 1474754, 2378517], min: 20, max: 4786466, means: [36.79, 45.21, 50.272, 58.108, 5793.301, 31888.134, 241457.855, 633595.601, 1059936.633, 1756501.498, 2840860.203], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [19, 21, 23, 26, 34, 41, 50, 59, 74, 97], min: 9, max: 2208, means: [16.935, 19.862, 21.493, 24.511, 30.172, 37.239, 44.188, 53.712, 64.643, 81.553, 282.585], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "residual"
+          comms: ["utility/Chrome_ChildIOT", "libuv-worker", "cpuUsage.sh", "utility/V8Worker", "gpu/code", "cat", "sleep", "sh", "sed", "renderer/ThreadPoolServi", "V8Worker", "utility/DelayedTaskSche", "CacheThread_Blo", "utility/ThreadPoolForeg", "DelayedTaskSche", "ThreadPoolSingl", "utility/PerfettoTrace", "utility/ThreadPoolServi", "ThreadPoolServi", "ThreadPoolForeg", "renderer/PerfettoTrace", "gpu/ThreadPoolServi", "gpu/PerfettoTrace", "PerfettoTrace", "renderer/DedicatedWorker"]
+          threads: [1618, 2600]
+          wakes_per_s: 9.5484
+          gap: {dist: quantiles, p: [8, 14, 19, 42, 263, 118249, 361973, 546407, 953524, 1477544], min: 4, max: 3212130, means: [6.815, 12.046, 16.351, 32.666, 113.739, 40212.693, 218253.614, 444435.533, 699296.688, 1115704.662, 1714171.967], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [5, 7, 8, 19, 29, 70, 316, 1173, 2012, 3013], min: 3, max: 46635, means: [4.101, 5.705, 7.207, 12.141, 23.855, 39.609, 194.747, 710.386, 1729.686, 2244.876, 6639.277], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        # 10 comms cover 96.5 % of 272.2 timer-caused wakes/s (D16, target 95 %); the rest pooled as `residual`
+        - comm: "utility/code"
+          channel: event
+          threads: [11, 12]
+          wakes_per_s: 76.278
+          gap: {dist: quantiles, p: [8, 9, 10, 12, 18, 52, 1862, 2499, 463927, 1297980], min: 4, max: 3958424, means: [7.778, 8.85, 9.802, 11.161, 13.828, 31.934, 553.466, 1946.756, 112987.469, 748544.337, 1663745.857], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 4, 5, 6, 12, 26, 54, 110, 215, 4296], min: 3, max: 16952, means: [4, 4, 4.961, 5.21, 9.2, 14.397, 38.881, 75.442, 142.715, 1258.582, 4674.95], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "cpuUsage.sh"
+          channel: event
+          threads: [11244, 13072]
+          wakes_per_s: 73.419
+          gap: {dist: quantiles, p: [24, 25, 27, 30, 150, 214, 1222, 1291, 2701, 3868855], min: 10, max: 5994989, means: [22.023, 24.813, 25.819, 28.409, 115.377, 172.778, 906.046, 1251.382, 1501.093, 1043862.311, 3888222.497], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [8, 9, 10, 12, 15, 189, 305, 321, 375, 1434], min: 3, max: 3922, means: [7.26, 8.09, 9.103, 11.414, 12.905, 121.587, 218.408, 311.842, 337.512, 793.758, 1523.259], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "cat"
+          channel: event
+          threads: [19115, 22743]
+          wakes_per_s: 13.902
+          gap: {dist: quantiles, p: [1272, 1287, 1298, 1325, 1451, 1993, 2588, 3586, 3864827, 3899695], min: 274, max: 6001112, means: [1262.318, 1280.99, 1293.249, 1311.514, 1360.544, 1910.161, 2156.687, 2874.99, 786095.359, 3876115.487, 3985653.762], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [1060, 1072, 1079, 1092, 1113, 1141, 1176, 1209, 1373, 1619], min: 56, max: 3355, means: [1051.059, 1067.377, 1075.618, 1085.819, 1102.324, 1126.05, 1155.674, 1189.438, 1254.699, 1455.699, 1770.113], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "renderer/Compositor"
+          channel: event
+          threads: 1
+          wakes_per_s: 2.1245
+          gap: {dist: quantiles, p: [16, 49, 103, 362, 1760, 15570, 1047835, 3831410, 8867093, 18323603], min: 7, max: 54920542, means: [14.645, 29.396, 74.047, 226.186, 796.269, 7079.446, 246035.734, 2147687.149, 4968441.484, 11385130.051, 23143552.609], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [6, 8, 9, 17, 34, 118, 277, 342, 432, 562], min: 3, max: 972, means: [3.934, 7.145, 8.475, 12.367, 24.046, 63.342, 207.879, 306.39, 379.067, 468.82, 628.13], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "renderer/code"
+          channel: event
+          threads: 1
+          wakes_per_s: 1.9374
+          gap: {dist: quantiles, p: [10, 11, 13, 416, 8281, 50261, 1958422, 3850862, 4975151, 9043191], min: 7, max: 26688567, means: [9.91, 10.961, 11.893, 123.806, 2696.927, 22756.804, 863497.67, 2988879.303, 4170186.348, 5869883.024, 11274614.795], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 4, 5, 16, 41, 101, 465, 2149, 3179, 7916], min: 3, max: 50727, means: [3.432, 4, 4.497, 9.016, 27.628, 57.791, 239.688, 935.623, 2513.439, 3800.46, 23882.943], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        - comm: "residual"
+          channel: event
+          comms: ["sh", "gpu/VizCompositorTh", "utility/V8Worker", "gpu/Chrome_ChildIOT", "code", "renderer/Chrome_ChildIOT", "renderer/ThreadPoolForeg", "Chrome_IOThread", "sed", "ps", "sleep", "which", "utility/Chrome_ChildIOT", "libuv-worker", "utility/libuv-worker", "utility/DelayedTaskSche", "gpu/code", "V8Worker", "renderer/ThreadPoolServi", "utility/ThreadPoolForeg", "DelayedTaskSche", "ThreadPoolForeg", "utility/ThreadPoolServi", "ThreadPoolServi", "utility/PerfettoTrace", "ThreadPoolSingl", "CacheThread_Blo", "PerfettoTrace", "gpu/ThreadPoolServi", "gpu/PerfettoTrace", "renderer/PerfettoTrace", "renderer/DedicatedWorker"]
+          threads: [2011, 2349]
+          wakes_per_s: 7.774
+          gap: {dist: quantiles, p: [7, 11, 17, 46, 389, 2651, 19489, 1009678, 3830584, 3866495], min: 3, max: 4925235, means: [5.479, 9.852, 13.874, 29.176, 175.888, 1193.855, 8873.763, 281991.665, 1859516.706, 3842153.909, 3919482.046], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+          run: {dist: quantiles, p: [4, 6, 7, 15, 43, 169, 1514, 1765, 14137, 15924], min: 3, max: 46332, means: [3.904, 4.546, 6.618, 9.8, 28.603, 93.402, 553.49, 1603.957, 6979.157, 14644.53, 23578.507], sampling: per-iteration, source: "meas-ci:interactive:2026-12-27"}
+        # 5 comms cover 95.6 % of 175.4 wakes/s of other origins, queued on the event channel (D16 per channel); the rest pooled as its `residual`
+    lifetime: segment-bound
+    binding_params: []
+    scalable: []
+    validation_stats:
+      referee: meas-ci
+      run: "interactive:2026-12-27, repeats [17, 21, 22, 27, 33, 36, 39, 40, 44, 50, 60, 64, 65, 69, 74, 75, 81, 95, 97, 98, 99, 111, 119, 123, 124, 131, 134, 147, 149, 155], runs 52053315092, 52058161013, 52067678652"
+      stats: ["CPU share over the build mean 0.0673 (+-1.5 %), 0.0641–0.0758 over the repeats",
+              "wakes/s 437.2–458.3; the build 1391–1620 s",
+              "with the terminal open and nothing running 0.0040–0.0068",
+              "about 44 % of the CPU is the processes VS Code starts and ends to read the terminal's processes' CPU: some 35,000 a build in the three repeats read, `cpuUsage.sh` and the `cat` it runs once per process the most"]
+      scope: >-
+        One observation (sub-task 14.8): Visual Studio Code 1.138.0 (vendor .deb) in `code-editor`'s own state — the
+        TypeScript project sindresorhus/got at 64f21e2a open on source/index.ts, `--disable-gpu`, Xvfb 1280×800 — with
+        `make -j8` of linux-6.6's defconfig typed in its built-in terminal and its output printed there, from 1 s
+        before Enter to 1 s after make's exit. No key is typed after it. The application's process tree is pinned to
+        one CPU of a GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel 7.0.0-1020-azure), the terminal's
+        shell and the build to one other that shares no physical core with it, so the build prints at the rate of one
+        CPU's work. 30 same-machine repeats under the machine gate, all valid; the stability rule holds on all 52
+        values. Values are this software on this machine, not desktop truth (9.5 D10).
+    modeling_notes: >-
+      The compiler reads the entry's recorded threads, the `threads` param, as `code-editor`'s (13.3 D1-D4, D8-D10):
+      one task per recorded thread, each its own stream from a seed-drawn pooled repeat, the recordings joined at
+      quiescent points, every wake off a keystroke's chain at its recorded time. The entry records one phase, the
+      build's, and plays it over its whole lifetime. The other params describe the pooled repeats and are not
+      compiled. VS Code reads its terminal's process tree while the terminal prints, at most once every 5 s
+      (`childProcessMonitor.ts`, `InactiveThrottleDuration`, tag 1.138.0): `which ps`, `ps`, then `cpuUsage.sh`, which
+      runs `cat` on each process's `/proc/<pid>/stat`, waits a second and does so again. One process of the tree, the
+      terminal's host, starts them all; the script works through its list one process at a time, so they are joined
+      into one recorded thread of that host, `cpuUsage.sh`, runnable while any of them is (docs/data-contracts.md §4:
+      a thread of a process started mid-run names its nearest listed ancestor). Not carried: typing while a build
+      prints, which was not measured, so a file binds this entry only where no input window falls on it; a job that
+      prints less than a build, or whose process tree is another size.
+
   mail-client:
     category_source: meas
     pattern:

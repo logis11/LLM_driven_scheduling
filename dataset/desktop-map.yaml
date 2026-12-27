@@ -22,6 +22,8 @@
 #   `gnome-shell` (sub-task 14.5, "The applications from the dock").
 #   A session entry's recorded process is the session process `session.measured` names.
 #   `under` names, for a first process with no counterpart, the record's process the dock starts it under.
+#   `terminal` names the process that starts the shells of the program's built-in terminal, where the entry replays it:
+#   a job typed there takes it as its start's first process in place of one of its own (14.8).
 #   `outside: true` marks a process the record places outside the program's subtree: its parent is the record's.
 #
 # tables: for each library entry compiled from tables, one task one process — its counterpart in `record`, and where
@@ -83,6 +85,41 @@ programs:
         cmdline: "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=3756"
         parent: utility:node.mojom.NodeService#1
 
+  code-editor-build-output:   # 14.8: VS Code with a terminal open, the build typed in it; the terminal's host the first NodeService
+    record: job-build-editor-a
+    terminal: utility:node.mojom.NodeService#0
+    processes:
+      main#0: {desktop: 28702}
+      zygote#0: {desktop: 28708, parent: main#0}
+      zygote#1: {desktop: 28709, parent: main#0}
+      gpu-process#0: {desktop: 28741, parent: main#0}
+      renderer#0: {desktop: 28782, parent: zygote#1}
+      utility:network.mojom.NetworkService#0: {desktop: 28746, parent: main#0}
+      utility:node.mojom.NodeService#0: {desktop: 28946, parent: main#0}
+      utility:node.mojom.NodeService#1: {desktop: 28867, parent: main#0}
+      utility:node.mojom.NodeService#2: {desktop: 28832, parent: main#0}
+      utility:node.mojom.NodeService#3: {desktop: 28813, parent: main#0}
+      utility:node.mojom.NodeService#4: {desktop: 28831, parent: main#0}
+      main:copilot-linux-x64/index.js#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3747"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login"
+        parent: utility:node.mojom.NodeService#3
+      main:tsse#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3829"
+        cmdline: "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --useInferredProjectPerProjectRoot --enableTelemetry --cancellationPipeN"
+        parent: utility:node.mojom.NodeService#4
+      main:tsse#1:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3828"
+        cmdline: "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --serverMode partialSemantic --useInferredProjectPerProjectRoot --disabl"
+        parent: utility:node.mojom.NodeService#4
+      main:typingsInstaller.js#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3844"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/typingsInstaller.js --globalTypingsCacheLocation /home/runner/.cache/typescript/6.0 --enableTelemetry --typesM"
+        parent: main:tsse#0
+      main:jsonServerMain#0:
+        census: "meas-interactive-code-r1-dry-37605116943 pid 3879"
+        cmdline: "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=3756"
+        parent: utility:node.mojom.NodeService#4
   mail-client:
     record: app-mail-client-dock-second
     processes:

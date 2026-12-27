@@ -87,6 +87,9 @@ def sources():
             out.append((arch, main, app, lambda n: not n.startswith("idle "), "phases but idle"))
         else:
             out.append((arch, main, app, lambda n: True, ""))
+    out.append(("code-editor-build-output", os.path.join(REPO, "_dev", "research", "jioh", "task-14.5-to-14.8-the-datasets-material",
+                                                         "campaign", "editor-terminal", "results", "pooled.json"),
+                "code-terminal", lambda n: True, ""))   # 14.8
     from meas.desktop.fold_in import IDS as IDS98
     for app, arch in IDS98.items():
         out.append((arch, cr.pool_98(app), app, lambda n: True, ""))

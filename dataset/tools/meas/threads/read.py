@@ -150,11 +150,12 @@ def _waker_kind(wcomm, wpid, pids):
 INPUT_COMMS = frozenset(HARNESS_COMMS) - frozenset(X_SERVER_COMMS)
 
 
-def wakeups(D, phase, pids):
+def wakeups(D, phase, pids, joined=None):
     """wakee tid -> sorted [(t, waker kind, waker tid, injected)] for every wakee of the tree; the waker tid is -1
     outside it. `injected` (D17): a wake by the measurement's own input — a harness process's of the driver's
     channel, or the X server's where the last wake of that X server thread before it was a harness process's
-    (campaign/analyze.py's chain walk, its first hop: the X server relays)."""
+    (campaign/analyze.py's chain walk, its first hop: the X server relays). `joined` (join_short's): each joined
+    process's wakes are its joined thread's, the ones among them left out."""
     path = os.path.join(D, f"perf.{phase}.wakeups.txt.gz")
     out = collections.defaultdict(list)
     x_last = {}   # X server tid -> the comm of its last waker
@@ -173,10 +174,15 @@ def wakeups(D, phase, pids):
             wcomm = wm.group(1) if wm else waker.strip()
             if km.group(1) in X_SERVER_COMMS:
                 x_last[ktid] = wcomm
-            if kpid not in pids:
-                continue
             wtid = int(wm.group(2)) if wm else -1
             wpid = (int(wm.group(3)) if wm.group(3) else wtid) if wm else -1
+            if joined:
+                if wpid in joined and kpid in joined:
+                    continue
+                ktid, kpid = joined.get(kpid, (ktid, kpid))
+                wtid, wpid = joined.get(wpid, (wtid, wpid))
+            if kpid not in pids:
+                continue
             kind = _waker_kind(wcomm, wpid, pids)
             injected = (kind == "harness" and km.group(1) in DRIVER_COMMS) or \
                 (kind == "x" and x_last.get(wtid) in INPUT_COMMS)
@@ -184,6 +190,48 @@ def wakeups(D, phase, pids):
     for v in out.values():
         v.sort()
     return out
+
+
+def join_short(D, phase, procs, segments, comm):
+    """14.8: the processes a phase's tree starts and ends between its snapshots, joined into one thread named `comm` of
+    the process that starts them (docs/data-contracts.md §4: a thread of a process started mid-run names its nearest
+    listed ancestor). The joined thread is runnable while any of them is, from a process's fork or wake to its
+    switch-out, and blocks when none is. Returns (the rows, theirs under the joined thread; pid -> (thread, process) of
+    each joined process; the forks by which a listed process starts one, as wakes of the joined thread)."""
+    from meas.build import analyze as _build
+    from meas.campaign.analyze import forked
+    path = os.path.join(D, f"perf.{phase}.forks.txt.gz")
+    pid_of = {r.tid: r.pid for r in segments}
+    forks, _exits = _build.load_forks(path)
+    short = forked(path, set(pid_of) | set(procs)) - set(pid_of) - set(procs)
+    rows, _span, _extra = load_rows(os.path.join(D, f"perf.{phase}.timehist.txt.gz"), short, keep_comms=True)
+    if not rows:
+        return segments, {}, []
+    starts = [(t, pid_of.get(p, p), p, c) for t, p, _pc, c, _cc in forks if c in short and pid_of.get(p, p) in procs]
+    owners = {pid for _t, pid, _p, _c in starts}
+    if len(owners) != 1:   # one thread stands for them, so one process must start them
+        raise SystemExit(f"{D}: {len(owners)} processes of the tree start the {phase} phase's short-lived ones")
+    owner, thread = owners.pop(), min(short)
+    born = {c: t for t, _p, _pc, c, _cc in forks}
+    last, spans = {}, []   # each row's runnable span: from its wake, its fork or, preempted before, its last switch-out
+    for r in rows:
+        p = last.get(r.tid)
+        ready = min(r.t_wake, born.get(r.tid, r.t_wake)) if p is None else p.t_end if p.state[:1] == "R" else r.t_wake
+        spans.append((min(ready, r.t_in), r.t_end))
+        last[r.tid] = r
+    end, breaks = None, []   # the instants at which none is runnable: each block's start
+    for a, b in sorted(spans):
+        if end is not None and a > end + 2 * EPS:
+            breaks.append(end)
+        end = b if end is None else max(end, b)
+    out = []
+    for i, r in enumerate(rows):
+        later = rows[i + 1].t_in if i + 1 < len(rows) else None
+        k = bisect.bisect_left(breaks, r.t_end - EPS)
+        blocks = later is None or (k < len(breaks) and breaks[k] < later)
+        out.append(r._replace(tid=thread, pid=owner, comm=comm, state="S" if blocks else "R", t_wake=spans[i][0]))
+    joined = {pid: (thread, owner) for pid in short}
+    return sorted(segments + out, key=lambda r: r.t_in), joined, [(t, p) for t, _pid, p, _c in starts]
 
 
 Stretch = collections.namedtuple("Stretch", "tid ready t_in t_end cpu waker waker_tid segs injected stateless",
@@ -291,10 +339,11 @@ def _segment_index(st):
     return [a for a, _b in st.segs], before
 
 
-def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium", census=None):
+def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium", census=None, short=None):
     """The phase thread by thread: {procs, threads, t0, t1, odd} with threads tid -> {pid, comm, stretches: [...]},
     each stretch {ready, t_in, cpu, waker, sends}, times µs from the phase's read start (`read_from_s` past the
-    capture's first row), the waker a tid within the tree, an outside kind, or None."""
+    capture's first row), the waker a tid within the tree, an outside kind, or None. `short` (14.8): the name the
+    tree's short-lived processes are joined under (join_short)."""
     procs = tree(D, phase, kind_rule, census)
     # D20: in the operation phase, the processes the snapshots never see are also admitted by the landing's own
     # pattern (`report.json`'s `rx`, campaign/analyze.py's load_rows), as the campaign reads them: Kdenlive's
@@ -326,7 +375,10 @@ def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium", census=None):
                 p["kind"] = p["comm"]
             # the operation it first runs in (D20): the last trigger at or before its first run
             p["op"] = max(bisect.bisect_right(triggers, first[pid] + EPS) - 1, 0) if triggers else None
-    ph = _read(D, phase, procs, segments, c0 + read_from_s, c1, None)
+    joined, starts = None, []
+    if short:
+        segments, joined, starts = join_short(D, phase, procs, segments, short)
+    ph = _read(D, phase, procs, segments, c0 + read_from_s, c1, None, joined=joined, starts=starts)
     for tid, th in ph["threads"].items():   # an operation's own process's threads under the comm they end with
         if procs.get(th["pid"], {}).get("transient"):
             th["comm"] = last.get(tid, th["comm"])
@@ -421,11 +473,15 @@ def read_batch(D, phase):
     return ph
 
 
-def _read(D, phase, procs, segments, t0, c1, stop, since=None):
+def _read(D, phase, procs, segments, t0, c1, stop, since=None, joined=None, starts=()):
     pids = set(procs)
     # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is
     # anchored at its run before the read's start; the read keeps the stretches whose first schedule-in is in it
-    whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids), since)
+    wakes = wakeups(D, phase, pids, joined)
+    if joined:   # the forks that start the joined thread's work, the parent's hand-offs to it
+        thread = next(iter(joined.values()))[0]
+        wakes[thread] = sorted(wakes.get(thread, []) + [(t, "tree", parent, False) for t, parent in starts])
+    whole, odd_all = attach_wakers(stretches(segments), wakes, since)
     whole, folded = fold_resumes(whole)
     odd_all["resumes folded"] = folded
     keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS and (stop is None or s.t_in < stop)]

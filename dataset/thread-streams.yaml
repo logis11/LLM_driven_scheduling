@@ -1731,6 +1731,637 @@ entries:
     release: threads-code-editor-2026-11-29
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:interactive:2026-09-25
+  code-editor-build-output:
+    assets:
+    - bytes: 7338798
+      name: threads-code-editor-build-output-r01.json.gz
+      phases:
+        play: 1453383470
+      repeat: 1
+      sha256: 6a0e375073f4aa4c3a2cc231f9bde3b978b82824df925ae7e99922ca6b0b5773
+    - bytes: 7607247
+      name: threads-code-editor-build-output-r02.json.gz
+      phases:
+        play: 1525108915
+      repeat: 2
+      sha256: 0860d816c63e6a818c91dca836f1678a255174c41888e58ad504ed447de590db
+    - bytes: 7209989
+      name: threads-code-editor-build-output-r03.json.gz
+      phases:
+        play: 1427790849
+      repeat: 3
+      sha256: ae301039bc411b9193a34ce1531aadb2d36bcc2315c4bb859883f8973810bfa3
+    - bytes: 7488228
+      name: threads-code-editor-build-output-r04.json.gz
+      phases:
+        play: 1478630208
+      repeat: 4
+      sha256: 3b0ca7d83e8ffb6a779f1e7aae645fd040abc994a0aa52d07f3f368bd0461f2c
+    - bytes: 7599419
+      name: threads-code-editor-build-output-r05.json.gz
+      phases:
+        play: 1511069020
+      repeat: 5
+      sha256: 0d1d817ab6ceb14fc7b964421d0f8cd1c45de8bc385d6769ebd4301988e78a19
+    - bytes: 7624367
+      name: threads-code-editor-build-output-r06.json.gz
+      phases:
+        play: 1552695462
+      repeat: 6
+      sha256: b16bf0f1107b90a368c9e140a4569600c1bf2252cfc256897448125e5db7b16e
+    - bytes: 7129003
+      name: threads-code-editor-build-output-r07.json.gz
+      phases:
+        play: 1390768595
+      repeat: 7
+      sha256: bb0d7acf72e70de3caa509cfeff59551d293ff4fd3e317f5d56c3ff47da0e19d
+    - bytes: 7494911
+      name: threads-code-editor-build-output-r08.json.gz
+      phases:
+        play: 1517464521
+      repeat: 8
+      sha256: 08708dc389a070be64ede42b83ce6c9fda0cc06c1c1960f0cebc58f8be28ba96
+    - bytes: 7309653
+      name: threads-code-editor-build-output-r09.json.gz
+      phases:
+        play: 1440001729
+      repeat: 9
+      sha256: 1e2a971bdcea199dfc79bd4010b2eee9c65255142ac0263faa28987e28b99733
+    - bytes: 7320253
+      name: threads-code-editor-build-output-r10.json.gz
+      phases:
+        play: 1452202620
+      repeat: 10
+      sha256: b68f74f67e3cea48c8ef964d73d748c668d4b40b6e4cb63a0492902b13bea04f
+    - bytes: 7225140
+      name: threads-code-editor-build-output-r11.json.gz
+      phases:
+        play: 1427412836
+      repeat: 11
+      sha256: 3621420b60dae46ae7c4d62c89149ca3688402f38a53f7317dd7a55a390f0685
+    - bytes: 7691315
+      name: threads-code-editor-build-output-r12.json.gz
+      phases:
+        play: 1557100289
+      repeat: 12
+      sha256: a055063fb512fdc2efed8837733a014c72e6036b46897e0f1b97a963f26c4415
+    - bytes: 7637337
+      name: threads-code-editor-build-output-r13.json.gz
+      phases:
+        play: 1542084900
+      repeat: 13
+      sha256: 4d8df5107f935ce1e820c1fc8fe2095aefab7f4410bfa6472450dbb38e62e7b8
+    - bytes: 7335256
+      name: threads-code-editor-build-output-r14.json.gz
+      phases:
+        play: 1433004229
+      repeat: 14
+      sha256: 6378d1353b993f0923fe567d525d2d7a032ae9016f71eb2010e575f584471d71
+    - bytes: 7344524
+      name: threads-code-editor-build-output-r15.json.gz
+      phases:
+        play: 1442815370
+      repeat: 15
+      sha256: 9194c0894ff9ef6cf3468222ad74fd6d964261138bf603c092ed55b6dec7433c
+    - bytes: 7240951
+      name: threads-code-editor-build-output-r16.json.gz
+      phases:
+        play: 1443216876
+      repeat: 16
+      sha256: fc84f95f3c5c1ee471ac058374c617f13764ec840879e093f1b93e837456e3d6
+    - bytes: 8002047
+      name: threads-code-editor-build-output-r17.json.gz
+      phases:
+        play: 1604768374
+      repeat: 17
+      sha256: 11943e67f47ec27f8e0304066e4609bc6faab067a9002ce64df54e4bfc727442
+    - bytes: 7163392
+      name: threads-code-editor-build-output-r18.json.gz
+      phases:
+        play: 1430406100
+      repeat: 18
+      sha256: 829db79f267a3c54568b33191d64a8664900f2fdef4b152b47276b1cca4ca910
+    - bytes: 7311626
+      name: threads-code-editor-build-output-r19.json.gz
+      phases:
+        play: 1453236992
+      repeat: 19
+      sha256: e8300e48494d82cd32bfc0930354beb1f899c418c4ac796a0f0c2338151f2fc6
+    - bytes: 7318927
+      name: threads-code-editor-build-output-r20.json.gz
+      phases:
+        play: 1458411084
+      repeat: 20
+      sha256: 721d199c55c0be137b1991b7a56a96b629f9944ce5fefa9b204f9b80dfe74e67
+    - bytes: 7307016
+      name: threads-code-editor-build-output-r21.json.gz
+      phases:
+        play: 1440230487
+      repeat: 21
+      sha256: a20d946b85b27f5d370fd74740f14b247d0d8c2dba4386fff3b2637ccaa8b72e
+    - bytes: 7244954
+      name: threads-code-editor-build-output-r22.json.gz
+      phases:
+        play: 1425408970
+      repeat: 22
+      sha256: aab1b1c20de05c12b84f3276675ddba6d2dddb7d9496b62e8fc995b6f261cb5d
+    - bytes: 7358880
+      name: threads-code-editor-build-output-r23.json.gz
+      phases:
+        play: 1451831145
+      repeat: 23
+      sha256: aebef60d6f34705916d29904b87a67df37e55a1db65ccfa03447cac3895b3720
+    - bytes: 7489275
+      name: threads-code-editor-build-output-r24.json.gz
+      phases:
+        play: 1494477292
+      repeat: 24
+      sha256: 44fe06e86c8a6310cb31f124ef8258ce962893fb132b97ba4921a44921cabfb2
+    - bytes: 7278043
+      name: threads-code-editor-build-output-r25.json.gz
+      phases:
+        play: 1444021180
+      repeat: 25
+      sha256: 077f29f1d4eb0dc0a8712700155a34d5615da9fc50d5e77d91856883e14bb643
+    - bytes: 7204301
+      name: threads-code-editor-build-output-r26.json.gz
+      phases:
+        play: 1428780365
+      repeat: 26
+      sha256: 77a736700d68471ba2710095e5291909925ba97f815e0497299a56f9cea3c9ef
+    - bytes: 7341201
+      name: threads-code-editor-build-output-r27.json.gz
+      phases:
+        play: 1462810365
+      repeat: 27
+      sha256: aa7574e155c806889d5f54a8af9de8af0bde8ee28db8bf1ddc6b2e36d7184012
+    - bytes: 7236636
+      name: threads-code-editor-build-output-r28.json.gz
+      phases:
+        play: 1447422876
+      repeat: 28
+      sha256: 2270c59c96bd81a2e6731801de859093e0b8f222c390b7811b6bebc21b8589c5
+    - bytes: 8044057
+      name: threads-code-editor-build-output-r29.json.gz
+      phases:
+        play: 1619978322
+      repeat: 29
+      sha256: 63448c238e2d80ea25b9a5af9f119e434a1a78cfd87b3402d3037c0aa6256d3f
+    - bytes: 7538158
+      name: threads-code-editor-build-output-r30.json.gz
+      phases:
+        play: 1532100589
+      repeat: 30
+      sha256: c38facac2bda2e94501954da63264c4c4b53de9f77ce79f87a61dfb220839975
+    keys:
+    - - gpu-process
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - gpu-process
+      - 0
+      - PerfettoTrace
+      - 0
+    - - gpu-process
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - gpu-process
+      - 0
+      - VizCompositorTh
+      - 0
+    - - gpu-process
+      - 0
+      - code
+      - 0
+    - - main
+      - 0
+      - CacheThread_Blo
+      - 0
+    - - main
+      - 0
+      - Chrome_IOThread
+      - 0
+    - - main
+      - 0
+      - DelayedTaskSche
+      - 0
+    - - main
+      - 0
+      - PerfettoTrace
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - main
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - main
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 0
+    - - main
+      - 0
+      - ThreadPoolSingl
+      - 1
+    - - main
+      - 0
+      - V8Worker
+      - 0
+    - - main
+      - 0
+      - V8Worker
+      - 1
+    - - main
+      - 0
+      - V8Worker
+      - 2
+    - - main
+      - 0
+      - code
+      - 0
+    - - main
+      - 0
+      - code
+      - 1
+    - - main
+      - 0
+      - libuv-worker
+      - 0
+    - - main
+      - 0
+      - libuv-worker
+      - 1
+    - - main
+      - 0
+      - libuv-worker
+      - 2
+    - - main
+      - 0
+      - libuv-worker
+      - 3
+    - - main:copilot-linux-x64/index.js
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main:jsonServerMain
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main:jsonServerMain
+      - 0
+      - V8Worker
+      - 0
+    - - main:jsonServerMain
+      - 0
+      - V8Worker
+      - 1
+    - - main:jsonServerMain
+      - 0
+      - V8Worker
+      - 2
+    - - main:jsonServerMain
+      - 0
+      - code
+      - 0
+    - - main:tsse
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main:tsse
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - main:typingsInstaller.js
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - main:typingsInstaller.js
+      - 0
+      - code
+      - 0
+    - - renderer
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - renderer
+      - 0
+      - Compositor
+      - 0
+    - - renderer
+      - 0
+      - DedicatedWorker
+      - 0
+    - - renderer
+      - 0
+      - PerfettoTrace
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 2
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 3
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 4
+    - - renderer
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - renderer
+      - 0
+      - code
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolForeg
+      - 1
+    - - utility:network.mojom.NetworkService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - Chrome_ChildIOT
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - DelayedTaskSche
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - PerfettoTrace
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - ThreadPoolServi
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - V8Worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - V8Worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 0
+      - V8Worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 0
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - code
+      - 1
+    - - utility:node.mojom.NodeService
+      - 0
+      - cpuUsage.sh
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+      - libuv-worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - Chrome_ChildIOT
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - DelayedTaskSche
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - PerfettoTrace
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - ThreadPoolServi
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - V8Worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - V8Worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 1
+      - V8Worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 1
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - code
+      - 1
+    - - utility:node.mojom.NodeService
+      - 1
+      - libuv-worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - Chrome_ChildIOT
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - DelayedTaskSche
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - PerfettoTrace
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - ThreadPoolServi
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - V8Worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - V8Worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 2
+      - V8Worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 2
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - code
+      - 1
+    - - utility:node.mojom.NodeService
+      - 2
+      - code
+      - 2
+    - - utility:node.mojom.NodeService
+      - 2
+      - libuv-worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 2
+      - libuv-worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 2
+      - libuv-worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 2
+      - libuv-worker
+      - 3
+    - - utility:node.mojom.NodeService
+      - 3
+      - Chrome_ChildIOT
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - DelayedTaskSche
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - PerfettoTrace
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - ThreadPoolServi
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - V8Worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - V8Worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 3
+      - V8Worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 3
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 3
+      - code
+      - 1
+    - - utility:node.mojom.NodeService
+      - 4
+      - Chrome_ChildIOT
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - DelayedTaskSche
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - PerfettoTrace
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - ThreadPoolServi
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - V8Worker
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - V8Worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 4
+      - V8Worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 4
+      - code
+      - 0
+    - - utility:node.mojom.NodeService
+      - 4
+      - code
+      - 1
+    lasting:
+    - - gpu-process
+      - 0
+    - - main
+      - 0
+    - - main:copilot-linux-x64/index.js
+      - 0
+    - - main:jsonServerMain
+      - 0
+    - - main:tsse
+      - 0
+    - - main:tsse
+      - 1
+    - - main:typingsInstaller.js
+      - 0
+    - - renderer
+      - 0
+    - - utility:network.mojom.NetworkService
+      - 0
+    - - utility:node.mojom.NodeService
+      - 0
+    - - utility:node.mojom.NodeService
+      - 1
+    - - utility:node.mojom.NodeService
+      - 2
+    - - utility:node.mojom.NodeService
+      - 3
+    - - utility:node.mojom.NodeService
+      - 4
+    - - zygote
+      - 0
+    - - zygote
+      - 1
+    release: threads-code-editor-build-output-2026-12-27
+    repo: logis11/LLM_driven_scheduling
+    source: meas-ci:interactive:2026-12-27
   compositor-shell:
     assets:
     - bytes: 16766

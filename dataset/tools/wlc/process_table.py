@@ -192,18 +192,25 @@ def build(timeline, instances, desktop=None, lists=None):
         else:
             if "anchor" not in job:
                 raise ValueError(f"{iid}: entry {entry['id']!r} has no start in dataset/desktop.yaml")
-            anchor = job["anchor"]
+            anchor, chain = job["anchor"], job["chain"]
             if "session" in anchor:
                 parent = session_proc(anchor["session"])
             else:
-                owners = apps.get(anchor["entry"]) or []
+                # the editor by any of its application's library entries (14.8: VS Code while a build prints)
+                own = next(e["library"] for e in lists.values()
+                           if e["kind"] == "applications" and anchor["entry"] in e["library"])
+                owners = [(a, o) for a in own for o in apps.get(a) or ()]
                 if len(owners) != 1:
                     raise ValueError(f"{iid}: typed in {anchor['entry']}'s built-in terminal, which the file holds "
                                      f"{len(owners)} times")
-                parent = owners[0][2][anchor["process"]]
+                (arch_e, owner), = owners
+                parent = owner[2][anchor["process"]]
+                host = desktop["programs"][arch_e].get("terminal")
+                if host is not None:   # an entry that replays the terminal's host lists it: the start's first process
+                    parent, chain = owner[2][host], chain[1:]
             t_start = 0 if start.get("where") in TYPED else task["arrive"]
             t_end = parent.t_depart if "entry" in anchor else None   # an editor's terminal closes with the editor
-            for c in job["chain"]:
+            for c in chain:
                 parent = add(None, parent, c, t_start, t_end)
             first = add(("rec", iid), parent, job["first"], task["arrive"])
         roots = [r for r in recorded if "parent" not in r] if recorded else []

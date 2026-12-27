@@ -390,3 +390,26 @@ def test_a_job_inside_a_longer_process_takes_the_wake_in_it_over_one_from_before
 def types_seg(tid, t_in, t_end, state):
     from meas.build.analyze import Seg
     return Seg(t_in, t_in, t_end, (t_end - t_in) * 1000, "a", tid, tid, state, 3)
+
+
+def test_a_phases_short_lived_processes_are_one_thread_of_the_process_that_starts_them(tmp_path):
+    # 14.8: `sh` (20), forked by the listed process 10, forks `cat` (21) and waits for it, sleeps, then forks `cat` (22);
+    # one thread of 10's, runnable while either is, two stretches, its CPU theirs
+    import gzip
+    from meas.build.analyze import Seg
+    from meas.threads import read
+    row = lambda t, comm, tid, delay, run, state: f"  {t:.6f} [0003]  {comm}[{tid}]   0.000  {delay:.3f}  {run:.3f}  {state}\n"
+    fork = lambda t, pc, p, cc, c: f" {t:.6f}: sched:sched_process_fork: comm={pc} pid={p} child_comm={cc} child_pid={c}\n"
+    with gzip.open(tmp_path / "perf.play.timehist.txt.gz", "wt") as f:
+        f.write(row(1.001, "code", 10, 0, 1.0, "S") + row(1.003, "sh", 20, 1.0, 2.0, "S") + row(1.007, "cat", 21, 0.5, 4.0, "Z")
+                + row(1.008, "sh", 20, 0.0, 1.0, "S") + row(2.009, "sh", 20, 0.0, 1.0, "S") + row(2.012, "cat", 22, 0.2, 3.0, "Z"))
+    with gzip.open(tmp_path / "perf.play.forks.txt.gz", "wt") as f:
+        f.write(fork(1.0005, "code", 10, "code", 20) + fork(1.0025, "sh", 20, "sh", 21) + fork(2.0085, "sh", 20, "sh", 22))
+    listed = {10: {"comm": "code", "kind": "main", "cmd": ""}}
+    rows = [read.load_rows(str(tmp_path / "perf.play.timehist.txt.gz"), {10})[0]][0]
+    out, joined, starts = read.join_short(str(tmp_path), "play", listed, rows, "cpuUsage.sh")
+    mine = [r for r in out if r.comm == "cpuUsage.sh"]
+    assert {(r.tid, r.pid) for r in mine} == {(20, 10)} and set(joined) == {20, 21, 22} and starts == [(1.0005, 10)]
+    st = read.stretches(mine)[20]
+    assert [round(s.cpu * 1000, 3) for s in st] == [7.0, 4.0] and [len(s.segs) for s in st] == [3, 2]
+    assert sum(r.run for r in mine) == 11.0

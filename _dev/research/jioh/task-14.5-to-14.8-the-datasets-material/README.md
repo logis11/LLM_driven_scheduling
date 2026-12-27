@@ -301,6 +301,27 @@ Each candidate run once on the CI runner, its unit's `ExecStart` as `records/cen
 
 The five jobs measured in full, chosen with 인지오 on 2026-12-27: the upgrade the user types, the upgrade the user types that brings a kernel, "Back Up Now", `apt-daily` and snapd's refresh. The method is `campaign/method.md`.
 
+| Job | Library entry | Repeats | CPU total |
+|---|---|---|---|
+| `apt upgrade` the user types | `package-upgrade-typed` | 11 | 24.110 s ±1.86 % |
+| the module build after it | `module-build-orchestrator-typed`, `module-compiler-child-typed` | 21 | 223.497 s ±1.51 % |
+| "Back Up Now" | `incremental-backup-button` | 12 | 214.400 s ±0.80 % |
+| `apt-daily` | `package-lists-update` | 24 | 8.617 s ±3.79 % |
+| snapd's refresh | `snap-refresh` | 9 | 8.645 s ±1.32 % |
+
+"Back Up Now" and snapd's refresh replay their recorded threads; the others are compiled from their tables. The raw records are the release `meas-ci-background-2026-12-27`, the threads `threads-incremental-backup-button-2026-12-27` and `threads-snap-refresh-2026-12-27`.
+
+### VS Code while a build prints
+
+The method is `campaign/editor-terminal/method.md`; the entry `code-editor-build-output`, which replays its recorded threads, written by `campaign/editor-terminal/library_entry.py`. 30 repeats: 6.73 % of one CPU over the build, ±1.5 %, against 0.5 % with the terminal open and nothing running.
+
+- About 44 % of it draws nothing: while the terminal prints, VS Code reads its processes' CPU at most once every 5 s (`src/vs/platform/terminal/node/childProcessMonitor.ts`, tag 1.138.0) with `ps` and `cpuUsage.sh`, which runs `cat` once per process. These processes are joined into one thread of the terminal's host.
+- The desktop record's 7.6 % is another machine's, its build on several CPUs, and leaves `cpuUsage.sh` out.
+- Not measured: typing while a build prints.
+- `campaign/lone-replay/editor_build.py` compiles the entry with the build typed in its terminal: the editor's CPU is the record's over the same slice, and the build stands under the terminal's host.
+
+The raw records are the release `meas-ci-interactive-2026-12-27`, the threads `threads-code-editor-build-output-2026-12-27`.
+
 ### The starts on the desktop
 
 | Job | Chain | Values |

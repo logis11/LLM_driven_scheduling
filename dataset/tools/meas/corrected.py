@@ -159,6 +159,10 @@ SCOPE_STATED = {
 
 INTERACTIVE = {"code-editor", "office-writer", "mail-client", "web-browser", "image-editor", "video-editor"}
 
+# the entries measured after 13.3 that replay their recorded threads from the first (14.8): no merged model of them was
+# audited or corrected, so their text claims neither
+REPLAYED_AS_MEASURED = {"incremental-backup-button", "snap-refresh", "code-editor-build-output"}
+
 LIMIT = ("Limit (the 13.3 spec, decision 9): a wake from outside the tree keeps its recorded time, so a reply from "
          "outside arrives at its recorded time even where the thread that asked was delayed.")
 

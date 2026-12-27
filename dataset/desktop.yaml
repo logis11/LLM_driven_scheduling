@@ -752,6 +752,122 @@ programs:
         policy: normal
         from: measurement meas-interactive-code-r1-dry-37605116943 pid 3879
         parent: utility:node.mojom.NodeService#1
+  code-editor-build-output:
+    root: main#0
+    parent_session: 1706
+    processes:
+      main#0:
+        name: code
+        cmdline: /usr/share/code/code
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28702
+      zygote#0:
+        name: code
+        cmdline: /usr/share/code/code --type=zygote --no-zygote-sandbox
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28708
+        parent: main#0
+      zygote#1:
+        name: code
+        cmdline: /usr/share/code/code --type=zygote
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28709
+        parent: main#0
+      gpu-process#0:
+        name: code
+        cmdline: /usr/share/code/code --type=gpu-process --ozone-platform=wayland --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --gpu-preferences=WAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAQAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708988185955192
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28741
+        parent: main#0
+      renderer#0:
+        name: code
+        cmdline: /usr/share/code/code --type=renderer --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/usr/share/code/resources/app --enable-sandbox --enable-blink-features=HighlightAPI --max-active-webgl-contexts=32 --ozone-platform=wayland --disable-blink-features=FontMatchingCTMigration, --lang=en-US --num-raster-threads=2 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1797742879233886 --launch-time-ticks=1966861536 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708990060038890 --vscode-window-config=vscode:b7029f0a-ac8f-4862-8d83-36dee7a8cc97
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28782
+        parent: zygote#1
+      utility:network.mojom.NetworkService#0:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708989122997041
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28746
+        parent: main#0
+      utility:node.mojom.NodeService#0:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708994745248135
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28946
+        parent: main#0
+      utility:node.mojom.NodeService#1:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --dns-result-order=ipv4first --experimental-network-inspection --inspect-port=0 --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708993808206286
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28867
+        parent: main#0
+      utility:node.mojom.NodeService#2:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708992871164437
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28832
+        parent: main#0
+      utility:node.mojom.NodeService#3:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708990997080739
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28813
+        parent: main#0
+      utility:node.mojom.NodeService#4:
+        name: code
+        cmdline: /usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=28726 --enable-crash-reporter=5e0ab132-79f0-4a97-ab37-3234ae2c5f62,no_channel --user-data-dir=/home/desktop-user/.config/Code --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --cors-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --fetch-schemes=vscode-webview,vscode-file,vscode-remote-resource,vscode-managed-remote-resource --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,10109289161304397764,4500855524681378212,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,GlobalShortcutsPortal,GlobalShortcutsPortalPreferredTrigger,PdfUseShowSaveFilePicker,UpdateCompositorMemoryPolicyOnScreenChange --disable-features=CalculateNativeWinOcclusion,DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2560041392883241078,7038880596138081079,4 --trace-process-track-uuid=3190708991934122588
+        nice: 0
+        policy: normal
+        from: desktop job-build-editor-a pid 28831
+        parent: main#0
+      main:copilot-linux-x64/index.js#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copilot-linux-x64/index.js --headless --no-auto-update --log-level info --stdio --no-auto-login
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3747
+        parent: utility:node.mojom.NodeService#3
+      main:tsse#0:
+        name: null
+        cmdline: /usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --useInferredProjectPerProjectRoot --enableTelemetry --cancellationPipeN
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3829
+        parent: utility:node.mojom.NodeService#4
+      main:tsse#1:
+        name: null
+        cmdline: /usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/node_modules/typescript/lib/tsserver.js --serverMode partialSemantic --useInferredProjectPerProjectRoot --disabl
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3828
+        parent: utility:node.mojom.NodeService#4
+      main:typingsInstaller.js#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/typingsInstaller.js --globalTypingsCacheLocation /home/runner/.cache/typescript/6.0 --enableTelemetry --typesM
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3844
+        parent: main:tsse#0
+      main:jsonServerMain#0:
+        name: null
+        cmdline: /usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=3756
+        nice: 0
+        policy: normal
+        from: measurement meas-interactive-code-r1-dry-37605116943 pid 3879
+        parent: utility:node.mojom.NodeService#4
+    terminal: utility:node.mojom.NodeService#0
   mail-client:
     root: thunderbird-bin#0
     parent_session: 1706

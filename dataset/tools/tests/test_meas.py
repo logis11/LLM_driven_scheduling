@@ -771,7 +771,12 @@ def test_every_corrected_entry_states_the_correction_and_the_audit_verdict_it_an
     lib = yaml.safe_load(text)["archetypes"]
     replayed = {e["params"]["threads"]["entry"].split("-kdenlive_render")[0]
                 for e in lib.values() if (e.get("params") or {}).get("threads")}
-    assert replayed == set(corrected.CORRECTED)   # every replayed entry, and no other
+    # every replayed entry, and no other: corrected, or replayed since it was measured, which claims no correction
+    assert not set(corrected.CORRECTED) & corrected.REPLAYED_AS_MEASURED
+    assert replayed == set(corrected.CORRECTED) | corrected.REPLAYED_AS_MEASURED
+    for aid in corrected.REPLAYED_AS_MEASURED:
+        said = lib[aid]["modeling_notes"] + lib[aid]["validation_stats"]["scope"]
+        assert "recorded threads" in said and "Corrected in 13.3" not in said and "13.2's audit" not in said, aid
     for aid in corrected.CORRECTED:
         notes = lib[aid]["modeling_notes"]
         # the verdict first, then what the compiler reads with the changelog's numbers

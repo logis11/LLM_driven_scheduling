@@ -260,14 +260,28 @@ def fold_resumes(by_tid):
     return out, n
 
 
-def _offset_in(st, t):
-    """CPU µs the stretch had run before instant t (t clamped into the stretch)."""
-    acc = 0.0
-    for a, b in st.segs:
+def _offset_in(st, t, index=None):
+    """CPU µs the stretch had run before instant t (t clamped into the stretch). `index`, from _segment_index, spares
+    the scan from the stretch's start: one stretch of the backup's holds hundreds of thousands of segments (14.8)."""
+    acc, segs = 0.0, st.segs
+    if index is not None:
+        starts, before = index
+        k = max(0, bisect.bisect_left(starts, t) - 2)   # two back: rounding can overlap neighbours by a microsecond
+        acc, segs = before[k], segs[k:k + 3]
+    for a, b in segs:
         if t <= a:
             break
         acc += min(t, b) - a
     return us(acc)
+
+
+def _segment_index(st):
+    """(each segment's start, the CPU before each) of a stretch, summed in the scan's own order."""
+    before, acc = [], 0.0
+    for a, b in st.segs:
+        before.append(acc)
+        acc += b - a
+    return [a for a, _b in st.segs], before
 
 
 def read_phase(D, phase, read_from_s=0.0, kind_rule="chromium", census=None):
@@ -419,6 +433,7 @@ def _read(D, phase, procs, segments, t0, c1, stop):
     starts = {tid: [s.t_in for s in sts] for tid, sts in whole.items()}
     sends = collections.defaultdict(list)   # (waker tid, its read index) -> [(offset µs, wakee tid, wakee read index)]
     waker_of = {}                           # (tid, read index) -> the waker as the read gives it
+    indexed = {}                            # (waker tid, its stretch) -> _segment_index, of the long ones
     for tid, ks in keep.items():
         for i, k in enumerate(ks):
             s = whole[tid][k]
@@ -435,7 +450,10 @@ def _read(D, phase, procs, segments, t0, c1, stop):
             if ws[j].t_end + EPS < s.ready:
                 odd["waker not running at its wakeup"] += 1
             waker_of[(tid, i)] = s.waker_tid
-            sends[(s.waker_tid, new_index[(s.waker_tid, j)])].append((_offset_in(ws[j], s.ready), tid, i))
+            if len(ws[j].segs) > 16 and (s.waker_tid, j) not in indexed:
+                indexed[(s.waker_tid, j)] = _segment_index(ws[j])
+            sends[(s.waker_tid, new_index[(s.waker_tid, j)])].append(
+                (_offset_in(ws[j], s.ready, indexed.get((s.waker_tid, j))), tid, i))
     threads = {}
     for tid, ks in keep.items():
         rows = []

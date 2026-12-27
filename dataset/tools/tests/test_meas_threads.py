@@ -357,3 +357,20 @@ def test_the_session_s_processes_are_the_ones_its_census_names_for_the_program(t
         7: {"comm": "gnome-shell", "kind": "gnome-shell", "cmd": "/usr/bin/gnome-shell --headless"}}
     with pytest.raises(SystemExit):
         tree(str(tmp_path), "steady", "comm", census="tracker-miner-fs")
+
+
+def test_the_offset_in_a_stretch_reads_the_same_through_its_index():
+    # 14.8: the backup's stretches of hundreds of thousands of segments, read without a scan from their start
+    import random
+    import types
+    from meas.threads import read
+    rng, t, segs = random.Random(1), 1000.0, []
+    for _ in range(400):
+        a = t + rng.choice([0.0, 1e-6, 0.0004, -1e-6])
+        b = round(a + rng.choice([4e-6, 0.0002, 0.01]), 6)
+        segs.append((round(a, 6), b))
+        t = b
+    st = types.SimpleNamespace(segs=segs)
+    index = read._segment_index(st)
+    at = [x for s in segs for x in s] + [rng.uniform(999.99, t + 0.01) for _ in range(3000)]
+    assert all(read._offset_in(st, x, index) == read._offset_in(st, x) for x in at)

@@ -377,7 +377,7 @@ def validity(family, dirs, entry):
         print(f"   r{k}: {'ok' if not notes else '; '.join(notes)}{''.join(f' ({x})' for x in info)}")
     if len(dbs) > 1:
         what = ("SteamCMD app builds, upgrade and DKMS change sets, MNIST installed sets or HandBrake streams" if family == "background" else "ClamAV signature databases")
-        print(f"   {what} differ across repeats: {sorted(dbs)}"); bad += 1
+        print(f"   {what} differ across repeats: {sorted(dbs, key=str)}"); bad += 1
     if len(origins) > 1:
         print(f"   origin counts differ across repeats: {sorted(origins)}"); bad += 1
     return bad

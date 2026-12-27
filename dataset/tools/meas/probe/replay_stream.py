@@ -67,7 +67,7 @@ def main():
     last_seg = None
     cur = pos({"x": rw // 2, "y": rh // 2})
     n_key = 0
-    with open(args.out, "w") as log:
+    with open(args.out, "w", buffering=1) as log:   # line by line: a build that ends stops the replay (14.9)
         for i, ev in enumerate(events):
             gap = ev["gap_ms"] if (ev["gap_ms"] is not None and ev["seg"] == last_seg) else (0 if last_seg is None else args.seg_gap_ms)
             last_seg = ev["seg"]

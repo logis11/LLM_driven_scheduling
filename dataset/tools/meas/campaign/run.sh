@@ -351,7 +351,7 @@ build_phase() {
   rec build.affinity "$(taskset -p "$(pgrep -o -x make)" 2>/dev/null | sed 's/.*: //')"
   SNAP_WITHOUT="" snap "$PAT" "" "$name.tree"; screenshot "during-$name"
   wait "$perf_pid"; rec "perf.$name.record.rc" "$?"
-  if [ -n "$drv_pid" ]; then pkill -INT -f "replay_stream.py $OUT/stream-build.jsonl"; wait "$drv_pid"; fi   # the log is closed on SIGINT
+  if [ -n "$drv_pid" ]; then pkill -TERM -f "replay_stream.py $OUT/stream-build.jsonl"; wait "$drv_pid"; fi   # its log is written line by line
   rec build.end_us "$(python3 -c 'import time; print(time.monotonic_ns() // 1000)')"
   rec build.running_after "$(pgrep -c -x make)"
   snap "$PAT" "" "$name.after"

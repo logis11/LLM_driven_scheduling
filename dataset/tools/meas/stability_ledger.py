@@ -98,7 +98,6 @@ def sources():
             ("compiler-child", P["build"], None,
              lambda n: n.startswith("object-job ") or n.endswith(" CPU per process"), ""),
             ("file-archiver", P["7z"], "7z", lambda n: True, ""),
-            ("game-download, game-download-idle", P["steamcmd"], "steamcmd", lambda n: True, "one job, two entries"),
             ("package-upgrade", P["upgrade"], "upgrade", lambda n: True, ""),
             ("module-build-orchestrator", P["dkms"], "dkms", lambda n: " step " not in n, ""),
             ("module-compiler-child", P["dkms"], "dkms", lambda n: " step " in n, ""),

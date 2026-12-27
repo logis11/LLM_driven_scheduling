@@ -221,3 +221,246 @@
    zstd               meas {'0/normal': 5}   desktop -
    names the desktop alone holds: ['aarch64-linux-g']
 
+== the upgrade the user types (run 52050554341, repeat 24), the desktop's in a terminal; desktop: 124 snapshot(s)
+   10_linux           meas -   desktop {'0/normal': 1}
+   aarch64-linux-g    meas -   desktop {'0/normal': 74}
+   apparmor.postin    meas -   desktop {'0/normal': 1}
+   apparmor_parser    meas -   desktop {'0/normal': 7}
+   apt                meas {'0/normal': 2}   desktop {'0/normal': 1}
+   apt-check          meas {'19/normal': 1}   desktop -
+   apt-config         meas {'0/normal': 5}   desktop -
+   apt-esm-json-ho    meas {'0/normal': 4}   desktop -
+   apt-extracttemp    meas {'0/normal': 1}   desktop -
+   as                 meas -   desktop {'0/normal': 1}
+   awk                meas {'0/normal': 2}   desktop -
+   cat                meas {'0/normal': 3}   desktop -
+   cc1                meas -   desktop {'0/normal': 66}
+   chmod              meas {'0/normal': 1}   desktop -
+   cpio               meas -   desktop {'0/normal': 1}
+   cut                meas {'0/normal': 1}   desktop -
+   deb-systemd-inv    meas -   desktop {'0/normal': 2}
+   depmod             meas -   desktop {'0/normal': 3}
+   dirname            meas {'0/normal': 1}   desktop -
+   dkms               meas -   desktop {'0/normal': 7}
+   dkms_autoinstal    meas -   desktop {'0/normal': 1}
+   dpkg               meas {'0/normal': 26, '19/normal': 5}   desktop {'0/normal': 4}
+   dpkg-deb           meas {'0/normal': 24}   desktop {'0/normal': 9}
+   dpkg-divert        meas {'0/normal': 2}   desktop -
+   dpkg-preconfigu    meas {'0/normal': 2}   desktop -
+   dpkg-query         meas {'0/normal': 1}   desktop -
+   dpkg-split         meas {'0/normal': 4}   desktop -
+   dracut-install     meas -   desktop {'0/normal': 2}
+   echo               meas {'0/normal': 1}   desktop -
+   expr               meas {'0/normal': 4}   desktop -
+   find               meas {'0/normal': 1}   desktop -
+   frontend           meas {'0/normal': 3}   desktop {'0/normal': 3}
+   grep               meas {'0/normal': 513}   desktop -
+   grub-mkconfig      meas -   desktop {'0/normal': 1}
+   gzip               meas {'0/normal': 18}   desktop {'0/normal': 7}
+   http               meas -   desktop {'0/normal': 1}
+   id                 meas {'0/normal': 4}   desktop -
+   initramfs-tools    meas -   desktop {'0/normal': 2}
+   ischroot           meas {'0/normal': 4}   desktop -
+   ldconfig.real      meas {'0/normal': 1}   desktop -
+   libc-bin.postin    meas {'0/normal': 2}   desktop -
+   libc6:amd64.pos    meas {'0/normal': 3}   desktop -
+   libfprint-2-2.p    meas -   desktop {'0/normal': 1}
+   linux-headers-7    meas -   desktop {'0/normal': 1}
+   linux-image-7.0    meas -   desktop {'0/normal': 2}
+   linux-modules-7    meas -   desktop {'0/normal': 1}
+   locale             meas {'0/normal': 4}   desktop -
+   locale-gen         meas {'0/normal': 4}   desktop {'0/normal': 2}
+   localedef          meas {'0/normal': 18}   desktop {'0/normal': 7}
+   locales.config     meas {'0/normal': 13}   desktop -
+   locales.config.    meas {'0/normal': 13}   desktop -
+   locales.postins    meas {'0/normal': 8}   desktop {'0/normal': 1}
+   locales.postrm     meas {'0/normal': 1}   desktop -
+   locales.prerm      meas {'0/normal': 1}   desktop -
+   make               meas -   desktop {'0/normal': 6}
+   man-db.postinst    meas {'0/normal': 1}   desktop -
+   mandb              meas {'0/normal': 1}   desktop -
+   md5sum             meas {'0/normal': 1}   desktop -
+   mkdir              meas -   desktop {'0/normal': 1}
+   mkinitramfs        meas -   desktop {'0/normal': 5}
+   mktemp             meas {'0/normal': 1}   desktop -
+   mv                 meas {'0/normal': 1}   desktop -
+   perl               meas {'0/normal': 2}   desktop -
+   preinst            meas {'0/normal': 12}   desktop -
+   py3compile         meas -   desktop {'0/normal': 1}
+   python3-netplan    meas -   desktop {'0/normal': 1}
+   python3.12         meas -   desktop {'0/normal': 1}
+   rm                 meas {'0/normal': 6}   desktop -
+   run-parts          meas -   desktop {'0/normal': 2}
+   sed                meas {'0/normal': 21}   desktop -
+   sh                 meas {'0/normal': 20}   desktop {'0/normal': 95}
+   sleep              meas -   desktop {'0/normal': 17}
+   snapd.postinst     meas -   desktop {'0/normal': 1}
+   sort               meas {'0/normal': 6}   desktop -
+   stty               meas {'0/normal': 8}   desktop -
+   systemctl          meas -   desktop {'0/normal': 2}
+   systemd-tty-ask    meas -   desktop {'0/normal': 2}
+   tar                meas {'0/normal': 4}   desktop -
+   test               meas {'0/normal': 2}   desktop -
+   touch              meas {'0/normal': 1}   desktop -
+   tr                 meas {'0/normal': 4}   desktop -
+   ubuntu-pro-clie    meas -   desktop {'0/normal': 1}
+   uname              meas {'0/normal': 2}   desktop -
+   update-initramf    meas -   desktop {'0/normal': 2}
+   update-motd-upd    meas {'0/normal': 1}   desktop -
+   whiptail           meas {'0/normal': 4}   desktop -
+   zstd               meas -   desktop {'0/normal': 1}
+   names the desktop alone holds: ['10_linux', 'aarch64-linux-g', 'apparmor.postin', 'apparmor_parser', 'as', 'cc1', 'cpio', 'deb-systemd-inv', 'depmod', 'dkms', 'dkms_autoinstal', 'dracut-install', 'grub-mkconfig', 'http', 'initramfs-tools', 'libfprint-2-2.p', 'linux-headers-7', 'linux-image-7.0', 'linux-modules-7', 'make', 'mkdir', 'mkinitramfs', 'py3compile', 'python3-netplan', 'python3.12', 'run-parts', 'sleep', 'snapd.postinst', 'systemctl', 'systemd-tty-ask', 'ubuntu-pro-clie', 'update-initramf', 'zstd']
+
+== the module build after the user's upgrade (run 52050554341, repeat 24), the desktop's after one typed in a terminal; desktop: 124 snapshot(s)
+   aarch64-linux-g    meas -   desktop {'0/normal': 74}
+   as                 meas {'0/normal': 1413}   desktop {'0/normal': 1}
+   awk                meas {'0/normal': 6}   desktop -
+   cat                meas {'0/normal': 8}   desktop -
+   cc1                meas {'0/normal': 1602}   desktop {'0/normal': 66}
+   cmp                meas {'0/normal': 1}   desktop -
+   cp                 meas {'0/normal': 12}   desktop -
+   cut                meas {'0/normal': 51}   desktop -
+   date               meas {'0/normal': 1}   desktop -
+   depmod             meas {'0/normal': 1}   desktop {'0/normal': 1}
+   dirname            meas {'0/normal': 286}   desktop -
+   dkms               meas {'0/normal': 390}   desktop {'0/normal': 7}
+   find               meas {'0/normal': 10}   desktop -
+   fixdep             meas {'0/normal': 200}   desktop -
+   gendwarfksyms      meas {'0/normal': 5}   desktop -
+   getconf            meas {'0/normal': 3}   desktop -
+   grep               meas {'0/normal': 294}   desktop -
+   head               meas {'0/normal': 2}   desktop -
+   id                 meas {'0/normal': 2}   desktop -
+   ld.bfd             meas {'0/normal': 13}   desktop -
+   ln                 meas {'0/normal': 3}   desktop -
+   ls                 meas {'0/normal': 3}   desktop -
+   make               meas {'0/normal': 11}   desktop {'0/normal': 6}
+   mkdir              meas {'0/normal': 1421}   desktop {'0/normal': 1}
+   mktemp             meas {'0/normal': 10}   desktop -
+   modpost            meas {'0/normal': 1}   desktop -
+   mv                 meas {'0/normal': 1}   desktop -
+   nm                 meas {'0/normal': 201}   desktop -
+   nproc              meas {'0/normal': 7}   desktop -
+   objtool            meas {'0/normal': 11}   desktop -
+   pahole-version.    meas {'0/normal': 2}   desktop -
+   pahole.sh          meas {'0/normal': 1}   desktop -
+   readlink           meas {'0/normal': 11}   desktop -
+   rm                 meas {'0/normal': 1629}   desktop -
+   sed                meas {'0/normal': 14}   desktop -
+   sh                 meas {'0/normal': 3140}   desktop {'0/normal': 94}
+   sleep              meas {'0/normal': 75}   desktop {'0/normal': 17}
+   sort               meas {'0/normal': 1}   desktop -
+   strip              meas {'0/normal': 5}   desktop -
+   tail               meas {'0/normal': 1}   desktop -
+   tr                 meas {'0/normal': 96}   desktop -
+   uname              meas {'0/normal': 14}   desktop -
+   uniq               meas {'0/normal': 1}   desktop -
+   wc                 meas {'0/normal': 1}   desktop -
+   x86_64-linux-gn    meas {'0/normal': 1611}   desktop -
+   zstd               meas {'0/normal': 5}   desktop -
+   names the desktop alone holds: ['aarch64-linux-g']
+
+== the same, the desktop's after one typed in an editor's terminal; desktop: 77 snapshot(s)
+   aarch64-linux-g    meas -   desktop {'0/normal': 73}
+   as                 meas {'0/normal': 1413}   desktop {'0/normal': 3}
+   awk                meas {'0/normal': 6}   desktop -
+   cat                meas {'0/normal': 8}   desktop -
+   cc1                meas {'0/normal': 1602}   desktop {'0/normal': 67}
+   cmp                meas {'0/normal': 1}   desktop -
+   cp                 meas {'0/normal': 12}   desktop -
+   cut                meas {'0/normal': 51}   desktop -
+   date               meas {'0/normal': 1}   desktop -
+   depmod             meas {'0/normal': 1}   desktop {'0/normal': 1}
+   dirname            meas {'0/normal': 286}   desktop -
+   dkms               meas {'0/normal': 390}   desktop {'0/normal': 7}
+   find               meas {'0/normal': 10}   desktop -
+   fixdep             meas {'0/normal': 200}   desktop -
+   gendwarfksyms      meas {'0/normal': 5}   desktop -
+   getconf            meas {'0/normal': 3}   desktop -
+   grep               meas {'0/normal': 294}   desktop -
+   head               meas {'0/normal': 2}   desktop -
+   id                 meas {'0/normal': 2}   desktop -
+   ld.bfd             meas {'0/normal': 13}   desktop -
+   ln                 meas {'0/normal': 3}   desktop -
+   ls                 meas {'0/normal': 3}   desktop -
+   make               meas {'0/normal': 11}   desktop {'0/normal': 5}
+   mkdir              meas {'0/normal': 1421}   desktop -
+   mktemp             meas {'0/normal': 10}   desktop -
+   modpost            meas {'0/normal': 1}   desktop -
+   mv                 meas {'0/normal': 1}   desktop -
+   nm                 meas {'0/normal': 201}   desktop -
+   nproc              meas {'0/normal': 7}   desktop -
+   objtool            meas {'0/normal': 11}   desktop -
+   pahole-version.    meas {'0/normal': 2}   desktop -
+   pahole.sh          meas {'0/normal': 1}   desktop -
+   readlink           meas {'0/normal': 11}   desktop -
+   rm                 meas {'0/normal': 1629}   desktop -
+   sed                meas {'0/normal': 14}   desktop -
+   sh                 meas {'0/normal': 3140}   desktop {'0/normal': 96}
+   sleep              meas {'0/normal': 75}   desktop {'0/normal': 17}
+   sort               meas {'0/normal': 1}   desktop -
+   strip              meas {'0/normal': 5}   desktop -
+   tail               meas {'0/normal': 1}   desktop -
+   tr                 meas {'0/normal': 96}   desktop -
+   uname              meas {'0/normal': 14}   desktop -
+   uniq               meas {'0/normal': 1}   desktop -
+   wc                 meas {'0/normal': 1}   desktop -
+   x86_64-linux-gn    meas {'0/normal': 1611}   desktop -
+   zstd               meas {'0/normal': 5}   desktop -
+   names the desktop alone holds: ['aarch64-linux-g']
+
+== apt-daily (run 52059906936, repeat 122); desktop: 96 snapshot(s)
+   appstreamcli       meas {'0/normal': 1}   desktop {'0/normal': 1}
+   apt-check          meas {'19/normal': 1}   desktop {'19/normal': 1}
+   apt-config         meas {'0/normal': 35}   desktop -
+   apt-get            meas {'0/normal': 4}   desktop {'0/normal': 2}
+   apt-key            meas {'0/normal': 40}   desktop -
+   apt.systemd.dai    meas {'0/normal': 2}   desktop {'0/normal': 2}
+   basename           meas {'0/normal': 2}   desktop -
+   chmod              meas {'0/normal': 5}   desktop -
+   cmp                meas {'0/normal': 1}   desktop -
+   cnf-update-db      meas {'0/normal': 1}   desktop -
+   cp                 meas {'0/normal': 1}   desktop -
+   cut                meas {'0/normal': 12}   desktop -
+   date               meas {'0/normal': 3}   desktop -
+   dirname            meas {'0/normal': 2}   desktop -
+   dpkg               meas {'0/normal': 46, '19/normal': 8}   desktop -
+   echo               meas {'0/normal': 1}   desktop -
+   find               meas {'0/normal': 1}   desktop -
+   flock              meas {'0/normal': 1}   desktop -
+   getopt             meas {'0/normal': 6}   desktop -
+   gpg-connect-age    meas {'0/normal': 16}   desktop -
+   gpgconf            meas {'0/normal': 4}   desktop -
+   gpgv               meas {'0/normal': 14}   desktop {'0/normal': 1}
+   grep               meas {'0/normal': 1}   desktop -
+   http               meas {'0/normal': 4}   desktop {'0/normal': 2}
+   https              meas {'0/normal': 4}   desktop {'0/normal': 3}
+   lsb_release        meas {'0/normal': 54}   desktop -
+   mktemp             meas {'0/normal': 5}   desktop -
+   mv                 meas {'0/normal': 2}   desktop -
+   on_ac_power        meas {'0/normal': 2}   desktop -
+   rm                 meas {'0/normal': 6}   desktop -
+   savelog            meas {'0/normal': 2}   desktop -
+   sed                meas {'0/normal': 8}   desktop -
+   sh                 meas {'0/normal': 7}   desktop {'0/normal': 2}
+   store              meas {'0/normal': 2}   desktop {'0/normal': 1}
+   tar                meas {'0/normal': 45}   desktop -
+   test               meas {'0/normal': 4}   desktop -
+   touch              meas {'0/normal': 3}   desktop -
+   tr                 meas {'0/normal': 18}   desktop -
+   uname              meas {'0/normal': 1}   desktop -
+   unattended-upgr    meas {'0/normal': 2}   desktop {'0/normal': 1}
+   update-motd-upd    meas {'0/normal': 1}   desktop {'0/normal': 1}
+   names the desktop alone holds: none
+
+== "Back Up Now" (run 52050554341, repeat 5); the window's own process, open after the job, has no row; desktop: 25 snapshot(s)
+   duplicity          meas {'0/normal': 8}   desktop {'0/normal': 3}
+   gpg                meas {'0/normal': 18}   desktop {'0/normal': 4}
+   gpg-agent          meas {'0/normal': 1}   desktop -
+   uname              meas {'0/normal': 7}   desktop -
+   names the desktop alone holds: none
+
+== snapd's refresh (run 52051106251, repeat 10); snapd, running after the job, has no row, its children's; desktop: 41 snapshot(s)
+   apparmor_parser    meas {'0/normal': 46}   desktop {'0/normal': 3}
+   names the desktop alone holds: none
+

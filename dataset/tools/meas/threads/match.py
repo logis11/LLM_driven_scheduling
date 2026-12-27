@@ -7,12 +7,15 @@ the same way, ties by tid. The CPU ranked is the repeat's over every phase read,
 the phases of its repeat. A process the snapshots never see, an operation's (D20), is ranked among those of its
 own operation, after the kind's other processes: the k-th busiest of each operation takes one rank, so a thread of
 it keeps one key in every operation that replays it.
+
+`first`: a comm whose process ranks ahead of its kind whatever its CPU, for an entry whose recordings differ in which
+process is the busiest.
 """
 
 import collections
 
 
-def keys(phases):
+def keys(phases, first=None):
     """phases: [read.read_phase(...) of one repeat] -> tid -> key, pid -> (kind, rank)."""
     cpu_t, pid_of, comm_of = collections.Counter(), {}, {}
     procs = {}
@@ -24,13 +27,14 @@ def keys(phases):
     cpu_p = collections.Counter()
     for tid, c in cpu_t.items():
         cpu_p[pid_of[tid]] += c
+    ahead = {pid_of[tid] for tid, comm in comm_of.items() if first is not None and comm == first}
     by_kind = collections.defaultdict(list)
     for pid, info in procs.items():
         by_kind[info["kind"]].append(pid)
     prank = {}
     for kind, pids in by_kind.items():
         lasting = [p for p in pids if procs[p].get("op") is None]
-        for i, pid in enumerate(sorted(lasting, key=lambda p: (-cpu_p[p], p))):
+        for i, pid in enumerate(sorted(lasting, key=lambda p: (p not in ahead, -cpu_p[p], p))):
             prank[pid] = (kind, i)
         per_op = collections.defaultdict(list)
         for p in pids:

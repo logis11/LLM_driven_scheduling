@@ -59,7 +59,7 @@ Eight applications of the lists can be in front, each measured in a state of use
 | mpv playing a video | 1280×720 at 30 fps | the share of late frames |
 | Chrome's video call | a call opened in the running browser, about 20 fps | the share of late frames |
 
-Element, measured idle with no message sent, and mpv playing audio, run with `--no-video`, are never in front. They are open behind (decision 7). The video call is with Chrome running.
+Element, measured idle with no message sent, and mpv playing audio, which has no measure in front, are never in front. They are open behind (decision 7). The video call is with Chrome running.
 
 ### 3. One start is one job
 
@@ -101,11 +101,18 @@ A video playing and a video call have no measured state out of use and are not o
 
 The two jobs of a file are two different measured runs; no measured run is placed twice in a file. A pair is left out where a mechanism keeps the two runs from overlapping, and each pair left out carries the reference that establishes the mechanism. Every other pair is a file, and the two starts of a typed job are both crossed.
 
-Two groups are expected to be left out and are not yet read in a primary source (Open items): the five jobs that run apt, among one another; Déjà Dup's two backups.
+Left out, each read in the source of the version measured (`dataset/shapes.yaml`, `apart`; `_dev/research/jioh/task-14.9-the-eleven-shapes/README.md`):
+
+- the jobs that run apt, among one another, but for one order: the package lists' refresh first and an upgrade the user types second. The refresh's first stage does not take the lock the upgrade waits for, so the two run at once. Those are 34 situations;
+- Déjà Dup's two backups, in both orders.
 
 ### 9. Every job ends inside its file
 
 A file lasts until its last job has ended under every condition, a bound computed from the work the file holds. The application in front is in use for the whole file.
+
+The bound is the lead-in, or the latest time a job waits for where that is later, with the CPU of everything in the file, the most the jobs' own sleeps can add, and the lane time of the context switches. The compiler works it out again from each compiled file and fails a file it does not hold for.
+
+A file with no job lasts 600 s, the length of one recorded driven phase. It is design.
 
 The Phase 14 spec's decision 11 measures a waited-for job by "the time to finish" and reports of a job that can be put off "when it finishes".
 
@@ -153,19 +160,21 @@ Between the repeats of one measurement a job's CPU total differs by ±0.28 % to 
 
 ### 15. Everything is built
 
-Every file the rule gives is built. Counted under decision 8's two expected groups, an estimate:
+Every file the rule gives is built.
 
-| Shape, with and without an application in front | Situations |
-|---|---|
-| an application alone | 8 |
-| one waited for | 119 |
-| one that can be put off | 54 |
-| one waited for and one that can be put off | 1,087 |
-| two waited for | 1,336 |
-| two that can be put off | 171 |
-| all | 2,775 |
+| Shape | Situations with an application in front | Without |
+|---|---|---|
+| an application alone | 8 | |
+| one waited for | 112 | 7 |
+| one that can be put off | 48 | 6 |
+| one waited for and one that can be put off | 1,056 | 65 |
+| two waited for | 1,296 | 40 |
+| two that can be put off | 152 | 19 |
+| all | 2,672 | 137 |
 
-With decision 7's two levels, about 5,550 files.
+With decision 7's two levels, 5,618 files.
+
+Together they are about 1.7 TB, so the build writes none of them out: `dataset/build.manifest.json` holds each one's hash, and a file is written when it is asked for and held to its hash.
 
 If the experiment cannot run them all, it is run on a part drawn by a seed, the draw divided by shape. The rule of the draw is fixed, and the draw made, before any condition is run. The division and the size are sub-task 14.13's.
 
@@ -209,8 +218,11 @@ Sub-task 9.10's D20 placed one operation in each focus window on the ground of S
 
 ## Open items
 
-- The two groups of decision 8 are read in apt's and Déjà Dup's sources before any pair is left out. A group the sources do not bear out stays.
-- That `mpv --no-video` opens no window is read in mpv's manual before it is written in a document.
-- Whether GIMP's record holds an idle state long enough to open it behind (decision 7) is checked as the files are built.
 - Crichton, Christin and Cranor, "How Do Home Computer Users Browse the Web?" (257 home users), was not opened. If it is read, the page load's rate is set again from it.
-- The sources of decisions 11 and 16 not yet in `docs/references.md` are verified against the primary text and entered by the sub-task that writes the document citing them.
+
+Closed on 2026-12-27:
+
+- The pairs of decision 8 are read in apt's, unattended-upgrades's and Déjà Dup's sources.
+- mpv's manual: `--no-video` disables video playback, and a window opens without a video only where `--force-window` asks for it. The audio player was measured with both, so it had a window open with nothing drawn in it.
+- GIMP's record: 120 s idle in each of five repeats, with no wake in any. It is opened behind with its processes and no CPU.
+- The sources of decisions 11 and 16 are in `docs/references.md`: `swell-icmi14`, `karagiannis-www09`, `mark-chi16`, `lafreniere-uwtr09`.

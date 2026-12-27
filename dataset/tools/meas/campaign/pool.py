@@ -2,7 +2,7 @@
 """Pool a campaign's downloaded artifacts into per-run distributions with
 across-repeat spread (9.5 method §6–§7).
 
-pool.py <artifacts-dir> <out.json> [--w-ms 5] [--cap-ms 0] [--cpu-model TEXT]
+pool.py <artifacts-dir> <out.json> [--w-ms 5] [--cap-ms 0] [--cpu-model TEXT] [--jobs N]
 
 <artifacts-dir> holds one folder per (app, repeat) named
 meas-<family>-<app>-r<k>-<mode> (as uploaded), at any depth, so the runs of one
@@ -21,6 +21,7 @@ D30).
 import argparse
 import glob
 import json
+import multiprocessing
 import os
 import re
 import statistics
@@ -459,6 +460,35 @@ def select_channel(comms, spans, reps, segments=None):
                               "total_wakes_per_s": round(total, 3), "sporadic": sporadic}
 
 
+def read_repeat(job):
+    """One repeat's analysis and its samples, cut to what the pool keeps (a worker of --jobs)."""
+    app, path, w_ms, cap_ms, exclude_roles = job
+    result, raw = analyze_run(path, w_ms, cap_ms, exclude_roles=exclude_roles, idle_from_s=IDLE_FROM_S.get(app, 0.0))
+    # keep only compact samples per phase: per-comm gaps/runs/wakes/threads, span, per-input lists
+    slim = {"phases": {}}
+    for phase, pd in raw["phases"].items():
+        # the op phase pools the operation's components, i.e. the rows inside the [trigger, done) windows,
+        # over the summed window span; its duration samples travel beside them (spec decisions 8–9), and each
+        # window's largest run, carried apart and out of the components (timer wakes by origin, decision 17)
+        op = pd.get("operation")
+        phase_rows = op["rest"] if op else pd["rows"]
+        phase_rows, events = split_events(app, phase, phase_rows)
+        phase_span = (sum(op["durations_ms"]) / 1000 or 1e-6) if op else pd["span"]
+        # the gaps' segments: the phase, or the operation's windows joined end to end (the pause between
+        # two operations is no gap of the operation's)
+        segments = [tuple(w) for w in op["windows"]] if op else [(pd["t0"], pd["t0"] + pd["span"])]
+        comms = phase_comms(app, phase_rows, pd.get("roles") or {}, segments)
+        slim["phases"][phase] = {"span": phase_span, "segments": segments, "comms": comms, "per_input": pd.get("per_input"),
+                                 "cycle": None if op else cycle_windows(app, phase, pd["rows"], pd["segments"], pd.get("roles") or {}),
+                                 "events": None if events is None else [(t - pd["t0"], x) for t, x in events],
+                                 "operation": {"name": op["name"], "durations_ms": op["durations_ms"],
+                                               "largest_runs_ms": [r.run for r in op["largest"]],
+                                               "largest_channels": [wake_channel(r) for r in op["largest"]],
+                                               "largest_offsets_ms": op["largest_offsets_ms"],
+                                               "n_ok": op["n_ok"], "n_failed": op["n_failed"]} if op else None}
+    return result, slim
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("artifacts"); ap.add_argument("out")
@@ -466,6 +496,7 @@ def main():
     ap.add_argument("--exclude-roles", default="", help="comma-separated process roles left out of the tree (D14; none since D84)")
     ap.add_argument("--cpu-model", default="", help="pool only repeats whose CPU model contains this text (D26)")
     ap.add_argument("--control", action="store_true", help="pool the untraced control's traced runs, and only them")
+    ap.add_argument("--jobs", type=int, default=1, help="repeats read at once, each in a process of its own")
     args = ap.parse_args()
     exclude_roles = tuple(x for x in args.exclude_roles.split(",") if x)
     runs, gated, other = {}, [], []
@@ -496,33 +527,14 @@ def main():
     for app, info in runs.items():
         reps = sorted(info["repeats"])
         results, raws = {}, {}
-        for r in reps:
-            results[r], raw = analyze_run(info["repeats"][r], args.w_ms, args.cap_ms, exclude_roles=exclude_roles,
-                                          idle_from_s=IDLE_FROM_S.get(app, 0.0))
-            # keep only compact samples per phase: per-comm gaps/runs/wakes/threads, span, per-input lists
-            slim = {"phases": {}}
-            for phase, pd in raw["phases"].items():
-                # the op phase pools the operation's components, i.e. the rows inside the [trigger, done) windows,
-                # over the summed window span; its duration samples travel beside them (spec decisions 8–9), and each
-                # window's largest run, carried apart and out of the components (timer wakes by origin, decision 17)
-                op = pd.get("operation")
-                phase_rows = op["rest"] if op else pd["rows"]
-                phase_rows, events = split_events(app, phase, phase_rows)
-                phase_span = (sum(op["durations_ms"]) / 1000 or 1e-6) if op else pd["span"]
-                # the gaps' segments: the phase, or the operation's windows joined end to end (the pause between
-                # two operations is no gap of the operation's)
-                segments = [tuple(w) for w in op["windows"]] if op else [(pd["t0"], pd["t0"] + pd["span"])]
-                comms = phase_comms(app, phase_rows, pd.get("roles") or {}, segments)
-                slim["phases"][phase] = {"span": phase_span, "segments": segments, "comms": comms, "per_input": pd.get("per_input"),
-                                         "cycle": None if op else cycle_windows(app, phase, pd["rows"], pd["segments"], pd.get("roles") or {}),
-                                         "events": None if events is None else [(t - pd["t0"], x) for t, x in events],
-                                         "operation": {"name": op["name"], "durations_ms": op["durations_ms"],
-                                                       "largest_runs_ms": [r.run for r in op["largest"]],
-                                                       "largest_channels": [wake_channel(r) for r in op["largest"]],
-                                                       "largest_offsets_ms": op["largest_offsets_ms"],
-                                                       "n_ok": op["n_ok"], "n_failed": op["n_failed"]} if op else None}
-            raws[r] = slim
-            del raw
+        jobs = [(app, info["repeats"][r], args.w_ms, args.cap_ms, exclude_roles) for r in reps]
+        if args.jobs > 1:
+            with multiprocessing.get_context("spawn").Pool(args.jobs, maxtasksperchild=1) as workers:
+                read = workers.map(read_repeat, jobs, chunksize=1)
+        else:
+            read = map(read_repeat, jobs)
+        for r, (result, slim) in zip(reps, read):
+            results[r], raws[r] = result, slim
         entry = {"family": info["family"], "mode": info["mode"], "repeats": reps,
                  "cpu_model": {r: info["cpu_model"][r] for r in reps}, "kernel": {r: info["kernel"][r] for r in reps},
                  "run_id": {r: info["run_id"][r] for r in reps},

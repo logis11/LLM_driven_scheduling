@@ -123,6 +123,15 @@ def test_threads_are_matched_across_repeats_by_kind_with_ties_broken_by_cpu():
     assert tkey[12] == ("renderer", 1, "pool", 0) and tkey[11] == ("renderer", 1, "pool", 1)
 
 
+def test_the_process_that_starts_the_named_one_ranks_first_of_its_kind():
+    ph = {"procs": {10: {"kind": "utility"}, 20: {"kind": "utility"}},
+          "threads": {tid: {"pid": pid, "comm": comm, "stretches": [{"cpu": cpu}]}
+                      for tid, pid, comm, cpu in ((10, 10, "code", 5), (11, 10, "cpuUsage.sh", 1), (20, 20, "code", 50))}}
+    assert keys([ph])[1] == {20: ("utility", 0), 10: ("utility", 1)}
+    tkey, prank = keys([ph], first="cpuUsage.sh")
+    assert prank == {10: ("utility", 0), 20: ("utility", 1)} and tkey[10] == ("utility", 0, "code", 0)
+
+
 def test_the_poisson_tail_matches_its_sum_and_stays_finite_far_past_the_mean():
     for k, lam in ((5, 2.0), (50, 10.0), (3, 0.5)):
         brute = sum(math.exp(-lam + i * math.log(lam) - math.lgamma(i + 1)) for i in range(k, 400))

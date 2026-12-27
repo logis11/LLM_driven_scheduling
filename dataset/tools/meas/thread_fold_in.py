@@ -27,7 +27,7 @@ each phase read — `idle` from its stated second, `driven` from its start — t
                sends   [[CPU offset µs into the run, thread index, run index]]: the edge `WAKE`s it makes, at the
                        recorded point in its run (decision 6);
   busy       [[start µs, end µs]]: the tree's runnable time merged; the gaps are D2's quiescent points;
-  keystrokes (driven) [{i, kind, sent, wake, seed, served, how, hops}]: each keystroke the stimulus sent inside the
+  keystrokes (a phase typed into, TYPED) [{i, kind, sent, wake, seed, served, how, hops}]: each keystroke the stimulus sent inside the
              phase, `sent` its send and `wake` the X server's wake of the delivering thread that seeds its chain (the
              scored row's start, D3), `seed` and `served` [thread index, run index], `how` `served` (the record's chain
              reaches the input-serving thread), `placed` (D4 placed a hop) or `no seed`, `hops`
@@ -86,13 +86,23 @@ ENTRIES = {
                     "landing": "meas-interactive-code-r*-full", "exclude": {(42, "36126168885")}, "repeats": 44,
                     "phases": {"idle": 200.0, "driven": 0.0}, "serve": ("renderer", 0, "code", 0),
                     "kind": "chromium"},
-    # 14.8: VS Code while a build prints in its built-in terminal, no key typed; `short`, the processes it starts and
-    # ends to read the terminal's processes' CPU, joined under the script that starts most of them
-    "code-editor-build-output": {"release": "meas-ci-interactive-2026-12-27", "source": "meas-ci:interactive:2026-12-27",
-                                 "assets": _landed("meas-ci-interactive-2026-12-27", "meas-interactive-code-terminal"),
-                                 "landing": "meas-interactive-code-terminal-r*-full", "exclude": set(), "repeats": 30,
-                                 "phases": {"play": 0.0}, "deliver": ("renderer", 0, "code", 0), "kind": "chromium",
-                                 "short": "cpuUsage.sh"},
+    # 14.8, 14.9: VS Code with its built-in terminal open: idle, and while a build prints there with no key typed (14.8);
+    # typed into, before the build and while it prints (14.9). `short`, the processes it starts and ends to read the
+    # terminal's processes' CPU, joined under the script that starts most of them; the process that starts it, the
+    # terminal's host, ranks first of its kind, since the extension host is the busier where the editor is typed into.
+    # `deliver` named: while the build prints, the X server wakes the GPU process's compositor more often than the
+    # thread the keys reach
+    "code-editor-build-output": {"sources": [
+        {"release": "meas-ci-interactive-2026-12-27", "source": "meas-ci:interactive:2026-12-27",
+         "assets": _landed("meas-ci-interactive-2026-12-27", "meas-interactive-code-terminal"),
+         "landing": "meas-interactive-code-terminal-r*-full", "repeats": 30, "phases": {"idle": 0.0, "play": 0.0}},
+        {"release": "meas-ci-interactive-2026-12-27b", "source": "meas-ci:interactive:2026-12-27b",
+         "assets": _landed("meas-ci-interactive-2026-12-27b", "meas-interactive-code-terminal-typed"),
+         "landing": "meas-interactive-code-terminal-typed-r*-full",
+         "repeats": len(_landed("meas-ci-interactive-2026-12-27b", "meas-interactive-code-terminal-typed")),
+         "phases": {"driven": 0.0, "driven-build": 0.0}}],
+                                 "deliver": ("main", 0, "code", 0), "serve": ("renderer", 0, "code", 0),
+                                 "kind": "chromium", "short": "cpuUsage.sh"},
     # Writer's main thread delivers and serves its keystrokes (13.2's audit: one thread holds 99.97 % of each
     # keystroke window's CPU); the 14 pooled repeats of `pool-soffice` (9.5), every landing the release holds
     "office-writer": {"release": "meas-ci-2026-09-18", "source": "meas-ci:interactive:2026-09-18",
@@ -250,6 +260,9 @@ for _entry, (_rel, _src, _prog, _phase, _ex) in BATCH.items():
                        "exclude": set(), "repeats": len(_assets), "phases": {"job": 0.0}, "job_phase": _phase,
                        "kind": "comm", "batch": True}
 
+# the phases typed into, each with the log of what the driver sent in it (14.9: the second while a build prints)
+TYPED = {"driven": "replay.jsonl", "driven-build": "replay-build.jsonl"}
+
 QUIET_DRAWS = 20000
 SILENCE_US = 5000   # 9.5 D75: an audio cycle's start, the first wake of `ao` after 5 ms of silence
 FRAME_US = 1000     # 9.5 D75: a video cycle's start, each run of `vo` of 1 ms or more, its frame copy
@@ -320,10 +333,17 @@ def read_landing(D, spec, work):
         phases["job"] = read_batch(D, spec["job_phase"])
     for phase, from_s in ({} if spec.get("batch") else spec["phases"]).items():
         if os.path.exists(os.path.join(D, f"perf.{phase}.timehist.txt.gz")):
-            phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"), spec.get("short"))
-    tkey, prank = keys(list(phases.values()))
-    sent = [json.loads(l) for l in open(os.path.join(D, "replay.jsonl")) if l.strip()] \
-        if os.path.exists(os.path.join(D, "replay.jsonl")) else []
+            # the short-lived processes are read where the phase's fork rows were recorded: those a job prints in
+            forks = os.path.exists(os.path.join(D, f"perf.{phase}.forks.txt.gz"))
+            phases[phase] = read_phase(D, phase, from_s, spec["kind"], spec.get("census"), spec.get("short") if forks else None)
+    tkey, prank = keys(list(phases.values()), first=spec.get("short"))
+    sent = {}
+    for phase, log in TYPED.items():
+        if os.path.exists(os.path.join(D, log)):
+            lines = [l for l in open(os.path.join(D, log)) if l.strip()]
+            if phase == "driven-build" and lines and not lines[-1].endswith("\n"):   # the replay stopped as it wrote
+                lines.pop()
+            sent[phase] = [json.loads(l) for l in lines]
     got = {"phases": phases, "tkey": tkey, "prank": prank, "sent": sent}
     if cache:
         os.makedirs(work, exist_ok=True)
@@ -333,24 +353,25 @@ def read_landing(D, spec, work):
     return got
 
 
-def chain_inputs(got, spec):
-    """(sends µs from the read start, the delivering tid, the input-serving tid) of the driven phase, or None."""
-    ph = got["phases"].get("driven")
-    if ph is None or not got["sent"]:
+def chain_inputs(got, spec, phase):
+    """(sends µs from the read start, the delivering tid, the input-serving tid) of a phase typed into, or None."""
+    ph = got["phases"].get(phase)
+    sent = got["sent"] if isinstance(got["sent"], dict) else {"driven": got["sent"]}   # a read cached before 14.9
+    if phase not in TYPED or ph is None or not sent.get(phase):
         return None
     tkey = got["tkey"]
     if spec.get("deliver"):   # an entry whose delivering thread is not the one the X server wakes most (Chrome's)
         deliver = next((t for t in ph["threads"] if tkey[t] == spec["deliver"]), None)
         if deliver is None:
-            raise SystemExit(f"no thread keyed {spec['deliver']} in the driven phase")
+            raise SystemExit(f"no thread keyed {spec['deliver']} in the {phase} phase")
     else:
         xs = collections.Counter({t: sum(1 for s in th["stretches"] if s["waker"] == "x") for t, th in ph["threads"].items()})
         deliver = xs.most_common(1)[0][0]
     serve = next((t for t in ph["threads"] if tkey[t] == spec["serve"]), None)
     if serve is None:
-        raise SystemExit(f"no thread keyed {spec['serve']} in the driven phase")
+        raise SystemExit(f"no thread keyed {spec['serve']} in the {phase} phase")
     t0 = ph["t0"] * 1e6
-    sends = [(e, round(e["sent_us"] - t0)) for e in got["sent"] if ph["t0"] <= e["sent_us"] / 1e6 <= ph["t1"]]
+    sends = [(e, round(e["sent_us"] - t0)) for e in sent[phase] if ph["t0"] <= e["sent_us"] / 1e6 <= ph["t1"]]
     return sends, deliver, serve
 
 
@@ -359,7 +380,8 @@ def quiet_waits(busy, seed):
     if not busy:
         return []
     rnd = random.Random(seed)
-    return sorted(next_quiescent(busy, t) - t for t in (rnd.randrange(0, busy[-1][1]) for _ in range(QUIET_DRAWS)))
+    starts = [a for a, _ in busy]
+    return sorted(next_quiescent(busy, t, starts) - t for t in (rnd.randrange(0, busy[-1][1]) for _ in range(QUIET_DRAWS)))
 
 
 def pct(sorted_vals, q):
@@ -462,7 +484,7 @@ def _cache(job):
     return D
 
 
-def _pair_counts(got):
+def _pair_counts(got, _src):
     """Pass 1's counts of one repeat, phase by phase."""
     return [pairs.counts(ph, got["tkey"]) for ph in got["phases"].values()]
 
@@ -479,20 +501,21 @@ def _kind_reads(lands, work):
 
 
 def _keystroke_paths(got, src, edges):
-    """Pass 2's served paths of one repeat, or None where it has no keystroke stream."""
-    ci = chain_inputs(got, src)
-    if ci is None:
-        return None
-    sends, deliver, serve = ci
-    ch = keystroke_chains(got["phases"]["driven"], [s for _, s in sends], edges, got["tkey"], deliver, serve)
-    return served_paths(ch, got["tkey"])
+    """Pass 2's served paths of one repeat, over its phases typed into."""
+    out = collections.Counter()
+    for phase in TYPED:
+        ci = chain_inputs(got, src, phase)
+        if ci is not None:
+            sends, deliver, serve = ci
+            out.update(served_paths(keystroke_chains(got["phases"][phase], [s for _, s in sends], edges, got["tkey"], deliver, serve),
+                                    got["tkey"]))
+    return out
 
 
 def _event_paths(got, src, edges):
     """Pass 2b's served event paths of one repeat, phase by phase."""
-    ci = chain_inputs(got, src)
     return [served_paths(event_chains(ph, edges, got["tkey"], serve_of(ph, got["tkey"], src)), got["tkey"])
-            for name, ph in got["phases"].items() if not (name == "driven" and ci is not None)]
+            for name, ph in got["phases"].items() if chain_inputs(got, src, name) is None]
 
 
 def _stream(root, entry, D, src, work, i, rep, run, n_lands, edges, path, event_path):
@@ -501,17 +524,19 @@ def _stream(root, entry, D, src, work, i, rep, run, n_lands, edges, path, event_
     got = read_landing(D, src, work)
     tkey, prank = got["tkey"], got["prank"]
     phases, rrep = {}, {"run_id": run, "threads": {}, "odd": {}, "quiet_wait_ms": {}}
-    ci = chain_inputs(got, src)
+    typed = sum(chain_inputs(got, src, name) is not None for name in got["phases"])
     for name, ph in got["phases"].items():
         chains = sends = None
-        if name == "driven" and ci is not None:
+        ci = chain_inputs(got, src, name)
+        if ci is not None:
             sends, deliver, serve = ci
             chains = keystroke_chains(ph, [s for _, s in sends], edges, tkey, deliver, serve, path=path)
             for c in chains:
                 c["deliver"] = deliver
-            rrep["deliver"] = list(tkey[deliver])
-            rrep["chains"] = dict(collections.Counter(c["how"] for c in chains))
-            rrep["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
+            of = rrep if typed == 1 else rrep.setdefault("typed", {}).setdefault(name, {})
+            of["deliver"] = list(tkey[deliver])
+            of["chains"] = dict(collections.Counter(c["how"] for c in chains))
+            of["placed_at_depth"] = {",".join(map(str, k)): v for k, v in collections.Counter(
                 tuple(c.get("placed", ())) for c in chains if c["how"] == "placed").items()}
         events = None if chains is not None else event_chains(ph, edges, tkey, serve_of(ph, tkey, src), event_path)
         if events is not None:
@@ -545,9 +570,41 @@ def _stream(root, entry, D, src, work, i, rep, run, n_lands, edges, path, event_
     return encode(doc), rrep, keys
 
 
+def _cached(call):
+    """One pass over one repeat, read from the --work cache (a worker of --jobs)."""
+    pass_, (D, src, work), args = call
+    return pass_(read_landing(D, src, work), src, *args)
+
+
+def _pass(pass_, lands, work, args, jobs):
+    """`pass_(got, src, *args)` for each repeat, in order; in `jobs` processes where the reads are cached. Each reads
+    one repeat at a time, the read let go when it returns."""
+    calls = [(pass_, (D, src, work), args) for _i, _rep, _run, D, src in lands]
+    if jobs == 1 or not work:
+        yield from map(_cached, calls)
+        return
+    import multiprocessing
+    with multiprocessing.get_context("spawn").Pool(jobs, maxtasksperchild=1) as pool:
+        yield from pool.imap(_cached, calls)
+
+
+def _one_stream(call):
+    return _stream(*call)
+
+
+def _streams(calls, jobs):
+    """Pass 3 for each repeat, in order, in `jobs` processes."""
+    if jobs == 1:
+        yield from map(_one_stream, calls)
+        return
+    import multiprocessing
+    with multiprocessing.get_context("spawn").Pool(jobs, maxtasksperchild=1) as pool:
+        yield from pool.imap(_one_stream, calls)
+
+
 def build(root, entry, work, jobs=1):
-    """Each pass reads one repeat at a time inside a function of its own, the read let go when it returns, so no two
-    reads are held at once."""
+    """Each pass reads one repeat at a time inside a function of its own, the read let go when it returns, so no
+    process holds two reads at once."""
     spec = ENTRIES[entry]
     lands = landings(root, spec)
     if jobs > 1 and work:   # the landings read into the cache in parallel; the passes below read the cache
@@ -557,8 +614,8 @@ def build(root, entry, work, jobs=1):
                 print(f"  {os.path.basename(os.path.dirname(D))} cached", file=sys.stderr, flush=True)
     # pass 1: the pair counts, pooled over every repeat and phase (D5, D6)
     obs, exp = collections.Counter(), collections.Counter()
-    for i, rep, run, D, src in lands:
-        for o, e in _pair_counts(read_landing(D, src, work)):
+    for (i, _rep, _run, _D, _src), counts in zip(lands, _pass(_pair_counts, lands, work, (), jobs)):
+        for o, e in counts:
             obs.update(o)
             exp.update(e)
         print(f"  r{i:02d} read", file=sys.stderr, flush=True)
@@ -575,16 +632,14 @@ def build(root, entry, work, jobs=1):
             f"{name} phase, repeats {reps}: {kinds} not in every one" for name, reps, kinds in bad))
     # pass 2: the keystroke path, over every repeat's served chains (D4)
     paths = collections.Counter()
-    for i, rep, run, D, src in lands:
-        served = _keystroke_paths(read_landing(D, src, work), src, edges)
-        if served is not None:
-            paths.update(served)
+    for served in _pass(_keystroke_paths, lands, work, (edges,), jobs):
+        paths.update(served)
     path, share = common_path(paths)
     # pass 2b (D18): the event path, over every repeat's served event chains in the phases with no keystroke stream,
     # the launches' among them
     epaths = collections.Counter()
-    for i, rep, run, D, src in lands:
-        for served in _event_paths(read_landing(D, src, work), src, edges):
+    for paths_of in _pass(_event_paths, lands, work, (edges,), jobs):
+        for served in paths_of:
             epaths.update(served)
     for _i, got in launch_reads(root, spec, work):
         ph = got["phases"]["launch"]
@@ -594,8 +649,9 @@ def build(root, entry, work, jobs=1):
     docs, report = {}, {"entry": entry, "path": path, "path_share": round(share, 4), "event_path": event_path,
                         "event_path_share": round(eshare, 4), "repeats": {}}
     keysets = collections.Counter()
-    for i, rep, run, D, src in lands:
-        data, rrep, keys = _stream(root, entry, D, src, work, i, rep, run, len(lands), edges, path, event_path)
+    streams = _streams([(root, entry, D, src, work, i, rep, run, len(lands), edges, path, event_path)
+                        for i, rep, run, D, src in lands], jobs if work else 1)
+    for (i, _rep, _run, _D, _src), (data, rrep, keys) in zip(lands, streams):
         keysets.update(keys)
         docs[f"threads-{entry}-r{i:02d}"] = data   # the file's bytes: one repeat's stream held at a time
         report["repeats"][f"r{i:02d}"] = rrep

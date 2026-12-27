@@ -21,10 +21,10 @@ def busy_stretches(phase):
     return [tuple(m) for m in merged]
 
 
-def next_quiescent(busy, t):
-    """The first quiescent instant at or after t: t itself when no busy stretch holds it, else that stretch's end."""
-    starts = [a for a, _ in busy]
-    i = bisect.bisect_right(starts, t) - 1
+def next_quiescent(busy, t, starts=None):
+    """The first quiescent instant at or after t: t itself when no busy stretch holds it, else that stretch's end.
+    `starts`: the stretches' starts, given by a caller that asks many times."""
+    i = bisect.bisect_right(starts or [a for a, _ in busy], t) - 1
     if i >= 0 and busy[i][1] > t:
         return busy[i][1]
     return t

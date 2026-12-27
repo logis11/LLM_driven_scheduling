@@ -5,13 +5,13 @@ automatic, kernel 6.17: 28 repeats, CPU 165.67 s +-0.56 %, 161.7-174.0; {'6.17.0
    duplicity#2 CPU s 38.1 runs 108 [107, 107, 107] ... 116
    duplicity#3 CPU s 1.4 runs 6602 [6577, 6578, 6578] ... 6623
    gpg#1 CPU s 5.2 runs 5850 [5182, 5222, 5241] ... 5972
-automatic, kernel 7.0: 4 repeats, CPU 164.73 s +-2.08 %, 163.1-167.8; {'7.0.0-1020-azure'}
-   runs between voluntary blocks a job [81546, 81841, 82257, 83037]
-   deja-dup#1 CPU s 46.7 runs 35655 [35261, 35425, 35885] ... 36628
-   duplicity#1 CPU s 53.7 runs 12844 [12815, 12827, 12860] ... 12905
-   duplicity#2 CPU s 38.0 runs 113 [107, 111, 115] ... 117
-   duplicity#3 CPU s 1.4 runs 6596 [6591, 6593, 6600] ... 6612
-   gpg#1 CPU s 5.2 runs 5202 [5191, 5198, 5206] ... 5795
+automatic, kernel 7.0: 10 repeats, CPU 164.67 s +-0.61 %, 163.1-167.8; {'7.0.0-1020-azure'}
+   runs between voluntary blocks a job [81378, 81446, 81546, 81841, 81918, 82042, 82152, 82257, 82597, 83037]
+   deja-dup#1 CPU s 46.9 runs 35604 [34993, 35074, 35261] ... 36628
+   duplicity#1 CPU s 53.7 runs 12846 [12805, 12815, 12823] ... 12905
+   duplicity#2 CPU s 37.8 runs 111 [107, 107, 108] ... 117
+   duplicity#3 CPU s 1.4 runs 6606 [6591, 6593, 6600] ... 6642
+   gpg#1 CPU s 5.2 runs 5212 [5145, 5175, 5191] ... 5860
 the button, kernel 7.0: 12 repeats, CPU 214.40 s +-0.80 %, 209.6-218.9; {'7.0.0-1020-azure'}
    runs between voluntary blocks a job [788930, 816976, 827134, 830315, 834115, 834802, 835027, 844551, 869855, 871811, 880605, 888167]
    deja-dup#1 CPU s 76.8 runs 788608 [742752, 770580, 780800] ... 841902
@@ -19,6 +19,6 @@ the button, kernel 7.0: 12 repeats, CPU 214.40 s +-0.80 %, 209.6-218.9; {'7.0.0-
    duplicity#2 CPU s 46.9 runs 222 [144, 216, 219] ... 230
    duplicity#3 CPU s 1.4 runs 12702 [12665, 12666, 12673] ... 12728
    gpg#1 CPU s 5.2 runs 5728 [4055, 4711, 4724] ... 5807
-automatic, kernel 7.0 less automatic, kernel 6.17: -0.9 s, -0.6 % (95 % interval -2.5 to +1.4 %)
-the button, kernel 7.0 less automatic, kernel 7.0: +49.7 s, +30.1 % (95 % interval +28.2 to +32.1 %)
+automatic, kernel 7.0 less automatic, kernel 6.17: -1.0 s, -0.6 % (95 % interval -1.4 to +0.2 %)
+the button, kernel 7.0 less automatic, kernel 7.0: +49.7 s, +30.2 % (95 % interval +29.0 to +31.3 %)
 the button, kernel 7.0 less automatic, kernel 6.17: +48.7 s, +29.4 % (95 % interval +28.3 to +30.6 %)

@@ -1490,11 +1490,11 @@ case "$APP" in
   kdenlive) kd_job ;;
   dejadup) dd_job ;;
   mechanisms) mech_job ;;
-  typed-upgrade) typed_upgrade_job ;;
-  typed-kernel) typed_kernel_job ;;
-  backup-now) dd_job backup-now ;;
-  apt-daily) apt_daily_job ;;
-  snap-refresh) snap_refresh_job ;;
+  typed-upgrade) started_venue; typed_upgrade_job ;;
+  typed-kernel) started_venue; typed_kernel_job ;;
+  backup-now) started_venue; dd_job backup-now ;;
+  apt-daily) started_venue; apt_daily_job ;;
+  snap-refresh) started_venue; snap_refresh_job ;;
   *) rec error "unknown app $APP" ;;
 esac
 

@@ -1,0 +1,72 @@
+# Sub-task 14.8 — the campaign of the five jobs named for how their run starts: method (2026-12-27)
+
+Five background jobs measured on GitHub-hosted runners under `../../measurement-campaign-workflow.md`, pinned to one CPU (spec `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 21; the five chosen with 인지오 on 2026-12-27 from the single runs in `../README.md`). Three are the waited-for counterparts of jobs measured in sub-task 9.10, in the same state with another start; two can be put off, at the default nice value and policy. Amended only by a dated entry in §8. Tooling: `dataset/tools/meas/background/` — `started-jobs.sh`, `backup_now_run.py` and `snap_refresh_run.py` beside `run.sh`, `analyze.py` and `pool.py` — workflow `.github/workflows/meas-background.yml`, trigger `.github/campaign-background.json`, loop family `background`.
+
+| App and phase | The start | Counterpart |
+|---|---|---|
+| `typed-upgrade` | the user types `apt upgrade` | `package-upgrade`, the unattended upgrade's install stage |
+| `typed-kernel` | the user types `apt upgrade`, a new kernel among the upgrades: the headers' hook runs DKMS | `module-build-orchestrator`, `module-compiler-child` |
+| `backup-now` | the user presses "Back Up Now" in Déjà Dup's window | `incremental-backup`, the automatic weekly backup |
+| `apt-daily` | `apt-daily.timer` starts `apt-daily.service` | — |
+| `snap-refresh` | snapd starts the refresh by itself, on its schedule | — |
+
+## 1. Runs
+
+- **Machine.** The AMD EPYC 7763 only; `machine_gate.sh` stops a job that drew another model before any install or measurement, and a gated job is not a repeat. `apt-daily` and `snap-refresh` also stop on a runner without the virtual function the shaped link needs, as the game download's jobs do.
+- **Tag.** `meas-ci:background:<YYYY-MM-DD>`, the launch date of the first batch; each repeat's run id in the pooled record.
+- **Repeat.** One job per repeat index: the state built and the one phase measured (§3). Identical work, so an added repeat is the next index. Artifact `meas-background-<app>-r<k>-<mode>`.
+- **Modes.** `dry` — the tooling checked on one job, its `perf.data` kept, on any CPU model, `backup-now` on the 100 MB subset; `full` — the campaign.
+- **The list** (the workflow's stability rule, every value the fold-in carries). `typed-upgrade`, `backup-now`, `apt-daily`, `snap-refresh`: over the job, the run between voluntary blocks and the block per run, each tested by its mean as the table carries it (the ratio estimator), and the CPU total, tested by its per-repeat values. `typed-kernel`: the DKMS campaign's list, every value of it (`../../task-9.10-scenarios-timelines/campaign/dkms/method.md` §1).
+- **Tolerance.** The workflow's 5 % of the mean, and 1 µs for the time tables where larger. A counterpart is set beside the job it is the counterpart of in the results; no carried value is a difference of the two, so no smaller effect sets the tolerance.
+- **First batch.** Repeats 1–5: the rule's minimum (`kalibera-ismm13` §11). Then a batch up to the pool's projection, the rule read after each landing.
+- **Validity** (the workflow's step 4, with these jobs' own checks): the gate open on the EPYC 7763; every recorded return code zero (perf record's 130 is its SIGINT stop); and
+  - `typed-upgrade`, `typed-kernel`: the counterpart's checks on the state and on the change set, the change set the counterpart's own, one across the repeats;
+  - `backup-now`: the counterpart's checks on the state, the set, the first backup and the warm start; one press, the backup made by the window's process in the normal CPU policy; `last-backup` advanced by it; the drive's chain one full backup and one incremental after it;
+  - `apt-daily`: the lists of T0 in place before the phase; the four packages of the day fetched; every byte through the shaped link;
+  - `snap-refresh`: Firefox at revision 9362 before the phase and 9387 after it; one change in the phase, `Done`, Firefox the only snap in it; every byte through the shaped link. The stable channel moved to a later revision is another job: such a repeat is left out.
+- **Recorded per job.** As the counterpart's; for `apt-daily` the lists before and after with their sizes, the packages fetched and the unattended upgrade's log; for `snap-refresh` snapd's version, its system settings, the snaps before and after, snapd's changes, its journal, its record of the last refresh before and after it is set, and the change with its tasks.
+
+## 2. Inputs
+
+- **`typed-upgrade`.** The unattended-upgrade campaign's state (`../../task-9.10-scenarios-timelines/campaign/upgrade/method.md` §2): the default layer at T0 = `20260727T000000Z`, the sources at T1 = `20260728T000000Z`, the lists and the packages fetched by the stock download stage.
+- **`typed-kernel`.** The DKMS campaign's state (its method §2), T0 = `20260922T170000Z`, T1 = `20260924T000000Z`, `OMP_NUM_THREADS=8`.
+- **`backup-now`.** The Déjà Dup campaign's state (`../../task-9.10-scenarios-timelines/campaign/dejadup/method.md` §2): the set, the drive, the first backup, the week's changes, the warm start.
+- **`apt-daily`.** The default layer at T0 = `20260727T000000Z`, the lists of T0 fetched, then the sources at T1 = `20260728T000000Z`: the run fetches the day's lists and its four packages. The snapshot service names the day in the URL and `apt` names a list by its URL, so the lists of T0 are renamed to T1's names, where a desktop's archive host leaves them.
+- **`snap-refresh`.** The runner's own snapd. Every installed snap refreshed, then Firefox installed at revision 9362 (162.0.1-1, stable from 2026-12-16) tracking `latest/stable`, whose revision is 9387 (162.0.2-1, stable from 2026-12-22). snapd's record of its last refresh is set to the time of the run with the daemon stopped, so it starts no refresh of its own in the phase (`overlord/snapstate/autorefresh.go`, `Ensure`, at 2.76.3).
+- **The venue.** The runner's kernel as recorded, its transparent huge pages set to `always`, the runner's own mode when the counterparts were measured (kernel `6.17.0-1022-azure`); on 2026-12-27 the runner's own is `madvise`, its kernel `7.0.0-1020-azure`.
+- **The link.** The game download's shaped link, 121 Mbit/s (`dataset/tools/meas/background/run.sh`, `shape_on`).
+
+## 3. Phases
+
+| Phase | Command | The measured CPU holds |
+|---|---|---|
+| `typed-upgrade` | `apt upgrade -y` in the chroot, on a pseudo-terminal held by `script` on the harness CPUs | `apt` and every process under it |
+| `typed-kernel` | the same, `OMP_NUM_THREADS=8` | the same |
+| `backup-now` | the user's session bus, the keyring unlocked, `deja-dup` opened; the driver on the harness CPUs waits for the window and ten seconds more, and presses Alt+B, the button's mnemonic | the session, the window and the backup |
+| `apt-daily` | `apt.systemd.daily update`, the service's `ExecStart`, in the chroot, stdin from `/dev/null`; the unit's `apt-helper wait-online` not run | the script and every process under it |
+| `snap-refresh` | snapd started by systemd with `CPUAffinity` the measured CPU; the driver on the harness CPUs asks it on its socket to refresh Firefox, twenty seconds after it answers, and reads the change until it ends | snapd and every process it starts |
+
+`-y` stands for the user's answer to `apt`'s one question. Déjà Dup draws with cairo (`GSK_RENDERER=cairo`): the measured session draws a window on Xvfb, which GTK 4's own renderer leaves black (the Déjà Dup campaign's §8).
+
+## 4. Instruments
+
+As the unattended-upgrade campaign's (its method §4).
+
+## 5. Analysis rules
+
+- **The job.** `typed-upgrade` and `apt-daily`: every process of the tree rooted at the process `taskset` executed into `chroot`. `typed-kernel`: the processes under the DKMS hooks, as the DKMS campaign's §5. `backup-now`: the tree rooted at the `deja-dup` that holds the window, from the press to the exit of the last `duplicity`, the backup's verify; the window stays open after it. `snap-refresh`: snapd and every process it starts, from the change's spawn time to its ready time, both snapd's own record.
+- **Form.** The batch loop over the job (the unattended-upgrade campaign's §5); `typed-kernel` the DKMS campaign's spawn form. A wait for the network is a block, as the game download's is.
+- **Also reported.** The process count, CPU by executed program, the span, the job's nice value and policy; for a counterpart, its values beside those of the job it is the counterpart of.
+
+## 6. Scope, written into the entries
+
+As each counterpart's, and: `typed-upgrade`, `typed-kernel` — the terminal application that draws the command's output is outside the job; `backup-now` — the window drawn with cairo on Xvfb, no compositor, its drawing during the backup inside the job; `apt-daily` — the snapshot service in place of the archive, one day's lists and one day's four packages; `snap-refresh` — the refresh asked of the daemon, where the desktop's snapd starts it by itself: the tasks are the same, the store's answer to the first request is not (§8); one snap of 313 MB, the store reached over the shaped link, no desktop session, so no notification and no running Firefox that would hold its refresh back.
+
+## 7. Release
+
+Raw records per job are released as a GitHub release named in the registry entry at fold-in. The release is outward-facing and is published on 인지오's go-ahead.
+
+## 8. Amendments
+
+- 2026-12-27, before the first batch, the desktop record of the refresh snapd starts by itself (`../records/job-snap-refresh-poll/`, Ubuntu 24.04.5, snapd 2.76.3): five minutes after the start of a virtual machine that had been off for seven days, snapd made the change "Auto-refresh snap "snap-store"" and no other, its journal reading "cannot refresh: snap has no updates available" for Firefox, `core24` and `gnome-46-2404`, which `snap refresh --list` offered 40 s later. snapd marks the request of a scheduled refresh (`store/store_action.go`: `Snap-Refresh-Reason: scheduled`), and the store may answer it with the installed revision ("snaps may be throttled by the store to balance load and therefore may not always receive an update", `overlord/snapstate/storehelpers.go`). Asked twelve times each way for Firefox at revision 9362, the store gave 9387 twelve times to the unmarked request and never to the marked one. Fixing §2 and §3: the driver asks the daemon for the refresh. The refresh of Firefox asked for in the same machine is the same 22 tasks in the same order as the one snapd started by itself (`../records/job-snap-refresh-poll/tasks.txt`).
+- 2026-12-27, the dry runs (run 52048416200, commit `f08d1eb8`; not repeats). `typed-upgrade` (Xeon 6975P-C): the counterpart's four packages, 2.39-0ubuntu8.7 → 2.39-0ubuntu8.8; the tree rooted at `apt`, 799 processes, 18.7 s. `apt-daily` (Xeon Platinum 8573C): 110 list files of T0 in place, the day's four packages fetched, 26.4 MB through the shaped link; 6.7 s of CPU over 14.5 s. `backup-now` (EPYC 9V45, the 100 MB subset): one press, the window's process in `SCHED_OTHER` made the backup, its verify the last `duplicity` run. Adding §2's venue.

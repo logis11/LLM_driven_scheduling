@@ -1,0 +1,4892 @@
+[
+ {
+  "id": "1",
+  "kind": "seed",
+  "summary": "Initialize system state",
+  "status": "Done",
+  "tasks": [
+   {
+    "id": "3",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"snapd\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.581739848Z",
+    "ready-time": "2026-09-08T00:26:40.96797496Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "4",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/snapd_27740.snap\" (27740)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582027093Z",
+    "ready-time": "2026-09-08T00:26:40.984723031Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "5",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"snapd\" (27740)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582038693Z",
+    "ready-time": "2026-09-08T00:26:41.057517186Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "6",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"snapd\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582041453Z",
+    "ready-time": "2026-09-08T00:26:41.073197597Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "7",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"snapd\" (27740) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582044013Z",
+    "ready-time": "2026-09-08T00:26:41.187481403Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "8",
+    "kind": "link-snap",
+    "summary": "Make snap \"snapd\" (27740) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582046933Z",
+    "ready-time": "2026-09-08T00:26:41.21258619Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "9",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"snapd\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582051214Z",
+    "ready-time": "2026-09-08T00:26:41.223909001Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "10",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"snapd\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582055574Z",
+    "ready-time": "2026-09-08T00:26:41.274850789Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "11",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"snapd\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582058534Z",
+    "ready-time": "2026-09-08T00:26:41.290742844Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "12",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"snapd\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582062854Z",
+    "ready-time": "2026-12-20T04:37:15.88818496Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "13",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"snapd\" (27740) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.582069534Z",
+    "ready-time": "2026-12-20T04:37:15.90625296Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "2",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"core\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.561212666Z",
+    "ready-time": "2026-12-20T04:37:15.952384919Z"
+   },
+   {
+    "id": "14",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"core24\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.724779469Z",
+    "ready-time": "2026-09-08T00:26:41.300002297Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "15",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/core24_1644.snap\" (1644)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72481311Z",
+    "ready-time": "2026-09-08T00:26:41.315814831Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "16",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"core24\" (1644)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72482447Z",
+    "ready-time": "2026-09-08T00:26:41.506916826Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "17",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"core24\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72482783Z",
+    "ready-time": "2026-09-08T00:26:41.523094007Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "18",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"core24\" (1644) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72483015Z",
+    "ready-time": "2026-09-08T00:26:41.533790246Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "19",
+    "kind": "link-snap",
+    "summary": "Make snap \"core24\" (1644) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72483291Z",
+    "ready-time": "2026-09-08T00:26:41.561112074Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "20",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"core24\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72483723Z",
+    "ready-time": "2026-09-08T00:26:41.574737728Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "21",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"core24\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72484051Z",
+    "ready-time": "2026-09-08T00:26:41.624783379Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "22",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"core24\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.72484207Z",
+    "ready-time": "2026-09-08T00:26:41.640330948Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "23",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"core24\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.724847391Z",
+    "ready-time": "2026-12-20T04:37:15.971394335Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "24",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"core24\" (1644) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.724857831Z",
+    "ready-time": "2026-12-20T04:37:15.982263252Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "25",
+    "kind": "run-hook",
+    "summary": "Run health check of \"core24\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.724860591Z",
+    "ready-time": "2026-12-20T04:37:16.001415377Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "54",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"bare\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034437111Z",
+    "ready-time": "2026-09-08T00:26:41.65066654Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "55",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/bare_5.snap\" (5)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034473392Z",
+    "ready-time": "2026-09-08T00:26:41.66839939Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "56",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"bare\" (5)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034483872Z",
+    "ready-time": "2026-09-08T00:26:41.718428881Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "57",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"bare\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034488192Z",
+    "ready-time": "2026-09-08T00:26:41.734598502Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "58",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"bare\" (5) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034492552Z",
+    "ready-time": "2026-09-08T00:26:41.74471509Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "59",
+    "kind": "link-snap",
+    "summary": "Make snap \"bare\" (5) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034496272Z",
+    "ready-time": "2026-09-08T00:26:41.773055217Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "60",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"bare\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034500992Z",
+    "ready-time": "2026-09-08T00:26:41.785999218Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "61",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"bare\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034503112Z",
+    "ready-time": "2026-09-08T00:26:41.838889282Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "62",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"bare\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034505152Z",
+    "ready-time": "2026-09-08T00:26:41.855955839Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "63",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"bare\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034509912Z",
+    "ready-time": "2026-12-20T04:37:16.01740246Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "64",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"bare\" (5) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034517473Z",
+    "ready-time": "2026-12-20T04:37:16.039134627Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "65",
+    "kind": "run-hook",
+    "summary": "Run health check of \"bare\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.034519673Z",
+    "ready-time": "2026-12-20T04:37:16.048289544Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "26",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"firefox\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745897742Z",
+    "ready-time": "2026-09-08T00:26:41.866476595Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "27",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/firefox_8862.snap\" (8862)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745925503Z",
+    "ready-time": "2026-09-08T00:26:41.891270936Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "28",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"firefox\" (8862)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745938343Z",
+    "ready-time": "2026-09-08T00:26:41.955786457Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "29",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"firefox\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745942063Z",
+    "ready-time": "2026-09-08T00:26:41.974714769Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "30",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"firefox\" (8862) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745944383Z",
+    "ready-time": "2026-09-08T00:26:41.98770045Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "31",
+    "kind": "link-snap",
+    "summary": "Make snap \"firefox\" (8862) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745947183Z",
+    "ready-time": "2026-09-08T00:26:42.02856545Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "32",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"firefox\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745951063Z",
+    "ready-time": "2026-09-08T00:26:42.098236266Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "33",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"firefox\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745952703Z",
+    "ready-time": "2026-09-08T00:26:44.03330158Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "34",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"firefox\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745954063Z",
+    "ready-time": "2026-09-08T00:26:44.05533091Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "35",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"firefox\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745958583Z",
+    "ready-time": "2026-12-20T04:37:16.404030669Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "36",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"firefox\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745965504Z",
+    "ready-time": "2026-12-20T04:37:16.412209169Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "37",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"firefox\" (8862) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745971664Z",
+    "ready-time": "2026-12-20T04:37:16.427205252Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "38",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"firefox\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745974704Z",
+    "ready-time": "2026-12-20T04:37:17.364011253Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "39",
+    "kind": "run-hook",
+    "summary": "Run health check of \"firefox\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.745982184Z",
+    "ready-time": "2026-12-20T04:37:17.372413169Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "40",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"gnome-46-2404\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022624011Z",
+    "ready-time": "2026-09-08T00:26:44.072712153Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "41",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/gnome-46-2404_154.snap\" (154)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022660972Z",
+    "ready-time": "2026-09-08T00:26:44.101643331Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "42",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"gnome-46-2404\" (154)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022671972Z",
+    "ready-time": "2026-09-08T00:26:44.424403814Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "43",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"gnome-46-2404\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022675092Z",
+    "ready-time": "2026-09-08T00:26:44.44785153Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "44",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"gnome-46-2404\" (154) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022677732Z",
+    "ready-time": "2026-09-08T00:26:44.463107373Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "45",
+    "kind": "link-snap",
+    "summary": "Make snap \"gnome-46-2404\" (154) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022680812Z",
+    "ready-time": "2026-09-08T00:26:44.502024497Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "46",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"gnome-46-2404\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022684852Z",
+    "ready-time": "2026-09-08T00:26:44.519573944Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "47",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"gnome-46-2404\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022686852Z",
+    "ready-time": "2026-09-08T00:26:45.674761466Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "48",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"gnome-46-2404\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022688612Z",
+    "ready-time": "2026-09-08T00:26:45.696889278Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "49",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"gnome-46-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022696253Z",
+    "ready-time": "2026-12-20T04:37:17.379256753Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "50",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"gnome-46-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022704493Z",
+    "ready-time": "2026-12-20T04:37:17.388252378Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "51",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"gnome-46-2404\" (154) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022711133Z",
+    "ready-time": "2026-12-20T04:37:17.399564669Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "52",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"gnome-46-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022714293Z",
+    "ready-time": "2026-12-20T04:37:17.406949753Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "53",
+    "kind": "run-hook",
+    "summary": "Run health check of \"gnome-46-2404\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.022721693Z",
+    "ready-time": "2026-12-20T04:37:17.414651461Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "66",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"gtk-common-themes\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.902893149Z",
+    "ready-time": "2026-09-08T00:26:45.712881415Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "67",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/gtk-common-themes_1535.snap\" (1535)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90292687Z",
+    "ready-time": "2026-09-08T00:26:45.742262962Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "68",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"gtk-common-themes\" (1535)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90293803Z",
+    "ready-time": "2026-09-08T00:26:46.672791905Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "69",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"gtk-common-themes\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90294199Z",
+    "ready-time": "2026-09-08T00:26:46.696002096Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "70",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"gtk-common-themes\" (1535) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90294471Z",
+    "ready-time": "2026-09-08T00:26:46.711907272Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "71",
+    "kind": "link-snap",
+    "summary": "Make snap \"gtk-common-themes\" (1535) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90294803Z",
+    "ready-time": "2026-09-08T00:26:46.749794737Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "72",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"gtk-common-themes\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90295323Z",
+    "ready-time": "2026-09-08T00:26:46.774040227Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "73",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"gtk-common-themes\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90295651Z",
+    "ready-time": "2026-09-08T00:26:48.128808416Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "74",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"gtk-common-themes\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90295819Z",
+    "ready-time": "2026-09-08T00:26:48.153621238Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "75",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"gtk-common-themes\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90296383Z",
+    "ready-time": "2026-12-20T04:37:17.422294836Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "76",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"gtk-common-themes\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.90297195Z",
+    "ready-time": "2026-12-20T04:37:17.430245544Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "77",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"gtk-common-themes\" (1535) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.902977831Z",
+    "ready-time": "2026-12-20T04:37:17.441731753Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "78",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"gtk-common-themes\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.902981751Z",
+    "ready-time": "2026-12-20T04:37:17.449444461Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "79",
+    "kind": "run-hook",
+    "summary": "Run health check of \"gtk-common-themes\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.902989711Z",
+    "ready-time": "2026-12-20T04:37:17.456237753Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "80",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"mesa-2404\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922449713Z",
+    "ready-time": "2026-09-08T00:26:48.171067562Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "81",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/mesa-2404_1836.snap\" (1836)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922479833Z",
+    "ready-time": "2026-09-08T00:26:48.203994534Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "82",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"mesa-2404\" (1836)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922490154Z",
+    "ready-time": "2026-09-08T00:26:48.286795873Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "83",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"mesa-2404\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922493914Z",
+    "ready-time": "2026-09-08T00:26:48.313618372Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "84",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"mesa-2404\" (1836) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922496394Z",
+    "ready-time": "2026-09-08T00:26:48.332189677Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "85",
+    "kind": "link-snap",
+    "summary": "Make snap \"mesa-2404\" (1836) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922499994Z",
+    "ready-time": "2026-09-08T00:26:48.376868468Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "86",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"mesa-2404\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922504154Z",
+    "ready-time": "2026-09-08T00:26:48.401533406Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "87",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"mesa-2404\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922506074Z",
+    "ready-time": "2026-09-08T00:26:50.078043892Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "88",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"mesa-2404\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922507474Z",
+    "ready-time": "2026-09-08T00:26:50.102822752Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "89",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"mesa-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922511954Z",
+    "ready-time": "2026-12-20T04:37:17.761160295Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "90",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"mesa-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922520794Z",
+    "ready-time": "2026-12-20T04:37:17.769052461Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "91",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"mesa-2404\" (1836) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922527354Z",
+    "ready-time": "2026-12-20T04:37:17.78388667Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "92",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"mesa-2404\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922530634Z",
+    "ready-time": "2026-12-20T04:37:17.791365253Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "93",
+    "kind": "run-hook",
+    "summary": "Run health check of \"mesa-2404\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.922538034Z",
+    "ready-time": "2026-12-20T04:37:17.799116628Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "94",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"snap-store\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.935996685Z",
+    "ready-time": "2026-09-08T00:26:50.118717008Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "95",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/snap-store_1391.snap\" (1391)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936055006Z",
+    "ready-time": "2026-09-08T00:26:50.15757945Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "96",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"snap-store\" (1391)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936065686Z",
+    "ready-time": "2026-09-08T00:26:50.229471187Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "97",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"snap-store\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936069006Z",
+    "ready-time": "2026-09-08T00:26:50.256782694Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "98",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"snap-store\" (1391) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936071526Z",
+    "ready-time": "2026-09-08T00:26:50.275021513Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "99",
+    "kind": "link-snap",
+    "summary": "Make snap \"snap-store\" (1391) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936074806Z",
+    "ready-time": "2026-09-08T00:26:50.333730804Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "100",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"snap-store\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936079326Z",
+    "ready-time": "2026-09-08T00:26:50.389320358Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "101",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"snap-store\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936081446Z",
+    "ready-time": "2026-09-08T00:26:51.708831202Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "102",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"snap-store\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936082846Z",
+    "ready-time": "2026-09-08T00:26:51.737337012Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "103",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936088967Z",
+    "ready-time": "2026-12-20T04:37:17.806309628Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "104",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936100207Z",
+    "ready-time": "2026-12-20T04:37:17.814042045Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "105",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"snap-store\" (1391) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936105887Z",
+    "ready-time": "2026-12-20T04:37:17.82884342Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "106",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936111727Z",
+    "ready-time": "2026-12-20T04:37:18.59720217Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "107",
+    "kind": "run-hook",
+    "summary": "Run health check of \"snap-store\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.936121447Z",
+    "ready-time": "2026-12-20T04:37:18.605509795Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "108",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"snapd-desktop-integration\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.95079636Z",
+    "ready-time": "2026-09-08T00:26:51.755743914Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "109",
+    "kind": "prepare-snap",
+    "summary": "Prepare snap \"/var/lib/snapd/seed/snaps/snapd-desktop-integration_396.snap\" (396)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950829321Z",
+    "ready-time": "2026-09-08T00:26:51.794317391Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "110",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"snapd-desktop-integration\" (396)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950840641Z",
+    "ready-time": "2026-09-08T00:26:51.876543679Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "111",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"snapd-desktop-integration\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950844161Z",
+    "ready-time": "2026-09-08T00:26:51.905172331Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "112",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"snapd-desktop-integration\" (396) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950846841Z",
+    "ready-time": "2026-09-08T00:26:51.924369768Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "113",
+    "kind": "link-snap",
+    "summary": "Make snap \"snapd-desktop-integration\" (396) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950851121Z",
+    "ready-time": "2026-09-08T00:26:51.974003411Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "114",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"snapd-desktop-integration\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950856921Z",
+    "ready-time": "2026-09-08T00:26:52.027990894Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "115",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"snapd-desktop-integration\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950859641Z",
+    "ready-time": "2026-09-08T00:26:53.637541804Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "116",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"snapd-desktop-integration\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950861401Z",
+    "ready-time": "2026-09-08T00:26:53.666713826Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "117",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"snapd-desktop-integration\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950867121Z",
+    "ready-time": "2026-12-20T04:37:18.613606503Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "118",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"snapd-desktop-integration\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950876002Z",
+    "ready-time": "2026-12-20T04:37:18.621383295Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "119",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"snapd-desktop-integration\" (396) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950882082Z",
+    "ready-time": "2026-12-20T04:37:18.638596378Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "120",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"snapd-desktop-integration\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950885362Z",
+    "ready-time": "2026-12-20T04:37:19.400531754Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "121",
+    "kind": "run-hook",
+    "summary": "Run health check of \"snapd-desktop-integration\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.950893202Z",
+    "ready-time": "2026-12-20T04:37:19.40890117Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   },
+   {
+    "id": "1",
+    "kind": "mark-preseeded",
+    "summary": "Mark system pre-seeded",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:39.561201106Z",
+    "ready-time": "2026-12-20T04:37:15.874916544Z"
+   },
+   {
+    "id": "122",
+    "kind": "mark-seeded",
+    "summary": "Mark system seeded",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:40.951195208Z",
+    "ready-time": "2026-12-20T04:37:19.41670117Z"
+   },
+   {
+    "id": "123",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"snapd\" (27740) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:41.2238606Z",
+    "ready-time": "2026-09-08T00:26:41.258863531Z",
+    "data": {
+     "affected-snaps": [
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "124",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"core24\" (1644) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:41.574622126Z",
+    "ready-time": "2026-09-08T00:26:41.607154211Z",
+    "data": {
+     "affected-snaps": [
+      "core24"
+     ]
+    }
+   },
+   {
+    "id": "125",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"bare\" (5) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:41.785948137Z",
+    "ready-time": "2026-09-08T00:26:41.818238778Z",
+    "data": {
+     "affected-snaps": [
+      "bare"
+     ]
+    }
+   },
+   {
+    "id": "127",
+    "kind": "connect",
+    "summary": "Connect firefox:network to snapd:network",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.064912687Z",
+    "ready-time": "2026-09-08T00:26:42.512959181Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "128",
+    "kind": "connect",
+    "summary": "Connect firefox:upower-observe to snapd:upower-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.066001067Z",
+    "ready-time": "2026-09-08T00:26:42.272965437Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "129",
+    "kind": "connect",
+    "summary": "Connect firefox:gsettings to snapd:gsettings",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.067076687Z",
+    "ready-time": "2026-09-08T00:26:42.559463126Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "130",
+    "kind": "connect",
+    "summary": "Connect firefox:removable-media to snapd:removable-media",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.068171147Z",
+    "ready-time": "2026-09-08T00:26:42.678903308Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "131",
+    "kind": "connect",
+    "summary": "Connect firefox:avahi-observe to snapd:avahi-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.069205886Z",
+    "ready-time": "2026-09-08T00:26:42.629377747Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "132",
+    "kind": "connect",
+    "summary": "Connect firefox:desktop to snapd:desktop",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.070152344Z",
+    "ready-time": "2026-09-08T00:26:42.489368222Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "133",
+    "kind": "connect",
+    "summary": "Connect firefox:etc-firefox to snapd:system-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.072436026Z",
+    "ready-time": "2026-09-08T00:26:42.321895747Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "134",
+    "kind": "connect",
+    "summary": "Connect firefox:host-hunspell to snapd:mount-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.073534447Z",
+    "ready-time": "2026-09-08T00:26:42.706023612Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "135",
+    "kind": "connect",
+    "summary": "Connect firefox:joystick to snapd:joystick",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.074593147Z",
+    "ready-time": "2026-09-08T00:26:42.129138721Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "136",
+    "kind": "connect",
+    "summary": "Connect firefox:network-bind to snapd:network-bind",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.075609766Z",
+    "ready-time": "2026-09-08T00:26:42.65482682Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "137",
+    "kind": "connect",
+    "summary": "Connect firefox:opengl to snapd:opengl",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.076701306Z",
+    "ready-time": "2026-09-08T00:26:42.729467968Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "138",
+    "kind": "connect",
+    "summary": "Connect firefox:u2f-devices to snapd:u2f-devices",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.077734605Z",
+    "ready-time": "2026-09-08T00:26:42.606922529Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "139",
+    "kind": "connect",
+    "summary": "Connect firefox:browser-sandbox to snapd:browser-support",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.078697663Z",
+    "ready-time": "2026-09-08T00:26:42.296669998Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "140",
+    "kind": "connect",
+    "summary": "Connect firefox:camera to snapd:camera",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.079704802Z",
+    "ready-time": "2026-09-08T00:26:42.467118968Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "141",
+    "kind": "connect",
+    "summary": "Connect firefox:dot-mozilla-firefox to snapd:personal-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.08067986Z",
+    "ready-time": "2026-09-08T00:26:42.346428243Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "142",
+    "kind": "connect",
+    "summary": "Connect firefox:timezone-control to snapd:timezone-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.081671118Z",
+    "ready-time": "2026-09-08T00:26:42.369329149Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "143",
+    "kind": "connect",
+    "summary": "Connect firefox:x11 to snapd:x11",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.082639336Z",
+    "ready-time": "2026-09-08T00:26:42.248800907Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "144",
+    "kind": "connect",
+    "summary": "Connect firefox:desktop-legacy to snapd:desktop-legacy",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.083590834Z",
+    "ready-time": "2026-09-08T00:26:42.419448841Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "145",
+    "kind": "connect",
+    "summary": "Connect firefox:hardware-observe to snapd:hardware-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.084558172Z",
+    "ready-time": "2026-09-08T00:26:42.153046566Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "146",
+    "kind": "connect",
+    "summary": "Connect firefox:home to snapd:home",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.085589191Z",
+    "ready-time": "2026-09-08T00:26:42.850113893Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "147",
+    "kind": "connect",
+    "summary": "Connect firefox:unity7 to snapd:unity7",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.08658181Z",
+    "ready-time": "2026-09-08T00:26:42.800210324Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "148",
+    "kind": "connect",
+    "summary": "Connect firefox:audio-playback to snapd:audio-playback",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.087623029Z",
+    "ready-time": "2026-09-08T00:26:42.777249657Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "149",
+    "kind": "connect",
+    "summary": "Connect firefox:audio-record to snapd:audio-record",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.088571647Z",
+    "ready-time": "2026-09-08T00:26:42.200652372Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "150",
+    "kind": "connect",
+    "summary": "Connect firefox:cups-control to snapd:cups-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.089536345Z",
+    "ready-time": "2026-09-08T00:26:42.753623858Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "151",
+    "kind": "connect",
+    "summary": "Connect firefox:system-packages-doc to snapd:system-packages-doc",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.090513203Z",
+    "ready-time": "2026-09-08T00:26:42.582955323Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "152",
+    "kind": "connect",
+    "summary": "Connect firefox:wayland to snapd:wayland",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.091474181Z",
+    "ready-time": "2026-09-08T00:26:42.396096807Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "153",
+    "kind": "connect",
+    "summary": "Connect firefox:host-usr-share-hunspell to snapd:system-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.093913066Z",
+    "ready-time": "2026-09-08T00:26:42.176691326Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "154",
+    "kind": "connect",
+    "summary": "Connect firefox:login-session-observe to snapd:login-session-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.094989926Z",
+    "ready-time": "2026-09-08T00:26:42.443855415Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "155",
+    "kind": "connect",
+    "summary": "Connect firefox:screen-inhibit-control to snapd:screen-inhibit-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.096062226Z",
+    "ready-time": "2026-09-08T00:26:42.824423335Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "156",
+    "kind": "connect",
+    "summary": "Connect firefox:kerberos-tickets to snapd:kerberos-tickets",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.097081525Z",
+    "ready-time": "2026-09-08T00:26:42.224357772Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "157",
+    "kind": "connect",
+    "summary": "Connect firefox:mount-observe to snapd:mount-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.098111384Z",
+    "ready-time": "2026-09-08T00:26:42.536413577Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "126",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"firefox\" (8862) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:42.063716544Z",
+    "ready-time": "2026-09-08T00:26:44.00909473Z",
+    "data": {
+     "affected-snaps": [
+      "firefox"
+     ]
+    }
+   },
+   {
+    "id": "159",
+    "kind": "connect",
+    "summary": "Connect firefox:gnome-46-2404 to gnome-46-2404:gnome-46-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:44.519507182Z",
+    "ready-time": "2026-09-08T00:26:44.55326505Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "158",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"gnome-46-2404\" (154) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:44.518261599Z",
+    "ready-time": "2026-09-08T00:26:45.652034164Z",
+    "data": {
+     "affected-snaps": [
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "161",
+    "kind": "connect",
+    "summary": "Connect firefox:gtk-3-themes to gtk-common-themes:gtk-3-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:46.770911209Z",
+    "ready-time": "2026-09-08T00:26:46.872173172Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "162",
+    "kind": "connect",
+    "summary": "Connect firefox:icon-themes to gtk-common-themes:icon-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:46.772379757Z",
+    "ready-time": "2026-09-08T00:26:46.837988096Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "163",
+    "kind": "connect",
+    "summary": "Connect firefox:sound-themes to gtk-common-themes:sound-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:46.773976146Z",
+    "ready-time": "2026-09-08T00:26:46.811360681Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "160",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"gtk-common-themes\" (1535) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:46.769372741Z",
+    "ready-time": "2026-09-08T00:26:48.10155335Z",
+    "data": {
+     "affected-snaps": [
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "165",
+    "kind": "connect",
+    "summary": "Connect firefox:gpu-2404 to mesa-2404:gpu-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:48.401471685Z",
+    "ready-time": "2026-09-08T00:26:48.439502752Z",
+    "data": {
+     "affected-snaps": [
+      "firefox",
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "164",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"mesa-2404\" (1836) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:48.399739493Z",
+    "ready-time": "2026-09-08T00:26:50.051615681Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "167",
+    "kind": "connect",
+    "summary": "Connect snap-store:gsettings to snapd:gsettings",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.367804238Z",
+    "ready-time": "2026-09-08T00:26:50.828683364Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "168",
+    "kind": "connect",
+    "summary": "Connect snap-store:opengl to snapd:opengl",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.369075741Z",
+    "ready-time": "2026-09-08T00:26:50.482714374Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "169",
+    "kind": "connect",
+    "summary": "Connect snap-store:sound-themes to gtk-common-themes:sound-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.37059325Z",
+    "ready-time": "2026-09-08T00:26:50.624205804Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "170",
+    "kind": "connect",
+    "summary": "Connect snap-store:x11 to snapd:x11",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.371877873Z",
+    "ready-time": "2026-09-08T00:26:50.510949818Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "171",
+    "kind": "connect",
+    "summary": "Connect snap-store:network to snapd:network",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.373177058Z",
+    "ready-time": "2026-09-08T00:26:50.594874218Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "172",
+    "kind": "connect",
+    "summary": "Connect snap-store:packagekit-control to snapd:packagekit-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.374466162Z",
+    "ready-time": "2026-09-08T00:26:50.567103102Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "173",
+    "kind": "connect",
+    "summary": "Connect snap-store:appstream-metadata to snapd:appstream-metadata",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.375719705Z",
+    "ready-time": "2026-09-08T00:26:50.741751748Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "174",
+    "kind": "connect",
+    "summary": "Connect snap-store:desktop-launch to snapd:desktop-launch",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.376976808Z",
+    "ready-time": "2026-09-08T00:26:50.712681808Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "175",
+    "kind": "connect",
+    "summary": "Connect snap-store:desktop-legacy to snapd:desktop-legacy",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.378249552Z",
+    "ready-time": "2026-09-08T00:26:50.769365102Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "176",
+    "kind": "connect",
+    "summary": "Connect snap-store:gtk-3-themes to gtk-common-themes:gtk-3-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.37974342Z",
+    "ready-time": "2026-09-08T00:26:50.799361459Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "177",
+    "kind": "connect",
+    "summary": "Connect snap-store:icon-themes to gtk-common-themes:icon-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.381235047Z",
+    "ready-time": "2026-09-08T00:26:50.454805615Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "178",
+    "kind": "connect",
+    "summary": "Connect snap-store:snapd-control to snapd:snapd-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.382522791Z",
+    "ready-time": "2026-09-08T00:26:50.539393867Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "179",
+    "kind": "connect",
+    "summary": "Connect snap-store:wayland to snapd:wayland",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.385341084Z",
+    "ready-time": "2026-09-08T00:26:50.654381924Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "180",
+    "kind": "connect",
+    "summary": "Connect snap-store:desktop to snapd:desktop",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.386657668Z",
+    "ready-time": "2026-09-08T00:26:50.426254044Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "181",
+    "kind": "connect",
+    "summary": "Connect snap-store:gnome-46-2404 to gnome-46-2404:gnome-46-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.38784897Z",
+    "ready-time": "2026-09-08T00:26:50.683398184Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "182",
+    "kind": "connect",
+    "summary": "Connect snap-store:gpu-2404 to mesa-2404:gpu-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.389247796Z",
+    "ready-time": "2026-09-08T00:26:50.860681079Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store",
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "166",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"snap-store\" (1391) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:50.366377451Z",
+    "ready-time": "2026-09-08T00:26:51.675968752Z",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "184",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:gsettings to snapd:gsettings",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.003268235Z",
+    "ready-time": "2026-09-08T00:26:52.346844139Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "185",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:desktop to snapd:desktop",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.004768022Z",
+    "ready-time": "2026-09-08T00:26:52.471355053Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "186",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:opengl to snapd:opengl",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.006223769Z",
+    "ready-time": "2026-09-08T00:26:52.503921859Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "187",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:snap-themes-control to snapd:snap-themes-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.007642996Z",
+    "ready-time": "2026-09-08T00:26:52.282703747Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "188",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:unity7 to snapd:unity7",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.009079423Z",
+    "ready-time": "2026-09-08T00:26:52.183498824Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "189",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:login-session-observe to snapd:login-session-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.010516809Z",
+    "ready-time": "2026-09-08T00:26:52.440350037Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "190",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:gpu-2404 to mesa-2404:gpu-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.011847834Z",
+    "ready-time": "2026-09-08T00:26:52.313210114Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "191",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:snap to snapd:system-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.01325258Z",
+    "ready-time": "2026-09-08T00:26:52.150722135Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "192",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:snap-refresh-observe to snapd:snap-refresh-observe",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.014612685Z",
+    "ready-time": "2026-09-08T00:26:52.410035874Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "193",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:wayland to snapd:wayland",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.015970591Z",
+    "ready-time": "2026-09-08T00:26:52.250048381Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "194",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:x11 to snapd:x11",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.017357416Z",
+    "ready-time": "2026-09-08T00:26:52.599358592Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "195",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:gnome-46-2404 to gnome-46-2404:gnome-46-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.018662081Z",
+    "ready-time": "2026-09-08T00:26:52.217824102Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "196",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:desktop-legacy to snapd:desktop-legacy",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.019993465Z",
+    "ready-time": "2026-09-08T00:26:52.567540401Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "197",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:gtk-3-themes to gtk-common-themes:gtk-3-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.021663296Z",
+    "ready-time": "2026-09-08T00:26:52.378353565Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "198",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:icon-themes to gtk-common-themes:icon-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.023262606Z",
+    "ready-time": "2026-09-08T00:26:52.111418324Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "199",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:sound-themes to gtk-common-themes:sound-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.026022337Z",
+    "ready-time": "2026-09-08T00:26:52.535628248Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "200",
+    "kind": "connect",
+    "summary": "Connect snapd-desktop-integration:desktop-launch to snapd:desktop-launch",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.027897652Z",
+    "ready-time": "2026-09-08T00:26:52.080055982Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "183",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"snapd-desktop-integration\" (396) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-09-08T00:26:52.000384861Z",
+    "ready-time": "2026-09-08T00:26:53.607211681Z",
+    "data": {
+     "affected-snaps": [
+      "snapd-desktop-integration"
+     ]
+    }
+   }
+  ],
+  "ready": true,
+  "spawn-time": "2026-09-08T00:26:40.951265369Z",
+  "ready-time": "2026-12-20T04:37:19.416714962Z"
+ },
+ {
+  "id": "2",
+  "kind": "become-operational",
+  "summary": "Initialize device",
+  "status": "Done",
+  "tasks": [
+   {
+    "id": "201",
+    "kind": "generate-device-key",
+    "summary": "Generate device key",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T04:37:15.846051335Z",
+    "ready-time": "2026-12-20T04:37:16.318887252Z"
+   },
+   {
+    "id": "202",
+    "kind": "request-serial",
+    "summary": "Request device serial",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T04:37:15.84605221Z",
+    "ready-time": "2026-12-20T04:37:18.417857253Z"
+   }
+  ],
+  "ready": true,
+  "spawn-time": "2026-12-20T04:37:15.846053085Z",
+  "ready-time": "2026-12-20T04:37:18.417859503Z"
+ },
+ {
+  "id": "3",
+  "kind": "service-control",
+  "summary": "Running service command for snap \"mesa-2404\"",
+  "status": "Done",
+  "tasks": [
+   {
+    "id": "203",
+    "kind": "exec-command",
+    "summary": "disable of [mesa-2404.component-monitor]",
+    "status": "Done",
+    "log": [
+     "2026-12-20T04:37:17Z INFO task ignored"
+    ],
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T04:37:17.543325086Z",
+    "ready-time": "2026-12-20T04:37:17.55744392Z"
+   },
+   {
+    "id": "204",
+    "kind": "exec-command",
+    "summary": "stop of [mesa-2404.component-monitor]",
+    "status": "Done",
+    "log": [
+     "2026-12-20T04:37:17Z INFO task ignored"
+    ],
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T04:37:17.543330503Z",
+    "ready-time": "2026-12-20T04:37:17.568363961Z"
+   },
+   {
+    "id": "205",
+    "kind": "service-control",
+    "summary": "Run service command \"stop\" for services [\"component-monitor\"] of snap \"mesa-2404\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T04:37:17.543359295Z",
+    "ready-time": "2026-12-20T04:37:17.75604817Z",
+    "data": {
+     "affected-snaps": [
+      "mesa-2404"
+     ]
+    }
+   }
+  ],
+  "ready": true,
+  "spawn-time": "2026-12-20T04:37:17.546978253Z",
+  "ready-time": "2026-12-20T04:37:17.756063336Z"
+ },
+ {
+  "id": "4",
+  "kind": "install-snap",
+  "summary": "Install \"thunderbird\" snap",
+  "status": "Done",
+  "tasks": [
+   {
+    "id": "206",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"thunderbird\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614257042+09:00",
+    "ready-time": "2026-12-20T13:56:19.635677227+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "207",
+    "kind": "download-snap",
+    "summary": "Download snap \"thunderbird\" (1348) from channel \"stable\"",
+    "status": "Done",
+    "progress": {
+     "label": "thunderbird",
+     "done": 233385984,
+     "total": 233385984
+    },
+    "spawn-time": "2026-12-20T13:56:19.61455175+09:00",
+    "ready-time": "2026-12-20T13:56:44.57567516+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "208",
+    "kind": "validate-snap",
+    "summary": "Fetch and check assertions for snap \"thunderbird\" (1348)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614581584+09:00",
+    "ready-time": "2026-12-20T13:56:46.835683333+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "209",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"thunderbird\" (1348)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614592875+09:00",
+    "ready-time": "2026-12-20T13:56:47.156143862+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "210",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"thunderbird\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.61463175+09:00",
+    "ready-time": "2026-12-20T13:56:47.170043082+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "211",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"thunderbird\" (1348) for security profile setup",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614640042+09:00",
+    "ready-time": "2026-12-20T13:56:47.180747383+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "212",
+    "kind": "link-snap",
+    "summary": "Make snap \"thunderbird\" (1348) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614670959+09:00",
+    "ready-time": "2026-12-20T13:56:47.214432621+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "213",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"thunderbird\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.61468225+09:00",
+    "ready-time": "2026-12-20T13:56:47.248747942+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "214",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"thunderbird\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.61469+09:00",
+    "ready-time": "2026-12-20T13:56:48.502663616+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "215",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"thunderbird\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614692334+09:00",
+    "ready-time": "2026-12-20T13:56:48.575166179+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "216",
+    "kind": "run-hook",
+    "summary": "Run install hook of \"thunderbird\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614708292+09:00",
+    "ready-time": "2026-12-20T13:56:48.816919222+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "217",
+    "kind": "run-hook",
+    "summary": "Run default-configure hook of \"thunderbird\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614761167+09:00",
+    "ready-time": "2026-12-20T13:56:48.827730607+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "218",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"thunderbird\" (1348) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614768126+09:00",
+    "ready-time": "2026-12-20T13:56:48.842651786+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "219",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"thunderbird\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614782917+09:00",
+    "ready-time": "2026-12-20T13:56:49.798866326+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "220",
+    "kind": "run-hook",
+    "summary": "Run health check of \"thunderbird\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.614807209+09:00",
+    "ready-time": "2026-12-20T13:56:49.810936128+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   },
+   {
+    "id": "221",
+    "kind": "process-delayed-security-backend-effects",
+    "summary": "Process delayed security backend side effects for affected snaps",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:19.615079501+09:00",
+    "ready-time": "2026-12-20T13:56:50.031919237+09:00"
+   },
+   {
+    "id": "223",
+    "kind": "connect",
+    "summary": "Connect thunderbird:desktop-legacy to snapd:desktop-legacy",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.230687635+09:00",
+    "ready-time": "2026-12-20T13:56:47.520163136+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "224",
+    "kind": "connect",
+    "summary": "Connect thunderbird:network to snapd:network",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.231518635+09:00",
+    "ready-time": "2026-12-20T13:56:47.582045732+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "225",
+    "kind": "connect",
+    "summary": "Connect thunderbird:wayland to snapd:wayland",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.232299428+09:00",
+    "ready-time": "2026-12-20T13:56:47.598168829+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "226",
+    "kind": "connect",
+    "summary": "Connect thunderbird:audio-playback to snapd:audio-playback",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.23311572+09:00",
+    "ready-time": "2026-12-20T13:56:47.31770896+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "227",
+    "kind": "connect",
+    "summary": "Connect thunderbird:dot-thunderbird to snapd:personal-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.233913221+09:00",
+    "ready-time": "2026-12-20T13:56:47.335583643+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "228",
+    "kind": "connect",
+    "summary": "Connect thunderbird:gtk-3-themes to gtk-common-themes:gtk-3-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.234818805+09:00",
+    "ready-time": "2026-12-20T13:56:47.349969572+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "229",
+    "kind": "connect",
+    "summary": "Connect thunderbird:home to snapd:home",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.235581556+09:00",
+    "ready-time": "2026-12-20T13:56:47.399198865+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "230",
+    "kind": "connect",
+    "summary": "Connect thunderbird:opengl to snapd:opengl",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.23632539+09:00",
+    "ready-time": "2026-12-20T13:56:47.49019386+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "231",
+    "kind": "connect",
+    "summary": "Connect thunderbird:browser-sandbox to snapd:browser-support",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.237100182+09:00",
+    "ready-time": "2026-12-20T13:56:47.505661832+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "232",
+    "kind": "connect",
+    "summary": "Connect thunderbird:desktop to snapd:desktop",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.238199475+09:00",
+    "ready-time": "2026-12-20T13:56:47.368169129+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "233",
+    "kind": "connect",
+    "summary": "Connect thunderbird:etc-thunderbird to snapd:system-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.239132767+09:00",
+    "ready-time": "2026-12-20T13:56:47.551560164+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "234",
+    "kind": "connect",
+    "summary": "Connect thunderbird:gnome-46-2404 to gnome-46-2404:gnome-46-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.240561435+09:00",
+    "ready-time": "2026-12-20T13:56:47.431996101+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "gnome-46-2404"
+     ]
+    }
+   },
+   {
+    "id": "235",
+    "kind": "connect",
+    "summary": "Connect thunderbird:gpu-2404 to mesa-2404:gpu-2404",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.241439186+09:00",
+    "ready-time": "2026-12-20T13:56:47.302424739+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "mesa-2404"
+     ]
+    }
+   },
+   {
+    "id": "236",
+    "kind": "connect",
+    "summary": "Connect thunderbird:host-usr-share-hunspell to snapd:system-files",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.242305478+09:00",
+    "ready-time": "2026-12-20T13:56:47.536333984+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "237",
+    "kind": "connect",
+    "summary": "Connect thunderbird:icon-themes to gtk-common-themes:icon-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.243280021+09:00",
+    "ready-time": "2026-12-20T13:56:47.416099254+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "238",
+    "kind": "connect",
+    "summary": "Connect thunderbird:sound-themes to gtk-common-themes:sound-themes",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.244195063+09:00",
+    "ready-time": "2026-12-20T13:56:47.384675685+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "gtk-common-themes"
+     ]
+    }
+   },
+   {
+    "id": "239",
+    "kind": "connect",
+    "summary": "Connect thunderbird:cups-control to snapd:cups-control",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.244997022+09:00",
+    "ready-time": "2026-12-20T13:56:47.288633143+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "240",
+    "kind": "connect",
+    "summary": "Connect thunderbird:removable-media to snapd:removable-media",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.24630819+09:00",
+    "ready-time": "2026-12-20T13:56:47.566107343+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "241",
+    "kind": "connect",
+    "summary": "Connect thunderbird:u2f-devices to snapd:u2f-devices",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.247109649+09:00",
+    "ready-time": "2026-12-20T13:56:47.269099376+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "242",
+    "kind": "connect",
+    "summary": "Connect thunderbird:x11 to snapd:x11",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.247885691+09:00",
+    "ready-time": "2026-12-20T13:56:47.447246615+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "243",
+    "kind": "connect",
+    "summary": "Connect thunderbird:gsettings to snapd:gsettings",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.248689692+09:00",
+    "ready-time": "2026-12-20T13:56:47.474905014+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird",
+      "snapd"
+     ]
+    }
+   },
+   {
+    "id": "222",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"thunderbird\" (1348) security profiles",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-20T13:56:47.229550425+09:00",
+    "ready-time": "2026-12-20T13:56:48.487901269+09:00",
+    "data": {
+     "affected-snaps": [
+      "thunderbird"
+     ]
+    }
+   }
+  ],
+  "ready": true,
+  "spawn-time": "2026-12-20T13:56:19.615111459+09:00",
+  "ready-time": "2026-12-20T13:56:50.031924904+09:00",
+  "data": {
+   "snap-names": [
+    "thunderbird"
+   ]
+  }
+ },
+ {
+  "id": "5",
+  "kind": "auto-refresh",
+  "summary": "Auto-refresh snap \"snap-store\"",
+  "status": "Done",
+  "tasks": [
+   {
+    "id": "244",
+    "kind": "prerequisites",
+    "summary": "Ensure prerequisites for \"snap-store\" are available",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509463507+09:00",
+    "ready-time": "2026-12-27T12:12:31.525463396+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "245",
+    "kind": "download-snap",
+    "summary": "Download snap \"snap-store\" (1523) from channel \"2/stable/ubuntu-24.04\"",
+    "status": "Done",
+    "progress": {
+     "label": "snap-store",
+     "done": 77312000,
+     "total": 77312000
+    },
+    "spawn-time": "2026-12-27T12:12:31.509482382+09:00",
+    "ready-time": "2026-12-27T12:13:10.045397434+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "246",
+    "kind": "validate-snap",
+    "summary": "Fetch and check assertions for snap \"snap-store\" (1523)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509489048+09:00",
+    "ready-time": "2026-12-27T12:13:11.948686201+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "247",
+    "kind": "mount-snap",
+    "summary": "Mount snap \"snap-store\" (1523)",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509491381+09:00",
+    "ready-time": "2026-12-27T12:13:12.19526726+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "248",
+    "kind": "run-hook",
+    "summary": "Run pre-refresh hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509493631+09:00",
+    "ready-time": "2026-12-27T12:13:12.20411334+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "249",
+    "kind": "stop-snap-services",
+    "summary": "Stop snap \"snap-store\" services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509496756+09:00",
+    "ready-time": "2026-12-27T12:13:12.280609659+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "250",
+    "kind": "remove-aliases",
+    "summary": "Remove aliases for snap \"snap-store\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.50949834+09:00",
+    "ready-time": "2026-12-27T12:13:12.293979114+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "251",
+    "kind": "unlink-current-snap",
+    "summary": "Make current revision for snap \"snap-store\" unavailable",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509499965+09:00",
+    "ready-time": "2026-12-27T12:13:12.421437979+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "252",
+    "kind": "copy-snap-data",
+    "summary": "Copy snap \"snap-store\" data",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509502006+09:00",
+    "ready-time": "2026-12-27T12:13:12.477675989+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "253",
+    "kind": "setup-profiles",
+    "summary": "Prepare snap \"snap-store\" (1523) for security profile setup",
+    "status": "Done",
+    "log": [
+     "2026-12-27T12:13:12+09:00 INFO snap \"snap-store\" has bad plugs or slots: ubuntu-drivers-observe (unknown interface \"ubuntu-drivers-observe\")"
+    ],
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509503173+09:00",
+    "ready-time": "2026-12-27T12:13:12.493628801+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "254",
+    "kind": "link-snap",
+    "summary": "Make snap \"snap-store\" (1523) available to the system",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509504465+09:00",
+    "ready-time": "2026-12-27T12:13:12.61734584+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "255",
+    "kind": "auto-connect",
+    "summary": "Automatically connect eligible plugs and slots of snap \"snap-store\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509507715+09:00",
+    "ready-time": "2026-12-27T12:13:12.627857019+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "256",
+    "kind": "set-auto-aliases",
+    "summary": "Set automatic aliases for snap \"snap-store\"",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.50950884+09:00",
+    "ready-time": "2026-12-27T12:13:13.375566891+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "257",
+    "kind": "setup-aliases",
+    "summary": "Setup snap \"snap-store\" aliases",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509509506+09:00",
+    "ready-time": "2026-12-27T12:13:13.394466692+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "258",
+    "kind": "run-hook",
+    "summary": "Run post-refresh hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509511798+09:00",
+    "ready-time": "2026-12-27T12:13:13.406151926+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "259",
+    "kind": "start-snap-services",
+    "summary": "Start snap \"snap-store\" (1523) services",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509513756+09:00",
+    "ready-time": "2026-12-27T12:13:13.425638649+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "260",
+    "kind": "cleanup",
+    "summary": "Clean up \"snap-store\" (1523) install",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509524798+09:00",
+    "ready-time": "2026-12-27T12:13:13.435584616+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "261",
+    "kind": "run-hook",
+    "summary": "Run configure hook of \"snap-store\" snap if present",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509527215+09:00",
+    "ready-time": "2026-12-27T12:13:14.076887143+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "262",
+    "kind": "run-hook",
+    "summary": "Run health check of \"snap-store\" snap",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.509530256+09:00",
+    "ready-time": "2026-12-27T12:13:14.087941082+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   },
+   {
+    "id": "263",
+    "kind": "check-rerefresh",
+    "summary": "Monitoring snap \"snap-store\" to determine whether extra refresh steps are required",
+    "status": "Done",
+    "log": [
+     "2026-12-27T12:13:15+09:00 INFO No re-refreshes found."
+    ],
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.510466461+09:00",
+    "ready-time": "2026-12-27T12:13:15.430437052+09:00"
+   },
+   {
+    "id": "264",
+    "kind": "process-delayed-security-backend-effects",
+    "summary": "Process delayed security backend side effects for affected snaps",
+    "status": "Done",
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:12:31.510496836+09:00",
+    "ready-time": "2026-12-27T12:13:14.404231263+09:00"
+   },
+   {
+    "id": "265",
+    "kind": "setup-profiles",
+    "summary": "Setup snap \"snap-store\" (1523) security profiles",
+    "status": "Done",
+    "log": [
+     "2026-12-27T12:13:12+09:00 INFO snap \"snap-store\" has bad plugs or slots: ubuntu-drivers-observe (unknown interface \"ubuntu-drivers-observe\")"
+    ],
+    "progress": {
+     "label": "",
+     "done": 1,
+     "total": 1
+    },
+    "spawn-time": "2026-12-27T12:13:12.627832269+09:00",
+    "ready-time": "2026-12-27T12:13:13.357742475+09:00",
+    "data": {
+     "affected-snaps": [
+      "snap-store"
+     ]
+    }
+   }
+  ],
+  "ready": true,
+  "spawn-time": "2026-12-27T12:12:31.51051396+09:00",
+  "ready-time": "2026-12-27T12:13:15.43044176+09:00",
+  "data": {
+   "snap-names": [
+    "snap-store"
+   ]
+  }
+ }
+]

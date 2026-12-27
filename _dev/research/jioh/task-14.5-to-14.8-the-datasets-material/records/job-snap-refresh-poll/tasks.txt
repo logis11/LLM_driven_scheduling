@@ -1,0 +1,51 @@
+5 auto-refresh Done 2026-12-27T12:12:31.51051396+09:00 2026-12-27T12:13:15.43044176+09:00
+    prerequisites Done Ensure prerequisites for "snap-store" are available
+    download-snap Done Download snap "snap-store" (1523) from channel "2/stable/ubuntu-24.04"
+    validate-snap Done Fetch and check assertions for snap "snap-store" (1523)
+    mount-snap Done Mount snap "snap-store" (1523)
+    run-hook Done Run pre-refresh hook of "snap-store" snap if present
+    stop-snap-services Done Stop snap "snap-store" services
+    remove-aliases Done Remove aliases for snap "snap-store"
+    unlink-current-snap Done Make current revision for snap "snap-store" unavailable
+    copy-snap-data Done Copy snap "snap-store" data
+    setup-profiles Done Prepare snap "snap-store" (1523) for security profile setup
+    link-snap Done Make snap "snap-store" (1523) available to the system
+    auto-connect Done Automatically connect eligible plugs and slots of snap "snap-store"
+    set-auto-aliases Done Set automatic aliases for snap "snap-store"
+    setup-aliases Done Setup snap "snap-store" aliases
+    run-hook Done Run post-refresh hook of "snap-store" snap if present
+    start-snap-services Done Start snap "snap-store" (1523) services
+    cleanup Done Clean up "snap-store" (1523) install
+    run-hook Done Run configure hook of "snap-store" snap if present
+    run-hook Done Run health check of "snap-store" snap
+    check-rerefresh Done Monitoring snap "snap-store" to determine whether extra refresh steps are required
+    process-delayed-security-backend-effects Done Process delayed security backend side effects for affected snaps
+    setup-profiles Done Setup snap "snap-store" (1523) security profiles
+6 refresh-snap Done 2026-12-27T12:15:23.044662983+09:00 2026-12-27T12:16:47.951984737+09:00
+    prerequisites Done Ensure prerequisites for "firefox" are available
+    download-snap Done Download snap "firefox" (9371) from channel "latest/stable/ubuntu-24.04"
+    validate-snap Done Fetch and check assertions for snap "firefox" (9371)
+    mount-snap Done Mount snap "firefox" (9371)
+    run-hook Done Run pre-refresh hook of "firefox" snap if present
+    stop-snap-services Done Stop snap "firefox" services
+    remove-aliases Done Remove aliases for snap "firefox"
+    unlink-current-snap Done Make current revision for snap "firefox" unavailable
+    copy-snap-data Done Copy snap "firefox" data
+    setup-profiles Done Prepare snap "firefox" (9371) for security profile setup
+    link-snap Done Make snap "firefox" (9371) available to the system
+    auto-connect Done Automatically connect eligible plugs and slots of snap "firefox"
+    set-auto-aliases Done Set automatic aliases for snap "firefox"
+    setup-aliases Done Setup snap "firefox" aliases
+    run-hook Done Run post-refresh hook of "firefox" snap if present
+    start-snap-services Done Start snap "firefox" (9371) services
+    cleanup Done Clean up "firefox" (9371) install
+    run-hook Done Run configure hook of "firefox" snap if present
+    run-hook Done Run health check of "firefox" snap
+    check-rerefresh Done Monitoring snap "firefox" to determine whether extra refresh steps are required
+    process-delayed-security-backend-effects Done Process delayed security backend side effects for affected snaps
+    setup-profiles Done Setup snap "firefox" (9371) security profiles
+
+2026-12-27T12:12:31+09:00 desktop-user-QEMU-Virtual-Machine snapd[671]: storehelpers.go:919: cannot refresh: snap has no updates available: "bare", "core24", "firefox", "gnome-46-2404", "gtk-common-themes", "mesa-2404", "snapd", "snapd-desktop-integration", "thunderbird"
+2026-12-27T12:13:15+09:00 desktop-user-QEMU-Virtual-Machine snapd[671]: storehelpers.go:919: cannot refresh snap "snap-store": snap has no updates available
+2026-12-27T12:13:49+09:00 desktop-user-QEMU-Virtual-Machine snapd[671]: storehelpers.go:919: cannot refresh: snap has no updates available: "bare", "gtk-common-themes", "mesa-2404", "snap-store", "snapd-desktop-integration", "thunderbird"
+2026-12-27T12:16:47+09:00 desktop-user-QEMU-Virtual-Machine snapd[671]: storehelpers.go:919: cannot refresh snap "firefox": snap has no updates available

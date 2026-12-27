@@ -1,0 +1,6944 @@
+{
+ "label": "job-snap-refresh-33",
+ "taken_at": "2026-12-27T12:13:06+0900",
+ "uptime_s": 344.28,
+ "clk_tck": 100,
+ "kernel": "Linux 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 21:06:24 UTC 2 aarch64",
+ "focus": [
+  ""
+ ],
+ "processes": [
+  {
+   "pid": 1,
+   "ppid": 0,
+   "name": "systemd",
+   "argv": [
+    "/sbin/init",
+    "splash"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/init.scope",
+   "exe": "/usr/lib/systemd/systemd",
+   "threads": [
+    {
+     "tid": 1,
+     "name": "systemd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 99
+    }
+   ]
+  },
+  {
+   "pid": 2,
+   "ppid": 0,
+   "name": "kthreadd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 2,
+     "name": "kthreadd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 3,
+   "ppid": 2,
+   "name": "pool_workqueue_release",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 3,
+     "name": "pool_workqueue_release",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 4,
+   "ppid": 2,
+   "name": "kworker/R-rcu_gp",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 4,
+     "name": "kworker/R-rcu_gp",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5,
+   "ppid": 2,
+   "name": "kworker/R-sync_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 5,
+     "name": "kworker/R-sync_wq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 6,
+   "ppid": 2,
+   "name": "kworker/R-kvfree_rcu_reclaim",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 6,
+     "name": "kworker/R-kvfree_rcu_reclaim",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 7,
+   "ppid": 2,
+   "name": "kworker/R-slub_flushwq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 7,
+     "name": "kworker/R-slub_flushwq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 8,
+   "ppid": 2,
+   "name": "kworker/R-netns",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 8,
+     "name": "kworker/R-netns",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 9,
+   "ppid": 2,
+   "name": "kworker/0:0-rcu_gp",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 9,
+     "name": "kworker/0:0-rcu_gp",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 10,
+   "ppid": 2,
+   "name": "kworker/0:0H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 10,
+     "name": "kworker/0:0H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 11,
+   "ppid": 2,
+   "name": "kworker/0:1-cgroup_offline",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 11,
+     "name": "kworker/0:1-cgroup_offline",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 12,
+   "ppid": 2,
+   "name": "kworker/u16:0-ext4-rsv-conversion",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 12,
+     "name": "kworker/u16:0-ext4-rsv-conversion",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 27
+    }
+   ]
+  },
+  {
+   "pid": 13,
+   "ppid": 2,
+   "name": "kworker/R-mm_percpu_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 13,
+     "name": "kworker/R-mm_percpu_wq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 14,
+   "ppid": 2,
+   "name": "ksoftirqd/0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 14,
+     "name": "ksoftirqd/0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 15,
+   "ppid": 2,
+   "name": "rcu_preempt",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 15,
+     "name": "rcu_preempt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 11
+    }
+   ]
+  },
+  {
+   "pid": 16,
+   "ppid": 2,
+   "name": "rcu_exp_par_gp_kthread_worker/0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 16,
+     "name": "rcu_exp_par_gp_kthread_worker/0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 17,
+   "ppid": 2,
+   "name": "rcu_exp_gp_kthread_worker",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 17,
+     "name": "rcu_exp_gp_kthread_worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 18,
+   "ppid": 2,
+   "name": "migration/0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 99,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 18,
+     "name": "migration/0",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 99,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 19,
+   "ppid": 2,
+   "name": "idle_inject/0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 19,
+     "name": "idle_inject/0",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 20,
+   "ppid": 2,
+   "name": "cpuhp/0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 20,
+     "name": "cpuhp/0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 21,
+   "ppid": 2,
+   "name": "cpuhp/1",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 21,
+     "name": "cpuhp/1",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 22,
+   "ppid": 2,
+   "name": "idle_inject/1",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 22,
+     "name": "idle_inject/1",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 23,
+   "ppid": 2,
+   "name": "migration/1",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 99,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 23,
+     "name": "migration/1",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 99,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 24,
+   "ppid": 2,
+   "name": "ksoftirqd/1",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 24,
+     "name": "ksoftirqd/1",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 25,
+   "ppid": 2,
+   "name": "kworker/1:0-rcu_gp",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 25,
+     "name": "kworker/1:0-rcu_gp",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 26,
+   "ppid": 2,
+   "name": "kworker/1:0H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 26,
+     "name": "kworker/1:0H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 27,
+   "ppid": 2,
+   "name": "cpuhp/2",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 27,
+     "name": "cpuhp/2",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 28,
+   "ppid": 2,
+   "name": "idle_inject/2",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 28,
+     "name": "idle_inject/2",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 29,
+   "ppid": 2,
+   "name": "migration/2",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 99,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 29,
+     "name": "migration/2",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 99,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 30,
+   "ppid": 2,
+   "name": "ksoftirqd/2",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 30,
+     "name": "ksoftirqd/2",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 31,
+   "ppid": 2,
+   "name": "kworker/2:0-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 31,
+     "name": "kworker/2:0-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 32,
+   "ppid": 2,
+   "name": "kworker/2:0H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 32,
+     "name": "kworker/2:0H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 33,
+   "ppid": 2,
+   "name": "cpuhp/3",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 33,
+     "name": "cpuhp/3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 34,
+   "ppid": 2,
+   "name": "idle_inject/3",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 34,
+     "name": "idle_inject/3",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 35,
+   "ppid": 2,
+   "name": "migration/3",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 99,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 35,
+     "name": "migration/3",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 99,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 36,
+   "ppid": 2,
+   "name": "ksoftirqd/3",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 36,
+     "name": "ksoftirqd/3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 37,
+   "ppid": 2,
+   "name": "kworker/3:0-cgroup_free",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 37,
+     "name": "kworker/3:0-cgroup_free",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 38,
+   "ppid": 2,
+   "name": "kworker/3:0H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 38,
+     "name": "kworker/3:0H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 39,
+   "ppid": 2,
+   "name": "kdevtmpfs",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 39,
+     "name": "kdevtmpfs",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 40,
+   "ppid": 2,
+   "name": "kworker/R-inet_frag_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 40,
+     "name": "kworker/R-inet_frag_wq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 41,
+   "ppid": 2,
+   "name": "rcu_tasks_kthread",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 41,
+     "name": "rcu_tasks_kthread",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 42,
+   "ppid": 2,
+   "name": "rcu_tasks_rude_kthread",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 42,
+     "name": "rcu_tasks_rude_kthread",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 43,
+   "ppid": 2,
+   "name": "kauditd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 43,
+     "name": "kauditd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 44,
+   "ppid": 2,
+   "name": "khungtaskd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 44,
+     "name": "khungtaskd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 45,
+   "ppid": 2,
+   "name": "oom_reaper",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 45,
+     "name": "oom_reaper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 47,
+   "ppid": 2,
+   "name": "kworker/R-writeback",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 47,
+     "name": "kworker/R-writeback",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 48,
+   "ppid": 2,
+   "name": "kcompactd0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 48,
+     "name": "kcompactd0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 49,
+   "ppid": 2,
+   "name": "ksmd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 5,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 49,
+     "name": "ksmd",
+     "nice": 5,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 50,
+   "ppid": 2,
+   "name": "kworker/1:1-mm_percpu_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 50,
+     "name": "kworker/1:1-mm_percpu_wq",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    }
+   ]
+  },
+  {
+   "pid": 51,
+   "ppid": 2,
+   "name": "khugepaged",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 19,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 51,
+     "name": "khugepaged",
+     "nice": 19,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 52,
+   "ppid": 2,
+   "name": "kworker/R-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 52,
+     "name": "kworker/R-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 53,
+   "ppid": 2,
+   "name": "kworker/R-blkcg_punt_bio",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 53,
+     "name": "kworker/R-blkcg_punt_bio",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 54,
+   "ppid": 2,
+   "name": "kworker/R-kintegrityd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 54,
+     "name": "kworker/R-kintegrityd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 56,
+   "ppid": 2,
+   "name": "kworker/2:1-cgroup_bpf_destroy",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 2,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 56,
+     "name": "kworker/2:1-cgroup_bpf_destroy",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 57,
+   "ppid": 2,
+   "name": "pr/ttyAMA-1",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 57,
+     "name": "pr/ttyAMA-1",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 58,
+   "ppid": 2,
+   "name": "kworker/u16:2-flush-253:0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 58,
+     "name": "kworker/u16:2-flush-253:0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 59,
+   "ppid": 2,
+   "name": "kworker/R-tpm_dev_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 59,
+     "name": "kworker/R-tpm_dev_wq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 60,
+   "ppid": 2,
+   "name": "kworker/R-ata_sff",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 60,
+     "name": "kworker/R-ata_sff",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 61,
+   "ppid": 2,
+   "name": "kworker/R-md_bitmap",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 61,
+     "name": "kworker/R-md_bitmap",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 62,
+   "ppid": 2,
+   "name": "kworker/R-md_llbitmap_io",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 62,
+     "name": "kworker/R-md_llbitmap_io",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 63,
+   "ppid": 2,
+   "name": "kworker/R-md_llbitmap_unplug",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 63,
+     "name": "kworker/R-md_llbitmap_unplug",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 64,
+   "ppid": 2,
+   "name": "kworker/R-edac-poller",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 64,
+     "name": "kworker/R-edac-poller",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 65,
+   "ppid": 2,
+   "name": "kworker/R-devfreq_wq",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 65,
+     "name": "kworker/R-devfreq_wq",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 66,
+   "ppid": 2,
+   "name": "watchdogd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 66,
+     "name": "watchdogd",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 67,
+   "ppid": 2,
+   "name": "kworker/R-quota_events_unbound",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 67,
+     "name": "kworker/R-quota_events_unbound",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 68,
+   "ppid": 2,
+   "name": "kswapd0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 5,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 68,
+     "name": "kswapd0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 69,
+   "ppid": 2,
+   "name": "ecryptfs-kthread",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 5,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 69,
+     "name": "ecryptfs-kthread",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 70,
+   "ppid": 2,
+   "name": "kworker/R-kthrotld",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 6,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 70,
+     "name": "kworker/R-kthrotld",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 71,
+   "ppid": 2,
+   "name": "irq/49-ACPI:Ged",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 6,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 71,
+     "name": "irq/49-ACPI:Ged",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 72,
+   "ppid": 2,
+   "name": "kworker/R-acpi_thermal_pm",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 6,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 72,
+     "name": "kworker/R-acpi_thermal_pm",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 73,
+   "ppid": 2,
+   "name": "kworker/R-mld",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 8,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 73,
+     "name": "kworker/R-mld",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 74,
+   "ppid": 2,
+   "name": "kworker/R-ipv6_addrconf",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 8,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 74,
+     "name": "kworker/R-ipv6_addrconf",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 75,
+   "ppid": 2,
+   "name": "kworker/R-kstrp",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 8,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 75,
+     "name": "kworker/R-kstrp",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 77,
+   "ppid": 2,
+   "name": "kworker/u17:0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 9,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 77,
+     "name": "kworker/u17:0",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 80,
+   "ppid": 2,
+   "name": "kworker/1:2-cgroup_release",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 20,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 80,
+     "name": "kworker/1:2-cgroup_release",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 90,
+   "ppid": 2,
+   "name": "kworker/R-charger_manager",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 27,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 90,
+     "name": "kworker/R-charger_manager",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 142,
+   "ppid": 2,
+   "name": "card0-crtc0",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 50,
+   "starttime_ticks": 49,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 142,
+     "name": "card0-crtc0",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 50,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 214,
+   "ppid": 2,
+   "name": "kworker/0:1H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 84,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 214,
+     "name": "kworker/0:1H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 6
+    }
+   ]
+  },
+  {
+   "pid": 219,
+   "ppid": 2,
+   "name": "kworker/1:1H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 102,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 219,
+     "name": "kworker/1:1H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 221,
+   "ppid": 2,
+   "name": "jbd2/vda2-8",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 104,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 221,
+     "name": "jbd2/vda2-8",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 5
+    }
+   ]
+  },
+  {
+   "pid": 222,
+   "ppid": 2,
+   "name": "kworker/R-ext4-rsv-conversion",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 104,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 222,
+     "name": "kworker/R-ext4-rsv-conversion",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 236,
+   "ppid": 2,
+   "name": "kworker/0:2-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 113,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 236,
+     "name": "kworker/0:2-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 272,
+   "ppid": 1,
+   "name": "systemd-journal",
+   "argv": [
+    "/usr/lib/systemd/systemd-journald"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": -1,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 128,
+   "cgroup": "0::/system.slice/systemd-journald.service",
+   "exe": "/usr/lib/systemd/systemd-journald",
+   "threads": [
+    {
+     "tid": 272,
+     "name": "systemd-journal",
+     "nice": -1,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 24
+    }
+   ]
+  },
+  {
+   "pid": 316,
+   "ppid": 2,
+   "name": "kworker/2:1H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 134,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 316,
+     "name": "kworker/2:1H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 317,
+   "ppid": 2,
+   "name": "kworker/3:2-cgroup_free",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 134,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 317,
+     "name": "kworker/3:2-cgroup_free",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 328,
+   "ppid": 2,
+   "name": "kworker/3:1H-kblockd",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 136,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 328,
+     "name": "kworker/3:1H-kblockd",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 332,
+   "ppid": 2,
+   "name": "kworker/1:3-cgroup_free",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 137,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 332,
+     "name": "kworker/1:3-cgroup_free",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 342,
+   "ppid": 1,
+   "name": "systemd-udevd",
+   "argv": [
+    "/usr/lib/systemd/systemd-udevd"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 140,
+   "cgroup": "0::/system.slice/systemd-udevd.service/udev",
+   "exe": "/usr/bin/udevadm",
+   "threads": [
+    {
+     "tid": 342,
+     "name": "systemd-udevd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 19
+    }
+   ]
+  },
+  {
+   "pid": 355,
+   "ppid": 2,
+   "name": "psimon",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 1,
+   "starttime_ticks": 146,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 355,
+     "name": "psimon",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 1,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 371,
+   "ppid": 2,
+   "name": "kworker/u16:4-events_unbound",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 147,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 371,
+     "name": "kworker/u16:4-events_unbound",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    }
+   ]
+  },
+  {
+   "pid": 375,
+   "ppid": 2,
+   "name": "kworker/u16:8-events_unbound",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 147,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 375,
+     "name": "kworker/u16:8-events_unbound",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    }
+   ]
+  },
+  {
+   "pid": 395,
+   "ppid": 2,
+   "name": "kworker/2:2-cgroup_release",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 159,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 395,
+     "name": "kworker/2:2-cgroup_release",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 564,
+   "ppid": 1,
+   "name": "systemd-oomd",
+   "argv": [
+    "/usr/lib/systemd/systemd-oomd"
+   ],
+   "kernel_thread": false,
+   "uid": 990,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 236,
+   "cgroup": "0::/system.slice/systemd-oomd.service",
+   "exe": "/usr/lib/systemd/systemd-oomd",
+   "threads": [
+    {
+     "tid": 564,
+     "name": "systemd-oomd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 20
+    }
+   ]
+  },
+  {
+   "pid": 575,
+   "ppid": 2,
+   "name": "kworker/0:3-cgroup_free",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 236,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 575,
+     "name": "kworker/0:3-cgroup_free",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 582,
+   "ppid": 1,
+   "name": "systemd-resolve",
+   "argv": [
+    "/usr/lib/systemd/systemd-resolved"
+   ],
+   "kernel_thread": false,
+   "uid": 991,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 236,
+   "cgroup": "0::/system.slice/systemd-resolved.service",
+   "exe": "/usr/lib/systemd/systemd-resolved",
+   "threads": [
+    {
+     "tid": 582,
+     "name": "systemd-resolve",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 5
+    }
+   ]
+  },
+  {
+   "pid": 584,
+   "ppid": 1,
+   "name": "systemd-timesyn",
+   "argv": [
+    "/usr/lib/systemd/systemd-timesyncd"
+   ],
+   "kernel_thread": false,
+   "uid": 996,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 236,
+   "cgroup": "0::/system.slice/systemd-timesyncd.service",
+   "exe": "/usr/lib/systemd/systemd-timesyncd",
+   "threads": [
+    {
+     "tid": 584,
+     "name": "systemd-timesyn",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 609,
+     "name": "sd-resolve",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 650,
+   "ppid": 1,
+   "name": "anacron",
+   "argv": [
+    "/usr/sbin/anacron",
+    "-d",
+    "-q",
+    "-s"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 248,
+   "cgroup": "0::/system.slice/anacron.service",
+   "exe": "/usr/sbin/anacron",
+   "threads": [
+    {
+     "tid": 650,
+     "name": "anacron",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 652,
+   "ppid": 1,
+   "name": "avahi-daemon",
+   "argv": [
+    "avahi-daemon: running [desktop-user-QEMU-Virtual-Machine.local]"
+   ],
+   "kernel_thread": false,
+   "uid": 108,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 248,
+   "cgroup": "0::/system.slice/avahi-daemon.service",
+   "exe": "/usr/sbin/avahi-daemon",
+   "threads": [
+    {
+     "tid": 652,
+     "name": "avahi-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 7
+    }
+   ]
+  },
+  {
+   "pid": 653,
+   "ppid": 1,
+   "name": "dbus-daemon",
+   "argv": [
+    "@dbus-daemon",
+    "--system",
+    "--address=systemd:",
+    "--nofork",
+    "--nopidfile",
+    "--systemd-activation",
+    "--syslog-only"
+   ],
+   "kernel_thread": false,
+   "uid": 101,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 248,
+   "cgroup": "0::/system.slice/dbus.service",
+   "exe": "/usr/bin/dbus-daemon",
+   "threads": [
+    {
+     "tid": 653,
+     "name": "dbus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 52
+    }
+   ]
+  },
+  {
+   "pid": 657,
+   "ppid": 1,
+   "name": "gnome-remote-de",
+   "argv": [
+    "/usr/libexec/gnome-remote-desktop-daemon",
+    "--system"
+   ],
+   "kernel_thread": false,
+   "uid": 988,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 249,
+   "cgroup": "0::/system.slice/gnome-remote-desktop.service",
+   "exe": "/usr/libexec/gnome-remote-desktop-daemon",
+   "threads": [
+    {
+     "tid": 657,
+     "name": "gnome-remote-de",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 778,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 779,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 784,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 663,
+   "ppid": 1,
+   "name": "polkitd",
+   "argv": [
+    "/usr/lib/polkit-1/polkitd",
+    "--no-debug"
+   ],
+   "kernel_thread": false,
+   "uid": 987,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 249,
+   "cgroup": "0::/system.slice/polkit.service",
+   "exe": "/usr/lib/polkit-1/polkitd",
+   "threads": [
+    {
+     "tid": 663,
+     "name": "polkitd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 43
+    },
+    {
+     "tid": 781,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 782,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 785,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 9
+    }
+   ]
+  },
+  {
+   "pid": 671,
+   "ppid": 1,
+   "name": "snapd",
+   "argv": [
+    "/usr/lib/snapd/snapd"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 250,
+   "cgroup": "0::/system.slice/snapd.service",
+   "exe": "/usr/lib/snapd/snapd",
+   "threads": [
+    {
+     "tid": 671,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 11
+    },
+    {
+     "tid": 686,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 16
+    },
+    {
+     "tid": 687,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 64
+    },
+    {
+     "tid": 688,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 46
+    },
+    {
+     "tid": 689,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 690,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 768,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 777,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 46
+    },
+    {
+     "tid": 789,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 74
+    },
+    {
+     "tid": 988,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 72
+    },
+    {
+     "tid": 989,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 58
+    },
+    {
+     "tid": 5718,
+     "name": "snapd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 36
+    }
+   ]
+  },
+  {
+   "pid": 674,
+   "ppid": 1,
+   "name": "accounts-daemon",
+   "argv": [
+    "/usr/libexec/accounts-daemon"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 250,
+   "cgroup": "0::/system.slice/accounts-daemon.service",
+   "exe": "/usr/libexec/accounts-daemon",
+   "threads": [
+    {
+     "tid": 674,
+     "name": "accounts-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 730,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 731,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 736,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 677,
+   "ppid": 1,
+   "name": "cron",
+   "argv": [
+    "/usr/sbin/cron",
+    "-f",
+    "-P"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 251,
+   "cgroup": "0::/system.slice/cron.service",
+   "exe": "/usr/sbin/cron",
+   "threads": [
+    {
+     "tid": 677,
+     "name": "cron",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 683,
+   "ppid": 1,
+   "name": "switcheroo-cont",
+   "argv": [
+    "/usr/libexec/switcheroo-control"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 252,
+   "cgroup": "0::/system.slice/switcheroo-control.service",
+   "exe": "/usr/libexec/switcheroo-control",
+   "threads": [
+    {
+     "tid": 683,
+     "name": "switcheroo-cont",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 717,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 718,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 722,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 704,
+   "ppid": 1,
+   "name": "systemd-logind",
+   "argv": [
+    "/usr/lib/systemd/systemd-logind"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 253,
+   "cgroup": "0::/system.slice/systemd-logind.service",
+   "exe": "/usr/lib/systemd/systemd-logind",
+   "threads": [
+    {
+     "tid": 704,
+     "name": "systemd-logind",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 11
+    }
+   ]
+  },
+  {
+   "pid": 707,
+   "ppid": 1,
+   "name": "udisksd",
+   "argv": [
+    "/usr/libexec/udisks2/udisksd"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 253,
+   "cgroup": "0::/system.slice/udisks2.service",
+   "exe": "/usr/libexec/udisks2/udisksd",
+   "threads": [
+    {
+     "tid": 707,
+     "name": "udisksd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 728,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 729,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 738,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 836,
+     "name": "probing-thread",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 848,
+     "name": "cleanup",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 727,
+   "ppid": 652,
+   "name": "avahi-daemon",
+   "argv": [
+    "avahi-daemon: chroot helper"
+   ],
+   "kernel_thread": false,
+   "uid": 108,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 256,
+   "cgroup": "0::/system.slice/avahi-daemon.service",
+   "exe": "/usr/sbin/avahi-daemon",
+   "threads": [
+    {
+     "tid": 727,
+     "name": "avahi-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 743,
+   "ppid": 1,
+   "name": "NetworkManager",
+   "argv": [
+    "/usr/sbin/NetworkManager",
+    "--no-daemon"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 256,
+   "cgroup": "0::/system.slice/NetworkManager.service",
+   "exe": "/usr/sbin/NetworkManager",
+   "threads": [
+    {
+     "tid": 743,
+     "name": "NetworkManager",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 7
+    },
+    {
+     "tid": 802,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 805,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 808,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 745,
+   "ppid": 1,
+   "name": "wpa_supplicant",
+   "argv": [
+    "/usr/sbin/wpa_supplicant",
+    "-u",
+    "-s",
+    "-O",
+    "DIR=/run/wpa_supplicant GROUP=netdev"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 257,
+   "cgroup": "0::/system.slice/wpa_supplicant.service",
+   "exe": "/usr/sbin/wpa_supplicant",
+   "threads": [
+    {
+     "tid": 745,
+     "name": "wpa_supplicant",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 758,
+   "ppid": 1,
+   "name": "rsyslogd",
+   "argv": [
+    "/usr/sbin/rsyslogd",
+    "-n",
+    "-iNONE"
+   ],
+   "kernel_thread": false,
+   "uid": 102,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 259,
+   "cgroup": "0::/system.slice/rsyslog.service",
+   "exe": "/usr/sbin/rsyslogd",
+   "threads": [
+    {
+     "tid": 758,
+     "name": "rsyslogd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 797,
+     "name": "in:imuxsock",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 799,
+     "name": "in:imklog",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 800,
+     "name": "rs:main Q:Reg",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  },
+  {
+   "pid": 834,
+   "ppid": 1,
+   "name": "ModemManager",
+   "argv": [
+    "/usr/sbin/ModemManager"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 264,
+   "cgroup": "0::/system.slice/ModemManager.service",
+   "exe": "/usr/sbin/ModemManager",
+   "threads": [
+    {
+     "tid": 834,
+     "name": "ModemManager",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 849,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 850,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 853,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 939,
+   "ppid": 1,
+   "name": "cupsd",
+   "argv": [
+    "/usr/sbin/cupsd",
+    "-l"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 299,
+   "cgroup": "0::/system.slice/cups.service",
+   "exe": "/usr/sbin/cupsd",
+   "threads": [
+    {
+     "tid": 939,
+     "name": "cupsd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 945,
+   "ppid": 1,
+   "name": "unattended-upgr",
+   "argv": [
+    "/usr/bin/python3",
+    "/usr/share/unattended-upgrades/unattended-upgrade-shutdown",
+    "--wait-for-signal"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 299,
+   "cgroup": "0::/system.slice/unattended-upgrades.service",
+   "exe": "/usr/bin/python3.12",
+   "threads": [
+    {
+     "tid": 945,
+     "name": "unattended-upgr",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 964,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 957,
+   "ppid": 1,
+   "name": "gdm3",
+   "argv": [
+    "/usr/sbin/gdm3"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 302,
+   "cgroup": "0::/system.slice/gdm.service",
+   "exe": "/usr/sbin/gdm3",
+   "threads": [
+    {
+     "tid": 957,
+     "name": "gdm3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 959,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 960,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 961,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 966,
+   "ppid": 1,
+   "name": "cups-browsed",
+   "argv": [
+    "/usr/sbin/cups-browsed"
+   ],
+   "kernel_thread": false,
+   "uid": 115,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 314,
+   "cgroup": "0::/system.slice/cups-browsed.service",
+   "exe": "/usr/sbin/cups-browsed",
+   "threads": [
+    {
+     "tid": 966,
+     "name": "cups-browsed",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 974,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 975,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 976,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 967,
+   "ppid": 2,
+   "name": "kworker/3:3-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 315,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 967,
+     "name": "kworker/3:3-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    }
+   ]
+  },
+  {
+   "pid": 969,
+   "ppid": 1,
+   "name": "kerneloops",
+   "argv": [
+    "/usr/sbin/kerneloops",
+    "--test"
+   ],
+   "kernel_thread": false,
+   "uid": 106,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 316,
+   "cgroup": "0::/system.slice/kerneloops.service",
+   "exe": "/usr/sbin/kerneloops",
+   "threads": [
+    {
+     "tid": 969,
+     "name": "kerneloops",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 972,
+   "ppid": 1,
+   "name": "kerneloops",
+   "argv": [
+    "/usr/sbin/kerneloops"
+   ],
+   "kernel_thread": false,
+   "uid": 106,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 316,
+   "cgroup": "0::/system.slice/kerneloops.service",
+   "exe": "/usr/sbin/kerneloops",
+   "threads": [
+    {
+     "tid": 972,
+     "name": "kerneloops",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1012,
+   "ppid": 957,
+   "name": "gdm-session-wor",
+   "argv": [
+    "gdm-session-worker [pam/gdm-launch-environment]"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1302,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gdm-session-worker",
+   "threads": [
+    {
+     "tid": 1012,
+     "name": "gdm-session-wor",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1013,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1014,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1016,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1018,
+   "ppid": 2,
+   "name": "psimon",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "fifo",
+   "rt_priority": 1,
+   "starttime_ticks": 1305,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 1018,
+     "name": "psimon",
+     "nice": 0,
+     "policy": "fifo",
+     "rt_priority": 1,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1020,
+   "ppid": 1,
+   "name": "systemd",
+   "argv": [
+    "/usr/lib/systemd/systemd",
+    "--user"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1306,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/init.scope",
+   "exe": "/usr/lib/systemd/systemd",
+   "threads": [
+    {
+     "tid": 1020,
+     "name": "systemd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 12
+    }
+   ]
+  },
+  {
+   "pid": 1021,
+   "ppid": 1020,
+   "name": "(sd-pam)",
+   "argv": [
+    "(sd-pam)"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1307,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/init.scope",
+   "exe": "/usr/lib/systemd/systemd-executor",
+   "threads": [
+    {
+     "tid": 1021,
+     "name": "(sd-pam)",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1032,
+   "ppid": 1020,
+   "name": "pipewire",
+   "argv": [
+    "/usr/bin/pipewire"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": -11,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1317,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/pipewire.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 1032,
+     "name": "pipewire",
+     "nice": -11,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1049,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1057,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "rr",
+     "rt_priority": 20,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1033,
+   "ppid": 1020,
+   "name": "pipewire",
+   "argv": [
+    "/usr/bin/pipewire",
+    "-c",
+    "filter-chain.conf"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1317,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/filter-chain.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 1033,
+     "name": "pipewire",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1046,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1053,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "rr",
+     "rt_priority": 20,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1035,
+   "ppid": 1020,
+   "name": "wireplumber",
+   "argv": [
+    "/usr/bin/wireplumber"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": -11,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1317,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/wireplumber.service",
+   "exe": "/usr/bin/wireplumber",
+   "threads": [
+    {
+     "tid": 1035,
+     "name": "wireplumber",
+     "nice": -11,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 1047,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1054,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "rr",
+     "rt_priority": 20,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1055,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1070,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1072,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1036,
+   "ppid": 1012,
+   "name": "gdm-wayland-ses",
+   "argv": [
+    "/usr/libexec/gdm-wayland-session",
+    "dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1318,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gdm-wayland-session",
+   "threads": [
+    {
+     "tid": 1036,
+     "name": "gdm-wayland-ses",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1038,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1039,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1045,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1037,
+   "ppid": 1020,
+   "name": "pipewire-pulse",
+   "argv": [
+    "/usr/bin/pipewire-pulse"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": -11,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1318,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/pipewire-pulse.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 1037,
+     "name": "pipewire-pulse",
+     "nice": -11,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1050,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1056,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "rr",
+     "rt_priority": 20,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1041,
+   "ppid": 1020,
+   "name": "dbus-daemon",
+   "argv": [
+    "/usr/bin/dbus-daemon",
+    "--session",
+    "--address=systemd:",
+    "--nofork",
+    "--nopidfile",
+    "--systemd-activation",
+    "--syslog-only"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1318,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/dbus.service",
+   "exe": "/usr/bin/dbus-daemon",
+   "threads": [
+    {
+     "tid": 1041,
+     "name": "dbus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1048,
+   "ppid": 1036,
+   "name": "dbus-run-sessio",
+   "argv": [
+    "dbus-run-session",
+    "--",
+    "gnome-session",
+    "--autostart",
+    "/usr/share/gdm/greeter/autostart"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1319,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/dbus-run-session",
+   "threads": [
+    {
+     "tid": 1048,
+     "name": "dbus-run-sessio",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1051,
+   "ppid": 1,
+   "name": "rtkit-daemon",
+   "argv": [
+    "/usr/libexec/rtkit-daemon"
+   ],
+   "kernel_thread": false,
+   "uid": 117,
+   "state": "S",
+   "nice": 1,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1320,
+   "cgroup": "0::/system.slice/rtkit-daemon.service",
+   "exe": "/usr/libexec/rtkit-daemon",
+   "threads": [
+    {
+     "tid": 1051,
+     "name": "rtkit-daemon",
+     "nice": 1,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1059,
+     "name": "rtkit-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1060,
+     "name": "rtkit-daemon",
+     "nice": 1,
+     "policy": "rr",
+     "rt_priority": 99,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1052,
+   "ppid": 1048,
+   "name": "dbus-daemon",
+   "argv": [
+    "dbus-daemon",
+    "--nofork",
+    "--print-address",
+    "4",
+    "--session"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1320,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/dbus-daemon",
+   "threads": [
+    {
+     "tid": 1052,
+     "name": "dbus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    }
+   ]
+  },
+  {
+   "pid": 1058,
+   "ppid": 1048,
+   "name": "gnome-session-b",
+   "argv": [
+    "/usr/libexec/gnome-session-binary",
+    "--autostart",
+    "/usr/share/gdm/greeter/autostart"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1320,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gnome-session-binary",
+   "threads": [
+    {
+     "tid": 1058,
+     "name": "gnome-session-b",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 1091,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1092,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1093,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 1097,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1069,
+   "ppid": 1020,
+   "name": "xdg-document-po",
+   "argv": [
+    "/usr/libexec/xdg-document-portal"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1322,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/xdg-document-portal.service",
+   "exe": "/usr/libexec/xdg-document-portal",
+   "threads": [
+    {
+     "tid": 1069,
+     "name": "xdg-document-po",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1073,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1074,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1075,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1083,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1088,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1089,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1076,
+   "ppid": 1020,
+   "name": "xdg-permission-",
+   "argv": [
+    "/usr/libexec/xdg-permission-store"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1322,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/xdg-permission-store.service",
+   "exe": "/usr/libexec/xdg-permission-store",
+   "threads": [
+    {
+     "tid": 1076,
+     "name": "xdg-permission-",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1077,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1078,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1081,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1085,
+   "ppid": 1069,
+   "name": "fusermount3",
+   "argv": [
+    "fusermount3",
+    "-o",
+    "rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal",
+    "--",
+    "/run/user/120/doc"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1323,
+   "cgroup": "0::/user.slice/user-120.slice/user@120.service/session.slice/xdg-document-portal.service",
+   "exe": "/usr/bin/fusermount3",
+   "threads": [
+    {
+     "tid": 1085,
+     "name": "fusermount3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1117,
+   "ppid": 1058,
+   "name": "gnome-shell",
+   "argv": [
+    "/usr/bin/gnome-shell"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1327,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/gnome-shell",
+   "threads": [
+    {
+     "tid": 1117,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 123
+    },
+    {
+     "tid": 1130,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1131,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1133,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 8
+    },
+    {
+     "tid": 1134,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1135,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1136,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1137,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1138,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1147,
+     "name": "KMS thread",
+     "nice": 0,
+     "policy": "rr",
+     "rt_priority": 20,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1149,
+     "name": "llvmpipe-0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1150,
+     "name": "llvmpipe-1",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1151,
+     "name": "llvmpipe-2",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1152,
+     "name": "llvmpipe-3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1153,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1154,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1155,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1156,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1157,
+     "name": "gnome-s:disk$0",
+     "nice": 19,
+     "policy": "batch",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1159,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 1440,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1480,
+     "name": "gnome-shell",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1161,
+   "ppid": 1,
+   "name": "at-spi-bus-laun",
+   "argv": [
+    "/usr/libexec/at-spi-bus-launcher"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1373,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/at-spi-bus-launcher",
+   "threads": [
+    {
+     "tid": 1161,
+     "name": "at-spi-bus-laun",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1162,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1163,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1164,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1166,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1167,
+   "ppid": 1161,
+   "name": "dbus-daemon",
+   "argv": [
+    "/usr/bin/dbus-daemon",
+    "--config-file=/usr/share/defaults/at-spi2/accessibility.conf",
+    "--nofork",
+    "--print-address",
+    "11",
+    "--address=unix:path=/run/user/120/at-spi/bus"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1374,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/dbus-daemon",
+   "threads": [
+    {
+     "tid": 1167,
+     "name": "dbus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1168,
+   "ppid": 1117,
+   "name": "Xwayland",
+   "argv": [
+    "/usr/bin/Xwayland",
+    ":1024",
+    "-rootless",
+    "-noreset",
+    "-accessx",
+    "-core",
+    "-auth",
+    "/run/user/120/.mutter-Xwaylandauth.5P4003",
+    "-listenfd",
+    "4",
+    "-listenfd",
+    "5",
+    "-displayfd",
+    "6",
+    "-initfd",
+    "7",
+    "-byteswappedclients"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1375,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/Xwayland",
+   "threads": [
+    {
+     "tid": 1168,
+     "name": "Xwayland",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    }
+   ]
+  },
+  {
+   "pid": 1170,
+   "ppid": 1,
+   "name": "at-spi2-registr",
+   "argv": [
+    "/usr/libexec/at-spi2-registryd",
+    "--use-gnome-session"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1380,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/at-spi2-registryd",
+   "threads": [
+    {
+     "tid": 1170,
+     "name": "at-spi2-registr",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1172,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1173,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1174,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1171,
+   "ppid": 1,
+   "name": "colord",
+   "argv": [
+    "/usr/libexec/colord"
+   ],
+   "kernel_thread": false,
+   "uid": 118,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1380,
+   "cgroup": "0::/system.slice/colord.service",
+   "exe": "/usr/libexec/colord",
+   "threads": [
+    {
+     "tid": 1171,
+     "name": "colord",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 1178,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1179,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1181,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1203,
+   "ppid": 1,
+   "name": "xdg-permission-",
+   "argv": [
+    "/usr/libexec/xdg-permission-store"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1405,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/xdg-permission-store",
+   "threads": [
+    {
+     "tid": 1203,
+     "name": "xdg-permission-",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1204,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1205,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1207,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1210,
+   "ppid": 1,
+   "name": "gjs",
+   "argv": [
+    "/usr/bin/gjs",
+    "-m",
+    "/usr/share/gnome-shell/org.gnome.Shell.Notifications"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1408,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/gjs-console",
+   "threads": [
+    {
+     "tid": 1210,
+     "name": "gjs",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1221,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1222,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1223,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1224,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1247,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1248,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1255,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1211,
+   "ppid": 1058,
+   "name": "gsd-sharing",
+   "argv": [
+    "/usr/libexec/gsd-sharing"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1408,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-sharing",
+   "threads": [
+    {
+     "tid": 1211,
+     "name": "gsd-sharing",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1239,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1240,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1241,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1256,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1212,
+   "ppid": 1,
+   "name": "upowerd",
+   "argv": [
+    "/usr/libexec/upowerd"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1408,
+   "cgroup": "0::/system.slice/upower.service",
+   "exe": "/usr/libexec/upowerd",
+   "threads": [
+    {
+     "tid": 1212,
+     "name": "upowerd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1276,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1277,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1279,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1217,
+   "ppid": 1058,
+   "name": "gsd-wacom",
+   "argv": [
+    "/usr/libexec/gsd-wacom"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1408,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-wacom",
+   "threads": [
+    {
+     "tid": 1217,
+     "name": "gsd-wacom",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 1269,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1270,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1278,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1285,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1229,
+   "ppid": 1058,
+   "name": "gsd-color",
+   "argv": [
+    "/usr/libexec/gsd-color"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1409,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-color",
+   "threads": [
+    {
+     "tid": 1229,
+     "name": "gsd-color",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1261,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1262,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1266,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1273,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1232,
+   "ppid": 1058,
+   "name": "gsd-keyboard",
+   "argv": [
+    "/usr/libexec/gsd-keyboard"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1409,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-keyboard",
+   "threads": [
+    {
+     "tid": 1232,
+     "name": "gsd-keyboard",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 1302,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1303,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1305,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1318,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1233,
+   "ppid": 1058,
+   "name": "gsd-print-notif",
+   "argv": [
+    "/usr/libexec/gsd-print-notifications"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1409,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-print-notifications",
+   "threads": [
+    {
+     "tid": 1233,
+     "name": "gsd-print-notif",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1258,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1264,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1272,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1244,
+   "ppid": 1058,
+   "name": "gsd-rfkill",
+   "argv": [
+    "/usr/libexec/gsd-rfkill"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1410,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-rfkill",
+   "threads": [
+    {
+     "tid": 1244,
+     "name": "gsd-rfkill",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1274,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1275,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1297,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1250,
+   "ppid": 1058,
+   "name": "gsd-smartcard",
+   "argv": [
+    "/usr/libexec/gsd-smartcard"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1410,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-smartcard",
+   "threads": [
+    {
+     "tid": 1250,
+     "name": "gsd-smartcard",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1253,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1254,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1260,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1332,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1257,
+   "ppid": 1058,
+   "name": "gsd-datetime",
+   "argv": [
+    "/usr/libexec/gsd-datetime"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1411,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-datetime",
+   "threads": [
+    {
+     "tid": 1257,
+     "name": "gsd-datetime",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1295,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1296,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1299,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1328,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1265,
+   "ppid": 1058,
+   "name": "gsd-media-keys",
+   "argv": [
+    "/usr/libexec/gsd-media-keys"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1411,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-media-keys",
+   "threads": [
+    {
+     "tid": 1265,
+     "name": "gsd-media-keys",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1357,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1363,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1368,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1369,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1282,
+   "ppid": 1058,
+   "name": "gsd-screensaver",
+   "argv": [
+    "/usr/libexec/gsd-screensaver-proxy"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1412,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-screensaver-proxy",
+   "threads": [
+    {
+     "tid": 1282,
+     "name": "gsd-screensaver",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1287,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1289,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1294,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1288,
+   "ppid": 1058,
+   "name": "gsd-sound",
+   "argv": [
+    "/usr/libexec/gsd-sound"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1412,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-sound",
+   "threads": [
+    {
+     "tid": 1288,
+     "name": "gsd-sound",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1323,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1330,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1355,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1359,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1293,
+   "ppid": 1058,
+   "name": "gsd-a11y-settin",
+   "argv": [
+    "/usr/libexec/gsd-a11y-settings"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1412,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-a11y-settings",
+   "threads": [
+    {
+     "tid": 1293,
+     "name": "gsd-a11y-settin",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1308,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1309,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1317,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1322,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1306,
+   "ppid": 1058,
+   "name": "gsd-housekeepin",
+   "argv": [
+    "/usr/libexec/gsd-housekeeping"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1413,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-housekeeping",
+   "threads": [
+    {
+     "tid": 1306,
+     "name": "gsd-housekeepin",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 1311,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1312,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1319,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1349,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1307,
+   "ppid": 1058,
+   "name": "gsd-power",
+   "argv": [
+    "/usr/libexec/gsd-power"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1413,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-power",
+   "threads": [
+    {
+     "tid": 1307,
+     "name": "gsd-power",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 3
+    },
+    {
+     "tid": 1341,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1342,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1347,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1353,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1408,
+   "ppid": 1117,
+   "name": "mutter-x11-fram",
+   "argv": [
+    "/usr/libexec/mutter-x11-frames"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1424,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/mutter-x11-frames",
+   "threads": [
+    {
+     "tid": 1408,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 5
+    },
+    {
+     "tid": 1421,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1444,
+     "name": "llvmpipe-0",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1445,
+     "name": "llvmpipe-1",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1446,
+     "name": "llvmpipe-2",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1447,
+     "name": "llvmpipe-3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1448,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1449,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1450,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1451,
+     "name": "mutter-x11-fram",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1452,
+     "name": "mutter-:disk$0",
+     "nice": 19,
+     "policy": "batch",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1455,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1456,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1457,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1458,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1417,
+   "ppid": 1117,
+   "name": "ibus-daemon",
+   "argv": [
+    "ibus-daemon",
+    "--panel",
+    "disable",
+    "-r",
+    "--xim"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1425,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/ibus-daemon",
+   "threads": [
+    {
+     "tid": 1417,
+     "name": "ibus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 1422,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1423,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1424,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1427,
+   "ppid": 1417,
+   "name": "ibus-dconf",
+   "argv": [
+    "/usr/libexec/ibus-dconf"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1427,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/ibus-dconf",
+   "threads": [
+    {
+     "tid": 1427,
+     "name": "ibus-dconf",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1430,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1431,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1435,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1437,
+     "name": "dconf worker",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1429,
+   "ppid": 1,
+   "name": "ibus-x11",
+   "argv": [
+    "/usr/libexec/ibus-x11",
+    "--kill-daemon"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1427,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/ibus-x11",
+   "threads": [
+    {
+     "tid": 1429,
+     "name": "ibus-x11",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1472,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1473,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1474,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1434,
+   "ppid": 1,
+   "name": "ibus-portal",
+   "argv": [
+    "/usr/libexec/ibus-portal"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1427,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/ibus-portal",
+   "threads": [
+    {
+     "tid": 1434,
+     "name": "ibus-portal",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1439,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1441,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1442,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1467,
+   "ppid": 1,
+   "name": "gsd-printer",
+   "argv": [
+    "/usr/libexec/gsd-printer"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1432,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/gsd-printer",
+   "threads": [
+    {
+     "tid": 1467,
+     "name": "gsd-printer",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1477,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1478,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1479,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1486,
+   "ppid": 1,
+   "name": "agetty",
+   "argv": [
+    "/sbin/agetty",
+    "-o",
+    "-p -- \\u",
+    "--keep-baud",
+    "115200,57600,38400,9600",
+    "-",
+    "vt220"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1442,
+   "cgroup": "0::/system.slice/system-serial\\x2dgetty.slice/serial-getty@ttyAMA0.service",
+   "exe": "/usr/sbin/agetty",
+   "threads": [
+    {
+     "tid": 1486,
+     "name": "agetty",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1487,
+   "ppid": 1,
+   "name": "power-profiles-",
+   "argv": [
+    "/usr/libexec/power-profiles-daemon"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1443,
+   "cgroup": "0::/system.slice/power-profiles-daemon.service",
+   "exe": "/usr/libexec/power-profiles-daemon",
+   "threads": [
+    {
+     "tid": 1487,
+     "name": "power-profiles-",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 1497,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1498,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1499,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1489,
+   "ppid": 1417,
+   "name": "ibus-engine-sim",
+   "argv": [
+    "/usr/libexec/ibus-engine-simple"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1443,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/libexec/ibus-engine-simple",
+   "threads": [
+    {
+     "tid": 1489,
+     "name": "ibus-engine-sim",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1490,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1491,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1494,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1526,
+   "ppid": 1,
+   "name": "gjs",
+   "argv": [
+    "/usr/bin/gjs",
+    "-m",
+    "/usr/share/gnome-shell/org.gnome.ScreenSaver"
+   ],
+   "kernel_thread": false,
+   "uid": 120,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 1451,
+   "cgroup": "0::/user.slice/user-120.slice/session-c1.scope",
+   "exe": "/usr/bin/gjs-console",
+   "threads": [
+    {
+     "tid": 1526,
+     "name": "gjs",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    },
+    {
+     "tid": 1529,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1530,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1531,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1532,
+     "name": "JS Helper",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1533,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1534,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 1536,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1543,
+   "ppid": 1,
+   "name": "sshd",
+   "argv": [
+    "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3745,
+   "cgroup": "0::/system.slice/ssh.service",
+   "exe": "/usr/sbin/sshd",
+   "threads": [
+    {
+     "tid": 1543,
+     "name": "sshd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 1786,
+   "ppid": 2,
+   "name": "kworker/R-tls-strp",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": -20,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 3837,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 1786,
+     "name": "kworker/R-tls-strp",
+     "nice": -20,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 2394,
+   "ppid": 1,
+   "name": "bash",
+   "argv": [
+    "/usr/bin/bash",
+    "/home/desktop-user/poll-snap-refresh.sh",
+    "job-snap-refresh",
+    "1",
+    "1800"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 8221,
+   "cgroup": "0::/system.slice/rec-snap.service",
+   "exe": "/usr/bin/bash",
+   "threads": [
+    {
+     "tid": 2394,
+     "name": "bash",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 49
+    }
+   ]
+  },
+  {
+   "pid": 2655,
+   "ppid": 2,
+   "name": "kworker/1:4-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 10709,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 2655,
+     "name": "kworker/1:4-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 2990,
+   "ppid": 2,
+   "name": "kworker/0:4-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 12684,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 2990,
+     "name": "kworker/0:4-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 4131,
+   "ppid": 2,
+   "name": "kworker/2:3-events",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 19786,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 4131,
+     "name": "kworker/2:3-events",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 4134,
+   "ppid": 2,
+   "name": "kworker/2:4-cgroup_free",
+   "argv": [],
+   "kernel_thread": true,
+   "uid": 0,
+   "state": "I",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 19786,
+   "cgroup": "0::/",
+   "exe": null,
+   "threads": [
+    {
+     "tid": 4134,
+     "name": "kworker/2:4-cgroup_free",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    }
+   ]
+  },
+  {
+   "pid": 5786,
+   "ppid": 1,
+   "name": "systemd",
+   "argv": [
+    "/usr/lib/systemd/systemd",
+    "--user"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33908,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/init.scope",
+   "exe": "/usr/lib/systemd/systemd",
+   "threads": [
+    {
+     "tid": 5786,
+     "name": "systemd",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 6
+    }
+   ]
+  },
+  {
+   "pid": 5789,
+   "ppid": 5786,
+   "name": "(sd-pam)",
+   "argv": [
+    "(sd-pam)"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33909,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/init.scope",
+   "exe": "/usr/lib/systemd/systemd-executor",
+   "threads": [
+    {
+     "tid": 5789,
+     "name": "(sd-pam)",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5800,
+   "ppid": 5786,
+   "name": "pipewire",
+   "argv": [
+    "/usr/bin/pipewire"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33917,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/pipewire.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 5800,
+     "name": "pipewire",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5840,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5848,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5801,
+   "ppid": 5786,
+   "name": "pipewire",
+   "argv": [
+    "/usr/bin/pipewire",
+    "-c",
+    "filter-chain.conf"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33917,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/filter-chain.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 5801,
+     "name": "pipewire",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5841,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5852,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5804,
+   "ppid": 5786,
+   "name": "user-session-he",
+   "argv": [
+    "/snap/snapd-desktop-integration/396/usr/bin/user-session-helper",
+    "/snap/snapd-desktop-integration/396/usr/bin/snapd-desktop-integration"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33917,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/snap.snapd-desktop-integration.snapd-desktop-integration.service",
+   "exe": "/snap/snapd-desktop-integration/396/usr/bin/user-session-helper",
+   "threads": [
+    {
+     "tid": 5804,
+     "name": "user-session-he",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 4
+    },
+    {
+     "tid": 5948,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5949,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5950,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5809,
+   "ppid": 5786,
+   "name": "wireplumber",
+   "argv": [
+    "/usr/bin/wireplumber"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33917,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/wireplumber.service",
+   "exe": "/usr/bin/wireplumber",
+   "threads": [
+    {
+     "tid": 5809,
+     "name": "wireplumber",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 1
+    },
+    {
+     "tid": 5835,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5837,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5847,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5865,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5866,
+     "name": "pool-wireplumbe",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5868,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5810,
+   "ppid": 5786,
+   "name": "pipewire-pulse",
+   "argv": [
+    "/usr/bin/pipewire-pulse"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33917,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/pipewire-pulse.service",
+   "exe": "/usr/bin/pipewire",
+   "threads": [
+    {
+     "tid": 5810,
+     "name": "pipewire-pulse",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5849,
+     "name": "module-rt",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5859,
+     "name": "pw-data-loop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5822,
+   "ppid": 5786,
+   "name": "dbus-daemon",
+   "argv": [
+    "/usr/bin/dbus-daemon",
+    "--session",
+    "--address=systemd:",
+    "--nofork",
+    "--nopidfile",
+    "--systemd-activation",
+    "--syslog-only"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33918,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/dbus.service",
+   "exe": "/usr/bin/dbus-daemon",
+   "threads": [
+    {
+     "tid": 5822,
+     "name": "dbus-daemon",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5891,
+   "ppid": 5786,
+   "name": "xdg-document-po",
+   "argv": [
+    "/usr/libexec/xdg-document-portal"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33922,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.service",
+   "exe": "/usr/libexec/xdg-document-portal",
+   "threads": [
+    {
+     "tid": 5891,
+     "name": "xdg-document-po",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5892,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5893,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5894,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5903,
+     "name": "pool-/usr/libex",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5904,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5907,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5908,
+     "name": "fuse mainloop",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5895,
+   "ppid": 5786,
+   "name": "xdg-permission-",
+   "argv": [
+    "/usr/libexec/xdg-permission-store"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33923,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/xdg-permission-store.service",
+   "exe": "/usr/libexec/xdg-permission-store",
+   "threads": [
+    {
+     "tid": 5895,
+     "name": "xdg-permission-",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5899,
+     "name": "pool-spawner",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5900,
+     "name": "gmain",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5901,
+     "name": "pool-/usr/libex",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    },
+    {
+     "tid": 5902,
+     "name": "gdbus",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5905,
+   "ppid": 5891,
+   "name": "fusermount3",
+   "argv": [
+    "fusermount3",
+    "-o",
+    "rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal",
+    "--",
+    "/run/user/1000/doc"
+   ],
+   "kernel_thread": false,
+   "uid": 1000,
+   "state": "S",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 33924,
+   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/session.slice/xdg-document-portal.service",
+   "exe": "/usr/bin/fusermount3",
+   "threads": [
+    {
+     "tid": 5905,
+     "name": "fusermount3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 0
+    }
+   ]
+  },
+  {
+   "pid": 5984,
+   "ppid": 2394,
+   "name": "python3",
+   "argv": [
+    "python3",
+    "/home/desktop-user/snapshot.py",
+    "job-snap-refresh-33"
+   ],
+   "kernel_thread": false,
+   "uid": 0,
+   "state": "R",
+   "nice": 0,
+   "policy": "normal",
+   "rt_priority": 0,
+   "starttime_ticks": 34425,
+   "cgroup": "0::/system.slice/rec-snap.service",
+   "exe": "/usr/bin/python3.12",
+   "threads": [
+    {
+     "tid": 5984,
+     "name": "python3",
+     "nice": 0,
+     "policy": "normal",
+     "rt_priority": 0,
+     "cpu_ticks": 2
+    }
+   ]
+  }
+ ]
+}

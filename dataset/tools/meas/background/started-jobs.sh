@@ -10,16 +10,23 @@
 #   backup-now     the "Back Up Now" button of Déjà Dup's window, in dd_job's state. The counterpart of `dejadup`.
 #   apt-daily      apt-daily.service's ExecStart, `apt.systemd.daily update`: the lists of the day before in place, the
 #                  day's lists and packages fetched over 9.7 D11's shaped link.
-#   snap-refresh   the refresh snapd starts by itself, of Firefox from the stable revision before to the stable one,
-#                  over the same link. snapd starts one when its last is more than its schedule's period ago
-#                  (overlord/snapstate/autorefresh.go, Ensure), so its record of the last is set two days back, the
-#                  state of a desktop switched on after a day off.
+#   snap-refresh   snapd's refresh of Firefox from the stable revision before to the stable one, over the same link,
+#                  asked of the daemon by the driver: the store answers a request snapd marks as scheduled with "no
+#                  updates available" at its own choice (store/store_action.go, Snap-Refresh-Reason;
+#                  overlord/snapstate/storehelpers.go, "throttled by the store to balance load"), and the tasks after
+#                  the answer are the same (the method note's §8). snapd's record of its last refresh is set to now, so
+#                  it starts none of its own in the phase.
 #
 # A typed command runs on a pseudo-terminal (script(1), on the harness CPUs), as a command typed in a terminal does;
 # `-y` stands for the user's answer to apt's one question.
 CHROOT_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 SNAP_NAME=firefox; SNAP_FROM="${MEAS_SNAP_FROM:-9362}"; SNAP_TO="${MEAS_SNAP_TO:-9387}"   # 162.0.1-1, 162.0.2-1 (amd64)
 
+started_venue() {   # the kernel's transparent huge pages in `always` mode, the runner's own when 9.10's jobs were measured
+  rec thp.default.enabled "$(cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/null)"
+  echo always | sudo tee /sys/kernel/mm/transparent_hugepage/enabled > /dev/null; rec thp.set.rc "$?"
+  rec thp.enabled "$(cat /sys/kernel/mm/transparent_hugepage/enabled 2>/dev/null)"; rec kernel.release "$(uname -r)"
+}
 typed() {   # typed <phase> <root> <env> <command line>: the command on a pty, pinned to the measured CPU in the chroot
   local ph="$1" r="$2" env="$3" line="$4"
   export MEAS_PIN=harness
@@ -89,14 +96,14 @@ snap_refresh_job() {
 import datetime, json, os, sys
 p = sys.argv[1]; st = os.stat(p); s = json.load(open(p)); d = s["data"]
 print("was", d.get("last-refresh"), "hold", d.get("refresh-hold"))
-d["last-refresh"] = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=2)).isoformat()
+d["last-refresh"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 d.pop("refresh-hold", None)
 json.dump(s, open(p + ".new", "w")); os.chmod(p + ".new", st.st_mode & 0o777); os.chown(p + ".new", st.st_uid, st.st_gid)
 os.replace(p + ".new", p); print("now", d["last-refresh"])
 PY
   rec snap.last_refresh.rc "$?"
   export MEAS_PIN=harness
-  shaped_phase snap-refresh sudo python3 "$HERE/snap_refresh_run.py" "$OUT" snap-refresh
+  shaped_phase snap-refresh sudo python3 "$HERE/snap_refresh_run.py" "$OUT" snap-refresh "$SNAP_NAME"
   export MEAS_PIN=load
   sudo chown "$(id -u):$(id -g)" "$OUT"/* 2>/dev/null
   /usr/bin/snap list --all > "$OUT/snap.after.txt" 2>&1; /usr/bin/snap changes > "$OUT/snap.changes.txt" 2>&1

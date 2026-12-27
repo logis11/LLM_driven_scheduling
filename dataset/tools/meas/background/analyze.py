@@ -67,16 +67,20 @@ ROOT_COMMS = {"borg": ("borg",), "7z": ("7z", "7zz"), "steamcmd": ("steamcmd",),
               "mnist": ("chroot",),   # mnist: 9.10 D84, the training run launched into the chroot as upgrade's stage
               "handbrake": ("chroot",),   # handbrake: 9.10 D11, the encode launched into the chroot as mnist's run
               "kdenlive": ("kdenlive_render",),   # kdenlive: 9.10 D101, the renderer Kdenlive's dialog starts detached
+              "typed-upgrade": ("chroot",), "typed-kernel": ("chroot",), "apt-daily": ("chroot",),   # 14.8, as upgrade's
+              "backup-now": ("deja-dup",), "snap-refresh": ("snapd",),   # 14.8: the window's process; the daemon
               "dejadup": ("deja-dup",)}   # dejadup: 9.10 D112, the deja-dup Déjà Dup's monitor starts through chrt and ionice
 # 9.10 D50: the DKMS job is every process rooted at a run of either kernel hook, which execs dkms_autoinstaller (S2-03)
 DKMS_HOOKS = ("/etc/kernel/postinst.d/dkms", "/etc/kernel/header_postinst.d/dkms", "/usr/lib/dkms/dkms_autoinstaller")
+DKMS_JOBS = ("dkms", "typed-kernel")   # 14.8: the hooks run as the upgrade the user types configures the kernel's headers
 CLASSES = ("disk", "uninterruptible", "network", "sleep", "runnable")
 
 
 def job_of(phase):
     for job, prefix in (("borg", "borg"), ("7z", "7z"), ("steamcmd", "steam"), ("upgrade", "upgrade"), ("dkms", "dkms"),
                         ("tracker", "tracker"), ("mnist", "mnist"), ("handbrake", "handbrake"), ("kdenlive", "kdenlive"),
-                        ("dejadup", "dejadup")):
+                        ("dejadup", "dejadup"), ("typed-upgrade", "typed-upgrade"), ("typed-kernel", "typed-kernel"),
+                        ("backup-now", "backup-now"), ("apt-daily", "apt-daily"), ("snap-refresh", "snap-refresh")):
         if phase.startswith(prefix):
             return job
     return None
@@ -90,7 +94,8 @@ def is_program(job, filename, comm):
     the tree launched into the chroot. The HandBrakeCLI transcode (9.10 D11): the same. The Kdenlive export (9.10
     D101): every process of the renderer's tree. The Déjà Dup backup (9.10 D112): every process of the tree of the
     deja-dup the monitor starts."""
-    if job in ("upgrade", "tracker", "mnist", "handbrake", "kdenlive", "dejadup"):
+    if job in ("upgrade", "tracker", "mnist", "handbrake", "kdenlive", "dejadup",
+               "typed-upgrade", "backup-now", "apt-daily", "snap-refresh"):   # 14.8: every process of the tree
         return True
     if filename:
         base = filename.rsplit("/", 1)[-1]
@@ -116,6 +121,19 @@ def load_exec_rows(path):
     return out
 
 
+def job_window(D, phase):
+    """14.8: (start, end) in the trace's seconds, from the driver's window.<phase>.json, or None. A job that is part of
+    a long-lived process's work — snapd's refresh, the backup in Déjà Dup's open window — is the tree's rows whose
+    schedule-in is inside it."""
+    path = os.path.join(D, f"window.{phase}.json")
+    if not os.path.exists(path):
+        if job_of(phase) in ("backup-now", "snap-refresh"):
+            raise ValueError(f"{D}: no window.{phase}.json, so the job's rows cannot be told from its process's")
+        return None
+    w = json.load(open(path))
+    return w["start_mono_ns"] / 1e9, w["end_mono_ns"] / 1e9
+
+
 def load_execs(path):
     """pid -> the last file it executed."""
     return {pid: f for _t, pid, f in load_exec_rows(path)}
@@ -128,7 +146,7 @@ def launched_root(job, exec_rows):
     taskset precedes it and it is not in Kdenlive's tree. The Déjà Dup backup (9.10 D112): the earliest process that
     executed deja-dup — the monitor's child, which executes chrt, then ionice, then deja-dup under one pid; the
     monitor itself executes deja-dup-monitor."""
-    if job in ("kdenlive", "dejadup"):
+    if job in ("kdenlive", "dejadup", "backup-now", "snap-refresh"):   # 14.8: Déjà Dup's window; snapd, which systemd starts
         return next((pid for _t, pid, f in exec_rows if f.rsplit("/", 1)[-1] in ROOT_COMMS[job]), None)
     last = {}
     for _t, pid, f in exec_rows:
@@ -498,7 +516,7 @@ def analyze_phase(D, phase, meas_cpu, edges, kv=None):
     pids = sorted({tid2pid.get(t, t) for t in tree})
     role = {pid: (recs[pid]["comm"] if pid in recs else last_comm.get(pid, "?")) for pid in pids}
     hooks = None
-    if job == "dkms":   # 9.10 D50: the processes under the DKMS hooks, within the stage's tree
+    if job in DKMS_JOBS:   # 9.10 D50: the processes under the DKMS hooks, within the stage's tree
         subs = hook_subtrees(exec_rows, forks)
         hook_tids = set().union(*(seen for _f, seen in subs.values())) & tree if subs else set()
         prog = sorted({tid2pid.get(t, t) for t in hook_tids})
@@ -512,6 +530,9 @@ def analyze_phase(D, phase, meas_cpu, edges, kv=None):
         ends = [s.t_end for s in segs if tid2pid.get(s.tid, s.tid) == root]
         if ends:
             rows = [s for s in rows if s.t_in < max(ends)]
+    window = job_window(D, phase)
+    if window:   # 14.8: a job inside a process that lives before and after it
+        rows = [s for s in rows if window[0] <= s.t_in < window[1]]
     trk = None
     if job == "tracker":   # 9.10 D62, D63: the rows within the job's window
         trk, rows = tracker_window(D, phase, edges, exec_rows, root, rows, execs, tid2pid)

@@ -490,10 +490,15 @@ def test_the_list_is_each_archetypes_batch_loop_tables():
     assert [k for _p, k, _l in pool.LIST["kdenlive"]] == ["batch_run_us", "batch_block_us", "program_cpu_us"]
     # 9.10's Déjà Dup method §1: the same three over the backup, until the form is fixed
     assert [k for _p, k, _l in pool.LIST["dejadup"]] == ["batch_run_us", "batch_block_us", "program_cpu_us"]
+    # 14.8: the same three over each job named for how its run starts; the typed kernel upgrade's is the DKMS build's list
+    for job in ("typed-upgrade", "backup-now", "apt-daily", "snap-refresh"):
+        assert [k for _p, k, _l in pool.LIST[job]] == ["batch_run_us", "batch_block_us", "program_cpu_us"]
+    assert [k for _p, k, _l in pool.LIST["typed-kernel"]] == keys
     assert {p for _p in pool.LIST.values() for p, _k, _l in _p} == {"borg-first-warm", "7z-mmt8-warm", "steam-fresh-shaped",
                                                                    "upgrade-install", "dkms-install", "tracker-index",
                                                                    "mnist-train", "handbrake-transcode", "kdenlive-export",
-                                                                   "dejadup-incremental"}
+                                                                   "dejadup-incremental", "typed-upgrade", "typed-kernel",
+                                                                   "backup-now", "apt-daily", "snap-refresh"}
 
 
 def test_the_mnist_blocks_are_carried_under_the_machine_exception_and_the_check_is_its_own_app():
@@ -732,3 +737,34 @@ def test_the_burst_fallback_folds_only_where_every_near_row_is_the_agents():
     assert analyze.agent_woken(rows, agent_only) == {(7, 2.000000), (7, 2.000009)}
     assert (7, 2.000000) not in analyze.agent_woken(rows, mixed)
     assert analyze.agent_woken(rows, {}) == set()             # no row near: never folded
+
+
+# ---- 14.8: jobs named for how their run starts ------------------------------------
+
+STARTED = ("typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh")
+
+
+def test_started_jobs_are_known_to_the_analyzer_and_the_pool():
+    from meas.background import analyze, pool
+    for job in STARTED:
+        assert analyze.job_of(job) == job
+        assert job in analyze.ROOT_COMMS and pool.PHASES[job] == (job,) and pool.LIST[job]
+        assert pool.NAME.match(f"meas-background-{job}-r3-full").group(1) == job
+    assert analyze.job_of("dkms-install") == "dkms" and analyze.job_of("upgrade-install") == "upgrade"
+
+
+def test_job_window_is_read_in_the_traces_seconds_and_required_inside_a_long_lived_process(tmp_path):
+    import json
+    import pytest
+    from meas.background import analyze
+    assert analyze.job_window(str(tmp_path), "typed-upgrade") is None
+    with pytest.raises(ValueError):
+        analyze.job_window(str(tmp_path), "snap-refresh")
+    (tmp_path / "window.snap-refresh.json").write_text(json.dumps({"start_mono_ns": 2_500_000_000, "end_mono_ns": 4_000_000_000}))
+    assert analyze.job_window(str(tmp_path), "snap-refresh") == (2.5, 4.0)
+
+
+def test_snapd_times_are_read_to_the_nanosecond():
+    from meas.background import snap_refresh_run
+    assert snap_refresh_run.real_ns("1970-01-01T09:00:01.000000005+09:00") == 1_000_000_005
+    assert snap_refresh_run.real_ns("1970-01-01T00:00:02.5Z") == 2_500_000_000

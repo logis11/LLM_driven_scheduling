@@ -8,6 +8,7 @@
 #   week     "Back Up Automatically" on; last-backup and last-run 8 days back (D118)
 #   monitor  the keyring unlocked; deja-dup-monitor started, as the session's autostart would (D112); the script then
 #            waits on it, so the session lives until run.sh stops it after the phase
+#   window   the keyring unlocked; Déjà Dup's window opened, as from the dock (14.8); then as monitor
 #   read     the settings, Déjà Dup's cache folder and the drive's files, after the phase
 MODE="$1"; L="$2"
 settings() { gsettings list-recursively org.gnome.DejaDup > "$L/dejadup.settings.$1.txt" 2>&1; }
@@ -44,6 +45,11 @@ case "$MODE" in
     unlock; items monitor; settings monitor-before
     /usr/libexec/deja-dup/deja-dup-monitor > "$L/dejadup.monitor.log" 2>&1 &
     echo "monitor_pid=$!"
+    wait ;;
+  window)
+    unlock; items window; settings window-before
+    deja-dup > "$L/dejadup.window.log" 2>&1 &
+    echo "window_pid=$!"
     wait ;;
   read)
     settings after; cache after

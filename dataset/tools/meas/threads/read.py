@@ -382,6 +382,9 @@ def read_batch(D, phase):
     if not rows:
         raise SystemExit(f"{D}: no row of the {phase} job on CPU {meas_cpu}")
     stop = max(s.t_end for s in rows if s.pid == root) if job == "dejadup" else None
+    window = bg.job_window(D, phase)
+    if window:   # 14.8: a job inside a process that lives before and after it
+        rows, stop = [s for s in rows if window[0] <= s.t_in], window[1]
     procs = {}
     for pid in sorted({s.pid for s in rows}):
         comm = last_comm.get(pid, "")

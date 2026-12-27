@@ -46,7 +46,7 @@ from meas.distribution import quantile_table  # noqa: E402
 from meas.background import modbuild  # noqa: E402
 pct, QUANTILE_PROBS = analyze.pct, analyze.QUANTILE_PROBS
 
-NAME = re.compile(r"^meas-background-(borg|7z|steamcmd|upgrade|dkms|tracker|mnist-madvise|mnist|handbrake|kdenlive|dejadup)-r(\d+)-(dry|probe|full)$")
+NAME = re.compile(r"^meas-background-(borg|7z|steamcmd|upgrade|dkms|tracker|mnist-madvise|mnist|handbrake|kdenlive|dejadup|typed-upgrade|typed-kernel|backup-now|apt-daily|snap-refresh)-r(\d+)-(dry|probe|full)$")
 PHASES = {"borg": ("borg-first-warm", "borg-repeat-warm", "borg-first-cold", "borg-repeat-cold"),
           "7z": ("7z-mmt8-warm", "7z-mmt1-warm", "7z-mmt8-cold"),
           "steamcmd": ("steam-fresh-shaped", "steam-fresh-untraced", "steam-fresh-unshaped", "steam-update-shaped"),
@@ -56,7 +56,8 @@ PHASES = {"borg": ("borg-first-warm", "borg-repeat-warm", "borg-first-cold", "bo
           "mnist": ("mnist-train",), "mnist-madvise": ("mnist-train",),   # mnist-madvise: D87's check   # 9.10 D82–D84; its list is fixed with the entry's form after the dry run
           "handbrake": ("handbrake-transcode",),   # 9.10 D11, D91–; its list is fixed with the entry's form after the dry run
           "kdenlive": ("kdenlive-export",),   # 9.10 D10, D101–D106
-          "dejadup": ("dejadup-incremental",)}   # 9.10 D8, D112–D121
+          "dejadup": ("dejadup-incremental",),   # 9.10 D8, D112–D121
+          **{j: (j,) for j in ("typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh")}}   # 14.8
 # D19 (the shared stability rule): the list — every table the fold-in carries, each tested by its mean as the table
 # carries it (9.5 D78). D29 (9.6 D21, D22, D25): each archetype compiles as cpu-batch's batch loop, so it carries the
 # program's runs between voluntary blocks, pooled over its threads, and the block after each run — the program-level
@@ -92,6 +93,11 @@ LIST["dkms"] = ([("dkms-install", f"mb_step:{kind} {mid} {i}/{n}", f"{kind} {mid
                  for kind, tree in modbuild.TREES.items() for mid, _role, n in modbuild.members(tree) for i in range(1, n + 1)]
                 + [("dkms-install", "mb:dispatch_us", "make dispatch (µs)"), ("dkms-install", "mb:tail_run_us", "tail run between voluntary blocks (µs)"),
                    ("dkms-install", "mb:tail_block_us", "tail block per run (µs)"), ("dkms-install", "mb_carried_cpu_us", "CPU total carried (µs)")])
+# 14.8: the batch loop's two tables and the CPU total; the typed kernel upgrade's DKMS build, `dkms`'s list
+for _job in ("typed-upgrade", "backup-now", "apt-daily", "snap-refresh"):
+    LIST[_job] = [(_job, "batch_run_us", "run between voluntary blocks (µs)"), (_job, "batch_block_us", "block per run (µs)"),
+                  (_job, "program_cpu_us", "CPU total (µs)")]
+LIST["typed-kernel"] = [("typed-kernel", q, label) for _ph, q, label in LIST["dkms"]]
 # D14 (1): the headline medians, pooled over all the program's threads — read by the comparisons (results only)
 HEADLINE = {"borg": [("borg-first-warm", "run_us", "run per wake (µs)"), ("borg-first-warm", "wait_us", "wait per wake (µs)")],
             "7z": [("7z-mmt8-warm", "run_us", "run per wake (µs)"), ("7z-mmt8-warm", "wait_us", "wait per wake (µs)")],
@@ -104,7 +110,9 @@ HEADLINE = {"borg": [("borg-first-warm", "run_us", "run per wake (µs)"), ("borg
             "mnist-madvise": [("mnist-train", "run_us", "run per wake (µs)"), ("mnist-train", "wait_us", "wait per wake (µs)")],
             "handbrake": [("handbrake-transcode", "run_us", "run per wake (µs)"), ("handbrake-transcode", "wait_us", "wait per wake (µs)")],
             "kdenlive": [("kdenlive-export", "run_us", "run per wake (µs)"), ("kdenlive-export", "wait_us", "wait per wake (µs)")],
-            "dejadup": [("dejadup-incremental", "run_us", "run per wake (µs)"), ("dejadup-incremental", "wait_us", "wait per wake (µs)")]}
+            "dejadup": [("dejadup-incremental", "run_us", "run per wake (µs)"), ("dejadup-incremental", "wait_us", "wait per wake (µs)")],
+            **{j: [(j, "run_us", "run per wake (µs)"), (j, "wait_us", "wait per wake (µs)")]
+               for j in ("typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh")}}
 # results only: (a, b, what) — the headline medians side by side
 COMPARISONS = {"borg": [("borg-first-warm", "borg-first-cold", "warm against cold, first backup (D8)"),
                         ("borg-repeat-warm", "borg-repeat-cold", "warm against cold, repeat backup (D8)"),
@@ -113,7 +121,7 @@ COMPARISONS = {"borg": [("borg-first-warm", "borg-first-cold", "warm against col
                "steamcmd": [("steam-fresh-shaped", "steam-fresh-unshaped", "shaped against unshaped (D10)"),
                             ("steam-fresh-shaped", "steam-update-shaped", "fresh install against update (D12)")],
                "upgrade": [], "dkms": [], "tracker": [], "mnist": [], "mnist-madvise": [], "handbrake": [], "kdenlive": [],
-               "dejadup": []}
+               "dejadup": [], "typed-upgrade": [], "typed-kernel": [], "backup-now": [], "apt-daily": [], "snap-refresh": []}
 # D18 (9.6 D23, D24): the tolerance is the larger of TOLERANCE × mean and the trace's 1 µs for times — bytes per wake,
 # a count of whole bytes, has no floor — and the rule holds only over at least five same-machine repeats
 ABS_FLOOR_US = 1.0
@@ -187,7 +195,7 @@ def cached_phase(d, ph, meas_cpu, edges, kv, code):
     os.makedirs(cdir, exist_ok=True)
     if "missing" not in r:
         smp = r.pop("_samples")
-        if r.get("job") == "dkms":   # 9.10: some 12 500 threads a repeat; the pooled arrays only, and the module build's
+        if r.get("job") in analyze.DKMS_JOBS:   # 9.10: some 12 500 threads a repeat; the pooled arrays only, and the module build's
             r["_threads"], r["_all_only"] = [], True
             r["threads"] = {}
             arrays = {f"all__{s}": np.asarray(smp["all"][s], dtype=np.float64) for s in SAMPLE_KEYS}
@@ -526,6 +534,10 @@ def also(app, entry, per):
         out["state"] = {k: {x: per[k]["kv"].get(x) for x in per[k]["kv"] if x.startswith(("upgrade.", "handbrake.", "cache.", "thp."))} for k in ks}
     if app == "kdenlive":   # 9.10 D101–D104: the state, the project, the warm start, the dialog's renderer and the output, per repeat
         out["state"] = {k: {x: per[k]["kv"].get(x) for x in per[k]["kv"] if x.startswith(("upgrade.", "kdenlive.", "cache.", "thp."))} for k in ks}
+    if app in ("typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh"):   # 14.8
+        out["state"] = {k: {x: per[k]["kv"].get(x) for x in per[k]["kv"]
+                            if x.startswith(("upgrade.", "dkms.", "dejadup.", "set.", "change.", "cache.", "apt-daily.", "snap.", "shape.", "net."))}
+                        for k in ks}
     if app == "dejadup":   # 9.10 D112–D118: the state, the set, the first backup, the week, the warm start, the monitor's child, per repeat
         out["state"] = {k: {x: per[k]["kv"].get(x) for x in per[k]["kv"]
                             if x.startswith(("upgrade.", "dejadup.", "set.", "change.", "cache.", "thp.", "disk.scheduler."))} for k in ks}
@@ -639,7 +651,8 @@ def main():
         print("no repeats found", file=sys.stderr)
         return 1
     out = {"tag": args.tag or None, "machine": args.cpu_model or None, "gated_out": gated, "other_machine": other, "runs": {}}
-    for app in ("borg", "7z", "steamcmd", "upgrade", "dkms", "tracker", "mnist", "mnist-madvise", "handbrake", "kdenlive", "dejadup"):
+    for app in ("borg", "7z", "steamcmd", "upgrade", "dkms", "tracker", "mnist", "mnist-madvise", "handbrake", "kdenlive", "dejadup",
+                "typed-upgrade", "typed-kernel", "backup-now", "apt-daily", "snap-refresh"):
         if app in runs:
             out["runs"][app] = E = pool_app(app, runs[app], args.jobs)
             st = E["stability"]

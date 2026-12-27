@@ -30,6 +30,7 @@
 #             holding Mahoney's set after seven days of Cumulus's change rates, to a loop-mounted drive, in that chroot
 #   mechanisms  14.8's single runs: each candidate of the census of mechanisms once, its CPU total read (mechanisms.sh);
 #             never a repeat
+#   typed-upgrade, typed-kernel, backup-now, apt-daily, snap-refresh  14.8's five measured jobs (started-jobs.sh)
 # Every measured phase is one command pinned to the measured CPU (pin.sh,
 # phase.sh MEAS_PIN=load), observed over the whole phase from the harness CPUs
 # by `perf sched record -a` — with the exec rows that name each process's
@@ -98,7 +99,7 @@ fi
 # the shaped link needs the accelerated-networking VF: without one the redirect sits on eth0's clsact hook behind the
 # runner's own direct-action BPF program, which ends classification, so nothing reaches ifb0 (repeat 21, run
 # 35584871283: shape.dev=eth0, 490 B through ifb0 of 10.5 GB received). Such a job stops here, recorded, and is relaunched.
-if [ "$APP" = steamcmd ]; then
+if [ "$APP" = steamcmd ] || [ "$APP" = apt-daily ] || [ "$APP" = snap-refresh ]; then
   GATE_IFACE="$(ip -o route get 1.1.1.1 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p')"
   GATE_VF="$(ip -o link show 2>/dev/null | awk -F': ' -v m="$GATE_IFACE" 'index($0, " master " m " ") {print $2}' | head -1)"
   if [ -z "$GATE_VF" ]; then
@@ -157,15 +158,15 @@ case "$APP" in
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y steamcmd > "$OUT/apt.app.log" 2>&1; rec apt.app.rc "$?"
         STEAMCMD="$( [ -x /usr/games/steamcmd ] && echo /usr/games/steamcmd || command -v steamcmd)"; rec steamcmd.binary "$STEAMCMD"
         rec steamcmd.package "$(dpkg-query -W -f '${Version}' steamcmd 2>/dev/null)" ;;
-  upgrade|dkms|tracker|mnist|mnist-madvise|handbrake|kdenlive|dejadup|mechanisms)
+  upgrade|dkms|tracker|mnist|mnist-madvise|handbrake|kdenlive|dejadup|mechanisms|typed-upgrade|typed-kernel|backup-now|apt-daily)
         # tracker: util-linux-extra for fincore, the cold start's check (D75; the runner's image lacks it, run #126);
         # mnist, handbrake, kdenlive and dejadup: the same, for the warm start's check (D83); kdenlive and dejadup: 9.5's
         # display and driver tools (probe/apps.sh) and tesseract, which finds the dialogs' buttons in their screenshots
         # (D101, D118); dejadup: zpaq for the set (9.7's fetch_set)
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mmdebstrap \
-          $( [ "$APP" = tracker ] || [ "${APP%-madvise}" = mnist ] || [ "$APP" = handbrake ] || [ "$APP" = kdenlive ] || [ "$APP" = dejadup ] && echo util-linux-extra) \
-          $( [ "$APP" = kdenlive ] || [ "$APP" = dejadup ] && echo xvfb xdotool imagemagick x11-apps tesseract-ocr tesseract-ocr-eng) \
-          $( [ "$APP" = dejadup ] && echo zpaq) > "$OUT/apt.app.log" 2>&1; rec apt.app.rc "$?"
+          $( [ "$APP" = tracker ] || [ "${APP%-madvise}" = mnist ] || [ "$APP" = handbrake ] || [ "$APP" = kdenlive ] || [ "$APP" = dejadup ] || [ "$APP" = backup-now ] && echo util-linux-extra) \
+          $( [ "$APP" = kdenlive ] || [ "$APP" = dejadup ] || [ "$APP" = backup-now ] && echo xvfb xdotool imagemagick x11-apps tesseract-ocr tesseract-ocr-eng) \
+          $( [ "$APP" = dejadup ] || [ "$APP" = backup-now ] && echo zpaq) > "$OUT/apt.app.log" 2>&1; rec apt.app.rc "$?"
         rec mmdebstrap.version "$(mmdebstrap --version 2>&1 | head -1)" ;;
 esac
 rec zpaq.version "$(zpaq 2>&1 | head -1)"
@@ -1412,18 +1413,19 @@ PY
   rec dejadup.after.advanced "$( [ -n "$after" ] && [ "$after" != "$back" ] && echo 1 || echo 0)"
   dd_drive_files after
 }
-dd_job() {
-  local r="$WORK/chroot"
+dd_job() {   # dd_job [backup-now]: the monitor's backup, or 14.8's, of the "Back Up Now" button in the open window
+  local r="$WORK/chroot" what="${1:-dejadup-incremental}"
   UPG_T0="${MEAS_DEJADUP_T0:-20260922T170000Z}"; UPG_EXTRA=   # D64's T0; D113: Déjà Dup installed by apt, not in the build
   sudo rm -rf "$r"; upg_build "$r"; upg_mount "$r"; dd_state "$r"; dd_place "$r"; dd_drive "$r"
   start_xvfb; kd_mount "$r"
   dd_first "$r"; dd_stop "$r" first
   if [ "$(sed -n 's/^dejadup\.first\.driver\.rc=//p' "$KV" | tail -1)" = 0 ]; then
     dd_week "$r"; dd_stop "$r" week; dd_warm "$r"
-    dd_session_cmd "$r" "$MEAS_CPU" monitor
+    if [ "$what" = backup-now ]; then dd_session_cmd "$r" "$MEAS_CPU" window GSK_RENDERER=cairo; else dd_session_cmd "$r" "$MEAS_CPU" monitor; fi
     mn_thp before
     export MEAS_PIN=harness   # the driver starts the session on the measured CPU and waits from the harness CPUs
-    phase dejadup-incremental -- python3 "$HERE/dejadup_run.py" "$OUT" -- "${DD_CMD[@]}"
+    if [ "$what" = backup-now ]; then phase backup-now -- python3 "$HERE/backup_now_run.py" "$OUT" backup-now -- "${DD_CMD[@]}"
+    else phase dejadup-incremental -- python3 "$HERE/dejadup_run.py" "$OUT" -- "${DD_CMD[@]}"; fi
     export MEAS_PIN=load
     mn_thp after
     dd_stop "$r" phase; dd_after "$r"
@@ -1437,6 +1439,7 @@ dd_job() {
 }
 
 source "$HERE/mechanisms.sh"   # 14.8's single runs
+source "$HERE/started-jobs.sh"   # 14.8's five measured jobs
 
 # ---- the job ----------------------------------------------------------------------
 case "$APP" in
@@ -1487,6 +1490,11 @@ case "$APP" in
   kdenlive) kd_job ;;
   dejadup) dd_job ;;
   mechanisms) mech_job ;;
+  typed-upgrade) typed_upgrade_job ;;
+  typed-kernel) typed_kernel_job ;;
+  backup-now) dd_job backup-now ;;
+  apt-daily) apt_daily_job ;;
+  snap-refresh) snap_refresh_job ;;
   *) rec error "unknown app $APP" ;;
 esac
 

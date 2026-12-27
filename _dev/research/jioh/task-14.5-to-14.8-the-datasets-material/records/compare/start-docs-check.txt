@@ -23,3 +23,23 @@ kdenlive-docs-render.html  sha256 79f083354cf8826cc24e0fef651546076e13046361faf3
 tracker-miner-fs-3.service  sha256 44512e584915146eaf8c3d1fa1a637e24cb7935910d47940506e7dae7a13d146
    FOUND   Slice=background.slice
    FOUND   [Install] WantedBy=gnome-session.target
+apt.8.txt  sha256 43ef6ee77b45b86aa3ff9f968be5759ccffc5ea084405e4548b4857b7407dc34
+   FOUND   upgrade is used to install available upgrades of all packages currently installed on the system from the sources configured via sources.list(5). New packages will be installed if required to satisfy dependencies
+apt-daily.timer  sha256 0075e974af4e3a94757e219ba50ccb8348d4d1a8834d938f6cc9b1f4fd1db4e5
+   FOUND   OnCalendar=*-*-* 6,18:00 RandomizedDelaySec=12h Persistent=true
+apt-daily.service  sha256 90f87047f4ea2f261f9117d02870de8719f808b911bb1808bf039ff3c162e5e9
+   FOUND   ExecStartPre=-/usr/lib/apt/apt-helper wait-online ExecStart=/usr/lib/apt/apt.systemd.daily update
+deja-dup-OverviewPage.ui  sha256 d379b895c0dfbb556d07b9a8fcf09c530b321090fcb4f122621238fa32559eed
+   FOUND   <object class="GtkButton" id="backup-button"> <property name="label" translatable="yes">_Back Up Now</property>
+deja-dup-main.vala  sha256 559d1f451cc1c1dc166a6886308e1bae570987c5a6435927bc08f3e37ac3f406
+   FOUND   backup_full(false);
+snapd-autorefresh.go  sha256 f4d485ff1d4a87aa445aba2fd9551907b2c2e84b691a13caf5f08baad110bbf6
+   FOUND   const defaultRefreshScheduleStr = "00:00~24:00/4"
+snapd-store_action.go  sha256 4e9357b473b06962ccb1b54c07c7fb77af7aaf7d4b398a13fab54d711f7f17d5
+   FOUND   reqOptions.addHeader("Snap-Refresh-Reason", "scheduled")
+snapd-storehelpers.go  sha256 f4e5c1f56e48345560b5e4eac2ca65e8255b9f0a4bb85509018426116b967690
+   FOUND   snaps may be throttled by the store to balance load // and therefore may not always receive an update
+snapd.service.in  sha256 13b5a55c84910e40f55353cadb0f07c161a38b8b598d023b3e2b25493523de4a
+   FOUND   #Nice=-5
+snap-docs-manage-updates.html  sha256 af32e13831a42ff0f3d02bc138ea376e3e6b0b839b4393235a700e35b16eb218
+   FOUND   Snaps update automatically, and by default, the snapd daemon checks for updates 4 times a day. Each update check is called a refresh

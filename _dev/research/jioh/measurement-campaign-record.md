@@ -23,6 +23,7 @@ All on GitHub-hosted `ubuntu-24.04` runners, 4 vCPU, pinned to one CPU, AMD EPYC
 | `meas-ci:background:2026-10-02` | 9.10 | `meas-background.yml` | #108–#114, app `dkms`; the dry runs #106 and #107 are not repeats | 2026-10-02 08:36 UTC |
 | `meas-ci:costs:2026-10-08` | 9.12 | `meas-costs.yml` | 37860888052, 37861874535, 37864232540 (jobs `kernel` and `llm`); the dry run 37859640740 is not a repeat | 2026-10-08 23:42 UTC (2026-10-09 KST) |
 | `meas-ci:background:2026-11-20` | 11.3 | `meas-background.yml` | #229–#286, app `mnist`, `cpu-batch`'s `python3` two block values re-measured at 107 fresh repeats under kernel `7.0.0-1017-azure`, huge pages written `always`, the runner agent's waits folded (`_dev/research/jioh/task-11.3-the-re-measurement/campaign/method.md`); the stop's runs #199–#208 and the probe's #209–#228 are not repeats | 2026-11-20 13:05 UTC |
+| `meas-ci:background:2026-12-27` | 14.8 | `meas-background.yml` | #293–#305, apps `typed-upgrade`, `typed-kernel`, `backup-now`, `apt-daily` (its repeats #303 and #305) and `snap-refresh`, and the kernel checks `upgrade` and `dejadup`, under kernel `7.0.0-1020-azure`, huge pages written `always`; the single runs #288–#289, the dry runs #290–#292 and #302 are not repeats | 2026-12-27 03:27 UTC |
 
 ## 9.5 — nine archetypes measured
 
@@ -539,6 +540,36 @@ Pooled in `task-9.12-related-work-prose/campaign/results/` and rendered in `camp
 | `kernel` | 19 | 23 on the list, all holding the rule; 4 read and left off the list (D55) | `pick_task_fair` messaging mean ±4.28 % | the rule; the measured CPU's idle switch and schedule() rates, the idle-path pick median and newidle's mean left off the list by 인지오's decision, kept in `results.md` as observed ranges (9.12 D55) | 60 (41) |
 | `llm` | 11 | 30 | `llama3.1-8b` full generation time ±3.64 % (the 8B's two prompts pooled; ±1.67 % on the 9 Oct prompt alone, 9.12 D59) | the rule | 36 (25) |
 
+## 14.8 — five jobs named for how their run starts
+
+Sub-task 14.8 (method `task-14.5-to-14.8-the-datasets-material/campaign/method.md`): three waited-for counterparts of jobs measured in 9.10 — `apt upgrade` typed, the module build after it, Déjà Dup's `Back Up Now` — and two jobs that can be put off, the daily package-list update and snapd's refresh of one snap. Every repeat on the AMD EPYC 7763 under kernel `7.0.0-1020-azure`.
+
+| archetype | value | repeats | mean | CV | 95 % half-width | stopped by |
+|---|---|---|---|---|---|---|
+| `package-upgrade-typed` | run between voluntary blocks | 11 | 1.585 ms | 3.4 % | ±2.28 % | the rule |
+| `package-upgrade-typed` | block per run | 11 | 7.86 µs | 7.7 % | ±5.16 % | the rule's 1 µs floor |
+| `package-upgrade-typed` | CPU total | 11 | 24.110 s | 2.8 % | ±1.86 % | the rule |
+| `module-build-orchestrator-typed` | make dispatch | 21 | 751.50 µs | 1.7 % | ±0.75 % | the rule |
+| `module-build-orchestrator-typed` | tail run between voluntary blocks | 21 | 5.907 ms | 3.1 % | ±1.42 % | the rule |
+| `module-build-orchestrator-typed` | tail block per run | 21 | 42.44 µs | 10.0 % | ±4.56 % | the rule |
+| `module-build-orchestrator-typed` | CPU total carried | 21 | 223.497 s | 3.3 % | ±1.51 % | the rule |
+| `module-compiler-child-typed` | 56 per-(kind, member, step) CPU tables | 21 | | | widest ±4.02 % | the rule |
+| `incremental-backup-button` | run between voluntary blocks | 12 | 254.17 µs | 3.4 % | ±2.15 % | the rule |
+| `incremental-backup-button` | block per run | 12 | 0.46 µs | 10.7 % | ±6.78 % | the rule's 1 µs floor |
+| `incremental-backup-button` | CPU total | 12 | 214.400 s | 1.3 % | ±0.80 % | the rule |
+| `package-lists-update` | run between voluntary blocks | 24 | 1.280 ms | 11.6 % | ±4.90 % | the rule |
+| `package-lists-update` | block per run | 24 | 1.247 ms | 22.3 % | ±9.43 % | carried with its half-width, its spread the network's and the server's (9.6 D29) |
+| `package-lists-update` | CPU total | 24 | 8.617 s | 9.0 % | ±3.79 % | the rule |
+| `snap-refresh` | run between voluntary blocks | 9 | 570.42 µs | 21.7 % | ±16.65 % | carried with its half-width, its spread the network's and the server's (9.6 D29) |
+| `snap-refresh` | block per run | 9 | 398.52 µs | 31.0 % | ±23.82 % | carried with its half-width, its spread the network's and the server's (9.6 D29) |
+| `snap-refresh` | CPU total | 9 | 8.645 s | 1.7 % | ±1.32 % | the rule |
+
+Left out: 17 `apt-daily` landings from a state that was not a desktop's of the day before, and five of `backup-now` that started with less than 99 % of the set in the page cache (method §8).
+
+Two counterparts were measured again on this kernel, no repeats of their archetypes: `upgrade`, 8 landings, 26.316 s of CPU, −0.3 % against `6.17.0-1022-azure` (95 % interval −4.3 to +3.8 %), and `dejadup`, 10 landings, 164.67 s, −0.6 % (−1.4 to +0.2 %). On one kernel the typed upgrade takes 8.4 % less CPU than the unattended one (−10.8 to −6.0 %) and the button's backup 30.2 % more than the automatic one (+29.0 to +31.3 %).
+
+Pooled in `task-14.5-to-14.8-the-datasets-material/campaign/<job>/results/` (`pooled.json`, `results.md`), the checks in `campaign/venue-check/`. Each row regenerates with `MEAS_LOOP_MODE=full dataset/tools/meas/loop/pool_runs.py background/<job> --since 293` (`apt-daily`: `--since 303`; `upgrade`: `--since 295`; `dejadup`: `--since 299`; `backup-now`: `--exclude 40,46,48,52,55`).
+
 ## Machine draws
 
 The build campaign, complete: 28 jobs, 14 on the AMD EPYC 7763 (50.0 %), 12 stopped by the machine gate — Intel Xeon Platinum 8573C 4, AMD EPYC 9V74 4, AMD EPYC 9V45 2, Intel Xeon Platinum 8370C 1, Intel Xeon 6973P-C 1 — and 2 cancelled.
@@ -578,3 +609,5 @@ The 9.10 Kdenlive idle campaign, complete: 32 jobs — 16 landed on the AMD EPYC
 The 9.10 hidden-renderer campaign, complete (runs #105–#107): 16 jobs — 10 landed on the AMD EPYC 7763 (62.5 %, all pooled), 6 stopped by the machine gate: AMD EPYC 9V74 3, AMD EPYC 9V45 1, Intel Xeon Platinum 8370C 1, Intel Xeon 6973P-C 1. Per subject: `chrome-hidden` 10 jobs, 5 landed; `launch-chrome-hidden` 6 jobs, 5 landed. It took no dry run; the hidden renderer's span probes before it, run #99 (D143) and runs #102–#104 (D149's 3,600 s probe), are not repeats.
 
 The 9.12 costs campaign, complete (runs 37860888052, 37861874535, 37864232540): 96 jobs — 30 landed on the AMD EPYC 7763 (31.3 %, all pooled: 19 `kernel`, 11 `llm`), 66 stopped by the machine gate: AMD EPYC 9V74 26, AMD EPYC 9V45 22, Intel Xeon Platinum 8573C 12, Intel Xeon 6973P-C 4, Intel Xeon Platinum 8370C 2.
+
+The 14.8 campaign of five jobs, complete (runs #293–#305): 620 jobs in mode `full` — 117 landed on the AMD EPYC 7763 (18.9 %), 487 stopped by the machine gate: Intel Xeon 6975P-C 160, AMD EPYC 9V74 120, AMD EPYC 9V45 97, Intel Xeon Platinum 8573C 77, Intel Xeon 6973P-C 20, Intel Xeon Platinum 8370C 13; and 16 on the EPYC 7763 without the virtual function the shaped link needs. Per job, landed of drawn: `typed-upgrade` 11 of 55, `typed-kernel` 21 of 105, `backup-now` 17 of 90, `apt-daily` 41 of 250, `snap-refresh` 9 of 35, `upgrade` 8 of 40, `dejadup` 10 of 45.

@@ -374,3 +374,19 @@ def test_the_offset_in_a_stretch_reads_the_same_through_its_index():
     index = read._segment_index(st)
     at = [x for s in segs for x in s] + [rng.uniform(999.99, t + 0.01) for _ in range(3000)]
     assert all(read._offset_in(st, x, index) == read._offset_in(st, x) for x in at)
+
+
+def test_a_job_inside_a_longer_process_takes_the_wake_in_it_over_one_from_before_it():
+    # 14.8: a thread woken again while it still ran, then asleep until the job reached it; without `since`, the first
+    from meas.threads import read
+    st = [read.stretches([types_seg(1, 0.0, 1.0, "S"), types_seg(1, 50.0, 51.0, "S")])]
+    wakes = {1: [(0.5, "other", None, None), (49.9, "tree", 2, None)]}
+    ready = lambda **k: [round(s.ready, 3) for s in read.attach_wakers(st[0], wakes, **k)[0][1]]
+    assert ready()[1] == 0.5
+    assert ready(since=40.0)[1] == 49.9
+    assert ready(since=60.0)[1] == 0.5
+
+
+def types_seg(tid, t_in, t_end, state):
+    from meas.build.analyze import Seg
+    return Seg(t_in, t_in, t_end, (t_end - t_in) * 1000, "a", tid, tid, state, 3)

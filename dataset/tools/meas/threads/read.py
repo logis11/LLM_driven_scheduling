@@ -215,10 +215,12 @@ def stretches(segments):
     return out
 
 
-def attach_wakers(by_tid, wakes):
+def attach_wakers(by_tid, wakes, since=None):
     """Each stretch's waker: the first wakeup event for its thread after the previous stretch's last schedule-in and
     at or before this stretch's first (a `sched_waking` may precede the sleeper's own switch-out by microseconds,
-    merge_resumes' window). Returns (by_tid with wakers, counts of the oddities met)."""
+    merge_resumes' window). `since`, a job's start inside a longer-lived process (14.8): a stretch that starts after it
+    takes no wakeup from before it where one follows — a thread woken while it still ran, then asleep until the job
+    reached it, was woken by the later one. Returns (by_tid with wakers, counts of the oddities met)."""
     odd = collections.Counter()
     out = {}
     for tid, sts in by_tid.items():
@@ -230,6 +232,11 @@ def attach_wakers(by_tid, wakes):
             lo = bisect.bisect_right(times, prev_last_in) if prev_last_in is not None else 0
             hi = bisect.bisect_right(times, s.t_in + EPS)
             if hi > lo:
+                if since is not None and times[lo] < since <= s.t_in:
+                    later = bisect.bisect_left(times, since, lo, hi)
+                    if later < hi:
+                        lo = later
+                        odd["woken before the job, and again in it"] += 1
                 t, kind, wtid, injected = ev[lo]
                 if hi - lo > 1:
                     odd["several wakeups for one block"] += 1
@@ -405,7 +412,8 @@ def read_batch(D, phase):
     for pid in sorted({s.pid for s in rows}):
         comm = last_comm.get(pid, "")
         procs[pid] = {"comm": comm, "kind": comm, "cmd": execs.get(pid, comm)}
-    ph = _read(D, phase, procs, rows, rows[0].t_in, max(s.t_end for s in rows), stop)
+    ph = _read(D, phase, procs, rows, rows[0].t_in, max(s.t_end for s in rows), stop,
+               window[0] if window else None)
     # a thread under the comm it ends the job with, as the campaign keys it (`comm#rank`): a forked child that execs
     # takes the new program's
     ph["threads"] = {tid: {**th, "comm": last_comm.get(tid, th["comm"])} for tid, th in ph["threads"].items()}
@@ -413,11 +421,11 @@ def read_batch(D, phase):
     return ph
 
 
-def _read(D, phase, procs, segments, t0, c1, stop):
+def _read(D, phase, procs, segments, t0, c1, stop, since=None):
     pids = set(procs)
     # the stretches and their wakers are read over the whole capture, so a thread's first stretch in the read is
     # anchored at its run before the read's start; the read keeps the stretches whose first schedule-in is in it
-    whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids))
+    whole, odd_all = attach_wakers(stretches(segments), wakeups(D, phase, pids), since)
     whole, folded = fold_resumes(whole)
     odd_all["resumes folded"] = folded
     keep = {tid: [k for k, s in enumerate(sts) if s.t_in >= t0 - EPS and (stop is None or s.t_in < stop)]

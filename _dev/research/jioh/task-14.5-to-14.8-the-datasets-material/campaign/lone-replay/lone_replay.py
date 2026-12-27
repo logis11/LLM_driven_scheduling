@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Each list entry of sub-task 14.8 compiled alone in a file and run on one lane against its record.
 
-lone_replay.py [entry ...], SEED=<n> the file's seed. One lane, first ready first served to each voluntary block, no
-slice: every wait must be answered and every task exit, the CPU equal the compile report's demand and, for an entry
+lone_replay.py [entry ...], SEED=<n> the file's seed, ASSET=<name> a chosen repeat's stream. One lane, round robin at a
+10 ms slice: every wait must be answered and every task exit, the CPU equal the compile report's demand and, for an entry
 that replays its recorded threads, the drawn repeat's own; the end is read beside the repeat's.
 """
 import sys,json,os,pathlib,collections,heapq,tempfile,yaml
@@ -10,13 +10,15 @@ R=pathlib.Path(__file__).resolve().parents[6]; sys.path.insert(0,str(R/'dataset/
 from wlc import Library, Timeline, compile_timeline
 from wlc import threads as TH
 from wlc.linter import lint_canonical, load_schema
-S=pathlib.Path(tempfile.mkdtemp())
+S=pathlib.Path(tempfile.mkdtemp()); SLICE=10_000
+if os.environ.get('ASSET'):   # a chosen repeat in place of the seed's draw
+    whole=TH.unroll_batch; TH.unroll_batch=lambda *x,**k: whole(*x,**{**k,'asset_name':os.environ['ASSET']})
 J={'upgrade-terminal':('package-upgrade-typed','apt',{'total_work':'24.110s'}),'upgrade-editor':('package-upgrade-typed','apt',{'total_work':'24.110s'}),
    'module-build-terminal':('module-build-orchestrator-typed','dkms',{'parallelism_cap':8,'child_name':'cc1'}),'module-build-editor':('module-build-orchestrator-typed','dkms',{'parallelism_cap':8,'child_name':'cc1'}),
    'package-lists':('package-lists-update','apt.systemd.dai',{'total_work':'8.617s'}),'backup-now':('incremental-backup-button','deja-dup',{'total_work':'whole'}),'snap-refresh':('snap-refresh','snapd',{'total_work':'whole'})}
 lib=Library(R/'dataset/archetypes.yaml'); schema=load_schema(R/'dataset/schema/workload.schema.json')
 def lane(ev):
-    """first come first served to each voluntary block"""
+    """round robin: a task runs to its voluntary block or 10 ms, then the first ready"""
     prog={}; pc=collections.Counter(); tok=collections.Counter(); wait={}; q=[]; n=0; now=0; ended=set(); spawn=[]
     def push(t,x):
         nonlocal n; n+=1; heapq.heappush(q,(t,n,x))
@@ -25,13 +27,18 @@ def lane(ev):
         if e['op']=='arrive':
             prog[e['id']]=e['program']; push(e['t'],e['id'])
             if e.get('spawn_table'): sp[e['id']]=[list(e['spawn_table']),e['fork_cap'],0,None]
-    parent={}; cpu=collections.Counter()
+    parent={}; cpu=collections.Counter(); left={}
     while q:
         t,_,x=heapq.heappop(q); now=max(now,t); P=prog[x]
         while True:
             if pc[x]>=len(P): ended.add(x); break
             o=P[pc[x]]; k=o['op']
-            if k=='RUN': now+=o['us']; cpu[x]+=o['us']; pc[x]+=1
+            if k=='RUN':
+                us=left.pop(x,o['us']); d=min(us,SLICE); now+=d; cpu[x]+=d
+                if us>d:
+                    left[x]=us-d
+                    if q and q[0][0]<=now: push(now,x); break
+                else: pc[x]+=1
             elif k=='SLEEP': pc[x]+=1; push(now+o['us'],x); break
             elif k=='WAIT_UNTIL': pc[x]+=1; push(max(now,o['t']),x); break
             elif k=='WAKE':

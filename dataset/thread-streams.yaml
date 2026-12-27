@@ -3045,6 +3045,568 @@ entries:
     release: threads-incremental-backup-2026-12-02
     repo: logis11/LLM_driven_shceduling
     source: meas-ci:background:2026-10-04
+  incremental-backup-button:
+    assets:
+    - bytes: 11883465
+      name: threads-incremental-backup-button-r01.json.gz
+      phases:
+        job: 215836258
+      repeat: 1
+      sha256: f425dcb0108ad5f5403221da5893c8ee0d05de2e871f79dade7dc721b39588f5
+    - bytes: 11451197
+      name: threads-incremental-backup-button-r02.json.gz
+      phases:
+        job: 217201450
+      repeat: 2
+      sha256: 6f5d583db1c3da710e6cb59868bf40774c4c215b998d33e1381d7eaf441f442e
+    - bytes: 11316068
+      name: threads-incremental-backup-button-r03.json.gz
+      phases:
+        job: 214154722
+      repeat: 3
+      sha256: d5759b6df52c5c6a91c61e98f567faa1fecbc15f7fc7c973d3ffa1fa5a0463be
+    - bytes: 12164993
+      name: threads-incremental-backup-button-r04.json.gz
+      phases:
+        job: 220763452
+      repeat: 4
+      sha256: cd2d6d656ae4f530021d2e270cea3996088a0e80d1aea7abbf422583e9a7b48f
+    - bytes: 10822276
+      name: threads-incremental-backup-button-r05.json.gz
+      phases:
+        job: 217539649
+      repeat: 5
+      sha256: d8d5d2662fe25b9a9bb21be7aca57fe79cf8704f5205873f6c069ad4409ff39d
+    - bytes: 12043388
+      name: threads-incremental-backup-button-r06.json.gz
+      phases:
+        job: 216408646
+      repeat: 6
+      sha256: d9eb9324e760c1edba307665d50f3fb8b6322602eb7dc31148866aa463d3f0ba
+    - bytes: 11302524
+      name: threads-incremental-backup-button-r07.json.gz
+      phases:
+        job: 211407899
+      repeat: 7
+      sha256: e092f9361d8210e5bf793bcff732781847b0485281924795d8d0a72f65fc98da
+    - bytes: 11249016
+      name: threads-incremental-backup-button-r08.json.gz
+      phases:
+        job: 219294160
+      repeat: 8
+      sha256: e97d0920ccdfc174d28e53cb3c0b2972b270ac825c29de103a2c3a16816bcb86
+    - bytes: 11589571
+      name: threads-incremental-backup-button-r09.json.gz
+      phases:
+        job: 217919276
+      repeat: 9
+      sha256: 1bba659ec5f70fe480c6e5edfee64478c7efcb74f0d216f8e1c8f6cedde872e0
+    - bytes: 11918448
+      name: threads-incremental-backup-button-r10.json.gz
+      phases:
+        job: 217080149
+      repeat: 10
+      sha256: 3472cc242cd4c1872fa19a290d908d78f459978e7251cf35d621098222c4a01e
+    - bytes: 11443390
+      name: threads-incremental-backup-button-r11.json.gz
+      phases:
+        job: 212178869
+      repeat: 11
+      sha256: 8cf97d0f95b87535bb8732497f1dbe988fcb7f9b2c1a94bf463eecf3c1472b90
+    - bytes: 11424880
+      name: threads-incremental-backup-button-r12.json.gz
+      phases:
+        job: 215367109
+      repeat: 12
+      sha256: 3f7a9c790b0d4acc85c4efc0c38d9326b80b85b36d07677d1a9627d41681d41c
+    keys:
+    - - deja-dup
+      - 0
+      - dconf worker
+      - 0
+    - - deja-dup
+      - 0
+      - deja-dup
+      - 0
+    - - deja-dup
+      - 0
+      - deja-dup
+      - 1
+    - - deja-dup
+      - 0
+      - gdbus
+      - 0
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 0
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 1
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 2
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 3
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 4
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 5
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 6
+    - - deja-dup
+      - 0
+      - pool-org.gnome.
+      - 7
+    - - deja-dup
+      - 0
+      - pool-spawner
+      - 0
+    - - deja-dup
+      - 1
+      - deja-dup
+      - 0
+    - - deja-dup
+      - 1
+      - gdbus
+      - 0
+    - - deja-dup
+      - 1
+      - gmain
+      - 0
+    - - deja-dup
+      - 1
+      - pool-org.gnome.
+      - 0
+    - - deja-dup
+      - 1
+      - pool-spawner
+      - 0
+    - - deja-dup-monito
+      - 0
+      - dconf worker
+      - 0
+    - - deja-dup-monito
+      - 0
+      - deja-dup-monito
+      - 0
+    - - deja-dup-monito
+      - 0
+      - gdbus
+      - 0
+    - - deja-dup-monito
+      - 0
+      - gmain
+      - 0
+    - - deja-dup-monito
+      - 0
+      - pool-deja-dup-m
+      - 0
+    - - deja-dup-monito
+      - 0
+      - pool-deja-dup-m
+      - 1
+    - - deja-dup-monito
+      - 0
+      - pool-deja-dup-m
+      - 2
+    - - deja-dup-monito
+      - 0
+      - pool-spawner
+      - 0
+    - - deja-dup-monito
+      - 1
+      - deja-dup-monito
+      - 0
+    - - duplicity
+      - 0
+      - duplicity
+      - 0
+    - - duplicity
+      - 0
+      - duplicity
+      - 1
+    - - duplicity
+      - 0
+      - duplicity
+      - 2
+    - - duplicity
+      - 0
+      - duplicity
+      - 3
+    - - duplicity
+      - 0
+      - duplicity
+      - 4
+    - - duplicity
+      - 0
+      - duplicity
+      - 5
+    - - duplicity
+      - 0
+      - duplicity
+      - 6
+    - - duplicity
+      - 0
+      - duplicity
+      - 7
+    - - duplicity
+      - 0
+      - duplicity
+      - 8
+    - - duplicity
+      - 0
+      - gdbus
+      - 0
+    - - duplicity
+      - 0
+      - gmain
+      - 0
+    - - duplicity
+      - 0
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 1
+      - duplicity
+      - 0
+    - - duplicity
+      - 1
+      - duplicity
+      - 1
+    - - duplicity
+      - 1
+      - duplicity
+      - 2
+    - - duplicity
+      - 1
+      - gdbus
+      - 0
+    - - duplicity
+      - 1
+      - gmain
+      - 0
+    - - duplicity
+      - 1
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 2
+      - duplicity
+      - 0
+    - - duplicity
+      - 2
+      - duplicity
+      - 1
+    - - duplicity
+      - 2
+      - duplicity
+      - 2
+    - - duplicity
+      - 2
+      - duplicity
+      - 3
+    - - duplicity
+      - 2
+      - gdbus
+      - 0
+    - - duplicity
+      - 2
+      - gmain
+      - 0
+    - - duplicity
+      - 2
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 3
+      - duplicity
+      - 0
+    - - duplicity
+      - 3
+      - duplicity
+      - 1
+    - - duplicity
+      - 3
+      - gdbus
+      - 0
+    - - duplicity
+      - 3
+      - gmain
+      - 0
+    - - duplicity
+      - 3
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 4
+      - duplicity
+      - 0
+    - - duplicity
+      - 4
+      - duplicity
+      - 1
+    - - duplicity
+      - 4
+      - gdbus
+      - 0
+    - - duplicity
+      - 4
+      - gmain
+      - 0
+    - - duplicity
+      - 4
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 5
+      - duplicity
+      - 0
+    - - duplicity
+      - 5
+      - duplicity
+      - 1
+    - - duplicity
+      - 5
+      - gdbus
+      - 0
+    - - duplicity
+      - 5
+      - gmain
+      - 0
+    - - duplicity
+      - 5
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 6
+      - duplicity
+      - 0
+    - - duplicity
+      - 6
+      - duplicity
+      - 1
+    - - duplicity
+      - 6
+      - gdbus
+      - 0
+    - - duplicity
+      - 6
+      - gmain
+      - 0
+    - - duplicity
+      - 6
+      - pool-spawner
+      - 0
+    - - duplicity
+      - 7
+      - duplicity
+      - 0
+    - - duplicity
+      - 7
+      - duplicity
+      - 1
+    - - gpg
+      - 0
+      - gpg
+      - 0
+    - - gpg
+      - 1
+      - gpg
+      - 0
+    - - gpg
+      - 2
+      - gpg
+      - 0
+    - - gpg
+      - 3
+      - gpg
+      - 0
+    - - gpg
+      - 4
+      - gpg
+      - 0
+    - - gpg
+      - 5
+      - gpg
+      - 0
+    - - gpg
+      - 6
+      - gpg
+      - 0
+    - - gpg
+      - 7
+      - gpg
+      - 0
+    - - gpg
+      - 8
+      - gpg
+      - 0
+    - - gpg
+      - 9
+      - gpg
+      - 0
+    - - gpg
+      - 10
+      - gpg
+      - 0
+    - - gpg
+      - 11
+      - gpg
+      - 0
+    - - gpg
+      - 12
+      - gpg
+      - 0
+    - - gpg
+      - 13
+      - gpg
+      - 0
+    - - gpg
+      - 14
+      - gpg
+      - 0
+    - - gpg
+      - 15
+      - gpg
+      - 0
+    - - gpg
+      - 16
+      - gpg
+      - 0
+    - - gpg
+      - 17
+      - gpg
+      - 0
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 0
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 1
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 2
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 3
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 4
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 5
+    - - gpg-agent
+      - 0
+      - gpg-agent
+      - 6
+    - - gpg-agent
+      - 1
+      - gpg-agent
+      - 0
+    - - rm
+      - 0
+      - rm
+      - 0
+    - - rm
+      - 1
+      - rm
+      - 0
+    - - rm
+      - 2
+      - rm
+      - 0
+    - - rm
+      - 3
+      - rm
+      - 0
+    - - rm
+      - 4
+      - rm
+      - 0
+    - - rm
+      - 5
+      - rm
+      - 0
+    - - rm
+      - 6
+      - rm
+      - 0
+    - - sh
+      - 0
+      - sh
+      - 0
+    - - sh
+      - 1
+      - sh
+      - 0
+    - - sh
+      - 2
+      - sh
+      - 0
+    - - sh
+      - 3
+      - sh
+      - 0
+    - - sh
+      - 4
+      - sh
+      - 0
+    - - sh
+      - 5
+      - sh
+      - 0
+    - - sh
+      - 6
+      - sh
+      - 0
+    - - uname
+      - 0
+      - uname
+      - 0
+    - - uname
+      - 1
+      - uname
+      - 0
+    - - uname
+      - 2
+      - uname
+      - 0
+    - - uname
+      - 3
+      - uname
+      - 0
+    - - uname
+      - 4
+      - uname
+      - 0
+    - - uname
+      - 5
+      - uname
+      - 0
+    - - uname
+      - 6
+      - uname
+      - 0
+    release: threads-incremental-backup-button-2026-12-27
+    repo: logis11/LLM_driven_scheduling
+    source: meas-ci:background:2026-12-27
   mail-client:
     assets:
     - bytes: 167244
@@ -7145,60 +7707,60 @@ entries:
     source: meas-ci:interactive:2026-09-18
   snap-refresh:
     assets:
-    - bytes: 158527
+    - bytes: 187372
       name: threads-snap-refresh-r01.json.gz
       phases:
         job: 17903063
       repeat: 1
-      sha256: 67d831020b65843d667b8db396fce9b9ffa604c951704bbce0bf6d7439c89547
-    - bytes: 155145
+      sha256: 749a14197e552186bb7576330e5e870ea94a332d96b513bc8c0debb0c94f0ef6
+    - bytes: 182555
       name: threads-snap-refresh-r02.json.gz
       phases:
         job: 15835912
       repeat: 2
-      sha256: 2522bdf52932bbee74ae86db444549e812b95c884d7393ad119d5fd623fa9514
-    - bytes: 175975
+      sha256: f9d7a2b3306fbb5c9874000cc27ffae5c9d21ee4ecdc3e3ef767e2703f58f7b4
+    - bytes: 210982
       name: threads-snap-refresh-r03.json.gz
       phases:
         job: 16326304
       repeat: 3
-      sha256: a2138afcb5f239186c37e0d34c1793caac8a34ddf8f8bbb5b520e841d04645e8
-    - bytes: 141864
+      sha256: 9dc72a1283132f2d98d054a5a9857b3270609719ae87d684d95f6fae66a2e6a5
+    - bytes: 162821
       name: threads-snap-refresh-r04.json.gz
       phases:
         job: 16364717
       repeat: 4
-      sha256: eebfc0e0faee36fcaf76bdfd28708698b5a5aa299b85b404795638ddc4d8bf78
-    - bytes: 227996
+      sha256: e6a026b24bf3605098e05f041699a2b88465d162c77f1b7af0d7616bcdac4c08
+    - bytes: 277943
       name: threads-snap-refresh-r05.json.gz
       phases:
         job: 16712555
       repeat: 5
-      sha256: d1fa7c6dd59fa432b42284a8107ae0f58a4ed4201bab328dc5bd5ec27c9d9feb
-    - bytes: 195159
+      sha256: 4b2e92cc3c25b63ee779029b2e47f84dbf984cc9ca305953ef514399d458b5dc
+    - bytes: 236438
       name: threads-snap-refresh-r06.json.gz
       phases:
         job: 16708482
       repeat: 6
-      sha256: 9ab98578c14b52cdd1cdf041ab6f95c0be78bb8a18d0c8d403dfc50602267e81
-    - bytes: 143747
+      sha256: 7dddb963ffaa7c7ce3eb298d07ce441fca152386b0d77df05eb44c554bc856a6
+    - bytes: 166074
       name: threads-snap-refresh-r07.json.gz
       phases:
         job: 17812835
       repeat: 7
-      sha256: 696ea7afb9239acb8ee4068c3835cb7e883a9194d8c61b5ee03c95ba90cbd601
-    - bytes: 223806
+      sha256: de01962fd97565c4cdb343bb20541b561b685a072a6f5bd67ffd492081f8ef90
+    - bytes: 276401
       name: threads-snap-refresh-r08.json.gz
       phases:
         job: 15869403
       repeat: 8
-      sha256: fe16219610c111e1c1192c953dfd9f6d9d73eab4283637c3a62b4e9207daf35e
-    - bytes: 231284
+      sha256: dda294b2ae2ac24f01734f8f2646ecb751ce1280e848585ca14ae4965a6fa44a
+    - bytes: 280829
       name: threads-snap-refresh-r09.json.gz
       phases:
         job: 17128427
       repeat: 9
-      sha256: d42c01a288c5c066b48a607ae78bf5f0014d41aebe2c1112b9f6d04d453d4641
+      sha256: 34aa897093216219e9c6d6c6462d0603fff4c1f412b4660bb88138690a543fb6
     keys:
     - - apparmor_parser
       - 0

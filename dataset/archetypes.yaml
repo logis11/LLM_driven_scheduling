@@ -2256,7 +2256,7 @@ archetypes:
             - SLEEP: backup_now_block
         - EXIT: {}
     params:                        # the job's runs, pooled over its processes and threads, and the block after each
-      threads: {entry: incremental-backup-button, sampling: per-task, source: "meas-ci:background:2026-12-27"}
+      threads: {entry: incremental-backup-button, blocks: recorded-time, sampling: per-task, source: "meas-ci:background:2026-12-27"}
       backup_now_run:
         {dist: quantiles, p: [6, 19, 23, 46, 49, 54, 147, 646, 1560, 12332], min: 3, max: 47429698, means: [5.338, 15.067, 20.914, 36.463, 47.49, 50.489, 65.866, 307.711, 1137.792, 2377.968, 130327.34], sampling: per-iteration, source: "meas-ci:background:2026-12-27"}
       backup_now_block:
@@ -2287,7 +2287,10 @@ archetypes:
     modeling_notes: >-
       The compiler reads the entry's recorded threads, the `threads` param, as `incremental-backup`'s (13.3 D29-D31,
       D33): one task per recorded thread of one seed-drawn pooled repeat of the job, a recorded wake between two
-      threads of the job a `WAKE`, every other block a sleep of its recorded length, each thread exiting after its
+      threads of the job a `WAKE`, every other block ending at its recorded time from the job's start (`blocks:
+      recorded-time`, 13.3 D37's form): the blocks are under 0.5 s of the job, and with blocks of recorded length two
+      of the twelve repeats, alone on a lane, end 60 s late, a helper thread's 92 s wait for a settings change
+      starting late behind a 0.5 s timeout the record gives to the thread then running, each thread exiting after its
       last run; `total_work` whole replays the repeat whole. The pattern and the other params describe the pooled
       repeats and are not compiled. The waited-for counterpart of `incremental-backup`: the same backup, `gpg`'s CPU
       alike. The window's process takes 76.8 s of CPU against 46.9 s and blocks about 789,000 times against 36,000.
@@ -2335,7 +2338,7 @@ archetypes:
       D33): one task per recorded thread of one seed-drawn pooled repeat of the job, a recorded wake between two
       threads of the job a `WAKE`, every other block ending at its recorded time from the job's start (`blocks:
       recorded-time`, as SteamCMD's, 13.3 D37: the server and the link pace the job, and with blocks of recorded
-      length repeat 1 alone on a lane ends at 19.7 s against the record's 15.9 s), each thread exiting after its last
+      length repeat 1 alone on a lane ends at 16.9 s against the record's 15.9 s), each thread exiting after its last
       run; `total_work` whole replays the repeat whole. The pattern and the other params describe the pooled repeats
       and are not compiled. All the variation in the runs' count is the download task's: the same bytes at the same
       CPU, read in 1,828 to 4,793 wakes. The task shows `snapd`. Another snap, or a day with several, is another job.

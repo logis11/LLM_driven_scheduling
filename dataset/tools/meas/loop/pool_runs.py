@@ -31,7 +31,33 @@ import common
 
 
 # the phases run.sh starts under shape_on (9.7 D11, D27): each must record its shaper installed
-SHAPED_PHASES = ("steam-fresh-shaped", "steam-fresh-untraced", "steam-update-shaped")
+SHAPED_PHASES = ("steam-fresh-shaped", "steam-fresh-untraced", "steam-update-shaped", "apt-daily", "snap-refresh")   # 14.8's two
+
+
+# 14.8 (_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/campaign/method.md §1, "Validity"): what each job's
+# record must read. The states are the counterparts' (9.10 D36, D48, D113–D118).
+STARTED_VENUE = (("thp.enabled", "[always] madvise never"),)
+_LAYER = (("upgrade.layer.missing", "0"), ("upgrade.layer.extra", "0"), ("upgrade.run_systemd_system", "absent"))
+STARTED_WANTS = {
+    "typed-upgrade": _LAYER + (("upgrade.downloaded", "4"), ("upgrade.changed", "4")),
+    "typed-kernel": _LAYER + (("dkms.state.kernels", "7.0.0-31-generic"),
+                              ("dkms.state.status", "nvidia/595.91.07, 7.0.0-31-generic, x86_64: installed"),
+                              ("upgrade.changed", "22"), ("dkms.after.installed_new", "1"), ("dkms.after.modules", "5")),
+    "apt-daily": (("upgrade.layer.missing", "0"), ("upgrade.layer.extra", "0"), ("apt-daily.t0_update.rc", "0"),
+                  ("apt-daily.lists.before", "110"), ("apt-daily.downloaded", "4")),
+    "snap-refresh": (("snap.refresh_all.rc", "0"), ("snap.install.rc", "0"), ("snap.from", "9362"), ("snap.to", "9387"),
+                     ("snap.target", "ok")),
+    "backup-now": _LAYER + (("dejadup.state.install.rc", "0"), ("dejadup.pkg.deja-dup", "45.2-1build2"),
+                            ("dejadup.pkg.duplicity", "2.1.4-3ubuntu2"), ("dejadup.pkg.librsync2t64", "2.3.4-1.1ubuntu2"),
+                            ("set.archive_pin", "ok"), ("set.manifest_pin", "ok"), ("set.verify.placed", "ok"),
+                            ("dejadup.drive.mount.rc", "0"), ("dejadup.drive.dio", "1"),
+                            ("dejadup.first.driver.rc", "0"), ("dejadup.first.first_rc", "0"), ("dejadup.first.keyring_items", "1"),
+                            ("dejadup.drive.first.full_manifests", "1"), ("dejadup.drive.first.inc_manifests", "0"),
+                            ("dejadup.week.rc", "0"), ("change.week.rc", "0"), ("change.week.days", "7"),
+                            ("dejadup.run.rc", "0"), ("dejadup.run.argv", "deja-dup"), ("dejadup.run.policy", "SCHED_OTHER"),
+                            ("dejadup.after.advanced", "1"),
+                            ("dejadup.drive.after.full_manifests", "1"), ("dejadup.drive.after.inc_manifests", "1")),
+}
 
 
 def shaping_notes(r):
@@ -138,6 +164,19 @@ def validity(family, dirs, entry):
                     if r.get(x) != want:
                         notes.append(f"{x} {r.get(x)} (want {want})")
                 if r.get("upgrade.changed_sha256"):
+                    dbs.add(r["upgrade.changed_sha256"])
+            if r.get("app") in STARTED_WANTS:   # 14.8: each job's state and result, its method note's "Validity"
+                for x, want in STARTED_WANTS[r["app"]] + STARTED_VENUE:
+                    if r.get(x) != want:
+                        notes.append(f"{x} {r.get(x)} (want {want})")
+                if r["app"] == "backup-now":
+                    try:   # warm, as the counterpart's (9.10 D116)
+                        if float(r.get("cache.dejadup-incremental.fraction") or "") < 0.99:
+                            notes.append(f"cached fraction {r.get('cache.dejadup-incremental.fraction')} at the start (want >= 0.99)")
+                    except ValueError:
+                        notes.append("cached fraction not recorded")
+                    dbs.add((r.get("set.manifest_sha256"), r.get("dejadup.state.added_sha256"), r.get("change.week.sha256")))
+                elif r.get("upgrade.changed_sha256"):
                     dbs.add(r["upgrade.changed_sha256"])
             if r.get("app") == "tracker":   # 9.10 D61–D68: the state, the set whole, the index run to its end
                 for x, want in (("upgrade.layer.missing", "0"), ("upgrade.layer.extra", "0"), ("upgrade.run_systemd_system", "absent"),

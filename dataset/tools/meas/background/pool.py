@@ -28,6 +28,7 @@ the achieved download rate, the cached fraction of every warm phase.
 
 import argparse
 import glob
+import functools
 import hashlib
 import json
 import os
@@ -220,17 +221,24 @@ def cached_phase(d, ph, meas_cpu, edges, kv, code):
     return r
 
 
+@functools.lru_cache(maxsize=128)
+def _arrays(path):
+    """A repeat's cached arrays, opened once: a package upgrade has some 800 threads, each read table by table, and the
+    archive's directory is read again at every opening."""
+    return np.load(path)
+
+
 def samples_of(A, t, s):
     """One repeat's samples of table s: of thread t, or of all the program's threads when t is None."""
-    with np.load(A["_npz"]) as z:
-        if A.get("_all_only"):
-            return z[f"all__{s}"] if t is None else np.empty(0)
-        if t is None:
-            parts = [z[f"t{i}__{s}"] for i in range(len(A["_threads"]))]
-            return np.concatenate(parts) if parts else np.empty(0)
-        if t not in A["_threads"]:
-            return np.empty(0)
-        return z[f"t{A['_threads'].index(t)}__{s}"]
+    z = _arrays(A["_npz"])
+    if A.get("_all_only"):
+        return z[f"all__{s}"] if t is None else np.empty(0)
+    if t is None:
+        parts = [z[f"t{i}__{s}"] for i in range(len(A["_threads"]))]
+        return np.concatenate(parts) if parts else np.empty(0)
+    if t not in A["_threads"]:
+        return np.empty(0)
+    return z[f"t{A['_threads'].index(t)}__{s}"]
 
 
 def mb_samples(A, key):

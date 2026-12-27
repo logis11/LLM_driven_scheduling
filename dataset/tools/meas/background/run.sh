@@ -1482,7 +1482,7 @@ case "$APP" in
     fi
     rec steam.buildid "$(sed -n 's/^steam\.steam-fresh-shaped\.buildid=//p' "$KV" | tail -1)"
     df -B1 --output=target,avail "$WORK" > "$OUT/df.steam.txt" 2>&1 ;;
-  upgrade) upg_job ;;
+  upgrade) started_venue; upg_job ;;   # 14.8: its venue check, the unattended upgrade again on the runner of the typed one
   dkms) dkms_job ;;
   tracker) trk_job ;;
   mnist|mnist-madvise) mn_job ;;

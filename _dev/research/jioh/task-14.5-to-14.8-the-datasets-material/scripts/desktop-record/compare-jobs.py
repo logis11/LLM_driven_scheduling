@@ -58,6 +58,12 @@ JOBS = [
     ("the upgrade the user types (run 52050554341, repeat 24), the desktop's in a terminal",
      M + "x-meas-background-typed-upgrade-r24-full/taskstats.typed-upgrade.tsv", "apt",
      sorted(glob.glob("records/job-typed-upgrade-terminal/*.json")), "apt"),
+    ("the module build after the user's upgrade (run 52050554341, repeat 24), the desktop's after one typed in a terminal",
+     M + "x-meas-background-typed-kernel-r24-full/taskstats.typed-kernel.tsv", "dkms",
+     sorted(glob.glob("records/job-typed-upgrade-terminal/*.json")), "dkms"),
+    ("the same, the desktop's after one typed in an editor's terminal",
+     M + "x-meas-background-typed-kernel-r24-full/taskstats.typed-kernel.tsv", "dkms",
+     sorted(glob.glob("records/job-typed-upgrade-editor/*.json")), "dkms"),
 ]
 
 

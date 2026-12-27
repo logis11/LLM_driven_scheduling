@@ -768,3 +768,17 @@ def test_snapd_times_are_read_to_the_nanosecond():
     from meas.background import snap_refresh_run
     assert snap_refresh_run.real_ns("1970-01-01T09:00:01.000000005+09:00") == 1_000_000_005
     assert snap_refresh_run.real_ns("1970-01-01T00:00:02.5Z") == 2_500_000_000
+
+
+def test_the_backup_buttons_job_is_the_windows_process_even_when_the_trace_opened_after_it_started(tmp_path):
+    # 14.8, repeat 37: the first deja-dup's exec and its first thread's fork before the trace's first row; a second
+    # deja-dup, run inside the backup, is no root
+    import types
+    (tmp_path / "run.json").write_text('{"pid": 50}')
+    assert analyze.window_process(str(tmp_path), "backup-now") == 50
+    assert analyze.window_process(str(tmp_path), "dejadup") is None
+    seg = lambda tid, pid, comm: types.SimpleNamespace(tid=tid, pid=pid, comm=comm, cpu=3, run=1.0)
+    segs = [seg(50, 50, "deja-dup"), seg(51, 50, "gmain"), seg(60, 60, "duplicity"), seg(70, 70, "deja-dup"), seg(90, 90, "bash")]
+    forks = [(1.0, 51, "gmain", 60, "gmain"), (2.0, 60, "duplicity", 70, "duplicity")]
+    root, tree, *_ = analyze.phase_tree("backup-now", segs, forks, 3, 50, True)
+    assert root == 50 and tree == {50, 51, 60, 70}

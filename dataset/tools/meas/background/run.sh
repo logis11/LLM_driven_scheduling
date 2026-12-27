@@ -1351,11 +1351,18 @@ dd_week() {   # dd_week <root>: the week (D118) — periodic on, the change set 
   sudo chroot "$r" chown -R "$TRK_USER:$TRK_USER" "$DD_H/$DD_SETNAME"   # the new files are the user's
   rm -rf "$WORK/stash"   # one change per job: the originals are not restored
 }
-dd_warm() {   # dd_warm <root>: the set and Déjà Dup's cache read whole (D116), their cached fractions
-  local r="$1"
-  sudo find "$SET" -type f -exec cat {} + > /dev/null
-  sudo find "$r$DD_H/.cache/deja-dup" -type f -exec cat {} + > /dev/null 2>&1
-  rec cache.dejadup-incremental.fraction "$(mn_fraction "$SET" '*')"
+dd_warm() {   # dd_warm <root>: the set and Déjà Dup's cache read whole (D116), their cached fractions; read again, three
+  # times at most, while the fraction is below the 0.99 a repeat must start at (14.8: one reading of the 10 GB set left
+  # 1–2 % of it out of the runner's 16 GB on kernel 7.0)
+  local r="$1" n=0 f
+  while [ "$n" -lt 3 ]; do
+    n=$((n + 1))
+    sudo find "$SET" -type f -exec cat {} + > /dev/null
+    sudo find "$r$DD_H/.cache/deja-dup" -type f -exec cat {} + > /dev/null 2>&1
+    f="$(mn_fraction "$SET" '*')"; rec "cache.dejadup-incremental.fraction.reading_$n" "$f"
+    awk -v f="${f:-0}" 'BEGIN { exit !(f >= 0.99) }' && break
+  done
+  rec cache.dejadup-incremental.fraction "$f"
   rec cache.dejadup-incremental.cache_fraction "$(mn_fraction "$r$DD_H/.cache/deja-dup" '*')"
 }
 dd_stop() {   # dd_stop <root> <label>: every process whose root is the chroot — a session's bus, keyring daemon, agents
@@ -1488,7 +1495,7 @@ case "$APP" in
   mnist|mnist-madvise) mn_job ;;
   handbrake) hb_job ;;
   kdenlive) kd_job ;;
-  dejadup) dd_job ;;
+  dejadup) started_venue; dd_job ;;   # 14.8: its venue check, the automatic backup again on the runner of "Back Up Now"
   mechanisms) mech_job ;;
   typed-upgrade) started_venue; typed_upgrade_job ;;
   typed-kernel) started_venue; typed_kernel_job ;;

@@ -279,7 +279,14 @@ def tracker_window(D, phase, edges, exec_rows, root, rows, execs, tid2pid):
 
 # ---- the tree -----------------------------------------------------------------
 
-def phase_tree(job, segs, forks, meas_cpu, root=None):
+def window_process(D, job):
+    """14.8: the process holding Déjà Dup's window, by the driver's own record (run.json). The trace may open after it
+    started, and its exec and its first threads' forks are then in no row."""
+    path = os.path.join(D, "run.json")
+    return json.load(open(path)).get("pid") if job == "backup-now" and os.path.exists(path) else None
+
+
+def phase_tree(job, segs, forks, meas_cpu, root=None, whole=False):
     """(root tid, tree tids, tid -> pid, last comm per tid, outside rows by comm). The root is the process phase.sh
     launched (launched_root) when the exec rows name it, else the earliest thread on the measured CPU whose comm is the
     job's program; the tree is it and every descendant by the fork rows (which carry threads as well as processes)."""
@@ -296,6 +303,8 @@ def phase_tree(job, segs, forks, meas_cpu, root=None):
     if root is None:
         root = next((s.tid for s in on_cpu if not outside(s.comm)), None)
     tree, stack = set(), ([root] if root is not None else [])
+    if whole:   # every thread of the root process, whether or not its fork is in the rows
+        stack += [t for t, p in tid2pid.items() if p == root]
     while stack:
         t = stack.pop()
         if t not in tree:
@@ -512,7 +521,8 @@ def analyze_phase(D, phase, meas_cpu, edges, kv=None):
     execs = {pid: f for _t, pid, f in exec_rows}
     ts_rows, trailer = load_taskstats(ts)
     recs = process_records(ts_rows)
-    root, tree, tid2pid, last_comm, out_by_comm = phase_tree(job, segs, forks, meas_cpu, launched_root(job, exec_rows))
+    root, tree, tid2pid, last_comm, out_by_comm = phase_tree(
+        job, segs, forks, meas_cpu, window_process(D, job) or launched_root(job, exec_rows), window_process(D, job) is not None)
     pids = sorted({tid2pid.get(t, t) for t in tree})
     role = {pid: (recs[pid]["comm"] if pid in recs else last_comm.get(pid, "?")) for pid in pids}
     hooks = None

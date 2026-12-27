@@ -1,0 +1,1044 @@
+# background campaign (9.7; 9.10's `upgrade`, `dkms`, `tracker`, `mnist`, `handbrake`, `kdenlive` and `dejadup`) — pooled results
+
+Machine EPYC 7763; stopped by the machine gate 0; other-model repeats 0. Quantile tables are p1 / p5 / p10 / p25 / p50 / p75 / p90 / p95 / p99 / p99.9, times in µs, bytes per wake in bytes; the spread is the per-repeat mean. Rules: method §5 and §9.
+
+## snap-refresh
+
+Repeats [1, 4, 10, 12, 26, 27, 29, 32, 33]; mode {1: 'full', 4: 'full', 10: 'full', 12: 'full', 26: 'full', 27: 'full', 29: 'full', 32: 'full', 33: 'full'}; CPU {1: 'AMD EPYC 7763 64-Core Processor', 4: 'AMD EPYC 7763 64-Core Processor', 10: 'AMD EPYC 7763 64-Core Processor', 12: 'AMD EPYC 7763 64-Core Processor', 26: 'AMD EPYC 7763 64-Core Processor', 27: 'AMD EPYC 7763 64-Core Processor', 29: 'AMD EPYC 7763 64-Core Processor', 32: 'AMD EPYC 7763 64-Core Processor', 33: 'AMD EPYC 7763 64-Core Processor'}; kernel {1: '7.0.0-1020-azure', 4: '7.0.0-1020-azure', 10: '7.0.0-1020-azure', 12: '7.0.0-1020-azure', 26: '7.0.0-1020-azure', 27: '7.0.0-1020-azure', 29: '7.0.0-1020-azure', 32: '7.0.0-1020-azure', 33: '7.0.0-1020-azure'}; runs {1: '52051106251', 4: '52051106251', 10: '52051106251', 12: '52051106251', 26: '52051106251', 27: '52051106251', 29: '52051106251', 32: '52051106251', 33: '52051106251'}.
+
+- repeat 1: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 4: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 10: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 12: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 26: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 27: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 29: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 32: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+- repeat 33: {'zpaq.version': 'dataset/tools/meas/background/run.sh: line 172: zpaq: command not found', 'perf.version': 'perf version 7.0.14', 'kernel': '7.0.0-1020-azure'}
+
+### snap-refresh
+
+command s {1: 37.501, 4: 34.891, 10: 35.478, 12: 35.52, 26: 35.922, 27: 35.846, 29: 36.96, 32: 34.99, 33: 36.618}; rc {1: 0, 4: 0, 10: 0, 12: 0, 26: 0, 27: 0, 29: 0, 32: 0, 33: 0}; program CPU µs (perf) {1: 8550504.0, 4: 8543985.0, 10: 8493844.0, 12: 8530617.0, 26: 8957128.0, 27: 8648663.0, 29: 8587785.0, 32: 8732224.0, 33: 8758774.0}; (taskstats) {1: 5027105.2, 4: 5089235.2, 10: 5031766.4, 12: 5069432.6, 26: 5287783.5, 27: 5092974.0, 29: 5070571.3, 32: 5166310.5, 33: 5079557.9}; resumes merged {1: 5592, 4: 5843, 10: 6244, 12: 5750, 26: 7265, 27: 6588, 29: 5254, 32: 6868, 33: 7782}; ENOBUFS {1: 0, 4: 0, 10: 0, 12: 0, 26: 0, 27: 0, 29: 0, 32: 0, 33: 0}
+
+| threads | quantity | n | quantiles | spread (per-repeat mean) |
+|---|---|---|---|---|
+| all | run_us | 136403 | 5.0 / 5.0 / 5.0 / 6.0 / 8.0 / 16.0 / 77.0 / 135 / 3982 / 33724 | {1: 670.8909, 4: 679.4962, 10: 583.0881, 12: 759.7628, 26: 462.8289, 27: 534.6932, 29: 771.2425, 32: 450.8816, 33: 454.7886} |
+| all | wait_us | 135405 | 4.0 / 8.0 / 42.0 / 69.0 / 70.0 / 245 / 767 / 4965 / 52931 / 540975 | {1: 5464.8151, 4: 4882.9543, 10: 4357.4936, 12: 5740.0765, 26: 3363.4202, 27: 3703.4026, 29: 6094.3105, 32: 3142.1971, 33: 3386.5005} |
+| all | disk_us | 3950 | 7.0 / 13.0 / 29.0 / 38.0 / 55.0 / 158 / 214 / 289 / 2305 / 91892 | {1: 460.153, 4: 401.0833, 10: 426.0619, 12: 1191.4929, 26: 176.1834, 27: 363.1977, 29: 627.3052, 32: 1109.8676, 33: 254.9273} |
+| all | uninterruptible_us | 3773 | 8.0 / 42.6 / 115 / 136 / 154 / 181 / 226 / 274 / 817 / 67128 | {1: 313.0737, 4: 802.072, 10: 892.9466, 12: 304.8337, 26: 300.2911, 27: 184.3222, 29: 384.1946, 32: 191.0274, 33: 194.3841} |
+| all | sleep_us | 127682 | 4.0 / 6.0 / 48.0 / 69.0 / 70.0 / 268 / 812 / 5343 / 61674 / 556665 | {1: 5859.1749, 4: 5195.8456, 10: 4583.4621, 12: 6148.7035, 26: 3512.0177, 27: 3897.0226, 29: 6579.7573, 32: 3253.2082, 33: 3534.0506} |
+| all | batch_run_us | 136396 | 5.0 / 5.0 / 5.0 / 6.0 / 8.0 / 16.0 / 77.5 / 135 / 3982 / 33738 | {1: 670.9435, 4: 679.5502, 10: 583.1281, 12: 759.8305, 26: 462.8528, 27: 534.7263, 29: 771.2425, 32: 450.8816, 33: 454.8122} |
+| all | batch_block_us | 135785 | 0.0 / 0.0 / 0.0 / 0.0 / 0.0 / 69.0 / 175 / 556 / 2582 / 89345 | {1: 573.7786, 4: 417.9363, 10: 397.1605, 12: 518.4958, 26: 293.0948, 27: 370.7347, 29: 647.8062, 32: 260.4443, 33: 325.7295} |
+| `xdelta3#1` | run_us | 334 | 11.3 / 18.0 / 182 / 1574 / 3662 / 4310 / 4954 / 6574 / 2702756 / 2723415 | {1: 75936.7838, 4: 76471.2703, 10: 75834.027, 12: 76064.8919, 26: 76591.1351, 27: 75717.7297, 29: 75774.3784, 32: 76569.6486, 33: 73814.2368} |
+| `xdelta3#1` | wait_us | 325 | 12.2 / 17.0 / 26.0 / 31.0 / 35.0 / 38.0 / 42.0 / 46.0 / 60.5 / 131 | {1: 31.75, 4: 31.5833, 10: 36.6667, 12: 37.1667, 26: 36.5833, 27: 32.0278, 29: 30.8611, 32: 37.1389, 33: 40.1622} |
+| `xdelta3#1` | disk_us | 307 | 12.1 / 16.3 / 24.6 / 31.0 / 35.0 / 38.0 / 42.0 / 45.0 / 59.0 / 133 | {1: 31.7714, 4: 31.5833, 10: 36.2667, 12: 36.2581, 26: 35.2727, 27: 32.1143, 29: 31.0, 32: 37.1389, 33: 40.2222} |
+| `snapd#1` | run_us | 5730 | 6.0 / 8.0 / 11.0 / 17.0 / 28.0 / 116 / 1481 / 4068 / 16367 / 1211059 | {1: 2661.6007, 4: 4485.0708, 10: 3926.2549, 12: 3672.8718, 26: 4397.7561, 27: 5635.9755, 29: 2855.3081, 32: 6473.0688, 33: 7281.5877} |
+| `snapd#1` | wait_us | 5721 | 14.0 / 41.0 / 58.0 / 136 / 237 / 935 / 8900 / 38309 / 489118 / 2172937 | {1: 10630.1645, 4: 17225.6236, 10: 12246.5511, 12: 14361.7834, 26: 17518.0902, 27: 32457.3243, 29: 12789.676, 32: 25406.4089, 33: 51954.2555} |
+| `snapd#1` | disk_us | 857 | 26.7 / 36.0 / 38.0 / 44.0 / 92.0 / 172 / 227 / 315 / 2126 / 49584 | {1: 135.9015, 4: 1038.0973, 10: 1199.7328, 12: 137.8621, 26: 252.16, 27: 107.26, 29: 117.551, 32: 140.5488, 33: 124.6667} |
+| `snapd#2` | run_us | 20529 | 9.0 / 14.0 / 15.0 / 18.0 / 30.0 / 121 / 144 / 661 / 4893 / 12885 | {1: 263.2214, 4: 280.4257, 10: 333.5728, 12: 863.8184, 26: 216.9234, 27: 376.0397, 29: 478.5292, 32: 179.3511, 33: 560.6781} |
+| `snapd#2` | wait_us | 20520 | 35.0 / 52.0 / 63.0 / 77.0 / 176 / 616 / 769 / 1420 / 74931 / 1008698 | {1: 10985.7571, 4: 5675.1324, 10: 8209.5216, 12: 27303.3783, 26: 3351.2427, 27: 2881.7482, 29: 14298.8059, 32: 3032.2456, 33: 4410.609} |
+| `snapd#2` | disk_us | 1143 | 15.0 / 35.0 / 37.0 / 42.0 / 78.0 / 162 / 216 / 278 / 1308 / 23185 | {1: 223.8551, 4: 116.7931, 10: 116.2857, 12: 171.6433, 26: 118.5487, 27: 709.0229, 29: 116.4299, 32: 127.1274, 33: 669.9355} |
+| `apparmor_parser#1` | run_us | 18 | 2327 / 2333 / 2358 / 2430 / 270515 / 551258 / 561050 / 573391 / 601175 / 607426 | {1: 270462.0, 4: 277001.5, 10: 270655.5, 12: 275399.5, 26: 305388.0, 27: 280391.5, 29: 276223.0, 32: 284856.0, 33: 277674.5} |
+| `apparmor_parser#1` | wait_us | 9 | 134 / 142 / 151 / 162 / 176 / 205 / 336 / 381 / 416 / 424 | {1: 425.0, 4: 205.0, 10: 162.0, 12: 185.0, 26: 132.0, 27: 167.0, 29: 156.0, 32: 176.0, 33: 314.0} |
+| `apparmor_parser#1` | disk_us | 9 | 134 / 142 / 151 / 162 / 176 / 205 / 336 / 381 / 416 / 424 | {1: 425.0, 4: 205.0, 10: 162.0, 12: 185.0, 26: 132.0, 27: 167.0, 29: 156.0, 32: 176.0, 33: 314.0} |
+| `apparmor_parser#2` | run_us | 18 | 2242 / 2347 / 2388 / 2472 / 265566 / 546246 / 556337 / 567388 / 571844 / 572847 | {1: 269835.0, 4: 269989.5, 10: 265354.5, 12: 270543.5, 26: 287740.0, 27: 277302.5, 29: 275646.0, 32: 284428.5, 33: 276336.0} |
+| `apparmor_parser#2` | wait_us | 9 | 137 / 138 / 139 / 140 / 172 / 192 / 301 / 326 / 345 / 350 | {1: 139.0, 4: 172.0, 10: 140.0, 12: 167.0, 26: 137.0, 27: 350.0, 29: 189.0, 32: 192.0, 33: 289.0} |
+| `apparmor_parser#2` | disk_us | 9 | 137 / 138 / 139 / 140 / 172 / 192 / 301 / 326 / 345 / 350 | {1: 139.0, 4: 172.0, 10: 140.0, 12: 167.0, 26: 137.0, 27: 350.0, 29: 189.0, 32: 192.0, 33: 289.0} |
+| `apparmor_parser#3` | run_us | 18 | 2116 / 2162 / 2227 / 2326 / 150834 / 311728 / 316570 / 324377 / 345808 / 350629 | {1: 150819.0, 4: 156858.0, 10: 153892.5, 12: 157046.5, 26: 176779.0, 27: 158808.5, 29: 158310.5, 32: 160950.0, 33: 155150.0} |
+| `apparmor_parser#3` | wait_us | 9 | 96.7 / 111 / 130 / 147 / 167 / 189 / 591 / 1286 / 1843 / 1968 | {1: 189.0, 4: 179.0, 10: 160.0, 12: 139.0, 26: 167.0, 27: 147.0, 29: 243.0, 32: 1982.0, 33: 93.0} |
+| `apparmor_parser#3` | disk_us | 9 | 96.7 / 111 / 130 / 147 / 167 / 189 / 591 / 1286 / 1843 / 1968 | {1: 189.0, 4: 179.0, 10: 160.0, 12: 139.0, 26: 167.0, 27: 147.0, 29: 243.0, 32: 1982.0, 33: 93.0} |
+| `snapd#3` | run_us | 5609 | 6.0 / 10.0 / 13.0 / 17.0 / 29.0 / 121 / 232 / 3572 / 5609 / 22684 | {1: 879.5574, 4: 475.3818, 10: 1084.9878, 12: 188.1615, 26: 615.0, 27: 936.4897, 29: 1031.4335, 32: 310.2432, 33: 233.5143} |
+| `snapd#3` | wait_us | 5600 | 17.0 / 42.0 / 56.0 / 80.8 / 184 / 660 / 1730 / 10809 / 454482 / 1793503 | {1: 31350.7336, 4: 53362.3415, 10: 9197.1598, 12: 12209.8993, 26: 57428.1366, 27: 13463.1322, 29: 12996.7457, 32: 14125.6541, 33: 6439.0214} |
+| `snapd#3` | disk_us | 689 | 19.9 / 35.0 / 37.0 / 42.0 / 80.0 / 166 / 229 / 313 / 1264 / 112853 | {1: 139.8053, 4: 161.2917, 10: 117.4273, 12: 138.4286, 26: 173.525, 27: 101.369, 29: 107.5053, 32: 4144.0674, 33: 154.7547} |
+| `snapd#4` | run_us | 45404 | 5.0 / 5.0 / 5.0 / 5.0 / 6.0 / 9.0 / 12.0 / 16.0 / 90.0 / 4902 | {1: 606.4682, 4: 7.3067, 10: 126.9763, 12: 606.4664, 26: 7.4507, 27: 7.4475, 29: 486.2912, 32: 7.3825, 33: 1113.2143} |
+| `snapd#4` | wait_us | 45395 | 4.0 / 5.0 / 48.0 / 69.0 / 70.0 / 89.0 / 662 / 2571 / 16056 / 470464 | {1: 64089.8219, 4: 1637.9346, 10: 12905.6528, 12: 43725.4144, 26: 1105.6827, 27: 1340.3373, 29: 50717.116, 32: 1066.3285, 33: 8270.4552} |
+| `snapd#4` | disk_us | 279 | 34.0 / 37.0 / 38.8 / 44.0 / 77.0 / 167 / 231 / 299 / 53749 / 184901 | {1: 2846.5952, 4: None, 10: 230.9118, 12: 8255.1224, 26: None, 27: None, 29: 108.75, 32: None, 33: 111.8413} |
+| `apparmor_parser#4` | run_us | 18 | 988 / 1026 / 1075 / 1128 / 55503 / 110070 / 113969 / 115227 / 118166 / 118828 | {1: 55498.0, 4: 55324.5, 10: 55635.0, 12: 55596.0, 26: 60118.5, 27: 57457.0, 29: 55491.0, 32: 57903.0, 33: 56035.5} |
+| `apparmor_parser#4` | wait_us | 9 | 77.6 / 84.0 / 92.0 / 98.0 / 146 / 236 / 447 / 790 / 1064 / 1126 | {1: 1133.0, 4: 133.0, 10: 98.0, 12: 96.0, 26: 146.0, 27: 150.0, 29: 236.0, 32: 76.0, 33: 275.0} |
+| `apparmor_parser#4` | disk_us | 9 | 77.6 / 84.0 / 92.0 / 98.0 / 146 / 236 / 447 / 790 / 1064 / 1126 | {1: 1133.0, 4: 133.0, 10: 98.0, 12: 96.0, 26: 146.0, 27: 150.0, 29: 236.0, 32: 76.0, 33: 275.0} |
+| `snap-update-ns#1` | run_us | 193 | 12.0 / 13.0 / 13.0 / 21.0 / 616 / 3130 / 24464 / 27122 / 30651 / 32190 | {1: 5026.0952, 4: 5194.4762, 10: 4908.7273, 12: 4823.6364, 26: 5691.75, 27: 4861.7727, 29: 4969.0, 32: 4888.9091, 33: 5050.2727} |
+| `snap-update-ns#1` | wait_us | 184 | 4.0 / 5.0 / 6.0 / 9.0 / 13.0 / 18.2 / 26.0 / 33.7 / 77.9 / 5670 | {1: 358.2, 4: 13.65, 10: 16.0952, 12: 17.5714, 26: 13.6842, 27: 16.0476, 29: 11.8, 32: 21.8571, 33: 14.2381} |
+| `snap-update-ns#1` | disk_us | 90 | 9.9 / 11.0 / 11.0 / 13.0 / 15.0 / 19.0 / 25.0 / 31.6 / 809 / 6309 | {1: 641.4545, 4: 13.7, 10: 17.0, 12: 17.3, 26: 17.7, 27: 18.8, 29: 15.7, 32: 24.9, 33: 14.3} |
+| `apparmor_parser#5` | run_us | 18 | 819 / 869 / 891 / 993 / 31077 / 63186 / 64924 / 68265 / 68903 / 69047 | {1: 30904.0, 4: 32022.5, 10: 30992.5, 12: 32094.5, 26: 35152.5, 27: 32135.0, 29: 32229.0, 32: 34595.0, 33: 32233.0} |
+| `apparmor_parser#5` | wait_us | 9 | 87.5 / 93.6 / 101 / 107 / 124 / 131 / 138 / 141 / 143 / 144 | {1: 124.0, 4: 107.0, 10: 131.0, 12: 144.0, 26: 136.0, 27: 105.0, 29: 86.0, 32: 110.0, 33: 131.0} |
+| `apparmor_parser#5` | disk_us | 8 | 87.3 / 92.7 / 99.3 / 106 / 120 / 132 / 138 / 141 / 143 / 144 | {1: None, 4: 107.0, 10: 131.0, 12: 144.0, 26: 136.0, 27: 105.0, 29: 86.0, 32: 110.0, 33: 131.0} |
+| `apparmor_parser#6` | run_us | 18 | 847 / 851 / 853 / 957 / 30914 / 62341 / 64173 / 67192 / 67866 / 68017 | {1: 30770.5, 4: 31413.0, 10: 30979.0, 12: 31471.0, 26: 34084.0, 27: 32042.0, 29: 31697.0, 32: 34504.5, 33: 31690.5} |
+| `apparmor_parser#6` | wait_us | 9 | 75.2 / 76.2 / 77.4 / 83.0 / 110 / 145 / 154 / 155 / 156 / 156 | {1: 137.0, 4: 145.0, 10: 87.0, 12: 78.0, 26: 110.0, 27: 83.0, 29: 153.0, 32: 75.0, 33: 156.0} |
+| `apparmor_parser#6` | disk_us | 8 | 75.2 / 76.0 / 77.1 / 81.8 / 98.5 / 141 / 154 / 155 / 156 / 156 | {1: 137.0, 4: None, 10: 87.0, 12: 78.0, 26: 110.0, 27: 83.0, 29: 153.0, 32: 75.0, 33: 156.0} |
+
+- repeat 1: `snapd` [5869] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 299512000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 1: `apparmor_parser` [5875] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5876] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5877] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5878] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5879] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5880] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5881] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5882] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5883] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5884] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5885] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5886] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5887] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5888] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5889] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5890] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5891] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5892] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5893] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5894] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5895] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5896] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5897] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5898] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5899] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5900] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5901] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5902] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5903] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `mount` [5904] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `umount` [5907] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `snap-seccomp` [5910] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5916] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5919] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `apparmor_parser` [5920] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `snap-seccomp` [5921] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 1: `?` [5924] None threads None; perf/taskstats CPU None; disk None
+- repeat 1: `systemctl` [5925] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5926] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5929] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5930] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5931] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5932] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5933] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5934] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `systemd-detect-` [5935] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `udevadm` [5936] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 1: `xdelta3` [5948] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0001 (thread rows 1.0001); disk {'d_state_ns': 1143000, 'blkio_ns': 2179937, 'coverage': 1.9072, 'accounted': False}
+- repeat 1: `unsquashfs` [5954] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1159 (thread rows 1.1159); disk None
+- repeat 1: `unsquashfs` [5960] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1578 (thread rows 1.1578); disk None
+- repeat 1: `unsquashfs` [5961] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1373 (thread rows 1.1373); disk None
+- repeat 1: `unsquashfs` [5967] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1296 (thread rows 1.1296); disk None
+- repeat 1: `unsquashfs` [5973] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 5.1312 (thread rows 5.1312); disk None
+- repeat 1: `unsquashfs` [5974] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1535 (thread rows 1.1535); disk None
+- repeat 1: `unsquashfs` [5980] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0148 (thread rows 1.0148); disk None
+- repeat 1: `unsquashfs` [5981] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1538 (thread rows 1.1538); disk None
+- repeat 1: `unsquashfs` [5987] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1698 (thread rows 1.1698); disk None
+- repeat 1: `unsquashfs` [5988] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1303 (thread rows 1.1303); disk None
+- repeat 1: `systemd-detect-` [5994] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1182 (thread rows 1.1182); disk None
+- repeat 1: `systemctl` [5995] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0322 (thread rows 1.0322); disk None
+- repeat 1: `systemctl` [6055] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1327 (thread rows 1.1327); disk None
+- repeat 1: `systemctl` [6056] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1476 (thread rows 1.1476); disk None
+- repeat 1: `snap-discard-ns` [6061] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.4184 (thread rows 1.4184); disk {'d_state_ns': 34195000, 'blkio_ns': 34021613, 'coverage': 0.9949, 'accounted': True}
+- repeat 1: `cp` [6062] /usr/bin/cp threads 1; perf/taskstats CPU 2.1339 (thread rows 2.1339); disk None
+- repeat 1: `sync` [6063] /usr/bin/sync threads 1; perf/taskstats CPU 1.0157 (thread rows 1.0157); disk {'d_state_ns': 7870000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `cp` [6065] /usr/bin/cp threads 1; perf/taskstats CPU 1.903 (thread rows 1.903); disk None
+- repeat 1: `sync` [6066] /usr/bin/sync threads 1; perf/taskstats CPU 1.1046 (thread rows 1.1046); disk {'d_state_ns': 411000, 'blkio_ns': 251560, 'coverage': 0.6121, 'accounted': False}
+- repeat 1: `systemctl` [6067] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.5707 (thread rows 1.5707); disk None
+- repeat 1: `apparmor_parser` [6068] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0987 (thread rows 1.0987); disk None
+- repeat 1: `apparmor_parser` [6069] None threads 1; perf/taskstats CPU 1.0913 (thread rows 1.0913); disk None
+- repeat 1: `apparmor_parser` [6070] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0802 (thread rows 1.0802); disk None
+- repeat 1: `apparmor_parser` [6071] None threads 1; perf/taskstats CPU 1.0076 (thread rows 1.0076); disk {'d_state_ns': 189000, 'blkio_ns': 184714, 'coverage': 0.9773, 'accounted': True}
+- repeat 1: `apparmor_parser` [6072] None threads 1; perf/taskstats CPU 1.0046 (thread rows 1.0046); disk {'d_state_ns': 425000, 'blkio_ns': 422318, 'coverage': 0.9937, 'accounted': True}
+- repeat 1: `apparmor_parser` [6073] None threads 1; perf/taskstats CPU 1.0047 (thread rows 1.0047); disk {'d_state_ns': 139000, 'blkio_ns': 134021, 'coverage': 0.9642, 'accounted': True}
+- repeat 1: `apparmor_parser` [6074] None threads 1; perf/taskstats CPU 1.0094 (thread rows 1.0094); disk {'d_state_ns': 1133000, 'blkio_ns': 1126601, 'coverage': 0.9944, 'accounted': True}
+- repeat 1: `apparmor_parser` [6075] None threads 1; perf/taskstats CPU 1.0141 (thread rows 1.0141); disk {'d_state_ns': 137000, 'blkio_ns': 130013, 'coverage': 0.949, 'accounted': False}
+- repeat 1: `apparmor_parser` [6076] None threads 1; perf/taskstats CPU 1.0134 (thread rows 1.0134); disk {'d_state_ns': 218000, 'blkio_ns': 211564, 'coverage': 0.9705, 'accounted': True}
+- repeat 1: `apparmor_parser` [6077] None threads 1; perf/taskstats CPU 1.0132 (thread rows 1.0132); disk {'d_state_ns': 124000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `apparmor_parser` [6078] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.049 (thread rows 1.049); disk None
+- repeat 1: `apparmor_parser` [6079] None threads 1; perf/taskstats CPU 1.1354 (thread rows 1.1354); disk None
+- repeat 1: `apparmor_parser` [6080] None threads 1; perf/taskstats CPU 1.0784 (thread rows 1.0784); disk None
+- repeat 1: `apparmor_parser` [6081] None threads 1; perf/taskstats CPU 1.0761 (thread rows 1.0761); disk None
+- repeat 1: `apparmor_parser` [6082] None threads 1; perf/taskstats CPU 1.0552 (thread rows 1.0552); disk None
+- repeat 1: `apparmor_parser` [6083] None threads 1; perf/taskstats CPU 1.0783 (thread rows 1.0783); disk None
+- repeat 1: `apparmor_parser` [6084] None threads 1; perf/taskstats CPU 1.0786 (thread rows 1.0786); disk None
+- repeat 1: `post-refresh` [6085] /snap/firefox/9387/meta/hooks/post-refresh threads 7; perf/taskstats CPU 1.0002 (thread rows 1.0002); disk {'d_state_ns': 1866000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `snap-seccomp` [6090] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0182 (thread rows 1.0182); disk None
+- repeat 1: `?` [6093] None threads None; perf/taskstats CPU None; disk None
+- repeat 1: `snap-confine` [6094] None threads 1; perf/taskstats CPU 2.5142 (thread rows 2.5142); disk None
+- repeat 1: `snap-update-ns` [6095] /dev/fd/5 threads 4; perf/taskstats CPU 0.995 (thread rows 0.995); disk {'d_state_ns': 7164000, 'blkio_ns': 9094065, 'coverage': 1.2694, 'accounted': False}
+- repeat 1: `find` [6101] /usr/bin/find threads 1; perf/taskstats CPU 2.0284 (thread rows 2.0284); disk None
+- repeat 1: `xargs` [6102] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0524 (thread rows 1.0524); disk {'d_state_ns': 27000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `rm` [6103] /usr/bin/rm threads 1; perf/taskstats CPU 1.1764 (thread rows 1.1764); disk None
+- repeat 1: `find` [6104] /usr/bin/find threads 1; perf/taskstats CPU 1.1884 (thread rows 1.1884); disk None
+- repeat 1: `basename` [6105] /usr/bin/basename threads 1; perf/taskstats CPU 1.1911 (thread rows 1.1911); disk None
+- repeat 1: `readlink` [6106] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2065 (thread rows 1.2065); disk None
+- repeat 1: `ln` [6107] /usr/bin/ln threads 1; perf/taskstats CPU 2.0024 (thread rows 2.0024); disk None
+- repeat 1: `readlink` [6108] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2028 (thread rows 1.2028); disk None
+- repeat 1: `ln` [6109] /usr/bin/ln threads 1; perf/taskstats CPU 1.2706 (thread rows 1.2706); disk None
+- repeat 1: `snap` [6110] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0167 (thread rows 4.1939); disk {'d_state_ns': 377000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `snap-seccomp` [6114] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.018 (thread rows 1.018); disk None
+- repeat 1: `?` [6117] None threads None; perf/taskstats CPU None; disk None
+- repeat 1: `snap-confine` [6118] None threads 1; perf/taskstats CPU 3.6472 (thread rows 3.6472); disk None
+- repeat 1: `snap-confine` [6119] None threads 1; perf/taskstats CPU 2.6117 (thread rows 2.6117); disk None
+- repeat 1: `cat` [6122] /usr/bin/cat threads 1; perf/taskstats CPU 1.3973 (thread rows 1.3973); disk {'d_state_ns': 94000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 1: `fc-cache` [6123] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0204 (thread rows 1.0204); disk {'d_state_ns': 343000, 'blkio_ns': 418101, 'coverage': 1.219, 'accounted': False}
+- repeat 4: `snapd` [5763] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 460872000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 4: `apparmor_parser` [5768] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5769] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5770] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5773] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5774] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5775] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5776] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5777] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5778] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5779] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5780] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5781] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5782] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5783] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5784] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5785] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5786] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5787] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5788] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5789] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5790] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5791] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5792] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5793] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5794] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5795] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5796] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5797] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5798] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `mount` [5799] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `umount` [5801] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `snap-seccomp` [5807] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5813] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5814] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `apparmor_parser` [5815] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `snap-seccomp` [5816] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 4: `?` [5819] None threads None; perf/taskstats CPU None; disk None
+- repeat 4: `systemctl` [5820] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5821] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5823] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5824] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5825] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5826] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5827] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5828] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `systemd-detect-` [5829] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `udevadm` [5830] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 4: `xdelta3` [5864] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0002 (thread rows 1.0002); disk {'d_state_ns': 1137000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `unsquashfs` [5874] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1235 (thread rows 1.1235); disk None
+- repeat 4: `unsquashfs` [5880] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.3437 (thread rows 1.3437); disk None
+- repeat 4: `unsquashfs` [5881] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1381 (thread rows 1.1381); disk None
+- repeat 4: `unsquashfs` [5887] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.12 (thread rows 1.12); disk None
+- repeat 4: `unsquashfs` [5893] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 2.7262 (thread rows 2.7262); disk None
+- repeat 4: `unsquashfs` [5894] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1533 (thread rows 1.1533); disk None
+- repeat 4: `unsquashfs` [5900] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0161 (thread rows 1.0161); disk None
+- repeat 4: `unsquashfs` [5901] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1168 (thread rows 1.1168); disk None
+- repeat 4: `unsquashfs` [5907] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.148 (thread rows 1.148); disk None
+- repeat 4: `unsquashfs` [5908] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1439 (thread rows 1.1439); disk None
+- repeat 4: `systemd-detect-` [5914] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1162 (thread rows 1.1162); disk None
+- repeat 4: `systemctl` [5915] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0173 (thread rows 1.0173); disk None
+- repeat 4: `systemctl` [5977] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1127 (thread rows 1.1127); disk None
+- repeat 4: `systemctl` [5978] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1401 (thread rows 1.1401); disk None
+- repeat 4: `snap-discard-ns` [5983] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.477 (thread rows 1.477); disk {'d_state_ns': 27183000, 'blkio_ns': 26812109, 'coverage': 0.9864, 'accounted': True}
+- repeat 4: `cp` [5984] /usr/bin/cp threads 1; perf/taskstats CPU 1.8836 (thread rows 1.8836); disk None
+- repeat 4: `sync` [5985] /usr/bin/sync threads 1; perf/taskstats CPU 1.003 (thread rows 1.003); disk {'d_state_ns': 7705000, 'blkio_ns': 5617808, 'coverage': 0.7291, 'accounted': False}
+- repeat 4: `cp` [5986] /usr/bin/cp threads 1; perf/taskstats CPU 1.3792 (thread rows 1.3792); disk None
+- repeat 4: `sync` [5987] /usr/bin/sync threads 1; perf/taskstats CPU 1.1305 (thread rows 1.1305); disk {'d_state_ns': 305000, 'blkio_ns': 226363, 'coverage': 0.7422, 'accounted': False}
+- repeat 4: `systemctl` [5988] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.609 (thread rows 1.609); disk None
+- repeat 4: `apparmor_parser` [5989] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0893 (thread rows 1.0893); disk None
+- repeat 4: `apparmor_parser` [5990] None threads 1; perf/taskstats CPU 1.0868 (thread rows 1.0868); disk None
+- repeat 4: `apparmor_parser` [5991] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0772 (thread rows 1.0772); disk None
+- repeat 4: `apparmor_parser` [5992] None threads 1; perf/taskstats CPU 1.0073 (thread rows 1.0073); disk {'d_state_ns': 179000, 'blkio_ns': 174697, 'coverage': 0.976, 'accounted': True}
+- repeat 4: `apparmor_parser` [5993] None threads 1; perf/taskstats CPU 1.0041 (thread rows 1.0041); disk {'d_state_ns': 205000, 'blkio_ns': 200935, 'coverage': 0.9802, 'accounted': True}
+- repeat 4: `apparmor_parser` [5994] None threads 1; perf/taskstats CPU 1.0045 (thread rows 1.0045); disk {'d_state_ns': 172000, 'blkio_ns': 166401, 'coverage': 0.9674, 'accounted': True}
+- repeat 4: `apparmor_parser` [5995] None threads 1; perf/taskstats CPU 1.0082 (thread rows 1.0082); disk {'d_state_ns': 133000, 'blkio_ns': 125955, 'coverage': 0.947, 'accounted': False}
+- repeat 4: `apparmor_parser` [5996] None threads 1; perf/taskstats CPU 1.0128 (thread rows 1.0128); disk {'d_state_ns': 145000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `apparmor_parser` [5998] None threads 1; perf/taskstats CPU 1.0134 (thread rows 1.0134); disk {'d_state_ns': 107000, 'blkio_ns': 100007, 'coverage': 0.9346, 'accounted': False}
+- repeat 4: `apparmor_parser` [5999] None threads 1; perf/taskstats CPU 1.0154 (thread rows 1.0154); disk {'d_state_ns': 145000, 'blkio_ns': 140854, 'coverage': 0.9714, 'accounted': True}
+- repeat 4: `apparmor_parser` [6000] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.063 (thread rows 1.063); disk None
+- repeat 4: `apparmor_parser` [6001] None threads 1; perf/taskstats CPU 1.1309 (thread rows 1.1309); disk None
+- repeat 4: `apparmor_parser` [6002] None threads 1; perf/taskstats CPU 1.0779 (thread rows 1.0779); disk None
+- repeat 4: `apparmor_parser` [6003] None threads 1; perf/taskstats CPU 1.0798 (thread rows 1.0798); disk None
+- repeat 4: `apparmor_parser` [6004] None threads 1; perf/taskstats CPU 1.0796 (thread rows 1.0796); disk None
+- repeat 4: `apparmor_parser` [6005] None threads 1; perf/taskstats CPU 1.0798 (thread rows 1.0798); disk None
+- repeat 4: `apparmor_parser` [6006] None threads 1; perf/taskstats CPU 1.0773 (thread rows 1.0773); disk None
+- repeat 4: `snap` [6007] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0009 (thread rows 3.8828); disk {'d_state_ns': 1832000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `snap-seccomp` [6011] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0196 (thread rows 1.0196); disk None
+- repeat 4: `?` [6014] None threads None; perf/taskstats CPU None; disk None
+- repeat 4: `snap-confine` [6015] None threads 1; perf/taskstats CPU 2.2261 (thread rows 2.2261); disk None
+- repeat 4: `snap-update-ns` [6016] /dev/fd/5 threads 4; perf/taskstats CPU 0.9962 (thread rows 0.9962); disk {'d_state_ns': 267000, 'blkio_ns': 216966, 'coverage': 0.8126, 'accounted': False}
+- repeat 4: `find` [6022] /usr/bin/find threads 1; perf/taskstats CPU 1.734 (thread rows 1.734); disk None
+- repeat 4: `xargs` [6023] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0516 (thread rows 1.0516); disk {'d_state_ns': 27000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `rm` [6024] /usr/bin/rm threads 1; perf/taskstats CPU 1.8896 (thread rows 1.8896); disk None
+- repeat 4: `find` [6025] /usr/bin/find threads 1; perf/taskstats CPU 1.1844 (thread rows 1.1844); disk None
+- repeat 4: `basename` [6026] /usr/bin/basename threads 1; perf/taskstats CPU 1.1949 (thread rows 1.1949); disk None
+- repeat 4: `readlink` [6027] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1987 (thread rows 1.1987); disk None
+- repeat 4: `ln` [6028] /usr/bin/ln threads 1; perf/taskstats CPU 2.0241 (thread rows 2.0241); disk None
+- repeat 4: `readlink` [6029] /usr/bin/readlink threads 1; perf/taskstats CPU 1.209 (thread rows 1.209); disk None
+- repeat 4: `ln` [6030] /usr/bin/ln threads 1; perf/taskstats CPU 1.3424 (thread rows 1.3424); disk None
+- repeat 4: `configure` [6031] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0198 (thread rows 1.0198); disk {'d_state_ns': 466000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `snap-seccomp` [6035] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.1035 (thread rows 1.1035); disk None
+- repeat 4: `snap-confine` [6039] None threads 1; perf/taskstats CPU 3.3042 (thread rows 3.3042); disk None
+- repeat 4: `snap-confine` [6040] None threads 1; perf/taskstats CPU 1.0737 (thread rows 1.0737); disk None
+- repeat 4: `cat` [6043] /usr/bin/cat threads 1; perf/taskstats CPU 1.3916 (thread rows 1.3916); disk {'d_state_ns': 87000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 4: `fc-cache` [6044] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0207 (thread rows 1.0207); disk {'d_state_ns': 349000, 'blkio_ns': 416796, 'coverage': 1.1943, 'accounted': False}
+- repeat 10: `snapd` [6311] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 534026000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 10: `apparmor_parser` [6316] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6317] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6318] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6321] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6322] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6323] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6324] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6325] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6326] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6327] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6328] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6329] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6330] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6331] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6332] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6333] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6334] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6335] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6336] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6337] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6338] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6339] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6340] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6341] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6342] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6343] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6344] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6345] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6346] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `mount` [6347] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `umount` [6350] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `snap-seccomp` [6356] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 10: `?` [6359] None threads None; perf/taskstats CPU None; disk None
+- repeat 10: `systemd-detect-` [6360] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6361] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `apparmor_parser` [6362] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `snap-seccomp` [6363] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 10: `?` [6366] None threads None; perf/taskstats CPU None; disk None
+- repeat 10: `systemctl` [6367] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6368] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6369] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6370] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6371] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6372] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6373] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6374] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `udevadm` [6375] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `systemd-detect-` [6376] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 10: `xdelta3` [6384] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0003 (thread rows 1.0003); disk {'d_state_ns': 1320000, 'blkio_ns': 72024266, 'coverage': 54.5638, 'accounted': False}
+- repeat 10: `unsquashfs` [6390] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1011 (thread rows 1.1011); disk None
+- repeat 10: `unsquashfs` [6396] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 4.53 (thread rows 4.53); disk None
+- repeat 10: `unsquashfs` [6397] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.118 (thread rows 1.118); disk None
+- repeat 10: `unsquashfs` [6403] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1205 (thread rows 1.1205); disk None
+- repeat 10: `unsquashfs` [6409] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.144 (thread rows 1.144); disk None
+- repeat 10: `unsquashfs` [6410] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1211 (thread rows 1.1211); disk None
+- repeat 10: `unsquashfs` [6416] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0128 (thread rows 1.0128); disk None
+- repeat 10: `unsquashfs` [6417] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.0244 (thread rows 1.0244); disk None
+- repeat 10: `unsquashfs` [6423] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.106 (thread rows 1.106); disk None
+- repeat 10: `unsquashfs` [6424] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1153 (thread rows 1.1153); disk None
+- repeat 10: `systemd-detect-` [6430] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1108 (thread rows 1.1108); disk None
+- repeat 10: `systemctl` [6431] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0246 (thread rows 1.0246); disk None
+- repeat 10: `systemctl` [6494] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0878 (thread rows 1.0878); disk None
+- repeat 10: `systemctl` [6495] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1785 (thread rows 1.1785); disk None
+- repeat 10: `snap-discard-ns` [6500] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.4803 (thread rows 1.4803); disk {'d_state_ns': 6614000, 'blkio_ns': 6539948, 'coverage': 0.9888, 'accounted': True}
+- repeat 10: `cp` [6501] /usr/bin/cp threads 1; perf/taskstats CPU 3.6717 (thread rows 3.6717); disk None
+- repeat 10: `sync` [6502] /usr/bin/sync threads 1; perf/taskstats CPU 1.0938 (thread rows 1.0938); disk {'d_state_ns': 1881000, 'blkio_ns': 1529590, 'coverage': 0.8132, 'accounted': False}
+- repeat 10: `cp` [6503] /usr/bin/cp threads 1; perf/taskstats CPU 2.6865 (thread rows 2.6865); disk None
+- repeat 10: `sync` [6504] /usr/bin/sync threads 1; perf/taskstats CPU 1.1304 (thread rows 1.1304); disk {'d_state_ns': 201000, 'blkio_ns': 64751, 'coverage': 0.3221, 'accounted': False}
+- repeat 10: `systemctl` [6505] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.6341 (thread rows 1.6341); disk None
+- repeat 10: `apparmor_parser` [6507] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0875 (thread rows 1.0875); disk None
+- repeat 10: `apparmor_parser` [6508] None threads 1; perf/taskstats CPU 1.0805 (thread rows 1.0805); disk None
+- repeat 10: `apparmor_parser` [6509] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0702 (thread rows 1.0702); disk None
+- repeat 10: `apparmor_parser` [6510] None threads 1; perf/taskstats CPU 1.0065 (thread rows 1.0065); disk {'d_state_ns': 160000, 'blkio_ns': 156141, 'coverage': 0.9759, 'accounted': True}
+- repeat 10: `apparmor_parser` [6511] None threads 1; perf/taskstats CPU 1.0039 (thread rows 1.0039); disk {'d_state_ns': 162000, 'blkio_ns': 159066, 'coverage': 0.9819, 'accounted': True}
+- repeat 10: `apparmor_parser` [6512] None threads 1; perf/taskstats CPU 1.0038 (thread rows 1.0038); disk {'d_state_ns': 140000, 'blkio_ns': 135363, 'coverage': 0.9669, 'accounted': True}
+- repeat 10: `apparmor_parser` [6513] None threads 1; perf/taskstats CPU 1.0115 (thread rows 1.0115); disk {'d_state_ns': 98000, 'blkio_ns': 93194, 'coverage': 0.951, 'accounted': True}
+- repeat 10: `apparmor_parser` [6514] None threads 1; perf/taskstats CPU 1.0132 (thread rows 1.0132); disk {'d_state_ns': 131000, 'blkio_ns': 97147, 'coverage': 0.7416, 'accounted': False}
+- repeat 10: `apparmor_parser` [6515] None threads 1; perf/taskstats CPU 1.0138 (thread rows 1.0138); disk {'d_state_ns': 87000, 'blkio_ns': 82283, 'coverage': 0.9458, 'accounted': False}
+- repeat 10: `apparmor_parser` [6516] None threads 1; perf/taskstats CPU 1.013 (thread rows 1.013); disk {'d_state_ns': 71000, 'blkio_ns': 67626, 'coverage': 0.9525, 'accounted': True}
+- repeat 10: `apparmor_parser` [6517] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0757 (thread rows 1.0757); disk None
+- repeat 10: `apparmor_parser` [6518] None threads 1; perf/taskstats CPU 1.1233 (thread rows 1.1233); disk None
+- repeat 10: `apparmor_parser` [6519] None threads 1; perf/taskstats CPU 1.0781 (thread rows 1.0781); disk None
+- repeat 10: `apparmor_parser` [6520] None threads 1; perf/taskstats CPU 1.0764 (thread rows 1.0764); disk None
+- repeat 10: `apparmor_parser` [6521] None threads 1; perf/taskstats CPU 1.0915 (thread rows 1.0915); disk None
+- repeat 10: `apparmor_parser` [6522] None threads 1; perf/taskstats CPU 1.0791 (thread rows 1.0791); disk None
+- repeat 10: `apparmor_parser` [6523] None threads 1; perf/taskstats CPU 1.0774 (thread rows 1.0774); disk None
+- repeat 10: `snap` [6524] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0006 (thread rows 3.8743); disk {'d_state_ns': 844000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 10: `snap-seccomp` [6528] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.1157 (thread rows 1.1157); disk None
+- repeat 10: `snap-confine` [6532] None threads 1; perf/taskstats CPU 2.2006 (thread rows 2.2006); disk None
+- repeat 10: `snap-update-ns` [6533] /dev/fd/5 threads 4; perf/taskstats CPU 0.9968 (thread rows 0.9968); disk {'d_state_ns': 245000, 'blkio_ns': 227245, 'coverage': 0.9275, 'accounted': False}
+- repeat 10: `find` [6539] /usr/bin/find threads 1; perf/taskstats CPU 1.6144 (thread rows 1.6144); disk None
+- repeat 10: `xargs` [6540] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0524 (thread rows 1.0524); disk {'d_state_ns': 28000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 10: `rm` [6541] /usr/bin/rm threads 1; perf/taskstats CPU 1.8022 (thread rows 1.8022); disk None
+- repeat 10: `find` [6542] /usr/bin/find threads 1; perf/taskstats CPU 1.1752 (thread rows 1.1752); disk None
+- repeat 10: `basename` [6543] /usr/bin/basename threads 1; perf/taskstats CPU 1.2008 (thread rows 1.2008); disk None
+- repeat 10: `readlink` [6544] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1946 (thread rows 1.1946); disk None
+- repeat 10: `ln` [6545] /usr/bin/ln threads 1; perf/taskstats CPU 1.7775 (thread rows 1.7775); disk None
+- repeat 10: `readlink` [6546] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1967 (thread rows 1.1967); disk None
+- repeat 10: `ln` [6547] /usr/bin/ln threads 1; perf/taskstats CPU 1.2169 (thread rows 1.2169); disk None
+- repeat 10: `configure` [6548] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0207 (thread rows 1.0207); disk {'d_state_ns': 451000, 'blkio_ns': 131074, 'coverage': 0.2906, 'accounted': False}
+- repeat 10: `snap-seccomp` [6552] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0193 (thread rows 1.0193); disk None
+- repeat 10: `?` [6555] None threads None; perf/taskstats CPU None; disk None
+- repeat 10: `snap-confine` [6556] None threads 1; perf/taskstats CPU 3.4816 (thread rows 3.4816); disk None
+- repeat 10: `snap-confine` [6557] None threads 1; perf/taskstats CPU 2.7206 (thread rows 2.7206); disk None
+- repeat 10: `cat` [6560] /usr/bin/cat threads 1; perf/taskstats CPU 1.3686 (thread rows 1.3686); disk {'d_state_ns': 81000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 10: `fc-cache` [6561] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0178 (thread rows 1.0178); disk {'d_state_ns': 300000, 'blkio_ns': 368844, 'coverage': 1.2295, 'accounted': False}
+- repeat 12: `snapd` [5832] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 575381000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 12: `apparmor_parser` [5837] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5838] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5839] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5842] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5843] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5844] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5845] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5846] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5847] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5848] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5849] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5850] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5851] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5852] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5853] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5854] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5855] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5856] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5857] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5858] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5859] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5860] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5861] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5862] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5863] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5864] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5865] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5866] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5867] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `mount` [5868] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `umount` [5870] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `snap-seccomp` [5874] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 12: `?` [5878] None threads None; perf/taskstats CPU None; disk None
+- repeat 12: `systemd-detect-` [5880] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5883] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `apparmor_parser` [5884] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `snap-seccomp` [5885] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 12: `?` [5888] None threads None; perf/taskstats CPU None; disk None
+- repeat 12: `systemctl` [5889] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5890] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5892] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5893] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5894] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5895] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5896] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5897] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `systemd-detect-` [5898] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `udevadm` [5899] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 12: `xdelta3` [5910] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0002 (thread rows 1.0002); disk {'d_state_ns': 1338000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `unsquashfs` [5915] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1205 (thread rows 1.1205); disk None
+- repeat 12: `unsquashfs` [5921] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 2.174 (thread rows 2.174); disk None
+- repeat 12: `unsquashfs` [5922] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1529 (thread rows 1.1529); disk None
+- repeat 12: `unsquashfs` [5928] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1428 (thread rows 1.1428); disk None
+- repeat 12: `unsquashfs` [5934] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 8.7389 (thread rows 8.7389); disk None
+- repeat 12: `unsquashfs` [5935] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1354 (thread rows 1.1354); disk None
+- repeat 12: `unsquashfs` [5941] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0845 (thread rows 1.0845); disk None
+- repeat 12: `unsquashfs` [5942] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1318 (thread rows 1.1318); disk None
+- repeat 12: `unsquashfs` [5948] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.156 (thread rows 1.156); disk None
+- repeat 12: `unsquashfs` [5949] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1149 (thread rows 1.1149); disk None
+- repeat 12: `systemd-detect-` [5955] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1175 (thread rows 1.1175); disk None
+- repeat 12: `systemctl` [5956] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.9889 (thread rows 0.9889); disk None
+- repeat 12: `systemctl` [6017] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0997 (thread rows 1.0997); disk None
+- repeat 12: `systemctl` [6018] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1049 (thread rows 1.1049); disk None
+- repeat 12: `snap-discard-ns` [6023] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.6831 (thread rows 1.6831); disk {'d_state_ns': 46941000, 'blkio_ns': 47103958, 'coverage': 1.0035, 'accounted': True}
+- repeat 12: `cp` [6025] /usr/bin/cp threads 1; perf/taskstats CPU 1.1236 (thread rows 1.1236); disk None
+- repeat 12: `sync` [6026] /usr/bin/sync threads 1; perf/taskstats CPU 1.115 (thread rows 1.115); disk {'d_state_ns': 1781000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `cp` [6027] /usr/bin/cp threads 1; perf/taskstats CPU 1.1821 (thread rows 1.1821); disk None
+- repeat 12: `sync` [6028] /usr/bin/sync threads 1; perf/taskstats CPU 1.1367 (thread rows 1.1367); disk {'d_state_ns': 366000, 'blkio_ns': 124451, 'coverage': 0.34, 'accounted': False}
+- repeat 12: `systemctl` [6029] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.4572 (thread rows 1.4572); disk None
+- repeat 12: `apparmor_parser` [6030] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.1075 (thread rows 1.1075); disk None
+- repeat 12: `apparmor_parser` [6031] None threads 1; perf/taskstats CPU 1.0847 (thread rows 1.0847); disk None
+- repeat 12: `apparmor_parser` [6032] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0856 (thread rows 1.0856); disk None
+- repeat 12: `apparmor_parser` [6033] None threads 1; perf/taskstats CPU 1.007 (thread rows 1.007); disk {'d_state_ns': 139000, 'blkio_ns': 111033, 'coverage': 0.7988, 'accounted': False}
+- repeat 12: `apparmor_parser` [6034] None threads 1; perf/taskstats CPU 1.0051 (thread rows 1.0051); disk {'d_state_ns': 167000, 'blkio_ns': 162764, 'coverage': 0.9746, 'accounted': True}
+- repeat 12: `apparmor_parser` [6035] None threads 1; perf/taskstats CPU 1.0042 (thread rows 1.0042); disk {'d_state_ns': 185000, 'blkio_ns': 180928, 'coverage': 0.978, 'accounted': True}
+- repeat 12: `apparmor_parser` [6036] None threads 1; perf/taskstats CPU 1.01 (thread rows 1.01); disk {'d_state_ns': 96000, 'blkio_ns': 81197, 'coverage': 0.8458, 'accounted': False}
+- repeat 12: `apparmor_parser` [6037] None threads 1; perf/taskstats CPU 1.0169 (thread rows 1.0169); disk {'d_state_ns': 144000, 'blkio_ns': 136926, 'coverage': 0.9509, 'accounted': True}
+- repeat 12: `apparmor_parser` [6038] None threads 1; perf/taskstats CPU 1.0128 (thread rows 1.0128); disk {'d_state_ns': 78000, 'blkio_ns': 72836, 'coverage': 0.9338, 'accounted': False}
+- repeat 12: `apparmor_parser` [6039] None threads 1; perf/taskstats CPU 1.0154 (thread rows 1.0154); disk {'d_state_ns': 161000, 'blkio_ns': 156643, 'coverage': 0.9729, 'accounted': True}
+- repeat 12: `apparmor_parser` [6040] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0532 (thread rows 1.0532); disk None
+- repeat 12: `apparmor_parser` [6041] None threads 1; perf/taskstats CPU 1.1212 (thread rows 1.1212); disk None
+- repeat 12: `apparmor_parser` [6042] None threads 1; perf/taskstats CPU 1.0749 (thread rows 1.0749); disk None
+- repeat 12: `apparmor_parser` [6043] None threads 1; perf/taskstats CPU 1.0783 (thread rows 1.0783); disk None
+- repeat 12: `apparmor_parser` [6044] None threads 1; perf/taskstats CPU 1.0768 (thread rows 1.0768); disk None
+- repeat 12: `apparmor_parser` [6045] None threads 1; perf/taskstats CPU 1.0751 (thread rows 1.0751); disk None
+- repeat 12: `apparmor_parser` [6046] None threads 1; perf/taskstats CPU 1.0763 (thread rows 1.0763); disk None
+- repeat 12: `snap` [6047] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0015 (thread rows 3.9663); disk {'d_state_ns': 884000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `snap-seccomp` [6051] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0189 (thread rows 1.0189); disk None
+- repeat 12: `?` [6054] None threads None; perf/taskstats CPU None; disk None
+- repeat 12: `snap-confine` [6055] None threads 1; perf/taskstats CPU 2.1643 (thread rows 2.1643); disk None
+- repeat 12: `snap-update-ns` [6056] /dev/fd/5 threads 5; perf/taskstats CPU 0.9968 (thread rows 0.9968); disk {'d_state_ns': 270000, 'blkio_ns': 245650, 'coverage': 0.9098, 'accounted': False}
+- repeat 12: `find` [6063] /usr/bin/find threads 1; perf/taskstats CPU 1.1366 (thread rows 1.1366); disk None
+- repeat 12: `xargs` [6064] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0563 (thread rows 1.0563); disk {'d_state_ns': 44000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `rm` [6065] /usr/bin/rm threads 1; perf/taskstats CPU 1.4591 (thread rows 1.4591); disk None
+- repeat 12: `find` [6066] /usr/bin/find threads 1; perf/taskstats CPU 1.1725 (thread rows 1.1725); disk None
+- repeat 12: `basename` [6067] /usr/bin/basename threads 1; perf/taskstats CPU 1.1795 (thread rows 1.1795); disk None
+- repeat 12: `readlink` [6068] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2187 (thread rows 1.2187); disk None
+- repeat 12: `ln` [6069] /usr/bin/ln threads 1; perf/taskstats CPU 1.7686 (thread rows 1.7686); disk None
+- repeat 12: `readlink` [6070] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1929 (thread rows 1.1929); disk None
+- repeat 12: `ln` [6071] /usr/bin/ln threads 1; perf/taskstats CPU 1.3022 (thread rows 1.3022); disk None
+- repeat 12: `configure` [6072] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0123 (thread rows 1.0123); disk {'d_state_ns': 378000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `snap-seccomp` [6076] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.105 (thread rows 1.105); disk None
+- repeat 12: `snap-confine` [6080] None threads 1; perf/taskstats CPU 3.5524 (thread rows 3.5524); disk None
+- repeat 12: `snap-confine` [6081] None threads 1; perf/taskstats CPU 1.0938 (thread rows 1.0938); disk None
+- repeat 12: `cat` [6084] /usr/bin/cat threads 1; perf/taskstats CPU 1.2985 (thread rows 1.2985); disk {'d_state_ns': 98000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 12: `fc-cache` [6085] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0168 (thread rows 1.0168); disk {'d_state_ns': 311000, 'blkio_ns': 382926, 'coverage': 1.2313, 'accounted': False}
+- repeat 26: `snapd` [5831] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 175216000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 26: `apparmor_parser` [5836] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5837] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5838] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5841] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5842] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5843] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5844] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5845] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5846] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5847] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5848] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5849] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5850] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5851] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5852] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5853] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5854] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5855] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5856] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5857] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5858] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5859] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5860] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5861] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5862] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5863] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5864] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5865] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5866] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `mount` [5867] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `umount` [5870] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `snap-seccomp` [5874] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5880] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5881] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `apparmor_parser` [5882] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `snap-seccomp` [5883] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemctl` [5887] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5888] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5890] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5891] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5892] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5893] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5894] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5895] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `systemd-detect-` [5896] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `udevadm` [5897] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 26: `xdelta3` [5927] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0001 (thread rows 1.0001); disk {'d_state_ns': 1317000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 26: `unsquashfs` [5939] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1383 (thread rows 1.1311); disk None
+- repeat 26: `unsquashfs` [5945] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.142 (thread rows 1.142); disk None
+- repeat 26: `unsquashfs` [5946] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.115 (thread rows 1.115); disk None
+- repeat 26: `unsquashfs` [5952] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1453 (thread rows 1.1389); disk None
+- repeat 26: `unsquashfs` [5958] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1657 (thread rows 1.1657); disk None
+- repeat 26: `unsquashfs` [5959] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1465 (thread rows 1.1465); disk None
+- repeat 26: `unsquashfs` [5965] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0193 (thread rows 1.0193); disk None
+- repeat 26: `unsquashfs` [5966] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1298 (thread rows 1.1298); disk None
+- repeat 26: `unsquashfs` [5972] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1746 (thread rows 1.1746); disk None
+- repeat 26: `unsquashfs` [5973] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.0345 (thread rows 1.0345); disk None
+- repeat 26: `systemd-detect-` [5979] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1354 (thread rows 1.1354); disk None
+- repeat 26: `systemctl` [5980] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0097 (thread rows 1.0097); disk None
+- repeat 26: `systemctl` [6040] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1366 (thread rows 1.1366); disk None
+- repeat 26: `systemctl` [6041] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1524 (thread rows 1.1524); disk None
+- repeat 26: `snap-discard-ns` [6047] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.581 (thread rows 1.581); disk {'d_state_ns': 11273000, 'blkio_ns': 11533674, 'coverage': 1.0231, 'accounted': True}
+- repeat 26: `cp` [6048] /usr/bin/cp threads 1; perf/taskstats CPU 1.5664 (thread rows 1.5664); disk None
+- repeat 26: `sync` [6049] /usr/bin/sync threads 1; perf/taskstats CPU 1.0722 (thread rows 1.0722); disk {'d_state_ns': 9273000, 'blkio_ns': 5380311, 'coverage': 0.5802, 'accounted': False}
+- repeat 26: `cp` [6050] /usr/bin/cp threads 1; perf/taskstats CPU 1.1311 (thread rows 1.1311); disk None
+- repeat 26: `sync` [6051] /usr/bin/sync threads 1; perf/taskstats CPU 1.1294 (thread rows 1.1294); disk {'d_state_ns': 405000, 'blkio_ns': 128739, 'coverage': 0.3179, 'accounted': False}
+- repeat 26: `systemctl` [6052] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.2577 (thread rows 1.2577); disk None
+- repeat 26: `apparmor_parser` [6053] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0976 (thread rows 1.0976); disk None
+- repeat 26: `apparmor_parser` [6054] None threads 1; perf/taskstats CPU 1.1005 (thread rows 1.1005); disk None
+- repeat 26: `apparmor_parser` [6055] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0926 (thread rows 1.0926); disk None
+- repeat 26: `apparmor_parser` [6056] None threads 1; perf/taskstats CPU 1.0066 (thread rows 1.0066); disk {'d_state_ns': 167000, 'blkio_ns': 162443, 'coverage': 0.9727, 'accounted': True}
+- repeat 26: `apparmor_parser` [6057] None threads 1; perf/taskstats CPU 1.0044 (thread rows 1.0044); disk {'d_state_ns': 137000, 'blkio_ns': 135422, 'coverage': 0.9885, 'accounted': True}
+- repeat 26: `apparmor_parser` [6058] None threads 1; perf/taskstats CPU 1.0042 (thread rows 1.0042); disk {'d_state_ns': 132000, 'blkio_ns': 128170, 'coverage': 0.971, 'accounted': True}
+- repeat 26: `apparmor_parser` [6059] None threads 1; perf/taskstats CPU 1.0108 (thread rows 1.0108); disk {'d_state_ns': 146000, 'blkio_ns': 141995, 'coverage': 0.9726, 'accounted': True}
+- repeat 26: `apparmor_parser` [6060] None threads 1; perf/taskstats CPU 1.0177 (thread rows 1.0177); disk {'d_state_ns': 136000, 'blkio_ns': 133328, 'coverage': 0.9804, 'accounted': True}
+- repeat 26: `apparmor_parser` [6061] None threads 1; perf/taskstats CPU 1.0146 (thread rows 1.0146); disk {'d_state_ns': 110000, 'blkio_ns': 105727, 'coverage': 0.9612, 'accounted': True}
+- repeat 26: `apparmor_parser` [6062] None threads 1; perf/taskstats CPU 1.0174 (thread rows 1.0174); disk {'d_state_ns': 67000, 'blkio_ns': 62687, 'coverage': 0.9356, 'accounted': False}
+- repeat 26: `apparmor_parser` [6063] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0783 (thread rows 1.0783); disk None
+- repeat 26: `apparmor_parser` [6064] None threads 1; perf/taskstats CPU 1.1325 (thread rows 1.1325); disk None
+- repeat 26: `apparmor_parser` [6065] None threads 1; perf/taskstats CPU 1.0811 (thread rows 1.0811); disk None
+- repeat 26: `apparmor_parser` [6066] None threads 1; perf/taskstats CPU 1.086 (thread rows 1.086); disk None
+- repeat 26: `apparmor_parser` [6067] None threads 1; perf/taskstats CPU 1.0922 (thread rows 1.0922); disk None
+- repeat 26: `apparmor_parser` [6068] None threads 1; perf/taskstats CPU 1.087 (thread rows 1.087); disk None
+- repeat 26: `apparmor_parser` [6069] None threads 1; perf/taskstats CPU 1.0901 (thread rows 1.0901); disk None
+- repeat 26: `post-refresh` [6070] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0011 (thread rows 1.0011); disk {'d_state_ns': 1066000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 26: `snap-seccomp` [6074] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0202 (thread rows 1.0202); disk None
+- repeat 26: `?` [6077] None threads None; perf/taskstats CPU None; disk None
+- repeat 26: `snap-confine` [6078] None threads 1; perf/taskstats CPU 2.2736 (thread rows 2.2736); disk None
+- repeat 26: `snap-update-ns` [6079] /dev/fd/5 threads 4; perf/taskstats CPU 0.997 (thread rows 0.997); disk {'d_state_ns': 6268000, 'blkio_ns': 6267625, 'coverage': 0.9999, 'accounted': True}
+- repeat 26: `find` [6085] /usr/bin/find threads 1; perf/taskstats CPU 1.5092 (thread rows 1.5092); disk None
+- repeat 26: `xargs` [6086] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0537 (thread rows 1.0537); disk {'d_state_ns': 29000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 26: `rm` [6087] /usr/bin/rm threads 1; perf/taskstats CPU 1.817 (thread rows 1.817); disk None
+- repeat 26: `find` [6088] /usr/bin/find threads 1; perf/taskstats CPU 1.1475 (thread rows 1.1475); disk None
+- repeat 26: `basename` [6089] /usr/bin/basename threads 1; perf/taskstats CPU 1.1826 (thread rows 1.1826); disk None
+- repeat 26: `readlink` [6090] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1948 (thread rows 1.1948); disk None
+- repeat 26: `ln` [6091] /usr/bin/ln threads 1; perf/taskstats CPU 1.5221 (thread rows 1.5221); disk None
+- repeat 26: `readlink` [6092] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1843 (thread rows 1.1843); disk None
+- repeat 26: `ln` [6093] /usr/bin/ln threads 1; perf/taskstats CPU 1.2513 (thread rows 1.2513); disk None
+- repeat 26: `snap` [6094] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.015 (thread rows 4.0508); disk {'d_state_ns': 505000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 26: `snap-seccomp` [6098] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0164 (thread rows 1.0164); disk None
+- repeat 26: `snap-confine` [6102] None threads 1; perf/taskstats CPU 3.746 (thread rows 3.746); disk None
+- repeat 26: `snap-confine` [6103] None threads 1; perf/taskstats CPU 1.0879 (thread rows 1.0879); disk None
+- repeat 26: `cat` [6106] /usr/bin/cat threads 1; perf/taskstats CPU 1.1778 (thread rows 1.1778); disk {'d_state_ns': 80000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 26: `fc-cache` [6107] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0226 (thread rows 1.0226); disk {'d_state_ns': 351000, 'blkio_ns': 430241, 'coverage': 1.2258, 'accounted': False}
+- repeat 27: `snapd` [5918] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 189147000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 27: `apparmor_parser` [5923] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5924] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5925] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5928] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5929] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5930] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5931] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5932] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5933] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5934] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5935] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5936] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5937] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5938] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5939] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5940] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5941] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5942] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5943] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5944] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5945] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5946] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5947] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5948] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5949] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5950] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5951] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5952] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5953] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `mount` [5954] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `umount` [5955] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `snap-seccomp` [5959] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 27: `?` [5962] None threads None; perf/taskstats CPU None; disk None
+- repeat 27: `systemd-detect-` [5964] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5967] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `apparmor_parser` [5969] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `snap-seccomp` [5972] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 27: `?` [5975] None threads None; perf/taskstats CPU None; disk None
+- repeat 27: `systemctl` [5976] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5977] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5979] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5980] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5981] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5982] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5983] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5984] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `systemd-detect-` [5985] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `udevadm` [5986] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 27: `xdelta3` [5993] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0001 (thread rows 1.0001); disk {'d_state_ns': 1153000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 27: `unsquashfs` [5999] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1162 (thread rows 1.1162); disk None
+- repeat 27: `unsquashfs` [6005] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 9.243 (thread rows 9.243); disk None
+- repeat 27: `unsquashfs` [6006] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1626 (thread rows 1.1626); disk None
+- repeat 27: `unsquashfs` [6012] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1266 (thread rows 1.1266); disk None
+- repeat 27: `unsquashfs` [6018] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1124 (thread rows 1.1124); disk None
+- repeat 27: `unsquashfs` [6019] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1313 (thread rows 1.1313); disk None
+- repeat 27: `unsquashfs` [6025] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0486 (thread rows 1.0486); disk None
+- repeat 27: `unsquashfs` [6026] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.153 (thread rows 1.153); disk None
+- repeat 27: `unsquashfs` [6032] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1606 (thread rows 1.1606); disk None
+- repeat 27: `unsquashfs` [6033] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.0113 (thread rows 1.0113); disk None
+- repeat 27: `systemd-detect-` [6039] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1201 (thread rows 1.1201); disk None
+- repeat 27: `systemctl` [6040] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0456 (thread rows 1.0456); disk None
+- repeat 27: `systemctl` [6101] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0906 (thread rows 1.0906); disk None
+- repeat 27: `systemctl` [6102] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1599 (thread rows 1.1599); disk None
+- repeat 27: `snap-discard-ns` [6107] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.4214 (thread rows 1.4214); disk {'d_state_ns': 40046000, 'blkio_ns': 39567041, 'coverage': 0.988, 'accounted': True}
+- repeat 27: `cp` [6108] /usr/bin/cp threads 1; perf/taskstats CPU 1.1266 (thread rows 1.1266); disk None
+- repeat 27: `sync` [6109] /usr/bin/sync threads 1; perf/taskstats CPU 1.056 (thread rows 1.056); disk {'d_state_ns': 2932000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 27: `cp` [6110] /usr/bin/cp threads 1; perf/taskstats CPU 1.3477 (thread rows 1.3477); disk None
+- repeat 27: `sync` [6111] /usr/bin/sync threads 1; perf/taskstats CPU 1.1183 (thread rows 1.1183); disk {'d_state_ns': 267000, 'blkio_ns': 104596, 'coverage': 0.3917, 'accounted': False}
+- repeat 27: `systemctl` [6112] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.8268 (thread rows 1.8268); disk None
+- repeat 27: `apparmor_parser` [6113] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0937 (thread rows 1.0937); disk None
+- repeat 27: `apparmor_parser` [6114] None threads 1; perf/taskstats CPU 1.0844 (thread rows 1.0844); disk None
+- repeat 27: `apparmor_parser` [6115] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0869 (thread rows 1.0869); disk None
+- repeat 27: `apparmor_parser` [6116] None threads 1; perf/taskstats CPU 1.0067 (thread rows 1.0067); disk {'d_state_ns': 147000, 'blkio_ns': 137517, 'coverage': 0.9355, 'accounted': False}
+- repeat 27: `apparmor_parser` [6117] None threads 1; perf/taskstats CPU 1.004 (thread rows 1.004); disk {'d_state_ns': 350000, 'blkio_ns': 344703, 'coverage': 0.9849, 'accounted': True}
+- repeat 27: `apparmor_parser` [6118] None threads 1; perf/taskstats CPU 1.0042 (thread rows 1.0042); disk {'d_state_ns': 167000, 'blkio_ns': 161883, 'coverage': 0.9694, 'accounted': True}
+- repeat 27: `apparmor_parser` [6119] None threads 1; perf/taskstats CPU 1.0106 (thread rows 1.0106); disk {'d_state_ns': 150000, 'blkio_ns': 144329, 'coverage': 0.9622, 'accounted': True}
+- repeat 27: `apparmor_parser` [6120] None threads 1; perf/taskstats CPU 1.0181 (thread rows 1.0181); disk {'d_state_ns': 83000, 'blkio_ns': 77254, 'coverage': 0.9308, 'accounted': False}
+- repeat 27: `apparmor_parser` [6121] None threads 1; perf/taskstats CPU 1.0165 (thread rows 1.0165); disk {'d_state_ns': 154000, 'blkio_ns': 100278, 'coverage': 0.6512, 'accounted': False}
+- repeat 27: `apparmor_parser` [6122] None threads 1; perf/taskstats CPU 1.0162 (thread rows 1.0162); disk {'d_state_ns': 105000, 'blkio_ns': 100036, 'coverage': 0.9527, 'accounted': True}
+- repeat 27: `apparmor_parser` [6123] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.061 (thread rows 1.061); disk None
+- repeat 27: `apparmor_parser` [6124] None threads 1; perf/taskstats CPU 1.1569 (thread rows 1.1569); disk None
+- repeat 27: `apparmor_parser` [6125] None threads 1; perf/taskstats CPU 1.0717 (thread rows 1.0717); disk None
+- repeat 27: `apparmor_parser` [6126] None threads 1; perf/taskstats CPU 1.9371 (thread rows 1.9371); disk None
+- repeat 27: `apparmor_parser` [6127] None threads 1; perf/taskstats CPU 1.0807 (thread rows 1.0807); disk None
+- repeat 27: `apparmor_parser` [6128] None threads 1; perf/taskstats CPU 1.0819 (thread rows 1.0819); disk None
+- repeat 27: `apparmor_parser` [6129] None threads 1; perf/taskstats CPU 1.0963 (thread rows 1.0963); disk None
+- repeat 27: `post-refresh` [6130] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0009 (thread rows 1.0009); disk {'d_state_ns': 1026000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 27: `snap-seccomp` [6134] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0221 (thread rows 1.0221); disk None
+- repeat 27: `?` [6137] None threads None; perf/taskstats CPU None; disk None
+- repeat 27: `snap-confine` [6138] None threads 1; perf/taskstats CPU 2.1613 (thread rows 2.1613); disk None
+- repeat 27: `snap-update-ns` [6139] /dev/fd/5 threads 4; perf/taskstats CPU 1.0007 (thread rows 1.0007); disk {'d_state_ns': 516000, 'blkio_ns': 512578, 'coverage': 0.9934, 'accounted': True}
+- repeat 27: `find` [6145] /usr/bin/find threads 1; perf/taskstats CPU 1.1404 (thread rows 1.1404); disk None
+- repeat 27: `xargs` [6146] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0572 (thread rows 1.0572); disk {'d_state_ns': 38000, 'blkio_ns': 39712, 'coverage': 1.0451, 'accounted': True}
+- repeat 27: `rm` [6147] /usr/bin/rm threads 1; perf/taskstats CPU 1.8857 (thread rows 1.8857); disk None
+- repeat 27: `find` [6148] /usr/bin/find threads 1; perf/taskstats CPU 1.1915 (thread rows 1.1915); disk None
+- repeat 27: `basename` [6149] /usr/bin/basename threads 1; perf/taskstats CPU 1.1959 (thread rows 1.1959); disk None
+- repeat 27: `readlink` [6150] /usr/bin/readlink threads 1; perf/taskstats CPU 1.198 (thread rows 1.198); disk None
+- repeat 27: `ln` [6151] /usr/bin/ln threads 1; perf/taskstats CPU 1.1904 (thread rows 1.1904); disk None
+- repeat 27: `readlink` [6152] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2228 (thread rows 1.2228); disk None
+- repeat 27: `ln` [6153] /usr/bin/ln threads 1; perf/taskstats CPU 1.429 (thread rows 1.429); disk None
+- repeat 27: `snap` [6154] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0055 (thread rows 3.9291); disk {'d_state_ns': 337000, 'blkio_ns': 139061, 'coverage': 0.4126, 'accounted': False}
+- repeat 27: `snap-seccomp` [6158] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0233 (thread rows 1.0233); disk None
+- repeat 27: `?` [6161] None threads None; perf/taskstats CPU None; disk None
+- repeat 27: `snap-confine` [6162] None threads 1; perf/taskstats CPU 3.5976 (thread rows 3.5976); disk None
+- repeat 27: `snap-confine` [6163] None threads 1; perf/taskstats CPU 1.1 (thread rows 1.1); disk None
+- repeat 27: `cat` [6166] /usr/bin/cat threads 1; perf/taskstats CPU 1.3684 (thread rows 1.3684); disk {'d_state_ns': 91000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 27: `fc-cache` [6167] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0244 (thread rows 1.0244); disk {'d_state_ns': 329000, 'blkio_ns': 405397, 'coverage': 1.2322, 'accounted': False}
+- repeat 29: `snapd` [5870] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 431446000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 29: `apparmor_parser` [5876] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5877] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5878] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5881] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5882] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5883] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5884] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5885] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5886] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5887] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5888] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5889] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5890] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5891] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5892] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5893] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5894] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5895] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5896] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5897] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5898] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5899] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5900] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5901] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5902] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5903] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5904] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5905] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5906] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `mount` [5907] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `umount` [5909] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `snap-seccomp` [5916] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 29: `?` [5919] None threads None; perf/taskstats CPU None; disk None
+- repeat 29: `systemd-detect-` [5920] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5921] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `apparmor_parser` [5922] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `snap-seccomp` [5923] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemctl` [5927] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5928] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5930] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5931] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5932] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5933] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5934] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5935] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `systemd-detect-` [5936] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `udevadm` [5937] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 29: `xdelta3` [5946] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0 (thread rows 1.0); disk {'d_state_ns': 1111000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 29: `unsquashfs` [5951] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1175 (thread rows 1.1175); disk None
+- repeat 29: `unsquashfs` [5957] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1402 (thread rows 1.1402); disk None
+- repeat 29: `unsquashfs` [5958] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1244 (thread rows 1.1244); disk None
+- repeat 29: `unsquashfs` [5964] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1075 (thread rows 1.1075); disk None
+- repeat 29: `unsquashfs` [5970] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1477 (thread rows 1.1477); disk None
+- repeat 29: `unsquashfs` [5971] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1235 (thread rows 1.1235); disk None
+- repeat 29: `unsquashfs` [5977] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0107 (thread rows 1.0107); disk None
+- repeat 29: `unsquashfs` [5978] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1077 (thread rows 1.1077); disk None
+- repeat 29: `unsquashfs` [5984] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1615 (thread rows 1.1615); disk None
+- repeat 29: `unsquashfs` [5985] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1296 (thread rows 1.1296); disk None
+- repeat 29: `systemd-detect-` [5991] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1135 (thread rows 1.1135); disk None
+- repeat 29: `systemctl` [5992] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.9977 (thread rows 0.9977); disk None
+- repeat 29: `systemctl` [6052] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1248 (thread rows 1.1248); disk None
+- repeat 29: `systemctl` [6053] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1456 (thread rows 1.1456); disk None
+- repeat 29: `snap-discard-ns` [6058] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.4988 (thread rows 1.4988); disk {'d_state_ns': 6036000, 'blkio_ns': 5850708, 'coverage': 0.9693, 'accounted': True}
+- repeat 29: `cp` [6059] /usr/bin/cp threads 1; perf/taskstats CPU 1.1133 (thread rows 1.1133); disk None
+- repeat 29: `sync` [6060] /usr/bin/sync threads 1; perf/taskstats CPU 1.1263 (thread rows 1.1263); disk {'d_state_ns': 2990000, 'blkio_ns': 2112887, 'coverage': 0.7067, 'accounted': False}
+- repeat 29: `cp` [6061] /usr/bin/cp threads 1; perf/taskstats CPU 1.1498 (thread rows 1.1498); disk None
+- repeat 29: `sync` [6062] /usr/bin/sync threads 1; perf/taskstats CPU 1.1346 (thread rows 1.1346); disk {'d_state_ns': 306000, 'blkio_ns': 120825, 'coverage': 0.3949, 'accounted': False}
+- repeat 29: `systemctl` [6063] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1548 (thread rows 1.1548); disk None
+- repeat 29: `apparmor_parser` [6064] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0915 (thread rows 1.0915); disk None
+- repeat 29: `apparmor_parser` [6065] None threads 1; perf/taskstats CPU 1.0831 (thread rows 1.0831); disk None
+- repeat 29: `apparmor_parser` [6066] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0777 (thread rows 1.0777); disk None
+- repeat 29: `apparmor_parser` [6067] None threads 1; perf/taskstats CPU 1.0058 (thread rows 1.0058); disk {'d_state_ns': 243000, 'blkio_ns': 237974, 'coverage': 0.9793, 'accounted': True}
+- repeat 29: `apparmor_parser` [6068] None threads 1; perf/taskstats CPU 1.0043 (thread rows 1.0043); disk {'d_state_ns': 156000, 'blkio_ns': 152084, 'coverage': 0.9749, 'accounted': True}
+- repeat 29: `apparmor_parser` [6069] None threads 1; perf/taskstats CPU 1.0042 (thread rows 1.0042); disk {'d_state_ns': 189000, 'blkio_ns': 185486, 'coverage': 0.9814, 'accounted': True}
+- repeat 29: `apparmor_parser` [6070] None threads 1; perf/taskstats CPU 1.01 (thread rows 1.01); disk {'d_state_ns': 236000, 'blkio_ns': 207718, 'coverage': 0.8802, 'accounted': False}
+- repeat 29: `apparmor_parser` [6071] None threads 1; perf/taskstats CPU 1.0141 (thread rows 1.0141); disk {'d_state_ns': 153000, 'blkio_ns': 152536, 'coverage': 0.997, 'accounted': True}
+- repeat 29: `apparmor_parser` [6072] None threads 1; perf/taskstats CPU 1.0143 (thread rows 1.0143); disk {'d_state_ns': 86000, 'blkio_ns': 79859, 'coverage': 0.9286, 'accounted': False}
+- repeat 29: `apparmor_parser` [6073] None threads 1; perf/taskstats CPU 1.0147 (thread rows 1.0147); disk {'d_state_ns': 120000, 'blkio_ns': 116247, 'coverage': 0.9687, 'accounted': True}
+- repeat 29: `apparmor_parser` [6074] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0651 (thread rows 1.0651); disk None
+- repeat 29: `apparmor_parser` [6075] None threads 1; perf/taskstats CPU 1.123 (thread rows 1.123); disk None
+- repeat 29: `apparmor_parser` [6076] None threads 1; perf/taskstats CPU 1.0759 (thread rows 1.0759); disk None
+- repeat 29: `apparmor_parser` [6077] None threads 1; perf/taskstats CPU 1.0784 (thread rows 1.0784); disk None
+- repeat 29: `apparmor_parser` [6078] None threads 1; perf/taskstats CPU 1.0665 (thread rows 1.0665); disk None
+- repeat 29: `apparmor_parser` [6079] None threads 1; perf/taskstats CPU 1.076 (thread rows 1.076); disk None
+- repeat 29: `apparmor_parser` [6080] None threads 1; perf/taskstats CPU 1.0766 (thread rows 1.0766); disk None
+- repeat 29: `post-refresh` [6081] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0018 (thread rows 1.0018); disk {'d_state_ns': 1039000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 29: `snap-seccomp` [6085] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.019 (thread rows 1.019); disk None
+- repeat 29: `?` [6088] None threads None; perf/taskstats CPU None; disk None
+- repeat 29: `snap-confine` [6089] None threads 1; perf/taskstats CPU 2.2386 (thread rows 2.2386); disk None
+- repeat 29: `snap-update-ns` [6090] /dev/fd/5 threads 4; perf/taskstats CPU 0.9975 (thread rows 0.9975); disk {'d_state_ns': 230000, 'blkio_ns': 234118, 'coverage': 1.0179, 'accounted': True}
+- repeat 29: `find` [6096] /usr/bin/find threads 1; perf/taskstats CPU 1.2894 (thread rows 1.2894); disk None
+- repeat 29: `xargs` [6097] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0511 (thread rows 1.0511); disk {'d_state_ns': 25000, 'blkio_ns': 28426, 'coverage': 1.137, 'accounted': False}
+- repeat 29: `rm` [6098] /usr/bin/rm threads 1; perf/taskstats CPU 1.5474 (thread rows 1.5474); disk None
+- repeat 29: `find` [6099] /usr/bin/find threads 1; perf/taskstats CPU 1.1693 (thread rows 1.1693); disk None
+- repeat 29: `basename` [6100] /usr/bin/basename threads 1; perf/taskstats CPU 1.1989 (thread rows 1.1989); disk None
+- repeat 29: `readlink` [6101] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2012 (thread rows 1.2012); disk None
+- repeat 29: `ln` [6102] /usr/bin/ln threads 1; perf/taskstats CPU 1.4312 (thread rows 1.4312); disk None
+- repeat 29: `readlink` [6103] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1958 (thread rows 1.1958); disk None
+- repeat 29: `ln` [6104] /usr/bin/ln threads 1; perf/taskstats CPU 1.7806 (thread rows 1.7806); disk None
+- repeat 29: `configure` [6105] /snap/firefox/9387/meta/hooks/configure threads 7; perf/taskstats CPU 1.0083 (thread rows 1.0083); disk {'d_state_ns': 437000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 29: `snap-seccomp` [6109] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0174 (thread rows 1.0174); disk None
+- repeat 29: `?` [6112] None threads None; perf/taskstats CPU None; disk None
+- repeat 29: `snap-confine` [6113] None threads 1; perf/taskstats CPU 3.7691 (thread rows 3.7691); disk None
+- repeat 29: `snap-confine` [6114] None threads 1; perf/taskstats CPU 1.0603 (thread rows 1.0603); disk None
+- repeat 29: `cat` [6118] /usr/bin/cat threads 1; perf/taskstats CPU 1.3127 (thread rows 1.3127); disk {'d_state_ns': 51000, 'blkio_ns': 46517, 'coverage': 0.9121, 'accounted': False}
+- repeat 29: `fc-cache` [6119] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0175 (thread rows 1.0175); disk {'d_state_ns': 347000, 'blkio_ns': 422087, 'coverage': 1.2164, 'accounted': False}
+- repeat 32: `snapd` [5823] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 472003000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 32: `apparmor_parser` [5828] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5829] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5830] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5833] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5834] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5835] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5836] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5837] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5838] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5839] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5840] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5841] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5842] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5843] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5844] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5845] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5846] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5847] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5848] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5849] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5850] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5851] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5852] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5853] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5854] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5855] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5856] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5857] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5858] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `mount` [5859] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `umount` [5860] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `snap-seccomp` [5867] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 32: `?` [5872] None threads None; perf/taskstats CPU None; disk None
+- repeat 32: `systemd-detect-` [5873] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5874] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `apparmor_parser` [5875] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `snap-seccomp` [5876] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 32: `?` [5879] None threads None; perf/taskstats CPU None; disk None
+- repeat 32: `systemctl` [5880] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5881] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5883] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5884] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5885] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5886] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5887] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5888] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `systemd-detect-` [5889] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `udevadm` [5890] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 32: `xdelta3` [5900] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0 (thread rows 1.0); disk {'d_state_ns': 1337000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 32: `unsquashfs` [5905] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1206 (thread rows 1.1206); disk None
+- repeat 32: `unsquashfs` [5911] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 6.4349 (thread rows 6.4349); disk None
+- repeat 32: `unsquashfs` [5912] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1172 (thread rows 1.1172); disk None
+- repeat 32: `unsquashfs` [5918] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1132 (thread rows 1.108); disk None
+- repeat 32: `unsquashfs` [5924] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.132 (thread rows 1.132); disk None
+- repeat 32: `unsquashfs` [5925] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1192 (thread rows 1.1192); disk None
+- repeat 32: `unsquashfs` [5931] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.014 (thread rows 1.014); disk None
+- repeat 32: `unsquashfs` [5932] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1097 (thread rows 1.1097); disk None
+- repeat 32: `unsquashfs` [5938] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1545 (thread rows 1.1545); disk None
+- repeat 32: `unsquashfs` [5939] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.126 (thread rows 1.126); disk None
+- repeat 32: `systemd-detect-` [5945] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.1175 (thread rows 1.1175); disk None
+- repeat 32: `systemctl` [5946] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.9657 (thread rows 0.9657); disk None
+- repeat 32: `systemctl` [6007] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.098 (thread rows 1.098); disk None
+- repeat 32: `systemctl` [6008] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1411 (thread rows 1.1411); disk None
+- repeat 32: `snap-discard-ns` [6014] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.2479 (thread rows 1.2479); disk {'d_state_ns': 64285000, 'blkio_ns': 62799584, 'coverage': 0.9769, 'accounted': True}
+- repeat 32: `cp` [6015] /usr/bin/cp threads 1; perf/taskstats CPU 1.2237 (thread rows 1.2237); disk None
+- repeat 32: `sync` [6016] /usr/bin/sync threads 1; perf/taskstats CPU 1.102 (thread rows 1.102); disk {'d_state_ns': 2587000, 'blkio_ns': 1811831, 'coverage': 0.7004, 'accounted': False}
+- repeat 32: `cp` [6017] /usr/bin/cp threads 1; perf/taskstats CPU 2.1135 (thread rows 2.1135); disk None
+- repeat 32: `sync` [6018] /usr/bin/sync threads 1; perf/taskstats CPU 1.1642 (thread rows 1.1642); disk {'d_state_ns': 278000, 'blkio_ns': 124082, 'coverage': 0.4463, 'accounted': False}
+- repeat 32: `systemctl` [6019] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.6545 (thread rows 1.6545); disk None
+- repeat 32: `apparmor_parser` [6020] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0946 (thread rows 1.0946); disk None
+- repeat 32: `apparmor_parser` [6021] None threads 1; perf/taskstats CPU 1.0846 (thread rows 1.0846); disk None
+- repeat 32: `apparmor_parser` [6022] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0879 (thread rows 1.0879); disk None
+- repeat 32: `apparmor_parser` [6023] None threads 1; perf/taskstats CPU 1.0063 (thread rows 1.0063); disk {'d_state_ns': 1982000, 'blkio_ns': 1978720, 'coverage': 0.9983, 'accounted': True}
+- repeat 32: `apparmor_parser` [6024] None threads 1; perf/taskstats CPU 1.0043 (thread rows 1.0043); disk {'d_state_ns': 192000, 'blkio_ns': 186588, 'coverage': 0.9718, 'accounted': True}
+- repeat 32: `apparmor_parser` [6025] None threads 1; perf/taskstats CPU 1.004 (thread rows 1.004); disk {'d_state_ns': 176000, 'blkio_ns': 171390, 'coverage': 0.9738, 'accounted': True}
+- repeat 32: `apparmor_parser` [6026] None threads 1; perf/taskstats CPU 1.0108 (thread rows 1.0108); disk {'d_state_ns': 76000, 'blkio_ns': 60098, 'coverage': 0.7908, 'accounted': False}
+- repeat 32: `apparmor_parser` [6027] None threads 1; perf/taskstats CPU 1.0157 (thread rows 1.0157); disk {'d_state_ns': 110000, 'blkio_ns': 106829, 'coverage': 0.9712, 'accounted': True}
+- repeat 32: `apparmor_parser` [6028] None threads 1; perf/taskstats CPU 1.0158 (thread rows 1.0158); disk {'d_state_ns': 101000, 'blkio_ns': 95649, 'coverage': 0.947, 'accounted': False}
+- repeat 32: `apparmor_parser` [6029] None threads 1; perf/taskstats CPU 1.0144 (thread rows 1.0144); disk {'d_state_ns': 75000, 'blkio_ns': 69069, 'coverage': 0.9209, 'accounted': False}
+- repeat 32: `apparmor_parser` [6030] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.069 (thread rows 1.069); disk None
+- repeat 32: `apparmor_parser` [6031] None threads 1; perf/taskstats CPU 1.1928 (thread rows 1.1928); disk None
+- repeat 32: `apparmor_parser` [6032] None threads 1; perf/taskstats CPU 1.0859 (thread rows 1.0859); disk None
+- repeat 32: `apparmor_parser` [6033] None threads 1; perf/taskstats CPU 1.0817 (thread rows 1.0817); disk None
+- repeat 32: `apparmor_parser` [6034] None threads 1; perf/taskstats CPU 1.0879 (thread rows 1.0879); disk None
+- repeat 32: `apparmor_parser` [6035] None threads 1; perf/taskstats CPU 1.0859 (thread rows 1.0859); disk None
+- repeat 32: `apparmor_parser` [6036] None threads 1; perf/taskstats CPU 1.0869 (thread rows 1.0869); disk None
+- repeat 32: `post-refresh` [6037] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.0011 (thread rows 1.0011); disk {'d_state_ns': 1632000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 32: `snap-seccomp` [6041] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0237 (thread rows 1.0237); disk None
+- repeat 32: `?` [6044] None threads None; perf/taskstats CPU None; disk None
+- repeat 32: `snap-confine` [6045] None threads 1; perf/taskstats CPU 2.1765 (thread rows 2.1765); disk None
+- repeat 32: `snap-update-ns` [6046] /dev/fd/5 threads 4; perf/taskstats CPU 0.9969 (thread rows 0.9969); disk {'d_state_ns': 411000, 'blkio_ns': 403908, 'coverage': 0.9827, 'accounted': True}
+- repeat 32: `find` [6052] /usr/bin/find threads 1; perf/taskstats CPU 3.7107 (thread rows 3.7107); disk None
+- repeat 32: `xargs` [6053] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0589 (thread rows 1.0589); disk {'d_state_ns': 40000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 32: `rm` [6054] /usr/bin/rm threads 1; perf/taskstats CPU 1.4513 (thread rows 1.4513); disk None
+- repeat 32: `find` [6055] /usr/bin/find threads 1; perf/taskstats CPU 1.1757 (thread rows 1.1757); disk None
+- repeat 32: `basename` [6056] /usr/bin/basename threads 1; perf/taskstats CPU 1.1918 (thread rows 1.1918); disk None
+- repeat 32: `readlink` [6057] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2204 (thread rows 1.2204); disk None
+- repeat 32: `ln` [6058] /usr/bin/ln threads 1; perf/taskstats CPU 1.6856 (thread rows 1.6856); disk None
+- repeat 32: `readlink` [6059] /usr/bin/readlink threads 1; perf/taskstats CPU 1.2011 (thread rows 1.2011); disk None
+- repeat 32: `ln` [6060] /usr/bin/ln threads 1; perf/taskstats CPU 2.2413 (thread rows 2.2413); disk None
+- repeat 32: `configure` [6061] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0151 (thread rows 1.0151); disk {'d_state_ns': 521000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 32: `snap-seccomp` [6065] /usr/lib/snapd/snap-seccomp threads 5; perf/taskstats CPU 1.3868 (thread rows 1.3868); disk None
+- repeat 32: `?` [6069] None threads None; perf/taskstats CPU None; disk None
+- repeat 32: `snap-confine` [6070] None threads 1; perf/taskstats CPU 3.6947 (thread rows 3.6947); disk None
+- repeat 32: `snap-confine` [6071] None threads 1; perf/taskstats CPU 1.0694 (thread rows 1.0694); disk None
+- repeat 32: `cat` [6074] /usr/bin/cat threads 1; perf/taskstats CPU 1.4947 (thread rows 1.4947); disk {'d_state_ns': 112000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 32: `fc-cache` [6075] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0209 (thread rows 1.0209); disk {'d_state_ns': 349000, 'blkio_ns': 415952, 'coverage': 1.1918, 'accounted': False}
+- repeat 33: `snapd` [7020] /usr/lib/snapd/snapd threads None; perf/taskstats CPU None; disk {'d_state_ns': 155549000, 'blkio_ns': None, 'coverage': None, 'accounted': False}
+- repeat 33: `apparmor_parser` [7025] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7026] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7027] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7030] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7031] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7032] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7033] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7034] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7035] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7036] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7037] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7038] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7039] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7040] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7041] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7042] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7043] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7044] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7045] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7046] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7047] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7048] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7049] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7050] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7051] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7052] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7053] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7054] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7055] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `mount` [7056] /usr/bin/mount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `umount` [7058] /usr/bin/umount threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `snap-seccomp` [7063] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7068] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7070] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `apparmor_parser` [7071] None threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `snap-seccomp` [7072] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 0.0; disk None
+- repeat 33: `?` [7075] None threads None; perf/taskstats CPU None; disk None
+- repeat 33: `systemctl` [7076] /usr/bin/systemctl threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7077] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7079] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7080] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7081] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7082] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7083] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7084] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `systemd-detect-` [7085] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `udevadm` [7086] /usr/bin/udevadm threads 1; perf/taskstats CPU 0.0; disk None
+- repeat 33: `xdelta3` [7097] /snap/snapd/current/usr/bin/xdelta3 threads 1; perf/taskstats CPU 1.0002 (thread rows 1.0002); disk {'d_state_ns': 1486000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 33: `unsquashfs` [7103] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.0943 (thread rows 1.0943); disk None
+- repeat 33: `unsquashfs` [7109] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.2602 (thread rows 1.2602); disk None
+- repeat 33: `unsquashfs` [7110] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1188 (thread rows 1.1188); disk None
+- repeat 33: `unsquashfs` [7116] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1124 (thread rows 1.1124); disk None
+- repeat 33: `unsquashfs` [7122] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.1514 (thread rows 1.1514); disk None
+- repeat 33: `unsquashfs` [7123] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1231 (thread rows 1.1231); disk None
+- repeat 33: `unsquashfs` [7129] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 1.0109 (thread rows 1.0109); disk None
+- repeat 33: `unsquashfs` [7130] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1204 (thread rows 1.1204); disk None
+- repeat 33: `unsquashfs` [7136] /usr/bin/unsquashfs threads 1; perf/taskstats CPU 5.5151 (thread rows 5.5151); disk None
+- repeat 33: `unsquashfs` [7137] /usr/bin/unsquashfs threads 6; perf/taskstats CPU 1.1283 (thread rows 1.1283); disk None
+- repeat 33: `systemd-detect-` [7143] /usr/bin/systemd-detect-virt threads 1; perf/taskstats CPU 1.6107 (thread rows 1.6107); disk None
+- repeat 33: `systemctl` [7144] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0092 (thread rows 1.0092); disk None
+- repeat 33: `systemctl` [7207] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.0928 (thread rows 1.0928); disk None
+- repeat 33: `systemctl` [7208] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1232 (thread rows 1.1232); disk None
+- repeat 33: `snap-discard-ns` [7213] /usr/lib/snapd/snap-discard-ns threads 1; perf/taskstats CPU 1.4604 (thread rows 1.4604); disk {'d_state_ns': 27379000, 'blkio_ns': 27103309, 'coverage': 0.9899, 'accounted': True}
+- repeat 33: `cp` [7214] /usr/bin/cp threads 1; perf/taskstats CPU 1.1365 (thread rows 1.1365); disk None
+- repeat 33: `sync` [7215] /usr/bin/sync threads 1; perf/taskstats CPU 1.1256 (thread rows 1.1256); disk {'d_state_ns': 4097000, 'blkio_ns': 3015649, 'coverage': 0.7361, 'accounted': False}
+- repeat 33: `cp` [7216] /usr/bin/cp threads 1; perf/taskstats CPU 6.0605 (thread rows 6.0605); disk None
+- repeat 33: `sync` [7217] /usr/bin/sync threads 1; perf/taskstats CPU 1.1382 (thread rows 1.1382); disk {'d_state_ns': 500000, 'blkio_ns': 276153, 'coverage': 0.5523, 'accounted': False}
+- repeat 33: `systemctl` [7218] /usr/bin/systemctl threads 1; perf/taskstats CPU 1.1393 (thread rows 1.1393); disk None
+- repeat 33: `apparmor_parser` [7219] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.107 (thread rows 1.107); disk None
+- repeat 33: `apparmor_parser` [7220] None threads 1; perf/taskstats CPU 1.0968 (thread rows 1.0968); disk None
+- repeat 33: `apparmor_parser` [7221] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.0772 (thread rows 1.0772); disk None
+- repeat 33: `apparmor_parser` [7222] None threads 1; perf/taskstats CPU 1.0067 (thread rows 1.0067); disk {'d_state_ns': 93000, 'blkio_ns': 85950, 'coverage': 0.9242, 'accounted': False}
+- repeat 33: `apparmor_parser` [7223] None threads 1; perf/taskstats CPU 1.004 (thread rows 1.004); disk {'d_state_ns': 289000, 'blkio_ns': 283550, 'coverage': 0.9811, 'accounted': True}
+- repeat 33: `apparmor_parser` [7224] None threads 1; perf/taskstats CPU 1.0037 (thread rows 1.0037); disk {'d_state_ns': 314000, 'blkio_ns': 311111, 'coverage': 0.9908, 'accounted': True}
+- repeat 33: `apparmor_parser` [7225] None threads 1; perf/taskstats CPU 1.0099 (thread rows 1.0099); disk {'d_state_ns': 275000, 'blkio_ns': 269633, 'coverage': 0.9805, 'accounted': True}
+- repeat 33: `apparmor_parser` [7226] None threads 1; perf/taskstats CPU 1.0153 (thread rows 1.0153); disk {'d_state_ns': 156000, 'blkio_ns': 152304, 'coverage': 0.9763, 'accounted': True}
+- repeat 33: `apparmor_parser` [7227] None threads 1; perf/taskstats CPU 1.0151 (thread rows 1.0151); disk {'d_state_ns': 233000, 'blkio_ns': 228366, 'coverage': 0.9801, 'accounted': True}
+- repeat 33: `apparmor_parser` [7228] None threads 1; perf/taskstats CPU 1.0134 (thread rows 1.0134); disk {'d_state_ns': 131000, 'blkio_ns': 127659, 'coverage': 0.9745, 'accounted': True}
+- repeat 33: `apparmor_parser` [7229] /usr/sbin/apparmor_parser threads 1; perf/taskstats CPU 1.072 (thread rows 1.072); disk None
+- repeat 33: `apparmor_parser` [7230] None threads 1; perf/taskstats CPU 1.1392 (thread rows 1.1392); disk None
+- repeat 33: `apparmor_parser` [7231] None threads 1; perf/taskstats CPU 1.0792 (thread rows 1.0792); disk None
+- repeat 33: `apparmor_parser` [7232] None threads 1; perf/taskstats CPU 1.0794 (thread rows 1.0794); disk None
+- repeat 33: `apparmor_parser` [7233] None threads 1; perf/taskstats CPU 1.0748 (thread rows 1.0748); disk None
+- repeat 33: `apparmor_parser` [7234] None threads 1; perf/taskstats CPU 1.0795 (thread rows 1.0795); disk None
+- repeat 33: `apparmor_parser` [7235] None threads 1; perf/taskstats CPU 1.079 (thread rows 1.079); disk None
+- repeat 33: `snap` [7236] /snap/firefox/9387/meta/hooks/post-refresh threads 6; perf/taskstats CPU 1.001 (thread rows 3.8243); disk {'d_state_ns': 905000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 33: `snap-seccomp` [7240] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0183 (thread rows 1.0183); disk None
+- repeat 33: `?` [7243] None threads None; perf/taskstats CPU None; disk None
+- repeat 33: `snap-confine` [7244] None threads 1; perf/taskstats CPU 2.1319 (thread rows 2.1319); disk None
+- repeat 33: `snap-update-ns` [7245] /dev/fd/5 threads 4; perf/taskstats CPU 1.0006 (thread rows 1.0006); disk {'d_state_ns': 254000, 'blkio_ns': 220258, 'coverage': 0.8672, 'accounted': False}
+- repeat 33: `find` [7251] /usr/bin/find threads 1; perf/taskstats CPU 1.6803 (thread rows 1.6803); disk None
+- repeat 33: `xargs` [7252] /usr/bin/xargs threads 1; perf/taskstats CPU 1.0495 (thread rows 1.0495); disk {'d_state_ns': 28000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 33: `rm` [7253] /usr/bin/rm threads 1; perf/taskstats CPU 1.798 (thread rows 1.798); disk None
+- repeat 33: `find` [7254] /usr/bin/find threads 1; perf/taskstats CPU 1.1716 (thread rows 1.1716); disk None
+- repeat 33: `basename` [7255] /usr/bin/basename threads 1; perf/taskstats CPU 1.1892 (thread rows 1.1892); disk None
+- repeat 33: `readlink` [7256] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1903 (thread rows 1.1903); disk None
+- repeat 33: `ln` [7257] /usr/bin/ln threads 1; perf/taskstats CPU 1.7768 (thread rows 1.7768); disk None
+- repeat 33: `readlink` [7258] /usr/bin/readlink threads 1; perf/taskstats CPU 1.1913 (thread rows 1.1913); disk None
+- repeat 33: `ln` [7259] /usr/bin/ln threads 1; perf/taskstats CPU 1.2191 (thread rows 1.2191); disk None
+- repeat 33: `configure` [7260] /snap/firefox/9387/meta/hooks/configure threads 6; perf/taskstats CPU 1.0204 (thread rows 1.0204); disk {'d_state_ns': 446000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 33: `snap-seccomp` [7264] /usr/lib/snapd/snap-seccomp threads 4; perf/taskstats CPU 1.0204 (thread rows 1.0204); disk None
+- repeat 33: `?` [7267] None threads None; perf/taskstats CPU None; disk None
+- repeat 33: `snap-confine` [7268] None threads 1; perf/taskstats CPU 3.3115 (thread rows 3.3115); disk None
+- repeat 33: `snap-confine` [7269] None threads 1; perf/taskstats CPU 1.0688 (thread rows 1.0688); disk None
+- repeat 33: `cat` [7272] /usr/bin/cat threads 1; perf/taskstats CPU 1.5487 (thread rows 1.5487); disk {'d_state_ns': 139000, 'blkio_ns': 0, 'coverage': 0.0, 'accounted': False}
+- repeat 33: `fc-cache` [7273] /snap/firefox/9387/gnome-platform/usr/bin/fc-cache threads 1; perf/taskstats CPU 1.0189 (thread rows 1.0189); disk {'d_state_ns': 369000, 'blkio_ns': 437958, 'coverage': 1.1869, 'accounted': False}
+
+### Stability rule (D18, D19)
+
+**Holds** (each table on the list by its mean as the table carries it, count-weighted over the repeats — 9.5 D78; tolerance the larger of 5% and 1 µs for times, at least 5 repeats). Repeats needed at the spread of these repeats: 5.
+
+| quantity | repeats | mean | cv | 95 % half-width | leave-one-out | needed at this spread | passes |
+|---|---|---|---|---|---|---|---|
+| snap-refresh run between voluntary blocks (µs) | 9 | 570.4238 | 21.7% | ±16.7% | 3.5% | 75 | carried (9.6 D29; 9.10 D58) |
+| snap-refresh block per run (µs) | 9 | 398.5181 | 31.0% | ±23.8% | 5.7% | 151 | carried (9.6 D29; 9.10 D58) |
+| snap-refresh CPU total (µs) | 9 | 8644836.0 | 1.7% | ±1.3% | 0.4% | 5 | yes |
+
+### Also reported
+
+- state: {1: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP3268s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45717605', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47344644', 'snap.to': '9387', 'snap.target': 'ok'}, 4: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP27953s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45791456', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47338984', 'snap.to': '9387', 'snap.target': 'ok'}, 10: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP41922s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45712032', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47345589', 'snap.to': '9387', 'snap.target': 'ok'}, 12: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP58042s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45677856', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47329393', 'snap.to': '9387', 'snap.target': 'ok'}, 26: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP60079s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45689644', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47333027', 'snap.to': '9387', 'snap.target': 'ok'}, 27: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP4373s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '46149476', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47820719', 'snap.to': '9387', 'snap.target': 'ok'}, 29: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP35514s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45717702', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47338743', 'snap.to': '9387', 'snap.target': 'ok'}, 32: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP32648s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45705665', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '46832047', 'snap.to': '9387', 'snap.target': 'ok'}, 33: {'shape.rate_mbit': '121.0', 'shape.latency': '70ms', 'net.iface': 'eth0', 'shape.burst_bytes': '15125', 'shape.dev': 'enP48572s1', 'snap.refresh_all.rc': '0', 'snap.install.rc': '0', 'snap.from': '9362', 'snap.stop.rc': '0', 'snap.last_refresh.rc': '0', 'shape.hook': 'parent ffff: pref 1', 'shape.variant': 'aqm', 'net.snap-refresh.rx_bytes': '45668615', 'shape.snap-refresh': '1', 'shape.snap-refresh.through_ifb_bytes': '47328739', 'snap.to': '9387', 'snap.target': 'ok'}}

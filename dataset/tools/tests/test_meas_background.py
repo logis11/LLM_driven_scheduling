@@ -506,6 +506,9 @@ def test_the_mnist_blocks_are_carried_under_the_machine_exception_and_the_check_
     # apart under its own name, never into the campaign
     assert set(pool.EXCEPTED["mnist"]) == {"mnist-train run between voluntary blocks (µs)", "mnist-train block per run (µs)"}
     assert "mnist-madvise" not in pool.EXCEPTED
+    # 14.8: the two jobs that download carry their network-made values; their CPU totals stay under the rule
+    assert set(pool.EXCEPTED["snap-refresh"]) == {"snap-refresh run between voluntary blocks (µs)", "snap-refresh block per run (µs)"}
+    assert pool.EXCEPTED["apt-daily"] == ("apt-daily block per run (µs)",)
     m = pool.NAME.match("meas-background-mnist-madvise-r3-full")
     assert m and m.group(1) == "mnist-madvise" and m.group(2) == "3"
     assert pool.NAME.match("meas-background-mnist-r3-full").group(1) == "mnist"

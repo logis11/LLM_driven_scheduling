@@ -131,7 +131,10 @@ MIN_REPEATS = 5
 # over at least MIN_REPEATS repeats with its half-width, the tolerance not applied — by 인지오's decision per value
 EXCEPTED = {"dkms": ("dkms-install tail block per run (µs)",),   # 9.10 D58
             # 9.10 D87: the blocks are khugepaged's, their count per repeat the kernel's
-            "mnist": ("mnist-train run between voluntary blocks (µs)", "mnist-train block per run (µs)")}
+            "mnist": ("mnist-train run between voluntary blocks (µs)", "mnist-train block per run (µs)"),
+            # 14.8 (its campaign's method §8, 2026-12-27): the download's, by how its bytes and answers arrive
+            "snap-refresh": ("snap-refresh run between voluntary blocks (µs)", "snap-refresh block per run (µs)"),
+            "apt-daily": ("apt-daily block per run (µs)",)}
 SAMPLE_KEYS = ("run_us", "wait_us", "disk_us", "uninterruptible_us", "network_us", "sleep_us", "runnable_us", "bytes_per_wake", "batch_run_us", "batch_block_us")
 APPLIED_MBPS, NETWORK_TABLE_MBPS = 121.0, 128.9   # D11: the applied rate; the network table's byte-weighted median
 

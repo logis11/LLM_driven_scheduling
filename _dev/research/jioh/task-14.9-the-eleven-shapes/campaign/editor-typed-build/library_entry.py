@@ -19,7 +19,7 @@ import fold_in  # noqa: E402
 
 NAME = "code-editor-build-output"
 QUIET_TAG, TYPED_TAG = "meas-ci:interactive:2026-12-27", "meas-ci:interactive:2026-12-27b"
-quiet = json.loads((RESEARCH.parent / "task-14.5-to-14.8-the-datasets-material" / "campaign" / "editor-terminal" / "results"
+quiet = json.loads((RESEARCH / "task-14.5-to-14.8-the-datasets-material" / "campaign" / "editor-terminal" / "results"
                     / "pooled.json").read_text())["runs"]["code-terminal"]
 typed = json.loads((HERE / "results" / "pooled.json").read_text())["runs"]["code-terminal-typed"]
 play, idle = quiet["phases"]["play"], quiet["phases"]["idle"]
@@ -52,9 +52,12 @@ Xvfb 1280×800 — with `make -j8` of linux-6.6's defconfig typed in its built-i
 from 1 s before Enter to 1 s after make's exit. In the first no key is typed after it (30 repeats, the stability rule
 holds on all 52 values). In the second the editor is typed into, before the build and then through it, SWELL-KW's Word
 condition, keys only, three of its 600 s windows a repeat ({n} repeats). Its values follow the typing density of the
-windows, and the recorded input runs out before they settle: they are pooled over every usable window, 55, with their
-half-widths stated; {held} of the {len(q)} hold the tolerance. The application's process tree is pinned to one CPU of a
-GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel {typed['kernel'] if isinstance(typed['kernel'], str) else ', '.join(typed['kernel'])}),
+windows, and the recorded input runs out before they settle: they are pooled with their half-widths stated, over all 55
+usable windows while the build prints and 24 of them before it; {held} of the {len(q)} hold the tolerance. In five of the {n}, repeats 18, 33, 84, 139 and 344, a
+process of the hosted runner's, `provjobd` and a number, wakes the editor's threads 28,566 to 98,050 times over the
+build, at most 397 in the others; in the most woken it splits the renderer's main thread's work into runs of about
+0.06 ms, some 0.4 % of one CPU. The application's process tree is pinned to one CPU of a
+GitHub-hosted ubuntu-24.04 runner (4 vCPU AMD EPYC 7763, kernel {', '.join(sorted(set(quiet['kernel'].values()) | set(typed['kernel'].values())))}),
 the terminal's shell and the build to one other that shares no physical core with it, so the build prints at the rate of
 one CPU's work. Values are this software on this machine, not desktop truth (9.5 D10)."""
 notes = """The compiler reads the entry's recorded threads, the `threads` param, as `code-editor`'s (13.3 D1-D4, D8-D10):

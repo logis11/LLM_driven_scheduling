@@ -124,9 +124,8 @@ def _next_quiescent(busy, t):
 
 def segments(t0, t1, windows):
     """[(from, to, phase, draw)] covering [t0, t1): `driven` inside each input window, `idle` between. `draw` is
-    what the segment's slices are drawn over — (outer from, outer to, the draw's key): a driven segment's its window,
-    or for a window that is a slice of a stream window (`slice_of`, 9.18 spec, decision 1) that window, so a derived
-    file's driven replay is its base's over the derived span; an idle segment's its own span, keyed by its order."""
+    what the segment's slices are drawn over — (from, to, the draw's key): a driven segment's its window, an idle
+    segment's its own span, each keyed by its order."""
     out, t, n_idle = [], t0, 0
     for j, w in enumerate(sorted(windows, key=lambda w: w["from"])):
         a, b = max(t0, w["from"]), min(t1, w["to"])
@@ -135,8 +134,7 @@ def segments(t0, t1, windows):
         if a > t:
             out.append((t, a, "idle", (t, a, ("idle", n_idle))))
             n_idle += 1
-        outer = w.get("slice_of") or {"from": w["from"], "to": w["to"], "index": j}
-        out.append((a, b, "driven", (outer["from"], outer["to"], ("driven", outer["index"]))))
+        out.append((a, b, "driven", (w["from"], w["to"], ("driven", j))))
         t = b
     if t < t1:
         out.append((t, t1, "idle", (t, t1, ("idle", n_idle))))
@@ -204,6 +202,36 @@ def _op_slices(entry, seed, iid, ops, t0, t1):
     return out
 
 
+# 14.9 spec, decision 12: an editor whose built-in terminal a job prints in. The phases recorded while it does, by the
+# one the editor would be in otherwise: typed into, or not. Each starts one second before the job's Enter (the
+# campaigns' methods, §4).
+PRINTING = {"driven": "driven-build", "idle": "play"}
+PRINT_LEAD_US = 1_000_000
+
+
+def _print_slices(entry, seed, iid, at, t0, t1, windows):
+    """The slices of the editor from the instant a job starts printing in it, `at`, to the end of the recording: one
+    seed-drawn repeat of each phase of `PRINTING` the file is in, each replayed once from its start and read at the
+    time passed since — the job is one, so where the user's typing stops or goes on, the other recording is entered
+    at the same point of the job, at the first quiescent point there (D2)."""
+    start, drawn, out = max(t0, at - PRINT_LEAD_US), {}, []
+    for a, b, phase, _draw_over in segments(start, t1, windows):
+        phase = PRINTING[phase]
+        if phase not in drawn:
+            holding = _holding(entry, phase, iid)
+            drawn[phase] = holding[min(int(sampling.uniform(seed, iid, "threads", phase, "repeat") * len(holding)),
+                                       len(holding) - 1)]
+        asset = drawn[phase]
+        b = min(b, start + asset["phases"][phase])
+        if b <= a:
+            continue
+        busy = _load(asset["name"])["phases"][phase]["busy"]
+        q = _next_quiescent(busy, a - start) if a > start else 0
+        out.append({"file_from": a, "take": b - a, "asset": asset["name"], "repeat": asset.get("repeat"),
+                    "phase": phase, "q": q, "end": _next_quiescent(busy, q + b - a), "prints": True})
+    return out
+
+
 def _minus(a, b, cuts):
     """[a, b) less the intervals in cuts, as [(from, to)]."""
     out, t = [], a
@@ -218,19 +246,22 @@ def _minus(a, b, cuts):
     return out
 
 
-def draw_slices(entry, seed, iid, t0, t1, windows, ops=()):
+def draw_slices(entry, seed, iid, t0, t1, windows, ops=(), prints=None):
     """The slices a task replays: [{file_from, take, asset, phase, q, end}] — q the slice's quiescent start in the
     record, `take` the file time it covers before the next slice, `end` where its leaving recording stops (D2). A
     segment drawn over a longer span keeps the part of that draw it covers; where its start falls inside a slice, it
     enters that slice's recording at the first quiescent point at or after the instant it starts at (D2). A task
     arriving mid-file replays its launch first, its steady segments from the launch's end (D13); an operation cuts
-    its span out of the segment it falls in, which re-enters its own draw past it (D15)."""
+    its span out of the segment it falls in, which re-enters its own draw past it (D15), and so does the recording of a
+    job that prints in it from the time `prints` on (`_print_slices`)."""
     slices = []
     launch = _launch_slice(entry, seed, iid, t0, t1)
     if launch is not None:
         slices.append(launch)
         t0 += launch["take"]
     op_slices = _op_slices(entry, seed, iid, [o for o in ops if o["at"] >= t0], t0, t1)
+    if prints is not None:
+        op_slices += _print_slices(entry, seed, iid, prints, t0, t1, windows)
     cuts = [(o["file_from"], o["file_from"] + o["take"]) for o in op_slices]
     # an entry whose record carries one phase — a periodic entry's `play` (D22), a desktop client's idle, shown or
     # steady phase (D27) — plays it over its whole lifetime, its input windows aside, as its pooled tables did
@@ -257,7 +288,7 @@ def task_slices(timeline, task, iid, params):
     windows = [w for w in timeline.input if w["task"] == task["id"]]
     ops = [o for o in getattr(timeline, "operations", []) if o["task"] == task["id"]]
     return draw_slices(params["threads"]["entry"], timeline.seed, iid, task["arrive"], task["depart"] or timeline.duration_us,
-                       windows, ops)
+                       windows, ops, task.get("prints_at"))
 
 
 class _Thread:
@@ -509,7 +540,7 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
             procs.setdefault((p["kind"], p["rank"]), p["comm"])
     ordered = sorted(keys)
     # a thread task's id is its key's place among every key of the entry's repeats, so one thread keeps its id in
-    # every file that replays it, a derived file's and its base's alike; without the list, among the keys drawn
+    # every file that replays it; without the list, among the keys drawn
     listed = {tuple(k): n for n, k in enumerate(registry()[entry].get("keys") or ordered)}
     unlisted = [k for k in ordered if k not in listed]
     if unlisted:
@@ -531,7 +562,7 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         ids = [threads[tuple(t["key"])].id for t in th]
         runf = [factors.get(tuple(t["key"]), (1.0, 1.0))[0] for t in th]
         gapf = [factors.get(tuple(t["key"]), (1.0, 1.0))[1] for t in th]
-        wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], {}, 0) if s["phase"] != "driven" \
+        wait_on, extra_wakes, placed_waits, seeds, n = ({}, {}, [], {}, 0) if s["phase"] not in ("driven", "driven-build") \
             else _keystroke_marks(ph, q, cut)
         marked += n
         serve = next((i for i, t in enumerate(th) if tuple(t["key"]) == serve_key), None)
@@ -670,17 +701,23 @@ def unroll(timeline, task, iid, params, wakes, slices=None, closed_edges=False):
         raise ValueError(f"{iid}: threads of processes no snapshot lists: {missing}")
     focus = _focus_of(spec, slices, iid)
     report["focus_process"] = focus
-    return [threads[k] for k in ordered], head, report, process_list(entry, slices, iid, t1, focus)
+    processes = process_list(entry, slices, iid, t1, focus)
+    listed = {p["id"] for p in processes}   # but a process that runs in no part of the print the file replays
+    return [threads[k] for k in ordered if threads[k].process in listed], head, report, processes
 
 
-def slices_cpu(slices, t1):
-    """The CPU, µs, of the runs the slices replay before `t1`."""
-    total = 0
+def slices_work(slices, t1):
+    """(the CPU, µs, of the runs the slices replay before `t1`; how many times a thread of them starts or blocks, at
+    most: once a thread, once a run and once a wait D4 places inside one)."""
+    total = runs = 0
     for s in slices:
-        ready, spent = _spent(_load(s["asset"])["phases"][s["phase"]])
+        ph = _load(s["asset"])["phases"][s["phase"]]
+        ready, spent = _spent(ph)
+        runs += len(ph["threads"]) + sum(len(k["hops"]) for kind in ("keystrokes", "events") for k in ph.get(kind, ()))
         lo, hi = bisect.bisect_left(ready, s["q"]), bisect.bisect_left(ready, min(s["end"], s["q"] + t1 - s["file_from"]))
         total += spent[hi] - spent[lo] if hi > lo else 0
-    return total
+        runs += max(0, hi - lo)
+    return total, runs
 
 
 def _spent(ph):
@@ -727,11 +764,13 @@ def process_list(entry, slices, iid, t1, focus):
       - a process an operation starts arrives at the operation's start, with no departure — one entry for each
         recorded process of the key that runs in the file's operations, at the first that runs it, the first under
         the key's id and the thread tasks', each later one under `<id>/<n>`; a key none of whose processes runs in
-        them, one entry at its first operation.
+        them, one entry at its first operation;
+      - a process the editor starts to follow a job that prints in it (14.9 spec, decision 12) arrives with its first
+        run there, one entry for its key.
     """
     lasting = {tuple(k) for k in registry()[entry].get("lasting") or ()}
     for s in slices:
-        if s["phase"] not in PASSING:
+        if s["phase"] not in PASSING and not s.get("prints"):
             lasting |= {(p["kind"], p["rank"]) for p in _load(s["asset"])["phases"][s["phase"]]["procs"]}
     names, seen = {}, collections.defaultdict(list)   # key -> [(file time, form, recorded process or None)]
     for s in slices:
@@ -750,9 +789,16 @@ def process_list(entry, slices, iid, t1, focus):
                 seen[key].append((base, "child", rec))
             elif s["phase"] == "op":
                 seen[key].append((base, "op", rec if rec in running else None))
+            elif s.get("prints"):
+                runs = [as_runs(t["runs"]).ready for t in ph["threads"] if _proc_of(t, ph)["pid"] == p["pid"]]
+                first = min((r[k] for r in runs if (k := bisect.bisect_left(r, q)) < len(r) and r[k] < last), default=None)
+                if first is not None:
+                    seen[key].append((base + first - q, "op", ("prints", *key)))
     out = []
     for key in sorted(names):
         pid = f"{iid}:{key[0]}#{key[1]}"
+        if key not in lasting and not seen[key]:   # the editor's, running in no part of the print the file replays
+            continue
         if key in lasting:
             out.append({"id": pid, "name": names[key]})
             continue
@@ -926,12 +972,13 @@ def unroll_batch(timeline, task, iid, params, wakes, asset_name=None):
 
 
 def job_work(asset, blocks):
-    """{cpu, blocks, until} of a recorded job replayed whole, µs: its CPU; the most its `SLEEP`s can add to its end;
-    and, where its blocks end at recorded times, the latest of them from its arrival. Kept beside the record."""
+    """{cpu, blocks, until, stops} of a recorded job replayed whole: its CPU, µs; the most its `SLEEP`s can add to its
+    end, µs; where its blocks end at recorded times, the latest of them from its arrival, µs; and how many times a
+    thread of it starts or blocks. Kept beside the record."""
     ph = _load(asset["name"])["phases"]["job"]
     at_time = blocks == "recorded-time"
     cpu, slept, until = kept(ph, "work-until" if at_time else "work", lambda: _job_work(ph, at_time))
-    return {"cpu": cpu, "blocks": slept, "until": until}
+    return {"cpu": cpu, "blocks": slept, "until": until, "stops": sum(len(as_runs(t["runs"])) + 1 for t in ph["threads"])}
 
 
 def _job_work(ph, at_time):

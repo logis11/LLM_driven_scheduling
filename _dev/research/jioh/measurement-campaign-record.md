@@ -25,6 +25,7 @@ All on GitHub-hosted `ubuntu-24.04` runners, 4 vCPU, pinned to one CPU, AMD EPYC
 | `meas-ci:background:2026-11-20` | 11.3 | `meas-background.yml` | #229–#286, app `mnist`, `cpu-batch`'s `python3` two block values re-measured at 107 fresh repeats under kernel `7.0.0-1017-azure`, huge pages written `always`, the runner agent's waits folded (`_dev/research/jioh/task-11.3-the-re-measurement/campaign/method.md`); the stop's runs #199–#208 and the probe's #209–#228 are not repeats | 2026-11-20 13:05 UTC |
 | `meas-ci:background:2026-12-27` | 14.8 | `meas-background.yml` | #293–#305, apps `typed-upgrade`, `typed-kernel`, `backup-now`, `apt-daily` (its repeats #303 and #305) and `snap-refresh`, and the kernel checks `upgrade` and `dejadup`, under kernel `7.0.0-1020-azure`, huge pages written `always`; the single runs #288–#289, the dry runs #290–#292 and #302 are not repeats | 2026-12-27 03:27 UTC |
 | `meas-ci:interactive:2026-12-27` | 14.8 | `meas-interactive.yml` | #688–#690, app `code-terminal`, under kernel `7.0.0-1020-azure`; the dry runs #686 and #687 are not repeats | 2026-12-27 03:54 UTC |
+| `meas-ci:interactive:2026-12-27b` | 14.9 | `meas-interactive.yml` | #693–#696, app `code-terminal-typed`, under kernel `7.0.0-1020-azure`; the dry run 52098768713 is not a repeat, the one before it, 52096880088, was cancelled | 2026-12-27 KST |
 
 ## 9.5 — nine archetypes measured
 
@@ -589,6 +590,23 @@ With the terminal open and nothing running the editor takes 0.5 % of one CPU (0.
 
 Pooled in `task-14.5-to-14.8-the-datasets-material/campaign/editor-terminal/results/pooled.json`; regenerated with `MEAS_LOOP_MODE=full dataset/tools/meas/loop/pool_runs.py interactive/code-terminal --since 688`.
 
+## 14.9 — VS Code typed into while a build prints in its built-in terminal
+
+Sub-task 14.9 (method `task-14.9-the-eleven-shapes/campaign/editor-typed-build/method.md`): 14.8's editor campaign with SWELL-KW's Word stream typed into the editor, keys only, before the build and while it prints. The archetype is `code-editor-build-output`, with 14.8's. Every repeat on the AMD EPYC 7763 under kernel `7.0.0-1020-azure`; 30 repeats, all valid. The values follow the typing density of the windows and the recorded input runs out before they settle: they are pooled with their half-widths stated, over all 55 usable windows while the build prints and 24 of them before it. 40 of the 78 values hold the tolerance.
+
+| value | mean | CV | 95 % half-width |
+|---|---|---|---|
+| CPU share over the build | 31.0 % of one CPU (22.2–47.4 %) | 20.0 % | ±7.4 % |
+| mean run per input, the terminal open and nothing running in it | 98.7 ms | 17.1 % | ±6.4 % |
+| mean run per input while the build prints | 123.3 ms | 15.6 % | ±5.8 % |
+| `gpu/VizCompositorTh`, run mean of its event wakes | 1.414 ms | 5.7 % | ±2.1 % |
+| `cpuUsage.sh`, run mean | 117.8 µs | 3.9 % | ±1.5 % |
+| the widest, `renderer/code` wakes/s, its event wakes | 19.2 | 77.1 % | ±28.8 % |
+
+Typed into with nothing running in the terminal the editor takes 22.0 % of one CPU (13.4–35.3 %), and idle 0.5 %. Its share over the build and the keys a second correlate at 0.98 over the repeats. The widest value follows the venue: in repeats 18, 33, 84, 139 and 344 a process of the hosted runner's, `provjobd` and a number, wakes the editor's threads 28,566 to 98,050 times over the build, against at most 397 in the others.
+
+Pooled in `task-14.9-the-eleven-shapes/campaign/editor-typed-build/results/pooled.json`; regenerated with `MEAS_LOOP_MODE=full dataset/tools/meas/loop/pool_runs.py interactive/code-terminal-typed --since 693`.
+
 ## Machine draws
 
 The build campaign, complete: 28 jobs, 14 on the AMD EPYC 7763 (50.0 %), 12 stopped by the machine gate — Intel Xeon Platinum 8573C 4, AMD EPYC 9V74 4, AMD EPYC 9V45 2, Intel Xeon Platinum 8370C 1, Intel Xeon 6973P-C 1 — and 2 cancelled.
@@ -632,3 +650,5 @@ The 9.12 costs campaign, complete (runs 37860888052, 37861874535, 37864232540): 
 The 14.8 campaign of five jobs, complete (runs #293–#305): 620 jobs in mode `full` — 117 landed on the AMD EPYC 7763 (18.9 %), 487 stopped by the machine gate: Intel Xeon 6975P-C 160, AMD EPYC 9V74 120, AMD EPYC 9V45 97, Intel Xeon Platinum 8573C 77, Intel Xeon 6973P-C 20, Intel Xeon Platinum 8370C 13; and 16 on the EPYC 7763 without the virtual function the shaped link needs. Per job, landed of drawn: `typed-upgrade` 11 of 55, `typed-kernel` 21 of 105, `backup-now` 17 of 90, `apt-daily` 41 of 250, `snap-refresh` 9 of 35, `upgrade` 8 of 40, `dejadup` 10 of 45.
 
 The 14.8 campaign of VS Code while a build prints, complete (runs #688–#690): 155 jobs — 30 landed on the AMD EPYC 7763 (19.4 %, all pooled), 125 stopped by the machine gate: Intel Xeon 6975P-C 44, AMD EPYC 9V74 29, AMD EPYC 9V45 24, Intel Xeon Platinum 8573C 12, Intel Xeon 6973P-C 11, Intel Xeon Platinum 8370C 5. Its two dry runs (#686, #687) drew the Intel Xeon 6975P-C.
+
+The 14.9 editor campaign, complete: 128 jobs — 30 landed on the AMD EPYC 7763 (23.4 %, all pooled), 98 stopped by the machine gate: AMD EPYC 9V74 34, Intel Xeon 6975P-C 28, AMD EPYC 9V45 16, Intel Xeon Platinum 8573C 10, Intel Xeon 6973P-C 9, Intel Xeon Platinum 8370C 1.

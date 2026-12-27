@@ -16,7 +16,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r harness/tools/requirements.txt -r dataset/tools/requirements.txt
-      - run: make -C dataset dataset
-      - run: make -C dataset check       # the build the harness reads is the blessed one (9.18)
       - run: make -C harness lint
       - run: make -C harness test    # without the two coreset-wide mock tests, which exceed the runner's 16 GB; `make -C harness test-full` at home (9.21)

@@ -53,14 +53,11 @@ PARAMS = {"threads": {"entry": "e", "deliver": D, "serve": S, "sampling": "per-t
 
 
 def test_a_task_s_lifetime_is_driven_inside_its_input_windows_and_idle_outside():
-    """Each segment with the span its slices are drawn over and the draw's key: an idle segment its own, by its
-    order; a driven one its window's, or for a window that is a slice of a stream window (9.18 spec, decision 1)
-    that window's, so a derived file replays its base's draw over its own span."""
+    """Each segment with the span its slices are drawn over and the draw's key: an idle segment its own, a driven one
+    its window's, each by its order."""
     assert threads.segments(0, 10, [{"from": 2, "to": 5}, {"from": 7, "to": 20}]) == [
         (0, 2, "idle", (0, 2, ("idle", 0))), (2, 5, "driven", (2, 5, ("driven", 0))),
         (5, 7, "idle", (5, 7, ("idle", 1))), (7, 10, "driven", (7, 20, ("driven", 1)))]
-    sliced = [{"from": 2, "to": 4, "slice_of": {"from": 2, "to": 9, "index": 0}}]
-    assert threads.segments(0, 6, sliced)[1] == (2, 4, "driven", (2, 9, ("driven", 0)))
 
 
 def test_each_run_waits_on_its_recorded_waker_s_channel_and_the_keystrokes_on_input(stream):
@@ -322,6 +319,70 @@ def test_an_entry_whose_record_carries_one_phase_plays_it_over_its_lifetime(tmp_
     sl = threads.draw_slices("g", 1, "g", 1000, 4000, [{"from": 2000, "to": 3000}])
     threads._DOCS.clear()
     assert [s["phase"] for s in sl] == ["launch", "shown"] and sl[1]["file_from"] == 1800 and sl[1]["take"] == 2200
+
+
+@pytest.fixture
+def printing(tmp_path, monkeypatch):
+    """An editor with a terminal open: idle and typed into, and the same two while a build prints in it, the script
+    that follows the build a process of the last two alone. The build's Enter is one second into each of them."""
+    (tmp_path / "threads").mkdir()
+    S_ = 1_000_000
+    script = {"pid": 40, "kind": "main:cpuUsage.sh", "rank": 0, "comm": "cpuUsage.sh"}
+
+    def phase(span, at, cpu, scripted=()):
+        ph = _phase(span, [[t, t + cpu] for t in at], [[t, t, cpu, "swapper", []] for t in at])
+        if scripted:
+            ph["procs"].append(script)
+            ph["threads"].append({"key": ["main:cpuUsage.sh", 0, "cpuUsage.sh", 0],
+                                  "runs": [[t, t, 7, "other", []] for t in scripted]})
+        return ph
+    doc = {"repeat": 1, "phases": {
+        "idle": phase(100 * S_, range(S_, 100 * S_, S_), 1), "driven": phase(100 * S_, range(S_, 100 * S_, S_), 2),
+        "play": phase(20 * S_, range(0, 20 * S_, S_), 3, (5 * S_, 15 * S_)),
+        "driven-build": phase(22 * S_, range(0, 22 * S_, S_), 4, (6 * S_, 16 * S_))}}
+    with gzip.open(tmp_path / "threads" / "b.json.gz", "wt") as f:
+        json.dump(doc, f)
+    monkeypatch.setattr(threads, "CACHE", tmp_path / "threads")
+    monkeypatch.setattr(threads, "_REGISTRY", {"b": {"assets": [
+        {"name": "b.json.gz", "repeat": 1, "phases": {k: v["span_us"] for k, v in doc["phases"].items()}}]}})
+    threads._DOCS.clear()
+    yield
+    threads._DOCS.clear()
+
+
+def test_a_build_s_output_is_drawn_once_from_its_start(printing):
+    """14.9 spec, decision 12: from one second before the build's Enter the editor replays one recording of the state it
+    is in, from its start and once; while the focus is away it is the recording with nothing typed, entered at the same
+    point of the build; past the recording's end, and before its start, the editor's own phases."""
+    S_ = 1_000_000
+    behind = threads.draw_slices("b", 1, "e", 0, 60 * S_, [], (), 10 * S_)
+    assert [(s["phase"], s["file_from"], s["take"], s["q"]) for s in behind if s.get("prints")] == [("play", 9 * S_, 20 * S_, 0)]
+    assert {s["phase"] for s in behind if not s.get("prints")} == {"idle"}
+    assert sum(s["take"] for s in behind) == 60 * S_
+    typed = threads.draw_slices("b", 1, "e", 0, 60 * S_, [{"from": 0, "to": 15 * S_}, {"from": 19 * S_, "to": 60 * S_}], (), 10 * S_)
+    assert [(s["phase"], s["file_from"], s["take"]) for s in typed if s.get("prints")] == \
+        [("driven-build", 9 * S_, 6 * S_), ("play", 15 * S_, 4 * S_), ("driven-build", 19 * S_, 12 * S_)]
+    entered = [s["q"] for s in typed if s.get("prints")]
+    assert entered[0] == 0 and 6 * S_ <= entered[1] < 6 * S_ + 10 and 10 * S_ <= entered[2] < 10 * S_ + 10
+    assert sum(s["take"] for s in typed) == 60 * S_
+
+
+def test_the_script_that_follows_a_build_is_listed_from_its_first_run(printing):
+    """A process the editor starts while a job prints is no process of its steady state: one entry, arriving with its
+    first run, the same in the recording typed into and the one not."""
+    S_ = 1_000_000
+    task = {"id": "e", "name": "code", "archetype": "x", "arrive": 0, "depart": 60 * S_, "count": 1, "prints_at": 10 * S_}
+    params = {"threads": {"entry": "b", "deliver": D, "sampling": "per-task", "source": "t"}}
+    for windows, first in (([], 14 * S_), ([{"from": 0, "to": 60 * S_, "task": "e"}], 15 * S_)):
+        tl = types.SimpleNamespace(seed=1, duration_us=60 * S_, input=windows)
+        ths, _head, _report, procs = threads.unroll(tl, task, "e", params, [])
+        assert [p.get("t_arrive") for p in procs if "cpuUsage" in p["id"]] == [first]
+        assert all("t_arrive" not in p for p in procs if "cpuUsage" not in p["id"])
+        assert sum("cpuUsage" in t.process for t in ths) == 1
+    # a job that starts to print as the file ends: the script never runs, and is neither listed nor a task
+    tl = types.SimpleNamespace(seed=1, duration_us=12 * S_, input=[])
+    ths, _head, _report, procs = threads.unroll(tl, {**task, "depart": 12 * S_}, "e", params, [])
+    assert not [p for p in procs if "cpuUsage" in p["id"]] and not [t for t in ths if "cpuUsage" in t.process]
 
 
 # ---- a corner set's scaling of named threads (13.3 spec, decision 18; Q50)

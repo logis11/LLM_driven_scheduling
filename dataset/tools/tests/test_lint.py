@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from wlc import Timeline, TimelineError, compile_timeline
-from wlc.linter import lint_bound_sources, lint_canonical, lint_repo
+from wlc.linter import bound_values, lint_bound_sources, lint_canonical, lint_repo
 
 
 def test_real_repo_lint_clean(repo_root):
@@ -216,24 +216,6 @@ def load_bad(tmp_path, mutate):
                                    "arrive": "0s", "depart": "10s"}),
                 d["focus"].append({"from": "0s", "to": "4s", "task": "ed"}),
                 d["input"].append({"from": "1s", "to": "5s", "task": "ed"}))),
-    # 9.18: a window that is a slice of a stream window
-    ("slice_of missing 'index'",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
-                                   "arrive": "0s", "depart": "10s"}),
-                d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
-                d["input"].append({"from": "1s", "to": "5s", "task": "ed", "slice_of": {"from": "1s", "to": "9s"}}))),
-    ("slice_of.index must be a non-negative integer",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
-                                   "arrive": "0s", "depart": "10s"}),
-                d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
-                d["input"].append({"from": "1s", "to": "5s", "task": "ed",
-                                   "slice_of": {"from": "1s", "to": "9s", "index": -1}}))),
-    ("lies outside the stream window it names as slice_of",
-     lambda d: (d["tasks"].append({"id": "ed", "name": "code", "archetype": "code-editor", "entry": "code",
-                                   "arrive": "0s", "depart": "10s"}),
-                d["focus"].append({"from": "0s", "to": "10s", "task": "ed"}),
-                d["input"].append({"from": "1s", "to": "5s", "task": "ed",
-                                   "slice_of": {"from": "2s", "to": "9s", "index": 0}}))),
     ("meta.demand",
      lambda d: d["meta"].update(demand="whatever")),
 ])
@@ -242,13 +224,13 @@ def test_timeline_rules(tmp_path, library, expect, mutate):
         Timeline(load_bad(tmp_path, mutate), library)
 
 
-def test_real_timelines_bound_values_are_sourced(repo_root):
-    """9.18 spec, decision 4 (9.10 D32): every value a core-set timeline binds carries a source tag or a label."""
-    registry = yaml.safe_load((repo_root / "dataset" / "sources.yaml").read_text())["sources"]
-    errors = []
-    for path in sorted((repo_root / "dataset" / "timelines").glob("**/*.timeline.yaml")):
-        errors.extend(lint_bound_sources(path, registry))
-    assert errors == []
+def test_the_values_the_files_bind_are_sourced_and_measured(repo_root):
+    """9.18 spec, decision 4 (9.10 D32); 9.15 (W-0750): every value the composed files bind — the lists' and the
+    rule's — carries a source tag or a label, and none awaits a measurement."""
+    load = lambda name: yaml.safe_load((repo_root / "dataset" / name).read_text())
+    bound = bound_values(load("lists.yaml"), load("shapes.yaml"))
+    assert {t["id"] for t in bound["tasks"] if "count" in t} == {"chrome-tabs"} and all(t.get("bind") or "count" in t for t in bound["tasks"])
+    assert lint_bound_sources(bound, "lists", load("sources.yaml")["sources"], freeze=True) == []
 
 
 REGISTRY = {"meas-ci": {"type": "measurement", "locator_pattern": r"^[a-z0-9_-]+:\d{4}-\d{2}-\d{2}[a-z]?$"},
@@ -285,13 +267,10 @@ def bound_task(bind=None, count=None, source=None):
     (bound_task({"total_work": "1s"}, source={"total_work": ["design", "glam"]}), ["a label stands alone"]),
     (bound_task({"total_work": "1s"}, source={"total_work": []}), ["source of 'total_work' is empty"]),
 ])
-def test_bound_values_carry_a_source_tag_or_a_label(tmp_path, task, expect):
+def test_bound_values_carry_a_source_tag_or_a_label(task, expect):
     """9.18 spec, decision 4: `source` mirrors the bound values — the `bind` keys and `count` when stated — each a
     registry tag, a list of tags, or one of the labels design / convention / arithmetic."""
-    path = tmp_path / "probe.timeline.yaml"
-    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1, "duration": "10s"}, "tasks": [task],
-                                    "input": [], "focus": []}))
-    errors = lint_bound_sources(path, REGISTRY)
+    errors = lint_bound_sources({"tasks": [task]}, "probe", REGISTRY)
     assert len(errors) == len(expect)
     for error, fragment in zip(errors, expect):
         assert fragment in error, error
@@ -393,33 +372,20 @@ def test_canonical_process_table(schema, mutate, expect):
         assert any(expect in e for e in errors), errors
 
 
-def test_freeze_rejects_a_bound_value_tagged_meas_pending(tmp_path):
+def test_freeze_rejects_a_bound_value_tagged_meas_pending():
     """9.15 (W-0750): a value awaiting measurement carries meas-pending, which the freeze rejects in a timeline's bound
     values as in the library's params."""
     registry = dict(REGISTRY, **{"meas-pending": {"type": "measurement"}})
-    path = tmp_path / "probe.timeline.yaml"
-    path.write_text(yaml.safe_dump({"meta": {"id": "probe", "seed": 1, "duration": "10s"}, "input": [], "focus": [],
-                                    "tasks": [bound_task({"total_work": "1s", "program": "p"},
-                                                         source={"total_work": "meas-pending",
-                                                                 "program": ["glam", "meas-pending"]})]}))
-    assert lint_bound_sources(path, registry) == []
-    assert lint_bound_sources(path, registry, freeze=True) == [
-        "probe.timeline.yaml: task 'job'.program: meas-pending after freeze",
-        "probe.timeline.yaml: task 'job'.total_work: meas-pending after freeze"]
-
-
-def test_real_timelines_are_freeze_clean(repo_root):
-    registry = yaml.safe_load((repo_root / "dataset" / "sources.yaml").read_text())["sources"]
-    errors = []
-    for path in sorted((repo_root / "dataset" / "timelines").glob("**/*.timeline.yaml")):
-        errors.extend(lint_bound_sources(path, registry, freeze=True))
-    assert errors == []
+    raw = {"tasks": [bound_task({"total_work": "1s", "program": "p"},
+                                source={"total_work": "meas-pending", "program": ["glam", "meas-pending"]})]}
+    assert lint_bound_sources(raw, "probe", registry) == []
+    assert lint_bound_sources(raw, "probe", registry, freeze=True) == [
+        "probe: task 'job'.program: meas-pending after freeze",
+        "probe: task 'job'.total_work: meas-pending after freeze"]
 
 
 def _cited(dataset):
-    return [dataset / "archetypes.yaml",
-            *sorted((dataset / "timelines").glob("**/*.timeline.yaml")),
-            *sorted((dataset / "timelines").glob("**/*.variant.yaml"))]
+    return [dataset / "archetypes.yaml", dataset / "lists.yaml", dataset / "shapes.yaml"]
 
 
 def test_every_cited_campaign_has_its_release(repo_root):

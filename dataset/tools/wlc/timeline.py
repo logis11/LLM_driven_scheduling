@@ -6,8 +6,8 @@ A timeline is meta + three tracks and an optional fourth:
               entry of dataset/lists.yaml (sub-task 14.7), absent on a session entry's task; `after` the job this one is
               the second part of, one start's (14.9 spec, decision 3): it begins when that job's work is done; `prints`
               the job whose output the editor draws, from that job's arrival (decision 12)
-  input:      [{from, to, task, slice_of?}]   the keystroke windows — where the replayed stimulus lands (one user, one
-              typing hand); `slice_of: {from, to, index}` names the stream window this one is a slice of (9.18)
+  input:      [{from, to, task}]   the keystroke windows — where the replayed stimulus lands (one user, one
+              typing hand)
   focus:      [{from, to, task|window_of}]   the window-focus track — which top-level task holds the focus (9.17), or
               the window a job was started in (14.9 spec, decisions 2 and 11); -> canonical `focus`
   operations: [{at, task, name}]   optional — a measured archetype's operation placed at a point in time (9.5
@@ -149,34 +149,22 @@ class Timeline:
                 other = self.task_by_id.get(t[field]) if t[field] is not None else None
                 if t[field] is not None and (other is None or other["arrive"] > t["arrive"] and field == "after"):
                     self._err(f"task {t['id']!r}: {field} names {t[field]!r}, no task that started before it")
+            if t["prints"] is not None:   # when the job starts printing in the editor (wlc/threads.py)
+                t["prints_at"] = self.task_by_id[t["prints"]]["arrive"]
 
     def _load_input(self, raw, library):
-        """input: [{from, to, task, slice_of?}] — the keystroke windows. The replayed stimulus lands inside them
+        """input: [{from, to, task}] — the keystroke windows. The replayed stimulus lands inside them
         (compiler), so a window targets a task whose archetype has an input channel, within its lifetime; windows do
-        not overlap. `slice_of: {from, to, index}` (9.18 spec, decision 1) names the stream window this one is a slice
-        of — the compiler draws the stimulus offset for that window, by its length and its index among the task's
-        windows, and places inside this one the keystrokes that fall in it; the window lies inside it."""
+        not overlap."""
         self.input = []
         for win in raw.get("input") or []:
             for field in ("from", "to", "task"):
                 if field not in win:
                     self._err(f"input window missing {field!r}")
             entry = {"from": parse_us(win["from"]), "to": parse_us(win["to"]),
-                     "task": win["task"], "slice_of": None}
+                     "task": win["task"]}
             if entry["from"] >= entry["to"]:
                 self._err("input window: from >= to")
-            if win.get("slice_of") is not None:
-                outer = win["slice_of"]
-                for field in ("from", "to", "index"):
-                    if field not in outer:
-                        self._err(f"input window slice_of missing {field!r}")
-                if not isinstance(outer["index"], int) or outer["index"] < 0:
-                    self._err("input window slice_of.index must be a non-negative integer")
-                entry["slice_of"] = {"from": parse_us(outer["from"]), "to": parse_us(outer["to"]),
-                                     "index": outer["index"]}
-                if not (entry["slice_of"]["from"] <= entry["from"] and entry["to"] <= entry["slice_of"]["to"]):
-                    self._err(f"input window {entry['from']}–{entry['to']} µs lies outside the stream window it "
-                              "names as slice_of")
             task = self.task_by_id.get(entry["task"]) or self._err(
                 f"input targets unknown task {win['task']!r}")
             if not library.has_input_channel(task["archetype"]):

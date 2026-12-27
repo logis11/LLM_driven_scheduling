@@ -165,11 +165,20 @@ def _join_parts(timeline, task, build):
         build.program[-1:] = [{"op": "WAKE", "target": first, "channel": f"event:{first}@{task['id']}"}, {"op": "EXIT"}]
 
 
-def canonical_chunks(canonical):
+def canonical_chunks(canonical, keys=False):
     """The byte form the manifest hashes and the invariants diff, in pieces: one event at a time, a program written as
-    text spliced in where it stands."""
+    text spliced in where it stands. `keys`: each piece with the top-level key it belongs to."""
+    if keys:
+        for key in sorted(canonical):
+            for chunk in _chunks_of(canonical, [key], first=key == min(canonical), last=key == max(canonical)):
+                yield key, chunk
+    else:
+        yield from _chunks_of(canonical, sorted(canonical))
+
+
+def _chunks_of(canonical, keys, first=True, last=True):
     dump = functools.partial(json.dumps, sort_keys=True, separators=(",", ":"))
-    for n, key in enumerate(sorted(canonical)):
+    for n, key in enumerate(keys, 0 if first else 1):
         yield ("," if n else "{").encode() + dump(key).encode() + b":"
         if key != "events":
             yield dump(canonical[key]).encode()
@@ -187,7 +196,8 @@ def canonical_chunks(canonical):
             yield from program.parts()
             yield tail.encode()
         yield b"]"
-    yield b"}\n"
+    if last:
+        yield b"}\n"
 
 
 def canonical_bytes(canonical):
@@ -356,9 +366,7 @@ def _draw(params, name, seed, iid, k):
 #     input window's or operation's start (9.5 D77);
 #   - replayed stimulus (`stimulus`): inside each input window a contiguous
 #     slice of the named stream (dataset/stimulus/<stream>.jsonl) of the
-#     window's length, at an offset drawn from the seed — for a window that is
-#     a slice of a stream window (`slice_of`, 9.18), the offset drawn for that
-#     window plus the slice's lead inside it; each input is an
+#     window's length, at an offset drawn from the seed; each input is an
 #     exogenous wake on the task's input channel with a RUN from `input_run`.
 # Timer wakes compile to WAIT steps on the task's timer channel, each woken by a
 # `wake` event at its sampled absolute time, with no deadline (9.5 D74); input
@@ -508,11 +516,7 @@ def _measured_unroll(build, timeline, task, iid, params, wakes):
         k = 0
         for j, w in enumerate(windows):
             length = w["to"] - w["from"]
-            # 9.18 spec, decision 1: a window that is a slice of a stream window takes that window's draw — its
-            # length and its index — and the slice's lead inside it, so a derived file's keystrokes are its base's
-            outer = w.get("slice_of") or {"from": w["from"], "to": w["to"], "index": j}
-            offset = round(sampling.uniform(seed, iid, "stimulus", outer["index"])
-                           * max(0, span - (outer["to"] - outer["from"]))) + (w["from"] - outer["from"])
+            offset = round(sampling.uniform(seed, iid, "stimulus", j) * max(0, span - length))
             lo = bisect.bisect_left(stream, offset)
             for t_rel in stream[lo:]:
                 if t_rel >= offset + length:

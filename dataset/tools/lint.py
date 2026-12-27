@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Dataset linter CLI — the checks before a compile: repo lints, timeline lints and the measurement release map's.
+"""Dataset linter CLI — the checks before a build: the repo lints, the values the composed files bind, the composition
+rule and the measurement release map's.
 
-The canonical lints run inside the compile, on every artifact as it is built
-(compile.py); a `lint` pass repeats none of it (9.22 spec, decision 2).
+The canonical lints run inside the build, on every file as it is compiled (compile.py); a `lint` pass repeats none of
+it (9.22 spec, decision 2).
 
 Usage: lint.py [--freeze] [--repo ROOT]
-  --freeze   reject meas-pending source tags, the library's and the timelines' bound values (schema-freeze gate)
+  --freeze   reject meas-pending source tags, the library's and the bound values (schema-freeze gate)
 """
 
 import argparse
@@ -16,28 +17,30 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from wlc import Library, Timeline, TimelineError  # noqa: E402
-from wlc.linter import lint_bound_sources, lint_releases, lint_repo  # noqa: E402
+from wlc import Library  # noqa: E402
+from wlc.compose import Composer  # noqa: E402
+from wlc.linter import bound_values, lint_bound_sources, lint_releases, lint_repo, reference_ids  # noqa: E402
 
 
 def run(root, freeze=False):
     dataset = root / "dataset"
     errors = lint_repo(dataset / "archetypes.yaml", dataset / "sources.yaml",
                        root / "docs" / "references.md", freeze=freeze)
-    library = Library(dataset / "archetypes.yaml")
     registry = yaml.safe_load((dataset / "sources.yaml").read_text())["sources"]
-    timelines = sorted((dataset / "timelines").glob("**/*.timeline.yaml"))
-    for path in timelines:
-        errors.extend(lint_bound_sources(path, registry, freeze=freeze))   # 9.18: every bound value tagged or labelled
-        try:
-            Timeline(path, library)
-        except TimelineError as err:
-            errors.append(str(err))
-    # 9.15 (W-0732): every meas-ci campaign the library, the timelines and their variant recipes cite has its release
-    # mapped
-    cited = [dataset / "archetypes.yaml", *timelines,
-             *sorted((dataset / "timelines").glob("**/*.variant.yaml"))]
-    errors.extend(lint_releases(dataset / "meas-releases.yaml", cited))
+    lists, rule = (yaml.safe_load((dataset / name).read_text()) for name in ("lists.yaml", "shapes.yaml"))
+    errors.extend(lint_bound_sources(bound_values(lists, rule), "lists", registry, freeze=freeze))   # 9.18: every bound value tagged or labelled
+    known = reference_ids(root / "docs" / "references.md")
+    errors.extend(f"shapes.yaml: apart: {ref!r} has no docs/references.md entry"
+                  for r in rule["apart"] for ref in r["references"] if ref not in known)
+    errors.extend(f"shapes.yaml: operations: {app}: {ref!r} is not in dataset/sources.yaml"
+                  for app, op in rule["operations"].items() for ref in op.get("rate_source") or [None] if ref not in registry)
+    try:
+        Composer(Library(dataset / "archetypes.yaml"), rule).situations()
+    except ValueError as err:
+        errors.append(f"shapes.yaml: {err}")
+    # 9.15 (W-0732): every meas-ci campaign the library, the lists and the rule cite has its release mapped
+    errors.extend(lint_releases(dataset / "meas-releases.yaml",
+                                [dataset / name for name in ("archetypes.yaml", "lists.yaml", "shapes.yaml")]))
     return errors
 
 

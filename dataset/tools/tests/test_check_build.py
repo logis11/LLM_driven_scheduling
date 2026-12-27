@@ -1,9 +1,10 @@
-"""`check_build.py` (9.18 spec, decision 6): build/ equals the core set's manifest, and the manifest and every derived
-timeline equal their committed bytes."""
+"""`check_build.py` (9.18 spec, decision 6; 14.9): the manifest equals its committed bytes, its inputs are the working
+tree's, and every file kept in build/ is the one it pins."""
 
 import hashlib
 import importlib
 import json
+import subprocess
 
 check_build = importlib.import_module("check_build")
 
@@ -14,60 +15,49 @@ def sha(data):
 
 def make_repo(tmp_path):
     dataset = tmp_path / "dataset"
-    build = dataset / "build" / "coreset-single"
+    build = dataset / "build" / "shapes-single"
     build.mkdir(parents=True)
-    files = {"coreset-single/a.workload.json": b"A\n", "coreset-single/a.report.json": b"RA\n",
-             "coreset-single/b.workload.json": b"B\n"}
-    for rel, data in files.items():
-        (dataset / "build" / rel).write_bytes(data)
-    (dataset / "build.manifest.json").write_text(json.dumps({
-        "inputs": {}, "artifacts": {"coreset-single/a.workload.json": sha(b"A\n"),
-                                    "coreset-single/b.workload.json": sha(b"B\n")},
-        "reports": {"coreset-single/a.report.json": sha(b"RA\n")}, "demand": {}}))
-    return tmp_path
+    (build / "a.workload.json").write_bytes(b"A\n")
+    (build / "a.report.json").write_bytes(b"RA\n")
+    (build / "a.timeline.yaml").write_bytes(b"TA\n")
+    (dataset / "lists.yaml").write_bytes(b"L\n")
+    manifest = {"inputs": {"dataset/lists.yaml": sha(b"L\n")},
+                "artifacts": {"shapes-single/a.workload.json": sha(b"A\n"), "shapes-single/b.workload.json": sha(b"B\n")},
+                "reports": {"shapes-single/a.report.json": sha(b"RA\n")}}
+    (dataset / "build.manifest.json").write_text(json.dumps(manifest))
+    return tmp_path, manifest
 
 
-def test_a_build_equal_to_the_manifest_passes(tmp_path):
-    assert check_build.check(make_repo(tmp_path)) == []
-
-
-def test_a_missing_build_fails(tmp_path):
-    root = make_repo(tmp_path)
-    import shutil
-    shutil.rmtree(root / "dataset" / "build")
-    assert check_build.check(root) == ["dataset/build: missing (run `make dataset` first)"]
-
-
-def test_a_missing_pinned_file_an_unpinned_file_and_a_drifted_file_are_each_named(tmp_path):
-    root = make_repo(tmp_path)
-    build = root / "dataset" / "build" / "coreset-single"
-    (build / "a.report.json").unlink()
+def test_the_kept_files_are_the_manifest_s_and_a_file_not_kept_is_no_error(tmp_path):
+    root, manifest = make_repo(tmp_path)
+    assert check_build.check_kept(root, manifest) == []
+    build = root / "dataset" / "build" / "shapes-single"
     (build / "stale.workload.json").write_bytes(b"S\n")
-    (build / "b.workload.json").write_bytes(b"B2\n")
-    errors = check_build.check(root)
-    assert [e.split(":")[0] for e in errors] == ["build/coreset-single/a.report.json",
-                                                 "build/coreset-single/stale.workload.json",
-                                                 "build/coreset-single/b.workload.json"]
-    assert "missing on disk" in errors[0] and "not pinned by the manifest" in errors[1] and "differs" in errors[2]
+    (build / "a.workload.json").write_bytes(b"A2\n")
+    errors = check_build.check_kept(root, manifest)
+    assert [e.split(":")[0] for e in errors] == ["build/shapes-single/a.workload.json", "build/shapes-single/stale.workload.json"]
+    assert "differs" in errors[0] and "not pinned" in errors[1]
 
 
-def test_a_rewritten_file_left_uncommitted_fails_as_the_manifest_does(tmp_path):
-    """9.23 B2: every derived timeline a variant spec names equals its committed bytes."""
-    import subprocess
-    root = make_repo(tmp_path)
-    coreset = root / "dataset" / "timelines" / "coreset"
-    coreset.mkdir(parents=True)
-    (coreset / "c9.variant.yaml").write_text(json.dumps({"variants": [{"id": "c9-x", "from": "c9.timeline.yaml"}]}))
-    (coreset / "c9-x.timeline.yaml").write_text("derived\n")
-    assert check_build.rewritten(root) == ["dataset/timelines/coreset/c9-x.timeline.yaml"]
+def test_an_input_added_removed_or_changed_is_named(tmp_path):
+    root, manifest = make_repo(tmp_path)
+    lists, rule = root / "dataset" / "lists.yaml", root / "dataset" / "shapes.yaml"
+    assert check_build.check_inputs(root, manifest, [lists]) == []
+    lists.write_bytes(b"L2\n")
+    rule.write_bytes(b"R\n")
+    assert [e.split(": ")[1].split(" ")[0] for e in check_build.check_inputs(root, manifest, [lists, rule])] == ["read", "changed"]
+    assert ["not read by the build" in e for e in check_build.check_inputs(root, manifest, [])] == [True]
+
+
+def test_a_manifest_left_uncommitted_fails(tmp_path):
+    root, _manifest = make_repo(tmp_path)
     git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t"]
     subprocess.run(git[:3] + ["init", "-q"], check=True)
+    assert "not in git" in check_build.check_committed(root)[0]
     subprocess.run(git + ["add", "-A"], check=True)
     subprocess.run(git + ["commit", "-q", "-m", "bless"], check=True)
     assert check_build.check_committed(root) == []
-    (coreset / "c9-x.timeline.yaml").write_text("re-derived\n")
+    (root / "dataset" / "build.manifest.json").write_text("{}")
+    assert "differs from the committed one" in check_build.check_committed(root)[0]
     (root / "dataset" / "build.manifest.json").unlink()
-    errors = check_build.check_committed(root)
-    assert [e.split(":")[0] for e in errors] == ["dataset/build.manifest.json",
-                                                 "dataset/timelines/coreset/c9-x.timeline.yaml"]
-    assert "missing" in errors[0] and "the build wrote a file that differs" in errors[1]
+    assert "missing" in check_build.check_committed(root)[0]

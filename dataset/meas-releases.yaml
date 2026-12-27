@@ -839,6 +839,42 @@ campaigns:
         - {name: meas-interactive-code-terminal-r97-full-52058161013.zip, sha256: 9752872d49e9d0adfb6bb1c41461b4db7eef5c82f95fbe7e879b9b8b4ea11e30}
         - {name: meas-interactive-code-terminal-r98-full-52058161013.zip, sha256: 4466cdb54c9cba7056f63c0cffdc0e43852c8ac36451d8e97b95759735fec07e}
         - {name: meas-interactive-code-terminal-r99-full-52058161013.zip, sha256: a3dfa9d9890375df024cb7907209235edf93363a56d0ebc68d6b41fc31d4ca09}
+  meas-ci:interactive:2026-12-27b:
+    - release: meas-ci-interactive-2026-12-27b
+      url: https://github.com/logis11/LLM_driven_scheduling/releases/tag/meas-ci-interactive-2026-12-27b
+      assets:
+        - {name: gated-reports.zip, sha256: dc6a5c76219c9c409a74ff2592a9a8b9b90ba622ae80dafaf43d18f1ff2c18f6}
+        - {name: meas-interactive-code-terminal-typed-r11-full-52099740549.zip, sha256: 64e35923200a1677c8d37b6ce6e8c5f9713b128ef8b155a3056e37affcfc1eea}
+        - {name: meas-interactive-code-terminal-typed-r118-full-52108435180.zip, sha256: d37d5cc12a98b82f37c80189c180a0c33c27dc04e43dbe1f97c5e74bed151996}
+        - {name: meas-interactive-code-terminal-typed-r12-full-52099740549.zip, sha256: fd0d83a199447261512774d2767165d585fda3b0f1aa89ade2ea9a1bc5431151}
+        - {name: meas-interactive-code-terminal-typed-r139-full-52108435180.zip, sha256: 2c35ef161fc9ad4f550afd402d67679ffe55f50adbda572986e3cbd2f1fd8417}
+        - {name: meas-interactive-code-terminal-typed-r17-full-52099740549.zip, sha256: 0bc8481e79e0394bc525abb470f196e390f46e1a6a9269aff5cb4109a982f4d9}
+        - {name: meas-interactive-code-terminal-typed-r18-full-52099740549.zip, sha256: 615db7af1066be0711bcb66df71e0ab5b80d83b825d1c4fd0cfc41ef42a4de5d}
+        - {name: meas-interactive-code-terminal-typed-r194-full-52108435180.zip, sha256: 3dcfb803164358cec9dcf414a9cf9dda0a8167ccfbd8c62bfbb11e57fd8e0c19}
+        - {name: meas-interactive-code-terminal-typed-r2-dry-52098768713.zip, sha256: e49bb146f656baefbf92114736b2419688e6eaa11e4bd241497b04ca46fec5e6}
+        - {name: meas-interactive-code-terminal-typed-r2-full-52099740549.zip, sha256: 3e320c21db6035644c8f1bd3f494d9a86ef73201ea9adaf4678fdcf150f58e64}
+        - {name: meas-interactive-code-terminal-typed-r216-full-52108435180.zip, sha256: d8534db6966e5f8ab35e4086c942ce9f92c8d630aaf9f329edb8b4dd5a47079b}
+        - {name: meas-interactive-code-terminal-typed-r241-full-52108435180.zip, sha256: dcd2f792ddf7438a519c28c71998907f940fb19b5979fa5e18a1013a099c067b}
+        - {name: meas-interactive-code-terminal-typed-r268-full-52108435180.zip, sha256: 819f8017b0680a93b0fbc55c3d790187054c8d9d08ef1fbb29be10376d0074a4}
+        - {name: meas-interactive-code-terminal-typed-r27-full-52099740549.zip, sha256: 239ce4ca023b7f924928500ecd616b206783e4c6026da201f14aad7dc96f2741}
+        - {name: meas-interactive-code-terminal-typed-r28-full-52099740549.zip, sha256: 2fccd920dc1786f1c1e58fba047c4a8a04232afda0e2d17a205d17ab3cb8129b}
+        - {name: meas-interactive-code-terminal-typed-r296-full-52108435180.zip, sha256: 988ed150e50a0db07c450f08a648872167c057cbc32a858d58bcec0cff646a22}
+        - {name: meas-interactive-code-terminal-typed-r3-full-52099740549.zip, sha256: 9ea8bfc150d7c84f8f61ee4114520bca4de7bb22503aaea38a7bcd5997d1fba8}
+        - {name: meas-interactive-code-terminal-typed-r311-full-52108435180.zip, sha256: 545d2d786a033be678651b0fc38e2d894d413613937952ba8994abb4912f2bb1}
+        - {name: meas-interactive-code-terminal-typed-r32-full-52099740549.zip, sha256: b76aef762ebdf027014f26c034d94fe76fa89783d40ec171dc8b47a8cbd29b3d}
+        - {name: meas-interactive-code-terminal-typed-r33-full-52099740549.zip, sha256: 82055979dd1c98676d541955bcf3260cdaf0c8b495c7e94ce703c8a7f9d3f57f}
+        - {name: meas-interactive-code-terminal-typed-r344-full-52118745188.zip, sha256: 05f0c247d5c025ab119a58ff8487afbb21ef953817f30d0f5e5c34f487c03873}
+        - {name: meas-interactive-code-terminal-typed-r36-full-52108435180.zip, sha256: e830b5841c94da6410afa17f191d4b775e8079bc34bd75cbed2f6c8cb30cc669}
+        - {name: meas-interactive-code-terminal-typed-r399-full-52118745188.zip, sha256: a3fdb543b769666feefc3050e803adb99eeaff86562d2b0de6feef776c881049}
+        - {name: meas-interactive-code-terminal-typed-r4-full-52099740549.zip, sha256: 61a31e2fb26586583e934562c969dc76b20906e8d4b4a84ed2d1fa2bbc771644}
+        - {name: meas-interactive-code-terminal-typed-r45-full-52108435180.zip, sha256: bef9d16f2115bd8bad9f9bf7a8720b0502bb29430970c0d3d5cf88fe9b41229b}
+        - {name: meas-interactive-code-terminal-typed-r479-full-52118745188.zip, sha256: 32c2a84e6c0e5897ddb8beb9d8e66345b57bdb8454369e03468047563e691ffe}
+        - {name: meas-interactive-code-terminal-typed-r592-full-52118745188.zip, sha256: 2b877f31bc45d8d032713029506e227fbe045f609fc3406a339f16fa5f065464}
+        - {name: meas-interactive-code-terminal-typed-r6-full-52099740549.zip, sha256: ea7ac74f5f920c3b8793a5afee61c1c0d2b8894e2e566e6a770ce75133b277a8}
+        - {name: meas-interactive-code-terminal-typed-r644-full-52118745188.zip, sha256: c3502c5262a5c205561f3fae5265b2fab06767262b4444d99c46b14c9bbc68e0}
+        - {name: meas-interactive-code-terminal-typed-r714-full-52120061965.zip, sha256: 08b05da46ee916c74c90aed136710bd16633b2953a8f8d2ebaeda5d3136dc2f8}
+        - {name: meas-interactive-code-terminal-typed-r79-full-52108435180.zip, sha256: 1f9e3ab0224f41a16958e283b55e7825ea559b85ea29d7403ef2b19a6ee7e1e9}
+        - {name: meas-interactive-code-terminal-typed-r84-full-52108435180.zip, sha256: b27e86ef6320f56d872ca7ef9ba40bd614c1a5c93bc95c50877bd4f308359363}
   meas-ci:playback:2026-09-18:
     - release: meas-ci-2026-09-18
       url: https://github.com/logis11/LLM_driven_shceduling/releases/tag/meas-ci-2026-09-18

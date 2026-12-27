@@ -37,11 +37,26 @@ from .timeline import Timeline
 from .units import parse_us
 
 DATASET = pathlib.Path(__file__).resolve().parents[2]
+SET = "shapes"
 LEVELS = ("alone", "open")
 LABEL = {"waited for": "waited", "can be put off": "put off"}
 
 Situation = collections.namedtuple("Situation", "front starts")   # `starts`: each a tuple of entries, in order
 File = collections.namedtuple("File", "id situation level")
+
+
+GOES_ON = ("RUN", "WAKE", "EXIT")   # the ops a task does not block in
+
+
+def program_stops(program, children=None):
+    """How many times a task starts or blocks, at most: its own start and every op it can block in, and its
+    children's."""
+    counts = program.counts if isinstance(program, Program) else collections.Counter(op["op"] for op in program)
+    return 1 + sum(n for op, n in counts.items() if op not in GOES_ON) + sum(program_stops(c["program"]) for c in children or ())
+
+
+def stops(builds):
+    return sum(program_stops(b.program, b.spawn_table) for b in builds)
 
 
 class Composer:
@@ -149,8 +164,8 @@ class Composer:
         return out
 
     def work(self, task, seed):
-        """{cpu, blocks, until} of a job, µs: its CPU, the most its SLEEPs can add to its end, and the latest time it
-        waits for."""
+        """{cpu, blocks, until, stops} of a job: its CPU, the most its SLEEPs can add to its end and the latest time it
+        waits for, µs, and how many times a task of it starts or blocks."""
         full = {**task, "arrive": 0, "depart": None, "count": 1, "process_names": {}}
         timeline = types.SimpleNamespace(seed=seed, input=[], operations=[], duration_us=1, tasks=[])
         spec = compiler.replay_spec(self.library, full)
@@ -163,7 +178,20 @@ class Composer:
         (b,), _ = compiler._compile_instance(timeline, self.library, full, task["id"], "single", [])
         # one task and the children it forks: every SLEEP counted
         blocks = b.program.slept + sum(op["us"] for c in b.spawn_table or () for op in c["program"] if op["op"] == "SLEEP")
-        return {"cpu": b.demand_us, "blocks": blocks, "until": 0}
+        return {"cpu": b.demand_us, "blocks": blocks, "until": 0, "stops": stops([b])}
+
+    def replayed_jobs(self, situation, seed):
+        """[(its CPU and blocks, µs, its id, its repeat's asset)] for each job that replays a recorded repeat."""
+        out = []
+        for entry in (e for s in situation.starts for e in s):
+            e = self.lists[entry]
+            task = {"archetype": e["library"][0], "bind": e["bind"]}
+            spec = compiler.replay_spec(self.library, task)
+            if spec is not None:
+                asset = thread_replay.batch_repeat(types.SimpleNamespace(seed=seed), task, entry, spec[0])
+                work = thread_replay.job_work(asset, spec[0]["threads"].get("blocks"))
+                out.append((work["cpu"] + work["blocks"], entry, asset["name"]))
+        return out
 
     def focus(self, situation, jobs, end):
         """The focus intervals: the application in front but for a stay at each window an action takes place in, or with
@@ -231,10 +259,10 @@ class Composer:
             "focus": focus,
             "operations": self.operations(situation.front, focus)}
 
-    def behind_cpu(self, doc, end):
-        """The CPU, µs, the applications of a document release over the file."""
-        timeline = self.parse(doc)
-        total = 0
+    def applications_work(self, timeline):
+        """(the CPU, µs, the applications of a timeline release over the file, how many times a task of them starts or
+        blocks)."""
+        cpu = stopped = 0
         for task in timeline.tasks:
             if task["depart"] is None:
                 continue
@@ -242,28 +270,58 @@ class Composer:
             if spec is None:
                 for n in range(1, task["count"] + 1):
                     iid = task["id"] if task["count"] == 1 else f"{task['id']}.{n}"
-                    total += sum(b.demand_us for b in compiler._compile_instance(timeline, self.library, task, iid, "single", [])[0])
+                    builds, _ = compiler._compile_instance(timeline, self.library, task, iid, "single", [])
+                    cpu += sum(b.demand_us for b in builds)
+                    stopped += stops(builds)
                 continue
             slices = thread_replay.task_slices(timeline, task, task["id"], spec[0])
-            total += thread_replay.slices_cpu(slices, end)
-        return total
+            spent, blocks = thread_replay.slices_work(slices, timeline.duration_us)
+            cpu += spent
+            stopped += blocks
+        return cpu, stopped
 
-    def compose(self, file):
-        """The file's document, as long as its last job can take: on one lane that is never idle while a thread is
-        runnable, the jobs are done by the lead-in's end — or the latest time one of them waits for — and their CPU,
-        the most their blocks add and all the CPU the applications release in the file."""
+    def end_bound(self, jobs, cpu, stopped):
+        """By when the jobs of a file have ended under every policy that leaves no runnable thread waiting beside an
+        idle lane, µs, `cpu` the CPU released in the file and `stopped` how many times a task in it starts or blocks:
+        the lead-in — or the latest time a job waits for, where that is later — and after it the most the jobs' blocks
+        add, all the CPU, and the lane time of the context switches. The lane goes to another thread when one blocks,
+        when one wakes, or when one has used its slice."""
+        run = self.rule["run"]
+        switches = 2 * stopped + cpu // run["base_slice_us"] + 1
+        return max([self.lead_in] + [w["until"] for _t, w in jobs]) + sum(w["blocks"] for _t, w in jobs) \
+            + cpu + run["context_switch_us"] * switches
+
+    def compose(self, file, least=0):
+        """The file's document, as long as its last job can take (decision 9): a whole second its bound fits in, found
+        from below, as what the applications release grows with the length, and `least` or more, µs. How many times
+        the applications' tasks block is counted before they are joined into programs, within a fraction of a percent
+        of the compiled file's, so the length is settled by `verify`: a file it fails is composed again a second
+        longer (compile.py)."""
         jobs = self.jobs(file, self.seed(file.situation))
         if not jobs:
             return self.document(file, jobs, parse_us(self.rule["alone"]))
-        base = max([self.lead_in] + [w["until"] for _t, w in jobs]) + sum(w["cpu"] + w["blocks"] for _t, w in jobs)
+        cpu, stopped = sum(w["cpu"] for _t, w in jobs), sum(w["stops"] for _t, w in jobs)
         whole = lambda us: math.ceil(us / 1e6) * 1_000_000
-        end = whole(base)
+        end = max(whole(self.end_bound(jobs, cpu, stopped)), least)
         while True:
             doc = self.document(file, jobs, end)
-            need = whole(base + self.behind_cpu(doc, end))
+            more = self.applications_work(self.parse(doc))
+            need = whole(self.end_bound(jobs, cpu + more[0], stopped + more[1]))
             if need <= end:
                 return doc
             end = need
+
+    def verify(self, file, canonical, report):
+        """What a compiled file breaks of decision 9: its length against the bound read off its own programs."""
+        jobs = self.jobs(file, self.seed(file.situation))
+        if not jobs:
+            return []
+        stopped = 0
+        for e in canonical["events"]:
+            if e["op"] == "arrive":
+                stopped += program_stops(e["program"], e.get("spawn_table"))
+        bound, length = self.end_bound(jobs, report["demand_us"], stopped), canonical["meta"]["duration_us"]
+        return [] if bound <= length else [f"{file.id}: its jobs can end at {bound} us, past its {length} us"]
 
     def parse(self, doc):
         text = self.text(doc)
@@ -272,12 +330,13 @@ class Composer:
 
     @staticmethod
     def path(file_id):
-        return f"dataset/timelines/shapes/{file_id}.timeline.yaml"
+        """Where compile.py writes the file's timeline when it is asked for it."""
+        return f"dataset/build/{SET}-single/{file_id}.timeline.yaml"
 
     @staticmethod
     def text(doc):
         """The document as the timeline file it is, its times in µs."""
-        lines = [f"# {doc['meta']['id']} — composed by dataset/tools/compose.py from dataset/shapes.yaml and dataset/lists.yaml; times in µs"]
+        lines = [f"# {doc['meta']['id']} — composed by dataset/tools/wlc/compose.py from dataset/shapes.yaml and dataset/lists.yaml; times in µs"]
         flow = lambda v: json.dumps(v, ensure_ascii=False)
         lines.append(f"meta: {flow(doc['meta'])}")
         for track in ("tasks", "input", "focus", "operations"):

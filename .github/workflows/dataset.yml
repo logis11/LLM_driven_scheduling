@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths-ignore: [.github/campaign.json, .github/campaign-background.json]   # a campaign trigger push starts the measurement only
   pull_request:
-  workflow_dispatch:    # one run on a branch compiles its blessed manifests on Linux (9.18)
+  workflow_dispatch:
 
 jobs:
   dataset:
@@ -16,7 +16,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r dataset/tools/requirements.txt
+      - uses: actions/cache@v4         # the per-thread streams, 3.5 GB, fetched from their releases once a registry
+        with:
+          path: dataset/threads
+          key: threads-${{ hashFiles('dataset/thread-streams.yaml') }}
+      - run: python dataset/tools/fetch_streams.py
       - run: make -C dataset lint
-      - run: make -C dataset dataset
-      - run: make -C dataset test      # the coreset fixture reads the build just written (9.18)
-      - run: make -C dataset check     # the manifest reproduces; build/ equals it
+      - run: make -C dataset test
+      - run: make -C dataset check         # the manifest's inputs are the tree's
+      - run: make -C dataset check-files SAMPLE=12 JOBS=2   # a drawn part of the files reproduces the manifest

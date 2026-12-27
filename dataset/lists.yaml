@@ -47,8 +47,8 @@ applications:
 
   - id: code
     program: Visual Studio Code
-    library: [code-editor, code-editor-build-output]   # the second while a build prints in its built-in terminal, no key typed
-    measurement: "meas-ci:interactive:2026-09-25, meas-ci:interactive:2026-12-27"
+    library: [code-editor, code-editor-build-output]   # the second while a build prints in its built-in terminal
+    measurement: "meas-ci:interactive:2026-09-25, meas-ci:interactive:2026-12-27, meas-ci:interactive:2026-12-27b"
     desktop_record: [app-code-editor-dock-first, app-code-editor-dock-second, app-code-editor-dock-focus, app-code-as-harness, job-build-editor-a, job-build-editor-b]
     compared: differs     # copilot-runtime and dconf on the desktop alone; 1.151.1 against the measured 1.138.0
     table_carries: measurement

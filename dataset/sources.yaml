@@ -53,6 +53,30 @@ sources:
       dataset/tools/stimulus/build_streams.py from the files listed in
       dataset/tools/meas/probe/swell-ulog-files.json.
 
+  # ---- how often an operation recurs in use (dataset/shapes.yaml, 14.9 decision 16) ----
+
+  karagiannis-www09:
+    type: scholarly
+    notes: >-
+      Median mails sent per user per day, about 8, Exchange server logs of
+      over 100,000 employees over three months. The numerator of the mail
+      send's rate; the paper gives no time in the client.
+
+  mark-chi16:
+    type: scholarly
+    notes: >-
+      Time a day on e-mail, almost an hour and a half, computer logging of 40
+      information workers over 12 workdays. The denominator of the mail
+      send's rate.
+
+  lafreniere-uwtr09:
+    type: scholarly
+    notes: >-
+      Command logs of 211 users of the instrumented GIMP: Unsharp Mask outside
+      the 20 most invoked commands, the 20th invoked 4,192 times over 4,198
+      sessions of 16 active minutes on average. An upper bound of the
+      filter's rate, 3.7 an hour, taken as the value.
+
   # ---- behavior parameters (Role B) --------------------------------------
 
   lavd-ossna24:

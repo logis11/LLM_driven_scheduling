@@ -1,6 +1,6 @@
 # dataset/thread-streams.yaml — where the per-thread streams of the replayed entries are kept (13.3 spec,
-# decision 13): for each entry the GitHub release holding its streams, the raw campaign they are folded from
-# (`source`, a dataset/meas-releases.yaml tag) and each asset's name, SHA-256 and size, with every thread key of
+# decision 13): for each entry the GitHub release holding its streams, the raw campaign or campaigns they are folded
+# from (`source`, a dataset/meas-releases.yaml tag or a list of them) and each asset's name, SHA-256 and size, with every thread key of
 # the entry's repeats (`keys`) and the processes its steady phases list (`lasting`, 13.3 D41). Written by
 # `dataset/tools/fetch_streams.py --register` from dataset/tools/meas/thread_fold_in.py's output; read by the same
 # tool, which fetches each asset into dataset/threads/ and verifies it, and by the compiler, which pins each stream
@@ -1733,186 +1733,426 @@ entries:
     source: meas-ci:interactive:2026-09-25
   code-editor-build-output:
     assets:
-    - bytes: 7338798
+    - bytes: 7482966
       name: threads-code-editor-build-output-r01.json.gz
       phases:
+        idle: 120002288
         play: 1453383470
       repeat: 1
-      sha256: 6a0e375073f4aa4c3a2cc231f9bde3b978b82824df925ae7e99922ca6b0b5773
-    - bytes: 7607247
+      sha256: fd97fe28dd1534b788deee73f879525ddd34bf8cbe0cc21e518342137ad80c30
+    - bytes: 7747581
       name: threads-code-editor-build-output-r02.json.gz
       phases:
+        idle: 120002625
         play: 1525108915
       repeat: 2
-      sha256: 0860d816c63e6a818c91dca836f1678a255174c41888e58ad504ed447de590db
-    - bytes: 7209989
+      sha256: b640d41a59b6382ca19a52bbde750a3b6bedafb223d0e2714e0322dfed4b4902
+    - bytes: 7351395
       name: threads-code-editor-build-output-r03.json.gz
       phases:
+        idle: 120002510
         play: 1427790849
       repeat: 3
-      sha256: ae301039bc411b9193a34ce1531aadb2d36bcc2315c4bb859883f8973810bfa3
-    - bytes: 7488228
+      sha256: 5600abb1c126c250001c33b413e496054cde536b8fed12b747b2efc133d8293d
+    - bytes: 7624540
       name: threads-code-editor-build-output-r04.json.gz
       phases:
+        idle: 120002423
         play: 1478630208
       repeat: 4
-      sha256: 3b0ca7d83e8ffb6a779f1e7aae645fd040abc994a0aa52d07f3f368bd0461f2c
-    - bytes: 7599419
+      sha256: 8d582e443f8a5ccc4b0ee3c287356a6a51adaf06562ced1f459a7966c68a2514
+    - bytes: 7739548
       name: threads-code-editor-build-output-r05.json.gz
       phases:
+        idle: 120002437
         play: 1511069020
       repeat: 5
-      sha256: 0d1d817ab6ceb14fc7b964421d0f8cd1c45de8bc385d6769ebd4301988e78a19
-    - bytes: 7624367
+      sha256: 3b208a579c176438eb8d8945c9c67b34de5d0eba6b59f866fe120fd445ca3f0d
+    - bytes: 7764597
       name: threads-code-editor-build-output-r06.json.gz
       phases:
+        idle: 120002707
         play: 1552695462
       repeat: 6
-      sha256: b16bf0f1107b90a368c9e140a4569600c1bf2252cfc256897448125e5db7b16e
-    - bytes: 7129003
+      sha256: 4473ed03481255bff995a8ba1f09be69eccc70f57f1d944091f4f4baaaf34039
+    - bytes: 7271464
       name: threads-code-editor-build-output-r07.json.gz
       phases:
+        idle: 120002275
         play: 1390768595
       repeat: 7
-      sha256: bb0d7acf72e70de3caa509cfeff59551d293ff4fd3e317f5d56c3ff47da0e19d
-    - bytes: 7494911
+      sha256: cbba12193e9b204d2b2f68226fbf72dee769478cbacfc495edec6dd87affd387
+    - bytes: 7631662
       name: threads-code-editor-build-output-r08.json.gz
       phases:
+        idle: 120002610
         play: 1517464521
       repeat: 8
-      sha256: 08708dc389a070be64ede42b83ce6c9fda0cc06c1c1960f0cebc58f8be28ba96
-    - bytes: 7309653
+      sha256: 0e5e23793c048608dda7504db29200fb2fc11659c67080a229776bdbb23ac7c5
+    - bytes: 7457197
       name: threads-code-editor-build-output-r09.json.gz
       phases:
+        idle: 120002511
         play: 1440001729
       repeat: 9
-      sha256: 1e2a971bdcea199dfc79bd4010b2eee9c65255142ac0263faa28987e28b99733
-    - bytes: 7320253
+      sha256: 1377026baa881dfa26a6c7ad834768141508fa6615cab64dc7c7223ddf7901b8
+    - bytes: 7463784
       name: threads-code-editor-build-output-r10.json.gz
       phases:
+        idle: 120002436
         play: 1452202620
       repeat: 10
-      sha256: b68f74f67e3cea48c8ef964d73d748c668d4b40b6e4cb63a0492902b13bea04f
-    - bytes: 7225140
+      sha256: 85e1ed0c2f1a0ade5f5e3da5be2df47738528455327db2cc30a214d210502226
+    - bytes: 7370812
       name: threads-code-editor-build-output-r11.json.gz
       phases:
+        idle: 120002621
         play: 1427412836
       repeat: 11
-      sha256: 3621420b60dae46ae7c4d62c89149ca3688402f38a53f7317dd7a55a390f0685
-    - bytes: 7691315
+      sha256: 3f1e884c8db875afd5848b182bfe440f035cbb5813eaeada6ef341d0fbc50d6f
+    - bytes: 7838540
       name: threads-code-editor-build-output-r12.json.gz
       phases:
+        idle: 120002830
         play: 1557100289
       repeat: 12
-      sha256: a055063fb512fdc2efed8837733a014c72e6036b46897e0f1b97a963f26c4415
-    - bytes: 7637337
+      sha256: 363ea18ec45d5bc8c6091a872eed94d07fdbbfff78169e542e426cc4b70f149d
+    - bytes: 7774314
       name: threads-code-editor-build-output-r13.json.gz
       phases:
+        idle: 120002647
         play: 1542084900
       repeat: 13
-      sha256: 4d8df5107f935ce1e820c1fc8fe2095aefab7f4410bfa6472450dbb38e62e7b8
-    - bytes: 7335256
+      sha256: df6e086241612e7d9515ba4d82589b5d5feebdc6b205791f197a9564acd4cf41
+    - bytes: 7478390
       name: threads-code-editor-build-output-r14.json.gz
       phases:
+        idle: 120002315
         play: 1433004229
       repeat: 14
-      sha256: 6378d1353b993f0923fe567d525d2d7a032ae9016f71eb2010e575f584471d71
-    - bytes: 7344524
+      sha256: 2750544d6e21fccafadb794d84c9647c98def5c8a214c91595cd1b7f768ed20d
+    - bytes: 7487916
       name: threads-code-editor-build-output-r15.json.gz
       phases:
+        idle: 120002386
         play: 1442815370
       repeat: 15
-      sha256: 9194c0894ff9ef6cf3468222ad74fd6d964261138bf603c092ed55b6dec7433c
-    - bytes: 7240951
+      sha256: 59685510ff6682dd6595e4e7ef75953f7919ec805e2ac09932f9c0aa3893cee5
+    - bytes: 7384027
       name: threads-code-editor-build-output-r16.json.gz
       phases:
+        idle: 120002543
         play: 1443216876
       repeat: 16
-      sha256: fc84f95f3c5c1ee471ac058374c617f13764ec840879e093f1b93e837456e3d6
-    - bytes: 8002047
+      sha256: ac47666c4212240aac048b769b1ad1dd34c1babc09cebda18c1877b6e80d453e
+    - bytes: 8141963
       name: threads-code-editor-build-output-r17.json.gz
       phases:
+        idle: 120003291
         play: 1604768374
       repeat: 17
-      sha256: 11943e67f47ec27f8e0304066e4609bc6faab067a9002ce64df54e4bfc727442
-    - bytes: 7163392
+      sha256: 370276167628ef970055219fb2cbb7351e3957a06d600e9b78c99542cffe4d9b
+    - bytes: 7302090
       name: threads-code-editor-build-output-r18.json.gz
       phases:
+        idle: 120002606
         play: 1430406100
       repeat: 18
-      sha256: 829db79f267a3c54568b33191d64a8664900f2fdef4b152b47276b1cca4ca910
-    - bytes: 7311626
+      sha256: 9c2988391072529d4797592b341fb552a747f9bfedd91b8154bea0164570def2
+    - bytes: 7455326
       name: threads-code-editor-build-output-r19.json.gz
       phases:
+        idle: 120002660
         play: 1453236992
       repeat: 19
-      sha256: e8300e48494d82cd32bfc0930354beb1f899c418c4ac796a0f0c2338151f2fc6
-    - bytes: 7318927
+      sha256: bda8052aad78a034f6cd57ccbbb7acb24c6397c132c0810d9e95f233c75dfaf5
+    - bytes: 7456732
       name: threads-code-editor-build-output-r20.json.gz
       phases:
+        idle: 120002510
         play: 1458411084
       repeat: 20
-      sha256: 721d199c55c0be137b1991b7a56a96b629f9944ce5fefa9b204f9b80dfe74e67
-    - bytes: 7307016
+      sha256: 726554391e460e9ac48861ddcfad4c569ff34e0daa022164cd06c4b854ec8564
+    - bytes: 7446572
       name: threads-code-editor-build-output-r21.json.gz
       phases:
+        idle: 120002763
         play: 1440230487
       repeat: 21
-      sha256: a20d946b85b27f5d370fd74740f14b247d0d8c2dba4386fff3b2637ccaa8b72e
-    - bytes: 7244954
+      sha256: b52c662e4eca70aa18e849d9816f72b7fa8af46c36b5ac409bb40a78fb1b5bcf
+    - bytes: 7388201
       name: threads-code-editor-build-output-r22.json.gz
       phases:
+        idle: 120002458
         play: 1425408970
       repeat: 22
-      sha256: aab1b1c20de05c12b84f3276675ddba6d2dddb7d9496b62e8fc995b6f261cb5d
-    - bytes: 7358880
+      sha256: 9d05569fb1b087d02e4a6dc572ad9b3eda5a0c150c4b230938ed3b3ec5362277
+    - bytes: 7500472
       name: threads-code-editor-build-output-r23.json.gz
       phases:
+        idle: 120002443
         play: 1451831145
       repeat: 23
-      sha256: aebef60d6f34705916d29904b87a67df37e55a1db65ccfa03447cac3895b3720
-    - bytes: 7489275
+      sha256: 058f4e819f85c096c70c9de4a5652762b061725fa5bd9432f19fc99fa0926c7f
+    - bytes: 7638211
       name: threads-code-editor-build-output-r24.json.gz
       phases:
+        idle: 120002518
         play: 1494477292
       repeat: 24
-      sha256: 44fe06e86c8a6310cb31f124ef8258ce962893fb132b97ba4921a44921cabfb2
-    - bytes: 7278043
+      sha256: 6282331e066ee2885376a8e07a9674b7b5294283b1319c0a57ad0a614d19c43f
+    - bytes: 7421177
       name: threads-code-editor-build-output-r25.json.gz
       phases:
+        idle: 120002822
         play: 1444021180
       repeat: 25
-      sha256: 077f29f1d4eb0dc0a8712700155a34d5615da9fc50d5e77d91856883e14bb643
-    - bytes: 7204301
+      sha256: a66631c247f9f18da838eff66c9b312a646422f94c5991e51d981ab053cc097c
+    - bytes: 7349977
       name: threads-code-editor-build-output-r26.json.gz
       phases:
+        idle: 120002459
         play: 1428780365
       repeat: 26
-      sha256: 77a736700d68471ba2710095e5291909925ba97f815e0497299a56f9cea3c9ef
-    - bytes: 7341201
+      sha256: 0dcd52bf3b34ea445ef76f06935cf83e58ca2cc34918f903d4002db599efd71c
+    - bytes: 7482178
       name: threads-code-editor-build-output-r27.json.gz
       phases:
+        idle: 120002530
         play: 1462810365
       repeat: 27
-      sha256: aa7574e155c806889d5f54a8af9de8af0bde8ee28db8bf1ddc6b2e36d7184012
-    - bytes: 7236636
+      sha256: cfa10c6abe9eb97bd6d4bf7daeb99e0056041c1d2a73b727428eefa3b3a87be5
+    - bytes: 7372470
       name: threads-code-editor-build-output-r28.json.gz
       phases:
+        idle: 120002408
         play: 1447422876
       repeat: 28
-      sha256: 2270c59c96bd81a2e6731801de859093e0b8f222c390b7811b6bebc21b8589c5
-    - bytes: 8044057
+      sha256: 35b9442dae5e782306e9d99088aec6fab849c001a165ed49eac15f0eeace9a75
+    - bytes: 8190706
       name: threads-code-editor-build-output-r29.json.gz
       phases:
+        idle: 120002979
         play: 1619978322
       repeat: 29
-      sha256: 63448c238e2d80ea25b9a5af9f119e434a1a78cfd87b3402d3037c0aa6256d3f
-    - bytes: 7538158
+      sha256: 98be11d3bb4a0af385a611a8023a77ec3dbc7d0dd657eb043fde9d5b29fb8299
+    - bytes: 7676815
       name: threads-code-editor-build-output-r30.json.gz
       phases:
+        idle: 120002702
         play: 1532100589
       repeat: 30
-      sha256: c38facac2bda2e94501954da63264c4c4b53de9f77ce79f87a61dfb220839975
+      sha256: ba63d2f7f34ef2977420d9aa27aeaf4259c2a31406e19b390a3efc9dd03b5171
+    - bytes: 25069159
+      name: threads-code-editor-build-output-r31.json.gz
+      phases:
+        driven: 605002419
+        driven-build: 1491771013
+      repeat: 31
+      sha256: 4f13952b90087723459eee46a9efe01d297f452a75442aef5a99f64e498f6d02
+    - bytes: 22838872
+      name: threads-code-editor-build-output-r32.json.gz
+      phases:
+        driven: 605002370
+        driven-build: 1447149284
+      repeat: 32
+      sha256: 9c0c646004ab66e1b62b7a1c34cf5511c595553dcc7de8b2659a3a23dfb819ef
+    - bytes: 21282872
+      name: threads-code-editor-build-output-r33.json.gz
+      phases:
+        driven: 605002615
+        driven-build: 1518397252
+      repeat: 33
+      sha256: 602ea8412cf604052d6bee8548667efd0f85661a8731748f2b3b367a15aa74bb
+    - bytes: 20898298
+      name: threads-code-editor-build-output-r34.json.gz
+      phases:
+        driven: 605002451
+        driven-build: 1528816655
+      repeat: 34
+      sha256: d432791c946eaf53be358e38a381aec0bbee2bb748fc08396f09f66ad7753e48
+    - bytes: 22158712
+      name: threads-code-editor-build-output-r35.json.gz
+      phases:
+        driven: 605002551
+        driven-build: 1488575635
+      repeat: 35
+      sha256: b337315252b135f82274855f5bac068a6a75f7199db652d8a175259844e8cb1d
+    - bytes: 22654729
+      name: threads-code-editor-build-output-r36.json.gz
+      phases:
+        driven: 605002588
+        driven-build: 1481568014
+      repeat: 36
+      sha256: 29343656af10182ed8ac9f8d08120eed696c87ea5212fd765f4ea346603e5889
+    - bytes: 20847029
+      name: threads-code-editor-build-output-r37.json.gz
+      phases:
+        driven: 605002490
+        driven-build: 1454151216
+      repeat: 37
+      sha256: 37c32dd0bfdf23973edac4f562e2c0e28e6d3bcd7b89b41baf83df666cb86734
+    - bytes: 23930726
+      name: threads-code-editor-build-output-r38.json.gz
+      phases:
+        driven: 605002721
+        driven-build: 1567631640
+      repeat: 38
+      sha256: 4671f5e00be2aaab45a30078d1ed6af42a06646a769b37a95bd3de12f06d992a
+    - bytes: 27109886
+      name: threads-code-editor-build-output-r39.json.gz
+      phases:
+        driven: 605002877
+        driven-build: 1544232674
+      repeat: 39
+      sha256: 9551059f5eae82954284dda75c3ef41c749f18778827b8ebc8e6230363c5ee09
+    - bytes: 26599073
+      name: threads-code-editor-build-output-r40.json.gz
+      phases:
+        driven: 605002515
+        driven-build: 1514003589
+      repeat: 40
+      sha256: 0c503d96e65ea6708d03dd8c93397df198934aa2bcd58fa94b085a19f4f2bf45
+    - bytes: 32574035
+      name: threads-code-editor-build-output-r41.json.gz
+      phases:
+        driven: 605002711
+        driven-build: 1588455880
+      repeat: 41
+      sha256: bc2f35f46952a69182e9ad1e140aba7476bba965391f58ec3698086c9a08a462
+    - bytes: 31906310
+      name: threads-code-editor-build-output-r42.json.gz
+      phases:
+        driven: 605002666
+        driven-build: 1522417960
+      repeat: 42
+      sha256: 6a4011843145762409578d0bff053688b2f204b47bd03dabcb1756f4ac1d5092
+    - bytes: 20731975
+      name: threads-code-editor-build-output-r43.json.gz
+      phases:
+        driven: 605002412
+        driven-build: 1514994544
+      repeat: 43
+      sha256: 11ca46fa4dc52d8aeb0b15bf010867c271c2539e6202576f76afad237d933ece
+    - bytes: 27369933
+      name: threads-code-editor-build-output-r44.json.gz
+      phases:
+        driven: 605002394
+        driven-build: 1489781385
+      repeat: 44
+      sha256: b44e09228b0063fd2ef8f2024ec362b4dcac4663aecf6fb6a5806e44992e68f8
+    - bytes: 28278403
+      name: threads-code-editor-build-output-r45.json.gz
+      phases:
+        driven: 605002524
+        driven-build: 1540228582
+      repeat: 45
+      sha256: 23e5a874a3daa839958a3090930b12bc27f5ba9ab10b6204ec9846f7699d8301
+    - bytes: 26954200
+      name: threads-code-editor-build-output-r46.json.gz
+      phases:
+        driven: 605002563
+        driven-build: 1496377916
+      repeat: 46
+      sha256: 39605fb03e17a83eeddb0e54eb3f496400fe2f9d42f074c9c2531eda287b1b3e
+    - bytes: 19973952
+      name: threads-code-editor-build-output-r47.json.gz
+      phases:
+        driven: 605002451
+        driven-build: 1464349729
+      repeat: 47
+      sha256: 0f205c3f3b84de655a4f82b1ea387a6a2456977dfc6facb8efb316676bc0d1a7
+    - bytes: 27294967
+      name: threads-code-editor-build-output-r48.json.gz
+      phases:
+        driven: 605002599
+        driven-build: 1566238050
+      repeat: 48
+      sha256: 82508aa6d7c0fea6eddf8294a55ceb0d2845b87f4b0b4783f0d99c90a4aacfc8
+    - bytes: 26110407
+      name: threads-code-editor-build-output-r49.json.gz
+      phases:
+        driven: 605002532
+        driven-build: 1472766145
+      repeat: 49
+      sha256: d889cc5aa9fd92187581a44fb288169ae671390fe31eee06bf968ab6d60c3464
+    - bytes: 24991125
+      name: threads-code-editor-build-output-r50.json.gz
+      phases:
+        driven: 605003014
+        driven-build: 1547005617
+      repeat: 50
+      sha256: 552638c84299e17d986a9dabd38aa2ed4d4b0f0617c2a41cbbb20ecb3f5d420c
+    - bytes: 28352960
+      name: threads-code-editor-build-output-r51.json.gz
+      phases:
+        driven: 605002444
+        driven-build: 1546633710
+      repeat: 51
+      sha256: 16146ce09a8e1ead8cbe80b0604fe0eaac83eff2dc428bb418c0cb7e70dd21ea
+    - bytes: 27145932
+      name: threads-code-editor-build-output-r52.json.gz
+      phases:
+        driven: 605002587
+        driven-build: 1532006329
+      repeat: 52
+      sha256: 1ee020fd1603a87cf0a037b05032a2bd6e595ce64feaa82e6c12befa7ab325f9
+    - bytes: 28041368
+      name: threads-code-editor-build-output-r53.json.gz
+      phases:
+        driven: 605002630
+        driven-build: 1520801062
+      repeat: 53
+      sha256: 857ad483fc064aadf32a48a1e3e5c97e4912f24ace0e632acb08813b0747bd43
+    - bytes: 20391730
+      name: threads-code-editor-build-output-r54.json.gz
+      phases:
+        driven: 605002575
+        driven-build: 1505388279
+      repeat: 54
+      sha256: d4a72180d92024131c2b4cc1c4259b8a28dacd008d68dd730488f9e84717d0a1
+    - bytes: 26944048
+      name: threads-code-editor-build-output-r55.json.gz
+      phases:
+        driven: 605002471
+        driven-build: 1497587669
+      repeat: 55
+      sha256: e19fa772d26883cbeaa81d2e518f9248a512b47f5be42f4fe2fabc5474fdcb10
+    - bytes: 26202946
+      name: threads-code-editor-build-output-r56.json.gz
+      phases:
+        driven: 605002620
+        driven-build: 1500973786
+      repeat: 56
+      sha256: 1e61df02ae52e84d5b773255379e004efbfc8fe71cb5b2262d2f39e0cdd8f3f6
+    - bytes: 27280600
+      name: threads-code-editor-build-output-r57.json.gz
+      phases:
+        driven: 605002452
+        driven-build: 1515988736
+      repeat: 57
+      sha256: 20bc77cad9036e337a525dfd331ca439b6354f9dab2b193c8bba31ae1c6c88e3
+    - bytes: 23126239
+      name: threads-code-editor-build-output-r58.json.gz
+      phases:
+        driven: 605002569
+        driven-build: 1506816631
+      repeat: 58
+      sha256: 6d26a7a6b8374e690444cb7b9a4cb04bac180cfb3a706c4ce83ebe09c90342d9
+    - bytes: 26961990
+      name: threads-code-editor-build-output-r59.json.gz
+      phases:
+        driven: 605002496
+        driven-build: 1480971443
+      repeat: 59
+      sha256: 72a24db0eb505a7d2e2d389a1add2a97e13ba0e81c1e4ff2a9b09329c74ec126
+    - bytes: 28562908
+      name: threads-code-editor-build-output-r60.json.gz
+      phases:
+        driven: 605009227
+        driven-build: 1510797438
+      repeat: 60
+      sha256: 8d1d4ff1649a327480618b2138de3b9d5e528f2995427dbb1eadd428e6e863f9
     keys:
     - - gpu-process
       - 0
@@ -2032,11 +2272,51 @@ entries:
       - 0
     - - main:tsse
       - 0
+      - DelayedTaskSche
+      - 0
+    - - main:tsse
+      - 0
       - ThreadPoolServi
+      - 0
+    - - main:tsse
+      - 0
+      - V8Worker
+      - 0
+    - - main:tsse
+      - 0
+      - V8Worker
+      - 1
+    - - main:tsse
+      - 0
+      - V8Worker
+      - 2
+    - - main:tsse
+      - 0
+      - code
+      - 0
+    - - main:tsse
+      - 1
+      - DelayedTaskSche
       - 0
     - - main:tsse
       - 1
       - ThreadPoolServi
+      - 0
+    - - main:tsse
+      - 1
+      - V8Worker
+      - 0
+    - - main:tsse
+      - 1
+      - V8Worker
+      - 1
+    - - main:tsse
+      - 1
+      - V8Worker
+      - 2
+    - - main:tsse
+      - 1
+      - code
       - 0
     - - main:typingsInstaller.js
       - 0
@@ -2058,6 +2338,10 @@ entries:
       - 0
       - DedicatedWorker
       - 0
+    - - renderer
+      - 0
+      - DedicatedWorker
+      - 1
     - - renderer
       - 0
       - PerfettoTrace
@@ -2082,6 +2366,14 @@ entries:
       - 0
       - ThreadPoolForeg
       - 4
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 5
+    - - renderer
+      - 0
+      - ThreadPoolForeg
+      - 6
     - - renderer
       - 0
       - ThreadPoolServi
@@ -2198,6 +2490,18 @@ entries:
       - 1
       - libuv-worker
       - 0
+    - - utility:node.mojom.NodeService
+      - 1
+      - libuv-worker
+      - 1
+    - - utility:node.mojom.NodeService
+      - 1
+      - libuv-worker
+      - 2
+    - - utility:node.mojom.NodeService
+      - 1
+      - libuv-worker
+      - 3
     - - utility:node.mojom.NodeService
       - 2
       - Chrome_ChildIOT
@@ -2359,9 +2663,11 @@ entries:
       - 0
     - - zygote
       - 1
-    release: threads-code-editor-build-output-2026-12-27
+    release: threads-code-editor-build-output-2026-12-27b
     repo: logis11/LLM_driven_scheduling
-    source: meas-ci:interactive:2026-12-27
+    source:
+    - meas-ci:interactive:2026-12-27
+    - meas-ci:interactive:2026-12-27b
   compositor-shell:
     assets:
     - bytes: 16766

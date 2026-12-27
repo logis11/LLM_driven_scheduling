@@ -38,7 +38,7 @@ apart:
       dpkg's frontend lock, held for the whole run: a typed `apt upgrade` waits for it without limit
       (apt-private/private-cmndline.cc:500-501, apt-pkg/deb/debsystem.cc:80-134), unattended-upgrade exits where it is
       taken (usr/bin/unattended-upgrade:2101-2109), and apt.systemd.daily ends before either stage where `apt-get check`
-      cannot take it (debian/apt.systemd.daily:384-387)
+      cannot take it (debian/apt.systemd.daily:383-387)
     references: [apt, unattended-upgrades]
   - first: [package-lists]
     second: [upgrade]
@@ -58,11 +58,17 @@ first_only: [index]
 
 # ---- the timing (decisions 9 to 11, 16) ----------------------------------------
 lead_in: 60s        # design (decision 10)
-stay: 9.1s          # the median time the focus stayed on one application, SWELL-KW (decision 11)
+stay: 9.1s          # the median time the focus stayed on one application, SWELL-KW (swell-icmi14; decision 11)
 alone: 600s         # design: a file with no job, one recorded driven phase's length
+
+# the run's two settings (docs/data-contracts.md §7), for the lane time the context switches of a file can take
+run: {base_slice_us: 700, context_switch_us: 2}
 
 # an operation's rate per hour of use (decision 16; _dev/research/jioh/task-14.9-the-eleven-shapes/search/operation-rates.md)
 operations:
-  chrome: {task: chrome, name: page-load, per_hour: 163.2}
-  thunderbird: {task: thunderbird, name: send, per_hour: 5.3}
-  gimp: {task: gimp, name: unsharp-mask, per_hour: 3.7}
+  # the median over sessions of SWELL-KW's page loads per hour of browser focus
+  chrome: {task: chrome, name: page-load, per_hour: 163.2, rate_source: [swell-icmi14]}
+  # a median of 8 mails sent a day over an hour and a half a day on mail: an estimate joining two studies
+  thunderbird: {task: thunderbird, name: send, per_hour: 5.3, rate_source: [karagiannis-www09, mark-chi16]}
+  # an upper bound taken as the value
+  gimp: {task: gimp, name: unsharp-mask, per_hour: 3.7, rate_source: [lafreniere-uwtr09]}

@@ -42,7 +42,7 @@ The last is in the dataset: 34 situations. In them the refresh's second half, un
 
 ## How long a file is (decision 9)
 
-A file ends at the smallest whole second by which its last job has ended under every policy that leaves no runnable thread waiting beside an idle lane:
+A file ends at a whole second by which its last job has ended under every policy that leaves no runnable thread waiting beside an idle lane:
 
 - the lead-in, or the latest time a job waits for where that is later;
 - the CPU of the jobs and of everything the applications release in the file;

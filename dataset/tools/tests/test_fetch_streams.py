@@ -54,3 +54,25 @@ def test_an_entry_s_lasting_processes_are_those_its_steady_phases_list(tmp_path)
             json.dump(body, f)
     entries = fs.register({}, "e", str(d), "t", "o/r", "c")
     assert entries["e"]["lasting"] == [["main", 0], ["zygote", 0]]
+
+
+def test_a_process_of_the_print_alone_is_no_lasting_one(tmp_path):
+    """14.9 spec, decision 12: where an editor's own states are recorded beside the phases a job prints in it, a
+    process those alone list is none of its lasting ones; an entry whose one phase is `play` keeps its."""
+    import gzip
+    import json
+
+    import fetch_streams
+
+    def write(entry, n, phases):
+        doc = {"repeat": n, "phases": {k: {"span_us": 1, "threads": [], "procs": [{"kind": p, "rank": 0} for p in procs]}
+                                       for k, procs in phases.items()}}
+        with gzip.open(tmp_path / f"threads-{entry}-r{n:02d}.json.gz", "wt") as f:
+            json.dump(doc, f)
+    write("ed", 1, {"idle": ["main"], "play": ["main", "script"]})
+    write("ed", 2, {"driven": ["main", "tab"], "driven-build": ["main", "script"]})
+    write("mpv", 1, {"play": ["mpv"]})
+    entries = {}
+    for entry in ("ed", "mpv"):
+        fetch_streams.register(entries, entry, str(tmp_path), "r", "o/r", "s")
+    assert entries["ed"]["lasting"] == [["main", 0], ["tab", 0]] and entries["mpv"]["lasting"] == [["mpv", 0]]

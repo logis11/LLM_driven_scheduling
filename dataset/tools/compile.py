@@ -1,47 +1,49 @@
 #!/usr/bin/env python3
-"""Compile every timeline to canonical form and write the build manifest.
+"""Compose and compile the dataset's files and write the build manifest (14.9 spec, decisions 4 and 15).
 
-Usage: compile.py [--check] [--jobs N] [--repo ROOT]
-  --check   recompile and fail if dataset/build.manifest.json would change
-            (an independent verification; the gate compares the manifest the
-            build wrote with the committed one — check_build.py; 9.22)
-  --jobs N  worker processes, one timeline each (default: the CPU count)
+Usage: compile.py [--jobs N] [--check] [--sample N] [--repo ROOT]
+       compile.py --only ID [--only ID …]
+  (no option)  every file the rule gives (wlc/compose.py) composed, compiled, linted and hashed, and
+               dataset/build.manifest.json written. No file is kept: together they are terabytes. A run that was
+               stopped goes on from dataset/build/progress.jsonl where the inputs are the same.
+  --check      fail where a file differs from dataset/build.manifest.json; writes nothing
+  --sample N   with --check: N files drawn by the hash of the committed inputs in place of all
+  --only ID    write the files named — a file's id or a pattern over them (`gimp--*--alone`) — into
+               dataset/build/shapes-single/, each with its report and its timeline, and hold them against the manifest
+  --jobs N     worker processes (default 5: the largest file takes some 3 GB to compile)
 
-Every artifact is written with its compile report beside it (`<id>.report.json`);
-the manifest pins both, and its `inputs` pin by content everything the compile
-reads besides the timelines: the library, the schema, the compiler's sources and
-the stimulus and launch streams (9.18 spec, decisions 5 and 8). Its `draws` name,
-per artifact, the recorded repeats each replayed entry replays (13.3 spec,
-decisions 11 and 12).
+The manifest pins, per file, the SHA-256 of the artifact, of the artifact without its `meta` (`bodies`: what is left
+the same when only the library's hash moves) and of its compile report; its demand, its length and its size; and in
+`draws` the recorded repeats each replayed entry replays (13.3 spec, decisions 11 and 12). Its `inputs` pin by content
+everything the build reads: the rule, the lists, the library, the schema, the desktop record, the compiler's sources
+and the streams (9.18 spec, decisions 5 and 8).
 """
 
 import argparse
+import collections
 import concurrent.futures
+import fnmatch
 import hashlib
 import json
-import os
 import pathlib
+import random
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from wlc import Library, Timeline, TimelineError, compile_timeline  # noqa: E402
-from wlc.compiler import MODES, canonical_bytes  # noqa: E402
-from wlc.threads import drawn  # noqa: E402
+from wlc import Library, compile_timeline  # noqa: E402
+from wlc.compiler import canonical_chunks  # noqa: E402
+from wlc.compose import SET, Composer  # noqa: E402
 from wlc.linter import lint_canonical, load_schema  # noqa: E402
+from wlc.threads import drawn  # noqa: E402
+
+JOBS = 5
+MODE = "single"
+SECTIONS = ("artifacts", "bodies", "reports", "demand", "draws")
 
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def discover(timelines_dir):
-    return sorted(timelines_dir.glob("**/*.timeline.yaml"))
-
-
-def artifact_set(timelines_dir, path):
-    relative = path.relative_to(timelines_dir)
-    return relative.parts[0] if len(relative.parts) > 1 else "adhoc"
 
 
 def report_path(artifact_rel):
@@ -50,142 +52,211 @@ def report_path(artifact_rel):
     return artifact_rel[:-len(".workload.json")] + ".report.json"
 
 
+def artifact_path(file_id):
+    return f"{SET}-{MODE}/{file_id}.workload.json"
+
+
 def report_bytes(report):
     """The byte form of a compile report the manifest hashes (9.18 spec, decision 8)."""
     return (json.dumps(report, sort_keys=True, indent=2) + "\n").encode()
 
 
 def input_files(root):
-    """The files the compile reads besides the timelines, pinned by content in the manifest's `inputs` (9.18 spec,
-    decision 5): the library, the schema, the compiler's sources, the desktop record and the lists the process
-    table is made from (sub-task 14.7), the stimulus and launch streams (the launch streams 9.23 B1), and the per-thread streams' registry, which pins each stream by its SHA-256 (13.3 spec, decision
-    13; the streams themselves are fetched into dataset/threads/ and verified against it)."""
+    """The files the build reads, pinned by content in the manifest's `inputs` (9.18 spec, decision 5): the rule and
+    the lists it composes from (14.9), the library, the schema, the compiler's sources, the desktop record the process
+    table is made from (14.7), the stimulus and launch streams (9.23 B1), and the per-thread streams' registry, which
+    pins each stream by its SHA-256 (13.3 spec, decision 13; the streams themselves are fetched into dataset/threads/
+    and verified against it)."""
     dataset = root / "dataset"
-    files = [dataset / "archetypes.yaml", dataset / "schema" / "workload.schema.json",
-             dataset / "tools" / "compile.py", dataset / "desktop.yaml", dataset / "lists.yaml"]
-    if (dataset / "thread-streams.yaml").exists():
-        files.append(dataset / "thread-streams.yaml")
+    files = [dataset / "shapes.yaml", dataset / "lists.yaml", dataset / "archetypes.yaml",
+             dataset / "schema" / "workload.schema.json", dataset / "tools" / "compile.py", dataset / "desktop.yaml",
+             dataset / "thread-streams.yaml"]
     files += sorted((dataset / "tools" / "wlc").glob("*.py"))
     files += sorted((dataset / "stimulus").glob("*.jsonl"))
     files += sorted((dataset / "launch").glob("*.json.gz"))
     return files
 
 
-_PER_PROCESS = {}   # root -> (library, schema), loaded once per worker process
+def pinned_inputs(root):
+    return {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in input_files(root)}
 
 
-def _tools(root):
-    if root not in _PER_PROCESS:
-        dataset = root / "dataset"
-        _PER_PROCESS[root] = (Library(dataset / "archetypes.yaml"),
-                              load_schema(dataset / "schema" / "workload.schema.json"))
-    return _PER_PROCESS[root]
+# ---- one file ------------------------------------------------------------------
+
+_TOOLS = {}   # root -> (composer, {id: file}, schema), made once a worker process
 
 
-def compile_one(root, path):
-    """One timeline in every mode: (errors, [(out, artifact bytes, demand entry, report, timeline id, mode)]).
-    Pure in its inputs, so the timelines compile in parallel (9.22) and in any order; the manifest sorts."""
-    root, path = pathlib.Path(root), pathlib.Path(path)
-    library, schema = _tools(root)
-    timelines_dir = root / "dataset" / "timelines"
-    rel_path = path.relative_to(root).as_posix()
-    try:
-        timeline = Timeline(path, library)
-    except TimelineError as err:
-        return [str(err)], []
-    errors, built = [], []
-    for mode in MODES:
-        canonical, report = compile_timeline(timeline, library, mode, rel_path=rel_path)
-        errors.extend(lint_canonical(canonical, schema, report=report, mode=mode,
-                                     name=f"{timeline.id}[{mode}]"))
-        out = f"{artifact_set(timelines_dir, path)}-{mode}/{timeline.id}.workload.json"
-        demand = {"utilization": round(report["utilization"], 4),
-                  "demand_class": report["demand_class"]}
-        built.append((out, canonical_bytes(canonical), demand, report, timeline.id, mode))
-    return errors, built
-
-
-def default_jobs():
-    return max(1, os.cpu_count() or 1)
-
-
-def build_all(root, jobs=None):
-    """Returns (manifest_dict, artifacts {relpath: bytes}, errors, reports). The timelines compile in `jobs`
-    worker processes (9.22); the results are the same in any order."""
+def tools(root):
     root = pathlib.Path(root)
-    timelines_dir = root / "dataset" / "timelines"
-    paths = discover(timelines_dir)
-    jobs = min(jobs or default_jobs(), max(1, len(paths)))
+    if root not in _TOOLS:
+        dataset = root / "dataset"
+        composer = Composer(Library(dataset / "archetypes.yaml"))
+        _TOOLS[root] = composer, {f.id: f for f in composer.files()}, load_schema(dataset / "schema" / "workload.schema.json")
+    return _TOOLS[root]
 
-    artifacts, demand, errors, reports, report_of = {}, {}, [], [], {}
-    if jobs == 1:
-        results = [compile_one(root, path) for path in paths]
-    else:
-        with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
-            results = list(pool.map(compile_one, [root] * len(paths), paths))
-    for path_errors, built in results:
-        errors.extend(path_errors)
-        for out, data, entry, report, timeline_id, mode in built:
-            artifacts[out] = data
-            demand[out] = entry
-            reports.append((timeline_id, mode, report))
-            report_of[out] = report
-    reports.sort(key=lambda r: (r[0], r[1]))
 
-    manifest = {
-        "inputs": {path.relative_to(root).as_posix(): sha256(path.read_bytes()) for path in input_files(root)},
-        "artifacts": {rel: sha256(data)
-                      for rel, data in sorted(artifacts.items())},
-        "demand": {rel: demand[rel] for rel in sorted(demand)},
-        "reports": {report_path(rel): sha256(report_bytes(report)) for rel, report in sorted(report_of.items())},
-        "draws": {rel: drawn(report) for rel, report in sorted(report_of.items()) if drawn(report)},
-    }
-    return manifest, artifacts, errors, reports
+def compile_file(root, file_id, out=None):
+    """One file's record: its hashes, demand, draws, length and size, and its lint errors. `out`, a directory: the
+    artifact, its report and its timeline written there."""
+    composer, files, schema = tools(root)
+    least = 0
+    for _again in range(3):   # the length settled by the compiled file (Composer.compose)
+        document = composer.compose(files[file_id], least)
+        timeline = composer.parse(document)
+        canonical, report = compile_timeline(timeline, composer.library, MODE, rel_path=composer.path(file_id), text=True)
+        short = composer.verify(files[file_id], canonical, report)
+        if not short:
+            break
+        least = timeline.duration_us + 1_000_000
+    errors = lint_canonical(canonical, schema, report=report, mode=MODE, name=file_id) + short
+    whole, body, size = hashlib.sha256(), hashlib.sha256(), 0
+    handle = open(pathlib.Path(out) / f"{file_id}.workload.json", "wb") if out else None
+    try:
+        for key, chunk in canonical_chunks(canonical, keys=True):
+            whole.update(chunk)
+            if key != "meta":
+                body.update(chunk)
+            size += len(chunk)
+            if handle:
+                handle.write(chunk)
+    finally:
+        if handle:
+            handle.close()
+    if out:
+        (pathlib.Path(out) / f"{file_id}.report.json").write_bytes(report_bytes(report))
+        (pathlib.Path(out) / f"{file_id}.timeline.yaml").write_bytes(composer.text(document))
+    return {"id": file_id, "artifacts": whole.hexdigest(), "bodies": body.hexdigest(), "reports": sha256(report_bytes(report)),
+            "demand": {"utilization": round(report["utilization"], 4), "demand_class": report["demand_class"],
+                       "duration_us": timeline.duration_us, "bytes": size},
+            "draws": drawn(report), "errors": errors}
+
+
+def _compile_group(root, ids):
+    return [compile_file(root, i) for i in ids]
+
+
+# ---- the whole -----------------------------------------------------------------
+
+def groups(composer, files):
+    """The files in groups compiled by one process one after another: those whose longest replayed job is the same
+    recorded repeat, which it compiles once; the groups with the most to compile first."""
+    out = collections.defaultdict(list)
+    for f in files:
+        seed = composer.seed(f.situation)
+        replayed = composer.replayed_jobs(f.situation, seed)   # [(its CPU and blocks, µs, its task's id, the repeat)]
+        key = max(replayed)[1:] if replayed else (composer.situation_id(f.situation),)
+        out[key].append((sum(r[0] for r in replayed), f.id))
+    sized = sorted(out.values(), key=lambda g: (-sum(s for s, _i in g), g))
+    limit = 40   # a group no longer than this, so that the last of them do not run alone
+    return [[i for _s, i in g[k:k + limit]] for g in sized for k in range(0, len(g), limit)]
+
+
+def build(root, ids=None, jobs=JOBS, progress=None):
+    """{id: record} of the files named, or of every file. `progress`: a file each record is added to as it is made,
+    and read first."""
+    root = pathlib.Path(root)
+    composer, files, _schema = tools(root)
+    todo = [files[i] for i in ids] if ids is not None else list(files.values())
+    records = {}
+    handle = None
+    if progress is not None:
+        inputs = sha256(json.dumps(pinned_inputs(root), sort_keys=True).encode())
+        lines = progress.read_text().splitlines() if progress.exists() else []
+        if lines and json.loads(lines[0]) == {"inputs": inputs}:
+            for line in lines[1:]:
+                try:
+                    record = json.loads(line)
+                except ValueError:   # the line a stopped run left half written
+                    continue
+                records[record["id"]] = record
+        else:
+            progress.parent.mkdir(parents=True, exist_ok=True)
+            progress.write_text(json.dumps({"inputs": inputs}) + "\n")
+        handle = open(progress, "a", buffering=1)
+        handle.write("\n")
+        todo = [f for f in todo if f.id not in records]
+    work = groups(composer, todo)
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, min(jobs, len(work) or 1))) as pool:
+        waiting = [pool.submit(_compile_group, root, g) for g in work]
+        for n, done in enumerate(concurrent.futures.as_completed(waiting), 1):
+            for record in done.result():
+                records[record["id"]] = record
+                if handle:
+                    handle.write(json.dumps(record, sort_keys=True) + "\n")
+            if progress is not None:
+                print(f"  {len(records)} of {len(files)} files, group {n} of {len(work)}", flush=True)
+    return records
+
+
+def manifest_of(root, records):
+    out = {"inputs": pinned_inputs(root)}
+    for section in SECTIONS:
+        out[section] = {(report_path if section == "reports" else str)(artifact_path(i)): records[i][section]
+                        for i in sorted(records) if records[i][section]}
+    return out
+
+
+def manifest_bytes(manifest):
+    """One line a file, in every section."""
+    lines = []
+    for section in sorted(manifest):
+        rows = [f"  {json.dumps(k)}: {json.dumps(v, sort_keys=True)}" for k, v in sorted(manifest[section].items())]
+        lines.append(f"{json.dumps(section)}: {{\n" + ",\n".join(rows) + "\n}")
+    return ("{\n" + ",\n".join(lines) + "\n}\n").encode()
+
+
+def differences(manifest, committed):
+    """The files of `manifest` whose records are not the committed manifest's."""
+    return [f"{rel}: its {section} entry differs from the committed manifest's" for section in SECTIONS
+            for rel, value in manifest[section].items() if committed.get(section, {}).get(rel) != value]
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--jobs", type=int, default=None)
+    parser.add_argument("--sample", type=int, default=None)
+    parser.add_argument("--only", action="append", default=None)
+    parser.add_argument("--jobs", type=int, default=JOBS)
     parser.add_argument("--repo", default=None)
     args = parser.parse_args()
-    root = (pathlib.Path(args.repo).resolve() if args.repo
-            else pathlib.Path(__file__).resolve().parents[2])
+    root = pathlib.Path(args.repo).resolve() if args.repo else pathlib.Path(__file__).resolve().parents[2]
+    manifest_path = root / "dataset" / "build.manifest.json"
+    committed = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    _composer, files, _schema = tools(root)
 
-    manifest, artifacts, errors, reports = build_all(root, jobs=args.jobs)
-    for timeline_id, mode, report in reports:
-        print(f"  {timeline_id}[{mode}]: demand {report['utilization']:.2f} "
-              f"({report['demand_class']})")
+    if args.only:
+        ids = [i for i in files if any(fnmatch.fnmatchcase(i, p) for p in args.only)]
+        if not ids:
+            parser.error("no file of the rule has such an id")
+        out = root / "dataset" / "build" / f"{SET}-{MODE}"
+        out.mkdir(parents=True, exist_ok=True)
+        records = {i: compile_file(root, i, out) for i in ids}
+    elif args.check:
+        ids = None
+        if args.sample is not None:
+            ids = random.Random(sha256(json.dumps(pinned_inputs(root), sort_keys=True).encode())).sample(sorted(files), args.sample)
+        records = build(root, ids, args.jobs)
+    else:
+        records = build(root, None, args.jobs, root / "dataset" / "build" / "progress.jsonl")
+
+    errors = [e for i in sorted(records) for e in records[i]["errors"]]
+    manifest = manifest_of(root, records)
+    if args.only or args.check:
+        errors += differences(manifest, committed)
+        if manifest["inputs"] != committed.get("inputs"):
+            errors.append("the build's inputs are not the committed manifest's")
+        if args.check and args.sample is None and manifest["artifacts"].keys() != committed.get("artifacts", {}).keys():
+            errors.append("the rule gives other files than the committed manifest holds")
     if errors:
         print(f"{len(errors)} error(s):", file=sys.stderr)
-        for message in errors:
+        for message in errors[:50]:
             print(f"  - {message}", file=sys.stderr)
         return 1
-
-    manifest_path = root / "dataset" / "build.manifest.json"
-    manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True)
-                      + "\n").encode()
-    if args.check:
-        if not manifest_path.exists():
-            print("no committed manifest to check against", file=sys.stderr)
-            return 1
-        if manifest_path.read_bytes() != manifest_bytes:
-            print("build.manifest.json drift: recompiled artifacts do not "
-                  "match the committed manifest", file=sys.stderr)
-            return 1
-        print(f"manifest verified ({len(artifacts)} artifacts)")
+    if args.only or args.check:
+        print(f"{len(records)} file(s) as the manifest holds them")
         return 0
-
-    build_dir = root / "dataset" / "build"
-    for rel, data in artifacts.items():
-        out_path = build_dir / rel
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_bytes(data)
-    for timeline_id, mode, report in reports:
-        rel = next(r for r in artifacts if r.endswith(f"-{mode}/{timeline_id}.workload.json"))
-        (build_dir / report_path(rel)).write_bytes(report_bytes(report))
-    manifest_path.write_bytes(manifest_bytes)
-    print(f"wrote {len(artifacts)} artifacts + reports + manifest")
+    manifest_path.write_bytes(manifest_bytes(manifest))
+    print(f"wrote the manifest of {len(records)} files")
     return 0
 
 

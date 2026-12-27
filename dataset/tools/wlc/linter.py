@@ -200,14 +200,22 @@ def _check_tag(where, tag, registry):
 BOUND_LABELS = ("design", "convention", "arithmetic")   # 9.10 D32: a value no source states is labelled for what it is
 
 
-def lint_bound_sources(path, registry, freeze=False):
+def bound_values(lists, rule):
+    """The values the composed files bind, in the form a timeline's tasks carry them: each job's of dataset/lists.yaml,
+    and each count of dataset/shapes.yaml."""
+    jobs = [{"id": e["id"], "bind": e.get("bind"), "source": e.get("bind_source")} for e in lists["jobs"]]
+    counts = [{"id": t[0], "count": t[3], "source": {"count": app["count_source"]} if "count_source" in app else None}
+              for app in rule["applications"].values() for t in app["tasks"] if len(t) > 3]
+    return {"tasks": jobs + counts}
+
+
+def lint_bound_sources(raw, name, registry, freeze=False):
     """9.18 spec, decision 4 (9.10 D32): every value a timeline binds — the `bind` keys and the task's `count` when
     stated — has an entry in the task's `source` map, and nothing else does; an entry is one source tag, a list of
     source tags, or one of BOUND_LABELS. Tags are checked against the registry as the library's are, and under
-    `freeze` a bound value tagged meas-pending fails as a library param does."""
+    `freeze` a bound value tagged meas-pending fails as a library param does. `raw` is a timeline document or the
+    lists' `bound_values`, `name` what the errors call it."""
     errors = []
-    raw = yaml.safe_load(pathlib.Path(path).read_text())
-    name = pathlib.Path(path).name
     for task in raw.get("tasks") or []:
         where = f"{name}: task {task.get('id')!r}"
         bound = set(task.get("bind") or {}) | ({"count"} if "count" in task else set())

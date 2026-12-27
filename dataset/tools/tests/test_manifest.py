@@ -1,4 +1,4 @@
-"""The build manifest carries each artifact's static demand estimate, per file and per segment."""
+"""The build and its manifest (compile.py): what it pins of each file, and of what the build reads."""
 
 import hashlib
 import importlib
@@ -7,66 +7,56 @@ import re
 
 import pytest
 
+from wlc import threads
+
 compile_tool = importlib.import_module("compile")
 
-
-def _blessed_build(repo_root):
-    """(manifest, artifacts, reports) read from the blessed build when every artifact and report hashes to the
-    committed manifest's entries (9.18 spec, decision 8; 9.22); None otherwise."""
-    dataset = repo_root / "dataset"
-    manifest_path = dataset / "build.manifest.json"
-    if not manifest_path.is_file():
-        return None
-    manifest = json.loads(manifest_path.read_text())
-    artifacts, reports = {}, []
-    for rel, digest in manifest.get("artifacts", {}).items():
-        path = dataset / "build" / rel
-        report_rel = compile_tool.report_path(rel)
-        report_file = dataset / "build" / report_rel
-        if not (path.is_file() and report_file.is_file()):
-            return None
-        data, report_data = path.read_bytes(), report_file.read_bytes()
-        if hashlib.sha256(data).hexdigest() != digest or \
-                hashlib.sha256(report_data).hexdigest() != manifest.get("reports", {}).get(report_rel):
-            return None
-        artifacts[rel] = data
-        timeline_id = rel.rsplit("/", 1)[1][:-len(".workload.json")]
-        mode = rel.split("/", 1)[0].rsplit("-", 1)[1]
-        reports.append((timeline_id, mode, json.loads(report_data)))
-    return manifest, artifacts, reports
+FILES = ["none--upgrade--alone", "writer--package-lists--alone"]
 
 
-@pytest.fixture(scope="module")
-def built(repo_root):
-    """The manifest, artifacts and reports: the blessed build when the hashes match, a compile otherwise."""
-    blessed = _blessed_build(repo_root)
-    if blessed is not None:
-        return blessed
-    manifest, artifacts, errors, reports = compile_tool.build_all(repo_root)
-    assert errors == []
-    return manifest, artifacts, reports
+@pytest.mark.skipif(not list(threads.CACHE.glob("*.json.gz")), reason="the per-thread streams are not fetched")
+def test_a_file_s_record_is_read_off_the_file(repo_root, tmp_path):
+    """The hashes of the artifact, of it without its `meta`, and of its report (9.18 spec, decision 8); its demand
+    (9.14 decision 4), length and size; the recorded repeats it replays (13.3 spec, decisions 11 and 12)."""
+    file_id = FILES[1]
+    record = compile_tool.compile_file(repo_root, file_id, tmp_path)
+    data, report_data = ((tmp_path / f"{file_id}.{kind}.json").read_bytes() for kind in ("workload", "report"))
+    artifact, report = json.loads(data), json.loads(report_data)
+    dump = lambda v: json.dumps(v, sort_keys=True, separators=(",", ":")).encode()
+    assert data == dump(artifact) + b"\n" and record["artifacts"] == hashlib.sha256(data).hexdigest()
+    assert record["bodies"] == hashlib.sha256(data.replace(b',"meta":' + dump(artifact["meta"]), b"")).hexdigest()
+    assert record["reports"] == hashlib.sha256(report_data).hexdigest() and record["errors"] == []
+    assert record["demand"] == {"utilization": round(report["utilization"], 4), "demand_class": report["demand_class"],
+                                "duration_us": artifact["meta"]["duration_us"], "bytes": len(data)}
+    assert record["draws"] == threads.drawn(report) and "office-writer" in record["draws"]
+    # the timeline beside it is the one the artifact names, by its blob
+    from wlc.library import git_blob_hex
+    path, blob = artifact["meta"]["derived_from"].rsplit("@", 1)
+    assert path == f"dataset/build/shapes-single/{file_id}.timeline.yaml"
+    assert blob == git_blob_hex(tmp_path / f"{file_id}.timeline.yaml")
 
 
-def test_manifest_records_demand_per_artifact(built):
-    manifest, artifacts, reports = built
-    assert set(manifest["demand"]) == set(artifacts)
-    for timeline_id, mode, report in reports:
-        entry = next(v for k, v in manifest["demand"].items()
-                     if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
-        assert entry["utilization"] == round(report["utilization"], 4)
-        assert entry["demand_class"] == report["demand_class"]
-        assert set(entry) == {"utilization", "demand_class"}   # 9.14 decision 4: the file's demand, over its length
-    # 9.18 spec, decision 8: the compile report beside each artifact, pinned by hash
-    assert set(manifest["reports"]) == {compile_tool.report_path(rel) for rel in artifacts}
-    # 13.3 spec, decisions 11 and 12: per artifact, the recorded repeats each replayed entry replays
-    from wlc.threads import drawn
-    for timeline_id, mode, report in reports:
-        rel = next(k for k in artifacts if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
-        assert manifest["draws"].get(rel, {}) == drawn(report)
-    for timeline_id, mode, report in reports:
-        rel = next(k for k in artifacts if k.endswith(f"-{mode}/{timeline_id}.workload.json"))
-        digest = compile_tool.sha256(compile_tool.report_bytes(report))
-        assert manifest["reports"][compile_tool.report_path(rel)] == digest
+@pytest.mark.skipif(not list(threads.CACHE.glob("*.json.gz")), reason="the per-thread streams are not fetched")
+def test_the_build_is_the_same_in_processes_and_goes_on_where_it_stopped(repo_root, tmp_path):
+    here = {i: compile_tool.compile_file(repo_root, i) for i in FILES}
+    progress = tmp_path / "progress.jsonl"
+    assert json.loads(json.dumps(compile_tool.build(repo_root, FILES[:1], 2, progress))) == {FILES[0]: json.loads(json.dumps(here[FILES[0]]))}
+    with open(progress, "a") as f:
+        f.write('{"id": "half a line')
+    assert json.loads(json.dumps(compile_tool.build(repo_root, FILES, 2, progress))) == json.loads(json.dumps(here))
+    assert sum(1 for line in progress.read_text().splitlines() if line.startswith('{"artifacts"')) == 2
+    # another input: nothing of the old run is read
+    progress.write_text(json.dumps({"inputs": "0"}) + "\n" + json.dumps({"id": FILES[0], "artifacts": "stale"}) + "\n")
+    assert compile_tool.build(repo_root, FILES[:1], 1, progress)[FILES[0]]["artifacts"] == here[FILES[0]]["artifacts"]
+
+
+def test_the_manifest_pins_every_file_the_rule_gives(repo_root):
+    manifest = json.loads((repo_root / "dataset" / "build.manifest.json").read_text())
+    _composer, files, _schema = compile_tool.tools(repo_root)
+    names = {compile_tool.artifact_path(i) for i in files}
+    assert set(manifest["artifacts"]) == set(manifest["bodies"]) == set(manifest["demand"]) == names
+    assert set(manifest["reports"]) == {compile_tool.report_path(n) for n in names}
+    assert (repo_root / "dataset" / "build.manifest.json").read_bytes() == compile_tool.manifest_bytes(manifest)
 
 
 def test_manifest_pins_the_compile_inputs_by_content(repo_root):

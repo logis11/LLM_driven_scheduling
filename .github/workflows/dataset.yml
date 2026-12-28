@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r dataset/tools/requirements.txt
-      - uses: actions/cache@v4         # the per-thread streams, 3.5 GB, fetched from their releases once a registry
+      - uses: actions/cache@v4         # the per-thread streams, 2.6 GB, fetched from their releases once a registry
         with:
           path: dataset/threads
           key: threads-${{ hashFiles('dataset/thread-streams.yaml') }}

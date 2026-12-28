@@ -15,8 +15,8 @@ meas-releases.yaml     # the release map: every meas-ci campaign the data cites 
 schema/
   workload.schema.json # canonical format, machine form — the simulator's loader contract
 stimulus/              # the SWELL-KW input streams whose keystrokes the compiler replays into the input windows of office-writer, code-editor, mail-client and web-browser: swell-word-c1, swell-outlook-c23, swell-ie-c1 (.jsonl), indexed by streams.json
-launch/                # ten launch-<entry>.json.gz: an entry's observed launch phase per pooled repeat, which the compiler replays for a task arriving after 0 s (9.10 D136)
-threads/               # the per-thread streams the compiler replays — NOT committed; fetched from their releases by tools/fetch_streams.py (3.5 GB), each verified against thread-streams.yaml; packed/ beside them is the compiler's own copy, read in place (some 12 GB, made on first use, never the record)
+launch/                # nine launch-<entry>.json.gz: an entry's observed launch phase per pooled repeat, which the compiler replays for a task arriving after 0 s (9.10 D136)
+threads/               # the per-thread streams the compiler replays — NOT committed; fetched from their releases by tools/fetch_streams.py (2.6 GB), each verified against thread-streams.yaml; packed/ beside them is the compiler's own copy, read in place (some 18 GB, made on first use, never the record)
 thread-streams.yaml    # the streams' registry: each entry's release, assets, SHA-256s and thread keys
 build/                 # files written on request (make files) — NOT committed; verified via the manifest
   shapes-single/       # each with its compile report and its timeline
@@ -44,7 +44,7 @@ flowchart LR
     W -- "make files" --> G["build/shapes-single/"]
 ```
 
-Same rule + same lists + same library + same streams ⇒ byte-identical files. That determinism is load-bearing (experiment hygiene), and it is how the dataset is kept: together the files are @TB@, so the build composes, compiles, lints and hashes each and keeps none, and a file is written when it is wanted (`make files ONLY=<id>`) and held against the manifest.
+Same rule + same lists + same library + same streams ⇒ byte-identical files. That determinism is load-bearing (experiment hygiene), and it is how the dataset is kept: together the files are 1.86 TB, so the build composes, compiles, lints and hashes each and keeps none, and a file is written when it is wanted (`make files ONLY=<id>`) and held against the manifest.
 
 ## Workload Dataset
 
@@ -57,28 +57,28 @@ One `*.workload.json` per workload, validated by `schema/workload.schema.json`, 
   "meta": {                     // provenance: what produced this file, and its length
     "id": "code--train-editor--alone",
     "derived_from": "dataset/build/shapes-single/code--train-editor--alone.timeline.yaml@<git blob>",
-    "sampled": { "archetypes": "archetypes.yaml@<git blob>", "seed": @SEED@ },
-    "duration_us": @DUR@
+    "sampled": { "archetypes": "archetypes.yaml@<git blob>", "seed": 316230152 },
+    "duration_us": 1797000000
   },
   "ground_truth": [             // each job's label, from its entry of lists.yaml — the simulator does not read it
     { "pid": 2485, "entry": "train-editor", "label": "waited for" }
   ],
   "focus": [                    // the window-focus track: the process holding the focus
-    { "t_start": 0, "t_end": @DUR@, "pid": 2468 }
+    { "t_start": 0, "t_end": 1797000000, "pid": 2468 }
   ],
   "processes": [                // the process table: every listed process, by pid
     { "pid": 1,    "ppid": null, "name": "systemd", "cmdline": "/sbin/init splash", "t_arrive": 0 },
     /* … the session's 103 processes … */
-    { "pid": 2468, "ppid": 1706, "name": "code", "cmdline": "/usr/share/code/code", "t_arrive": 0, "t_depart": @DUR@ },
+    { "pid": 2468, "ppid": 1706, "name": "code", "cmdline": "/usr/share/code/code", "t_arrive": 0, "t_depart": 1797000000 },
     /* … VS Code's other 14 processes, its built-in terminal's NodeService and shell … */
     { "pid": 2485, "ppid": 2484, "name": "python", "cmdline": "python main.py --save-model", "t_arrive": 60000000 }
   ],
   "events": [                   // the workload itself — closed op set {arrive, wake}
-    { "op": "arrive", "t": 0, "id": "code.t000", "name": "Chrome_ChildIOT", "process": 2469, "depart": @DUR@,
+    { "op": "arrive", "t": 0, "id": "code.t000", "name": "Chrome_ChildIOT", "process": 2469, "depart": 1797000000,
       "program": [ /* … the recorded thread's waits and runs … */ ] },
     /* … one arrive per recorded thread, and the wakes … */
     { "op": "arrive", "t": 60000000, "id": "train-editor", "name": "python", "process": 2485,
-      "program": [ { "op": "RUN", "us": 191 }, { "op": "SLEEP", "us": 472 }, /* … */ { "op": "EXIT" } ] }
+      "program": [ { "op": "RUN", "us": 12 }, { "op": "SLEEP", "us": 136 }, /* … */ { "op": "EXIT" } ] }
   ]
 }
 ```
@@ -126,7 +126,7 @@ Needs Python 3.12 — the version every CI run and every blessed build uses — 
 
 ```
 make files ONLY='chrome--index--*'   # write the files a pattern names into build/shapes-single/, each with its report and its timeline, and hold them against the manifest
-make dataset      # compose, compile, lint and hash every file and write the manifest: some two hours with 5 worker processes; a run that was stopped goes on where it was (build/progress.jsonl)
+make dataset      # compose, compile, lint and hash every file and write the manifest: 1 h 41 min with 5 worker processes on an M1 Pro; a run that was stopped goes on where it was (build/progress.jsonl)
 make desktop      # fold the desktop record into desktop.yaml, from desktop-map.yaml and the records (after editing desktop-map.yaml)
 make lint         # the checks before a build: the repo lints, the values the files bind and their sources, the rule, the release map, and zero `meas-pending` among them (no writes; seconds)
 make test         # invariant test suite (pytest, tools/tests/); the tests that read the per-thread streams are skipped where they are not fetched

@@ -57,6 +57,16 @@ The compiler works the bound out again from each compiled file's own programs an
 
 A file with no job lasts 600 s, the length of a recorded driven phase. It is design.
 
+## The build (2026-12-28)
+
+| | |
+|---|---|
+| Files | 5,618, of 2,809 situations; no build error |
+| Together | 1.86 TB; the median file 167 MB, the largest 3.33 GB (`chrome-call--transcode-terminal--archive-terminal--open`) |
+| Length | 74 s (`none--package-lists--alone`) to 22,840 s (`kdenlive--transcode-terminal--archive-editor--open`), the median 2,237 s; 6,882 h of simulated time in all |
+| Time to build | 1 h 41 min, 5 worker processes on an M1 Pro |
+| Compiled again | 40 files drawn by the inputs' hash, each to the hash the manifest holds |
+
 ## Facts the documents rest on
 
 - **Music behind has a window.** The audio player was measured with `--no-video --force-window=yes` (`dataset/tools/meas/probe/appdefs.sh`), so a window was open with nothing drawn in it. The library's scope left the second option out and is corrected. The spec's decision 2 keeps it behind; the ground is that it has no measure, not that it has no window.

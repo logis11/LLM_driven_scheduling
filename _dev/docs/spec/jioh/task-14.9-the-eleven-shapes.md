@@ -174,7 +174,7 @@ Every file the rule gives is built.
 
 With decision 7's two levels, 5,618 files.
 
-Together they are about 1.7 TB, so the build writes none of them out: `dataset/build.manifest.json` holds each one's hash, and a file is written when it is asked for and held to its hash.
+Together they are 1.86 TB, so the build writes none of them out: `dataset/build.manifest.json` holds each one's hash, and a file is written when it is asked for and held to its hash.
 
 If the experiment cannot run them all, it is run on a part drawn by a seed, the draw divided by shape. The rule of the draw is fixed, and the draw made, before any condition is run. The division and the size are sub-task 14.13's.
 

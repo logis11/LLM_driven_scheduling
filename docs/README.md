@@ -1,6 +1,6 @@
 # Docs index
 
-> Status: normative · Created 2026-08-27 · Updated 2026-12-20
+> Status: normative · Created 2026-08-27 · Updated 2026-12-29
 
 Prose only, organized by domain — one `##` section per area below, the full index table at the bottom. Statuses: **normative** (states what is; kept current) · **draft** (content real, form not final) · **record** (append-only history; never rewritten) · **memo** (a point-in-time note; never rewritten, a later fact appended as a dated correction). The research guidebook (`guidebook/vol-*`) carries no status header; its rows in the full index give the state its README lists for each volume (완성 complete, 초고 draft). Decision history lives in `_dev/archive/`; machine-read files live outside `docs/` (see the placement rule in `CLAUDE.md`).
 

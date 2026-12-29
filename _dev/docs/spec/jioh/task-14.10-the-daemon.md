@@ -32,7 +32,9 @@ A snapshot holds 106 to about 160 listed processes — 106, 118 and 154 in the t
 
 The nice-value condition writes nice values and never a policy. The two-answer condition writes policies and never a nice value: a process answered as one that can give way is put in `SCHED_IDLE`, and a process the daemon itself put there is returned to the normal policy when a later answer does not name it. Either condition may name any listed process, one whose program set its own values among them. Neither returns a process that put itself in `SCHED_IDLE` to the normal policy.
 
-Setting a nice value leaves the policy as it is, and under `SCHED_IDLE` the nice value has no effect (`docs/data-contracts.md`, the schedule; `sched(7)`). In the dataset six processes of the session set their own values — `systemd-journald` at nice -1, `rtkit-daemon` at 1, `pipewire`, `wireplumber` and `pipewire-pulse` at -11, `tracker-miner-fs-3` at 19 under `SCHED_IDLE` — and Tracker's miner is the one that puts itself in `SCHED_IDLE`; its index is a job that can be put off in every file.
+Setting a nice value leaves the policy as it is, and under `SCHED_IDLE` the nice value has no effect (`docs/data-contracts.md`, the schedule; `sched(7)`). In the dataset six processes of the session set their own values — `systemd-journald` at nice -1, `rtkit-daemon` at 1, `pipewire`, `wireplumber` and `pipewire-pulse` at -11, `tracker-miner-fs-3` at 19 under `SCHED_IDLE`. Two jobs run under a `SCHED_IDLE` of their own: Tracker's index, and Déjà Dup's scheduled backup, which its monitor starts as `chrt --idle 0 ionice -c3 deja-dup --backup --auto` (`dataset/lists.yaml`). Both are jobs that can be put off in every file; the backup the user asks for, "Back Up Now", carries no value of its own.
+
+*Corrected 2026-12-29, the day it was written: the sentence first named Tracker's miner as the one process that puts itself in `SCHED_IDLE`, read from the session's processes alone. `none--train-terminal--backup--alone` and `gimp--package-lists--backup-now--alone`, built and read, show the scheduled backup's `policy: idle` and none on "Back Up Now".*
 
 ### 4. Every answer is applied when it arrives
 

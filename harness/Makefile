@@ -2,9 +2,11 @@ PY ?= python3
 
 # The files of the dataset the suite runs to the end on the mock simulator (tools/tests/conftest.py): an application
 # typed into, one driven by the pointer with a waited-for job, one that plays, a file with no application in front that
-# holds a job that can be put off and one start of two entries, and the two levels of one situation.
+# holds a job that can be put off and one start of two entries, and the two levels of one situation. The last two
+# are run by the mock simulator's own tests alone.
 FILES = writer--alone gimp--export--alone mpv-video--alone \
-        none--package-lists--upgrade-terminal+module-build-terminal--alone code--alone code--open
+        none--package-lists--upgrade-terminal+module-build-terminal--alone code--alone code--open \
+        none--train-terminal--alone none--package-lists--alone
 
 lint:               ## the example machine configuration, the runner's settings against the daemon's, the dataset's index, the boot defaults
 	$(PY) tools/lint.py

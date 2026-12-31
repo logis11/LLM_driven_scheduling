@@ -39,10 +39,10 @@ The report then forms, per work, the harm — the Linux default less the solo ru
 ## Use
 
 ```
-make files        # the six files the suite runs, and the catalogue
+make files        # the files the suite runs, and the catalogue
 make lint
 make test-quick   # seconds
-make test         # the six files run to the end on the mock simulator
+make test         # six of them run to the end on the mock simulator under all seven conditions
 
 python3 tools/run.py --machine runner.yaml --name trial --files 'gimp--export--*' --settings cut --report
 python3 tools/report.py --runs runs/trial

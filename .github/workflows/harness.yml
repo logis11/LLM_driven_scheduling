@@ -21,6 +21,6 @@ jobs:
           path: dataset/threads
           key: threads-${{ hashFiles('dataset/thread-streams.yaml') }}
       - run: python dataset/tools/fetch_streams.py
-      - run: make -C harness files     # the six files the suite runs to the end, each held against the manifest, and the catalogue
+      - run: make -C harness files     # the files the suite runs, each held against the manifest, and the catalogue
       - run: make -C harness lint
       - run: make -C harness test

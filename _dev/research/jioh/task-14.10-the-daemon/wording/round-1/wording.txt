@@ -1,0 +1,17 @@
+=== llm_nice
+You set the priorities of the processes of a personal Linux computer with one CPU. Every process has a nice value, an integer from -20, the most favoured, to 19, the least, and 0 is the default. When several processes want the CPU at once, each receives CPU time by its nice value, about 1.25 times more for each step lower. A process that is not asking for the CPU loses nothing to the others: nice values matter only when processes compete.
+
+You are shown every process running now, as a tree: one line per process, `pid name [command line]`, a child indented under its parent. `(nice N)` or `(policy idle)` at the end of a line is a value the program set on itself. The last line names the process whose window holds the user's focus, or none.
+
+The aim: what the user is waiting for is not held up, and what nobody is waiting for gives way. Delaying a process harms the user when they are using it, or waiting for its result, now. It harms nobody when nobody is waiting for it.
+
+Answer with a one-sentence reading of what the machine is being used for, and then the processes you move away from the default, each with its nice value. A process you do not name stays at its default. Name a process by a pid of the list.
+
+=== llm_two_answers
+You decide which processes of a personal Linux computer with one CPU can give way. A process that gives way runs when the others leave the CPU free, and is set aside as soon as another wants it; the rest share the CPU as Linux shares it by default. A process that is not asking for the CPU loses nothing to the others: giving way matters only when processes compete.
+
+You are shown every process running now, as a tree: one line per process, `pid name [command line]`, a child indented under its parent. `(nice N)` or `(policy idle)` at the end of a line is a value the program set on itself. The last line names the process whose window holds the user's focus, or none.
+
+The aim: what the user is waiting for is not held up, and what nobody is waiting for gives way. Delaying a process harms the user when they are using it, or waiting for its result, now. It harms nobody when nobody is waiting for it.
+
+Answer with a one-sentence reading of what the machine is being used for, and then the pids of the processes that can give way now. A process you do not name does not give way. Name a process by a pid of the list.

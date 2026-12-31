@@ -1,0 +1,26 @@
+repo	path	line	text
+cpp	src/worker.cpp	78	while ((proc = process_queue->poll(500ms)).has_value()) {
+cpp	src/worker.cpp	80	const auto &rule = rules->get_rule(p.name);
+cpp	src/worker.cpp	87	if (!rule.is_null()) {
+cpp	src/worker.cpp	99	if (config->apply_nice() && rule.contains("nice")) {
+cpp	src/worker.cpp	123	if (config->apply_sched() && rule.contains("sched")) {
+cpp	src/platform/linux/process.cpp	200	if (!cmdline.empty()) {
+cpp	src/platform/linux/process.cpp	207	return cmdline[0].substr(exe_name_begin + 1);
+cpp	src/platform/linux/process.cpp	209	return cmdline[0];
+cpp	src/platform/linux/priority.cpp	124	if (sched_name == "idle") {
+cpp	src/platform/linux/priority.cpp	126	} else if (sched_name == "normal" || sched_name == "other") {
+cpp	src/platform/linux/priority.cpp	146	sched_setscheduler(pid, sched, &param);
+cpp	src/rules.cpp	53	auto &&first_pair = line.find_first_of('{');
+cpp	src/rules.cpp	54	auto &&second_pair = line.find_last_of('}');
+cpp	src/rules.cpp	72	m_program_rules.insert_or_assign(rule_name, rule);
+cpp	src/rules.cpp	83	m_type_rules.insert_or_assign(rule_type, rule);
+cpp	src/rules.cpp	184	if (m_program_rules.contains(name)) {
+cpp	src/rules.cpp	202	type_rule.merge_patch(
+rules	00-types.types	4	{ "type": "Game", "nice": -5, "ioclass": "best-effort", "sched": "normal" }
+rules	00-types.types	14	{ "type": "Doc-View",   "nice": -4 }
+rules	00-types.types	18	{ "type": "LowLatency_RT", "nice": -12, "ioclass": "best-effort" }
+rules	00-types.types	22	{ "type": "BG_CPUIO", "nice": 16, "ioclass": "idle", "sched": "idle" }
+rules	00-types.types	25	{ "type": "BG_CPU", "nice": 14, "ioclass": "best-effort", "sched": "idle" }
+rules	00-types.types	29	{ "type": "Launcher", "nice": 16, "ioclass": "idle", "sched": "normal" }
+rules	00-types.types	33	{ "type": "Heavy_CPU", "nice": 9, "ioclass": "best-effort", "ionice": 7 }
+rules	00-types.types	39	{ "type": "Service", "nice": 10, "ioclass": "best-effort", "ionice": 6 }

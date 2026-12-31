@@ -54,6 +54,8 @@ The trace gains one line for a listed process that has ended, carrying the time 
 
 A listed process that has no thread and no `t_depart`, and starts after the file's start, has ended when every listed process below it has ended. This is design. It adds to the process list's rule on when a process has ended, which speaks only of a process's last thread and last child started mid-run. In `none--upgrade--alone` the two shells of `apt.systemd.daily` above `unattended-upgrade` are such processes.
 
+*Amended 2026-12-29, the day it was written, and its reason corrected 2026-12-30: the rule is wider. A listed process has not ended while a listed process below it has not — a parent waits for what it started — and the wrapper with no thread is one case of it. A listed process with no thread that is there from the file's start still has not ended before its `t_depart` or the file's end. The rule is a guard: by it a process's ancestors are in every snapshot it is in, whatever a file holds. In the dataset it moves the end of the processes with no thread alone. The reason first written here — that in the 1,346 files with a module build `apt upgrade`'s thread ends before the module build's, so that `apt` left the snapshot — was false: the upgrade's program ends `WAKE`, `WAIT`, `EXIT`, waiting for the module build, and its thread ends after it (`dataset/tools/tests/test_compose.py`, `test_the_two_parts_of_one_start_hand_off`). It came of a lint check that read the tree and not the programs. 인지오 kept the wider rule on 2026-12-30 with this known.*
+
 ### 8. What the LLM is told
 
 The LLM is told how the machine divides the CPU and what the aim is: what the user is waiting for is not held up, and what nobody is waiting for gives way — the criteria's own meaning of a label, whether delaying the job now harms the user (`docs/workload/ground-truth-criteria.md`). It is not told how the criteria divide, by who started a run.
@@ -102,6 +104,8 @@ The Linux default, the whole-app focus rule, the CachyOS catalogue, the combined
 
 A check holds that in no file a listed process outlives a listed ancestor, the case in which one step and the loop could differ.
 
+*Amended 2026-12-29: no check is needed for a process that ends on its own. By decision 7 as amended a listed process has not ended while a listed process below it has not, so its ancestors are in every snapshot it is in. A check put in the dataset's lint was taken back the same day: the lint's source is one of the build's pinned inputs, and a change to it makes the build refuse every file until the manifest is made again.*
+
 ### 17. The existing daemon is replaced at once
 
 The conditions, the options and the schema of the daemon on `main` are not kept beside the new. The commit before the change is tagged. The harness tests that start the existing daemon are marked as awaiting sub-task 14.11.
@@ -124,6 +128,6 @@ Handed on, each entered in `_dev/TODO.md` under the sub-task named:
 
 ## Open items
 
-- How much sooner an answer of the moved processes alone arrives than one of every process is not measured (decision 19).
+- How much sooner an answer of the moved processes alone arrives than one of every process is not measured (decision 19). *Closed 2026-12-29: timed once on a snapshot of 129 processes with three models — 2.3 to 8.8 seconds against 13.2 to 20.7 (`docs/daemon/llm-conditions.md` §8).*
 - Of ananicy-cpp's code, read by 인지오's session against the clone: `src/worker.cpp` lines 78, 87 and 99, the event handler in `src/platform/linux/process.cpp`, and the catalogue's `00-types.types`. The rest of what decision 13 rests on is a subagent's reading, and each quotation is checked against the copy as it enters `docs/references.md`.
-- That no file has a listed process outliving a listed ancestor is not established (decision 16).
+- That no file has a listed process outliving a listed ancestor is not established (decision 16). *Closed 2026-12-30: by decision 7 as amended none can; none was found that did under the rule as first written.*

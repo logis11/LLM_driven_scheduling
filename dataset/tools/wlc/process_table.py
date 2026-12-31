@@ -17,8 +17,10 @@ process, the `pid` each thread names, the `focus` pid and the jobs' labels.
 - **A job.** The task names its entry of dataset/lists.yaml (`entry`). Its first process takes the entry's desktop
   record: its name, command line and values (`jobs`); its ancestors between it and the session, or the editor's first
   process for a job typed in an editor's built-in terminal, are its start's processes, each a listed process with no
-  thread (decisions 3, 9). A start typed in a terminal or an editor's built-in terminal is open from the file's start,
-  an editor's closing with the editor; a mechanism's processes start with the job. Two jobs typed in one application
+  thread (decisions 3, 9). Of a start typed in a terminal or an editor's built-in terminal, the terminal's host and its
+  shell are open from the file's start, an editor's closing with the editor; the processes past the shell — the two
+  `sudo` of a typed upgrade — are the command's own and start with the job, as a mechanism's processes do, with no
+  close of their own. Two jobs typed in one application
   have a shell each under its one terminal host, as the desktop record of two shows (14.9 spec, decision 17). A job
   that is the second part of one start (`after`) hangs under the first part's processes, its own ancestors past them
   starting with it. A job run by its window's own process (Déjà Dup's button) has that process from the file's start. A job whose first process is a session process (Tracker's miner) is that
@@ -45,6 +47,7 @@ SESSION_ENTRIES = ("compositor-shell", "audio-server", "service-manager", "messa
 POLICIES = ("normal", "idle")
 LABEL = {"user": "waited for", "mechanism": "can be put off"}
 TYPED = ("terminal", "editor")
+SHELL_DEPTH = 2   # a typed start's ancestors begin with the terminal's host and its shell (dataset/desktop.yaml `jobs`)
 HOST = {"editor": "code-editor", "kdenlive": "video-editor"}   # the application whose window a start's action takes place in
 
 
@@ -234,7 +237,9 @@ def build(timeline, instances, desktop=None, lists=None):
                                      f"{[p.name for p in line]}")
                 parent, chain, t_start = line[-1], job["chain"][len(line):], task["arrive"]
             for c in chain:
-                parent = add(None, parent, c, t_start, t_end)
+                # past the host and its shell a typed start's processes are the command's own: they start with the job
+                own = typed and task.get("after") is None and len(line) >= SHELL_DEPTH
+                parent = add(None, parent, c, task["arrive"] if own else t_start, None if own else t_end)
                 line = line + [parent]
             window = start.get("where") == "window"
             first = add(("rec", iid), parent, job["first"], 0 if window else task["arrive"])

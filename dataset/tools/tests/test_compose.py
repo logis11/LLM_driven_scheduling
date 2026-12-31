@@ -199,6 +199,27 @@ def test_two_typed_jobs_have_a_shell_each_under_one_terminal(composer, files):
 
 
 @needs_streams
+@pytest.mark.parametrize("file_id, host", [("none--upgrade-terminal--train-terminal--alone", "gnome-terminal-"),
+                                           ("chrome--upgrade-editor--export--open", "code")])
+def test_a_typed_upgrade_s_sudo_starts_with_it_and_its_terminal_is_open_before(composer, files, file_id, host):
+    """`docs/data-contracts.md` §4: a terminal and its shell are open from the file's start; the processes past the
+    shell are the command's own and start with the job, with no close of their own."""
+    canonical, _report = compile_timeline(composer.parse(composer.compose(files[file_id])), composer.library, "single",
+                                          text=True)
+    by_pid = {p["pid"]: p for p in canonical["processes"]}
+    job = by_pid[next(g["pid"] for g in canonical["ground_truth"] if g["entry"].startswith("upgrade-"))]
+    above, p = [], job
+    while by_pid[p["ppid"]]["name"] != host:
+        p = by_pid[p["ppid"]]
+        above.append(p)
+    assert [p["name"] for p in above] == ["sudo", "sudo", "bash"]
+    assert job["t_arrive"] > 0
+    assert [p["t_arrive"] for p in above] == [job["t_arrive"], job["t_arrive"], 0]
+    assert all("t_depart" not in p for p in above[:2])
+    assert by_pid[above[-1]["ppid"]]["t_arrive"] == 0
+
+
+@needs_streams
 def test_the_two_parts_of_one_start_hand_off(composer, files):
     """Decision 3: the module build begins when the upgrade's work is done, and the upgrade's process ends after it."""
     file = files["none--upgrade+module-build--alone"]

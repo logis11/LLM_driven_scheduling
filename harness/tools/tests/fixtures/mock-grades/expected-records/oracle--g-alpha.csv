@@ -1,9 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,sim,source_sha256,entity,metric,t,value,cause,channel,provenance,algorithm,index,period_us,predicted,truth,validation,familiarity,hogs,pre_committed_miss,skipped,censored
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,attr_correct,0,1,,,,,,,true,true,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,attr_correct,60000000,1,,,,,,,true,true,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,config_correct,0,1,,,,,,,,,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,config_correct,60000000,1,,,,,,,,,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,latency_us,0,0,,,,,,,,,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,latency_us,60000000,0,,,,,,,,,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,mode_correct,0,1,,,,,,,dev,dev,unmodified,,,0,,
-g-alpha,oracle,calibrated,,,names,,f876cd1e8c3c45ff53f6a7b62266bdf439d73c9d6828b42b84ebe79d3d82601e,recognizer,mode_correct,60000000,1,,,,,,,ml-train,ml-train,unmodified,,,0,,

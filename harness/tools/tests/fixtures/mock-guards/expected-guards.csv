@@ -1,9 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,guard,result,value,threshold,partner,reason
-mock-guards,llm_vocab,prior,,,names,provenance_share,pass,0.003733333333,0.500000000000,,
-mock-guards,llm_vocab,prior,,,names,config_age,fail,40000.000000000000,,,"entry 2 (query 1, t_set_change 50000) stamped at 90000, after its segment ended at 80000"
-mock-guards,llm_vocab,prior,,,names,starvation_floor,pass,1950000.000000000000,30000000.000000000000,,
-mock-guards,llm_vocab,prior,,,names,determinism,pass,,,383aa4906c858b70cb165654ec3e17154b5bcb5a94a24f3a9a65de54b47586c6,
-mock-guards,llm_vocab,prior,,,names,utilisation_sanity,pass,0.836000000000,1.000000000000,,
-mock-guards,llm_vocab,prior,,,names,tick_count,pass,0.000000000000,,,
-mock-guards,llm_vocab,prior,,,names,validation_matches_provenance,pass,0.000000000000,,,
-mock-guards,llm_vocab,prior,,,names,c2_pair,not_applicable,,,,

@@ -1,6 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,sim,source_sha256,entity,metric,t,value,cause,channel,provenance,algorithm,index,period_us,predicted,truth,validation,familiarity,hogs,pre_committed_miss,skipped,censored
-g-gamma,llm_algo,calibrated,,,names,,be471a294a7e8429f5c5b562954b0fac8502da822d61a83d6982273cf46e72ea,recognizer,algo_choice_correct,0,1,,,,,,,MLFQ,MLFQ,unmodified,,,1,,
-g-gamma,llm_algo,calibrated,,,names,,be471a294a7e8429f5c5b562954b0fac8502da822d61a83d6982273cf46e72ea,recognizer,attr_correct,0,0,,,,,,,true,false,unmodified,,,1,,
-g-gamma,llm_algo,calibrated,,,names,,be471a294a7e8429f5c5b562954b0fac8502da822d61a83d6982273cf46e72ea,recognizer,config_correct,0,0,,,,,,,,,unmodified,,,1,,
-g-gamma,llm_algo,calibrated,,,names,,be471a294a7e8429f5c5b562954b0fac8502da822d61a83d6982273cf46e72ea,recognizer,latency_us,0,520000,,,,,,,,,unmodified,,,1,,
-g-gamma,llm_algo,calibrated,,,names,,be471a294a7e8429f5c5b562954b0fac8502da822d61a83d6982273cf46e72ea,recognizer,mode_correct,0,1,,,,,,,ml-train,ml-train,unmodified,,,1,,

@@ -1,5 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,sim,source_sha256,entity,metric,t,value,cause,channel,provenance,algorithm,index,period_us,predicted,truth,validation,familiarity,hogs,pre_committed_miss,skipped,censored
-g-beta,oracle,calibrated,,,names,,3036f32bcb0837c65529ec82b2fcb30ad7c11c8e388236aa1f392033ef30b754,recognizer,attr_correct,0,1,,,,,,,true,true,unmodified,5,,0,,
-g-beta,oracle,calibrated,,,names,,3036f32bcb0837c65529ec82b2fcb30ad7c11c8e388236aa1f392033ef30b754,recognizer,config_correct,0,1,,,,,,,,,unmodified,5,,0,,
-g-beta,oracle,calibrated,,,names,,3036f32bcb0837c65529ec82b2fcb30ad7c11c8e388236aa1f392033ef30b754,recognizer,latency_us,0,0,,,,,,,,,unmodified,5,,0,,
-g-beta,oracle,calibrated,,,names,,3036f32bcb0837c65529ec82b2fcb30ad7c11c8e388236aa1f392033ef30b754,recognizer,mode_correct,0,1,,,,,,,media,media,unmodified,5,,0,,

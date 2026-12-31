@@ -1,9 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,sim,source_sha256,entity,metric,t,value,cause,channel,provenance,algorithm,index,period_us,predicted,truth,validation,familiarity,hogs,pre_committed_miss,skipped,censored
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,attr_correct,0,1,,,,,,,true,true,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,attr_correct,60000000,1,,,,,,,true,true,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,config_correct,0,1,,,,,,,,,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,config_correct,60000000,1,,,,,,,,,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,latency_us,0,0,,,,,,,,,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,latency_us,60000000,0,,,,,,,,,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,mode_correct,0,1,,,,,,,dev,dev,unmodified,,,0,,
-g-alpha,random,calibrated,s2,,names,,c0c2c9a908954905d52a4b22e2753d875b54dedc89f3bd550f67f45ce6d7c7fa,recognizer,mode_correct,60000000,1,,,,,,,ml-train,ml-train,unmodified,,,0,,

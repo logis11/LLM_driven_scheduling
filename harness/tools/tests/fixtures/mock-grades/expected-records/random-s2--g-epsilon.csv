@@ -1,5 +1,0 @@
-workload_id,condition,table,seed,boot_default,telemetry,sim,source_sha256,entity,metric,t,value,cause,channel,provenance,algorithm,index,period_us,predicted,truth,validation,familiarity,hogs,pre_committed_miss,skipped,censored
-g-epsilon,random,calibrated,s2,,names,,29db507382b8525416078fe52484cd97cc74396940cc2f0d0e7f8f982cff831e,recognizer,attr_correct,0,1,,,,,,,false,false,unmodified,,,0,,
-g-epsilon,random,calibrated,s2,,names,,29db507382b8525416078fe52484cd97cc74396940cc2f0d0e7f8f982cff831e,recognizer,config_correct,0,1,,,,,,,,,unmodified,,,0,,
-g-epsilon,random,calibrated,s2,,names,,29db507382b8525416078fe52484cd97cc74396940cc2f0d0e7f8f982cff831e,recognizer,latency_us,0,0,,,,,,,,,unmodified,,,0,,
-g-epsilon,random,calibrated,s2,,names,,29db507382b8525416078fe52484cd97cc74396940cc2f0d0e7f8f982cff831e,recognizer,mode_correct,0,1,,,,,,,indexing,indexing,unmodified,,,0,,

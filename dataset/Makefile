@@ -14,9 +14,13 @@ lint:               ## the checks before a build: the repo lints, the values the
 test:               ## invariant test suite
 	$(PY) -m pytest tools/tests -q
 
-check:              ## desktop.yaml and the manifest equal to their committed bytes, the manifest's inputs the working tree's, every file kept in build/ the one it pins
+index:              ## write build.index.json, what each file holds — its shape, the application in front, its jobs and their tasks — as the rule gives it
+	$(PY) tools/index.py
+
+check:              ## desktop.yaml and the manifest equal to their committed bytes, the manifest's inputs the working tree's, every file kept in build/ the one it pins, the index the one the rule gives
 	$(PY) tools/desktop_fold_in.py --check
 	$(PY) tools/check_build.py
+	$(PY) tools/index.py --check
 
 check-files:        ## SAMPLE files (default 40) drawn by the inputs' hash compiled again and held against the manifest; SAMPLE= for all
 	$(PY) tools/compile.py --check --jobs $(JOBS) $(if $(SAMPLE),--sample $(SAMPLE))
@@ -24,4 +28,4 @@ check-files:        ## SAMPLE files (default 40) drawn by the inputs' hash compi
 files:              ## write the files ONLY names, an id or a pattern over them, into build/shapes-single/: make files ONLY='gimp--*--alone'
 	$(PY) tools/compile.py --only '$(ONLY)'
 
-.PHONY: dataset desktop lint test check check-files files
+.PHONY: dataset desktop index lint test check check-files files

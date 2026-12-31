@@ -21,6 +21,7 @@ thread-streams.yaml    # the streams' registry: each entry's release, assets, SH
 build/                 # files written on request (make files) — NOT committed; verified via the manifest
   shapes-single/       # each with its compile report and its timeline
 build.manifest.json    # lockfile of the last blessed build: its inputs (the rule, the lists, the library, the schema, the compiler's sources, the desktop record, the streams) and, per file, the SHA-256 of the artifact, of the artifact without its meta (`bodies`) and of its compile report, its length, its size, its static demand (offered demand, not the lane's load) and the recorded repeats it replays
+build.index.json       # what each file holds, as the rule gives it: its situation, level and shape, the application in front and how it is driven, the applications behind, and each job's start, label and tasks (tools/index.py; `make index`)
 meas/                  # measurement-campaign records; the compile and the lint read none of them:
   names/               #   the Phase 2 and Phase 7 name-verification runs over the pre-rebuild names (names/: run 1; names/run-2/: the dkms run), kept as history; no tool reads them
   streams/             #   the per-repeat input windows the campaigns replayed — SWELL-KW's word, ie and outlook, 136M Keystrokes' aalto — and their indexes; cut by tools/meas/loop/cut_windows.sh, read by tools/meas/campaign/run.sh and tools/meas/loop/pool_runs.py
@@ -130,7 +131,8 @@ make dataset      # compose, compile, lint and hash every file and write the man
 make desktop      # fold the desktop record into desktop.yaml, from desktop-map.yaml and the records (after editing desktop-map.yaml)
 make lint         # the checks before a build: the repo lints, the values the files bind and their sources, the rule, the release map, and zero `meas-pending` among them (no writes; seconds)
 make test         # invariant test suite (pytest, tools/tests/); the tests that read the per-thread streams are skipped where they are not fetched
-make check        # desktop.yaml re-folded unchanged, the manifest equal to its committed bytes and its inputs the working tree's, every file kept in build/ the one it pins
+make index        # write build.index.json, what each file holds
+make check        # desktop.yaml re-folded unchanged, the manifest equal to its committed bytes and its inputs the working tree's, every file kept in build/ the one it pins, the index the one the rule gives
 make check-files  # SAMPLE files (40) drawn by the inputs' hash compiled again and held against the manifest; SAMPLE= for all
 ```
 

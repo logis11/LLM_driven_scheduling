@@ -125,6 +125,15 @@ AWAITING_14_11_WORKLOAD = {
     },
 }
 
+# The tests that read the daemon replaced in sub-task 14.10 (its spec, decision 17): the config schema under
+# daemon/tools/schedconfig/, gone with the conditions and the options that wrote a configuration.
+REPLACED_DAEMON = "reads the daemon's config schema, removed with the daemon 14.10 replaced; removed or rewritten in 14.11"
+AWAITING_14_11_DAEMON = {
+    "test_boot_defaults.py": {
+        "test_ostep_is_the_composition_of_the_daemons_schema_defaults",
+    },
+}
+
 
 def pytest_collection_modifyitems(config, items):
     for item in items:
@@ -132,6 +141,8 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.skip(reason=REMOVED_DRIVER_TABLE))
         elif item.originalname in AWAITING_14_11_WORKLOAD.get(item.path.name, ()):
             item.add_marker(pytest.mark.skip(reason=CHANGED_WORKLOAD))
+        elif item.originalname in AWAITING_14_11_DAEMON.get(item.path.name, ()):
+            item.add_marker(pytest.mark.skip(reason=REPLACED_DAEMON))
 
 
 @pytest.fixture(scope="session")

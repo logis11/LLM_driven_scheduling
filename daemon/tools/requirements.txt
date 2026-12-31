@@ -1,4 +1,3 @@
 PyYAML>=6.0
-jsonschema>=4.20
 pytest>=8.0
-anthropic>=0.121  # the llm condition alone; its replay cache runs without it
+anthropic>=0.121  # the two LLM conditions alone; a run from the store of answers needs neither it nor the network

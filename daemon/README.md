@@ -1,45 +1,64 @@
 # daemon/
 
-The recognition daemon: visible projection → telemetry → recognizer → validator → config, emitting config schedules and recognition logs (`docs/daemon/daemon-guide.md`). Tree owner: 박이안.
-
-> **Branch `exp/cfs-weights`.** There is no driver table and no batch class here. The scheduler is CFS throughout (`simulator/src/sim.cpp`, stage CW). At each query point the recognizer states how much each running process matters: a weight per process name on the cgroup v2 `cpu.weight` scale (1–10000, 100 the default, nice 0). CFS shares the CPU in proportion to those weights. Only the weights change between schedule entries; the algorithm and its params stay the boot default's (`harness/boot-defaults/cfs.json`). Overview: `docs/memos/2026-12-15-cfs-weights-branch.md`.
+The daemon: at each query point it decides a nice value or a policy for the processes that matter, and writes the schedule the simulator applies. Its input, its output and its command line are contracts in `docs/data-contracts.md` — the process table (§4), the process list (§5), the schedule (§7), the daemon's record (§8), the trace's `process_end` line (§9), the invocation (§11). What was decided for it is `_dev/docs/spec/jioh/task-14.10-the-daemon.md`.
 
 ```
-daemon.py                         # the daemon
+daemon.py                     # the command line: one step of one run
+rules/names.yaml              # the combined rule's name list, held to docs/daemon/combined-rule.md §5 by a test
 tools/
-  schedconfig/config_schema.py    # the config schema: CFS / MLFQ / EDF / FIFO params, weight range, nice → weight
-  tests/                          # make test
+  conditions/table.py         # the daemon's view of a workload file, and the snapshots
+  conditions/values.py        # the values every process holds as the schedule is written
+  conditions/rules.py         # the combined rule and the whole-app focus rule
+  conditions/catalogue.py     # the CachyOS catalogue, as ananicy-cpp reads and applies it
+  conditions/llm.py           # what the LLM is sent, the check on its answer, the store of answers
+  tests/                      # make test
+catalogue/                    # not committed: make catalogue
 ```
 
 ```sh
 pip install -r tools/requirements.txt
-make test      # the daemon's contract tests; the llm condition runs from a stub, no network
+make test         # no network: the LLM conditions run from a stand-in for the call
+make catalogue    # fetch the CachyOS catalogue at its pinned commit into catalogue/ananicy-rules/
+make version      # daemon@<12 hex>, the hash of the source the daemon runs
 ```
 
-## `daemon.py`
+## The seven conditions
+
+| `--condition` | What it does | Its options |
+|---|---|---|
+| `linux_default` | nothing: a schedule with no entry | none |
+| `focus_rule` | the whole-app focus rule: the application holding the focus raised | `--front` |
+| `catalogue` | what ananicy-cpp gives with the CachyOS catalogue, to each process as it starts | `--catalogue` |
+| `combined_rule` | the combined rule at one setting | `--front`, `--raised`, `--lowered` |
+| `ground_truth` | each job labelled as one that can be put off, put in `SCHED_IDLE` as it starts | none |
+| `llm_two_answers` | the LLM names the processes that can give way; they are put in `SCHED_IDLE` | `--responses`, `--model`, `--effort`, `--sample` |
+| `llm_nice` | the LLM gives the processes it moves a nice value | the same |
+
+The two rules are fixed in `docs/daemon/combined-rule.md`. The two LLM conditions' wording is in `tools/conditions/llm.py`; it was fixed on 2026-12-29 and is not changed (`docs/daemon/llm-conditions.md`).
+
+## One step, or a loop
+
+The first five conditions need no trace, and one invocation writes the whole schedule:
 
 ```sh
-python3 daemon.py --workload   /abs/…/c2-p1a.workload.json \
-                  --condition  llm --telemetry focus \
-                  --boot-default /abs/harness/boot-defaults/cfs.json \
-                  --responses  /abs/…/responses.jsonl \
-                  --out-schedule /abs/…/schedule.json \
-                  --out-log      /abs/…/log.json
+python3 daemon.py --workload /abs/….workload.json \
+                  --condition combined_rule --front -10 --raised -5 --lowered idle \
+                  --out-schedule /abs/…/schedule.json --out-record /abs/…/record.json
 ```
 
-| condition | what it proposes at each query point |
-|---|---|
-| `fixed`  | nothing. The boot default alone, every task at 100: the control. |
-| `random` | a seeded draw per name: a nice value uniform in [-20, 19], converted as cgroup v2 does (`--seed`). |
-| `focus`  | the focus holder's name at 932 (nice -10), the rest at 100: the foreground boost shipping desktops use. Nothing under `--telemetry names`. |
-| `llm`    | Claude reads the snapshot (names, counts, focus) and answers a weight per name and a one-sentence reading (structured output). |
-| `oracle` | the weights a search found best for this file (`harness/tools/weight_oracle.py`, read with `--oracle FILE`). At each query point, a weight per running name chosen to maximise the file's scoring terms against `fixed`. It never reads the ground truth. |
+An LLM condition reads the whole list of processes, so it has to know who has ended on their own, and that is the simulator's to say. One invocation is one step: the first is given nothing, every later one the schedule the step before wrote and the trace of the run under it. A step adds one entry. The runner alternates the daemon and the simulator until a record says `"complete": true`.
 
-- **Validator.** Names not running at the query point are dropped. Weights are rounded and clamped into [1, 10000]. Provenance is `unmodified`, `clamped`, or `fallback` when there is no answer.
-- **The llm condition.** The default model is `claude-opus-5-5` (`--model`), at effort `medium` (`--effort`). Refusals fall back server-side (`fallbacks: "default"`); a final refusal or an unparsable answer falls back to the boot default. Every answer goes into the record/replay store (`--responses`, JSON lines keyed by the SHA-256 of model, effort and prompt), so a rerun is byte-identical with no network. `--offline` refuses a store miss. Credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`.
-- **Stamping.** Entries are stamped at their query point (`latency_us` 0, as on `main`). The model's real latency is logged, not simulated.
-- `--context-switch-us N` writes the simulator's context-switch cost into the schedule. When absent, the simulator uses its own default (5 µs).
+```sh
+python3 daemon.py --workload /abs/….workload.json --condition llm_nice \
+                  --responses /abs/…/answers.jsonl --model <id> --effort medium --sample 0 \
+                  --schedule-in /abs/…/step-3/schedule.json --trace /abs/…/step-3/trace.jsonl.gz \
+                  --out-schedule /abs/…/step-4/schedule.json --out-record /abs/…/step-4/record.json
+```
 
-Every other flag is required. Nothing goes to standard output, and exit 0 means both files were written (`docs/data-contracts.md` §11).
+- **The store of answers** (`--responses`) keeps every answer with the time it took, keyed by what was asked and the number of the asking (`--sample`). A step asks again nothing a step before it asked; `--offline` refuses a question the store does not hold.
+- **The time an answer takes.** An entry is stamped at the query point plus the time the answer took, measured at the call. `--latency-us N` gives every answer the delay `N` in its place, the answers the same.
+- **Which answer is applied.** Every answer is applied when it arrives, except one that arrives after the answer to a later question was applied.
+- **The check on an answer.** A nice value outside -20 to 19 is brought to the end of the range; a value that is not an integer, or a `pid` not in the snapshot the question was asked on, is left out; an answer that cannot be read whole writes no entry. Each is in the record.
+- **The call** goes to Anthropic's API, behind one function (`call_anthropic`). A refusal is the model's answer and is passed to no other model. An answer that does not come fails the step.
 
-**Not ported on this branch**: the harness's driver-table machinery (runner pins, tuning, row grading, the RQ0 gates) and the mock daemon still expect the `main` daemon's `--driver-table` interface.
+Every required option must be given, nothing goes to standard output, and exit 0 means both files were written.

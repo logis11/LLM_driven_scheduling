@@ -1,0 +1,49 @@
+# The combined rule's name list, as a program reads it.
+#
+# docs/daemon/combined-rule.md §5 is the list; this file is held to that document's two tables by
+# daemon/tools/tests/test_rules.py. `gives` is the knob an entry gives (§7): F front, R raised,
+# L lowered; `untouched` is an exception, a process the rule does not touch.
+#
+#   names      compared whole with the basename of the first word of `cmdline`; failing that, the
+#              first 15 characters with `name`
+#   wildcards  the same, a `*` standing for any run of characters
+#   parents    the process's parent is matched by one of these names
+#   ancestors  a process above it in the chain of parents is matched by one of these names
+
+base:
+  sound-server:
+    gives: F
+    names: [pipewire, pipewire-pulse, jackd]
+  recording:
+    gives: F
+    names: [amsynth, easyeffects, jamesdsp, jitsi, mumble, obs, teams, wireplumber, zoom, bitwig-studio]
+    wildcards: ["Bitwig*"]
+  games:
+    gives: F
+    names: [lutris, steam, heroic, itch, vrcompositor, vrdashboard, vrmonitor, vrserver]
+    ancestors: [steam, lutris, heroic, itch]
+  desktop-environment:
+    gives: F
+    names: [cosmic-comp, gnome-shell, i3wm, kwin, sway, Hyprland, gamescope, Xorg]
+  session-services:
+    gives: L
+    parents: [gnome-session-binary, gvfsd]
+  package-manager:
+    gives: L
+    names: [apt, dpkg, flatpak, fwupd, packagekitd, update-initramfs]
+    wildcards: ["apt-*", "dpkg-*"]
+  batch:
+    gives: L
+    names: [7z, 7za, 7zr, ar, boinc, c++, cargo, clang, cmake, cpp, FAHClient, FAHCoreWrapper,
+            fossilize-replay, g++, gcc, gradle, javac, ld, lld, make, mold, mvn, ninja, rust-analyzer,
+            rustc, sbuild, tar, tracker-miner-fs-3, unrar, zip]
+    wildcards: ["sbuild-*"]
+  exceptions:
+    gives: untouched
+    names: [chrt, dbus, dbus-broker, gamemoderun, ionice, nice, rtkit-daemon, systemd, taskset, schedtool]
+    ancestors: [chrt, gamemoderun, ionice, nice, taskset, schedtool]
+
+added:
+  - {name: kdenlive_render, gives: R}
+  - {name: baloo_file, gives: L}
+  - {name: deja-dup, words: ["--backup", "--auto"], gives: L}

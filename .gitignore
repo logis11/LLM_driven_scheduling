@@ -39,3 +39,6 @@ _dev/research/jioh/task-11.2-the-degraded-oracle/counterfactual/*/*/records.csv.
 # builds (finding_builds.py), each reproducible by its script, the builds' hashes in finding-builds.json
 _dev/research/jioh/task-11.3-the-re-measurement/as-run/
 _dev/research/jioh/task-11.3-the-re-measurement/finding/
+
+# the CachyOS catalogue, fetched at its pinned commit by `make -C daemon catalogue`
+daemon/catalogue/

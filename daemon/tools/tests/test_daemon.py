@@ -1,301 +1,379 @@
-"""The daemon of branch exp/cfs-weights — the contract invariants it keeps.
+"""The daemon's tests for the five conditions that need no trace, and for its command line."""
 
-These pin the shape of what the daemon hands on, not the recognizer's judgement: the invocation
-contract's refusals and determinism (`docs/data-contracts.md` §11), the telemetry rules that decide
-where the query points are (§5), the two outputs' agreement with each other (§7, §8), and on this
-branch the weights: every entry after the boot default is CFS with the boot's params and weights
-keyed by running names, validated into [1, 10000]. The llm condition runs from a stub and from its
-record/replay store — no test reaches the network.
-"""
-
+import copy
 import json
-import pathlib
+import re
 import subprocess
 import sys
 
 import pytest
-
+import yaml
 from conftest import REPO
 
-sys.path.insert(0, str(REPO / "daemon"))
-
-import daemon as dm  # noqa: E402
-from daemon import DaemonError, projection, run, snapshots  # noqa: E402
+import daemon
+from conditions import rules
+from conditions.catalogue import Catalogue
+from conditions.table import DaemonError, Process, Table
+from workloads import END, S, VSCODE_SHELL, desk, values_after
 
 DAEMON = REPO / "daemon" / "daemon.py"
-BOOT = json.loads((REPO / "harness" / "boot-defaults" / "cfs.json").read_text())
+N, IDLE = "normal", "idle"
 
 
-def workload():
-    """Two editors of one name, a hog and an idle indexer, with a focus track
-    that moves between the two same-named editors and then to the hog, and a
-    middle segment that is `ambiguous`."""
-    return {
-        "meta": {"id": "hand"},
-        "ground_truth": [
-            {"t_start": 0, "t_end": 60_000_000, "mode": "dev",
-             "attributes": {"background_wanted": True}},
-            {"t_start": 60_000_000, "t_end": 90_000_000, "mode": "ambiguous", "attributes": {}},
-            {"t_start": 90_000_000, "t_end": 120_000_000, "mode": "ml-train",
-             "attributes": {"background_wanted": False}},
-        ],
-        "focus": [{"t_start": 0, "t_end": 30_000_000, "task": "ed1"},
-                  {"t_start": 30_000_000, "t_end": 60_000_000, "task": "ed2"},
-                  {"t_start": 60_000_000, "t_end": 120_000_000, "task": "hog"}],
-        "events": [
-            {"op": "arrive", "t": 0, "id": "ed1", "name": "code",
-             "declared_class": "normal", "depart": 120_000_000, "program": []},
-            {"op": "arrive", "t": 0, "id": "ed2", "name": "code",
-             "declared_class": "normal", "depart": 120_000_000, "program": []},
-            {"op": "arrive", "t": 60_000_000, "id": "hog", "name": "python3",
-             "declared_class": "normal", "depart": 120_000_000, "program": []},
-            {"op": "arrive", "t": 70_000_000, "id": "idx", "name": "tracker-miner-f",
-             "declared_class": "idle", "depart": 120_000_000, "program": []},
-        ],
-    }
+def run(condition, doc=None, **setting):
+    return daemon.one_step(doc or desk(), condition, daemon.read_setting(condition, **setting))
 
 
-# ------------------------------------------------------------- telemetry (§5)
-
-def test_a_move_between_two_instances_of_one_name_is_not_a_set_change():
-    """Rule 6: the recognizer learns that *a* process of that name holds the
-    focus, not which, so the focus moving from ed1 to ed2 changes nothing."""
-    snaps = snapshots(projection(workload()), "focus")
-    assert 30_000_000 not in [s["t_us"] for s in snaps]
+def entry_at(schedule, t):
+    return {el["pid"]: {k: v for k, v in el.items() if k != "pid"}
+            for e in schedule["schedule"] if e["t_us"] == t for el in e["set"]}
 
 
-def test_the_shape_changes_the_snapshot_but_never_the_query_points():
-    proj = projection(workload())
-    assert ([s["t_us"] for s in snapshots(proj, "focus")]
-            == [s["t_us"] for s in snapshots(proj, "names")])
-    assert "focus" not in snapshots(proj, "names")[0]
+# --------------------------------------------------------------- the table
+
+def test_a_snapshot_lists_who_has_started_and_not_ended_by_pid_with_the_focus():
+    table = Table(desk())
+    snap = table.snapshot(2 * S)
+    assert [p["pid"] for p in snap["processes"]] == sorted(p["pid"] for p in desk()["processes"] if p["t_arrive"] <= 2 * S)
+    assert snap["focus"] == 2000
+    assert {"pid": 2400, "ppid": 900, "name": "tracker-miner-f", "cmdline": "/usr/libexec/tracker-miner-fs-3",
+            "nice": 19, "policy": "idle"} in snap["processes"]
+    assert 2000 not in table.listed_at(400 * S)                       # closed by the user at its t_depart
+    assert 3100 not in table.listed_at(90 * S, ended={3100: 80 * S})   # ended on its own, by the simulator's record
+    assert 3100 in table.listed_at(70 * S, ended={3100: 80 * S})
 
 
-def test_a_replayed_application_is_its_processes_and_not_its_threads():
-    """13.3, changelog D9: the `processes` list gives one entry per process, a
-    process whose threads never run among them, under its recorded name; the
-    thread tasks give none; a focus interval names the process input reaches."""
-    doc = {"meta": {"id": "replay"}, "ground_truth": [],
-           "focus": [{"t_start": 0, "t_end": 10_000_000, "process": "ed:main#0"}],
-           "processes": [{"id": "ed:main#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
-                          "t_depart": 10_000_000},
-                         {"id": "ed:renderer#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
-                          "t_depart": 10_000_000},
-                         {"id": "ed:zygote#0", "name": "code", "declared_class": "normal", "t_arrive": 0,
-                          "t_depart": 10_000_000}],
-           "events": [{"op": "arrive", "t": 0, "id": f"ed.t00{i}", "name": comm, "declared_class": "normal",
-                       "depart": 10_000_000, "process": proc, "program": []}
-                      for i, (comm, proc) in enumerate([("code", "ed:main#0"), ("Compositor", "ed:renderer#0"),
-                                                         ("code", "ed:renderer#0")])]
-                     + [{"op": "arrive", "t": 0, "id": "hog", "name": "python3", "declared_class": "normal",
-                         "depart": 10_000_000, "program": []}]}
-    proj = projection(doc)
-    assert sorted(t["name"] for t in proj["tasks"]) == ["code", "code", "code", "python3"]
-    assert [t.get("focus") for t in proj["tasks"]][0] == [{"t_start": 0, "t_end": 10_000_000}]
-    first = snapshots(proj, "focus")[0]
-    assert first["processes"] == [{"name": "code", "count": 3}, {"name": "python3", "count": 1}]
-    assert first["focus"] == "code"
+def test_a_default_is_the_programs_own_value_then_the_nearest_ancestors_then_zero_and_normal():
+    doc = desk()
+    doc["processes"].append({"pid": 2401, "ppid": 2400, "name": "tracker-extract", "cmdline": "/usr/libexec/tracker-extract-3",
+                             "t_arrive": 0, "nice": 10})
+    table = Table(doc)
+    assert table.default(2400) == (19, IDLE)
+    assert table.default(2401) == (10, IDLE)        # each field on its own
+    assert table.default(3100) == (0, N)
+    assert table.sets_its_own(2401) and not table.sets_its_own(3100)
 
 
-def test_a_process_the_program_starts_is_a_child_and_one_an_operation_starts_arrives_with_it():
-    """13.3 spec, decision 22 (changelog D41): a launch's processes that do not last are children, counted by name
-    and class under the entry they name, and enter with it; an operation's process arrives at the operation's start
-    and has no departure; the lasting processes keep the application's pinned times."""
-    doc = {"meta": {"id": "launch"}, "ground_truth": [],
-           "focus": [{"t_start": 5_000_000, "t_end": 20_000_000, "process": "w:soffice.bin#0"}],
-           "processes": [{"id": "w:sh#0", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
-                         {"id": "w:sh#1", "name": "sh", "declared_class": "normal", "parent": "w:soffice.bin#0"},
-                         {"id": "w:sed#0", "name": "sed", "declared_class": "normal", "parent": "w:soffice.bin#0"},
-                         {"id": "w:soffice.bin#0", "name": "soffice.bin", "declared_class": "normal",
-                          "t_arrive": 5_000_000, "t_depart": 20_000_000},
-                         {"id": "w:render#0", "name": "render", "declared_class": "normal", "t_arrive": 12_000_000}],
-           "events": []}
-    proj = projection(doc)
-    office = next(t for t in proj["tasks"] if t["name"] == "soffice.bin")
-    assert office["children"] == [{"name": "sed", "declared_class": "normal", "count": 1},
-                                  {"name": "sh", "declared_class": "normal", "count": 2}]
-    assert [t["name"] for t in proj["tasks"]] == ["soffice.bin", "render"]
-    snaps = snapshots(proj, "focus")
-    assert [s["t_us"] for s in snaps] == [5_000_000, 12_000_000, 20_000_000]
-    assert snaps[0]["processes"] == [{"name": "sed", "count": 1}, {"name": "sh", "count": 2},
-                                     {"name": "soffice.bin", "count": 1}]
-    assert snaps[1]["processes"] == [{"name": "render", "count": 1}, {"name": "sed", "count": 1},
-                                     {"name": "sh", "count": 2}, {"name": "soffice.bin", "count": 1}]
-    assert snaps[2]["processes"] == [{"name": "render", "count": 1}, {"name": "sed", "count": 1},
-                                     {"name": "sh", "count": 2}] and snaps[2]["focus"] is None
+def test_a_table_with_a_parent_it_does_not_list_is_refused():
+    doc = desk()
+    doc["processes"][1]["ppid"] = 77
+    with pytest.raises(DaemonError, match="parent 77"):
+        Table(doc)
 
 
-def test_processes_are_sorted_and_counts_are_kept():
-    """Rules 1 and 3: the multiset, by name, so two editors of one name are a
-    count of two and reruns are byte-identical."""
-    first = snapshots(projection(workload()), "focus")[0]
-    assert first == {"t_us": 0, "processes": [{"name": "code", "count": 2}], "focus": "code"}
+# ----------------------------------------------------- the schedule's form
+
+@pytest.mark.parametrize("condition, setting", [
+    ("linux_default", {}), ("ground_truth", {}), ("focus_rule", {"front": "-10"}),
+    ("combined_rule", {"front": "-10", "raised": "-5", "lowered": "idle"})])
+def test_a_schedule_carries_the_two_settings_and_names_only_started_processes_in_time_order(condition, setting):
+    schedule, record = run(condition, **setting)
+    assert (schedule["base_slice_us"], schedule["context_switch_us"]) == (700, 2)
+    assert (schedule["workload_id"], schedule["condition"]) == ("desk", condition)
+    times = [e["t_us"] for e in schedule["schedule"]]
+    assert times == sorted(times) and len(times) == len(set(times))
+    values_after(schedule, desk())                                    # asserts no element names a process before it starts
+    for e in schedule["schedule"]:
+        assert e["set"] and set(e) == {"t_us", "set"}                 # no provenance on an entry
+        for el in e["set"]:
+            assert set(el) - {"pid"} and set(el) <= {"pid", "nice", "policy"}
+            assert el.get("nice", 0) in range(-20, 20) and el.get("policy", N) in (N, IDLE)
+    assert record["complete"] is True
+    assert [q["entry"] for q in record["queries"] if q["entry"] is not None] == list(range(len(times)))
 
 
-def test_the_final_instant_is_a_snapshot_like_any_other():
-    """Rule 4: the daemon cannot know it is the end — the departs at 120 s emit."""
-    assert snapshots(projection(workload()), "focus")[-1]["t_us"] == 120_000_000
+def test_the_linux_default_writes_no_entry_and_asks_nothing():
+    schedule, record = run("linux_default")
+    assert schedule["schedule"] == [] and record["queries"] == []
 
 
-# ----------------------------------------------------- the two output contracts
-
-def entries(schedule):
-    return schedule["schedule"][1:]
-
-
-def test_fixed_is_one_entry_and_asks_nothing():
-    schedule, log = run(workload(), "fixed", BOOT)
-    assert schedule["schedule"] == [{"t_us": 0, "config": BOOT, "provenance": "fallback"}]
-    assert log["queries"] == []
+def test_the_query_points_are_the_instants_the_file_fixes_and_none_at_the_files_end():
+    _, record = run("focus_rule", front="-10")
+    assert [q["t_us"] for q in record["queries"]] == [0, 2 * S, 3 * S, 4 * S, 5 * S, 400 * S]
 
 
-@pytest.mark.parametrize("condition,seed", [("random", 3), ("focus", None)])
-def test_every_query_point_yields_exactly_one_entry_and_the_logs_agree(condition, seed):
-    schedule, log = run(workload(), condition, BOOT, seed=seed)
-    points = [s["t_us"] for s in snapshots(projection(workload()))]
-    assert [e["t_us"] for e in entries(schedule)] == points
-    assert [q["validation"] for q in log["queries"]] == [e["provenance"] for e in entries(schedule)]
+# --------------------------------------------------------- the combined rule
+
+def test_the_combined_rule_decides_each_process_by_the_first_clause_that_applies():
+    schedule, _ = run("combined_rule", front="-10", raised="-5", lowered="idle")
+    now = values_after(schedule, desk())
+    assert now[1] == (0, N)             # the name list's exception: systemd
+    assert now[300] == (0, IDLE)        # origin: under the system's service manager
+    assert now[310] == (-1, N)          # the exception: it set its own value
+    assert now[900] == (0, N)           # the user's service manager is not under the origin clause
+    assert now[910] == (-11, N)         # the exception stands before the name clause's sound-server
+    assert now[921] == (0, IDLE)        # name: its parent is gnome-session-binary
+    assert now[950] == (-10, N)         # name: desktop-environment
+    assert now[2400] == (19, IDLE)      # never returned to the normal policy
+    assert now[3100] == (-5, N)         # origin stands before the name clause's batch entry for make
+    assert now[3200] == (0, IDLE) and now[3201] == (0, IDLE)
 
 
-def test_every_entry_is_the_boots_cfs_with_only_the_weights_changed():
-    schedule, _ = run(workload(), "random", BOOT, seed=5)
-    for e in entries(schedule):
-        assert e["config"]["algorithm"] == "CFS" and e["config"]["params"] == BOOT["params"]
-        assert set(e["config"]) == {"algorithm", "params", "weights"}
-        assert all(1 <= w <= 10000 for w in e["config"]["weights"].values())
+def test_the_focus_clause_raises_the_focused_process_and_its_descendants_and_lets_go_when_the_focus_moves():
+    schedule, _ = run("combined_rule", front="-10", raised="-5", lowered="idle")
+    assert entry_at(schedule, 0)[2000] == {"nice": -10} and entry_at(schedule, 0)[2001] == {"nice": -10}
+    at3 = entry_at(schedule, 3 * S)                                   # the focus moves to the terminal
+    assert at3 == {1200: {"nice": -10}, 1250: {"nice": -10}, 2000: {"nice": 0}, 2001: {"nice": 0}}
+    assert 3100 not in at3                                            # make keeps the origin clause's value
 
 
-def test_weights_are_keyed_by_the_names_running_at_the_query_point():
-    schedule, log = run(workload(), "random", BOOT, seed=1)
-    for e, q in zip(entries(schedule), log["queries"]):
-        assert set(e["config"]["weights"]) == {p["name"] for p in q["telemetry"]["processes"]}
+def test_a_focus_on_the_compositor_names_no_application():
+    schedule, _ = run("combined_rule", front="-10", raised="-5", lowered="idle")
+    assert entry_at(schedule, 400 * S) == {}                          # gnome-shell holds the focus; its children are not raised
+    doc = desk()
+    doc["focus"] = [{"pid": 950, "t_start": 0, "t_end": END}]
+    schedule, _ = run("focus_rule", doc, front="-10")
+    assert schedule["schedule"] == []
 
 
-def test_focus_boosts_the_holder_alone_and_falls_back_without_focus_telemetry():
-    schedule, log = run(workload(), "focus", BOOT)
-    for e, q in zip(entries(schedule), log["queries"]):
-        holder = q["telemetry"]["focus"]
-        if holder is None:
-            assert e["provenance"] == "fallback"
+def test_a_child_that_starts_with_the_value_the_rule_gives_it_is_not_written():
+    doc = desk()
+    next(p for p in doc["processes"] if p["pid"] == 3201)["t_arrive"] = 6 * S
+    schedule, record = run("combined_rule", doc, front="-10", raised="-5", lowered="idle")
+    assert entry_at(schedule, 5 * S) == {3200: {"policy": "idle"}}
+    assert entry_at(schedule, 6 * S) == {}                            # it starts with its parent's idle policy
+    assert values_after(schedule, doc)[3201] == (0, IDLE)
+    assert [q["set"] for q in record["queries"] if q["t_us"] == 5 * S] == [[{"pid": 3200, "clause": "origin:system-service"}]]
+
+
+def test_processes_that_start_at_one_instant_are_each_written_at_that_instant():
+    schedule, _ = run("combined_rule", front="-10", raised="-5", lowered="idle")
+    assert entry_at(schedule, 5 * S) == {3200: {"policy": "idle"}, 3201: {"policy": "idle"}}
+
+
+def test_at_zero_a_knobs_clauses_still_decide_and_give_the_default():
+    schedule, _ = run("combined_rule", front="0", raised="0", lowered="0")
+    assert schedule["schedule"] == []
+
+
+@pytest.mark.parametrize("cmdline, interactive", [
+    ("bash", True), ("-bash", True), ("/usr/bin/zsh -l", True), (VSCODE_SHELL, True),
+    ("bash -c make", False), ("/bin/sh /usr/lib/apt/apt.systemd.daily install", False),
+    ("bash script.sh", False), ("bash -i script.sh", True), ("bash -O extglob", True),
+    ("bash -o pipefail build.sh", False), ("bash --rcfile /tmp/rc", True), ("bash -O -l", True)])
+def test_an_interactive_shell_is_read_from_its_command_line(cmdline, interactive):
+    name = cmdline.split()[0].rsplit("/", 1)[-1].lstrip("-")
+    assert rules.is_interactive_shell(Process(1, None, name, cmdline, 0)) is interactive
+
+
+def test_a_shell_that_is_not_a_shells_name_is_no_interactive_shell():
+    assert not rules.is_interactive_shell(Process(1, None, "python3", "python3", 0))
+
+
+def test_a_name_is_matched_by_the_first_words_basename_then_by_fifteen_characters_of_the_name():
+    upgrade = Process(1, None, "unattended-upgr", "/usr/bin/python3 /usr/bin/unattended-upgrade", 0)
+    assert rules.matches("python3", upgrade) and rules.matches("unattended-upgrade", upgrade)
+    assert not rules.matches("unattended", upgrade)
+    assert rules.matches("apt-*", Process(1, None, "apt-get", "/usr/bin/apt-get update", 0), wildcard=True)
+    assert not rules.matches("apt-*", Process(1, None, "apt", "apt upgrade", 0), wildcard=True)
+
+
+def test_an_entry_with_words_applies_when_each_word_is_an_element_of_the_command_line():
+    names, table = rules.NameList(), Table(desk())
+    due = Process(5000, 900, "deja-dup", "deja-dup --backup --auto", 0)
+    asked = Process(5001, 900, "deja-dup", "/usr/bin/deja-dup --gapplication-service", 0)
+    table.processes.update({5000: due, 5001: asked})
+    assert names.decide(due, table) == ("L", "added:deja-dup --backup --auto")
+    assert names.decide(asked, table) is None
+
+
+def test_entries_that_give_different_things_for_one_process_are_refused():
+    doc = desk()
+    doc["processes"] += [{"pid": 4000, "ppid": 900, "name": "nice", "cmdline": "nice -n 5 make", "t_arrive": 0},
+                         {"pid": 4001, "ppid": 4000, "name": "make", "cmdline": "make", "t_arrive": 0}]
+    with pytest.raises(DaemonError, match="does not say which stands"):
+        run("combined_rule", doc, front="-10", raised="-5", lowered="idle")
+
+
+def _backticked(text):
+    return re.findall(r"`([^`]+)`", text)
+
+
+def test_the_name_list_file_equals_the_documents_tables():
+    """`daemon/rules/names.yaml` against `docs/daemon/combined-rule.md` §5, "The base" and "The changes"."""
+    text = (REPO / "docs" / "daemon" / "combined-rule.md").read_text(encoding="utf-8")
+    section = text.split("## 5. The name clause")[1].split("## 6.")[0]
+    here = {"F": "F", "L": "L", "R": "R", "not touched": "untouched"}
+    base = {}
+    for row in section.split("### The base")[1].split("Left out of the base")[0].splitlines():
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) != 4 or not (cells[0].startswith("`") or cells[0] == "exceptions"):
             continue
-        assert e["config"]["weights"][holder] == dm.FOCUS_WEIGHT
-        assert all(w == 100 for n, w in e["config"]["weights"].items() if n != holder)
-    names, _ = run(workload(), "focus", BOOT, telemetry="names")
-    assert all(e["provenance"] == "fallback" and e["config"] == BOOT for e in entries(names))
+        spec = {"gives": here[cells[3]]}
+        for clause in cells[2].split(";"):
+            tokens = [t for t in _backticked(clause) if "/" not in t]
+            key = ("ancestors" if "ancestor named" in clause else "parents" if "parent is named" in clause
+                   else "wildcards" if "names matching" in clause else "names")
+            spec[key] = tokens
+        base[cells[0].strip("`")] = spec
+    added = []
+    for row in section.split("### The changes")[1].split("Considered and not added")[0].splitlines():
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        if len(cells) != 3 or not cells[0].startswith("`"):
+            continue
+        tokens = _backticked(cells[0])
+        entry = {"name": tokens[0], "gives": cells[1]}
+        if len(tokens) > 1:
+            entry["words"] = tokens[1:]
+        added.append(entry)
+    file = yaml.safe_load(rules.NAMES_FILE.read_text(encoding="utf-8"))
+    assert len(base) == 8 and len(added) == 3
+    assert file["base"] == base
+    assert file["added"] == added
 
 
-def test_random_draws_from_the_seed_and_nothing_else():
-    a, _ = run(workload(), "random", BOOT, seed=11)
-    b, _ = run(workload(), "random", BOOT, seed=11)
-    c, _ = run(workload(), "random", BOOT, seed=12)
-    assert a == b and a != c
+def test_the_knobs_take_the_documents_values_and_no_other():
+    assert len(rules.FRONT) * len(rules.RAISED) * len(rules.LOWERED) == 150
+    with pytest.raises(DaemonError, match="--lowered 7"):
+        run("combined_rule", front="-10", raised="-5", lowered="7")
+    with pytest.raises(DaemonError, match="--front 0"):
+        run("focus_rule", front="0")                                  # the focus rule's F takes -5 to -20
 
 
-def test_nice_converts_as_cgroup_v2_does():
-    from schedconfig.config_schema import nice_to_cpu_weight
-    assert (nice_to_cpu_weight(0), nice_to_cpu_weight(-20), nice_to_cpu_weight(19)) == (100, 8668, 1)
+# ----------------------------------------------------- the whole-app focus rule
+
+def test_the_focus_rule_is_the_focus_clause_alone_and_does_not_touch_a_process_that_set_its_own_values():
+    schedule, _ = run("focus_rule", front="-15")
+    now = values_after(schedule, desk())
+    assert now[2000] == (-15, N) and now[3100] == (0, N) and now[300] == (0, N) and now[950] == (0, N)
+    assert now[2400] == (19, IDLE) and now[910] == (-11, N)
+    assert entry_at(schedule, 3 * S)[3100] == {"nice": -15}           # make is below the terminal that holds the focus
+    assert entry_at(schedule, 4 * S)[3100] == {"nice": 0}
 
 
-def test_the_validator_drops_names_not_running_and_clamps_into_range():
-    snap = {"t_us": 0, "processes": [{"name": "code", "count": 1}, {"name": "make", "count": 1}]}
-    weights, prov = dm.validate({"weights": {"code": 20000, "make": 0.4, "ghost": 500}}, snap)
-    assert (weights, prov) == ({"code": 10000, "make": 1}, "clamped")
-    weights, prov = dm.validate({"weights": {"code": 800}}, snap)
-    assert (weights, prov) == ({"code": 800}, "unmodified")
+# ------------------------------------------------------------ the ground truth
+
+def test_the_ground_truth_puts_each_job_that_can_be_put_off_in_idle_as_it_starts_and_raises_nothing():
+    doc = desk()
+    doc["ground_truth"][1]["pid"] = 3200                              # the label on the wrapper: the processes below follow
+    schedule, record = run("ground_truth", doc)
+    assert schedule["schedule"] == [{"t_us": 5 * S, "set": [{"pid": 3200, "policy": "idle"}, {"pid": 3201, "policy": "idle"}]}]
+    assert values_after(schedule, doc)[3100] == (0, N)
+    schedule, _ = run("ground_truth")
+    assert schedule["schedule"] == [{"t_us": 5 * S, "set": [{"pid": 3201, "policy": "idle"}]}]
 
 
-def stub(answers):
-    """A stand-in for call_claude: the answer for each prompt from `answers(names)`, counting calls."""
-    calls = []
+class Guarded(dict):
+    """A workload document that fails the test when `ground_truth` is read."""
 
-    def call(model, effort, prompt):
-        names = [l[2:].split(" (x")[0] for l in prompt.splitlines() if l.startswith("- ")]
-        calls.append(prompt)
-        return answers(names), "end_turn", {"input_tokens": 1, "output_tokens": 1}, 0
-    return call, calls
+    def get(self, key, default=None):
+        assert key != "ground_truth", "a condition other than the ground truth read ground_truth"
+        return super().get(key, default)
 
-
-def llm_ctx(tmp_path, call, offline=False):
-    return {"store": dm.ResponseStore(str(tmp_path / "store.jsonl"), offline), "model": dm.DEFAULT_MODEL,
-            "effort": "medium", "call": call}
+    def __getitem__(self, key):
+        assert key != "ground_truth", "a condition other than the ground truth read ground_truth"
+        return super().__getitem__(key)
 
 
-def test_llm_weights_reach_the_schedule_and_its_store_replays_them_offline(tmp_path):
-    call, calls = stub(lambda names: {"reading": "dev", "weights": [{"name": n, "weight": 300} for n in names]})
-    schedule, log = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, call))
-    asked = [q for q in log["queries"] if q["telemetry"]["processes"]]
-    assert len(calls) == len(asked) and asked                    # an empty machine is not asked about
-    assert all(set(e["config"]["weights"].values()) <= {300} for e in entries(schedule))
-    assert all(q["source"]["reading"] == "dev" for q in asked)
-    never, _ = stub(lambda names: pytest.fail("the store missed"))
-    again, log2 = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, never, offline=True))
-    assert again == schedule and all(q["source"]["cache_hit"] for q in log2["queries"] if q["telemetry"]["processes"])
+def test_no_condition_but_the_ground_truth_reads_ground_truth(catalogue_dir):
+    for condition, setting in (("linux_default", {}), ("focus_rule", {"front": "-10"}),
+                               ("combined_rule", {"front": "-10", "raised": "-5", "lowered": "idle"}),
+                               ("catalogue", {"catalogue": str(catalogue_dir)})):
+        run(condition, Guarded(desk()), **setting)
+    with pytest.raises(AssertionError, match="read ground_truth"):
+        run("ground_truth", Guarded(desk()))
 
 
-def test_llm_with_no_answer_falls_back_and_offline_refuses_a_miss(tmp_path):
-    call, _ = stub(lambda names: None)
-    schedule, log = run(workload(), "llm", BOOT, llm=llm_ctx(tmp_path, call))
-    asked = [e for e, q in zip(entries(schedule), log["queries"]) if q["telemetry"]["processes"]]
-    assert asked and all(e["provenance"] == "fallback" and e["config"] == BOOT for e in asked)
-    with pytest.raises(DaemonError):
-        run(workload(), "llm", BOOT, llm={**llm_ctx(tmp_path, call), "store": dm.ResponseStore(None, True)})
+# ------------------------------------------------------------- the catalogue
+
+@pytest.fixture
+def catalogue_dir(tmp_path):
+    (tmp_path / "00-types.types").write_text(
+        '# types\n'
+        '{ "type": "Doc-View",   "nice": -4 }\n'
+        '{ "type": "LowLatency_RT", "nice": -12, "ioclass": "best-effort" }\n'
+        '{ "type": "BG_CPUIO", "nice": 16, "ioclass": "idle", "sched": "idle" }\n'
+        '{ "type": "Game", "nice": -5, "ioclass": "best-effort", "sched": "normal" }\n', encoding="utf-8")
+    rules_dir = tmp_path / "00-default" / "sub dir"
+    rules_dir.mkdir(parents=True)
+    (rules_dir / "a.rules").write_text(
+        '{ "name": "code", "type": "Doc-View" }\n'
+        '{ "name": "pipewire", "type": "LowLatency_RT" }\n'
+        '\n'
+        '  # a comment\n'
+        '{ "name": "make", "type": "BG_CPUIO" }+\n'                    # a stray character after the last brace
+        '{ "name": "tracker-miner-fs-3", "type": "Game" }\n'
+        '{ "name": "gnome-shell", "nice": -6 }\n'
+        '{ "name": "cupsd", "type": "NoSuchType" }\n'
+        '{ "name": "twice", "type": "Doc-View" }\n', encoding="utf-8")
+    (rules_dir / "b.rules").write_text('{ "name": "twice", "type": "BG_CPUIO" }\nnot a rule\n', encoding="utf-8")
+    return tmp_path
 
 
-def test_the_oracle_emits_its_searched_weights_at_each_query_point_and_refuses_a_mismatch():
-    points = [s["t_us"] for s in snapshots(projection(workload()))]
-    searched = {t: {"code": 900} for t in points}
-    schedule, _ = run(workload(), "oracle", BOOT, oracle=searched)
-    for e, q in zip(entries(schedule), points):
-        running = {p["name"] for p in snapshots(projection(workload()))[points.index(q)]["processes"]}
-        assert e["config"]["weights"] == ({"code": 900} if "code" in running else {})
-    with pytest.raises(DaemonError):                      # a query point the search never saw
-        run(workload(), "oracle", BOOT, oracle={points[0]: {}})
-    with pytest.raises(DaemonError):                      # the oracle condition needs its file
-        run(workload(), "oracle", BOOT)
+def test_the_catalogue_writes_a_matched_process_as_it_starts_and_no_other(catalogue_dir):
+    schedule, record = run("catalogue", catalogue=str(catalogue_dir))
+    assert [e["t_us"] for e in schedule["schedule"]] == [0, 2 * S]    # nothing when the focus moves or a process is closed
+    at0 = entry_at(schedule, 0)
+    assert at0[2000] == {"nice": -4} and at0[2001] == {"nice": -4}
+    assert at0[950] == {"nice": -6}                                   # a rule with no type, its own nice
+    assert 300 not in at0                                             # a type the catalogue does not have gives nothing
+    assert 1250 not in at0 and 3201 not in entry_at(schedule, 5 * S)   # no rule: not touched
+    assert entry_at(schedule, 2 * S) == {3100: {"nice": 16, "policy": "idle"}}
+    assert record["queries"][0]["set"][0]["clause"].split(":")[1] in ("Doc-View", "LowLatency_RT", "Game", "no type")
 
 
-def test_a_weighing_condition_refuses_a_boot_default_that_is_not_cfs():
-    mlfq = json.loads((REPO / "harness" / "boot-defaults" / "ostep.json").read_text())
-    with pytest.raises(DaemonError):
-        run(workload(), "focus", mlfq)
-    run(workload(), "fixed", mlfq)          # the control may run any boot default
+def test_the_catalogue_writes_over_the_values_a_program_set_on_itself(catalogue_dir):
+    schedule, _ = run("catalogue", catalogue=str(catalogue_dir))
+    at0 = entry_at(schedule, 0)
+    assert at0[910] == {"nice": -12}                                  # pipewire's own -11
+    assert at0[2400] == {"nice": -5, "policy": "normal"}              # a type with a policy returns it from idle
 
 
-@pytest.mark.parametrize("condition,seed", [("fixed", 1), ("focus", 2), ("random", None)])
-def test_the_seed_belongs_to_the_drawing_conditions_alone(condition, seed):
-    with pytest.raises(DaemonError):
-        run(workload(), condition, BOOT, seed=seed)
+def test_the_catalogue_looks_a_rule_up_by_the_first_arguments_basename_whole(catalogue_dir):
+    catalogue = Catalogue(catalogue_dir)
+    assert catalogue.rule_for(Process(1, None, "code", "/usr/share/code/code --type=renderer", 0))["type"] == "Doc-View"
+    assert catalogue.rule_for(Process(1, None, "make", "/usr/bin/python3 make", 0)) is None    # the name is not looked at
+    assert catalogue.rule_for(Process(1, None, "Code", "Code", 0)) is None                      # as written
 
 
-@pytest.mark.parametrize("condition", ["oracle_attribute_flipped", "llm_algo", "nonsense"])
-def test_a_condition_this_daemon_does_not_serve_is_refused(condition):
-    with pytest.raises(DaemonError):
-        run(workload(), condition, BOOT)
+def test_a_name_the_catalogue_gives_two_values_is_refused_where_it_matches(catalogue_dir):
+    doc = desk()
+    doc["processes"].append({"pid": 4000, "ppid": 900, "name": "twice", "cmdline": "twice", "t_arrive": 0})
+    with pytest.raises(DaemonError, match="give different values"):
+        run("catalogue", doc, catalogue=str(catalogue_dir))
 
 
-def invoke(tmp_path, *extra):
-    w = tmp_path / "w.json"
-    w.write_text(json.dumps(workload()))
-    s, l = tmp_path / "s.json", tmp_path / "l.json"
-    args = [sys.executable, str(DAEMON), "--workload", str(w), "--telemetry", "focus",
-            "--boot-default", str(REPO / "harness" / "boot-defaults" / "cfs.json"),
-            "--out-schedule", str(s), "--out-log", str(l), *extra]
-    return subprocess.run(args, capture_output=True, text=True), s, l
+# ------------------------------------------------------------ the command line
+
+def cli(tmp_path, *args):
+    workload = tmp_path / "desk.workload.json"
+    workload.write_text(json.dumps(desk()), encoding="utf-8")
+    out = [tmp_path / "schedule.json", tmp_path / "record.json"]
+    done = subprocess.run([sys.executable, str(DAEMON), "--workload", str(workload), "--out-schedule", str(out[0]),
+                           "--out-record", str(out[1]), *args], capture_output=True, text=True)
+    return done, out
 
 
 def test_exit_zero_writes_both_outputs_and_nothing_to_stdout(tmp_path):
-    p, s, l = invoke(tmp_path, "--condition", "random", "--seed", "4", "--context-switch-us", "7")
-    assert p.returncode == 0 and p.stdout == "" and s.exists() and l.exists()
-    assert json.loads(s.read_text())["context_switch_us"] == 7
+    done, out = cli(tmp_path, "--condition", "combined_rule", "--front", "-10", "--raised", "-5", "--lowered", "idle")
+    assert (done.returncode, done.stdout) == (0, "")
+    schedule, record = (json.loads(p.read_text(encoding="utf-8")) for p in out)
+    assert schedule["condition"] == "combined_rule"
+    assert record["setting"] == {"front": -10, "raised": -5, "lowered": "idle"}
 
 
-def test_a_refused_invocation_exits_non_zero_and_says_why_on_stderr(tmp_path):
-    p, s, _ = invoke(tmp_path, "--condition", "llm")
-    assert p.returncode != 0 and "responses" in p.stderr and not s.exists()
+@pytest.mark.parametrize("args, says", [
+    (["--condition", "random"], "one of"),
+    (["--condition", "combined_rule", "--front", "-10"], "needs --raised"),
+    (["--condition", "focus_rule", "--front", "-10", "--lowered", "5"], "does not belong"),
+    (["--condition", "linux_default", "--front", "-10"], "does not belong"),
+    (["--condition", "catalogue", "--catalogue", "/no/such/directory"], "does not exist")])
+def test_a_refused_invocation_exits_non_zero_says_why_and_writes_nothing(tmp_path, args, says):
+    done, out = cli(tmp_path, *args)
+    assert done.returncode == 1 and says in done.stderr and not any(p.exists() for p in out)
 
 
 def test_the_same_argument_line_gives_byte_identical_outputs(tmp_path):
-    p1, s, l = invoke(tmp_path, "--condition", "random", "--seed", "9")
-    first = (s.read_bytes(), l.read_bytes())
-    p2, s, l = invoke(tmp_path, "--condition", "random", "--seed", "9")
-    assert p1.returncode == p2.returncode == 0 and (s.read_bytes(), l.read_bytes()) == first
+    args = ("--condition", "combined_rule", "--front", "-20", "--raised", "-10", "--lowered", "19")
+    _, out = cli(tmp_path, *args)
+    first = [p.read_bytes() for p in out]
+    _, out = cli(tmp_path, *args)
+    assert first == [p.read_bytes() for p in out]
+
+
+def test_the_schedule_is_the_same_whatever_ground_truth_says_under_every_condition_but_the_ground_truth():
+    doc = copy.deepcopy(desk())
+    del doc["ground_truth"]
+    for condition, setting in (("focus_rule", {"front": "-10"}),
+                               ("combined_rule", {"front": "-10", "raised": "-5", "lowered": "idle"})):
+        assert run(condition, doc, **setting) == run(condition, **setting)

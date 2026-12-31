@@ -1,0 +1,55 @@
+id	copy	section	pdf_page	printed_page	region	text
+snavely-asplos00	snavely-asplos00.pdf	§4	4			But an unfair schedule can appear to have good speedup, at least for a while, by favoring high-IPC threads.
+snavely-asplos00	snavely-asplos00.pdf	§4	4			WS(t) equalizes the contribution of each thread to the sum of total work completed in the interval by dividing the instructions executing on each job's behalf by its natural offer rate if run alone.
+snavely-asplos00	snavely-asplos00.pdf	§4	4			WS(t) of a single-threaded job running alone is 1.
+snavely-asplos00	snavely-asplos00.pdf	§7	8			making the denominator term equal to the issue rate of the job running alone, with no other jobs in the coschedule.
+mutlu-micro07	mutlu-micro07.pdf	§1	1	1		A thread's memory-related slowdown is the memory stall time (i.e. number of cycles in which a thread cannot commit instructions due to a memory access) the thread experiences when running simultaneously with other threads, divided by the memory stall time it experiences when running alone.
+mutlu-micro07	mutlu-micro07.pdf	§1	2	2		Based on these estimates, the scheduler computes the memory-slowdown S of each thread where S = Tshared /Talone
+mutlu-micro07	mutlu-micro07.pdf	§3.2.2	4	4		Since directly determining Talone while the thread is running with other threads is difficult, we express Talone as Talone = Tshared − TInterference and estimate TInterference instead.
+mutlu-micro07	mutlu-micro07.pdf	§6.1	7	7		run for 100 million instructions chosen from a phase as determined by the SimPoint tool
+mutlu-micro07	mutlu-micro07.pdf	§6.2	8	8	left	Memory related slowdown of each thread i is computed by dividing the memory stall time per instruction a thread experiences when running together with other threads with the memory stall time per instruction it experiences when running alone in the same memory system using the FR-FCFS policy.
+fleming-cacm86	fleming-cacm86.pdf	Rule 1	1	218		When the arithmetic mean is calculated from normalized numbers, the results are meaningless.
+fleming-cacm86	fleming-cacm86.pdf	Rule 1.1	2	219		The sum of normalized numbers is also meaningless.
+fleming-cacm86	fleming-cacm86.pdf	Rule 3	3	220		Use the Sum (or arithmetic mean) of Raw, Unnormalized Results whenever This 'Total' Has Some Meaning
+fleming-cacm86	fleming-cacm86.pdf	Rule 3	3	220		Ratios of these unnormalized sums can then be taken to determine relative performance.
+fleming-cacm86	fleming-cacm86.pdf	Rule 3	3	220		When summing or taking the arithmetic mean of raw results, it is implied that each individual benchmark is of equal importance.
+fleming-cacm86	fleming-cacm86.pdf	Conclusions	4	221		any meaningful summary of data should include some mention of the minimum and maximum of the data as well as the mean.
+hoefler-sc15	hoefler-sc15.pdf	§2.1.1, Rule 1	3			When publishing parallel speedup, report if the base case is a single parallel process or best serial execution, as well as the absolute execution performance of the base case.
+hoefler-sc15	hoefler-sc15.pdf	§2.1.1	3			A simple generalization of this rule implies that one should never report ratios without absolute values.
+hoefler-sc15	hoefler-sc15.pdf	§3.1.1	4			In general, ratios should never be averaged as such an average is meaningless. If a summary is needed then compute the correct mean of the costs or rates of the measurement before the normalization
+hoefler-sc15	hoefler-sc15.pdf	§3.1.1, Rule 4	4			Avoid summarizing ratios; summarize the costs or rates that the ratios base on instead. Only if these are not available use the geometric mean for summarizing ratios.
+hoefler-sc15	hoefler-sc15.pdf	§3.1.2, Rule 5	4			Report if the measurement values are deterministic. For nondeterministic data, report confidence intervals of the measurement.
+franz-arxiv07	franz-arxiv07.pdf	introduction	4	4		Therefore, if the denominator is noisy and 'too close' to zero the estimate for the ratio goes astray.
+franz-arxiv07	franz-arxiv07.pdf	Fieller method	9	9		for practical applications, we usually want bounded confidence intervals. A necessary and sufficient condition for this is that the (1 − α) confidence interval of the denominator does not contain zero (which is equivalent to the denominator being significantly different from zero at a significance level of α).
+franz-arxiv07	franz-arxiv07.pdf	Fieller method	9	9		In consequence, the ratio can assume arbitrarily large (or small) values and the confidence sets are unbounded.
+franz-arxiv07	franz-arxiv07.pdf	Fieller method	9	9		If we assume that we report a measured ratio only if it has bounded confidence intervals, then we effectively use the conditional confidence level. This can, however, be arbitrarily low
+cameron-jhr15	cameron-jhr15.pdf	§VI.A	25	25		To repeat a key message, there is no clear-cut definition of 'few'. Depending on the situation 'few' may range from less than 20 clusters to less than 50 clusters in the balanced case, and even more clusters in the unbalanced case.
+cameron-jhr15	cameron-jhr15.pdf	§VI.E.3	32	32		Sometimes we are worried about multi-way clustering, but one or both of the ways has few clusters. Currently we are not aware of an ideal approach to deal with this problem.
+cameron-jhr15	cameron-jhr15.pdf	§VI.E.3	32	32		One potential solution is to try to add sufficient control variables so as to minimize concerns about clustering in one of the ways, and then use a one-way few-clusters cluster robust approach on the other way. Another potential solution is to model one of the ways of clustering in a parametric way
+cameron-jbes11	cameron-jbes11-wp0909.pdf	§3.1.2	21	20		The rejection rate is less than 9% for all designs except those with 10 clusters.
+cameron-jbes11	cameron-jbes11-wp0909.pdf	§3.1.2	21	20		is 12.6% when G = H = 10, 10.2% when (G; H) = (10; 50) and 9.2% when (G; H) = (10; 100).
+cameron-jbes11	cameron-jbes11-wp0909.pdf	Table 2	40			10 10 23.4% 23.7% 13.7% 33.2% 6.2% 6.6% 17.4% 17.4% 12.6% 13.4% 9.0% 9.1%
+cameron-jbes11	cameron-jbes11-wp0909.pdf	Table 3	41			10 10 8.0% 7.9% 15.7% 9.8% 15.9% 14.3% 18.4% 16.5% 14.5% 12.9% 8.6% 8.9%
+cameron-jbes11	cameron-jbes11-wp0909.pdf	§5	30	29		Then inference appears to be reasonably accurate except in the smallest design with ten clusters in each dimension.
+cameron-jbes11	cameron-jbes11-authors2009.pdf	§3.1	18	18		We have also examined alternative d.g.p.s in which the errors and regressors are distributed i.i.d., and d.g.p.s with the classical homoscedastic two-way random-effects design. Results from these simulations can be found in our working paper (Cameron, Gelbach, and Miller 2009).
+cameron-jbes11	cameron-jbes11-authors2009.pdf	§3.1	18	18		they are always less than 10% except for the smallest design with G = H = 10.
+cameron-jbes11	cameron-jbes11-authors2009.pdf	Table 1	33			10 10 8.0% 7.9% 15.7% 9.8% 15.9% 14.3% 18.4% 16.5% 14.5% 12.9% 8.6% 8.9%
+cameron-jbes11	cameron-jbes11-authors2009.pdf	conclusion	25	25		Then inference appears to be reasonably accurate except in the smallest design with ten clusters in each dimension.
+clark-jvlvb73	clark-jvlvb73.pdf	introduction	2	336		implicitly accepting the assumption that the 20 words they chose constitute the complete population of words they wish to generalize to.
+clark-jvlvb73	clark-jvlvb73.pdf	Do the Right Statistics	14	348		When should the investigator treat language as a random effect? The answer is, whenever the language stimuli used do not deplete the population from which they were drawn. Note that the answer is not, whenever the language stimuli used were chosen at random from this population.
+clark-jvlvb73	clark-jvlvb73.pdf	Do the Right Statistics	15	349		he should treat Words as a random effect so long as he can think of other words he could have chosen instead.
+clark-jvlvb73	clark-jvlvb73.pdf	The Method of Single Cases	18	352		to examine only a few words at a time, treating them as if they comprised the total population of interest.
+clark-jvlvb73	clark-jvlvb73.pdf	The Method of Single Cases	20	354		it is crucial for investigators using this method to report both (1) the instances used and (2) the data for each instance separately.
+clark-jvlvb73	clark-jvlvb73.pdf	The Method of Single Cases	20	354		reporting the data for single cases separately is always justifiable
+clark-jvlvb73	clark-jvlvb73.pdf	The Method of Single Cases	20	354		It is the lumping together of data, obliterating the single cases, that requires the strong assumption. For this to be done, the overall means must be shown to be representative of each instance. This in turn requires the statistics discussed in this paper.
+miller-arxiv24	miller-arxiv24.pdf	§2	2	2		drawn at random from a (hypothetical, infinite, unseen) super-population of questions.
+miller-arxiv24	miller-arxiv24.pdf	§3	5	5		may be decomposed into two components: the variance of the conditional mean, that is, the variance associated with choosing questions from the super-population, and the mean conditional variance, which is the mean variance of scores associated with the questions that were chosen.
+miller-arxiv24	miller-arxiv24.pdf	§3.1	5	5		to resample the model a number of times, and to compute the standard error using the question-level mean scores from the resamples.
+miller-arxiv24	miller-arxiv24.pdf	§3.1	5	5		increasing K further will have little effect on the standard error of
+miller-arxiv24	miller-arxiv24.pdf	§3.1	5	5		computing a pooled standard error across all KN answers will be inconsistent, as multiple answers to the same question would violate the assumption of independent draws.
+atil-eval4nlp25	atil-eval4nlp25.pdf	abstract	1	135		We apply five API-based LLMs configured to be deterministic to eight diverse tasks across 10 runs. Experiments reveal accuracy variations of up to 15% across runs, with a gap of up to 70% between best possible performance and worst possible performance
+atil-eval4nlp25	atil-eval4nlp25.pdf	§4.3	3	137		the percentage of test set questions across N runs where generated answers are all identical
+atil-eval4nlp25	atil-eval4nlp25.pdf	§5	4	138		Our eight datasets, five base models and two settings (zero/few-shot) yield eighty conditions. For each condition, we performed ten runs.
+atil-eval4nlp25	atil-eval4nlp25.pdf	§4.3	4	138		we did 20 few-shot runs of GPT-4o and Llama-3-70b on college math, two of the more unstable conditions.
+atil-eval4nlp25	atil-eval4nlp25.pdf	§7	7	141		we ran Llama3-8b on our local GPUs without any optimizations, yielding deterministic results.
+atil-eval4nlp25	atil-eval4nlp25.pdf	§8	8	142		these LLMs rarely produce the same response ten times given the same input

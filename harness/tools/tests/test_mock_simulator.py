@@ -1,423 +1,570 @@
-"""The mock simulator (8.5 spec, decisions 17–19): the unit-run generator on a
-hand workload and over the whole coreset, the replay of the fixture traces,
-and the command."""
+"""The mock simulator: one behaviour per test on workload files written here,
+and four files of the dataset, run to the end where they are built."""
 
-import gc
+import copy
 import gzip
 import json
+import pathlib
 import subprocess
 import sys
 
 import pytest
 
-from conftest import FIXTURES, REPO, TOOLS
-from harness.grader import read_driver_table
-from harness.primitives import compute
-from harness.reader import read_config_schedule, read_run_file, read_trace
-from harness.records import build
-from mocks import daemon, simulator
-from mocks.simulator import MockSimulatorError
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
-BUILD = REPO / "dataset" / "build" / "coreset-single"
-PRIOR = REPO / "daemon" / "driver-table" / "prior.yaml"
-BOOT = REPO / "harness" / "boot-defaults" / "ostep.json"
-SCRIPT = TOOLS / "tests" / "mocks" / "mock_simulator.py"
+from mocks.simulator import NICE_WEIGHT, SIM, MockSimulatorError, generate  # noqa: E402
 
-needs_build = pytest.mark.skipif(not BUILD.exists(), reason="compiled coreset absent")
+BUILD = HERE.parents[2] / "dataset" / "build" / "shapes-single"
+SCRIPT = HERE / "mocks" / "mock_simulator.py"
+END = 1_000_000
 
-MLFQ = {"algorithm": "MLFQ",
-        "params": {"num_queues": 3, "timeslice_us": 10000, "timeslice_growth": 2,
-                   "boost_interval_us": 100000},
-        "batch_bandwidth_cap": None}
-EDF = {"algorithm": "EDF", "params": {"residual_timeslice_us": 10000}, "batch_bandwidth_cap": 0.3}
-FIFO = {"algorithm": "FIFO", "params": {}, "batch_bandwidth_cap": 0.5}
+FORK, EXIT = {"op": "FORK"}, {"op": "EXIT"}
 
-TINY = {
-    "meta": {"id": "tiny"},
-    "ground_truth": [],
-    "events": [
-        {"op": "arrive", "t": 0, "id": "editor", "name": "code", "depart": 1000,
-         "program": [{"op": "LOOP", "count": 3, "body": [
-             {"op": "WAIT", "channel": "input:editor"}, {"op": "RUN", "us": 10}]}]},
-        {"op": "arrive", "t": 0, "id": "game.chain.1", "name": "game.exe", "depart": 1000,
-         "program": [{"op": "LOOP", "count": "unbounded", "body": [
-             {"op": "TIMER", "period_us": 300}, {"op": "RUN", "us": 5},
-             {"op": "WAKE", "target": "game.chain.2"}]}]},
-        {"op": "arrive", "t": 0, "id": "game.chain.2", "name": "game.exe", "depart": 1000,
-         "program": [{"op": "LOOP", "count": "unbounded", "body": [
-             {"op": "WAIT", "channel": "chain:2"}, {"op": "RUN", "us": 5}]}]},
-        {"op": "arrive", "t": 100, "id": "batch", "name": "python3",
-         "program": [{"op": "RUN", "us": 50}, {"op": "EXIT"}]},
-        {"op": "arrive", "t": 200, "id": "build", "name": "make", "fork_cap": 2,
-         "program": [{"op": "RUN", "us": 1}, {"op": "FORK"}, {"op": "RUN", "us": 1},
-                     {"op": "FORK"}, {"op": "EXIT"}],
-         "spawn_table": [{"id": "build.c1", "name": "cc1",
-                          "program": [{"op": "RUN", "us": 3}, {"op": "EXIT"}]},
-                         {"id": "build.c2", "name": "cc1",
-                          "program": [{"op": "RUN", "us": 3}, {"op": "EXIT"}]}]},
-        {"op": "wake", "t": 500, "channel": "input:editor", "target": "editor"},
-        {"op": "wake", "t": 500, "channel": "input:editor", "target": "editor"},
-        {"op": "wake", "t": 700, "channel": "input:editor", "target": "editor"},
-    ],
+
+def RUN(us):
+    return {"op": "RUN", "us": us}
+
+
+def SLEEP(us):
+    return {"op": "SLEEP", "us": us}
+
+
+def WAIT(channel):
+    return {"op": "WAIT", "channel": channel}
+
+
+def UNTIL(t):
+    return {"op": "WAIT_UNTIL", "t": t}
+
+
+def WAKE(target, channel=None):
+    return {"op": "WAKE", "target": target, **({"channel": channel} if channel else {})}
+
+
+def LOOP(count, *body):
+    return {"op": "LOOP", "count": count, "body": list(body)}
+
+
+def proc(pid, ppid=1, t=0, **fields):
+    return {"pid": pid, "ppid": ppid, "name": f"p{pid}", "cmdline": f"p{pid}", "t_arrive": t, **fields}
+
+
+def thread(tid, pid, program, t=0, **fields):
+    return {"op": "arrive", "t": t, "id": tid, "name": tid, "process": pid, "program": program, **fields}
+
+
+def child(tid, program):
+    return {"id": tid, "name": tid, "program": program}
+
+
+def wake(t, target, channel):
+    return {"op": "wake", "t": t, "target": target, "channel": channel}
+
+
+def workload(processes, events, duration=END):
+    """A canonical workload file under a root of pid 1."""
+    root = {"pid": 1, "ppid": None, "name": "systemd", "cmdline": "/sbin/init", "t_arrive": 0}
+    return {"meta": {"id": "w", "duration_us": duration}, "ground_truth": [], "focus": [],
+            "processes": [root, *processes], "events": sorted(events, key=lambda e: e["t"])}
+
+
+def schedule(*entries, base=700, switch=0, **fields):
+    return {"workload_id": "w", "condition": "by_hand", "base_slice_us": base, "context_switch_us": switch,
+            "schedule": [{"t_us": t, "set": elements} for t, elements in entries], **fields}
+
+
+@pytest.fixture
+def run(tmp_path):
+    """The trace of a workload under a schedule, its header first."""
+    def _run(doc, sched=None):
+        w, s, out = tmp_path / "w.json", tmp_path / "s.json", tmp_path / "t.jsonl"
+        w.write_text(json.dumps(doc))
+        s.write_text(json.dumps(schedule() if sched is None else sched))
+        generate(w, s, out)
+        return [json.loads(line) for line in out.read_text().splitlines()]
+    return _run
+
+
+def of(lines, event, task=None):
+    return [e for e in lines if e["event"] == event and (task is None or e["task"] == task)]
+
+
+def times(lines, event, task=None):
+    return [e["t"] for e in of(lines, event, task)]
+
+
+def held(lines, task, since=0, until=END):
+    """The lane time a task held within an interval."""
+    total, start = 0, None
+    for e in lines:
+        if e.get("task") == task and e["event"] == "run_start":
+            start = e["t"]
+        elif e.get("task") == task and e["event"] == "run_end":
+            total += max(0, min(e["t"], until) - max(start, since))
+            start = None
+    return total + (max(0, until - max(start, since)) if start is not None else 0)
+
+
+def ends(lines):
+    return [(e["t"], e["pid"]) for e in of(lines, "process_end")]
+
+
+def hogs(*pids, us=END):
+    """One thread that always wants the lane in each process, named h<pid>."""
+    return [thread(f"h{pid}", pid, [RUN(us), EXIT]) for pid in pids]
+
+
+# ------------------------------------------------------------ the trace's header and the file's end
+
+def test_header(run):
+    lines = run(workload([proc(10)], hogs(10, us=5)), schedule((3, [{"pid": 10, "nice": 1}]), switch=2))
+    assert lines[0] == {"event": "meta", "workload_id": "w", "condition": "by_hand", "sim": SIM,
+                        "schedule_entries": 1, "base_slice_us": 700, "context_switch_us": 2}
+    assert SIM == "mock-simulator@5"
+
+
+def test_nothing_is_written_after_the_end_and_a_late_entry_writes_no_line(run):
+    doc = workload([proc(10)], hogs(10) + [thread("late", 10, [UNTIL(1500), RUN(1), EXIT])], duration=1000)
+    lines = run(doc, schedule((999, [{"pid": 10, "nice": 1}]), (1000, [{"pid": 10, "nice": 2}]),
+                              (5000, [{"pid": 10, "nice": 3}])))
+    assert [e["index"] for e in of(lines, "config_applied")] == [0]
+    assert max(e["t"] for e in lines[1:]) <= 1000
+    assert ends(lines) == []
+
+
+def test_the_run_goes_on_to_duration_us_past_the_last_pinned_time(run):
+    assert ends(run(workload([proc(10)], hogs(10, us=900), duration=1000))) == [(900, 10)]
+
+
+def test_a_segment_bound_task_departs_at_its_depart(run):
+    lines = run(workload([proc(10, t_depart=500)],
+                         [thread("runs", 10, [RUN(9000), WAIT("input:runs")], depart=500),
+                          thread("waits", 10, [WAIT("input:waits")], depart=400),
+                          wake(450, "waits", "input:waits")]))
+    assert of(lines, "run_end", "runs") == [
+        {"event": "run_end", "t": 500, "task": "runs", "reason": "depart"}]
+    assert [(e["t"], e["task"], e["reason"]) for e in of(lines, "task_end")] == [
+        (400, "waits", "depart"), (500, "runs", "depart")]
+    assert of(lines, "ready", "waits") == []
+    assert ends(lines) == [(500, 10)]
+
+
+# ------------------------------------------------------------ programs
+
+def test_run_sleep_exit(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [RUN(10), RUN(5), SLEEP(100), RUN(7), EXIT])]))
+    assert lines[1:] == [
+        {"event": "task_arrive", "t": 0, "task": "a", "source": "file"},
+        {"event": "ready", "t": 0, "task": "a", "cause": "arrive"},
+        {"event": "run_start", "t": 0, "task": "a"},
+        {"event": "run_end", "t": 15, "task": "a", "reason": "block", "blocked_on": "sleep"},
+        {"event": "ready", "t": 115, "task": "a", "cause": "sleep_end"},
+        {"event": "run_start", "t": 115, "task": "a"},
+        {"event": "run_end", "t": 122, "task": "a", "reason": "exit"},
+        {"event": "task_end", "t": 122, "task": "a", "reason": "exit"},
+        {"event": "process_end", "t": 122, "pid": 10}]
+
+
+def test_wakes_are_held_with_depth_and_each_completes_one_wait(run):
+    body = [WAIT("input:a"), RUN(100)]
+    lines = run(workload([proc(10)], [thread("a", 10, body * 3 + [EXIT])]
+                         + [wake(t, "a", "input:a") for t in (10, 20, 30)]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "a")] == [(10, "wake"), (110, "wake"), (210, "wake")]
+    assert times(lines, "run_start", "a") == [10]
+    assert times(lines, "task_end", "a") == [310]
+
+
+def test_a_wait_first_task_has_no_ready_line_at_its_arrival(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [WAIT("event:a"), RUN(1), EXIT]), wake(50, "a", "event:a")]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "a")] == [(50, "wake")]
+
+
+def test_a_wake_before_the_arrival_is_held_and_its_line_follows_the_arrival(run):
+    lines = run(workload([proc(10)], [wake(5, "a", "event:a"),
+                                      thread("a", 10, [WAIT("event:a"), RUN(1), EXIT], t=40)]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "a")] == [(40, "arrive"), (40, "wake")]
+
+
+def test_a_timer_channel_holds_one_wake_and_drops_the_next(run):
+    pair = [WAIT("timer:a"), RUN(100)]
+    lines = run(workload([proc(10)], [thread("a", 10, pair * 4 + [EXIT])]
+                         + [wake(t, "a", "timer:a") for t in (10, 20, 30, 500)]))
+    assert of(lines, "wake_drop") == [{"event": "wake_drop", "t": 30, "task": "a", "channel": "timer:a"}]
+    assert times(lines, "ready", "a") == [10, 110, 500]
+    assert held(lines, "a") == 300
+
+
+def test_wait_until_blocks_to_its_time_or_passes_at_once(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [UNTIL(100), RUN(50), UNTIL(120), RUN(1), UNTIL(300), EXIT])]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "a")] == [(100, "wake"), (150, "wake"), (300, "wake")]
+    assert times(lines, "run_start", "a") == [100]
+    assert times(lines, "task_end", "a") == [300]
+
+
+def test_a_wake_naming_a_channel_ends_the_wait_on_that_channel_alone(run):
+    lines = run(workload([proc(10)], [
+        thread("a", 10, [WAIT("event:a@x"), RUN(1), WAIT("event:a@y"), RUN(1), EXIT]),
+        thread("y", 10, [RUN(10), WAKE("a", "event:a@y"), EXIT]),
+        thread("x", 10, [SLEEP(50), RUN(10), WAKE("a", "event:a@x"), EXIT])]))
+    assert times(lines, "ready", "a") == [60, 61]
+
+
+def test_cycle_wakes_complete_the_waits_in_turn(run):
+    lines = run(workload([proc(10, t_depart=900)],
+                         [thread("a", 10, [WAIT("cycle:a"), RUN(150)] * 3 + [WAIT("cycle:a")], depart=900)]
+                         + [wake(t, "a", "cycle:a") for t in (100, 200, 300)]))
+    assert times(lines, "ready", "a") == [100, 250, 400]
+
+
+def test_fork_holds_to_the_cap_and_the_children_wait_ends_with_the_last(run):
+    lines = run(workload([proc(10)], [
+        thread("make", 10, [RUN(10), FORK, FORK, FORK, WAIT("children:make"), RUN(5), EXIT], fork_cap=2,
+               spawn_table=[child(f"c{i}", [RUN(100), EXIT]) for i in range(3)])]))
+    assert [(e["t"], e["task"], e["parent"]) for e in of(lines, "task_arrive") if e["source"] == "spawn"] == [
+        (10, "c0", "make"), (10, "c1", "make"), (110, "c2", "make")]
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "make")] == [
+        (0, "arrive"), (10, "fork_slot"), (10, "fork_slot"), (110, "fork_slot"), (310, "wake")]
+    assert [e["blocked_on"] for e in of(lines, "run_end", "make") if e["reason"] == "block"] == ["fork_slot"]
+    assert ends(lines) == [(315, 10)]
+
+
+def test_a_children_wait_with_none_live_passes_with_its_line(run):
+    lines = run(workload([proc(10)], [
+        thread("make", 10, [FORK, SLEEP(500), WAIT("children:make"), RUN(1), EXIT], fork_cap=1,
+               spawn_table=[child("c", [RUN(10), EXIT])])]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "make")][-2:] == [(500, "sleep_end"), (500, "wake")]
+
+
+def test_a_wake_to_a_child_not_yet_forked_is_taken_at_its_birth(run):
+    lines = run(workload([proc(10)], [
+        thread("make", 10, [FORK, SLEEP(100), FORK, WAIT("children:make"), EXIT], fork_cap=2,
+               spawn_table=[child("c0", [RUN(10), WAKE("c1"), EXIT]),
+                            child("c1", [WAIT("job:c1"), RUN(10), EXIT])])]))
+    assert [(e["t"], e["cause"]) for e in of(lines, "ready", "c1")] == [(100, "arrive"), (100, "wake")]
+
+
+def test_a_periodic_task_ticks_on_its_grid_and_skips_the_ticks_it_missed(run):
+    lines = run(workload([proc(10, t_depart=950)], [
+        thread("a", 10, [{"op": "TIMER", "period_us": 100}, RUN(250),
+                         LOOP("unbounded", {"op": "TIMER", "period_us": 100}, RUN(10))], depart=950)]))
+    assert times(lines, "ready", "a")[:5] == [0, 0, 250, 300, 400]
+    assert [(e["t"], e["due"], e["met"], e["slack_us"]) for e in of(lines, "deadline")][:3] == [
+        (250, 100, False, -150), (250, 200, False, -50), (260, 300, True, 40)]
+
+
+def test_a_counted_loop(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [LOOP(3, RUN(10), SLEEP(5)), EXIT])]))
+    assert times(lines, "run_start", "a") == [0, 15, 30]
+    assert times(lines, "task_end", "a") == [45]
+
+
+# ------------------------------------------------------------ the values
+
+def share(lines, a, b, since=0, until=END):
+    return held(lines, a, since, until) / held(lines, b, since, until)
+
+
+def test_weights_divide_the_lane(run):
+    lines = run(workload([proc(10), proc(20, nice=5)], hogs(10, 20)))
+    assert share(lines, "h10", "h20") == pytest.approx(NICE_WEIGHT[20] / NICE_WEIGHT[25], rel=0.02)
+
+
+def test_equal_weights_take_turns_of_a_base_slice(run):
+    lines = run(workload([proc(10), proc(20)], hogs(10, 20)), schedule(base=300))
+    assert times(lines, "run_start", "h10")[:3] == [0, 600, 1200]
+    assert times(lines, "run_start", "h20")[:3] == [300, 900, 1500]
+
+
+def test_a_switch_costs_lane_time_and_the_same_thread_pays_none(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [RUN(100), SLEEP(50), RUN(100), EXIT]),
+                                      thread("b", 10, [RUN(100), EXIT], t=400)]), schedule(switch=2))
+    assert times(lines, "run_start") == [0, 152, 400]
+    assert times(lines, "run_end") == [102, 252, 502]
+
+
+def test_a_process_starts_with_its_parents_values_and_its_own_field_stands(run):
+    # 10 is nice 5; 20 takes it from 10, through 11, which has no thread; 30 sets its own nice under 10
+    lines = run(workload([proc(10, nice=5), proc(11, 10), proc(20, 11), proc(30, 10, nice=0)], hogs(20, 30)))
+    assert share(lines, "h30", "h20") == pytest.approx(NICE_WEIGHT[20] / NICE_WEIGHT[25], rel=0.02)
+
+
+def test_a_process_starting_later_takes_its_parents_values_of_that_instant(run):
+    doc = workload([proc(10), proc(20), proc(21, 20, t=1000)], hogs(10) + [thread("h21", 21, [RUN(END), EXIT], t=1000)])
+    before = run(doc, schedule((500, [{"pid": 20, "nice": 5}])))
+    assert share(before, "h10", "h21", since=1000) == pytest.approx(1024 / 335, rel=0.02)
+    # an entry at the instant of the start comes after it: the parent's new value is not taken
+    at_once = run(doc, schedule((1000, [{"pid": 20, "nice": 5}])))
+    assert share(at_once, "h10", "h21", since=1000) == pytest.approx(1, rel=0.02)
+    # a value set on the parent after the start does not reach a listed process
+    after = run(doc, schedule((1500, [{"pid": 20, "nice": 5}])))
+    assert share(after, "h10", "h21", since=2000) == pytest.approx(1, rel=0.02)
+
+
+def test_an_entry_at_the_instant_of_a_start_names_the_process(run):
+    doc = workload([proc(10), proc(20, t=1000)], hogs(10) + [thread("h20", 20, [RUN(END), EXIT], t=1000)])
+    lines = run(doc, schedule((1000, [{"pid": 20, "nice": 5}])))
+    assert of(lines, "config_applied") == [{"event": "config_applied", "t": 1000, "index": 0, "ignored": []}]
+    assert share(lines, "h10", "h20", since=1000) == pytest.approx(1024 / 335, rel=0.02)
+
+
+def test_a_child_started_mid_run_follows_an_entry_applied_while_it_runs(run):
+    doc = workload([proc(10), proc(20)], hogs(10) + [
+        thread("make", 20, [FORK, WAIT("children:make"), EXIT], fork_cap=1,
+               spawn_table=[child("c", [RUN(END), EXIT])])])
+    lines = run(doc, schedule((400_000, [{"pid": 20, "nice": 5}])))
+    assert share(lines, "h10", "c", until=400_000) == pytest.approx(1, rel=0.02)
+    assert share(lines, "h10", "c", since=400_000) == pytest.approx(1024 / 335, rel=0.02)
+
+
+def test_an_entry_changes_a_running_thread_at_once(run):
+    doc = workload([proc(10), proc(20)], hogs(10, 20))
+    lines = run(doc, schedule((100, [{"pid": 10, "policy": "idle"}])))
+    assert of(lines, "run_end", "h10")[0] == {"event": "run_end", "t": 100, "task": "h10", "reason": "preempt"}
+    assert times(lines, "run_start", "h20")[0] == 100
+
+
+def test_a_field_not_given_is_left_and_a_later_entry_of_one_time_stands(run):
+    doc = workload([proc(10), proc(20, policy="idle", nice=19)], hogs(10, 20))
+    still_idle = run(doc, schedule((0, [{"pid": 20, "nice": 0}])))
+    assert share(still_idle, "h20", "h10") == pytest.approx(3 / 1024, rel=0.3)
+    back = run(doc, schedule((0, [{"pid": 20, "nice": -5}]), (0, [{"pid": 20, "nice": 5}]),
+                             (0, [{"pid": 20, "policy": "normal"}])))
+    assert share(back, "h10", "h20") == pytest.approx(1024 / 335, rel=0.02)
+    assert [e["index"] for e in of(back, "config_applied")] == [0, 1, 2]
+
+
+def test_a_normal_thread_that_wakes_preempts_an_idle_one(run):
+    doc = workload([proc(10), proc(20, policy="idle")],
+                   hogs(20) + [thread("a", 10, [WAIT("input:a"), RUN(50), EXIT]), wake(123, "a", "input:a")])
+    lines = run(doc)
+    assert of(lines, "run_end", "h20")[0]["t"] == 123
+    assert times(lines, "run_start") == [0, 123, 173]
+
+
+def test_an_idle_thread_that_wakes_preempts_nothing(run):
+    doc = workload([proc(10), proc(20, policy="idle")], [
+        thread("h10", 10, [RUN(500), EXIT]), thread("a", 20, [WAIT("input:a"), RUN(50), EXIT]),
+        wake(123, "a", "input:a")])
+    assert times(run(doc), "run_start") == [0, 500]
+
+
+def test_a_normal_thread_that_wakes_does_not_preempt_a_normal_one(run):
+    doc = workload([proc(10), proc(20)], [
+        thread("h10", 10, [RUN(500), EXIT]), thread("a", 20, [WAIT("input:a"), RUN(50), EXIT]),
+        wake(123, "a", "input:a")])
+    assert times(run(doc), "run_start") == [0, 500]
+
+
+# ------------------------------------------------------------ the schedule: what is ignored, what is refused
+
+def test_an_element_naming_an_ended_process_is_ignored_and_listed(run):
+    doc = workload([proc(10), proc(20)], hogs(10) + hogs(20, us=5))
+    lines = run(doc, schedule((50_000, [{"pid": 20, "nice": 3}, {"pid": 10, "nice": 3}])))
+    assert of(lines, "config_applied") == [{"event": "config_applied", "t": 50_000, "index": 0, "ignored": [20]}]
+
+
+def test_an_entry_at_the_instant_of_an_end_comes_after_it(run):
+    lines = run(workload([proc(10)], hogs(10, us=100)), schedule((100, [{"pid": 10, "nice": 3}])))
+    assert [e["event"] for e in lines[-2:]] == ["process_end", "config_applied"]
+    assert lines[-1]["ignored"] == [10]
+
+
+def test_an_empty_schedule_is_valid(run):
+    assert of(run(workload([proc(10)], hogs(10, us=5))), "config_applied") == []
+
+
+def _without(field):
+    s = schedule()
+    del s[field]
+    return s
+
+
+GOOD = {"pid": 10, "nice": 1}
+REFUSED = {
+    "a pid not in the table": schedule((0, [{"pid": 99, "nice": 1}])),
+    "a pid that is no integer": schedule((0, [{"pid": "10", "nice": 1}])),
+    "a process not started": schedule((99, [{"pid": 20, "nice": 1}])),
+    "a nice above 19": schedule((0, [{"pid": 10, "nice": 20}])),
+    "a nice below -20": schedule((0, [{"pid": 10, "nice": -21}])),
+    "a nice that is a float": schedule((0, [{"pid": 10, "nice": 1.0}])),
+    "a nice that is a boolean": schedule((0, [{"pid": 10, "nice": True}])),
+    "a nice that is null": schedule((0, [{"pid": 10, "nice": None}])),
+    "another policy": schedule((0, [{"pid": 10, "policy": "batch"}])),
+    "an element that sets nothing": schedule((0, [{"pid": 10}])),
+    "an element with no pid": schedule((0, [{"nice": 1}])),
+    "an element with another field": schedule((0, [{**GOOD, "weight": 3}])),
+    "an element that is no object": schedule((0, [10])),
+    "an entry with no set": {**schedule(), "schedule": [{"t_us": 0}]},
+    "an entry with no time": {**schedule(), "schedule": [{"set": [GOOD]}]},
+    "an entry of the old form": {**schedule(), "schedule": [{"t_us": 0, "config": {}, "provenance": "fallback"}]},
+    "an entry with a time below zero": schedule((-1, [GOOD])),
+    "entries out of time order": schedule((5, [GOOD]), (4, [GOOD])),
+    "a fault in an entry past the end": schedule((END + 1, [{"pid": 99, "nice": 1}])),
+    "no list of entries": _without("schedule"),
+    "no base_slice_us": _without("base_slice_us"),
+    "no context_switch_us": _without("context_switch_us"),
+    "another workload's schedule": {**schedule(), "workload_id": "other"},
 }
 
-SCHEDULE = {"workload_id": "tiny", "condition": "oracle", "schedule": [
-    {"t_us": 0, "config": MLFQ, "provenance": "fallback"},
-    {"t_us": 0, "config": EDF, "provenance": "unmodified"},
-    {"t_us": 400, "config": FIFO, "provenance": "unmodified"},
-    {"t_us": 1000, "config": FIFO, "provenance": "unmodified"},     # at T_end: ignored
-]}
 
-
-def _write(tmp_path, doc, name):
-    p = tmp_path / name
-    p.write_text(json.dumps(doc))
-    return p
-
-
-def _lines(tmp_path, doc=TINY, schedule=SCHEDULE):
-    out = tmp_path / "trace.jsonl"
-    simulator.generate(_write(tmp_path, doc, "w.json"), _write(tmp_path, schedule, "s.json"), out)
-    return out, [json.loads(l) for l in out.read_text().splitlines()]
-
-
-def _of(lines, task, event):
-    return [l for l in lines if l.get("task") == task and l["event"] == event]
-
-
-# ------------------------------------------------------------ the generator
-
-def test_header_and_config_lines(tmp_path):
-    out, lines = _lines(tmp_path)
-    assert lines[0] == {"event": "meta", "workload_id": "tiny", "condition": "oracle",
-                        "sim": simulator.SIM, "schedule_entries": 4}
-    applied = [l for l in lines if l["event"] == "config_applied"]
-    assert applied == [
-        {"event": "config_applied", "t": 0, "index": 0, "algorithm": "MLFQ", "provenance": "fallback"},
-        {"event": "config_applied", "t": 0, "index": 1, "algorithm": "EDF", "provenance": "unmodified"},
-        {"event": "config_applied", "t": 400, "index": 2, "algorithm": "FIFO", "provenance": "unmodified"},
-    ]
-    assert [l["t"] for l in lines[1:]] == sorted(l["t"] for l in lines[1:])
-    trace = read_trace(out)
-    assert sum(1 for _ in trace) == len(lines) - 1
-
-
-def test_one_unit_run_per_stimulus(tmp_path):
-    _, lines = _lines(tmp_path)
-    # segment-bound editor, WAIT-first: blocked in its arrival step (no ready line, no run),
-    # two queued wakes at one instant, one wake, the depart
-    assert _of(lines, "editor", "task_arrive") == [{"event": "task_arrive", "t": 0, "task": "editor",
-                                                    "source": "file"}]
-    assert [(l["t"], l["cause"]) for l in _of(lines, "editor", "ready")] == \
-        [(500, "wake"), (500, "wake"), (700, "wake")]
-    assert [l["t"] for l in _of(lines, "editor", "run_start")] == [500, 700]
-    assert [(l["t"], l["reason"], l["blocked_on"]) for l in _of(lines, "editor", "run_end")] == \
-        [(501, "block", "wait"), (701, "block", "wait")]
-    assert _of(lines, "editor", "task_end") == [{"event": "task_end", "t": 1000, "task": "editor",
-                                                 "reason": "depart"}]
-    # finite batch task: exits after its first run
-    assert _of(lines, "batch", "task_arrive") == [{"event": "task_arrive", "t": 100, "task": "batch",
-                                                   "source": "file"}]
-    assert _of(lines, "batch", "run_end") == [{"event": "run_end", "t": 101, "task": "batch",
-                                               "reason": "exit"}]
-    assert _of(lines, "batch", "task_end") == [{"event": "task_end", "t": 101, "task": "batch",
-                                                "reason": "exit"}]
-    # periodic head: ticks on its grid before the depart, met deadlines
-    assert [(l["t"], l["cause"]) for l in _of(lines, "game.chain.1", "ready")] == \
-        [(0, "arrive"), (0, "timer_tick"), (300, "timer_tick"), (600, "timer_tick"), (900, "timer_tick")]
-    assert [l["t"] for l in _of(lines, "game.chain.1", "run_start")] == [0, 300, 600, 900]
-    assert [(l["t"], l["reason"], l["blocked_on"]) for l in _of(lines, "game.chain.1", "run_end")] == \
-        [(1, "block", "timer"), (301, "block", "timer"), (601, "block", "timer"), (901, "block", "timer")]
-    assert _of(lines, "game.chain.1", "deadline") == [
-        {"event": "deadline", "t": t + 1, "task": "game.chain.1", "due": t + 300, "met": True,
-         "slack_us": 299} for t in (0, 300, 600, 900)]
-    # chain stage, WAIT-first: no ready(arrive) line, woken at each tick (its first at its arrival,
-    # the same instant, so no wake is stored for it)
-    assert [(l["t"], l["cause"]) for l in _of(lines, "game.chain.2", "ready")] == \
-        [(0, "wake"), (300, "wake"), (600, "wake"), (900, "wake")]
-    assert _of(lines, "game.chain.2", "deadline") == []
-    # orchestrator and children: children arrive with the parent, every one exits
-    assert _of(lines, "build.c1", "task_arrive") == [{"event": "task_arrive", "t": 200,
-                                                      "task": "build.c1", "source": "spawn",
-                                                      "parent": "build"}]
-    for tid in ("build", "build.c1", "build.c2"):
-        assert [l["t"] for l in _of(lines, tid, "task_end")] == [201]
-    assert not any(l["event"] == "run_end" and l["reason"] == "preempt" for l in lines)
-
-
-def test_same_instant_order_is_config_arrivals_then_the_rest(tmp_path):
-    _, lines = _lines(tmp_path)
-    at0 = [l["event"] for l in lines if l.get("t") == 0]
-    assert at0[:2] == ["config_applied", "config_applied"]
-    assert at0[2:5] == ["task_arrive"] * 3
-    # a run closing at t precedes a run opening at t (the editor's first run is the 500 µs wake's,
-    # its arrival being no run, so use 501)
-    doc = json.loads(json.dumps(TINY))
-    doc["events"].append({"op": "wake", "t": 501, "channel": "input:editor", "target": "editor"})
-    _, lines = _lines(tmp_path, doc)
-    at501 = [l["event"] for l in lines if l.get("task") == "editor" and l["t"] == 501]
-    assert at501 == ["run_end", "ready", "run_start"]
-
-
-def test_records_build_is_consistent_on_the_hand_workload(tmp_path):
-    out, _ = _lines(tmp_path)
-    rows, messages = build(tmp_path / "w.json", out, schedule_path=tmp_path / "s.json")
-    assert messages == []
-    by = {(r["entity"], r["metric"], r["t"]): r for r in rows}
-    assert by[("lane", "busy", 1000)]["value"] == 2 + 4 + 4 + 1 + 1 + 2
-    assert [by[("game.chain.1", "job", t)]["value"] for t in (0, 300, 600, 900)] == [1, 1, 1, 1]
-    assert by[("batch", "completed", 101)]["value"] == 1
-    assert by[("batch", "turnaround", 101)]["value"] == 1
-    assert by[("build", "turnaround", 201)]["value"] == 1
-    assert [r["value"] for r in rows if r["metric"] == "config_interval"] == [0, 400, 600]
-    switches = [r for r in rows if r["metric"] == "switch_window"]
-    assert [(r["index"], r["value"], r["hogs"]) for r in switches] == [(1, 0, 0), (2, 0, 0)]
-    assert all(r["value"] == 0 for r in rows if r["metric"] == "ready_wait")
-
-
-def test_a_wait_first_task_blocks_in_its_arrival_step(tmp_path):
-    """A task whose first instruction is a WAIT, a spawned child included, blocks in its arrival
-    step as the reference simulator's does: no ready line and no run until a wake completes it;
-    a finite one that is never woken never runs and never ends."""
-    doc = {"meta": {"id": "tiny"}, "ground_truth": [], "events": [
-        {"op": "arrive", "t": 0, "id": "build", "name": "make", "fork_cap": 2,
-         "program": [{"op": "RUN", "us": 1}, {"op": "FORK"}, {"op": "FORK"}, {"op": "EXIT"}],
-         "spawn_table": [{"id": "build.j1", "name": "gcc",
-                          "program": [{"op": "WAIT", "channel": "job:build.j1"}, {"op": "RUN", "us": 3},
-                                      {"op": "EXIT"}]},
-                         {"id": "build.j2", "name": "gcc",
-                          "program": [{"op": "WAIT", "channel": "job:build.j2"}, {"op": "RUN", "us": 3},
-                                      {"op": "EXIT"}]}]},
-        {"op": "wake", "t": 50, "channel": "job:build.j1", "target": "build.j1"},
-    ]}
-    out, lines = _lines(tmp_path, doc, {**SCHEDULE, "schedule": SCHEDULE["schedule"][:1]})
-    assert _of(lines, "build.j1", "task_arrive")[0]["t"] == 0
-    assert [(l["t"], l["cause"]) for l in _of(lines, "build.j1", "ready")] == [(50, "wake")]
-    assert [l["t"] for l in _of(lines, "build.j1", "task_end")] == [51]
-    assert _of(lines, "build.j2", "task_arrive")[0]["source"] == "spawn"
-    assert [l["event"] for l in lines if l.get("task") == "build.j2"] == ["task_arrive"]
-    rows, messages = build(tmp_path / "w.json", out, schedule_path=tmp_path / "s.json")
-    assert messages == []
-    by = {(r["entity"], r["metric"]): r for r in rows}
-    assert by[("build.j2", "completed")]["value"] == 0 and by[("build.j2", "cpu_delivered")]["value"] == 0
-    assert not [r for r in rows if r["metric"] == "ready_wait" and r["cause"] == "arrive"
-                and r["entity"].startswith("build.j")]
-
-
-def test_a_wake_stored_before_the_arrival_completes_the_arrival_wait(tmp_path):
-    """A wake sent to a task before its arrival is stored for it, as the reference simulator's
-    channel store and mailbox keep one (`simulator/src/sim.cpp` `on_ext_wake`, `deliver`), and is
-    taken in the arrival step: a WAIT-first task's WAIT completes on it there, so the arrival is
-    `ready(arrive)` with its run (`step`'s WAIT, `on_arrive`), and each stored wake's `ready(wake)`
-    line, the zero-wait line of the WAIT it completes (metrics doc §11, item 1), is written at the
-    arrival. A chain stage arriving after its head's first tick has that tick's wake stored. No line
-    of a task precedes its arrival, and the primitives read the trace with no guard message."""
-    stage = {"op": "LOOP", "count": "unbounded", "body": [
-        {"op": "WAIT", "channel": "chain:stage"}, {"op": "RUN", "us": 5}]}
-    doc = {"meta": {"id": "tiny"}, "ground_truth": [], "events": [
-        {"op": "arrive", "t": 0, "id": "head", "name": "game.exe", "depart": 1000,
-         "program": [{"op": "LOOP", "count": "unbounded", "body": [
-             {"op": "TIMER", "period_us": 300}, {"op": "RUN", "us": 5},
-             {"op": "WAKE", "target": "stage"}]}]},
-        {"op": "wake", "t": 50, "channel": "job:once", "target": "once"},
-        {"op": "wake", "t": 60, "channel": "job:twice", "target": "twice"},
-        {"op": "wake", "t": 70, "channel": "job:twice", "target": "twice"},
-        {"op": "arrive", "t": 100, "id": "once", "name": "gcc",
-         "program": [{"op": "WAIT", "channel": "job:once"}, {"op": "RUN", "us": 3}, {"op": "EXIT"}]},
-        {"op": "arrive", "t": 100, "id": "twice", "name": "gcc",
-         "program": [{"op": "LOOP", "count": 2, "body": [
-             {"op": "WAIT", "channel": "job:twice"}, {"op": "RUN", "us": 3}]}, {"op": "EXIT"}]},
-        {"op": "arrive", "t": 200, "id": "stage", "name": "game.exe", "depart": 1000, "program": [stage]},
-    ]}
-    out, lines = _lines(tmp_path, doc, {**SCHEDULE, "schedule": SCHEDULE["schedule"][:1]})
-    assert [(l["event"], l["t"]) for l in lines if l.get("task") == "once"] == [
-        ("task_arrive", 100), ("ready", 100), ("ready", 100), ("run_start", 100), ("run_end", 101),
-        ("task_end", 101)]
-    assert [l["cause"] for l in _of(lines, "once", "ready")] == ["arrive", "wake"]
-    assert [(l["t"], l["cause"]) for l in _of(lines, "twice", "ready")] == \
-        [(100, "arrive"), (100, "wake"), (100, "wake")]
-    assert [l["t"] for l in _of(lines, "twice", "task_end")] == [101]
-    assert _of(lines, "stage", "task_arrive")[0]["t"] == 200
-    assert [(l["t"], l["cause"]) for l in _of(lines, "stage", "ready")] == \
-        [(200, "arrive"), (200, "wake"), (300, "wake"), (600, "wake"), (900, "wake")]
-    arrived = {l["task"]: l["t"] for l in lines if l["event"] == "task_arrive"}
-    assert all(l["t"] >= arrived[l["task"]] for l in lines if "task" in l)
-    rows, messages = build(tmp_path / "w.json", out, schedule_path=tmp_path / "s.json")
-    assert messages == []                     # each WAIT has its ready(wake) line; the chain's counts agree
-    # frame 0 ends when the stage, arriving at 200, takes the stored wake and runs (200, 201)
-    assert [r["value"] for r in rows if r["entity"] == "head" and r["metric"] == "job"] == [201, 1, 1, 1]
-
-
-def test_a_timer_wake_coming_while_one_is_held_is_dropped(tmp_path):
-    """On a timer channel one wake is held, the first, and one coming while it is held is dropped
-    with a `wake_drop` line at its time (2026-10-31, timer wakes by origin, decisions 2 and 5; the
-    interpretation contract's WAIT(channel) row). At one instant the first of three timer wakes
-    completes the WAIT the task is blocked on, the second finds the task not blocked and is held,
-    the third is dropped; before the arrival the first timer wake is stored and the second dropped.
-    The primitives read the trace with no guard message, each dropped wake's `app_latency` row
-    running to the service of the wake held when it came."""
-    def task(tid, t, waits):
-        return {"op": "arrive", "t": t, "id": tid, "name": "kdenlive", "depart": 1000,
-                "program": [{"op": "LOOP", "count": waits, "body": [
-                    {"op": "WAIT", "channel": f"timer:{tid}"}, {"op": "RUN", "us": 5}]},
-                    {"op": "WAIT", "channel": f"timer:{tid}"}]}
-    doc = {"meta": {"id": "tiny"}, "ground_truth": [], "events": [
-        task("app", 0, 4),
-        {"op": "wake", "t": 50, "channel": "timer:late", "target": "late"},
-        {"op": "wake", "t": 60, "channel": "timer:late", "target": "late"},
-        task("late", 100, 2),
-        *({"op": "wake", "t": 300, "channel": "timer:app", "target": "app"} for _ in range(3)),
-        {"op": "wake", "t": 500, "channel": "timer:app", "target": "app"},
-    ]}
-    out, lines = _lines(tmp_path, doc, {**SCHEDULE, "schedule": SCHEDULE["schedule"][:1]})
-    assert [(l["event"], l["t"]) for l in lines if l.get("task") == "app" and l["event"] in ("ready", "wake_drop")] == [
-        ("ready", 300), ("wake_drop", 300), ("ready", 300), ("ready", 500)]
-    assert [(l["event"], l["t"]) for l in lines if l.get("task") == "late" and l["event"] in ("ready", "wake_drop")] == [
-        ("wake_drop", 60), ("ready", 100), ("ready", 100)]
-    rows, messages = build(tmp_path / "w.json", out, schedule_path=tmp_path / "s.json")
-    assert messages == []
-    latency = sorted((r["entity"], r["t"], r["value"], r["skipped"]) for r in rows if r["metric"] == "app_latency")
-    assert latency == [("app", 300, 0, 0), ("app", 300, 0, 0), ("app", 300, 0, 1), ("app", 500, 0, 0),
-                       ("late", 50, 50, 0), ("late", 60, 40, 1)]
-
-
-def test_a_replayed_thread_is_walked_through_its_program_with_one_mailbox_per_channel(tmp_path):
-    """13.3: a replayed thread's WAKE reaches its target's channel at the run's end; a wake on a channel the task is
-    not blocked on is held there and completes the WAIT that reaches it, at once in the run; a SLEEP readies the
-    task its duration after the run's end; the program's end ends the task before its depart."""
-    doc = {"meta": {"id": "tiny"}, "ground_truth": [], "events": [
-        {"op": "arrive", "t": 0, "id": "app.t000", "name": "app", "process": "app:app#0",
-         "program": [{"op": "RUN", "us": 5}, {"op": "WAKE", "target": "app.t001", "channel": "app:app.t001"},
-                     {"op": "WAIT_UNTIL", "t": 300}, {"op": "RUN", "us": 5}, {"op": "SLEEP", "us": 50},
-                     {"op": "RUN", "us": 5}, {"op": "EXIT"}]},
-        {"op": "arrive", "t": 0, "id": "app.t001", "name": "app", "process": "app:app#0", "depart": 1000,
-         "program": [{"op": "WAIT", "channel": "app:app.t001"}, {"op": "RUN", "us": 5},
-                     {"op": "WAIT_UNTIL", "t": 100}, {"op": "RUN", "us": 5},
-                     {"op": "WAIT", "channel": "app:app.t001"}, {"op": "RUN", "us": 5}]},
-        {"op": "wake", "t": 50, "channel": "app:app.t001", "target": "app.t001"},
-    ]}
-    _, lines = _lines(tmp_path, doc, {**SCHEDULE, "schedule": SCHEDULE["schedule"][:1]})
-    assert [(l["t"], l["cause"]) for l in _of(lines, "app.t000", "ready")] == \
-        [(0, "arrive"), (300, "wake"), (351, "sleep_end")]
-    assert [(l["t"], l["reason"], l.get("blocked_on")) for l in _of(lines, "app.t000", "run_end")] == \
-        [(1, "block", "wait"), (301, "block", "sleep"), (352, "exit", None)]
-    # blocked in its arrival step; woken by the WAKE at 1; the wake at 50 held until the WAIT at 100's run reaches it
-    assert [(l["t"], l["cause"]) for l in _of(lines, "app.t001", "ready")] == \
-        [(1, "wake"), (100, "wake"), (100, "wake")]
-    assert [l["t"] for l in _of(lines, "app.t001", "run_start")] == [1, 100]
-    assert _of(lines, "app.t001", "task_end") == [{"event": "task_end", "t": 101, "task": "app.t001",
-                                                   "reason": "exit"}]
-
-
-def test_generation_is_byte_identical_across_reruns(tmp_path):
-    (tmp_path / "a").mkdir()
-    (tmp_path / "b").mkdir()
-    a, _ = _lines(tmp_path / "a")
-    b, _ = _lines(tmp_path / "b")
-    assert a.read_bytes() == b.read_bytes()
-
-
-def test_gzip_when_the_output_path_says_so(tmp_path):
-    out = tmp_path / "trace.jsonl.gz"
-    simulator.generate(_write(tmp_path, TINY, "w.json"), _write(tmp_path, SCHEDULE, "s.json"), out)
-    with gzip.open(out, "rt") as f:
-        assert json.loads(f.readline())["event"] == "meta"
-    assert sum(1 for _ in read_trace(out)) > 0
-
-
-def test_contract_invalid_input_is_refused(tmp_path):
-    w = _write(tmp_path, TINY, "w.json")
-    no_boot = json.loads(json.dumps(SCHEDULE))
-    no_boot["schedule"] = no_boot["schedule"][2:]
-    with pytest.raises(MockSimulatorError, match="t_us"):
-        simulator.generate(w, _write(tmp_path, no_boot, "s1.json"), tmp_path / "t1.jsonl")
-    other = json.loads(json.dumps(SCHEDULE))
-    other["workload_id"] = "elsewhere"
-    with pytest.raises(MockSimulatorError, match="workload_id"):
-        simulator.generate(w, _write(tmp_path, other, "s2.json"), tmp_path / "t2.jsonl")
-    assert not (tmp_path / "t1.jsonl").exists() and not (tmp_path / "t2.jsonl").exists()
-
-
-@needs_build
-@pytest.mark.coreset_wide
-def test_every_coreset_file_flows_through_records_with_no_message(tmp_path):
-    table = read_driver_table(PRIOR)
-    boot = json.loads(BOOT.read_text())
-    files = sorted(p for p in BUILD.glob("*.workload.json") if "@" not in p.name)   # the variants (9.14 D8) aside
-    assert len(files) == 51                                     # the blessed set of 2026-10-09 (9.13 D7)
-    for path in files:
-        doc = json.loads(path.read_text())
-        wid = doc["meta"]["id"]
-        schedules = {condition: _write(tmp_path, daemon.run(doc, condition, table, boot)[0], f"{wid}-{condition}.json")
-                     for condition in ("fixed", "oracle")}
-        del doc                                                   # 9.21 D12: one file's objects at a time — the
-        for condition, sp in schedules.items():                   # runner's 16 GB held c6-dual's doc, run file,
-            out = tmp_path / f"{wid}-{condition}.trace.jsonl"     # trace and fourteen million rows at once and killed
-            simulator.generate(path, sp, out)                     # the suite
-            run = read_run_file(path)
-            result = compute(run, read_trace(out), read_config_schedule(sp))
-            assert result.guards == [], (wid, condition, result.guards)     # tick_count
-            busy = next(r["value"] for r in result.rows
-                        if r["entity"] == "lane" and r["metric"] == "busy")
-            assert 0 < busy <= run.t_end, (wid, condition, busy, run.t_end)  # utilisation_sanity
-            del result, run
-            out.unlink()
-            gc.collect()
-
-
-# ------------------------------------------------------------------ replay
-
-def _fixture_schedule(d, tmp_path):
-    if (d / "config-schedule.json").exists():
-        return d / "config-schedule.json"
-    run = read_run_file(d / "run.json")
-    return _write(tmp_path, {"workload_id": run.workload_id, "condition": "fixed",
-                             "schedule": [{"t_us": 0, "config": MLFQ, "provenance": "fallback"}]},
-                  f"{d.name}-schedule.json")
-
-
-def test_replay_returns_each_fixture_trace_byte_for_byte(tmp_path):
-    pairs = sorted(p for p in FIXTURES.iterdir() if (p / "trace.jsonl").exists())
-    assert len(pairs) == 7
-    for d in pairs:
-        out = tmp_path / f"{d.name}.jsonl"
-        simulator.generate(d / "run.json", _fixture_schedule(d, tmp_path), out,
-                           replay=d / "trace.jsonl")
-        assert out.read_bytes() == (d / "trace.jsonl").read_bytes(), d.name
-
-
-def test_replay_refuses_a_trace_of_another_workload(tmp_path):
-    d = FIXTURES / "mock-switch"
-    with pytest.raises(MockSimulatorError, match="workload_id"):
-        simulator.generate(d / "run.json", _fixture_schedule(d, tmp_path), tmp_path / "t.jsonl",
-                           replay=FIXTURES / "mock-office" / "trace.jsonl")
+@pytest.mark.parametrize("why", REFUSED)
+def test_the_whole_file_is_refused(tmp_path, run, why):
+    doc = workload([proc(10), proc(20, t=100)], hogs(10))
+    with pytest.raises(MockSimulatorError):
+        run(doc, REFUSED[why])
     assert not (tmp_path / "t.jsonl").exists()
 
 
-# ------------------------------------------------------------- the command
-
-def test_cli_generates_and_replays_silently(tmp_path):
-    w = _write(tmp_path, TINY, "w.json")
-    s = _write(tmp_path, SCHEDULE, "s.json")
-    proc = subprocess.run([sys.executable, str(SCRIPT), "--workload", str(w), "--schedule", str(s),
-                           "--out-trace", str(tmp_path / "t.jsonl")], capture_output=True, text=True)
-    assert proc.returncode == 0, proc.stderr
-    assert proc.stdout == "" and (tmp_path / "t.jsonl").exists()
-    d = FIXTURES / "mock-switch"
-    proc = subprocess.run([sys.executable, str(SCRIPT), "--replay", str(d / "trace.jsonl"),
-                           "--workload", str(d / "run.json"),
-                           "--schedule", str(d / "config-schedule.json"),
-                           "--out-trace", str(tmp_path / "r.jsonl")], capture_output=True, text=True)
-    assert proc.returncode == 0, proc.stderr
-    assert (tmp_path / "r.jsonl").read_bytes() == (d / "trace.jsonl").read_bytes()
+@pytest.mark.parametrize("break_it", [
+    lambda d: d["meta"].pop("duration_us"),
+    lambda d: d.pop("processes"),
+    lambda d: d["processes"][1].update(ppid=77),
+    lambda d: d["events"][0].update(process="10"),
+    lambda d: d["events"][0].update(program=[{"op": "JUMP"}]),
+    lambda d: d["events"][0].update(program=[WAKE("nobody"), EXIT]),
+], ids=["no duration", "no process table", "an unlisted parent", "a string process", "an unknown op",
+        "an unknown target"])
+def test_a_malformed_workload_is_refused(run, break_it):
+    doc = workload([proc(10)], hogs(10))
+    break_it(doc)
+    with pytest.raises(MockSimulatorError):
+        run(doc)
 
 
-def test_cli_refuses_a_missing_flag_and_bad_input(tmp_path):
-    w = _write(tmp_path, TINY, "w.json")
-    s = _write(tmp_path, SCHEDULE, "s.json")
-    for argv in (["--workload", str(w), "--out-trace", str(tmp_path / "t.jsonl")],
-                 ["--workload", str(w), "--schedule", str(tmp_path / "missing.json"),
-                  "--out-trace", str(tmp_path / "t.jsonl")]):
-        proc = subprocess.run([sys.executable, str(SCRIPT)] + argv, capture_output=True, text=True)
-        assert proc.returncode != 0 and proc.stdout == ""
-        assert not (tmp_path / "t.jsonl").exists()
+# ------------------------------------------------------------ when a listed process has ended
+
+def test_a_process_ends_with_its_last_thread_one_yet_to_arrive_included(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [RUN(5), EXIT]), thread("b", 10, [RUN(5), EXIT], t=100)]))
+    assert ends(lines) == [(105, 10)]
+
+
+def test_a_process_ends_with_the_last_child_it_started_mid_run(run):
+    lines = run(workload([proc(10)], [thread("a", 10, [FORK, EXIT], fork_cap=1,
+                                             spawn_table=[child("c", [RUN(400), EXIT])])]))
+    assert times(lines, "task_end", "a") == [0]
+    assert ends(lines) == [(400, 10)]
+
+
+def test_the_wrappers_above_a_job_end_with_it_each_after_its_child(run):
+    # a shell of the file's start; two sudo and the job start under it at 100; a wrapper's pid says nothing of its place
+    lines = run(workload([proc(10), proc(42, 10, t=100), proc(41, 42, t=100), proc(43, 41, t=100)],
+                         [thread("job", 43, [RUN(50), EXIT], t=100)]))
+    assert ends(lines) == [(150, 43), (150, 41), (150, 42)]
+    assert [e["event"] for e in lines[-4:]] == ["task_end"] + ["process_end"] * 3
+
+
+def test_a_process_waits_for_the_listed_process_below_it(run):
+    lines = run(workload([proc(10), proc(20, 10, t=50)], [thread("a", 10, [RUN(10), EXIT]),
+                                                          thread("b", 20, [RUN(10), EXIT], t=50)]))
+    assert ends(lines) == [(60, 20), (60, 10)]
+
+
+def test_a_threadless_process_of_the_files_start_ends_at_its_t_depart_alone(run):
+    lines = run(workload([proc(10), proc(11, 10, t_depart=700), proc(12, 11, t_depart=700)],
+                         [thread("a", 12, [WAIT("input:a")], depart=700)]))
+    assert ends(lines) == [(700, 12), (700, 11)]
+
+
+def test_a_process_that_lasts_to_the_files_end_has_no_line(run):
+    assert ends(run(workload([proc(10)], hogs(10, us=2 * END)))) == []
+
+
+# ------------------------------------------------------------ the file: determinism, gzip, the command
+
+MIXED = workload(
+    [proc(10, t_depart=90_000), proc(20, nice=5), proc(21, 20, t=1000), proc(30, policy="idle")],
+    [thread("ui", 10, [WAIT("input:ui"), RUN(900)] * 5 + [WAIT("input:ui")], depart=90_000),
+     *[wake(t, "ui", "input:ui") for t in (500, 700, 9000, 9000, 30_000)],
+     thread("make", 21, [FORK, RUN(30), FORK, FORK, WAIT("children:make"), EXIT], t=1000, fork_cap=2,
+            spawn_table=[child(f"c{i}", [RUN(3000 * (i + 1)), SLEEP(100), RUN(5), EXIT]) for i in range(3)]),
+     thread("index", 30, [RUN(4000), SLEEP(10), RUN(4000), EXIT])], duration=100_000)
+MIXED_SCHEDULE = schedule((2000, [{"pid": 21, "policy": "idle"}, {"pid": 10, "nice": -5}]),
+                          (8000, [{"pid": 30, "policy": "normal"}]), switch=2)
+
+
+def _command(tmp_path, out, doc=MIXED, sched=MIXED_SCHEDULE, drop=None):
+    w, s = tmp_path / "w.json", tmp_path / "s.json"
+    w.write_text(json.dumps(doc))
+    s.write_text(json.dumps(sched))
+    flags = {"--workload": w, "--schedule": s, "--out-trace": out}
+    argv = [str(x) for flag, value in flags.items() if flag != drop for x in (flag, value)]
+    return subprocess.run([sys.executable, str(SCRIPT), *argv], capture_output=True, text=True, cwd=tmp_path)
+
+
+def test_one_workload_and_schedule_give_one_trace_byte_for_byte(tmp_path):
+    outs = [tmp_path / name for name in ("one.jsonl", "two.jsonl", "one.jsonl.gz", "two.jsonl.gz")]
+    for out in outs:
+        done = _command(tmp_path, out)
+        assert (done.returncode, done.stdout, done.stderr) == (0, "", "")
+    assert outs[0].read_bytes() == outs[1].read_bytes()
+    assert outs[2].read_bytes() == outs[3].read_bytes()
+    assert gzip.decompress(outs[2].read_bytes()) == outs[0].read_bytes()
+
+
+def test_a_record_up_to_an_instant_rests_on_the_entries_up_to_it(run):
+    whole = run(MIXED, MIXED_SCHEDULE)
+    shorter = run(MIXED, {**copy.deepcopy(MIXED_SCHEDULE), "schedule": MIXED_SCHEDULE["schedule"][:1]})
+    assert [e for e in whole[1:] if e["t"] < 8000] == [e for e in shorter[1:] if e["t"] < 8000]
+    assert whole[1:] != shorter[1:]
+
+
+def test_the_command_refuses_on_stderr(tmp_path):
+    out = tmp_path / "t.jsonl"
+    done = _command(tmp_path, out, sched=schedule((0, [{"pid": 99, "nice": 1}])))
+    assert done.returncode != 0 and "99" in done.stderr and done.stdout == ""
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("flag", ["--workload", "--schedule", "--out-trace"])
+def test_every_flag_of_the_command_is_required(tmp_path, flag):
+    assert _command(tmp_path, tmp_path / "t.jsonl", drop=flag).returncode != 0
+
+
+# ------------------------------------------------------------ files of the dataset, where they are built
+
+def _waits(program):
+    return sum(op["op"] in ("WAIT", "WAIT_UNTIL") for op in program)
+
+
+@pytest.mark.parametrize("name", [
+    "none--train-terminal--alone",
+    "none--package-lists--alone",
+    "gimp--export--alone",
+    "none--package-lists--upgrade-terminal+module-build-terminal--alone",
+])
+def test_a_file_of_the_dataset_runs_to_its_end(tmp_path, name):
+    path = BUILD / f"{name}.workload.json"
+    if not path.exists():
+        pytest.skip(f"{path.name} is not built")
+    doc = json.loads(path.read_text())
+    s, out = tmp_path / "s.json", tmp_path / "t.jsonl"
+    s.write_text(json.dumps({**schedule(switch=2), "workload_id": doc["meta"]["id"]}))
+    generate(path, s, out)
+    lines = [json.loads(line) for line in out.read_text().splitlines()][1:]
+
+    stamps = [e["t"] for e in lines]
+    assert stamps == sorted(stamps) and stamps[-1] <= doc["meta"]["duration_us"]
+    ended = {e["pid"]: e["t"] for e in of(lines, "process_end")}
+    for job in doc["ground_truth"]:
+        assert ended[job["pid"]] < doc["meta"]["duration_us"]
+
+    holder, exited, met, ran = None, set(), {}, {}
+    for e in lines:
+        if e["event"] == "run_start":
+            assert holder is None
+            holder, since = e["task"], e["t"]
+        elif e["event"] == "run_end":
+            assert holder == e["task"]
+            ran[holder] = ran.get(holder, 0) + e["t"] - since
+            holder = None
+        elif e["event"] == "ready" and e["cause"] == "wake":
+            met[e["task"]] = met.get(e["task"], 0) + 1
+        elif e["event"] == "task_end" and e["reason"] == "exit":
+            exited.add(e["task"])
+    tasks = [t for ev in doc["events"] if ev["op"] == "arrive" for t in (ev, *ev.get("spawn_table", ()))]
+    for task in tasks:
+        if task["id"] in exited:                    # one ready(wake) line for each WAIT, and the whole demand served
+            assert met.get(task["id"], 0) == _waits(task["program"])
+            assert ran.get(task["id"], 0) >= sum(op.get("us", 0) for op in task["program"] if op["op"] == "RUN")

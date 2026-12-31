@@ -1,3 +1,2 @@
-"""Test doubles for the two programs the runner invokes (8.5 spec, decision 12):
-`daemon` and `simulator` are the importable modules, `mock_daemon.py` and
-`mock_simulator.py` the commands over them. Both are discarded in Phase 9."""
+"""The test double of the simulator the runner invokes: `simulator` is the
+importable module, `mock_simulator.py` the command over it."""

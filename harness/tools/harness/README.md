@@ -1,34 +1,16 @@
-# the `harness` package
+# harness/tools/harness
 
-The modules that the command-line tools and the runner call. They form one line from a trace to a verdict, and each hands the next a typed, schema-validated set of rows.
+The library. Each module's docstring names the section of `docs/harness/metrics.md` it implements.
 
-```
-reader ──► primitives ──► records ──► aggregates ──► scorer ──┐
-                                                               ├──► evaluator
-guards ◄── outputs ◄──────────────────────────────────────────┤
-grader (with drivertable) ─────────────────────────────────────┘
-runner: invokes the programs and drives all of the above
-search: a search spec's points run through the runner, read per file, the route
-```
+| Module | What |
+|---|---|
+| `index.py` | what a file holds, read from `dataset/build.index.json`: its works, each with its kind of measure, its tasks, its label and whether it is scored |
+| `reader.py` | a workload file as a stream, one event at a time; what the measures need of it; a solo view of each scored work; the trace, line by line, held to its format |
+| `primitives.py` | the measures of one run from its trace: the response to a keystroke and to an application's other outside events, the cycles, a job's time; the guards of the stimulus |
+| `runner.py` | the machine configuration, the plan, the runs of a file, the daemon and the simulator started and their outputs kept; the solo runs; the guard of determinism |
+| `reading.py` | an LLM's answers set against the labels |
+| `scorer.py` | per work: the harm, the amount removed and the share; a rule's value at the setting the work did best at; the LLM against each other condition |
+| `report.py` | the tables |
+| `outputs.py` | a table written and read as CSV |
 
-## Module by module
-
-- **`reader.py`** reads the four inputs: the simulator's trace, streamed and validated line by line with a refusal on the first violation; the run-file view of a workload for the three facts a trace does not carry (the observation window's end, chain topology, per-task demand); the daemon's config schedule for the params of each applied entry; the recognition log for the query sequence.
-- **`primitives.py`** folds the event stream into raw observation rows, one per metric occurrence, knowing nothing about which file or condition it is looking at. It also returns the consistency messages that the `tick_count` guard reads.
-- **`records.py`** runs the readers and the primitives on one pair, stamps every row with the run's identity, and reads and writes the records CSV in its fixed column and row order.
-- **`aggregates.py`** turns one run's records into every aggregate the metrics doc §8 lists, whether scored or not, over the whole file and over any window a scoring term names; for a recognizing run it adds the flip count and cost (§8, 9.21) from the run's config schedule, recognition log and graded queries.
-- **`scoring.py`** loads and lints the scoring spec and derives the entries the spec does not write — a variant's from its base's (`with_variants`), a generated file's from the C1 entries by the placements its set's manifest records (`with_generated`, 9.21); **`scorer.py`** pairs each run with its `fixed` baseline and its `oracle`, forms the normalised share per term with the no-headroom and censored rules, and sums the file score.
-- **`manifests.py`** reads a generated set's manifest as the harness's one source for a generated file's axes, for the files an experiment spec selects by them (`files.select`, expanded to ids before anything else runs), for the placements the scoring rule expands, and for the compiled artifact's path under `dataset/build/` (9.21).
-- **`guards.py`** is the registry of the eight guard functions and `evaluate`, which judges a whole run set at once because the two pair guards need a partner; it also lints the guard spec.
-- **`drivertable.py`** reads the driver table and composes a row's default entry into the configuration the simulator receives, byte-identical with the daemon's own composition; it is separate from the grader so that the mock daemon does not import numpy through it. It also counts the table's distinct default configurations and the rows composing the same configuration as a given row, which the `table_structure` line prints (12.3).
-- **`grader.py`** is Layer 1: one recognition log graded against ground truth into recognition records rows, then the pooled grades with a seeded cluster bootstrap over files.
-- **`outputs.py`** writes and reads the long-format CSVs the stages exchange, aggregates, scores, guards, and grades, each validated against its schema.
-- **`evaluator.py`** is the RQ0 gate evaluator: it lints a per-experiment spec, verifies its pins, expands its selections from the generated layer's manifests, checks the run set is complete, applies the criterion and the reporting lines, echoes the spec's statements, and renders the report to Markdown. The registries of criterion types and line types live here; adding a line type is one function and one schema branch. A spec at its first pin — its driver table pinned by its path alone — passes the lint and is refused by the evaluator; a line shed for cost is checked against the spec's `shed_order` and printed as not run; and where the criterion names `label_pairs`, a judging file whose two rows compose one default configuration on the pinned table counts as not meeting g (12.3).
-- **`pindiff.py`** is the diff check (12.3): a spec at its final pin against the commit that added it, every difference classified as one of the final pin's four items or outside them, the comments compared as text; and, from the pinned table's bytes and the compiled files' ground truth, the C2 pairs whose two rows compose one default configuration against the C2 pair exemptions entered.
-- **`runner.py`** expands a spec into the run matrix, invokes the daemon and the simulator through the invocation contract, twice each with byte-identical outputs required, caches every invocation, and drives every stage above to the report. A spec that pins the two programs' version strings is refused before any run when the machine configuration names others, and a spec at its first pin is refused before any run (12.3). The configuration's `workers` spreads the runs over processes, the heavy files in a pool of their own; each run's records, aggregates and graded queries are kept in a results cache beside the execution cache, so a run met again is not rebuilt. A finished run keeps the simulator's trace once, gzipped, the second execution's as its SHA-256, and the records gzipped; `run-times.csv` records each run's wall time, peak memory and bytes on disk, `stage-times.csv` the wall time of each stage after the runs.
-- **`integration.py`** is the integration gate (10.2): the four parts `integration_gate.py` runs on the machine configuration's programs — the simulator's unit tests and mutants, the fixture replay through the invocation contract with the lines and the records compared, the daemon against the mock daemon on the run list `runner.expand` gives for the RQ0 gate spec, the short run through the smoke tool — each writing its result with the version strings it checked, and the status over them.
-- **`search.py`** is the configuration search (11.4): it lints a search spec and expands its grid, gives each point its table — every row the point's configuration, the oracle condition run under it — and runs each point through the runner's `process_run` with the guards and the wait check beside it, checks the boot default's and the row's points against the corrected runs before the rest of the grid, reads every point per file at the primary, under the g band and under each alternative boot default, gives the route, and renders the report.
-
-## Where the definitions are
-
-`docs/harness/metrics.md` for every number, `docs/data-contracts.md` for every input format and the invocation contract, and each module's docstring for the decisions it implements, cited by sub-task.
+The flow for one file is `index` → `reader.prepare` → `runner` (which calls `primitives.measure` on every trace and `reading.read` on every LLM run) → `measures.json`. `scorer.score` and `report.write` read `measures.json` alone: a change to either needs no run made again.

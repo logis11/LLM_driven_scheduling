@@ -1,24 +1,22 @@
 PY ?= python3
 
-lint:               ## fixture pairs under the frozen contracts; the experiment lint (tools/experiment_lint.py) is left out since the merge of exp/cfs-weights (14.1): every experiment spec pins the removed driver table; the scoring spec's and the guard spec's lints (tools/scoring_lint.py, tools/guards_lint.py) are left out since 14.7: they read the compiled core set, whose form 14.7 changed; all three 14.11
+# The files of the dataset the suite runs to the end on the mock simulator (tools/tests/conftest.py): an application
+# typed into, one driven by the pointer with a waited-for job, one that plays, a file with no application in front that
+# holds a job that can be put off and one start of two entries, and the two levels of one situation.
+FILES = writer--alone gimp--export--alone mpv-video--alone \
+        none--package-lists--upgrade-terminal+module-build-terminal--alone code--alone code--open
+
+lint:               ## the example machine configuration, the runner's settings against the daemon's, the dataset's index, the boot defaults
 	$(PY) tools/lint.py
 
-test-quick:         ## the suite without the tests marked slow (over about two seconds each): the edit loop
-	$(PY) -m pytest tools/tests -q -m "not slow and not coreset_wide"
+files:              ## write the files the suite runs into dataset/build/shapes-single/, and fetch the catalogue the `catalogue` condition reads
+	$(PY) ../dataset/tools/compile.py $(foreach f,$(FILES),--only '$(f)')
+	$(MAKE) -C ../daemon catalogue
 
-test:               ## the suite without the two coreset-wide mock tests (what CI runs; they exceed a 16 GB runner)
-	$(PY) -m pytest tools/tests -q -m "not coreset_wide"
+test-quick:         ## the suite without the tests that run files of the dataset to the end: the edit loop
+	$(PY) -m pytest tools/tests -q -m "not slow"
 
-test-full:          ## the whole suite, the coreset-wide tests included (about 10 GB resident; run at home)
+test:               ## the whole suite; a test on a file that is not built is skipped (`make files`)
 	$(PY) -m pytest tools/tests -q
 
-smoke:              ## the full pipeline on the mocks over every scored coreset file (8.6): a generated throwaway spec, runs under runs/
-	$(PY) tools/smoke.py --machine runner.example.yaml
-
-gate:               ## the integration gate (10.2) on runner.yaml's real programs: unit tests and mutants, fixture replay, daemon comparison, short run
-	$(PY) tools/integration_gate.py --machine runner.yaml
-
-gate-status:        ## the integration gate's parts against the RQ0 gate spec's version pins
-	$(PY) tools/integration_gate.py --status --machine runner.yaml
-
-.PHONY: lint test-quick test test-full smoke gate gate-status
+.PHONY: lint files test-quick test

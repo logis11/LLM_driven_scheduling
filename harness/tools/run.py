@@ -1,86 +1,63 @@
 #!/usr/bin/env python3
-"""run: the runner — a per-experiment spec and a machine configuration → every
-run of the matrix invoked through the invocation contract (twice, cached), the
-records, aggregates, scores, guards, grades, and the report (sub-task 8.6).
+"""Run files of the dataset under the conditions, and keep the values of the measures.
 
-    run.py --spec EXPERIMENT.yaml --machine MACHINE.yaml [--workers N] [--quiet] [--root REPO]
-           [--seed-count N --experiment NAME]
+    run.py --machine runner.yaml --name NAME --files ID_OR_PATTERN [...]
+           [--conditions C [...]] [--settings all|cut]
+           [--model ID --effort LEVEL --askings K --store ANSWERS.jsonl [--offline]]
+           [--workers N] [--report]
 
-Outputs land under the machine configuration's runs directory, one directory
-per experiment, workload, and run. `--workers` overrides the configuration's
-number of runs at once; one line per finished run goes to stderr unless
-`--quiet`. `--seed-count` with `--experiment` runs a throwaway copy of the spec
-with those two replaced and nothing else, linted and discarded after the run
-(10.4's cold smoke: the RQ0 gate spec at seed count 2). Exit 1 when any run failed (the failed runs
-are named, nothing is scored) or the spec is refused; otherwise the exit code
-follows the verdict: 0 on pass, 2 on fail or invalid."""
+`--machine` says how this machine starts the daemon and the simulator (harness/runner.example.yaml).
+Everything of the plan is on the command line: the files, by id or by a pattern over the index's ids;
+the conditions, all seven where none is named; the combined rule's settings, the 150 or the 27 of
+`docs/daemon/combined-rule.md` §7; and, for the two LLM conditions, the model, the effort, how many
+times a file is asked, and the store of answers. Each file's values go to
+`<runs_dir>/<name>/<file>/measures.json`; a file whose values are kept under the same programs and plan
+is not run again. `--report` writes the report's tables to `<runs_dir>/<name>/report/` at the end.
+
+Exit 0 when every file has its values.
+"""
+
 import argparse
-import dataclasses
 import pathlib
 import sys
-import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from harness.evaluator import GateError  # noqa: E402
-from harness.runner import RunError, load_machine, run_experiment, write_seed_copy  # noqa: E402
-
-REPO = pathlib.Path(__file__).resolve().parents[2]
+from harness import report, runner  # noqa: E402
 
 
-def report_result(result, out=sys.stdout):
-    if result.failed:
-        print(f"{len(result.failed)} run(s) failed; nothing scored:", file=sys.stderr)
-        for f in result.failed:
-            print(f"  {f.run}: {f.reason}", file=sys.stderr)
-        return 1
-    d = result.report["verdict_detail"]
-    print(f"verdict: {result.report['verdict']} — {d['met']} of {d['judging']} judging files met the "
-          f"criterion (K = {d['k']}); {result.executed} invocation(s) executed, {result.cached} from the cache; "
-          f"{result.results_cached} run(s) of records from the results cache; "
-          f"report in {result.experiment_dir / 'report.json'}", file=out)
-    return 0 if result.report["verdict"] == "pass" else 2
-
-
-def print_progress(done, total, run, out, err=sys.stderr):
-    """One line per finished run: how far, which run, and whether its records were built or served."""
-    if "failure" in out:
-        what = "FAILED: " + out["failure"]
-    else:
-        what = f"{'records from the cache' if out['results_cached'] else 'built'} in {out['seconds']:.0f} s"
-    print(f"[{done}/{total}] {run.workload_id}/{run.name} {what}", file=err, flush=True)
-
-
-def with_workers(machine, workers):
-    return machine if workers is None else dataclasses.replace(machine, workers=workers)
-
-
-def main():
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--spec", required=True)
     ap.add_argument("--machine", required=True)
-    ap.add_argument("--workers", type=int, default=None, help="runs at once (overrides the machine configuration)")
-    ap.add_argument("--quiet", action="store_true", help="no line per finished run")
-    ap.add_argument("--root", default=str(REPO))
-    ap.add_argument("--seed-count", type=int, default=None, help="a throwaway copy of the spec at this seed count")
-    ap.add_argument("--experiment", default=None, help="with --seed-count: the copy's experiment name")
-    args = ap.parse_args()
-    if (args.seed_count is None) != (args.experiment is None):
-        ap.error("--seed-count and --experiment go together")
+    ap.add_argument("--name", required=True, help="the plan's name: its directory under runs_dir")
+    ap.add_argument("--files", required=True, nargs="+")
+    ap.add_argument("--conditions", nargs="+", default=list(runner.CONDITIONS), choices=runner.CONDITIONS)
+    ap.add_argument("--settings", default="all", choices=("all", "cut"))
+    ap.add_argument("--model")
+    ap.add_argument("--effort")
+    ap.add_argument("--askings", type=int, default=1)
+    ap.add_argument("--store")
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--report", action="store_true")
+    args = ap.parse_args(argv)
     try:
-        machine = with_workers(load_machine(args.machine, args.root), args.workers)
-        progress = None if args.quiet else print_progress
-        if args.seed_count is None:
-            result = run_experiment(args.spec, machine, args.root, progress=progress)
-        else:
-            with tempfile.TemporaryDirectory() as tmp:
-                spec = write_seed_copy(args.spec, pathlib.Path(tmp) / "spec.yaml", args.seed_count,
-                                       args.experiment, machine, args.root)
-                result = run_experiment(spec, machine, args.root, progress=progress)
-    except (GateError, RunError, OSError, ValueError, KeyError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        machine = runner.load_machine(args.machine)
+        store = None if args.store is None else str(pathlib.Path(args.store).resolve())
+        plan = runner.Plan(name=args.name, files=args.files, conditions=tuple(args.conditions), settings=args.settings,
+                           model=args.model, effort=args.effort, askings=args.askings, store=store, offline=args.offline)
+        results = runner.run(machine, plan, workers=args.workers,
+                             progress=lambda fid, what: print(f"{fid}: {what}", file=sys.stderr, flush=True))
+    except runner.RunError as exc:
+        print(f"run: {exc}", file=sys.stderr)
         return 1
-    return report_result(result)
+    failed = {fid: why for fid, why in results.items() if why}
+    print(f"{len(results) - len(failed)} of {len(results)} files have their values", file=sys.stderr)
+    if args.report and not failed:
+        where = machine.runs_dir / plan.name
+        tables = report.write(where, where / "report")
+        print(f"the report: {where / 'report'} ({sum(tables.values())} rows in {len(tables)} tables)", file=sys.stderr)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

@@ -1,27 +1,21 @@
-# The runner's machine configuration (8.6 spec, decision 1): how *this machine*
-# runs an experiment — never anything experiment-shaped, which lives in the
-# per-experiment spec under harness/experiments/. Copy to a file of your own
-# (harness/runner.yaml is git-ignored) and edit; relative paths resolve against
-# the repository root. This example drives the two mocks.
+# The runner's machine configuration: how *this machine* starts the programs — never anything of an
+# experiment, which is given to `tools/run.py` on its command line. Copy to a file of your own
+# (harness/runner.yaml is git-ignored) and edit; a relative path resolves against the repository root.
 #
-# The real programs (10.2): build the simulator (`make -C simulator/src`) and name each
-# program with the version its source prints — the integration gate
-# (`make -C harness gate`) refuses a version its source does not have, and the
-# runner refuses one the experiment spec does not pin:
-#   daemon:    {command: [python3, daemon/daemon.py], version: <make -C daemon version>}
-#   simulator: {command: [simulator/src/sim],         version: <make -C simulator/src version>}
+# This example runs the daemon and the harness's mock simulator, the fixture the harness is tested on
+# (harness/tools/tests/mocks/): no value of a run under it is a result. For the simulator itself, build it
+# and name it with the version its source prints:
+#   simulator: {command: [simulator/src/sim], version: <make -C simulator/src version>}
 
 daemon:
-  command: [python3, harness/tools/tests/mocks/mock_daemon.py]   # the prefix contract 10 flags are appended to
-  version: mock-daemon@0                                          # hashed into every cache key
+  command: [python3, daemon/daemon.py]   # the prefix the options of docs/data-contracts.md §11 are appended to
+  version: daemon@example                # `make -C daemon version`; hashed into every file's key
 simulator:
   command: [python3, harness/tools/tests/mocks/mock_simulator.py]
-  version: mock-simulator@4                                       # cross-checked against the trace header's `sim`
+  version: mock-simulator@5              # held to the trace header's `sim`
 
-build_dir: dataset/build/coreset-single      # the compiled workloads
-boot_defaults_dir: harness/boot-defaults     # <stem>.json per boot default the spec names
-runs_dir: runs                               # <runs_dir>/<experiment>/<workload>/<run>/
-cache_dir: runs/.cache                       # one entry per invocation key, both executions kept; results/ per run
-# workers: 6         # runs at once on files under heavy_mb (default 1: one after another, in the runner's process)
-# heavy_workers: 1   # runs at once on files of heavy_mb or more, each in a fresh process
-# heavy_mb: 50       # a workload file this large is heavy (c6-dual's records hold gigabytes)
+dataset_dir: dataset                     # the index, the manifest, and build/shapes-single/ the files are written to
+runs_dir: runs                           # <runs_dir>/<plan>/<file>/: measures.json, and each run's schedule and record
+catalogue_dir: daemon/catalogue/ananicy-rules   # the CachyOS catalogue's checkout (`make -C daemon catalogue`)
+build_command: [make, -C, dataset, files, "ONLY={id}"]   # writes a file that is not built; the runner removes what it wrote
+repeat: true                             # every program started twice, its outputs held equal byte for byte

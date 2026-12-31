@@ -1,31 +1,34 @@
 # mocks
 
-Two test doubles that speak the invocation contract (`docs/data-contracts.md` §11), written so the whole harness could run before the real daemon and the real simulator spoke it. Since the integration gate (sub-task 10.2, 2026-11-14) the runner's machine configuration runs the real programs, `simulator/src/sim` and `daemon/daemon.py`; the mocks stay in the test tree, where the harness suite runs them, and `harness/runner.example.yaml` drives them. Nothing here belongs in the daemon or simulator trees.
+A test double of the simulator, on which the harness's tests run the runner, the solo runs, the measures and the report. It is a test fixture: **no value of it is a result**, and nothing here belongs in the simulator's tree.
 
-## The mock daemon
-
-`daemon.py` is the library; `mock_daemon.py` the command:
+`simulator.py` is the library, `mock_simulator.py` the command, which speaks the simulator's side of the invocation contract (`docs/data-contracts.md` §11):
 
 ```
-python3 mock_daemon.py --workload W.json --condition fixed|oracle|random \
-        --telemetry focus|names --driver-table TABLE.yaml --boot-default BOOT.json \
-        --out-schedule SCHEDULE.json --out-log LOG.json [--seed N]
+python3 mock_simulator.py --workload W.json --schedule S.json --out-trace T.jsonl[.gz]
 ```
 
-It is faithful for the three conditions RQ0 needs. It extracts the visible projection from the workload, walks its pinned events under the six telemetry rules to find the query points, shows each snapshot in the telemetry shape its `--telemetry` flag names, answers each from ground truth (`oracle`), from a seeded uniform draw over the driver table's rows (`random`), or not at all (`fixed`), and writes a contract-valid config schedule and recognition log. Where the oracle's answer is undefined, an `ambiguous` segment or the terminal snapshot, the query carries `fallback` and the schedule entry repeats the boot default. It emits `unmodified` only: no validator, no clamping, no `held`, no LLM path. A test pins its query points and graded set on the core set to the counts of the current blessed set (the 8.4 spec measured them first, on the core set of 2026-09-11).
+The three flags are required. The trace is gzipped when its path ends in `.gz`. Exit 0 means the trace was written; a refused input is named on stderr, exits non-zero and writes nothing. The same workload and schedule give the same bytes, gzipped or not. Nothing is imported from the harness.
 
-## The mock simulator
+## What it follows
 
-`simulator.py` is the library; `mock_simulator.py` the command:
+- **The workload file** (`docs/data-contracts.md` §4): `meta.id`, `meta.duration_us`, `processes` and `events`. The run covers `[0, duration_us]`, and what is still running then is left open: its last `run_start` has no `run_end`.
+- **The programs** (`docs/simulator/interpretation-contract.md` §3 and §5): every op, wakes held with depth, the `timer:` channel's one held wake with its `wake_drop` line, spawn tables under `fork_cap`, the wait for the children.
+- **The schedule** (§7): the starting values from the process table and the parent, a child started mid-run on its nearest listed ancestor's values at every instant, an entry in force at once on the threads that run and wait, every refusal, the `ignored` list.
+- **The trace** (§9), with one `process_end` line for each listed process that ends (§5, rule 5).
 
-```
-python3 mock_simulator.py [--replay TRACE.jsonl] --workload W.json --schedule SCHEDULE.json --out-trace TRACE.jsonl
-```
+## Its scheduling
 
-The generator emits a contract-valid trace for any workload and schedule from one rule that models no scheduling: at every stimulus the stimulated task becomes ready, runs for exactly 1 µs, and ends its run. A task whose first instruction is a WAIT, a spawned child included, blocks in its arrival step as the reference simulator's does unless a wake is already stored for it: with none, its arrival writes no `ready` line and no run, and it first runs at the wake that completes that WAIT; with one, the WAIT completes on it and its arrival is `ready(arrive)` with its run. A wake sent to a task before its arrival is stored for it, whatever its channel, and taken in the arrival step: its `ready(wake)` line, the zero-wait line of the WAIT it completes (`docs/harness/metrics.md` §11, item 1), is written at the arrival beside `ready(arrive)`, never before it. A replayed thread, a task with a `process` (13.3), is walked through its program under the same rule: each wake that ends the WAIT it is blocked on readies it and it runs for 1 µs to its next block; one mailbox per channel holds a wake that comes while it is not blocked on that channel, and the WAIT that reaches it completes at once in the run; a WAIT_UNTIL is a WAIT woken at its time, a WAKE reaches its target's channel at the run's end, a SLEEP readies the task its duration after the run's end, and EXIT or the program's end ends it. That is enough for every coreset file to flow through the whole pipeline, and it is deliberately not enough to show a scheduling effect: on the mocks, `fixed`, `oracle`, and `random` score the same, every judging file reads as no headroom, and the C2 pair guard fails under `oracle`. Those are the expected results of a simulator that never models a queue, not defects.
+It is not EEVDF, and no more than is needed for the values to have an effect:
 
-The replay copies a hand-written fixture trace after checking that it belongs to the workload named. The runner uses it, through `--replay` in the command prefix, to run the fixtures whose values were computed by hand through the same path as everything else.
+- One lane. Each runnable thread has a virtual runtime: the lane time it held, divided by its weight — the kernel's `sched_prio_to_weight` for a `normal` thread, 3 for an `idle` one.
+- The lane goes to the runnable thread with the least virtual runtime, the earlier arrival at a tie, for a slice of `base_slice_us` of work. A thread that wakes begins no lower than the least of the runnable ones, so a sleeper saves up no claim.
+- A `normal` thread that becomes runnable takes the lane from an `idle` one at once. No other wake preempts: it waits for the end of the slice.
+- When the lane goes to another thread than the last to hold it, `context_switch_us` of lane time passes at the head of the occupancy, before its work.
+- An entry that changes a weight charges the time so far at the old weight and rescales what each thread is ahead by, as lane time, to the new one.
 
-## Why they matter
+What it leaves out: lag and eligibility, virtual deadlines, preemption between `normal` threads at a wake, and everything else of EEVDF.
 
-Both programs are the first implementations of the invocation contract. Running the real programs in their place changed the runner's machine configuration and nothing else; `daemon/daemon.py` writes byte for byte what the mock daemon writes on the RQ0 gate spec's whole run list.
+## The hand-written answerer
+
+`scripted_daemon.py` is `daemon/daemon.py` itself with the one function that calls the API replaced: the same snapshots, keys, checks, schedule and record. Its answers are written from the names in the snapshot alone — the processes of a fixed list of names that give way, and on an odd asking the waited-for jobs' as well, so that two askings of a file differ; the third asking writes an answer with faults — a value out of range, a `pid` not of the snapshot — for the daemon's check to repair. The suite fills a store of answers with it, and the daemon proper then reads that store with `--offline` and writes the same files. No answer of it is a model's.

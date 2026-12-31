@@ -1,5 +1,7 @@
 # boot-defaults
 
+> Since sub-task 14.11 (2026-12-31) the harness and the daemon read none of these files. The simulator's tests and `simulator/tools/replay_fixtures.py` read them, and `make -C harness lint` holds each to its schema. What follows describes their use before the change of direction.
+
 A boot default is the configuration in force at t = 0 before any recognition has happened, the one the `fixed` condition keeps for the whole run, and the one the daemon retreats to on fallback. The runner hands the daemon one of these files by path on every invocation, and the daemon copies it verbatim into the schedule's first entry.
 
 Files are named by content, never by role, so a file's name says what is in it and the per-experiment spec says what it is for.

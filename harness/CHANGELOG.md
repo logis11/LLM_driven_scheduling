@@ -1,6 +1,17 @@
 # Harness changelog
 
-The harness tree's own record of what its committed data files and programs changed, newest first. The scoring spec (`scoring/scoring-spec.yaml`) and the guard spec (`guards/guard-spec.yaml`) are frozen here (Phase 8 spec, decision 19): a change to either after its freeze is an entry below before any run reads it, and the RQ0 gate spec (`experiments/rq0-gate.yaml`) pins the frozen bytes by hash. The metrics doc and the data contracts keep their own changelogs.
+The harness tree's own record of what its programs changed, newest first. The measures doc and the data contracts keep their own changelogs. The entries before 2026-12-31 are of the harness removed in sub-task 14.11; the files they name are at the tag `harness-before-14.11`.
+
+## 2026-12-31 — the harness of the new direction (jioh 14.11)
+
+Decided by 인지오 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 1 to 24).
+
+- **Removed**, after the tag `harness-before-14.11`: the grader, the driver table's reader, the evaluator, the pin comparison, the configuration search, the tuning, the re-runs, the generated sets' manifest reader, the three spec lints, the primitives no measure reads, `experiments/` with its results, `scoring/`, `guards/`, `grades/`, `records/`, `aggregates/`, `scores/` and their schemas, `tools/weight_run.py` and `tools/weight_oracle.py`, the mock daemon, the smoke run and the integration gate with their `make` targets and the `harness-smoke` workflow.
+- **Kept for the simulator's tree**: `boot-defaults/`, and the two reference fixtures `tools/tests/fixtures/fix-object` and `fix-tree`, which `make -C simulator/src check` reads. The harness reads neither.
+- **The library** (`tools/harness/`): `index.py`, what a file holds from the dataset's index; `reader.py`, a workload file as a stream, the solo views, the trace of the new contracts; `primitives.py`, the response to a keystroke and to an application's other outside events, the cycles, a job's time by its `process_end` line; `runner.py`, the seven conditions, the loop of the LLM conditions, the solo runs, the two delays, schedules of the same entries run once; `reading.py`, an answer set against the labels; `scorer.py`, the harm, the share, a rule's value by work, the comparisons; `report.py`, the tables per situation and per shape.
+- **The commands**: `tools/run.py`, `tools/report.py`, `tools/lint.py`. The machine configuration (`runner.example.yaml`) names the dataset's directory, the catalogue's checkout and the command that writes a file not built.
+- **The mock simulator** (`tools/tests/mocks/`), written again to the contracts of 2026-12-19 and 2026-12-29: the process table, the schedule of nice values and policies, `process_end`, the new `config_applied`, the file's end at `duration_us`. `mock-simulator@5`. A hand-written answerer, `scripted_daemon.py`, stands in the model's place in the suite.
+- **The suite**: six files of the dataset run to the end under all seven conditions on the mock; the three lists of awaited tests are gone.
 
 ## 2026-12-11 — the second tuning procedure committed (jioh 13.6)
 

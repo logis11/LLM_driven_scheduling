@@ -1,24 +1,16 @@
-"""Readers for the harness's two inputs.
+"""Readers of the harness's inputs: the workload file, the trace, the schedule and the daemon's record.
 
-`read_trace` streams a simulator trace (data-contracts §9): a `meta` header
-line, then the seven runtime event types, `x_`-prefixed lines skipped. It
-validates the closed event set, each type's required fields and enums, and
-time order, refusing the file with a line number on the first violation.
+`stream` reads a canonical workload file (data-contracts §4) one event at a time — a file of the dataset
+is one line of up to 3 GB — and `prepare` makes from one pass over it what the measures need and no
+more: the file's length, its process table and labels, and, for each application the index names a
+work, the times of its wakes and the program order of the WAITs of the threads that serve them (metrics
+doc §4). The same pass writes each scored work's solo view (metrics doc §5).
 
-`read_run_file` reads the run-file view of a workload (data-contracts §4) for
-the facts a trace does not carry (metrics doc §3): `T_end`, chain topology,
-per-task demand, the channel of each task's WAITs in program order and its
-program's first instruction, and the times of each task's input wake events.
+`read_trace` streams a simulator trace (data-contracts §9): a `meta` header line, then the ten runtime
+event types, `x_`-prefixed lines skipped. It holds each line to the closed event set, its required
+fields and enums, and time order, and refuses the file with a line number at the first that fails.
 
-`read_config_schedule` reads the daemon's config schedule (data-contracts §7)
-for the one fact neither of the other two carries: the params of each applied
-entry, looked up by `index` — what the `switch_window` primitive needs for a
-switch into MLFQ.
-
-`read_recognition_log` reads the daemon's recognition log (data-contracts §8)
-for the query sequence: each query's `t_set_change`, `validation`, and
-`latency_us` — what the guards (8.3) and the grader (8.4) read. Nothing here
-computes a metric.
+Nothing here computes a measure.
 """
 
 import gzip
@@ -28,18 +20,19 @@ import json
 from dataclasses import dataclass, field
 from typing import Dict, Iterator, List, Optional
 
-RESERVED_ENTITIES = ("lane", "schedule", "recognizer")
+# ------------------------------------------------------------------ the trace
 
-# data-contracts §9 — required fields per event type, and the closed enums.
+# data-contracts §9 — required fields per event type, and the closed enums
 _EVENT_FIELDS = {
     "task_arrive": ("t", "task", "source"),
     "task_end": ("t", "task", "reason"),
+    "process_end": ("t", "pid"),
     "ready": ("t", "task", "cause"),
     "run_start": ("t", "task"),
     "run_end": ("t", "task", "reason"),
     "deadline": ("t", "task", "due", "met", "slack_us"),
-    "config_applied": ("t", "index", "algorithm", "provenance"),
-    "wake_drop": ("t", "task", "channel"),   # a timer-channel wake arriving while one is held (2026-10-31, decision 5)
+    "config_applied": ("t", "index", "ignored"),
+    "wake_drop": ("t", "task", "channel"),
 }
 _ENUMS = {
     ("task_arrive", "source"): {"file", "spawn"},
@@ -47,26 +40,16 @@ _ENUMS = {
     ("ready", "cause"): {"arrive", "wake", "sleep_end", "timer_tick", "fork_slot"},
     ("run_end", "reason"): {"block", "preempt", "exit", "depart"},
     ("run_end", "blocked_on"): {"wait", "sleep", "timer", "fork_slot"},
-    ("config_applied", "provenance"): {"unmodified", "clamped", "held", "fallback"},
-    ("config_applied", "algorithm"): {"MLFQ", "EDF", "CFS", "FIFO"},   # exp/cfs-weights: CFS for LOTTERY
 }
-_HEADER_FIELDS = ("workload_id", "condition", "sim", "schedule_entries")
+_HEADER_FIELDS = ("workload_id", "condition", "sim", "schedule_entries", "base_slice_us", "context_switch_us")
 
 
 class TraceError(ValueError):
-    """The trace violates the frozen format. The message names the line."""
+    """The trace is not of the frozen format. The message names the line."""
 
 
-class RunFileError(ValueError):
-    """The run file cannot be used as the reader's second input."""
-
-
-class ScheduleError(ValueError):
-    """The config schedule cannot be used as the reader's third input."""
-
-
-class LogError(ValueError):
-    """The recognition log cannot be used as the guards' or the grader's input."""
+class WorkloadError(ValueError):
+    """The workload file cannot be read as the harness's input."""
 
 
 @dataclass(frozen=True)
@@ -75,6 +58,8 @@ class TraceMeta:
     condition: str
     sim: str
     schedule_entries: int
+    base_slice_us: int
+    context_switch_us: int
 
 
 def _open(path):
@@ -84,9 +69,17 @@ def _open(path):
     return open(path, "r", encoding="utf-8")
 
 
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 class Trace:
-    """A streamed trace. `meta` is read eagerly; iterating yields each
-    runtime event as a dict, in file order, validated line by line."""
+    """A streamed trace. `meta` is read at once; iterating yields each runtime event as a dict, in file
+    order, each line checked as it is read."""
 
     def __init__(self, path):
         self.path = path
@@ -99,13 +92,12 @@ class Trace:
             raise TraceError("line 1: empty trace, expected a meta header")
         obj = _parse_line(line, 1)
         if obj.get("event") != "meta":
-            raise TraceError("line 1: expected the meta header, got "
-                             f"{obj.get('event')!r}")
+            raise TraceError(f"line 1: expected the meta header, got {obj.get('event')!r}")
         missing = [k for k in _HEADER_FIELDS if k not in obj]
         if missing:
             raise TraceError(f"line 1: meta header missing {missing}")
-        return TraceMeta(obj["workload_id"], obj["condition"], obj["sim"],
-                         int(obj["schedule_entries"]))
+        return TraceMeta(obj["workload_id"], obj["condition"], obj["sim"], int(obj["schedule_entries"]),
+                         int(obj["base_slice_us"]), int(obj["context_switch_us"]))
 
     def __iter__(self) -> Iterator[dict]:
         last_t = None
@@ -117,34 +109,26 @@ class Trace:
                 kind = obj.get("event")
                 if isinstance(kind, str) and kind.startswith("x_"):
                     continue
-                if kind not in _EVENT_FIELDS:
+                fields = _EVENT_FIELDS.get(kind)
+                if fields is None:
                     raise TraceError(f"line {lineno}: unknown event {kind!r}")
-                for key in _EVENT_FIELDS[kind]:
+                for key in fields:
                     if key not in obj:
                         raise TraceError(f"line {lineno}: {kind} missing {key!r}")
                 for (k, key), allowed in _ENUMS.items():
                     if k == kind and key in obj and obj[key] not in allowed:
-                        raise TraceError(f"line {lineno}: {kind}.{key} = "
-                                         f"{obj[key]!r} not in {sorted(allowed)}")
-                if "task" in obj and obj["task"] in RESERVED_ENTITIES:
-                    raise TraceError(f"line {lineno}: task id {obj['task']!r} "
-                                     "is a reserved entity name")
+                        raise TraceError(f"line {lineno}: {kind}.{key} = {obj[key]!r} not in {sorted(allowed)}")
                 t = obj["t"]
-                if not isinstance(t, int):
+                if not isinstance(t, int) or isinstance(t, bool):
                     raise TraceError(f"line {lineno}: t must be an integer µs")
                 if last_t is not None and t < last_t:
-                    raise TraceError(f"line {lineno}: t={t} precedes t={last_t} "
-                                     "(trace lines must be ordered by t)")
+                    raise TraceError(f"line {lineno}: t={t} precedes t={last_t} (trace lines must be ordered by t)")
                 last_t = t
                 yield obj
 
     @property
     def sha256(self) -> str:
-        h = hashlib.sha256()
-        with open(self.path, "rb") as f:
-            for chunk in iter(lambda: f.read(1 << 20), b""):
-                h.update(chunk)
-        return h.hexdigest()
+        return sha256_file(self.path)
 
 
 def _parse_line(line, lineno):
@@ -161,332 +145,330 @@ def read_trace(path) -> Trace:
     return Trace(path)
 
 
-# ---------------------------------------------------------------- run file
+# ------------------------------------------------------ the workload file, as a stream
 
-@dataclass
-class TaskInfo:
-    id: str
-    name: str
-    arrive: Optional[int]          # pinned arrival; None for a spawn-table child (contract §5: spawned)
-    depart: Optional[int]          # pinned depart for segment-bound tasks
-    demand: Optional[int]          # total RUN work; None when unbounded
-    period_us: Optional[int]       # the TIMER period, when the program has one
-    wake_targets: List[str] = field(default_factory=list)
-    waits: list = field(default_factory=list, repr=False)   # channel kinds of its WAITs; a LOOP is (count, body)
-    first_op: Optional[str] = None  # its program's first instruction, read for a WAIT-first arrival (§11 item 5)
-
-    def wait_channels(self) -> Iterator[str]:
-        """The channel kind of each WAIT the task completes, in program order."""
-        return _expand(self.waits)
+_HEAD = '{"events":['
 
 
-@dataclass
-class RunFile:
-    workload_id: str
-    t_end: int
-    tasks: Dict[str, TaskInfo]
-    chains: List[List[str]]        # each from a TIMER head to its tail
-    input_wakes: Dict[str, List[int]]   # times of the exogenous wake events on an input channel, per target task, ascending
-    timer_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on a timer channel
-    event_wakes: Dict[str, List[int]] = field(default_factory=dict)   # the same on an event channel (decision 4)
-    # 13.3 D17: the same on an `app:` channel — a replayed application's outside events other than keystrokes and its
-    # input-serving thread's timer wakes, per thread task they wake (`app:<task>` or `app:<task>@in`)
-    app_wakes: Dict[str, List[int]] = field(default_factory=dict)
-    # 13.3 D22: the same on a `cycle:` channel — a periodic entry's reference thread's cycle starts, at their recorded
-    # times, per thread task
-    cycle_wakes: Dict[str, List[int]] = field(default_factory=dict)
-    # 13.3: each replayed application by its instance id — {"deliver": the thread its keystrokes wake, "serve": the
-    # thread whose `serve` lines start their service, "app_serve": the thread whose `app:<own>` lines start its
-    # outside events' service (D17), "threads": its thread tasks, "job": every thread task ends in its EXIT, a
-    # replayed batch job (D31)} (metrics doc §6.3–§6.6, §6.12, §6.13)
-    apps: Dict[str, dict] = field(default_factory=dict)
+def stream(path, chunk=1 << 22):
+    """A canonical workload file, one piece at a time: `("event", event, text)` for each event in file
+    order — the event parsed, and its bytes as the file writes them — then `("tail", doc, text)`, the
+    rest of the file: `focus`, `ground_truth`, `meta` and `processes`, with their text from the comma
+    that follows the events.
 
+    A canonical file is one line with its keys sorted, so `events` comes first; the largest of the
+    dataset is over 3 GB, and no more than one event of it is held at a time."""
+    decoder = json.JSONDecoder()
+    with open(path, "r", encoding="utf-8") as f:
+        buf = f.read(chunk)
+        if not buf.startswith(_HEAD):
+            raise WorkloadError(f"{path}: not a canonical workload file — it does not open with {_HEAD}")
+        i, grow = len(_HEAD), chunk
+        while True:
+            while i < len(buf) and buf[i] in ", \n\r\t":
+                i += 1
+            if i >= len(buf):
+                more = f.read(chunk)
+                if not more:
+                    raise WorkloadError(f"{path}: the file ends inside `events`")
+                buf, i = more, 0
+                continue
+            if buf[i] == "]":
+                i += 1
+                break
+            try:
+                event, end = decoder.raw_decode(buf, i)
+            except json.JSONDecodeError:
+                more = f.read(grow)
+                if not more:
+                    raise WorkloadError(f"{path}: the file ends inside an event") from None
+                buf, i, grow = buf[i:] + more, 0, min(grow * 2, 1 << 28)
+                continue
+            yield "event", event, buf[i:end]
+            i, grow = end, chunk
+            if i > chunk:
+                buf, i = buf[i:], 0
+        rest = buf[i:] + f.read()
+    if not rest.startswith(","):
+        raise WorkloadError(f"{path}: nothing follows `events`")
+    try:
+        doc = json.loads("{" + rest[1:])
+    except json.JSONDecodeError as exc:
+        raise WorkloadError(f"{path}: what follows `events` is not JSON ({exc.msg})") from None
+    yield "tail", doc, rest
+
+
+# ------------------------------------------------------ the programs' WAITs
 
 def channel_kind(channel) -> str:
-    """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's channel named for
-    its waker (13.3, changelog D3) is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`), a recorded
-    wake between two threads (`event:<task>@<waker>` → `edge`), or a hop or a seed off the input-serving thread of
-    an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` → `apphop`, D17): none is a serving channel.
-    The game chain's join waits on `event:<task>@<waker>` too, one channel per member of the fan (13.3 spec,
-    decision 2): `edge`."""
+    """A channel's kind: its name before the colon (`input:editor` → `input`). A replayed thread's
+    channel named for its waker is a hop of a keystroke's chain (`input:<task>@<waker>` → `hop`), a
+    recorded wake between two threads (`event:<task>@<waker>` → `edge`), or a hop or a seed off the
+    input-serving thread of an outside event's chain (`app:<task>@<waker>`, `app:<task>@in` →
+    `apphop`): none is a serving channel."""
     kind, _, rest = str(channel).partition(":")
     if "@" in rest:
         return {"input": "hop", "event": "edge", "app": "apphop"}.get(kind, kind)
     return kind
 
 
-def _replayed_apps(threads, input_wakes, tasks):
-    """13.3: the replayed applications of the file, by instance id — a thread task's `process` is
-    `<instance>:<role>#<rank>` (docs/data-contracts.md §4). An application's delivering thread is the one its
-    keystrokes wake; its input-serving thread waits on its own `input:` channel with no keystroke of its own, and its
-    WAITs there are relabelled `serve`."""
-    apps: Dict[str, dict] = {}
-    for tid, (process, program) in threads.items():
-        app = apps.setdefault(process.split(":", 1)[0], {"deliver": None, "serve": None, "app_serve": None,
-                                                         "threads": [], "job": True})
-        app["threads"].append(tid)
-        # D31: a replayed batch job — every thread task ends in its EXIT — has its lifetime rows under its instance
-        app["job"] = app["job"] and bool(program) and program[-1].get("op") == "EXIT"
-        if any(op.get("op") == "WAIT" and op.get("channel") == f"app:{tid}" for op in _walk(program)):
-            if app["app_serve"] is not None:
-                raise RunFileError(f"replayed application has two app-serving threads: {app['app_serve']}, {tid}")
-            app["app_serve"] = tid
-        if tid in input_wakes:
-            app["deliver"] = tid
-        elif any(op.get("op") == "WAIT" and op.get("channel") == f"input:{tid}" for op in _walk(program)):
-            if app["serve"] is not None:
-                raise RunFileError(f"replayed application has two input-serving threads: {app['serve']}, {tid}")
-            app["serve"] = tid
-            tasks[tid].waits = ["serve" if w == "input" else w for w in tasks[tid].waits]
-    return apps
-
-
 def _walk(program):
-    """Yield every op in a program, descending into LOOP bodies."""
     for op in program:
         yield op
         if op.get("op") == "LOOP":
             yield from _walk(op.get("body", []))
 
 
-def _wait_plan(program) -> list:
-    """The channel kinds of a program's WAITs in program order; a LOOP whose body
-    waits is kept as (count, body plan), so an unbounded one stays finite here."""
+def _wait_plan(tid, program) -> list:
+    """The channel kinds of a program's WAITs in program order; a LOOP whose body waits is kept as
+    [count, body plan], so an unbounded one stays finite here. A `WAIT_UNTIL` is read as what it
+    stands for, a WAIT on `event:<tid>` and a wake on it at its time."""
     plan = []
     for op in program:
         kind = op.get("op")
         if kind == "WAIT":
             plan.append(channel_kind(op["channel"]))
+        elif kind == "WAIT_UNTIL":
+            plan.append("event")
         elif kind == "LOOP":
-            body = _wait_plan(op.get("body", []))
+            body = _wait_plan(tid, op.get("body", []))
             if body:
-                plan.append((op["count"], body))
+                plan.append([op["count"], body])
     return plan
 
 
-def _expand(plan) -> Iterator[str]:
+def expand(plan) -> Iterator[str]:
+    """The channel kind of each WAIT a task completes, in program order."""
     for item in plan:
-        if isinstance(item, tuple):
+        if isinstance(item, list):
             count, body = item
             for _ in (itertools.count() if count == "unbounded" else range(int(count))):
-                yield from _expand(body)
+                yield from expand(body)
         else:
             yield item
 
 
-def _run_total(program) -> Optional[int]:
-    """Sum of RUN work; None if any LOOP is unbounded."""
-    total = 0
-    for op in program:
-        kind = op.get("op")
-        if kind == "RUN":
-            total += int(op["us"])
-        elif kind == "LOOP":
-            if op.get("count") == "unbounded":
-                return None
-            inner = _run_total(op.get("body", []))
-            if inner is None:
-                return None
-            total += int(op["count"]) * inner
-    return total
+# ------------------------------------------------------ what the measures need of a file
 
-
-def _task_info(tid, name, program, arrive=None, depart=None):
-    if tid in RESERVED_ENTITIES:
-        raise RunFileError(f"task id {tid!r} is a reserved entity name")
-    period = next((int(op["period_us"]) for op in _walk(program)
-                   if op.get("op") == "TIMER"), None)
-    targets = [op["target"] for op in _walk(program) if op.get("op") == "WAKE"]
-    return TaskInfo(id=tid, name=name, arrive=arrive, depart=depart,
-                    demand=_run_total(program), period_us=period,
-                    wake_targets=targets, waits=_wait_plan(program),
-                    first_op=program[0].get("op") if program else None)
-
-
-def wait_until_as_wakes(tid, program):
-    """13.3 D14: a top-level program with its `WAIT_UNTIL(t)` steps read as what each stands for, a WAIT on
-    `event:<tid>` and an exogenous wake on it at t (the simulator's stage AH): (program, [t, …]). A program with
-    none is returned as it is."""
-    if not any(op.get("op") == "WAIT_UNTIL" for op in program):
-        return program, []
-    times, out = [], []
-    for op in program:
-        if op.get("op") == "WAIT_UNTIL":
-            times.append(int(op["t"]))
-            out.append({"op": "WAIT", "channel": f"event:{tid}"})
-        else:
-            out.append(op)
-    return out, times
-
-
-def read_run_file(path) -> RunFile:
-    with open(path, "r", encoding="utf-8") as f:
-        doc = json.load(f)
-    if "events" not in doc:
-        raise RunFileError("run file has no 'events'")
-    tasks: Dict[str, TaskInfo] = {}
-    input_wakes: Dict[str, List[int]] = {}
-    timer_wakes: Dict[str, List[int]] = {}
-    event_wakes: Dict[str, List[int]] = {}
-    app_wakes: Dict[str, List[int]] = {}
-    cycle_wakes: Dict[str, List[int]] = {}
-    threads: Dict[str, tuple] = {}   # 13.3: a replayed application's thread tasks, (process, program)
-    pinned = [0]
-    for ev in doc["events"]:
-        op = ev.get("op")
-        if op == "arrive":
-            tid = ev["id"]
-            if tid in tasks:
-                raise RunFileError(f"duplicate task id {tid!r}")
-            program, until = wait_until_as_wakes(tid, ev["program"])
-            tasks[tid] = _task_info(tid, ev["name"], program,
-                                    arrive=int(ev["t"]), depart=ev.get("depart"))
-            if ev.get("process") is not None:
-                threads[tid] = (ev["process"], program)
-            if until:
-                event_wakes.setdefault(tid, []).extend(until)
-                pinned.extend(until)
-            pinned.append(int(ev["t"]))
-            if ev.get("depart") is not None:
-                pinned.append(int(ev["depart"]))
-            for child in ev.get("spawn_table", []):
-                cid = child["id"]
-                if cid in tasks:
-                    raise RunFileError(f"duplicate task id {cid!r}")
-                tasks[cid] = _task_info(cid, child["name"], child["program"])
-        elif op == "wake":
-            pinned.append(int(ev["t"]))
-            kind = channel_kind(ev["channel"])
-            by_kind = {"input": input_wakes, "timer": timer_wakes, "event": event_wakes, "cycle": cycle_wakes}
-            if str(ev["channel"]).startswith("app:"):   # D17: the serving channel or a seed off it, one family
-                app_wakes.setdefault(ev["target"], []).append(int(ev["t"]))
-            elif kind in by_kind:
-                by_kind[kind].setdefault(ev["target"], []).append(int(ev["t"]))
-        else:
-            raise RunFileError(f"unknown event op {op!r}")
-    for times in (*input_wakes.values(), *timer_wakes.values(), *event_wakes.values(), *app_wakes.values(),
-                  *cycle_wakes.values()):
-        times.sort()
-    apps = _replayed_apps(threads, input_wakes, tasks)
-    chains = []
-    for tid, info in tasks.items():
-        if info.period_us is None or tid in threads:   # a replayed thread's WAKEs are its record's, not a chain's
-            continue
-        # metrics doc §3: the head, then each task the stages before it wake, breadth first — every member of a fan
-        # (the game chain's four task workers, 13.3 spec decision 2) before the member that joins it — until a stage
-        # wakes no one, the tail, last
-        chain, seen, k = [tid], {tid}, 0
-        while k < len(chain):
-            for nxt in tasks[chain[k]].wake_targets:
-                if nxt in tasks and nxt not in seen:
-                    chain.append(nxt)
-                    seen.add(nxt)
-            k += 1
-        chains.append(chain)
-    return RunFile(workload_id=doc.get("workload_id", ""), t_end=max(pinned),
-                   tasks=tasks, chains=chains, input_wakes=input_wakes, timer_wakes=timer_wakes,
-                   event_wakes=event_wakes, app_wakes=app_wakes, cycle_wakes=cycle_wakes, apps=apps)
-
-
-# ---------------------------------------------------------- config schedule
-
-_SCHEDULE_ALGORITHMS = ("MLFQ", "EDF", "CFS", "FIFO")   # exp/cfs-weights: CFS for LOTTERY
-
-
-@dataclass(frozen=True)
-class ScheduleEntry:
-    index: int                     # position in the schedule = `index` on the trace's config_applied line
-    t_us: int                      # when the daemon stamped it (t_return); the trace carries t_apply
-    algorithm: str
-    params: dict
-    batch_bandwidth_cap: Optional[float]   # always None on exp/cfs-weights (the cap is gone); kept for the readers
-    provenance: str
-    weights: Optional[dict] = None         # exp/cfs-weights: CFS's name → weight, None when absent
+@dataclass
+class Thread:
+    """A thread the measures follow through the trace: the order of its WAITs, and its timer wakes,
+    which a `wake_drop` line names by time."""
+    waits: list
+    first_op: Optional[str]
+    timer_wakes: List[int] = field(default_factory=list)
 
 
 @dataclass
-class ConfigSchedule:
-    workload_id: str
-    condition: str
-    entries: List[ScheduleEntry]
-
-    def entry(self, index) -> Optional[ScheduleEntry]:
-        return self.entries[index] if 0 <= index < len(self.entries) else None
-
-
-def read_config_schedule(path) -> ConfigSchedule:
-    with open(path, "r", encoding="utf-8") as f:
-        doc = json.load(f)
-    if not isinstance(doc, dict) or not isinstance(doc.get("schedule"), list):
-        raise ScheduleError("config schedule has no 'schedule' list")
-    entries = []
-    for i, ent in enumerate(doc["schedule"]):
-        cfg = ent.get("config") if isinstance(ent, dict) else None
-        if not isinstance(cfg, dict):
-            raise ScheduleError(f"schedule entry {i}: no 'config' object")
-        alg = cfg.get("algorithm")
-        if alg not in _SCHEDULE_ALGORITHMS:
-            raise ScheduleError(f"schedule entry {i}: algorithm {alg!r} not in "
-                                f"{list(_SCHEDULE_ALGORITHMS)}")
-        params = cfg.get("params")
-        if not isinstance(params, dict):
-            raise ScheduleError(f"schedule entry {i}: config has no 'params' object")
-        for key in ("t_us", "provenance"):
-            if key not in ent:
-                raise ScheduleError(f"schedule entry {i}: missing {key!r}")
-        entries.append(ScheduleEntry(index=i, t_us=int(ent["t_us"]), algorithm=alg,
-                                     params=dict(params),
-                                     batch_bandwidth_cap=cfg.get("batch_bandwidth_cap"),
-                                     provenance=ent["provenance"], weights=cfg.get("weights")))
-    return ConfigSchedule(workload_id=doc.get("workload_id", ""),
-                          condition=doc.get("condition", ""), entries=entries)
-
-
-# --------------------------------------------------------- recognition log
-
-_VALIDATIONS = ("unmodified", "clamped", "held", "fallback")
-
-
-@dataclass(frozen=True)
-class Query:
-    index: int                     # position in `queries` = the schedule entry index minus one
-    t_set_change: int              # the snapshot's t_us
-    validation: str
-    latency_us: int
-    proposal: Optional[dict]       # None when the answer could not be parsed
+class Instance:
+    """One task of an application, as the timeline names it: the thread its keystrokes wake, the thread
+    whose lines start their service (the same where it serves them itself), the thread whose `app:`
+    lines start the service of its other outside events, and its cycle threads."""
+    deliver: Optional[str] = None
+    serve: Optional[str] = None
+    app_serve: Optional[str] = None
+    input_wakes: List[int] = field(default_factory=list)
+    app_wakes: List[int] = field(default_factory=list)
+    cycles: Dict[str, List[int]] = field(default_factory=dict)
 
 
 @dataclass
-class RecognitionLog:
-    workload_id: str
-    condition: str
-    seed: Optional[str]
-    telemetry: Optional[str]       # the shape shown (§8, 2026-10-11): `focus` or `names`; None when absent
-    queries: List[Query]
+class FileInfo:
+    id: str
+    duration_us: int
+    processes: Dict[int, dict]                 # the process table, by pid
+    ground_truth: List[dict]
+    focus: List[dict]
+    thread_pids: List[int]                     # the listed processes that carry a thread
+    app_pids: Dict[str, List[int]]             # an application work's key → the processes of its threads
+    instances: Dict[str, Dict[str, Instance]]  # an application work's key → its tasks
+    threads: Dict[str, Thread]                 # the threads the measures follow
+
+    def to_json(self) -> dict:
+        return {"id": self.id, "duration_us": self.duration_us,
+                "processes": {str(k): v for k, v in self.processes.items()},
+                "ground_truth": self.ground_truth, "focus": self.focus, "thread_pids": self.thread_pids,
+                "app_pids": self.app_pids,
+                "instances": {w: {t: vars(i) for t, i in ins.items()} for w, ins in self.instances.items()},
+                "threads": {t: vars(th) for t, th in self.threads.items()}}
+
+    @staticmethod
+    def from_json(doc) -> "FileInfo":
+        return FileInfo(id=doc["id"], duration_us=doc["duration_us"],
+                        processes={int(k): v for k, v in doc["processes"].items()},
+                        ground_truth=doc["ground_truth"], focus=doc["focus"], thread_pids=doc["thread_pids"],
+                        app_pids=doc["app_pids"],
+                        instances={w: {t: Instance(**i) for t, i in ins.items()} for w, ins in doc["instances"].items()},
+                        threads={t: Thread(**th) for t, th in doc["threads"].items()})
 
 
-def read_recognition_log(path) -> RecognitionLog:
+class _Solo:
+    """A scored work's solo view being written: the file with that work's threads and wakes alone
+    (metrics doc §5), every kept event in the bytes the file holds it in."""
+
+    def __init__(self, work, path):
+        self.work, self.path, self.first = work, path, True
+        self.out = open(path, "w", encoding="utf-8")
+        self.out.write(_HEAD)
+
+    def keep(self, text):
+        self.out.write(text if self.first else "," + text)
+        self.first = False
+
+    def close(self, tail_text):
+        self.out.write("]" + tail_text)
+        self.out.close()
+
+
+def _task_of(work, thread_id) -> Optional[str]:
+    held = [t for t in work.tasks if thread_id == t or thread_id.startswith(t + ".")]
+    return max(held, key=len) if held else None
+
+
+def prepare(path, record, solo_paths=None) -> FileInfo:
+    """One pass over a workload file: what the measures need of it, and the solo view of each work
+    `solo_paths` names — {work key: the path to write}.
+
+    `record` is the file's record of the index (`index.FileRecord`). A solo view keeps the arrive events
+    of the work's threads and the wakes sent to them, and the rest of the file as it is — the process
+    table whole, so every `pid` stands for the process it stands for in the file. A kept thread that
+    wakes a thread not kept would wait for ever in the view, so it is refused."""
+    apps = [w for w in record.works if w.what == "application"]
+    solos = [_Solo(record.work(key), p) for key, p in (solo_paths or {}).items()]
+    plans: Dict[str, Thread] = {}                  # every application thread with a WAIT on a serving channel
+    own: Dict[str, set] = {}                       # the serving channels a thread waits on by its own name
+    owner: Dict[str, tuple] = {}                   # thread → (work key, task)
+    instances: Dict[str, Dict[str, Instance]] = {w.key: {} for w in apps}
+    thread_pids = set()
+    app_pids: Dict[str, set] = {w.key: set() for w in apps}
+    tail = None
+    try:
+        for what, obj, text in stream(path):
+            if what == "tail":
+                tail = (obj, text)
+                break
+            op = obj.get("op")
+            if op == "arrive":
+                tid = obj["id"]
+                if obj.get("process") is not None:
+                    thread_pids.add(int(obj["process"]))
+                work = next((w for w in apps if w.holds(tid)), None)
+                kept = [s for s in solos if s.work.holds(tid)]
+                if work is None and not kept:
+                    continue
+                channels, targets = set(), set()
+                for step in itertools.chain(_walk(obj["program"]),
+                                            *(_walk(c["program"]) for c in obj.get("spawn_table", []))):
+                    kind = step.get("op")
+                    if kind == "WAIT":
+                        channels.add(step["channel"])
+                    elif kind == "WAKE":
+                        targets.add(step["target"])
+                for s in kept:
+                    stray = sorted(t for t in targets if not s.work.holds(t))
+                    if stray:
+                        raise WorkloadError(f"{path}: {tid}, of {s.work.key}, wakes {stray[0]}, which is not of it: "
+                                            "the work cannot be run alone")
+                    s.keep(text)
+                if work is not None:
+                    task = _task_of(work, tid)
+                    owner[tid] = (work.key, task)
+                    if obj.get("process") is not None:
+                        app_pids[work.key].add(int(obj["process"]))
+                    instances[work.key].setdefault(task, Instance())
+                    serving = {k for k in ("input", "app", "cycle") if f"{k}:{tid}" in channels}
+                    if serving:
+                        own[tid] = serving
+                        program = obj["program"]
+                        plans[tid] = Thread(waits=_wait_plan(tid, program),
+                                            first_op=program[0].get("op") if program else None)
+            elif op == "wake":
+                target = obj["target"]
+                for s in solos:
+                    if s.work.holds(target):
+                        s.keep(text)
+                if target not in owner:
+                    continue
+                key, task = owner[target]
+                inst, t, channel = instances[key][task], int(obj["t"]), str(obj["channel"])
+                if channel.startswith("app:"):      # the serving channel or a seed off it, one family (§6.13)
+                    inst.app_wakes.append(t)
+                else:
+                    kind = channel_kind(channel)
+                    if kind == "input":
+                        if inst.deliver not in (None, target):
+                            raise WorkloadError(f"{path}: {task}'s keystrokes wake two threads, {inst.deliver} and {target}")
+                        inst.deliver = target
+                        inst.input_wakes.append(t)
+                    elif kind == "cycle":
+                        inst.cycles.setdefault(target, []).append(t)
+                    elif kind == "timer" and target in plans:
+                        plans[target].timer_wakes.append(t)
+            else:
+                raise WorkloadError(f"{path}: unknown event op {op!r}")
+    finally:
+        for s in solos:
+            if tail is None:
+                s.out.close()
+    if tail is None:
+        raise WorkloadError(f"{path}: the file has no end")
+    doc, tail_text = tail
+    for s in solos:
+        s.close(tail_text)
+    for key in ("meta", "processes", "ground_truth", "focus"):
+        if key not in doc:
+            raise WorkloadError(f"{path}: no `{key}`")
+
+    # which thread serves what (metrics doc §4): an application's input-serving thread waits on its own
+    # `input:` channel and has no keystroke of its own; where no other thread does, the thread the
+    # keystrokes wake serves them itself. Its `app:` lines start the service of its other outside events
+    threads: Dict[str, Thread] = {}
+    for tid, serving in own.items():
+        key, task = owner[tid]
+        inst = instances[key][task]
+        if "app" in serving:
+            if inst.app_serve is not None:
+                raise WorkloadError(f"{path}: {task} has two threads waiting on their own app: channel")
+            inst.app_serve = tid
+        if "input" in serving and tid != inst.deliver:
+            if inst.serve is not None:
+                raise WorkloadError(f"{path}: {task} has two input-serving threads, {inst.serve} and {tid}")
+            inst.serve = tid
+            plans[tid].waits = _relabel(plans[tid].waits)
+    for key, tasks in instances.items():
+        for task, inst in tasks.items():
+            if inst.deliver is not None and inst.serve is None:
+                inst.serve = inst.deliver             # it serves its keystrokes itself, on its `input` lines
+            for wakes in (inst.input_wakes, inst.app_wakes, *inst.cycles.values()):
+                wakes.sort()
+            for tid in {inst.serve, inst.app_serve, *inst.cycles} - {None}:
+                if tid not in plans:
+                    raise WorkloadError(f"{path}: {tid} is woken on a serving channel it never waits on")
+                plans[tid].timer_wakes.sort()
+                threads[tid] = plans[tid]
+
+    processes = {int(p["pid"]): p for p in doc["processes"]}
+    return FileInfo(id=doc["meta"]["id"], duration_us=int(doc["meta"]["duration_us"]), processes=processes,
+                    ground_truth=doc["ground_truth"], focus=doc["focus"], thread_pids=sorted(thread_pids),
+                    app_pids={k: sorted(v) for k, v in app_pids.items()}, instances=instances, threads=threads)
+
+
+def _relabel(plan):
+    """An input-serving thread's WAITs on its own `input:` channel, named `serve`: it has no keystroke
+    of its own, and its lines there are where a keystroke's service starts."""
+    return [[item[0], _relabel(item[1])] if isinstance(item, list) else ("serve" if item == "input" else item)
+            for item in plan]
+
+
+# ------------------------------------------------------ the schedule and the daemon's record
+
+def read_json(path) -> dict:
     with open(path, "r", encoding="utf-8") as f:
-        doc = json.load(f)
-    if not isinstance(doc, dict) or not isinstance(doc.get("queries"), list):
-        raise LogError("recognition log has no 'queries' list")
-    queries = []
-    for i, q in enumerate(doc["queries"]):
-        if not isinstance(q, dict):
-            raise LogError(f"query {i}: not an object")
-        for key in ("t_set_change", "validation", "latency_us"):
-            if key not in q:
-                raise LogError(f"query {i}: missing {key!r}")
-        if q["validation"] not in _VALIDATIONS:
-            raise LogError(f"query {i}: validation {q['validation']!r} not in "
-                           f"{list(_VALIDATIONS)}")
-        proposal = q.get("proposal")
-        queries.append(Query(index=i, t_set_change=int(q["t_set_change"]),
-                             validation=q["validation"], latency_us=int(q["latency_us"]),
-                             proposal=proposal if isinstance(proposal, dict) else None))
-    seed = doc.get("seed")
-    telemetry = doc.get("telemetry")
-    return RecognitionLog(workload_id=doc.get("workload_id", ""),
-                          condition=doc.get("condition", ""),
-                          seed=None if seed is None else str(seed),
-                          telemetry=None if telemetry is None else str(telemetry), queries=queries)
+        return json.load(f)
+
+
+def schedule_key(schedule) -> str:
+    """What the simulator reads of a schedule (data-contracts §7), hashed: two settings that write the
+    same entries under the same run settings are one run."""
+    body = {k: schedule[k] for k in ("base_slice_us", "context_switch_us", "schedule")}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

@@ -237,9 +237,11 @@ def build(timeline, instances, desktop=None, lists=None):
                                      f"{[p.name for p in line]}")
                 parent, chain, t_start = line[-1], job["chain"][len(line):], task["arrive"]
             for c in chain:
-                # past the host and its shell a typed start's processes are the command's own: they start with the job
+                # past the host and its shell a typed start's processes are the command's own: they start with the job.
+                # A second part's are the first part's children, started with it: none carries a close of its own
                 own = typed and task.get("after") is None and len(line) >= SHELL_DEPTH
-                parent = add(None, parent, c, task["arrive"] if own else t_start, None if own else t_end)
+                closes = None if own or task.get("after") is not None else t_end
+                parent = add(None, parent, c, task["arrive"] if own else t_start, closes)
                 line = line + [parent]
             window = start.get("where") == "window"
             first = add(("rec", iid), parent, job["first"], 0 if window else task["arrive"])

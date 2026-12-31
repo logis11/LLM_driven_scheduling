@@ -220,6 +220,27 @@ def test_a_typed_upgrade_s_sudo_starts_with_it_and_its_terminal_is_open_before(c
 
 
 @needs_streams
+@pytest.mark.parametrize("file_id", ["none--upgrade-terminal+module-build-terminal--alone",
+                                     "gimp--upgrade-editor+module-build-editor--alone"])
+def test_the_processes_between_the_two_parts_of_one_start_carry_no_close(composer, files, file_id):
+    """`docs/data-contracts.md` §4 and §5, rule 5: the processes the upgrade starts the module build under are the
+    upgrade's children and end with the build, typed in a terminal application or in an editor's built-in terminal
+    alike. One that carried the editor's close would hold the upgrade's own end to the file's."""
+    canonical, _report = compile_timeline(composer.parse(composer.compose(files[file_id])), composer.library, "single",
+                                          text=True)
+    by_pid = {p["pid"]: p for p in canonical["processes"]}
+    first, second = (next(g["pid"] for g in canonical["ground_truth"] if g["entry"].startswith(part))
+                     for part in ("upgrade-", "module-build-"))
+    between, p = [], by_pid[second]
+    while p["ppid"] != first:
+        p = by_pid[p["ppid"]]
+        between.append(p)
+    assert [p["name"] for p in between] == ["dkms_autoinstal", "run-parts", "linux-headers-7", "dpkg"]
+    assert all("t_depart" not in p and p["t_arrive"] == by_pid[second]["t_arrive"] for p in between)
+    assert "t_depart" not in by_pid[first] and "t_depart" not in by_pid[second]
+
+
+@needs_streams
 def test_the_two_parts_of_one_start_hand_off(composer, files):
     """Decision 3: the module build begins when the upgrade's work is done, and the upgrade's process ends after it."""
     file = files["none--upgrade+module-build--alone"]

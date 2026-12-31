@@ -122,11 +122,13 @@ A late frame is one that takes longer than one period of the display.
 
 *Amended 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 12): the game is not in the lists, so no measure is taken of one. The paper states the game as work for real Linux.*
 
+*Amended 2026-12-31 (sub-task 14.11, `_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 1 to 7, 9, 15 and 16): the measures are fixed in `docs/harness/metrics.md`. A late frame is not one that takes longer than one period of the display: the recordings were made with no display refresh, and a cycle is late when it has not completed by the start of the next cycle. For a video playing a cycle is a frame; for the video call it is a cycle of its audio service, and its measure is the share of late audio cycles. The measure of a work running alone is taken from a run of the same file with that work alone. No floor is set under the harm, and where it is exactly zero no share is formed. A measure is added to the three: the reading, the LLM's answer set against the labels, reported and in no share of the harm removed.*
+
 ### 12. The phase ends when the experiment can start
 
 The phase holds the items of Scope. It ends at the end check and the comparison of the simulator with real Linux.
 
 ## Open items
 
-- The source for the time after which a response to an input counts as slow. If none is found, the distribution of response times is reported with no cut.
+- The source for the time after which a response to an input counts as slow. If none is found, the distribution of response times is reported with no cut. *Closed 2026-12-31 (sub-task 14.11, decision 5): none is set. What is measured is the wait from an input to the start of its service, a part of what the user sees, and a threshold of perception is of the whole; the distribution is reported with no cut.*
 - Android's background work guidance is not yet in `docs/references.md`; it is verified against the primary text and added when the criteria are written.

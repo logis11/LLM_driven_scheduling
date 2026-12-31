@@ -1,5 +1,5 @@
 # Data Contracts — every format in the project, with examples
-> Status: normative · Created 2026-08-28 · Updated 2026-12-30
+> Status: normative · Created 2026-08-28 · Updated 2026-12-31
 
 Everything the three of us build talks to everything else through data — a file one side writes and another side reads. Each such format is a **contract**: as long as both sides honor it, we can work independently and integration stays boring. This document lists every contract in the project, shows what each one looks like with examples — real where the dataset's files hold them (§2–§4), illustrative elsewhere — and explains every example in plain sentences. Same audience as `background-guide.md`: general CS knowledge is enough, no OS background needed.
 
@@ -310,10 +310,11 @@ A **child started mid-run** is a process whose start is an outcome of scheduling
 
 **Frozen 2026-09-06. These views are not files the dataset builds — each consumer's own loader extracts its view from `*.workload.json` and discards the rest at the parse boundary. The dataset tree stays consumer-agnostic: it builds the raw canonical files and no view.**
 
-**Run file** (`simulator` input): the workload minus everything the simulator must not see — `ground_truth` gone, `focus` gone (the scheduler does nothing with it), `meta` reduced to the id. Structurally it is the `events` list and the process table (below):
+**Run file** (`simulator` input): the workload minus everything the simulator must not see — `ground_truth` gone, `focus` gone (the scheduler does nothing with it), `meta` reduced to the id and the file's length. Structurally it is the `events` list and the process table (below):
 
 ```jsonc
 { "workload_id": "c2-p1a",
+  "duration_us": 99435000,             // the file's end (2026-12-31, below)
   "processes": [ /* the process table */ ],
   "events": [ /* exactly the arrive and wake events of Example B and C */ ] }
 ```
@@ -338,6 +339,8 @@ A **child started mid-run** is a process whose start is an outcome of scheduling
 ```
 
 In sentences: the projection says fifteen processes named `code` exist from 0 to 1,717 s (their depart is pinned, so the projection may know it), VS Code's main process holding the window focus throughout, and a process named `make` appears at 2 s with no known end (it's finite — when it ends is a scheduling outcome, so the projection *cannot* contain it). The `children` entry handles spawn tables: *which* children `make` will create is compile-time knowledge — six names, 2,908 processes each, 17,448 in all — so they are visible, grouped by name and class with their counts and attributed to their parent's lifetime; *when* each individually starts and stops is emergent and therefore absent. This is what lets a recognizer see the `{code, make, sh×2908, gcc×2908, cc1×2908, as×2908, fixdep×2908, rm×2908}` swarm that reads as "compile," without leaking any behavioral ground truth. Top-level tasks are **one entry per canonical task instance, never folded**: `c1-browsing`'s `chrome` entries — eleven of the browser's processes and its four hidden-tab renderers, each renderer a task of its own — are fifteen entries with their own pinned times, and it is the telemetry builder that aggregates them into `chrome × 15`. Only `children` carry a `count`, because a spawn table's children have no pinned times of their own. A replayed application (2026-11-29, §14) is **one entry per process** of its `processes` list, under the process's recorded name, with its class, its pinned times and the focus intervals that name it, and its thread tasks give no entry: VS Code's tree shows as its processes, sixteen in a repeat, fifteen of them named `code`, and none of its hundred-odd threads. A child process (2026-12-05, §14) is folded by name and class into the `children` of the entry it names, as a spawn table's children are: Writer launched mid-file shows `soffice.bin` and `oosplash` with its launch's `sh`, `sed`, `grep` and the rest counted under `soffice.bin`; Déjà Dup shows `deja-dup` with `gpg × 18`, `duplicity × 8` and the rest of its job under it; a Kdenlive render's `kdenlive_render` is an entry of its own from the render's start.
+
+**The file's end (2026-12-31, §14).** The run file carries `duration_us`, the workload's `meta.duration_us`, and that is where the file ends for the daemon, the simulator and the harness alike. A run covers `[0, duration_us]`: a segment-bound task departs at its `depart`, nothing is written after the end, and a schedule entry stamped at or after it is ignored, with no line (§7). Until this date the simulator and the harness took the end as the file's largest pinned time — the latest arrival, depart or wake. In the files of the rule a file with no application in front pins nothing after its job's start: `none--train-terminal--alone` is 1,454 s long and its largest pinned time is 60 s, the instant the job starts, so the run was over before any answer of an LLM could arrive.
 
 **Frozen 2026-12-19 (§14).** The run file also carries `processes`: the simulator reads each record's `pid`, `ppid`, `nice`, `policy` and times, and each thread's `process`. The daemon's view is the process table whole with the `focus` intervals, and nothing of the threads, the programs or the children started mid-run; §5's list is built from it and from the simulator's record. One condition, the ground truth, also reads `ground_truth`, each job's `pid` and label; no other condition reads it (2026-12-29, §14).
 
@@ -446,6 +449,8 @@ In sentences: a schedule is a finished list of "at time T, these processes' valu
 
 **An entry.** At `t_us`, for each element of `set`, the named process's `nice`, its `policy`, or both become the values given. A field an element does not give is left as it is: setting the nice value leaves the policy, and under `idle` the nice value is kept and has no effect — "the process nice value has no influence for this policy" (`man-sched`). A process no element names keeps its values. An element naming a process that has ended (§5, rule 5) is ignored. An entry may return a process that put itself in `idle` to `normal`.
 
+**The file's end.** An entry whose `t_us` is at or after the file's end, `duration_us` (§4), is ignored and writes no line; no other entry is (2026-12-31, §14). An answer that arrives after the file's end makes no entry to begin with (§8).
+
 **Order.** Entries are sorted by `t_us` and apply in list order; where two entries of one time name the same process, the later stands. A process that starts at an entry's `t_us` has started, with its starting values (**Start**), when the entry applies: a rule's answer takes effect at the query point of the start it answers (`daemon/combined-rule.md` §1), so the entry of that instant names the process, and is not refused for it (2026-12-29, §14). The schedule of a condition that sets nothing — the Linux default — has no entry.
 
 **Time.** `t_us` is the instant the values take effect. The daemon stamps it — the query point, plus the time the answer took — and the simulator knows nothing of questions or answers. Where a newer question went out before an older answer arrived, every answer is applied at the time it arrives, except one that arrives after the answer to a later question has been applied: that one is not applied. An answer changes only the processes of the snapshot it was asked on (2026-12-29, §14). This is design: no shipped tool read answers with a delay. Whatever is applied is written as entries of this form.
@@ -532,7 +537,8 @@ The first line is a header identifying the run:
 
 ```jsonc
 {"event":"meta", "workload_id":"c1-office", "condition":"fixed",
- "sim":"simulator@<version-or-commit>", "schedule_entries":1}
+ "sim":"simulator@<version-or-commit>", "schedule_entries":1,
+ "base_slice_us":700, "context_switch_us":2}          // the run's settings (§7, The record)
 ```
 
 Then **nine runtime event types**, and nothing else the harness and the daemon read (the lines below are illustrative, drawn from several runs):
@@ -572,23 +578,19 @@ Then **nine runtime event types**, and nothing else the harness and the daemon r
 
 Why `ready` is its own event — the one non-obvious call: for interactive work, the number that matters is *per-stimulus* latency, keystroke → service: from the keystroke's wake event in the input file to the start of the service of the WAIT it completes, the `run_start` after that WAIT's `ready` line, or the line itself when it falls inside the task's occupancy. The harness cannot reconstruct that service from the input file, because it is emergent: a keystroke queued while the task is mid-burst completes its WAIT at a different moment than the wake event's timestamp, and the scheduling delay after it, `run_start − ready`, is a second number the line gives, and `sleep_end`/`timer_tick`/`fork_slot` readiness times all depend on scheduling. Emitting readiness explicitly means the harness never re-implements simulator semantics — the class of bug that produces silently wrong papers. The same logic puts spawned children's `task_arrive` in the trace: fork times are emergent, and "how fast did the build fan out" reads straight off it.
 
-How every metric maps:
+How every measure maps (2026-12-31, §14; the definitions are `harness/metrics.md` §4's):
 
-| Metric | Computed from |
+| Measure | Computed from |
 |---|---|
-| Response time (per task) | first `run_start` − `task_arrive` |
-| Interaction latency (per stimulus) | the service start of the `ready(cause=wake)` line matching a keystroke (its `run_start`, or the line inside an occupancy) − the keystroke's wake time in the input file; for a task with no keystroke stream, the same on its timer and event channels, from each wake's time in the input file — a dropped timer wake's (`wake_drop`) to the service of the held wake that covered it; for a replayed application, its outside events but its keystrokes and its input-serving thread's timer wakes, on `app:` channels, the k-th in time order to the service of its input-serving thread's k-th `app:<serve>` line (2026-11-30, §14) |
-| Turnaround | `task_end` − `task_arrive` |
-| Throughput | Σ run intervals of batch tasks / elapsed |
-| Starvation | longest gap where a task has `ready` but no `run_start` |
-| Deadline miss rate / P99 frame latency | `deadline` lines (`met`, `slack_us`) |
-| Context-switch count | `run_end(reason=preempt)` count |
-| Provenance breakdown / config age | `config_applied` lines joined with occupancy |
-| Utilization / idle | complement of run intervals |
+| The response to a keystroke | the service start of the input-serving thread's k-th `ready(cause=wake)` line on its own input channel (its `run_start`, or the line inside an occupancy) − the k-th keystroke's wake time in the workload file |
+| The response to an application's other outside events | the same on its `app:` channel: the k-th `ready(cause=wake)` line of the thread that waits on its own `app:` channel, against the application's k-th `app:` wake in time order |
+| A late cycle — a video frame, an audio cycle | the thread's k-th cycle starts at its k-th `cycle:` wake in the workload file and is due at the (k+1)-th; it completes when the thread reaches its (k+1)-th `cycle:` WAIT, at its `run_end(reason=block, blocked_on=wait)` there or at the `ready` line where the wake was already held |
+| A job's time to finish | the `process_end` line of the job's first process − that process's `t_arrive` |
+| The elements that fell on an ended process | the `ignored` of the `config_applied` lines |
 
 **A process's end** (2026-12-29, §14). The simulator writes one `process_end` line for each listed process that ends, at the instant it has ended by §5's rule 5: the latest of the end of its last thread, of the last child it started mid-run and of the last listed process below it; or its `t_depart`, where the user closes it. A process with no thread that is there from the file's start has no line before its `t_depart`. A process that lasts to the file's end has no line. The line follows the `task_end` that brought it about, and where several processes end at one instant a process's line comes before its parent's. A `task_end` names a thread or a child by its string id; whether a process has ended is an outcome only the simulator holds — it has the process table and each thread's `process` for the values — so it is written here, and the daemon works out nothing from `task_end` lines. The daemon reads no other line of the trace.
 
-Two rules complete the contract. **The harness set is closed**: the ten event types above, the header with them, are what the harness reads — but anything the simulator wants to emit for its own debugging is welcome under an `x_`-prefixed event name (`{"event":"x_mlfq_boost", …}`); the harness ignores the prefix wholesale, so diagnostics need no schema negotiation. And **two definitions live with the metric definitions**, not with this format — fixed 2026-09-08 in `harness/metrics.md`: what "a periodic job completes" means (§6.2 there: job k starts when tick k is consumed and is due at tick k + period; a single-stage task's job completes when the task next reaches its TIMER; for a WAKE chain the frame completes when the tail stage ends the iteration that tick's consumption started, which the harness reconstructs from the run file, so a chain head's `deadline` line measures the head stage alone; a TIMER reached after ticks have passed consumes the latest and skips the others, each a job that missed — the skip rule of §4, which the reference simulator runs since its stage Y, 2026-10-23), and that starvation is measured from `ready`, never from arrival (§6.1 there: a task sleeping voluntarily is not starving). The `deadline` line is emitted per TIMER task — in the game chain that is the head, `game.chain.1`, as the example above shows.
+Two rules complete the contract; the second describes the project before the change of direction, and its definitions of a periodic job and of starvation are no measure of `harness/metrics.md` since 2026-12-31. **The harness set is closed**: the ten event types above, the header with them, are what the harness reads — but anything the simulator wants to emit for its own debugging is welcome under an `x_`-prefixed event name (`{"event":"x_mlfq_boost", …}`); the harness ignores the prefix wholesale, so diagnostics need no schema negotiation. And **two definitions live with the metric definitions**, not with this format — fixed 2026-09-08 in `harness/metrics.md`: what "a periodic job completes" means (§6.2 there: job k starts when tick k is consumed and is due at tick k + period; a single-stage task's job completes when the task next reaches its TIMER; for a WAKE chain the frame completes when the tail stage ends the iteration that tick's consumption started, which the harness reconstructs from the run file, so a chain head's `deadline` line measures the head stage alone; a TIMER reached after ticks have passed consumes the latest and skips the others, each a job that missed — the skip rule of §4, which the reference simulator runs since its stage Y, 2026-10-23), and that starvation is measured from `ready`, never from arrival (§6.1 there: a task sleeping voluntarily is not starving). The `deadline` line is emitted per TIMER task — in the game chain that is the head, `game.chain.1`, as the example above shows.
 
 ---
 
@@ -708,6 +710,7 @@ The dataset contracts (archetype, timeline, workload) are frozen and enforced by
 ---
 
 ## 14. Changelog
+- **2026-12-31 — the file's end, the index of the files, and the trace's measures (jioh 14.11).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 8, 18 and 21), the trace's and the run file's contracts being 인지오's to decide (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decision 19 as amended); 인경민 told by `memos/2026-12-31-the-files-end.md`. Contract 3a (run file): it carries `duration_us`, the workload's `meta.duration_us`, and the file ends there for the daemon, the simulator and the harness — a run covers `[0, duration_us]`, and the largest pinned time, which the simulator and the harness took until now, is no longer the end (§4). Contract 6 (schedule): an entry at or after the file's end is ignored and writes no line (§7). Contract 8 (trace): the table of what is computed from it is the measures of `harness/metrics.md`, written again the same day — the response to a keystroke and to an application's other outside events, a late cycle, a job's time by its `process_end` line; the header's example carries the run's two settings (§9). The dataset: `dataset/build.index.json` says what each file holds — its situation, level and shape, the application in front, its jobs and their tasks — written from the composer by `dataset/tools/index.py` and held to it by `make check`; no workload file changes for it. The same day, contract 4 (process table), a fault corrected: in the 432 files that hold an upgrade typed in an editor's built-in terminal and the module build it starts, the processes between the two carried the editor's close as their `t_depart`, so the upgrade's process ended at the file's end; they carry none now, as the same job's typed in a terminal application did (`dataset/tools/wlc/process_table.py`), and the manifest is made again.
 
 Every change to a frozen contract lands here, dated, with the sub-task that made it.
 

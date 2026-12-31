@@ -32,6 +32,8 @@ A scored work is the application in front or a waited-for job. Its measure runni
 
 Dividing by a program's own run alone has precedent: Snavely and Tullsen's weighted speedup (ASPLOS 2000, §4) and Mutlu and Moscibroda's slowdown (MICRO 2007). No passage read says how the run alone is obtained; the procedure here is design.
 
+*Corrected 2026-12-31, the day it was written, on the second reading of the sources (`docs/references.md`, `snavely-asplos00`, `mutlu-micro07`): a passage does say how. Mutlu and Moscibroda's run alone is "in the same memory system using the FR-FCFS policy" (§6.2), their baseline scheduler, as the solo run here is under the Linux default. Both papers form a ratio of the two runs, where the harm here is their difference; the precedent is for the run alone as the reference. Deriving it from the same file is the design.*
+
 ### 2. A solo run holds the scored work alone
 
 Everything else is taken out: the other work, the applications open behind, and the application a job was started in. The session's processes stay. Every process a condition can give a value to is thereby inside the harm.
@@ -52,6 +54,8 @@ The harm of an application in front is the sum, over every input of the whole fi
 The distribution of a run's responses — p50, p95, p99 and the greatest — is reported and not scored. An input not served by the file's end enters at its lower bound, the run marked censored, as `docs/harness/metrics.md` §6.12 has it.
 
 The sum taken first and the ratio after is the form Fleming and Wallace (1986, rule 3) and Hoefler and Belli (SC 2015) give.
+
+*Corrected 2026-12-31 (`fleming-cacm86`, `hoefler-sc15`): Fleming and Wallace's rule holds "whenever This 'Total' Has Some Meaning" and takes each benchmark as of equal importance; Hoefler and Belli speak of the mean of the costs before the normalization, not of their sum. That a response is summed and not read at a percentile rests on neither: it is design.*
 
 ### 5. No cut for a slow response
 
@@ -79,6 +83,8 @@ For every situation and every scored work the report gives the measures in their
 
 No source read derives a floor. Hoefler and Belli (SC 2015): "one should never report ratios without absolute values." Franz (2007) warns against reporting only the ratios that pass a criterion.
 
+*Corrected 2026-12-31 (`franz-arxiv07`): Franz's warning is narrower. Of a ratio reported only where its confidence interval is bounded, the confidence level in effect "can, however, be arbitrarily low" (p. 9). It is of intervals so selected; the harness forms no interval, and carrying the warning to shares is ours.*
+
 ### 10. The setting at which a rule does best, by work
 
 For each scored work of a file, a rule condition's value is that of the setting at which that work's measure is lowest. The LLM is compared with it work by work. No two works are joined into one number. The values of two works may come from two settings, so the opponent is an upper bound no one setting need reach.
@@ -93,6 +99,8 @@ No interval, test or p-value is formed over situations. The claim is of the data
 
 The methods for crossed samples give no guarantee at eight and about thirteen levels: "Currently we are not aware of an ideal approach to deal with this problem" (Cameron and Miller 2015); a nominal 5 % test rejected 12.6 % of the time at ten by ten (Cameron, Gelbach and Miller 2011). A claim that does not go beyond the stimuli used needs no such interval (Clark 1973, read so).
 
+*Corrected 2026-12-31 (`cameron-jhr15`, `cameron-jbes11`, `clark-jvlvb73`): the 12.6 % is in the authors' working paper of 2009 (§3.1.2) and was not found in the later version, so it is cited to the working paper; the 2011 article was not opened. Cameron and Miller go on to two potential solutions after the sentence quoted, and the counts of eight and about thirteen are ours. Clark does not say that such a claim needs no interval; that is our inference. What he says: "reporting the data for single cases separately is always justifiable", and "It is the lumping together of data, obliterating the single cases, that requires the strong assumption" (p. 354). He supports the values given situation by situation, and is a caution on a number pooled over situations (decision 14), not a ground for it.*
+
 ### 12. How often the LLM is asked
 
 One asking of a file is one whole run of it under an LLM condition, every question under one number. The number of askings of the main experiment is fixed in sub-task 14.13, before the main experiment and with its reason: the end check asks ten times and gives the first measurement of how far the askings of one situation lie apart. Ten is design, borrowed from Atil et al. (`docs/references.md`, `atil-eval4nlp25`).
@@ -102,6 +110,8 @@ Fixed now, whatever the number:
 - every run of a situation is reported — per work the least, the median and the greatest, every value kept;
 - the comparison with a rule is made run by run: in how many of the runs the LLM was better than the rule's value, and decision 10's line run by run;
 - where situations are summed, a situation enters at the mean of its runs; answers are not pooled across situations (Miller 2024).
+
+*Corrected 2026-12-31 (`miller-arxiv24`): what Miller rules out is a standard error pooled over all the answers, not a pooled mean; the harness forms no standard error, and with the same number of askings a situation the mean of the situations' means is the mean of all the runs. Entering a situation at the mean of its runs is design. Hoefler and Belli's rule 5 asks for confidence intervals of nondeterministic data; the least, the median and the greatest are given in their place, and the paper is not cited for it.*
 
 ### 13. Two delays
 
@@ -116,6 +126,8 @@ For a shape, per kind of measure: the sum over its situations of the amount remo
 - No sum is formed over shapes (the Phase 14 spec, decision 8).
 
 The number describes the set the rule composes, every combination once, and no frequency on a desktop.
+
+*Added 2026-12-31 (`clark-jvlvb73`): the number does not speak for an application or a job outside the set; the situations' own values stand beside it (decision 9). This is stated as a limit.*
 
 ### 15. The reading is measured
 
@@ -156,7 +168,7 @@ Followed without a decision of their own: a file's runs are the Linux default, a
 
 What the fixed measures read and the guards that hold them stay: the trace's reader, `input_latency`, `app_latency`, the `job` row of a cycle, the runner's means of starting a program and keeping its result, the output of tables, the guards of determinism and of the stimulus. Everything else of the harness is removed, none kept beside the new: the grader, the driver table's reader, the evaluator, the pin comparison, the configuration search, the tuning, the re-runs, the generated sets' manifest reader, the three spec lints, the primitives no measure reads, `harness/experiments/` with its results, `harness/scoring/`, `harness/guards/`, `harness/grades/` and the old schemas, `harness/tools/weight_run.py` and `weight_oracle.py`. The commit before the removal is tagged `harness-before-14.11`.
 
-`harness/boot-defaults/` stays: the simulator's tests read it. `bench/perf_eval.py` is 인경민's and is not touched. The memo of decision 18 says that the two `weight_*` tools are removed and that `bench/perf_eval.py` does not run.
+`harness/boot-defaults/` stays: the simulator's tests read it. *Added 2026-12-31: so do the two reference fixtures `harness/tools/tests/fixtures/fix-object` and `fix-tree`, which `make -C simulator/src check` reads at that path; the removal took them and they were put back the same day.* `bench/perf_eval.py` is 인경민's and is not touched. The memo of decision 18 says that the two `weight_*` tools are removed and that `bench/perf_eval.py` does not run.
 
 ### 22. The measures are fixed in `docs/harness/metrics.md`
 
@@ -178,8 +190,8 @@ The harness's tests run the loop on a store of answers written by hand, with the
 
 Handed on, each entered in `_dev/TODO.md` under the sub-task named:
 
-- Sub-task 14.12: the limits — what is measured is the wait to the start of service; a pointer-driven application's observations hold its own redraws; mpv drops a late frame and the simulation replays the recording; the call is measured by its audio cycle; how a solo run is made is design; a rule's value is an upper bound by work; no inference across situations, the claim of these applications and jobs; a shape's ratio of sums describes the set as composed. The record documents that cite `harness/experiments/` point to the tag. The guide `docs/harness/harness-and-records-guide.md`.
-- Sub-task 14.13: ten askings at the end check and the number of the main experiment fixed from them; the run joined to the simulator and where the mock differs; the size of a trace; how many runs the 150 settings are once the same schedules are run once; the store of answers under runs in parallel.
+- Sub-task 14.12: the limits — what is measured is the wait to the start of service; a pointer-driven application's observations hold its own redraws; mpv drops a late frame and the simulation replays the recording; the call is measured by its audio cycle; how a solo run is made is design; a rule's value is an upper bound by work; no inference across situations, the claim of these applications and jobs; a shape's ratio of sums describes the set as composed and does not speak for an application or a job outside it; the askings are given by their least, median and greatest, with no interval. The record documents that cite `harness/experiments/` point to the tag. The guide `docs/harness/harness-and-records-guide.md`.
+- Sub-task 14.13: ten askings at the end check and the number of the main experiment fixed from them; the run joined to the simulator and where the mock differs; the size of a trace; how many runs the 150 settings are once the same schedules are run once; the store of answers under runs in parallel; the daemon reading the whole workload file at every step of the loop.
 - 인경민: the file's end and the run file's `duration_us` (decision 18).
 
 ## Invariants
@@ -190,7 +202,12 @@ Handed on, each entered in `_dev/TODO.md` under the sub-task named:
 
 ## Open items
 
-- Of the sources of decisions 1, 4, 9, 11 and 12, each passage was read by a subagent against the paper's own text and by no one since; each quotation is checked against the copy as it enters `docs/references.md`. Eyerman and Eeckhout (2008) and Jain (1991) were not opened and nothing rests on them.
+- Of the sources of decisions 1, 4, 9, 11 and 12, each passage was read by a subagent against the paper's own text and by no one since; each quotation is checked against the copy as it enters `docs/references.md`. Eyerman and Eeckhout (2008) and Jain (1991) were not opened and nothing rests on them. *Closed 2026-12-31: each was read a second time, by another subagent, and entered in `docs/references.md` — `snavely-asplos00`, `mutlu-micro07`, `fleming-cacm86`, `hoefler-sc15`, `franz-arxiv07`, `cameron-jhr15`, `cameron-jbes11`, `clark-jvlvb73`, `miller-arxiv24` — 54 quotations held to the copies by `_dev/research/jioh/task-14.11-the-harness/check_reads.py`; five sentences of this spec were corrected from it, each marked above. Of five sources the copy read is the authors' and not the publisher's; `cameron-jbes11` is read in two versions of 2009 and not in the article.*
 - Sub-task 9.5's decision D74, which `docs/harness/metrics.md` §6.2 cites for a playback job's deadline being the next cycle's start, was not opened (decision 6).
 - That the two files of a situation hold the same threads and wakes for a work was seen on one pair (decision 2).
 - Left to the building: the form of the tool that writes the index, the form of the report's files, the means by which runs in parallel share the store of answers.
+
+## Found in the building
+
+- **A fault of the dataset, fixed 2026-12-31 on 인지오's word.** In the 432 files that hold an upgrade typed in an editor's built-in terminal and the module build it starts, the four processes between the two — `dpkg`, `linux-headers-7`, `run-parts`, `dkms_autoinstal` — carried the editor's close as their `t_depart`. A listed process has not ended while one below it has not, so the upgrade's process ended at the file's end under every condition and the job's time was the same under all. The processes of a start's second part now carry no close, as those of the same job typed in a terminal application did (`dataset/tools/wlc/process_table.py`); the manifest is made again. The mock simulator's rewriting found it.
+

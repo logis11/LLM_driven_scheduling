@@ -61,6 +61,8 @@ Eight applications of the lists can be in front, each measured in a state of use
 
 Element, measured idle with no message sent, and mpv playing audio, which has no measure in front, are never in front. They are open behind (decision 7). The video call is with Chrome running.
 
+*Amended 2026-12-31 (sub-task 14.11, `_dev/docs/spec/jioh/task-14.11-the-harness.md`, decision 6): the video call's measure is the share of late audio cycles, not of late frames. The library's periodic job of the call is one cycle of its audio service's worker thread, 10 ms; its video work is on a pool of threads with no period of their own (`dataset/archetypes.yaml`, `video-call`).*
+
 ### 3. One start is one job
 
 A job of a shape is one start: one action of the user, or one run a mechanism starts. An `apt upgrade` the user types that brings a kernel is one waited-for job, its two entries — the upgrade and the module build after it — placed one after the other. A shape of two jobs holds two different starts whose runs overlap in time.

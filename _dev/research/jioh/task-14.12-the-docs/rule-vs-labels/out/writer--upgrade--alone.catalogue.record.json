@@ -1,0 +1,267 @@
+{
+ "workload_id": "writer--upgrade--alone",
+ "condition": "catalogue",
+ "setting": {},
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 105,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 645,
+     "clause": "accounts-daemon:Service"
+    },
+    {
+     "pid": 663,
+     "clause": "udisksd:Service"
+    },
+    {
+     "pid": 679,
+     "clause": "NetworkManager:BG_CPUIO"
+    },
+    {
+     "pid": 874,
+     "clause": "cupsd:BG_CPUIO"
+    },
+    {
+     "pid": 892,
+     "clause": "gdm3:BG_CPUIO"
+    },
+    {
+     "pid": 900,
+     "clause": "cups-browsed:BG_CPUIO"
+    },
+    {
+     "pid": 1139,
+     "clause": "upowerd:Service"
+    },
+    {
+     "pid": 1428,
+     "clause": "power-profiles-daemon:BG_CPUIO"
+    },
+    {
+     "pid": 1477,
+     "clause": "gdm-session-worker:Launcher"
+    },
+    {
+     "pid": 1506,
+     "clause": "pipewire:LowLatency_RT"
+    },
+    {
+     "pid": 1507,
+     "clause": "pipewire:LowLatency_RT"
+    },
+    {
+     "pid": 1510,
+     "clause": "wireplumber:LowLatency_RT"
+    },
+    {
+     "pid": 1511,
+     "clause": "pipewire-pulse:LowLatency_RT"
+    },
+    {
+     "pid": 1523,
+     "clause": "dbus-daemon:Service"
+    },
+    {
+     "pid": 1524,
+     "clause": "gnome-keyring-daemon:Service"
+    },
+    {
+     "pid": 1552,
+     "clause": "gdm-wayland-session:BG_CPUIO"
+    },
+    {
+     "pid": 1562,
+     "clause": "xdg-document-portal:Service"
+    },
+    {
+     "pid": 1564,
+     "clause": "gnome-session-binary:Launcher"
+    },
+    {
+     "pid": 1574,
+     "clause": "xdg-permission-store:Service"
+    },
+    {
+     "pid": 1643,
+     "clause": "gnome-session-ctl:BG_CPUIO"
+    },
+    {
+     "pid": 1659,
+     "clause": "gvfsd:Service"
+    },
+    {
+     "pid": 1665,
+     "clause": "gvfsd-fuse:Service"
+    },
+    {
+     "pid": 1668,
+     "clause": "gnome-session-binary:Launcher"
+    },
+    {
+     "pid": 1706,
+     "clause": "gnome-shell:LowLatency_RT"
+    },
+    {
+     "pid": 1710,
+     "clause": "at-spi-bus-launcher:Service"
+    },
+    {
+     "pid": 1723,
+     "clause": "dbus-daemon:Service"
+    },
+    {
+     "pid": 1786,
+     "clause": "at-spi2-registryd:Service"
+    },
+    {
+     "pid": 1819,
+     "clause": "gjs:Service"
+    },
+    {
+     "pid": 1832,
+     "clause": "gsd-a11y-settings:Service"
+    },
+    {
+     "pid": 1833,
+     "clause": "gsd-color:Service"
+    },
+    {
+     "pid": 1836,
+     "clause": "gsd-datetime:Service"
+    },
+    {
+     "pid": 1837,
+     "clause": "gsd-housekeeping:Service"
+    },
+    {
+     "pid": 1839,
+     "clause": "gsd-keyboard:Service"
+    },
+    {
+     "pid": 1843,
+     "clause": "gsd-media-keys:Service"
+    },
+    {
+     "pid": 1846,
+     "clause": "gsd-power:Service"
+    },
+    {
+     "pid": 1848,
+     "clause": "gsd-print-notifications:Service"
+    },
+    {
+     "pid": 1854,
+     "clause": "gsd-rfkill:Service"
+    },
+    {
+     "pid": 1860,
+     "clause": "gsd-screensaver-proxy:Service"
+    },
+    {
+     "pid": 1862,
+     "clause": "gsd-sharing:Service"
+    },
+    {
+     "pid": 1863,
+     "clause": "gsd-smartcard:Service"
+    },
+    {
+     "pid": 1864,
+     "clause": "gsd-sound:Service"
+    },
+    {
+     "pid": 1867,
+     "clause": "gsd-wacom:Service"
+    },
+    {
+     "pid": 1904,
+     "clause": "gsd-disk-utility-notify:Service"
+    },
+    {
+     "pid": 1991,
+     "clause": "goa-daemon:Service"
+    },
+    {
+     "pid": 2010,
+     "clause": "gvfs-udisks2-volume-monitor:Service"
+    },
+    {
+     "pid": 2025,
+     "clause": "gsd-printer:Service"
+    },
+    {
+     "pid": 2062,
+     "clause": "gvfs-goa-volume-monitor:Service"
+    },
+    {
+     "pid": 2070,
+     "clause": "goa-identity-service:Service"
+    },
+    {
+     "pid": 2080,
+     "clause": "gvfs-afc-volume-monitor:Service"
+    },
+    {
+     "pid": 2091,
+     "clause": "gvfs-mtp-volume-monitor:Service"
+    },
+    {
+     "pid": 2100,
+     "clause": "gvfs-gphoto2-volume-monitor:Service"
+    },
+    {
+     "pid": 2107,
+     "clause": "gvfsd-metadata:Service"
+    },
+    {
+     "pid": 2154,
+     "clause": "dconf-service:Service"
+    },
+    {
+     "pid": 2173,
+     "clause": "gvfsd-trash:Service"
+    },
+    {
+     "pid": 2222,
+     "clause": "gjs:Service"
+    },
+    {
+     "pid": 2236,
+     "clause": "gjs:Service"
+    },
+    {
+     "pid": 2262,
+     "clause": "xdg-desktop-portal:Service"
+    },
+    {
+     "pid": 2275,
+     "clause": "xdg-desktop-portal-gnome:Service"
+    },
+    {
+     "pid": 2316,
+     "clause": "xdg-desktop-portal-gtk:Service"
+    },
+    {
+     "pid": 2468,
+     "clause": "oosplash:Doc-View"
+    },
+    {
+     "pid": 2469,
+     "clause": "soffice.bin:Doc-View"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 108,
+   "focus": 2469,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "workload_id": "none--package-lists--upgrade-terminal+module-build-terminal--alone",
+ "condition": "focus_rule",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": [
+  {
+   "t_us": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "nice": -10
+    },
+    {
+     "pid": 2469,
+     "nice": -10
+    }
+   ]
+  }
+ ]
+}

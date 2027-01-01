@@ -1,0 +1,31 @@
+{
+ "workload_id": "none--upgrade+module-build--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 103,
+   "focus": null,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 60000000,
+   "processes": 106,
+   "focus": null,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 86385000,
+   "processes": 112,
+   "focus": null,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

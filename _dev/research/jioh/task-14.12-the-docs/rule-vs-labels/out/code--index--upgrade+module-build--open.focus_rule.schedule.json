@@ -1,0 +1,73 @@
+{
+ "workload_id": "code--index--upgrade+module-build--open",
+ "condition": "focus_rule",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": [
+  {
+   "t_us": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "nice": -10
+    },
+    {
+     "pid": 2469,
+     "nice": -10
+    },
+    {
+     "pid": 2470,
+     "nice": -10
+    },
+    {
+     "pid": 2471,
+     "nice": -10
+    },
+    {
+     "pid": 2472,
+     "nice": -10
+    },
+    {
+     "pid": 2473,
+     "nice": -10
+    },
+    {
+     "pid": 2474,
+     "nice": -10
+    },
+    {
+     "pid": 2475,
+     "nice": -10
+    },
+    {
+     "pid": 2476,
+     "nice": -10
+    },
+    {
+     "pid": 2477,
+     "nice": -10
+    },
+    {
+     "pid": 2478,
+     "nice": -10
+    },
+    {
+     "pid": 2479,
+     "nice": -10
+    },
+    {
+     "pid": 2480,
+     "nice": -10
+    },
+    {
+     "pid": 2481,
+     "nice": -10
+    },
+    {
+     "pid": 2482,
+     "nice": -10
+    }
+   ]
+  }
+ ]
+}

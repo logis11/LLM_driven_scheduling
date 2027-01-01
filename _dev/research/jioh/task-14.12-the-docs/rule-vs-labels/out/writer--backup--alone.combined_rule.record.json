@@ -1,0 +1,195 @@
+{
+ "workload_id": "writer--backup--alone",
+ "condition": "combined_rule",
+ "setting": {
+  "front": -10,
+  "raised": -5,
+  "lowered": 10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 105,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 323,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 515,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 528,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 533,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 632,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 634,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 635,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 638,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 641,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 644,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 645,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 652,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 656,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 662,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 663,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 679,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 680,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 685,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 700,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 752,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 874,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 881,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 889,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 892,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 900,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 902,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 905,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1094,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1139,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1424,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1428,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1477,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1507,
+     "clause": "name:sound-server"
+    },
+    {
+     "pid": 1552,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1564,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1706,
+     "clause": "name:desktop-environment"
+    },
+    {
+     "pid": 1710,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 1904,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 1907,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2173,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2467,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2469,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 106,
+   "focus": 2469,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

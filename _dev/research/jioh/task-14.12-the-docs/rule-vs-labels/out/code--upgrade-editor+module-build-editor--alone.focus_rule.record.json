@@ -1,0 +1,100 @@
+{
+ "workload_id": "code--upgrade-editor+module-build-editor--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 120,
+   "focus": 2468,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    },
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    },
+    {
+     "pid": 2471,
+     "clause": "focus"
+    },
+    {
+     "pid": 2472,
+     "clause": "focus"
+    },
+    {
+     "pid": 2473,
+     "clause": "focus"
+    },
+    {
+     "pid": 2474,
+     "clause": "focus"
+    },
+    {
+     "pid": 2475,
+     "clause": "focus"
+    },
+    {
+     "pid": 2476,
+     "clause": "focus"
+    },
+    {
+     "pid": 2477,
+     "clause": "focus"
+    },
+    {
+     "pid": 2478,
+     "clause": "focus"
+    },
+    {
+     "pid": 2479,
+     "clause": "focus"
+    },
+    {
+     "pid": 2480,
+     "clause": "focus"
+    },
+    {
+     "pid": 2481,
+     "clause": "focus"
+    },
+    {
+     "pid": 2482,
+     "clause": "focus"
+    },
+    {
+     "pid": 2483,
+     "clause": "focus"
+    },
+    {
+     "pid": 2484,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 123,
+   "focus": 2468,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 84110000,
+   "processes": 128,
+   "focus": 2468,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

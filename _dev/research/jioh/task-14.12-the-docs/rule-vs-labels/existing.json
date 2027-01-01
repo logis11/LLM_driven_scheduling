@@ -1,0 +1,9186 @@
+[
+ {
+  "id": "chrome--export--upgrade-terminal+module-build-terminal--open",
+  "focus": [
+   [
+    0,
+    55450000,
+    2468,
+    "chrome"
+   ],
+   [
+    55450000,
+    63654891,
+    2505,
+    "kdenlive"
+   ],
+   [
+    63654891,
+    72754891,
+    2518,
+    "gnome-terminal-"
+   ],
+   [
+    72754891,
+    349000000,
+    2468,
+    "chrome"
+   ]
+  ],
+  "front": "chrome",
+  "cond": {
+   "focus_rule": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         68204891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         72754891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2527,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2528,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome",
+       "threads": 17,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService -",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=9345 --",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=w",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDevice",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=9345 -",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService -",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2514,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2515,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2516,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2517,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         68204891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2527,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2528,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome",
+       "threads": 17,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService -",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=9345 --",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=w",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDevice",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=9345 -",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService -",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2514,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2515,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2516,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2517,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "chrome:Doc-View"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "name:added:kdenlive_render"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         68204891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2527,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2528,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2529,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         92314891,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome",
+       "threads": 17,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService -",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=9345 --",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=w",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=on_device_model.mojom.OnDevice",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=9345 -",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 10,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=utility --utility-sub-type=storage.mojom.StorageService -",
+       "threads": 8,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2514,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2515,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2516,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2517,
+       "name": "chrome",
+       "cmd": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=9345 --enable-crash-repor",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 349000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         72754891,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "code--index--upgrade+module-build--open",
+  "focus": [
+   [
+    0,
+    538000000,
+    2468,
+    "code"
+   ]
+  ],
+  "front": "code",
+  "cond": {
+   "focus_rule": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         79717500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2520,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 11 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2521,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-44-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-44-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "code",
+       "cmd": "/usr/share/code/code",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=wayland --crashpad-handler-pid=81",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copi",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/serve",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2480,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2482,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2481,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=8180 --enable-crash-reporter=5",
+       "threads": 12,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         79717500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2520,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 11 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2521,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-44-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-44-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "bash:Doc-View"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "bash:Doc-View"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "code",
+       "cmd": "/usr/share/code/code",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=wayland --crashpad-handler-pid=81",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copi",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/serve",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2480,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2482,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      },
+      {
+       "pid": 2481,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=8180 --enable-crash-reporter=5",
+       "threads": 12,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "code:Doc-View"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         79717500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2520,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 11 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2521,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-44-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-44-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-44-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2524,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-44-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         106102500,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "code",
+       "cmd": "/usr/share/code/code",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=gpu-process --ozone-platform=wayland --crashpad-handler-pid=81",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=network.mojom.NetworkService --lang",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/node_modules.asar.unpacked/@github/copi",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2472,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 13,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/json-language-features/serve",
+       "threads": 5,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2479,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2480,
+       "name": "code",
+       "cmd": "/usr/share/code/code --max-old-space-size=3072 /usr/share/code/resources/app/extensions/no",
+       "threads": 6,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2482,
+       "name": "code",
+       "cmd": "/usr/share/code/code /usr/share/code/resources/app/extensions/node_modules/typescript/lib/",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2473,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2481,
+       "name": "code",
+       "cmd": "/usr/share/code/code --type=renderer --crashpad-handler-pid=8180 --enable-crash-reporter=5",
+       "threads": 12,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 538000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "gimp--backup--upgrade-editor+module-build-editor--open",
+  "focus": [
+   [
+    0,
+    136918214,
+    2468,
+    "gimp-2.10"
+   ],
+   [
+    136918214,
+    146018214,
+    2474,
+    "code"
+   ],
+   [
+    146018214,
+    659000000,
+    2468,
+    "gimp-2.10"
+   ]
+  ],
+  "front": "gimp",
+  "cond": {
+   "focus_rule": {
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         141468214,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         146018214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         136918214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         146018214,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         136918214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         146018214,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         141468214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         141468214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      },
+      {
+       "pid": 2522,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2523,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2524,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2525,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2526,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         165578214,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         136918214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         146018214,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 659000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         136918214,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         146018214,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "gimp--export--alone",
+  "focus": [
+   [
+    0,
+    55450000,
+    2468,
+    "gimp-2.10"
+   ],
+   [
+    55450000,
+    64550000,
+    2472,
+    "kdenlive"
+   ],
+   [
+    64550000,
+    77000000,
+    2468,
+    "gimp-2.10"
+   ]
+  ],
+  "front": "gimp",
+  "cond": {
+   "focus_rule": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 77000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 77000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "export": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "kdenlive_render",
+       "cmd": "/usr/bin/kdenlive_render delivery /usr/bin/melt-7 /tmp/kdenlive-fTLZcp-1.mlt --pid 11701",
+       "threads": 14,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "name:added:kdenlive_render"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 77000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "gimp--package-lists--backup-now--alone",
+  "focus": [
+   [
+    0,
+    59758500,
+    2468,
+    "gimp-2.10"
+   ],
+   [
+    59758500,
+    68858500,
+    2472,
+    "deja-dup"
+   ],
+   [
+    68858500,
+    520000000,
+    2468,
+    "gimp-2.10"
+   ]
+  ],
+  "front": "gimp",
+  "cond": {
+   "focus_rule": {
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2472,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ],
+        [
+         59758500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         68858500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         59758500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         68858500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         59758500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         68858500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2472,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2472,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ],
+        [
+         59758500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         68858500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         59758500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         68858500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 520000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         59758500,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         68858500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "gimp--upgrade-editor--train-editor--alone",
+  "focus": [
+   [
+    0,
+    55450000,
+    2468,
+    "gimp-2.10"
+   ],
+   [
+    55450000,
+    64550000,
+    2472,
+    "code"
+   ],
+   [
+    64550000,
+    67505000,
+    2468,
+    "gimp-2.10"
+   ],
+   [
+    67505000,
+    76605000,
+    2472,
+    "code"
+   ],
+   [
+    76605000,
+    1510000000,
+    2468,
+    "gimp-2.10"
+   ]
+  ],
+  "front": "gimp",
+  "cond": {
+   "focus_rule": {
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2492,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         64550000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         67505000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         76605000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2493,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         72055000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         76605000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         67505000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         76605000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         67505000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         76605000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2492,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2493,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         72055000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "upgrade-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2492,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2493,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         72055000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "gimp-2.10",
+       "cmd": "/usr/bin/gimp-2.10",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         67505000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         76605000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2469,
+       "name": "script-fu",
+       "cmd": "/usr/lib/gimp/2.0/plug-ins/script-fu/script-fu -gimp 14 13 -run 0",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 1510000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         67505000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         76605000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "kdenlive--archive-editor--package-lists--open",
+  "focus": [
+   [
+    0,
+    55450000,
+    2468,
+    "kdenlive"
+   ],
+   [
+    55450000,
+    64550000,
+    2471,
+    "code"
+   ],
+   [
+    64550000,
+    16875000000,
+    2468,
+    "kdenlive"
+   ]
+  ],
+  "front": "kdenlive",
+  "cond": {
+   "focus_rule": {
+    "archive-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "7z",
+       "cmd": "/usr/lib/7zip/7z a archive-editor.7z linux-6.6 -mmt8",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         64550000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         2576494865,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "kdenlive",
+       "cmd": "/usr/bin/kdenlive",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 16875000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "archive-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "7z",
+       "cmd": "/usr/lib/7zip/7z a archive-editor.7z linux-6.6 -mmt8",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          16,
+          "idle"
+         ],
+         "lowered",
+         "7z:BG_CPUIO"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         2576494865,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "kdenlive",
+       "cmd": "/usr/bin/kdenlive",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 16875000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "archive-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "7z",
+       "cmd": "/usr/lib/7zip/7z a archive-editor.7z linux-6.6 -mmt8",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         2576494865,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "kdenlive",
+       "cmd": "/usr/bin/kdenlive",
+       "threads": 18,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 16875000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "mpv-video--build-terminal--train-terminal--open",
+  "focus": [
+   [
+    0,
+    55450000,
+    2468,
+    "mpv"
+   ],
+   [
+    55450000,
+    64550000,
+    2517,
+    "gnome-terminal-"
+   ],
+   [
+    64550000,
+    708026325,
+    2468,
+    "mpv"
+   ],
+   [
+    708026325,
+    717126325,
+    2517,
+    "gnome-terminal-"
+   ],
+   [
+    717126325,
+    3269000000,
+    2468,
+    "mpv"
+   ]
+  ],
+  "front": "mpv-video",
+  "cond": {
+   "focus_rule": {
+    "build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         64550000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         708026325,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         717126325,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         712576325,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         717126325,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "mpv",
+       "cmd": "/usr/bin/mpv --player-operation-mode=pseudo-gui --",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3269000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         708026325,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         717126325,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         712576325,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "mpv",
+       "cmd": "/usr/bin/mpv --player-operation-mode=pseudo-gui --",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3269000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "mpv:Player-Video"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2521,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         712576325,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "mpv",
+       "cmd": "/usr/bin/mpv --player-operation-mode=pseudo-gui --",
+       "threads": 9,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3269000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         708026325,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         717126325,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2468
+ },
+ {
+  "id": "none--backup-now--snap-refresh--open",
+  "focus": [
+   [
+    0,
+    508000000,
+    2517,
+    "deja-dup"
+   ]
+  ],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 111,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         164795290,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2517,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 111,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         164795290,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2517,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 111,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         164795290,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup-now": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2517,
+       "name": "deja-dup",
+       "cmd": "/usr/bin/deja-dup --gapplication-service",
+       "threads": 118,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--index--alone",
+  "focus": [],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "index": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2200,
+       "name": "tracker-miner-f",
+       "cmd": "/usr/libexec/tracker-miner-fs-3",
+       "threads": 1,
+       "default": [
+        19,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          19,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--package-lists--alone",
+  "focus": [],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2468,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--package-lists--upgrade-terminal+module-build-terminal--alone",
+  "focus": [
+   [
+    0,
+    338000000,
+    2468,
+    "gnome-terminal-"
+   ]
+  ],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64308500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64308500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "package-lists": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "apt.systemd.dai",
+       "cmd": "/bin/sh /usr/lib/apt/apt.systemd.daily update",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    },
+    "upgrade-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2473,
+       "name": "apt",
+       "cmd": "apt upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64308500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      },
+      {
+       "pid": 2474,
+       "name": "dpkg",
+       "cmd": "/usr/bin/dpkg --status-fd 46 --configure --pending",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2475,
+       "name": "linux-headers-7",
+       "cmd": "/bin/sh /var/lib/dpkg/info/linux-headers-7.0.0-56-generic.postinst configure ",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2476,
+       "name": "run-parts",
+       "cmd": "run-parts --report --exit-on-error --arg=7.0.0-56-generic /etc/kernel/header_postinst.d",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2477,
+       "name": "dkms_autoinstal",
+       "cmd": "/bin/sh /usr/lib/dkms/dkms_autoinstaller start 7.0.0-56-generic",
+       "threads": 0,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "module-build-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2478,
+       "name": "dkms",
+       "cmd": "/bin/bash /usr/sbin/dkms autoinstall --kernelver 7.0.0-56-generic",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         88418500,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--snap-refresh--train-terminal--alone",
+  "focus": [
+   [
+    0,
+    1477000000,
+    2468,
+    "gnome-terminal-"
+   ]
+  ],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 112,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64267303,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 112,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64267303,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "snap-refresh": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 644,
+       "name": "snapd",
+       "cmd": "/usr/lib/snapd/snapd",
+       "threads": 112,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         64267303,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--train-terminal--alone",
+  "focus": [
+   [
+    0,
+    1454000000,
+    2468,
+    "gnome-terminal-"
+   ]
+  ],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--train-terminal--backup--alone",
+  "focus": [
+   [
+    0,
+    1782000000,
+    2468,
+    "gnome-terminal-"
+   ]
+  ],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2471,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         754942500,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2471,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         754942500,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "train-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "backup": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2471,
+       "name": "deja-dup",
+       "cmd": "deja-dup --backup --auto",
+       "threads": 115,
+       "default": [
+        0,
+        "idle"
+       ],
+       "own": true,
+       "depart": null,
+       "hist": [
+        [
+         754942500,
+         [
+          0,
+          "idle"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "none--upgrade--alone",
+  "focus": [],
+  "front": null,
+  "cond": {
+   "focus_rule": {
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "upgrade": {
+     "label": "can be put off",
+     "procs": [
+      {
+       "pid": 2470,
+       "name": "unattended-upgr",
+       "cmd": "/usr/bin/python3 /usr/bin/unattended-upgrade",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          10,
+          "normal"
+         ],
+         "lowered",
+         "origin:system-service"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "thunderbird--transcode-terminal--open",
+  "focus": [
+   [
+    0,
+    55450000,
+    2469,
+    "thunderbird-bin"
+   ],
+   [
+    55450000,
+    64550000,
+    2516,
+    "gnome-terminal-"
+   ],
+   [
+    64550000,
+    3231000000,
+    2469,
+    "thunderbird-bin"
+   ]
+  ],
+  "front": "thunderbird",
+  "cond": {
+   "focus_rule": {
+    "transcode-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "HandBrakeCLI",
+       "cmd": "HandBrakeCLI -i input.mp4 -o output-terminal.mp4",
+       "threads": 23,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         64550000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin",
+       "threads": 437,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "RDD Process",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -parentBuildID 202",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "WebExtensions",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -pre",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runner/tbprofil",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         348722642,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "transcode-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "HandBrakeCLI",
+       "cmd": "HandBrakeCLI -i input.mp4 -o output-terminal.mp4",
+       "threads": 23,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin",
+       "threads": 437,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "RDD Process",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -parentBuildID 202",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "WebExtensions",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -pre",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runner/tbprofil",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         348722642,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "transcode-terminal": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2518,
+       "name": "HandBrakeCLI",
+       "cmd": "HandBrakeCLI -i input.mp4 -o output-terminal.mp4",
+       "threads": 23,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin",
+       "threads": 437,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2470,
+       "name": "RDD Process",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -parentBuildID 202",
+       "threads": 2,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2471,
+       "name": "WebExtensions",
+       "cmd": "/snap/thunderbird/1348/usr/lib/thunderbird/thunderbird-bin -contentproc -isForBrowser -pre",
+       "threads": 34,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 3231000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      },
+      {
+       "pid": 2519,
+       "name": "thunderbird-bin",
+       "cmd": "/snap/thunderbird/1282/usr/lib/thunderbird/thunderbird-bin --profile /home/runner/tbprofil",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         348722642,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2469
+ },
+ {
+  "id": "writer--build-editor--train-editor--open",
+  "focus": [
+   [
+    0,
+    55450000,
+    2469,
+    "soffice.bin"
+   ],
+   [
+    55450000,
+    64550000,
+    2470,
+    "code"
+   ],
+   [
+    64550000,
+    718450634,
+    2469,
+    "soffice.bin"
+   ],
+   [
+    718450634,
+    727550634,
+    2470,
+    "code"
+   ],
+   [
+    727550634,
+    2957000000,
+    2469,
+    "soffice.bin"
+   ]
+  ],
+  "front": "writer",
+  "cond": {
+   "focus_rule": {
+    "build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2519,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         64550000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         718450634,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         727550634,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         723000634,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ],
+        [
+         727550634,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "soffice.bin",
+       "cmd": "/usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5",
+       "threads": 3,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 2957000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         718450634,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         727550634,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "catalogue": {
+    "build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2519,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         723000634,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "start"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "soffice.bin",
+       "cmd": "/usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5",
+       "threads": 3,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 2957000000,
+       "hist": [
+        [
+         0,
+         [
+          -4,
+          "normal"
+         ],
+         "raised",
+         "soffice.bin:Doc-View"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "combined_rule": {
+    "build-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2519,
+       "name": "make",
+       "cmd": "make -j8",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         60000000,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "train-editor": {
+     "label": "waited for",
+     "procs": [
+      {
+       "pid": 2520,
+       "name": "python",
+       "cmd": "python main.py --save-model",
+       "threads": 1,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": null,
+       "hist": [
+        [
+         723000634,
+         [
+          -5,
+          "normal"
+         ],
+         "raised",
+         "origin:interactive-shell"
+        ]
+       ]
+      }
+     ]
+    },
+    "FRONT": {
+     "label": "front",
+     "procs": [
+      {
+       "pid": 2469,
+       "name": "soffice.bin",
+       "cmd": "/usr/lib/libreoffice/program/soffice.bin --writer --splash-pipe=5",
+       "threads": 3,
+       "default": [
+        0,
+        "normal"
+       ],
+       "own": false,
+       "depart": 2957000000,
+       "hist": [
+        [
+         0,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         55450000,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         64550000,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ],
+        [
+         718450634,
+         [
+          0,
+          "normal"
+         ],
+         "same",
+         "none"
+        ],
+        [
+         727550634,
+         [
+          -10,
+          "normal"
+         ],
+         "raised",
+         "focus"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "front_pid": 2469
+ }
+]

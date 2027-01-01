@@ -1,0 +1,29 @@
+{
+ "workload_id": "writer--backup--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 105,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 106,
+   "focus": 2469,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

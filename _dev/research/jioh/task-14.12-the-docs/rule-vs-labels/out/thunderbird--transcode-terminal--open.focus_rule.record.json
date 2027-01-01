@@ -1,0 +1,104 @@
+{
+ "workload_id": "thunderbird--transcode-terminal--open",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 153,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    },
+    {
+     "pid": 2471,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 55450000,
+   "processes": 153,
+   "focus": 2516,
+   "entry": 1,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "none"
+    },
+    {
+     "pid": 2470,
+     "clause": "none"
+    },
+    {
+     "pid": 2471,
+     "clause": "none"
+    },
+    {
+     "pid": 2516,
+     "clause": "focus"
+    },
+    {
+     "pid": 2517,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 154,
+   "focus": 2516,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 64550000,
+   "processes": 154,
+   "focus": 2469,
+   "entry": 2,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    },
+    {
+     "pid": 2471,
+     "clause": "focus"
+    },
+    {
+     "pid": 2516,
+     "clause": "none"
+    },
+    {
+     "pid": 2517,
+     "clause": "none"
+    },
+    {
+     "pid": 2518,
+     "clause": "none"
+    }
+   ]
+  },
+  {
+   "t_us": 348722642,
+   "processes": 155,
+   "focus": 2469,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

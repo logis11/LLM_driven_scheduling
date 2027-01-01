@@ -1,0 +1,22 @@
+{
+ "workload_id": "none--backup-now--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 104,
+   "focus": 2468,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    }
+   ]
+  }
+ ]
+}

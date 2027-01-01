@@ -1,0 +1,43 @@
+{
+ "workload_id": "writer--backup-now--alone",
+ "condition": "focus_rule",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": [
+  {
+   "t_us": 0,
+   "set": [
+    {
+     "pid": 2469,
+     "nice": -10
+    }
+   ]
+  },
+  {
+   "t_us": 55450000,
+   "set": [
+    {
+     "pid": 2469,
+     "nice": 0
+    },
+    {
+     "pid": 2470,
+     "nice": -10
+    }
+   ]
+  },
+  {
+   "t_us": 64550000,
+   "set": [
+    {
+     "pid": 2469,
+     "nice": -10
+    },
+    {
+     "pid": 2470,
+     "nice": 0
+    }
+   ]
+  }
+ ]
+}

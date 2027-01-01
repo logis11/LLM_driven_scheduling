@@ -1,0 +1,73 @@
+{
+ "workload_id": "writer--train-terminal--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 107,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 55450000,
+   "processes": 107,
+   "focus": 2470,
+   "entry": 1,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "none"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    },
+    {
+     "pid": 2471,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 108,
+   "focus": 2470,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 64550000,
+   "processes": 108,
+   "focus": 2469,
+   "entry": 2,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "none"
+    },
+    {
+     "pid": 2471,
+     "clause": "none"
+    },
+    {
+     "pid": 2472,
+     "clause": "none"
+    }
+   ]
+  }
+ ]
+}

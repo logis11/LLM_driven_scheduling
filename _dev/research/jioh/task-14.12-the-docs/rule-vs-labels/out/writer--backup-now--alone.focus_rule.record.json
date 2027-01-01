@@ -1,0 +1,54 @@
+{
+ "workload_id": "writer--backup-now--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 106,
+   "focus": 2469,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 55450000,
+   "processes": 106,
+   "focus": 2470,
+   "entry": 1,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "none"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 64550000,
+   "processes": 106,
+   "focus": 2469,
+   "entry": 2,
+   "set": [
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "none"
+    }
+   ]
+  }
+ ]
+}

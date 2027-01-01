@@ -1,0 +1,29 @@
+{
+ "workload_id": "none--backup-now--snap-refresh--open",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 152,
+   "focus": 2517,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2517,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 164795290,
+   "processes": 153,
+   "focus": 2517,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

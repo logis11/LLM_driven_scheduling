@@ -1,0 +1,279 @@
+{
+ "workload_id": "code--upgrade-editor+module-build-editor--alone",
+ "condition": "combined_rule",
+ "setting": {
+  "front": -10,
+  "raised": -5,
+  "lowered": 10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 120,
+   "focus": 2468,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 323,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 515,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 528,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 533,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 632,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 634,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 635,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 638,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 641,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 644,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 645,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 652,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 656,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 662,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 663,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 679,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 680,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 685,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 700,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 752,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 874,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 881,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 889,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 892,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 900,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 902,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 905,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1094,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1139,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1424,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1428,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1477,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1507,
+     "clause": "name:sound-server"
+    },
+    {
+     "pid": 1552,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1564,
+     "clause": "origin:system-service"
+    },
+    {
+     "pid": 1706,
+     "clause": "name:desktop-environment"
+    },
+    {
+     "pid": 1710,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 1904,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 1907,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2173,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2467,
+     "clause": "name:session-services:parent"
+    },
+    {
+     "pid": 2468,
+     "clause": "focus"
+    },
+    {
+     "pid": 2469,
+     "clause": "focus"
+    },
+    {
+     "pid": 2470,
+     "clause": "focus"
+    },
+    {
+     "pid": 2471,
+     "clause": "focus"
+    },
+    {
+     "pid": 2472,
+     "clause": "focus"
+    },
+    {
+     "pid": 2473,
+     "clause": "focus"
+    },
+    {
+     "pid": 2474,
+     "clause": "focus"
+    },
+    {
+     "pid": 2475,
+     "clause": "focus"
+    },
+    {
+     "pid": 2476,
+     "clause": "focus"
+    },
+    {
+     "pid": 2477,
+     "clause": "focus"
+    },
+    {
+     "pid": 2478,
+     "clause": "focus"
+    },
+    {
+     "pid": 2479,
+     "clause": "focus"
+    },
+    {
+     "pid": 2480,
+     "clause": "focus"
+    },
+    {
+     "pid": 2481,
+     "clause": "focus"
+    },
+    {
+     "pid": 2482,
+     "clause": "focus"
+    },
+    {
+     "pid": 2483,
+     "clause": "focus"
+    },
+    {
+     "pid": 2484,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 123,
+   "focus": 2468,
+   "entry": 1,
+   "set": [
+    {
+     "pid": 2485,
+     "clause": "origin:interactive-shell"
+    },
+    {
+     "pid": 2486,
+     "clause": "origin:interactive-shell"
+    },
+    {
+     "pid": 2487,
+     "clause": "origin:interactive-shell"
+    }
+   ]
+  },
+  {
+   "t_us": 84110000,
+   "processes": 128,
+   "focus": 2468,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

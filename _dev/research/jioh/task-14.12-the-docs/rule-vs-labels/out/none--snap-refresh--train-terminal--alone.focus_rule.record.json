@@ -1,0 +1,40 @@
+{
+ "workload_id": "none--snap-refresh--train-terminal--alone",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 104,
+   "focus": 2468,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    },
+    {
+     "pid": 2469,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 105,
+   "focus": 2468,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 64267303,
+   "processes": 106,
+   "focus": 2468,
+   "entry": null,
+   "set": []
+  }
+ ]
+}

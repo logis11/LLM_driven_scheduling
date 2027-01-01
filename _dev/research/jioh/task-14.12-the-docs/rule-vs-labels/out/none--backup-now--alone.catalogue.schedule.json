@@ -1,0 +1,256 @@
+{
+ "workload_id": "none--backup-now--alone",
+ "condition": "catalogue",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": [
+  {
+   "t_us": 0,
+   "set": [
+    {
+     "pid": 645,
+     "nice": 10
+    },
+    {
+     "pid": 663,
+     "nice": 10
+    },
+    {
+     "pid": 679,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 874,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 892,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 900,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 1139,
+     "nice": 10
+    },
+    {
+     "pid": 1428,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 1477,
+     "nice": 16
+    },
+    {
+     "pid": 1506,
+     "nice": -12
+    },
+    {
+     "pid": 1507,
+     "nice": -12
+    },
+    {
+     "pid": 1510,
+     "nice": -12
+    },
+    {
+     "pid": 1511,
+     "nice": -12
+    },
+    {
+     "pid": 1523,
+     "nice": 10
+    },
+    {
+     "pid": 1524,
+     "nice": 10
+    },
+    {
+     "pid": 1552,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 1562,
+     "nice": 10
+    },
+    {
+     "pid": 1564,
+     "nice": 16
+    },
+    {
+     "pid": 1574,
+     "nice": 10
+    },
+    {
+     "pid": 1643,
+     "nice": 16,
+     "policy": "idle"
+    },
+    {
+     "pid": 1659,
+     "nice": 10
+    },
+    {
+     "pid": 1665,
+     "nice": 10
+    },
+    {
+     "pid": 1668,
+     "nice": 16
+    },
+    {
+     "pid": 1706,
+     "nice": -12
+    },
+    {
+     "pid": 1710,
+     "nice": 10
+    },
+    {
+     "pid": 1723,
+     "nice": 10
+    },
+    {
+     "pid": 1786,
+     "nice": 10
+    },
+    {
+     "pid": 1819,
+     "nice": 10
+    },
+    {
+     "pid": 1832,
+     "nice": 10
+    },
+    {
+     "pid": 1833,
+     "nice": 10
+    },
+    {
+     "pid": 1836,
+     "nice": 10
+    },
+    {
+     "pid": 1837,
+     "nice": 10
+    },
+    {
+     "pid": 1839,
+     "nice": 10
+    },
+    {
+     "pid": 1843,
+     "nice": 10
+    },
+    {
+     "pid": 1846,
+     "nice": 10
+    },
+    {
+     "pid": 1848,
+     "nice": 10
+    },
+    {
+     "pid": 1854,
+     "nice": 10
+    },
+    {
+     "pid": 1860,
+     "nice": 10
+    },
+    {
+     "pid": 1862,
+     "nice": 10
+    },
+    {
+     "pid": 1863,
+     "nice": 10
+    },
+    {
+     "pid": 1864,
+     "nice": 10
+    },
+    {
+     "pid": 1867,
+     "nice": 10
+    },
+    {
+     "pid": 1904,
+     "nice": 10
+    },
+    {
+     "pid": 1991,
+     "nice": 10
+    },
+    {
+     "pid": 2010,
+     "nice": 10
+    },
+    {
+     "pid": 2025,
+     "nice": 10
+    },
+    {
+     "pid": 2062,
+     "nice": 10
+    },
+    {
+     "pid": 2070,
+     "nice": 10
+    },
+    {
+     "pid": 2080,
+     "nice": 10
+    },
+    {
+     "pid": 2091,
+     "nice": 10
+    },
+    {
+     "pid": 2100,
+     "nice": 10
+    },
+    {
+     "pid": 2107,
+     "nice": 10
+    },
+    {
+     "pid": 2154,
+     "nice": 10
+    },
+    {
+     "pid": 2173,
+     "nice": 10
+    },
+    {
+     "pid": 2222,
+     "nice": 10
+    },
+    {
+     "pid": 2236,
+     "nice": 10
+    },
+    {
+     "pid": 2262,
+     "nice": 10
+    },
+    {
+     "pid": 2275,
+     "nice": 10
+    },
+    {
+     "pid": 2316,
+     "nice": 10
+    }
+   ]
+  }
+ ]
+}

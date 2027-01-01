@@ -1,0 +1,148 @@
+{
+ "workload_id": "mpv-video--build-terminal--train-terminal--open",
+ "condition": "focus_rule",
+ "setting": {
+  "front": -10
+ },
+ "complete": true,
+ "queries": [
+  {
+   "t_us": 0,
+   "processes": 155,
+   "focus": 2468,
+   "entry": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 55450000,
+   "processes": 155,
+   "focus": 2517,
+   "entry": 1,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "none"
+    },
+    {
+     "pid": 2517,
+     "clause": "focus"
+    },
+    {
+     "pid": 2518,
+     "clause": "focus"
+    },
+    {
+     "pid": 2519,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 60000000,
+   "processes": 156,
+   "focus": 2517,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 64550000,
+   "processes": 156,
+   "focus": 2468,
+   "entry": 2,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    },
+    {
+     "pid": 2517,
+     "clause": "none"
+    },
+    {
+     "pid": 2518,
+     "clause": "none"
+    },
+    {
+     "pid": 2519,
+     "clause": "none"
+    },
+    {
+     "pid": 2520,
+     "clause": "none"
+    }
+   ]
+  },
+  {
+   "t_us": 708026325,
+   "processes": 156,
+   "focus": 2517,
+   "entry": 3,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "none"
+    },
+    {
+     "pid": 2517,
+     "clause": "focus"
+    },
+    {
+     "pid": 2518,
+     "clause": "focus"
+    },
+    {
+     "pid": 2519,
+     "clause": "focus"
+    },
+    {
+     "pid": 2520,
+     "clause": "focus"
+    }
+   ]
+  },
+  {
+   "t_us": 712576325,
+   "processes": 157,
+   "focus": 2517,
+   "entry": null,
+   "set": []
+  },
+  {
+   "t_us": 717126325,
+   "processes": 157,
+   "focus": 2468,
+   "entry": 4,
+   "set": [
+    {
+     "pid": 2468,
+     "clause": "focus"
+    },
+    {
+     "pid": 2517,
+     "clause": "none"
+    },
+    {
+     "pid": 2518,
+     "clause": "none"
+    },
+    {
+     "pid": 2519,
+     "clause": "none"
+    },
+    {
+     "pid": 2520,
+     "clause": "none"
+    },
+    {
+     "pid": 2521,
+     "clause": "none"
+    }
+   ]
+  }
+ ]
+}

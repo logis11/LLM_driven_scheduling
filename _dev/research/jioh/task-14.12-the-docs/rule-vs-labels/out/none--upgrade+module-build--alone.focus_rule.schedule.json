@@ -1,0 +1,7 @@
+{
+ "workload_id": "none--upgrade+module-build--alone",
+ "condition": "focus_rule",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": []
+}

@@ -1,0 +1,79 @@
+{
+ "workload_id": "gimp--package-lists--backup-now--alone",
+ "condition": "focus_rule",
+ "base_slice_us": 700,
+ "context_switch_us": 2,
+ "schedule": [
+  {
+   "t_us": 0,
+   "set": [
+    {
+     "pid": 2468,
+     "nice": -10
+    },
+    {
+     "pid": 2469,
+     "nice": -10
+    },
+    {
+     "pid": 2470,
+     "nice": -10
+    },
+    {
+     "pid": 2471,
+     "nice": -10
+    }
+   ]
+  },
+  {
+   "t_us": 59758500,
+   "set": [
+    {
+     "pid": 2468,
+     "nice": 0
+    },
+    {
+     "pid": 2469,
+     "nice": 0
+    },
+    {
+     "pid": 2470,
+     "nice": 0
+    },
+    {
+     "pid": 2471,
+     "nice": 0
+    },
+    {
+     "pid": 2472,
+     "nice": -10
+    }
+   ]
+  },
+  {
+   "t_us": 68858500,
+   "set": [
+    {
+     "pid": 2468,
+     "nice": -10
+    },
+    {
+     "pid": 2469,
+     "nice": -10
+    },
+    {
+     "pid": 2470,
+     "nice": -10
+    },
+    {
+     "pid": 2471,
+     "nice": -10
+    },
+    {
+     "pid": 2472,
+     "nice": 0
+    }
+   ]
+  }
+ ]
+}

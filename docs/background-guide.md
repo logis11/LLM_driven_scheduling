@@ -40,7 +40,7 @@ So the whole question is who sets the nice values, and from what knowledge.
 Three kinds of answer are in use on Linux desktops, and the experiment runs one condition for each.
 
 - **Nothing.** Most distributions set no values. A program may set its own: a file indexer and a scheduled backup in the dataset put themselves in `SCHED_IDLE`. This is the condition called **the Linux default**.
-- **Raise what the user is looking at.** Pop!_OS ships a daemon that raises the process holding the window focus and everything descended from it; Fedora ships one that gives the focused application a larger CPU weight. In the story this helps the editor. It cannot tell the build from the upgrade: neither holds the focus. This is **the whole-app focus rule**.
+- **Raise what the user is looking at.** Pop!_OS ships a daemon, system76-scheduler, that sets the process holding the window focus and everything descended from it above the rest — the focus was seen to move values on Pop!_OS 22.04, and not on 24.04; Fedora Workstation ships one, uresourced, that gives the focused application a larger CPU weight. In the story this helps the editor. It cannot tell the build from the upgrade: neither holds the focus. This is **the whole-app focus rule**.
 - **A list by program name.** CachyOS installs a daemon with a catalogue of many thousand program names, each given a priority. A list gives every run of a program the same value, whoever started it and whether or not anyone is waiting for it. This is **the CachyOS catalogue**.
 
 *Fixed in: `daemon/combined-rule.md` (the whole-app focus rule and what it rests on); `daemon/catalogue-and-ground-truth-conditions.md` (the Linux default and the catalogue); `related-work.md`.*

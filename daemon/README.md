@@ -27,14 +27,14 @@ make version      # daemon@<12 hex>, the hash of the source the daemon runs
 | `--condition` | What it does | Its options |
 |---|---|---|
 | `linux_default` | nothing: a schedule with no entry | none |
-| `focus_rule` | the whole-app focus rule: the application holding the focus raised | `--front` |
+| `focus_rule` | the whole-app focus rule: the process holding the focus and all its descendants raised | `--front` |
 | `catalogue` | what ananicy-cpp gives with the CachyOS catalogue, to each process as it starts | `--catalogue` |
 | `combined_rule` | the combined rule at one setting | `--front`, `--raised`, `--lowered` |
 | `ground_truth` | each job labelled as one that can be put off, put in `SCHED_IDLE` as it starts | none |
 | `llm_two_answers` | the LLM names the processes that can give way; they are put in `SCHED_IDLE` | `--responses`, `--model`, `--effort`, `--sample` |
 | `llm_nice` | the LLM gives the processes it moves a nice value | the same |
 
-The two rules are fixed in `docs/daemon/combined-rule.md`. The two LLM conditions' wording is in `tools/conditions/llm.py`; it was fixed on 2026-12-29 and is not changed (`docs/daemon/llm-conditions.md`).
+What the Linux default, the CachyOS catalogue and the ground truth do, and their limits, is in `docs/daemon/catalogue-and-ground-truth-conditions.md`. The two rules are fixed in `docs/daemon/combined-rule.md`. The two LLM conditions' wording is in `tools/conditions/llm.py`; it was fixed on 2026-12-29 and is not changed (`docs/daemon/llm-conditions.md`).
 
 ## One step, or a loop
 
@@ -46,7 +46,7 @@ python3 daemon.py --workload /abs/….workload.json \
                   --out-schedule /abs/…/schedule.json --out-record /abs/…/record.json
 ```
 
-An LLM condition reads the whole list of processes, so it has to know who has ended on their own, and that is the simulator's to say. One invocation is one step: the first is given nothing, every later one the schedule the step before wrote and the trace of the run under it. A step adds one entry. The runner alternates the daemon and the simulator until a record says `"complete": true`.
+An LLM condition reads the whole list of processes, so it has to know who has ended on their own, and that is the simulator's to say. One invocation is one step: the first is given nothing, every later one the schedule the step before wrote and the trace of the run under it. A step adds at most one entry. The runner alternates the daemon and the simulator until a record says `"complete": true`.
 
 ```sh
 python3 daemon.py --workload /abs/….workload.json --condition llm_nice \
@@ -57,8 +57,8 @@ python3 daemon.py --workload /abs/….workload.json --condition llm_nice \
 
 - **The store of answers** (`--responses`) keeps every answer with the time it took, keyed by what was asked and the number of the asking (`--sample`). A step asks again nothing a step before it asked; `--offline` refuses a question the store does not hold.
 - **The time an answer takes.** An entry is stamped at the query point plus the time the answer took, measured at the call. `--latency-us N` gives every answer the delay `N` in its place, the answers the same.
-- **Which answer is applied.** Every answer is applied when it arrives, except one that arrives after the answer to a later question was applied.
-- **The check on an answer.** A nice value outside -20 to 19 is brought to the end of the range; a value that is not an integer, or a `pid` not in the snapshot the question was asked on, is left out; an answer that cannot be read whole writes no entry. Each is in the record.
+- **Which answer is applied.** Every answer that can be read is applied when it arrives, except one that arrives after the answer to a later question was applied, or at the file's end or after it. An answer that changes no value writes no entry.
+- **The check on an answer.** A nice value outside -20 to 19 is brought to the end of the range; a value that is not an integer, or a `pid` not in the snapshot the question was asked on, is left out; of one `pid` named twice the later stands; an answer that cannot be read whole writes no entry. Each is in the record.
 - **The call** goes to Anthropic's API, behind one function (`call_anthropic`). A refusal is the model's answer and is passed to no other model. An answer that does not come fails the step.
 
-Every required option must be given, nothing goes to standard output, and exit 0 means both files were written.
+Every required option must be given, an option the condition does not take is refused, nothing goes to standard output, and exit 0 means both files were written.

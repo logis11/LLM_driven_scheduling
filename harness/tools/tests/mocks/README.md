@@ -14,8 +14,8 @@ The three flags are required. The trace is gzipped when its path ends in `.gz`. 
 
 - **The workload file** (`docs/data-contracts.md` §4): `meta.id`, `meta.duration_us`, `processes` and `events`. The run covers `[0, duration_us]`, and what is still running then is left open: its last `run_start` has no `run_end`.
 - **The programs** (`docs/simulator/interpretation-contract.md` §3 and §5): every op, wakes held with depth, the `timer:` channel's one held wake with its `wake_drop` line, spawn tables under `fork_cap`, the wait for the children.
-- **The schedule** (§7): the starting values from the process table and the parent, a child started mid-run on its nearest listed ancestor's values at every instant, an entry in force at once on the threads that run and wait, every refusal, the `ignored` list.
-- **The trace** (§9), with one `process_end` line for each listed process that ends (§5, rule 5).
+- **The schedule** (`docs/data-contracts.md` §7): the starting values from the process table and the parent, a child started mid-run on its nearest listed ancestor's values at every instant, an entry in force at once on the threads that run and wait, every refusal, the `ignored` list.
+- **The trace** (`docs/data-contracts.md` §9), with one `process_end` line for each listed process that ends, by the rule of when a process has ended (§5 there, rule 5).
 
 ## Its scheduling
 
@@ -31,4 +31,4 @@ What it leaves out: lag and eligibility, virtual deadlines, preemption between `
 
 ## The hand-written answerer
 
-`scripted_daemon.py` is `daemon/daemon.py` itself with the one function that calls the API replaced: the same snapshots, keys, checks, schedule and record. Its answers are written from the names in the snapshot alone — the processes of a fixed list of names that give way, and on an odd asking the waited-for jobs' as well, so that two askings of a file differ; the third asking writes an answer with faults — a value out of range, a `pid` not of the snapshot — for the daemon's check to repair. The suite fills a store of answers with it, and the daemon proper then reads that store with `--offline` and writes the same files. No answer of it is a model's.
+`scripted_daemon.py` is `daemon/daemon.py` itself with the one function that calls the API replaced: the same snapshots, keys, checks, schedule and record. Its answers are written from the names in the snapshot and its focus: the processes of a fixed list of names give way, and with the number of the asking (`--sample`, 0 the first) odd those of the waited-for jobs as well, so that two askings of a file differ. Under `llm_nice` a process that gives way is given nice 10, one of a waited-for job -5 where the number is even, and the one holding the focus -10. A third asking under `llm_nice` would write an answer with faults for the daemon's check to repair — a `pid` not of the snapshot and, where a process gives way, that process named a second time with a value out of range; no test makes a third asking, and the check is tested by the daemon's own `daemon/tools/tests/test_llm.py`. The suite fills a store of answers with the first two askings, and the daemon proper then reads that store with `--offline` and writes the same files. No answer of it is a model's.

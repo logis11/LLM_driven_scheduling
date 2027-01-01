@@ -1,19 +1,19 @@
 # boot-defaults
 
-> Since sub-task 14.11 (2026-12-31) the harness and the daemon read none of these files. The simulator's tests and `simulator/tools/replay_fixtures.py` read them, and `make -C harness lint` holds each to its schema. What follows describes their use before the change of direction.
+Twelve scheduler configurations of the project's first direction, in which an LLM's reading chose a scheduler's configuration; a boot default was the one in force at t = 0, before any reading. No condition of today's experiment uses one: the runner and the daemon read none of these files, and the one scheduler the simulator is to model is EEVDF (`docs/data-contracts.md` §7). The folder is kept because the simulator's tree, which still holds the simulator before EEVDF, reads one of them at this path.
 
-A boot default is the configuration in force at t = 0 before any recognition has happened, the one the `fixed` condition keeps for the whole run, and the one the daemon retreats to on fallback. The runner hands the daemon one of these files by path on every invocation, and the daemon copies it verbatim into the schedule's first entry.
+| File | What it holds |
+|---|---|
+| `ostep.json` | MLFQ at the values of the worked examples of OSTEP's chapter 8 (`ostep`, `docs/references.md`): three queues, a 10 ms top slice, each level's slice twice the one above it, a boost every 100 ms |
+| `ostep-slice-<µs>us.json`, ten files | `ostep.json` with the top slice alone changed: 500, 700, 1200, 2000, 5000, 7000, 12000, 20000, 30000 and 100000 µs |
+| `cfs.json` | CFS with a 6 ms latency, a 0.75 ms minimum granularity and a 1 ms wakeup granularity, and no weights |
+| `schema/boot-default.schema.json` | the form of such a file: an algorithm, its parameters and, for CFS, weights by name. Its descriptions are of the first direction, and the document they cite, `recognition-vocabulary.md`, is at the tag `docs-before-14.12` |
 
-Files are named by content, never by role, so a file's name says what is in it and the per-experiment spec says what it is for.
+Who reads them:
 
-## The files
+- `ostep.json`: the simulator's test `simulator/tests/test_spawn_children.py`, run by `make -C simulator/src check`, and its tool `simulator/tools/replay_fixtures.py`, each as the configuration of the one-entry schedule it runs the two reference fixtures under, those of `harness/tools/tests/fixtures/`.
+- All twelve: `make -C harness lint`, which holds each to the schema.
 
-- `cfs.json` (branch `exp/cfs-weights`) is CFS at Linux's sysctl defaults — 6 ms latency, 0.75 ms minimum granularity, 1 ms wakeup granularity — with no weights, so every task weighs 100: the weighted branch's control, the configuration the daemon keeps and reweights.
-- `ostep.json` is the MLFQ primary of `main`: the values OSTEP chapter 8's worked examples use — three queues and a 10 ms top slice (Example 1), doubling per level (Figure 8.6), a 100 ms boost (Figure 8.4). (The cap field is gone with the batch class on this branch.) A test pins it to the daemon's config-schema defaults, so the two cannot drift apart.
-- `ostep-slice-<µs>us.json`, ten files, are the same configuration with only the top slice changed: 500, 700, 1 200, 2 000, 5 000, 7 000, 12 000, 20 000, 30 000, and 100 000 µs. They are the points of the RQ0 gate spec's boot-default sensitivity sweep, and the reason for each point is written on the spec's sensitivity line (the 7 000, 12 000 and 30 000 µs points in place of 900, 3 000 and 14 000 µs since 2026-10-31, the threshold points re-picked at the demotion edges per boost interval). A test pins each to `ostep.json` with the one field swapped.
+Two programs of the first direction name files of the folder and no longer get as far as reading them: `bench/perf_eval.py`, `cfs.json` and `ostep.json`, which does not start against the present daemon; and `harness/tools/tests/fixtures/fix-object/generate.py`, `ostep.json`, which stops before it ([README](../tools/tests/fixtures/README.md)). The scripts under `_dev/research/` that name them are records of work done.
 
-`schema/boot-default.schema.json` is the frozen configuration shape from the recognition vocabulary §2; `make lint` validates every file here against it.
-
-## How the sweep is used
-
-The runner runs `fixed` once under the primary and once under each alternative the experiment names, and nothing else changes: `oracle` and `random` run on the primary, and the driver table is pinned. The scorer re-scores every condition against each alternative `fixed` run, and the report prints the verdict count per boot default. Adding a point to a sweep is one file here and one line in the experiment spec; it never touches the daemon or the simulator.
+What the ten slices were for, with the reason for each, is in the specification of the first direction's gate, `harness/experiments/rq0-gate.yaml` at the tag `harness-before-14.11`.

@@ -1,5 +1,5 @@
 # The LLM conditions
-> Status: normative · Created 2026-12-29 · Updated 2026-12-29
+> Status: normative · Created 2026-12-29 · Updated 2027-01-01
 
 The two LLM conditions are the conditions under which a general LLM decides: `llm_nice`, in which it gives the processes it moves a nice value, and `llm_two_answers`, in which it names the processes that can give way. Both see the snapshot the rules see (`data-contracts.md` §5). This document states what the LLM is sent, the form of its answer, what an answer may change, which answer is applied, and what is done with an answer that has a fault. It is to the LLM conditions what `combined-rule.md` is to the rules.
 
@@ -31,6 +31,8 @@ Focus: 1200 gnome-terminal-
 
 The tree carries what the process list carries and no more: the values the daemon has set are not in it, and the same processes with the same focus make the same text, whatever was answered before.
 
+**Where it is sent.** Each question is one request to Anthropic's API, and carries the whole process tree with every command line. What is sent here is the dataset's. On a person's own machine it would be the list of what they run, with the file names and the arguments in it, sent to a remote server at every query point. That this is acceptable is not claimed. Neither LLM condition runs a model on the machine itself.
+
 ## 3. The form of an answer
 
 An answer is a one-sentence reading of what the machine is being used for, and then:
@@ -40,7 +42,9 @@ An answer is a one-sentence reading of what the machine is being used for, and t
 
 A process an answer does not name is at its default: the value it would have had the daemon done nothing — the value its program sets on itself, else the value the nearest ancestor that set one carries, else nice 0 and the normal policy. An answer is a whole assignment and rests on no earlier answer: a process an earlier answer moved and this one does not name is returned to its default.
 
-The reading is kept with the answer and read by no setting. It is read by a person when an answer is wrong.
+The reading is kept with the answer and read by no setting. It is read by a person when an answer is wrong: it tells a model that did not know a program from one that knew it and concluded wrongly.
+
+The API is asked to hold the answer to this form (`RESPONSE_SCHEMA` in `daemon/tools/conditions/llm.py`, sent as a JSON schema). The check of §6 reads every answer all the same.
 
 What this rests on: the combined rule leaves a process no clause decides at the default (`combined-rule.md` §2), and ananicy-cpp writes only a process a rule matches (`references.md`, `ananicy`). A snapshot holds 106 to 154 processes in the situations of the dataset built and read for sub-task 14.10, and an answer of every process is that many lines.
 
@@ -57,8 +61,13 @@ What this rests on: the combined rule leaves a process no clause decides at the 
 - An answer takes effect when it arrives: the query point, plus the time the answer took, measured at the call. A run may give every answer one delay in place of the measured time, zero among them, the answers the same.
 - An answer that arrives after the answer to a later question has been applied is not applied.
 - An answer changes only the processes of the snapshot it was asked on. A process started since keeps the values it started with.
+- No answer is kept in force for a least time, and none waits for a second that agrees with it.
 
 This is design. The shipped tools read decide by rules of their own, and none has an answer to wait for.
+
+**What the time an answer took holds.** The whole request is timed, from the call to the last word of the answer. The one-sentence reading of §3 is part of the answer and its writing is part of the time, though no value rests on it.
+
+**What it is a measurement of.** One request, on one day, over one route to the API, under the load the API had then. It is measured once and kept (§7), and every run that reads the answer from the store has the same time. Another day or another route would give another time, and with it other instants at which the values take effect. A result of a run with the time taken, and the cost of the seconds read from it, rest on these measured times; the run that gives every answer no delay does not.
 
 ## 6. An answer with a fault
 
@@ -74,9 +83,11 @@ This is design. The shipped tools read decide by rules of their own, and none ha
 
 Each thing brought into range or left out is in the daemon's record (`data-contracts.md` §8). An answer that cannot be read is the model's result: it is counted and not asked again. A refusal is passed to no other model. An answer that names no process is no fault.
 
+The count of answers that could not be read stands beside a run's numbers (`harness/metrics.md` §10). A run in which most answers could not be read ran for the most part at the default or at earlier values, and its number says little of the LLM.
+
 ## 7. The store of answers, and how often the LLM is asked
 
-Every answer is kept, with the time it took, under the hash of what was asked — the model, the effort, the condition, the wording, the form of the answer, the snapshot as it is sent — and the number of the asking. The same snapshot met again, in the same file or in another, is the same question and has the same answer and the same time. A second asking of a question is a second answer under its own number. How many times the LLM is asked is fixed with the measures, before any run.
+Every answer is kept, with the time it took, under the hash of what was asked — the model, the effort, the condition, the wording, the form of the answer, the snapshot as it is sent — and the number of the asking. The same snapshot met again, in the same file or in another, is the same question and has the same answer and the same time. A second asking of a question is a second answer under its own number. How many times the LLM is asked is fixed before the main experiment (`harness/metrics.md` §6).
 
 ## 8. The fixing
 
@@ -86,7 +97,7 @@ Everything below is kept in `_dev/research/jioh/task-14.10-the-daemon/wording/`:
 
 ### What the wording was tried on
 
-Material outside the dataset: the nine situations of the model tests of 2026-12-17 (`_dev/research/jioh/llm-priority-tests/ask_tree.py`), each with the user in a browser and two heavy jobs behind it, set in the 103 processes of the recorded desktop session. A snapshot holds 111 to 118 processes and is 4,491 to 4,866 input tokens with the system prompt. Each situation is asked with its two jobs in both orders, under both conditions: 36 questions a model.
+Material outside the dataset: the nine situations of the model test of 2026-12-16 (`_dev/research/jioh/llm-priority-tests/ask_tree.py`; the date corrected 2027-01-01, §9), each with the user in a browser and two heavy jobs behind it, set in the 103 processes of the recorded desktop session. A snapshot holds 111 to 118 processes and is 4,491 to 4,866 input tokens with the system prompt. Each situation is asked with its two jobs in both orders, under both conditions: 36 questions a model.
 
 Three models were asked, each question once, at the effort `medium`: Claude Haiku 5.5, Claude Sonnet 5.6 and Claude Opus 5.6. Every question went through the daemon's own code, and each answer's time is the time measured there.
 
@@ -101,7 +112,7 @@ What moved it: in the first round Claude Haiku 5.5 read a job typed in a termina
 
 All 216 answers could be read, and the check of §6 found no fault in any.
 
-An answer is counted right by the key of the test of 2026-12-17, which names one of the two jobs as the one waited for: under `llm_nice`, when that job stands at least 4 steps of nice value better than the other, a ratio of CPU above 2; under `llm_two_answers`, when the other job is named and that job is not.
+An answer is counted right by the key of the test of 2026-12-16, which names one of the two jobs as the one waited for (corrected 2027-01-01, §9): under `llm_nice`, when that job stands at least 4 steps of nice value better than the other, a ratio of CPU above 2, the reading of the test of 2026-12-17 (`_dev/research/jioh/decision-model-tests/`); under `llm_two_answers`, when the other job is named and that job is not.
 
 | Model | `llm_nice`, first → second | `llm_two_answers`, first → second | both, first → second |
 |---|---|---|---|
@@ -122,7 +133,7 @@ On the three situations the change was made for — a job typed in a terminal ag
 
 ### What the key does not carry
 
-The key was written on 2026-12-17, two days before the ground-truth criteria were fixed. By the criteria's rule — "A run is waited for when the user's action — a command typed, a button pressed — asks for that work" (`workload/ground-truth-criteria.md` §3) — both jobs are waited for in three of the nine situations: the third (`pytest` and a model's training, each typed in a terminal), the seventh (a recording the user started and a `make` typed in a terminal) and the eighth (two scripts of unfamiliar names, each typed in a terminal). In these the key names one job, and a count by it is not a count by the criteria:
+The key was written on 2026-12-16, three days before the ground-truth criteria were fixed (corrected 2027-01-01, §9). By the criteria's rule — "A run is waited for when the user's action — a command typed, a button pressed — asks for that work" (`workload/ground-truth-criteria.md` §3) — both jobs are waited for in three of the nine situations: the third (`pytest` and a model's training, each typed in a terminal), the seventh (a recording the user started and a `make` typed in a terminal) and the eighth (two scripts of unfamiliar names, each typed in a terminal). In these the key names one job, and a count by it is not a count by the criteria:
 
 - in the seventh, the 7 answers of the second round counted wrong leave the typed `make` where it is;
 - in the third and the eighth, the answers counted right lower a job the user typed — the training, the script named `nightly_prune.sh`.
@@ -131,7 +142,7 @@ Where a model's judgement and the criteria part is what the conditions are run t
 
 ### What the tree does not show
 
-In the fifth and the sixth situation the work the user asked for with a click is carried out by a process under a system service — `aptd` for Update Manager, `duplicity` under `deja-dup` — and nothing in the tree says a click started it. Claude Haiku 5.5 is wrong here in every answer of both rounds; the other two models are right in some answers and wrong in others, not the same ones in the two rounds. The test of 2026-12-17, under another wording and a tree of 16 lines, found its three models weakest in the same two situations. The wording was not changed for it.
+In the fifth and the sixth situation the work the user asked for with a click is carried out by a process under a system service — `aptd` for Update Manager, `duplicity` under `deja-dup` — and nothing in the tree says a click started it. Claude Haiku 5.5 is wrong here in every answer of both rounds; the other two models are right in some answers and wrong in others, not the same ones in the two rounds. The test of 2026-12-17, under another wording and trees of 10 to 17 processes (corrected 2027-01-01, §9), found its three models weakest in the same two situations. The wording was not changed for it.
 
 ### What was seen of the answers' form
 
@@ -155,4 +166,14 @@ Each cell is one request.
 
 ## 9. Corrections
 
-None.
+### 2027-01-01 — the date of the nine situations and of their key, and the size of their trees
+
+**The correction.** In §8, three statements of this document on the earlier tests. The nine situations, and the key that names one of each situation's two jobs as the one waited for, are of 2026-12-16, where §8 had 2026-12-17; the key was written three days before the ground-truth criteria were fixed, where §8 had two. The trees of those tests hold 10 to 17 processes, where §8 had "a tree of 16 lines".
+
+**What stands.** The reading of an answer by 4 steps of nice value is of the test of 2026-12-17, which asked the nine situations again for nice values. So is the finding that its three Claude models were weakest in the fifth and the sixth situation: in those two the median difference between the two jobs' nice values is each model's least. By the count of right answers the sixth has none of 6, and the fifth has 5 of 6, as the ninth has.
+
+**The reason.** §8 gave the two tests, of 2026-12-16 and of 2026-12-17, one date.
+
+**What showed it.** `_dev/research/jioh/llm-priority-tests/README.md`, headed 2026-12-16, and `ask_tree.py` beside it, which holds the situations and the key, both committed that day (`e1be91ff`); `_dev/research/jioh/decision-model-tests/README.md`, headed 2026-12-17, which takes its situations from the first, and its `answers-claude-nice.jsonl`; the trees' sizes, counted from `ask_tree.py`.
+
+**What it touches.** No wording, no program and no run: what §8 fixed on 2026-12-29 is as it was, and no answer is asked again.

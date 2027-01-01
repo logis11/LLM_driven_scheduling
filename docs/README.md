@@ -58,9 +58,9 @@ Reading order: background-guide → simulator-guide → data-contracts → inter
 
 ## Daemon (`daemon/`)
 
-Reading order: background-guide → daemon-guide → data-contracts.
+Reading order: background-guide → data-contracts §5, §7 and §8 → the three documents below.
 
-- [daemon/daemon-guide.md](daemon/daemon-guide.md) — what the daemon must do, what's decided, what's the builder's to decide
+- [daemon/catalogue-and-ground-truth-conditions.md](daemon/catalogue-and-ground-truth-conditions.md) — the three conditions that follow no rule of this project's and ask no LLM: the Linux default; the CachyOS catalogue — what is followed and at which version, how a process gets its rule, what it gives on the dataset's applications and jobs, and where the condition differs from ananicy-cpp on a running machine; the ground truth
 - [daemon/combined-rule.md](daemon/combined-rule.md) — the combined rule and the whole-app focus rule, the hand-written conditions the LLM is compared with: the clauses and their order, what each reads and rests on, the name list, the knobs and the 150 settings, what fixing means
 - [daemon/llm-conditions.md](daemon/llm-conditions.md) — the two LLM conditions (14.10): what the LLM is told and what it is not, the snapshot as it is sent, the form of an answer, what an answer may change, which answer is applied, an answer with a fault, the store of answers, and the fixing of the wording on 2026-12-29 — what it was tried on, the two rounds, what the count does not carry, the two forms of an answer timed
 
@@ -111,7 +111,7 @@ None here: the closed memos are in `_dev/archive/`.
 | [recognition-vocabulary.md](recognition-vocabulary.md) | the shared vocabulary and the frozen config schema | normative |
 | [simulator/simulator-guide.md](simulator/simulator-guide.md) | what the simulator must do; what's the builder's to decide | normative |
 | [simulator/interpretation-contract.md](simulator/interpretation-contract.md) | how a canonical workload becomes scheduled tasks | normative |
-| [daemon/daemon-guide.md](daemon/daemon-guide.md) | what the daemon must do; what's the builder's to decide | normative |
+| [daemon/catalogue-and-ground-truth-conditions.md](daemon/catalogue-and-ground-truth-conditions.md) | what the Linux default, the CachyOS catalogue and the ground-truth conditions give each process, and their limits | normative |
 | [daemon/combined-rule.md](daemon/combined-rule.md) | what the combined rule and the whole-app focus rule give each process, from what clause and on what ground | normative |
 | [daemon/llm-conditions.md](daemon/llm-conditions.md) | what the LLM is sent, the form of its answer, what an answer may change, which answer is applied, and what is done with a faulty one | normative |
 | [workload/building-plan.md](workload/building-plan.md) | how a file of the dataset is composed, and the limits of files made this way | normative |

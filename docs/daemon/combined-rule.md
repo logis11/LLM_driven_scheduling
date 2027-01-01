@@ -1,5 +1,5 @@
 # The combined rule
-> Status: normative · Created 2026-12-19 · Updated 2026-12-20
+> Status: normative · Created 2026-12-19 · Updated 2027-01-01
 
 The combined rule (종합 규칙) is the hand-written condition the LLM is compared with: the rules a person can write, joined. It sees the snapshot the LLM sees (`data-contracts.md` §5) and gives each process a nice value or a policy. This document also fixes the whole-app focus rule (§9). Both were fixed on 2026-12-19, before the dataset they are run on is built; §10 states what fixing means.
 
@@ -114,6 +114,8 @@ Considered and not added: `melt-7`, the program `kdenlive_render` runs. No refer
 ### An entry with words
 
 An entry may carry a name and a set of words. It applies to a process of that name each of whose words equals one element of the process's command line exactly. This is the `cmdlines` field of upstream Ananicy (`references.md`, `ananicy`). An entry with words is looked up before an entry of the name alone; that order is design.
+
+The list holds one such entry, `deja-dup` with `--backup` and `--auto`. No other program of the list is told apart by its words: what a command line says beyond the program's name is otherwise read by §4 alone, of a shell and of the user's service manager. On the dataset the one entry decides no process: the scheduled backup is started in `SCHED_IDLE`, so the exception (§3) comes first.
 
 ### How a name is matched
 

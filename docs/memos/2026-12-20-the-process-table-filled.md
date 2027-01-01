@@ -1,6 +1,7 @@
 # workload file의 process table이 채워졌어요 — listed process의 정의가 넓어졌어요
 
-> Status: memo · Created 2026-12-20 · Updated 2026-12-20
+> Status: memo · Created 2026-12-20 · Updated 2027-01-01
+> 열림 — 경민이 알려 줄 것 하나: simulator가 process table의 이 form을 읽게 되면 알려 줘요(TL;DR). 담당 인경민.
 > From 인지오 to 인경민. 규범 문서는 `docs/data-contracts.md` §4 "The process table"과 §14의 2026-12-20 항목이에요. 이 memo는 2026-12-19 memo(`memos/2026-12-19-the-pivots-contracts.md`)에서 바뀐 것만 적어요.
 
 ## TL;DR

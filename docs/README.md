@@ -24,10 +24,10 @@ Seven volumes on the workload dataset alone, end to end, in Korean with English 
 
 The project itself: what it proposes, what it claims, how it is positioned, and the shared onboarding.
 
-- [research-proposal.md](research-proposal.md) — the system design, research questions, experimental design, milestones
+- [research-proposal.md](research-proposal.md) — what the research asks and why the question is open, the idea, the experiment and why it is built as it is, what the work adds, what remains
 - [background-guide.md](background-guide.md) — the onboarding of any reader, self-contained: the problem in one story, what Linux can do if told, what ships today, the idea, the experiment, the dataset, what is claimed, and what to read next
 - [research-claims.md](research-claims.md) — the claim in its two forms and what counts against it, the shapes it is of, the rules the LLM is set beside, the five questions — harm, reading, effect, delegation, time — what was seen before the fixing, and what is not claimed
-- [related-work.md](related-work.md) — how we position against prior work
+- [related-work.md](related-work.md) — the work this research is set beside: a model that sets a process's priority, the rules desktops ship and the rules proposed, language models for kernel policy, and three older lines; where this work stands, and what the searches did not cover
 - [references.md](references.md) — what we cite, in what form, for what claim — and the id-minting rule
 - [terminology.md](terminology.md) — what our words mean
 
@@ -89,9 +89,9 @@ None here: the closed memos are in `_dev/archive/`.
 
 | doc | answers | status |
 |---|---|---|
-| [research-proposal.md](research-proposal.md) | what the project is, the system design, the experiment | draft |
+| [research-proposal.md](research-proposal.md) | what the research asks, how the experiment is built and why, what the work adds | draft |
 | [research-claims.md](research-claims.md) | what we claim, what counts against it, the five questions, what was seen before the fixing, what is not claimed | normative |
-| [related-work.md](related-work.md) | how we position against prior work | draft |
+| [related-work.md](related-work.md) | the prior work nearest the claim, and where this work stands | draft |
 | [references.md](references.md) | what we cite, in what form, for what claim — and the id-minting rule | normative |
 | [terminology.md](terminology.md) | what our words mean | normative |
 | [background-guide.md](background-guide.md) | the onboarding of any reader, self-contained | normative |

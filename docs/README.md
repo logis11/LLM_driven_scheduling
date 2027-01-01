@@ -35,7 +35,7 @@ The project itself: what it proposes, what it claims, how it is positioned, and 
 
 - [research-proposal.md](research-proposal.md) — the system design, research questions, experimental design, milestones
 - [background-guide.md](background-guide.md) — self-contained onboarding for both builders: the experiment, the offline pipeline, the dataset, the vocabulary
-- [research-claims.md](research-claims.md) — what we claim and what would falsify it
+- [research-claims.md](research-claims.md) — the claim in its two forms and what counts against it, the shapes it is of, the rules the LLM is set beside, the five questions — harm, reading, effect, delegation, time — what was seen before the fixing, and what is not claimed
 - [related-work.md](related-work.md) — how we position against prior work
 - [references.md](references.md) — what we cite, in what form, for what claim — and the id-minting rule
 - [terminology.md](terminology.md) — what our words mean
@@ -103,7 +103,7 @@ None here: the closed memos are in `_dev/archive/`.
 | doc | answers | status |
 |---|---|---|
 | [research-proposal.md](research-proposal.md) | what the project is, the system design, the experiment | draft |
-| [research-claims.md](research-claims.md) | what we claim and what would falsify it | normative |
+| [research-claims.md](research-claims.md) | what we claim, what counts against it, the five questions, what was seen before the fixing, what is not claimed | normative |
 | [related-work.md](related-work.md) | how we position against prior work | draft |
 | [references.md](references.md) | what we cite, in what form, for what claim — and the id-minting rule | normative |
 | [terminology.md](terminology.md) | what our words mean | normative |

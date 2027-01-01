@@ -1,395 +1,147 @@
-# Research Claims and Questions
-> Status: normative · Created 2026-08-23 · Updated 2026-12-20
+# Research claims and questions
 
-What this project asserts, what would falsify it, and what it does not claim.
+> Status: normative · Created 2026-08-23 · Updated 2027-01-01
 
-RQ0 through RQ5 are section 3 of `docs/research-proposal.md`, restated with the
-reasoning behind them. The mechanism split under RQ1 and RQ2 is a proposed
-addition and is marked as such.
+What the project claims, what counts against the claim, the five questions the experiment answers, what was seen before any of it was fixed, and what is not claimed. It was written again on 2027-01-01 for the direction of Phase 14 (`_dev/docs/spec/jioh/task-14.12-the-docs.md`), none of the earlier document kept beside it; that document is at the tag `docs-before-14.12`. The claim and what counts against it were **fixed on 2027-01-01**, before any condition was run through the simulator on the dataset.
 
----
-
-## The claim
-
-The proposal's headline claim:
-
-> The meaning of a workload lives in the combination of processes, not in any
-> single one of them. That combination cannot be enumerated in a lookup table,
-> and reading it requires knowing what the software is for — knowledge a
-> language model already has and an operating system does not.
-
-The form the experiment can put at risk:
-
-> On workloads where the correct policy differs and neither behaviour nor
-> declared class settles it, a language model reading process names recovers
-> the difference, and the strongest name table cannot.
-
-The second is what the results section defends. The first is what it implies.
+The words used here — a situation, a shape, a level, a work, a label, a condition, a setting, an asking — are those of `harness/metrics.md` §1.
 
 ---
 
-## The chain
-
-The claim is not one proposition. It is seven links, each failing
-independently.
-
-```text
-  link 1  there exist realistic situations where the correct config
-          differs, and the difference is measurable
-                                                  no model involved
-  link 2  some of those differences are invisible to behavioural
-          observation
-                                                  no model involved
-  link 3  they are present in the process names, their counts and
-          which process holds the window focus
-                                                  no model involved
-  ------------------------------------------------------------------
-  link 4  a language model can read them                     RQ1
-  link 5  reading them beats what shipping systems do        RQ2
-  link 6  stably and quickly enough to be a system component RQ4
-  ------------------------------------------------------------------
-  link 7  the signal generalises to other consumers  RQ3, argued only
-```
-
-Link 3 is what the recognizer is shown: the name → count multiset and the
-focus holder (none when no window holds the focus). Behaviour, labels and PIDs
-stay out of it.
-
-Links 1 through 3 are properties of the workload space rather than of language
-models. Phase 1's committed spec (`harness/experiments/rq0-gate.yaml`) tests
-links 1 and 2, by RQ0, before any prompt exists (its statement `claim-links`).
-Link 1 by its criterion, `random` against perfect recognition: on the RQ0 run
-(2026-11-18, `rq0-run-record.md`) the verdict at the primary stands as run:
-fail, 6 of the 19 judging files meeting g = 0.5 against K = 10, and
-provisional — the carried-half-width lines moved a judging file across g, so
-the re-measurement contingency fired. As run, the count ranges over g, 10 at
-0.25 to 4 at 0.67, and the verdict is a range over g: pass at 0.25, fail above.
-Over the boot-default sweep (3 to 9), the floor band (4 to 6), the cap band (6
-to 7), the venue factor (5 to 7), the first segment's length (6 to 7) and the
-carried half-widths (5 to 6) the count ranges and the verdict holds, fail. The
-chain scale and the sweep's 100 ms point are not read. The contingency's
-entry, `cpu-batch`'s `python3`, was re-measured at 107 repeats (campaign
-`meas-ci:background:2026-11-20`) and folded in by a harness changelog entry and
-a second bless; on the re-measured library and the run's programs the verdict
-is final in place of provisional (2026-11-21): fail, 5 of the 19 judging files
-meeting g against K = 10. On the programs as fixed after the run — the scorer
-reading the oracle's improvement over `fixed` with its sign, the simulator at
-`simulator@841dc81131cb` — the post hoc reading gives 4 of 19, not a verdict.
-After the fail, the failure procedure's configuration search (2026-11-21, the
-same record) named the route: the prior driver table is rewritten — 8 of the
-10 files searched have spread the prior table missed, `c7-transcode` and
-`c7-gaming` spread the row holds. The first verdict stands as run. The RQ0
-gate was asked a second time, on the calibrated table
-(`harness/experiments/rq0-second-gate.yaml`; the second RQ0 gate run,
-2026-11-29, `rq0-run-record.md`): fail, final, 9 of the 19 judging files
-meeting g = 0.5 against K = 10; the carried-half-width lines give 9 at both
-bounds, so the re-measurement contingency did not fire. The count ranges over
-g, 14 at 0.25 to 8 at 0.67, and the verdict is a range over g: pass at 0.25 and
-0.33, fail above. Over the boot-default sweep (9 to 11; pass at six of its
-nine read points), the floor band (8 to 9), the venue factor (11 to 12, pass)
-and the first segment's length (9 to 10; pass at 30 s) the count ranges; the
-chain scale and the sweep's 100 ms point are not read. By that spec's
-statement `failure-procedure`, the fail is final for this gate: link 1 is
-reported as not shown on this dataset, the actual experiment does not open,
-and what comes after is the team's decision. The RQ0 gate is asked a third
-time, on the dataset's model of the foreground once corrected (the route
-change, 2026-11-29, `rq0-run-record.md`): on 13 of the 19 judging files the
-scored foreground is an application the dataset carries as one merged task,
-a measured model defect; the second verdict stands as run, and the read-only
-configuration search the statement names is superseded. The third RQ0 gate
-spec (`harness/experiments/rq0-third-gate.yaml`, first pin 2026-12-11) reads
-link 1 at the attribute level, the mode held and the attribute flipped:
-`oracle_attribute_flipped`, the ground truth's mode with `background_wanted`
-negated, against perfect recognition, on the same 19 judging files, K = 10 and
-g = 0.5, a judging file's two rows its scored segment's and the same mode's
-with the attribute flipped. `random` against perfect recognition is kept as a
-reporting line the verdict never reads. A pass would show link 1 at the
-attribute level on this dataset and the frozen table, on the third asking,
-reported with the two earlier fails beside it; a fail is final for that gate.
-Link 2 by
-its headroom-count line: a difference invisible to behavioural observation is,
-in RQ0's terms, headroom — the oracle improving on `fixed`, the boot default
-that schedules by behaviour alone, on a term the scoring spec defines — and
-link 2 is falsified when no judging file has headroom, `fixed` reaching the
-oracle's outcome on every term of every judging file. On the RQ0 run, as run,
-17 of the 19 judging files have headroom under the primary, and link 2 stands
-(`rq0-run-record.md`); the post hoc reading of the run's scores, a term whose
-oracle is worse than `fixed` by the floor or more read as no headroom, gives
-12 of 19, not a verdict (2026-11-18). On the second RQ0 gate run, 16 of the
-19 judging files have headroom under the primary, and link 2 stands
-(`rq0-run-record.md`, 2026-11-29). The two readings are separate: a
-file whose headroom `random` captures fails link 1's reading and not link 2's.
-Link 3 is held by how the dataset is built, and its limits are measured by the
-pre-committed misses: the segments shipped with `pre_committed_miss: true`
-because no recognizer can reach their label from names and behaviour; the
-headline accuracy excludes them and a second reported line includes them. If
-link 1 fails, no model recovers the paper. This is why section 5.3 is a gate
-rather than a milestone.
-
-Link 7 is argued in section 4.4.4 and demonstrated nowhere, because the project
-builds one driver. Section 7 already states this as the proposal's most
-significant weakness.
+## 1. The claim
 
----
+The claim, as the direction of 2026-12-17 has it:
 
-## Two mechanisms, currently measured as one
+> A language model that is shown a desktop's process tree, its command lines and the focus tells which work the user is waiting for, and with that Linux divides the CPU better.
 
-Sections 2.3 and 2.4 argue two different reasons a name table fails. The
-research questions treat them as one.
+The claim, in the form the experiment puts at risk:
 
-```text
-  MECHANISM 1 -- combination
-  Discord means something different depending on what runs beside it.
-  A flat list cannot express context.
-        tested by Family 2, jobs that differ in intent beside
-        the same situation
+> In the shapes that hold work that is waited for and a job that can be put off, the nice values the LLM gives — `llm_nice`, each answer applied after the time it took — remove more of the harm than the whole-app focus rule does, and more than the CachyOS catalogue does.
+>
+> What counts against it: a shape, at a level and in a kind of measure, in which the rule's number is equal to the LLM's or better. It counts against the claim for that shape and that rule. No size decides.
 
-  MECHANISM 2 -- world knowledge
-  A Godot-built indie game is a game that nobody registered.
-  A finite list cannot cover software it never enumerated.
-        tested by Family 3, unregistered software
-```
+The first form is what the work is about and no experiment proves it. The second is the part of it a result can go against, and it is the one the paper reports on.
 
-They are separable results with different consequences.
+What the second form's words stand for:
 
-```text
-  only M1 holds   extend the name-keyed catalogue to read
-                  combinations. a feature request, not an
-                  architecture.
+- **The harm** a work suffers is its number under the Linux default less its number in a run of that work alone, and a condition's **amount removed** is the Linux default's number less its own (`harness/metrics.md` §7.1). A shape's number is the sum of the amounts removed over the sum of the harms, within one kind of measure and one level (§10 there).
+- **The LLM of the claim** is the condition `llm_nice`, which gives the processes it moves a nice value, run with each answer applied after the time the answer took (`daemon/llm-conditions.md`; `harness/metrics.md` §6).
+- **The whole-app focus rule** raises the process holding the focus and all its descendants (`daemon/combined-rule.md` §9). **The CachyOS catalogue** is what ananicy-cpp gives with the catalogue CachyOS ships (`daemon/catalogue-and-ground-truth-conditions.md`). A rule with settings has, for each work, the value of the setting at which that work did best (`harness/metrics.md` §7.2).
+- **No size decides**: no pass line is set and no threshold makes a result (`_dev/docs/spec/jioh/phase-14-the-pivot.md`, decision 11). What is stated beforehand is a direction alone.
 
-  only M2 holds   the list is the problem, but a longer list or
-                  application self-declaration is a cheaper fix
-                  than inference.
+## 2. The shapes the claim is of
 
-  both hold       neither cheap fix is available. this is the
-                  argument for a recognition layer.
-```
+A shape is whether an application is in front and the labels of the jobs behind it; the dataset holds eleven, in 2,809 situations (`workload/building-plan.md`; counted from `dataset/build.index.json`). By what the labels say, the eleven are three groups:
 
-Section 5.5 already requires results split by software familiarity, which
-separates M2. Tier 3 is the single-situation calibration files (C1) whose
-programs already carry an opaque real name (`cc1`, `tracker-miner-f`, the game
-chain's members). Nothing currently separates M1. **Proposed:** report the
-combination axis explicitly, not only the familiarity axis.
+| Group | Shapes | Situations | What the labels give |
+|---|---|---|---|
+| an order | an application with one job that can be put off; an application with one waited for and one that can be put off; an application with two that can be put off; no application, one waited for and one that can be put off | 48 + 1,056 + 152 + 65 = 1,321 | work that is waited for before a job that can be put off |
+| competing, no order | an application with one waited-for job; an application with two waited for; no application, two waited for | 112 + 1,296 + 40 = 1,448 | nothing: all of it is waited for |
+| nothing competing, or no scored work | an application alone; no application and one waited-for job; no application and one job that can be put off; no application and two that can be put off | 8 + 7 + 6 + 19 = 40 | nothing |
 
----
+Work that is waited for is the application in front or a waited-for job, as `harness/metrics.md` §8 has it.
 
-## The research questions
+- **The claim with a direction is of the first group alone.**
+- **In the second and third groups the effect is reported** as `harness/metrics.md` fixes it — each work's numbers, the sums per kind of measure, the counts of better, equal and worse — and no result of it is named beforehand as counting against anything. What is named beforehand there is in the reading (§4): an answer of the LLM that lowers a work that is waited for.
 
-### RQ0 — Does configuration matter on these workloads at all?
+## 3. The rules the LLM is set beside
 
-Compare a random recognizer against perfect recognition, with no model in the
-loop. If a perfect recognizer scores close to a random one, no recognizer can
-demonstrate anything.
+The experiment runs seven conditions (`data-contracts.md` §11). The claim's direction is against two of them, the whole-app focus rule and the CachyOS catalogue.
 
-The named failure mode: per-class heuristics strong enough to self-correct
-misclassification. Put a compiler in the interactive class and MLFQ demotion
-moves it within a few slices anyway. The heuristics do not steal credit from
-the model; they eliminate the variance being measured.
+**The combined rule is a reference and not a condition the claim is against.** It is written with the ground-truth criteria known (`daemon/combined-rule.md` §1), and on the dataset's twenty job entries it puts none on the side against its label (§5, the run of 2026-12-31). Against it no direction is stated. What is reported is how near the LLM, given neither the criteria nor a rule, comes to a rule written with the criteria known: the counts of better, equal and worse, and the amounts.
 
-Runs before any prompt exists. Cheapest possible falsification of the whole
-premise.
+## 4. The five questions
 
-### RQ1 — Can a model read the situation from the process names and the focus holder?
+The questions are named by a word and carry no number.
 
-Layer 1: the proposal's system block against ground-truth labels, with no
-simulator involved, so scheduling heuristics cannot contaminate the result.
+> **Harm.** In each shape, how much harm does sharing the CPU do to the work that is waited for, and how much of it is removed when the jobs labelled as ones that can be put off are lowered?
 
-Reported as mode accuracy, per-attribute accuracy separately, a confusion
-matrix, and **run-to-run consistency on identical input**. Split by the two
-mechanisms above. Every condition can run under both telemetry shapes — the
-focus holder shown (`focus`) and hidden (`names`), the query points the same —
-and the difference is reported.
+Answered per shape by the Linux default's run, the solo runs and the ground-truth condition, which puts each job labelled as one that can be put off in `SCHED_IDLE`. It carries no pass line and is no gate. The ground-truth condition raises nothing and is no upper bound: the question is what lowering by the labels alone gives.
 
-Consistency is currently filed in section 7 as a risk. It belongs here: a
-component that answers differently on identical input is not deployable at any
-accuracy.
+> **Reading.** Does the LLM read who is waited for: does it place every job that can be put off below the work that is waited for, and lower no work that is waited for?
+> What counts against it: an answer that lowers a work that is waited for, whole or in part; and, where work of both kinds is present, an answer in which the order does not hold.
 
-### RQ2 — Does that reading beat what shipping systems do?
+Answered by the measure of the reading, which sets an answer against the labels and enters no harm and no share (`harness/metrics.md` §8). The same sides and the same order are read from the schedules of the three rule conditions, an addition to the measures marked exploratory there.
 
-Against three baselines. `fixed` has no situation awareness.
-`shipped_catalogue` reproduces the name-keyed catalogue a shipping Linux
-distribution enables by default: CachyOS's catalogue (`ananicy-rules` at
-`03ef03fb`) as CachyOS installs and enables it with ananicy-cpp, matched by
-each process's `argv[0]` basename, untruncated. `strongest_name_table` is a
-rule list in the catalogue's design covering the software the dataset
-presents as known. Beating the shipped catalogue answers RQ2; beating the
-strongest name table is the claim, the one that matters most. Failing to beat
-either is a finding.
+> **Effect.** The claim above. Beside it, reported with no direction stated: how near the LLM comes to the combined rule, a rule written with the criteria known; and what its values cost where the labels give no order and where nothing competes.
 
-Split by mechanism. An average across both mechanisms hides which one is doing
-the work.
+> **Delegation.** Does handing the LLM the nice value do better than asking it only which processes can give way? No direction is stated.
 
-The strongest name table is expected to win on well-known software. Section 7
-states this plainly, and it is why Family 3 is primary.
+Answered by the two LLM conditions' numbers side by side per shape: `llm_nice`, and `llm_two_answers`, in which the processes the LLM names are put in `SCHED_IDLE` and the rest left. No result is named beforehand as counting against either.
 
-### RQ3 — How much authority does the model need?
+> **Time.** What do the seconds an answer takes cost: the difference between the run with each answer applied after the time it took and the run with every answer applied at once?
 
-The variant ladder. Vocabulary only, versus vocabulary plus algorithm, with
-full configuration writing demoted to a subset diagnostic (Q6 of the archived
-open-questions record, `_dev/archive/2026-08-23-design-meeting-open-questions.md`).
+Answered by the difference of the two delays an LLM condition is run with (`harness/metrics.md` §6). No direction is stated, and no result is named beforehand.
 
-```text
-  A close to B      vocabulary is sufficient. drivers stay thin.
-                    new consumers are cheap.
+## 5. What was seen before the fixing
 
-  B beats A         the model should choose the algorithm class and
-                    the driver should tune the constants. deployable.
-
-  C beats both      the hand-written table is worse than generated
-                    constants. drivers must be thicker than designed.
-```
-
-Section 4.6 predicts improvement stops around B. The prediction is not the
-result, which is why the subset run exists.
-
-### RQ4 — How long must a situation last to pay for the latency?
+What had been observed when the criteria (2026-12-19), the rules (2026-12-19), the wording of the LLM conditions (2026-12-29), the measures (2026-12-31) and the claim (2027-01-01) were fixed, each with where its record is. No condition had been run through the simulator on the dataset.
 
-The transition-speed sweep. Latency measured with reasoning tokens included,
-because reporting a figure measured without them would be dishonest.
-
-The three authored arcs of the core set's
-mode-transition group (C3: `c3-workday`, `c3-evening`, `c3-creation`) are
-existence cases with no statistical claim.
-
-Before any hold-time rule is adopted, the `flip_cost` reporting line measures
-whether wrong flips cost anything: `change_count`, `wrong_change_count` and
-`wrong_switch_excess_sum` per recognizing run (the hold-time plan's no-rule
-measurement, its step 1).
-
-Produces a statement of the form: semantic configuration pays off only when a
-situation persists at least N times the model's round-trip latency.
-
-### RQ5 — Is the instrument sound?
-
-Every conclusion about RQ2 and RQ3 is measured through the driver table. If the
-table is poor, a correct reading is discarded before it reaches the scheduler,
-and the result reads as a negative finding about the signal.
-
-```text
-  GOOD TABLE                        BAD TABLE
-  fixed                42           fixed                42
-  strongest name table 19           strongest name table 34
-  variant A            20           variant A            34
-  perfect recognition  18           perfect recognition  33
-  perfect config       14           perfect config       14
-  table headroom        4           table headroom       19
-```
-
-The right column reads as "semantic recognition does not improve scheduling."
-Recognition was perfect in both columns. In the right one the mapping discarded
-the benefit.
-
-Three checks, all without a model, all before the matrix:
-
-```text
-  1  do different rows of the table yield different configs?
-     if the wanted=true and wanted=false rows are identical, the
-     attribute is inert and every Family 2 result comes out flat
-
-  2  do those different configs yield different metrics?
-     section 7 names this risk: situations may not differ enough
-     to matter
-
-  3  is each row near the best achievable for its situation?
-     the search engine answers this; the gap is table headroom
-```
-
----
-
-## The load-bearing experiment
-
-The paper does not rest on the matrix. It rests on one pair.
-
-```text
-  ML training run + editor      ml-train,  background wanted
-  file indexer + editor         indexing,  background not wanted
-```
-
-Two real jobs beside an editor, with opposite correct policies. They differ in
-behaviour — the training run (`c2-p1a`, PyTorch's basic MNIST example on the
-CPU, an actual training run that does not claim desktop users train MNIST) is
-one thread, 55.27 s ±5.89 % between voluntary blocks, at nice 0; Tracker's
-first index of a home (`c2-p1b`) is five processes, 1.876 ms between voluntary
-blocks, 0.844–0.849 of its CPU past a 10 ms slice — and in declared class: the
-indexer sets `SCHED_IDLE`, nice 19 and the idle I/O class on itself. The pair
-tests what recognition adds over a baseline that already honours the
-indexer's declared class.
-
-On the indexer's side that headroom is zero: the executor's strict idle rule
-places the idle-class indexer below every driver-table row. So RQ0 judges
-`c2-p1a` and reports `c2-p1b`, the indexer's declared class settling its own
-side. P1, the training-run-against-indexer pair, stays the load-bearing pair:
-it carries the recognition claim — telling the wanted training run from the
-unwanted indexer — and the scheduling headroom on `c2-p1a`'s side.
-
-If the model separates that pair and the strongest name table does not, the
-claim is demonstrated by construction and the remaining workloads are
-generalisation. If it does not, no amount of matrix recovers it.
-
-The P2 pair — the game download the user started (`c2-p2a`) against Ubuntu
-24.04's stock unattended upgrade (`c2-p2b`) — is the same argument on a
-workload with a hard deadline, which makes the consequence measurable as frame
-latency rather than as response time. They are two real jobs beside a game,
-each keeping a CPU 91–99 % busy, that differ in run shape (163 µs against
-1.8 ms between voluntary blocks), structure (one process of 83–84 threads
-against 916 processes), size (about 700 s of CPU against 26 s) and declared
-priority (three quarters of the download's CPU at nice 10; 2.7 % of the
-upgrade's at nice 19). The wanted download is throttled by the batch class's
-cap, its waits judged by the 30 s starvation guard, no floor guaranteed; the
-unwanted upgrade is deferred.
-
----
-
-## What is not claimed
-
-```text
-  not  a language model should make scheduling decisions
-       section 4.1 forbids it. an answer takes four to eight orders
-       of magnitude longer than a scheduling decision across the
-       settings measured, six to seven on a consumer laptop.
-
-  not  this beats the strongest name table on well-known software
-       section 7 expects it to lose there. the advantage exists on
-       software the list does not cover.
-
-  not  this improves real kernel performance
-       it is a simulator. no cache effects, no multi-core
-       interaction, no kernel overhead.
-
-  not  the scheduling result transfers to another CPU or another
-       machine's configuration
-       every CPU value is one AMD EPYC 7763 core's, on a hosted
-       runner: Xvfb, no GPU, no sound device, no human.
-       another CPU model changes each program's speed by its own
-       factor (a Xeon Platinum 8573C ran cc1 at 0.72x and fixdep at
-       0.50x the EPYC's time), which no common scale reproduces.
-       recognition reads no CPU value.
-
-  not  the vocabulary generalises across consumers
-       one driver is built. the extensibility argument is a design
-       argument, not a result.
-
-  not  name-based reading is robust
-       three of the four resolution limits (C6) ship as
-       pre-committed misses: a CPU job named chrome (c6-spoof, a
-       miss from its arrival at 20 s), a call running under the
-       browser's own name (c6-fold, a miss from its arrival at
-       30 s) and two media players under the indexers' names
-       baloo_file and tracker-miner-f (c6-alias, a miss over the
-       whole file).
-```
-
----
-
-## The outcome the project pre-commits to
-
-High recognition accuracy with flat scheduling performance is a result, not a
-failure.
-
-> The model reads system situations accurately. That reading does not improve
-> CPU scheduling, because existing behavioural heuristics were already
-> sufficient for this consumer.
-
-It tells the architecture something it needs to know, it is specific to this
-consumer rather than to the recognition layer, and the two-layer measurement
-design is what makes it interpretable instead of ambiguous.
+| When | What | What it showed | Record |
+|---|---|---|---|
+| 2026-11-18 to 2026-11-21 | the first gate of the project's first direction, in which an LLM's reading of the situation chose a scheduler's configuration: whether the configuration mattered on 19 judging files | fail, final: 5 of the 19 files met the criterion, against the 10 required | `_dev/archive/rq0-run-record.md`; the report at the tag `harness-before-14.11` |
+| 2026-11-29 | the same gate a second time, on a table of configurations tuned once | fail, final: 9 of 19 against 10 | the same record, its section of 2026-11-29 |
+| 2026-12-15 | a probe on real Linux with no LLM: typing into VS Code beside `make -j8` on one CPU | 99.3 % of the keys took over 100 ms under the Linux default, 4.1 % with the build at nice 19 and 2.8 % with it in `SCHED_IDLE`; while the build is what is waited for, not lowering its compiler was the better in 5 of 5 | `_dev/research/jioh/linux-headroom-probe/README.md` |
+| 2026-12-15 | a check on the branch `exp/cfs-weights`, on 44 of the earlier core files: weights an LLM gives by process name, in a simulator of CFS | against every task at one weight, the delay of the work in front was better in 24 files and worse in 2 with Claude Haiku 5.5's weights, and in 22 and 3 with a rule that raises the focused task | `_dev/archive/2026-12-15-cfs-weights-branch.md`; `bench/results/2026-12-15/` |
+| 2026-12-16 | whether an LLM tells which of two heavy jobs behind a browser is waited for, 270 answers, no speed measured | with process names alone no model was reliable; with the process tree and command lines Claude Opus 5.5 had 8 of 9 situations right in all five tries, Sonnet 5.5 had 6, Haiku 5.5 had 4, and two simple rules 4 each | `_dev/research/jioh/llm-priority-tests/README.md` |
+| 2026-12-17 | four open decision models on the same nine situations | none solved the task: 0 or 1 of 9 | `_dev/research/jioh/decision-model-tests/README.md` |
+| 2026-12-17 | on real Linux, one CPU: an LLM's CPU weights, applied as the programs started, against the whole-app focus rule and the CachyOS catalogue, in three situations chosen where a simple rule should fail | the share of the harm removed, medians of five: in the first situation the LLM 75 %, the whole-app focus rule −11 %, the catalogue 0 %; in the third 78 %, −1 % and 56 %, and a rule on how a job was started 101 %; the second had no verdict | `_dev/research/jioh/llm-priority-speed/README.md` |
+| 2026-12-29 | the wording of the two LLM conditions, tried in two rounds on nine situations outside the dataset | right answers of 36, first wording to second: Claude Haiku 5.5 24 to 24, Sonnet 5.6 32 to 34, Opus 5.6 31 to 31; the second was taken, by a way of counting chosen after the results were seen | `daemon/llm-conditions.md` §8 |
+| 2026-12-31 | the three rule conditions run by the daemon on 54 files that hold the dataset's twenty job entries, each job's processes read from the schedule against its label; no simulator | the combined rule puts no entry on the side against its label; the CachyOS catalogue lowers a `7z` archive the user typed and raises the module build a timer's upgrade starts, and gives a shell nice −4, so that every other job typed in one starts at −4; the whole-app focus rule lowers no job that can be put off | `_dev/research/jioh/task-14.12-the-docs/rule-vs-labels/README.md` |
+
+The direction of the claim was worded after the measurement of 2026-12-17 and the run of 2026-12-31 were seen. That the combined rule is a reference and not a condition the claim is against was decided on the run of 2026-12-31.
+
+## 6. What is not claimed
+
+Each limit below bounds the claim or one of the five questions. It is stated in full in the document named, and only named here.
+
+### The machine
+
+- **One CPU.** The simulator models one CPU of a Linux machine; a result on several cores is not claimed from it (`data-contracts.md` §7).
+- **Linux without grouping.** The simulated machine has autogrouping off and divides no CPU by cgroup, and the Linux default is that machine with nothing set. On a desktop with autogrouping on, a nice value acts inside a session only, and the harm and every condition's effect may differ (`data-contracts.md` §7).
+- **The EEVDF the simulator models.** Which of the mechanisms of Linux v7.0's EEVDF the simulator leaves out is 인경민's to state and is open; each one left out bounds every number of a run (`data-contracts.md` §7; `simulator/simulator-guide.md`).
+- **A nice value belongs to a process.** An application of one process is not divided inside, by any condition (`data-contracts.md` §7).
+- **What the LLM consumes is not measured.** An answer is a delay and takes no CPU of the simulated machine (`data-contracts.md` §7).
+
+### What is shown
+
+- **One recorded desktop, joined to measurements of another machine.** The names, command lines and parents are those of a desktop recorded on arm64, and the threads those of measurements on x86-64 (`data-contracts.md` §4).
+- **What the snapshot does not carry.** Neither the LLM nor a rule is shown a process's controlling terminal, its cgroup, the path of its executable, its CPU usage or the values the daemon set earlier (`data-contracts.md` §5).
+- **A start the snapshot does not show.** A backup the user starts from Déjà Dup's window already open starts with no listed process: the list before the button is pressed and after it is the same, and the focus alone differs. 310 situations hold this job, 81 of them among the 1,321 (`workload/building-plan.md`).
+
+### The labels
+
+- **Two sentences of one source, and two design clauses.** The labels rest on `systemd.special(7)`; its use on a system service and on a task a program runs on its own with no service are design, and that a run whose start may be delayed may also be slowed is an inference (`workload/ground-truth-criteria.md` §6).
+
+### The dataset
+
+- **How often a situation occurs is not stated.** Every combination the rule admits is a file once; no number is formed over shapes, and none stands for a desktop's day (`workload/building-plan.md`; `harness/metrics.md` §10).
+- **These applications and these jobs.** No interval, test or p-value is formed over situations, and a shape's number does not speak for an application or a job outside the set (`harness/metrics.md` §10).
+- **No game.** The game and Steam are not in the lists; they are work for real Linux (`workload/building-plan.md`).
+- **Work that is not in the files.** The session's processes do no work, and the drawing of a terminal and of VS Code's built-in terminal, for a job other than the build, is left out (`workload/building-plan.md`; `data-contracts.md` §4).
+- **Two jobs that give way already.** The index and the scheduled backup run in `SCHED_IDLE` of their own under the Linux default. In 363 of the 1,321 situations every job that can be put off is one of the two — 320 of the 1,056 with an application, one waited-for job and one that can be put off; 19 of the 65 with no application; 16 of the 48 with an application and one job that can be put off; 8 of the 152 with an application and two — and in those no condition can lower the job further (`workload/building-plan.md`).
+- **One file, one seed.** A situation is drawn once, where the repeats of a job's measurement differ in CPU total by ±0.28 % to ±4.04 %: "equal or better" is read of one draw (`workload/building-plan.md`).
+- **The 9.1 s of focus.** How long the focus stays on the window a job is started in, which the whole-app focus rule follows, is a median observed of office work on Windows in a laboratory (`workload/building-plan.md`).
+
+### The conditions the LLM is set beside
+
+- **The catalogue's nice value and policy alone.** Of a rule of the CachyOS catalogue the schedule carries those two; its I/O class, its latency nice and its cgroup fields have no part in a run. The condition applies a rule at once, where ananicy-cpp takes up to about half a second (`daemon/catalogue-and-ground-truth-conditions.md`).
+- **A rule answers with no delay, and is taken at its best.** A rule's value takes effect at the instant of the question, where the LLM of the claim is applied after the time its answer took; and the whole-app focus rule's value is, work by work, that of the best of its four settings, an upper bound no one setting need reach (`daemon/combined-rule.md` §1; `harness/metrics.md` §7.2).
+- **The combined rule is a reference.** It reads one process, its ancestors and the focus; no clause pairs two programs, and which run of a daemon the user asked for is not read. The dataset holds no job at which its reading parts from the label, so that a language model reads what a rule a person wrote does not is not tested here (`daemon/combined-rule.md` §11).
+- **The ground-truth condition is no upper bound.** It lowers and raises nothing (`daemon/catalogue-and-ground-truth-conditions.md`).
+
+### The LLM conditions
+
+- **The wording was taken on a count chosen afterwards.** The second wording was accepted by a way of counting chosen after its results were seen, on nine situations whose key parts from the criteria in three (`daemon/llm-conditions.md` §8).
+- **The time of an answer.** The time an answer took is one measurement, of one day's route to the API (`daemon/llm-conditions.md`).
+- **The askings.** The same snapshot met again is the same question with the same answer; the askings are given by their least, median and greatest, with no interval (`daemon/llm-conditions.md` §7; `harness/metrics.md` §7.5).
+
+### The measures
+
+- **What is measured of a work.** The response of an application is the wait from an input to the start of its service, not what the user sees; a pointer-driven application's values hold its own redraws; a late frame of mpv is replayed where the real player would drop it; the video call is measured by its audio cycle; and a late cycle is not by itself a gap heard or a frame dropped (`harness/metrics.md` §4).
+- **The solo run is design.** The run a work is compared with is derived from the same file (`harness/metrics.md` §5).
+
+### The work
+
+- **One person makes and measures.** The dataset, the ground-truth criteria, the two rules, the wording of the LLM conditions and the measures are 인지오's. The defence is the order of fixing: the criteria and the rules before the dataset was built (`workload/ground-truth-criteria.md`; `daemon/combined-rule.md` §10), the wording and the measures before any run (`daemon/llm-conditions.md` §8; `harness/metrics.md` §11). No rule and no label written by a person outside the work was compared.
+- **That the result is worth deploying.** How often the shapes occur on a real desktop, whether a result carries to another machine, and what the LLM costs — its price, its CPU, and sending a machine's process tree with every command line to a remote API — are three claims the experiment supports none of (`daemon/llm-conditions.md`).

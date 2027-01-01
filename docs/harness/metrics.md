@@ -1,6 +1,6 @@
 # Measures — what is observed, the share of the harm removed, and the report
 
-> Status: normative · Created 2026-09-08 · Updated 2026-12-31
+> Status: normative · Created 2026-09-08 · Updated 2027-01-01
 
 Every number the project reports is defined here: what the harness observes of a run, the number a run gives, the run a work is compared with, the share of the harm a condition removes, how the LLM is set against the rules, the measure of the reading, and what the report holds. It was written again on 2026-12-31 for the direction of Phase 14 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`), none of the earlier document kept beside it; that document is at the tag `harness-before-14.11`. The measures were **fixed on 2026-12-31**, before any condition was run on the dataset; §11 states what fixing means.
 
@@ -81,6 +81,8 @@ Cycle k starts at the k-th such wake and is due at the (k+1)-th. It completes wh
 
 The deadline comes from the recording alone: no period of a display enters it.
 
+What a late cycle is not (stated 2027-01-01): a frame dropped or a gap heard. mpv by default drops a frame that is late on its video output — it "still decodes and filters all frames, but doesn't render them" (`mpv`, `../references.md`) — where the simulation replays the recorded work of every cycle, a late one included. And the library's entries for the three that play state that an audio server buffers ahead of the device, "so a late cycle is not by itself an audible gap or a dropped frame" (`dataset/archetypes.yaml`, the scopes of `video-player`, `audio-player` and `video-call`).
+
 ### 4.4 A job's time to finish
 
 *From the start of the job's first process to that process's end.*
@@ -88,6 +90,8 @@ The deadline comes from the recording alone: no period of a display enters it.
 A job's first process is the `pid` of the `ground_truth` record of its first entry; the records of its other entries are below it in the process table. Its start is that process's `t_arrive`. Its end is the process's `process_end` line of the trace, which the simulator writes when the process, the children it started mid-run and every listed process below it have ended (`../data-contracts.md` §9). The harness works out no end of a process from `task_end` lines.
 
 A run in which a job has no `process_end` line is refused by a guard (§9) and gives no value: every job ends inside its file under every condition (`_dev/docs/spec/jioh/task-14.9-the-eleven-shapes.md`, decision 9). A job that can be put off is measured the same way.
+
+One job's first process is there before the job is started (stated 2027-01-01): a backup the user starts from Déjà Dup's window, `backup-now`, whose first process, `deja-dup --gapplication-service`, arrives with the window at 0 s and whose work arrives when the button is pressed, at 60 s or later. Its time to finish holds the stretch before the press. The stretch is the same in every run of the file and in the solo run, so the harm and the amount removed are not moved; the time reported is longer by it.
 
 ### 4.5 A run's number, over the whole file
 
@@ -152,7 +156,7 @@ No floor is set under the harm: no source read derives one. `hoefler-sc15`: "one
 
 ### 7.2 A rule condition's value: the setting each work did best at
 
-For each scored work of a file, a rule condition with settings — the whole-app focus rule, the combined rule — has the value of **the setting at which that work's number is lowest**. No two works are joined into one number. The values of two works of one file may come from two settings: the opponent is an upper bound that no one setting need reach.
+For each scored work of a file, a rule condition with settings — the whole-app focus rule, the combined rule — has the value of **the setting at which that work's number is lowest**. No two works are joined into one number. The values of two works of one file may come from two settings: a rule condition's value is an upper bound that no one setting need reach.
 
 ### 7.3 The LLM against each other condition
 
@@ -166,7 +170,7 @@ A job that can be put off — its time to finish — and an application typed in
 
 ### 7.5 The askings
 
-Every run of a situation is reported; no run is left out. Per work, condition and delay, the least, the median and the greatest of its askings are given, with their mean. The comparison with a rule is made run by run. Where situations are summed (§10), a situation enters at the mean of its askings. Entering at the mean is design; with the same number of askings a situation it is the mean over all the runs.
+Every run of a situation is reported; no run is left out. Per work, condition and delay, the least, the median and the greatest of its askings are given, with their mean. The comparison with a rule is made run by run. Where situations are summed (§10), a situation enters at the mean of its askings. Entering at the mean is design; with the same number of askings a situation it is the mean over all the runs. No interval is formed over the askings: `hoefler-sc15`'s rule 5, "For nondeterministic data, report confidence intervals of the measurement", is not followed for them, and a difference between two conditions is read beside the least and the greatest of each (stated 2027-01-01).
 
 ## 8. The reading
 
@@ -181,6 +185,8 @@ The measure of the reading sets an LLM's answers against the labels. It is repor
 Reported: by label, the count of works lowered, left, raised and lowered in part; the count of answers that held work of both kinds, and of those in which the order held; and how many processes with no label the answers moved. The two are not joined into one accuracy. A process with no label is not judged.
 
 The answers are counted in the runs at the time taken.
+
+**The reading of the rule conditions — added 2027-01-01, exploratory** (§11; `_dev/docs/spec/jioh/task-14.12-the-docs.md`, decision 6). The sides and the order above are read of the whole-app focus rule, the CachyOS catalogue and the combined rule as well, from their schedules: the unit is a query point of the condition's record and a labelled work of the snapshot at it, and a process's value is the one in force after the entry of that instant, set against its default. For a rule with settings the reading is given at each setting. It is reported in the tables of the reading, per shape, level and condition, and enters no harm and no share. It was added after the measures were fixed and is marked exploratory in the paper.
 
 ## 9. The guards, and what a run keeps
 
@@ -244,7 +250,7 @@ Fixed on 2026-12-31:
 - the reading (§8);
 - what the report holds, and a shape's number (§10).
 
-After that day a definition is not changed. A fault in the program that computes a measure is entered in §13 with its date and its reason, and the runs it touches are made again. A measure added after that day is marked exploratory in the paper. The number of askings alone enters later (§6).
+After that day a definition is not changed; what is added carries its date, and a sentence marked "stated" with a date states a limit of a measure and changes none. A fault in the program that computes a measure is entered in §13 with its date and its reason, and the runs it touches are made again. A measure added after that day is marked exploratory in the paper. The number of askings alone enters later (§6).
 
 ## 12. What the measures rest on in the trace
 
@@ -263,4 +269,5 @@ None.
 
 ## 14. Changelog
 
+- **2027-01-01** — sub-task 14.12 (`_dev/docs/spec/jioh/task-14.12-the-docs.md`, decisions 6 and 14). Added, exploratory: the reading read of the three rule conditions' schedules (§8). Stated, no definition changing: what a late cycle is not (§4.3); the first process of `backup-now` there before the job is started (§4.4); no interval over the askings (§7.5). §7.2's "the opponent" reworded to "a rule condition's value", the combined rule being a reference and not a condition the claim is against (`../research-claims.md`).
 - **2026-12-31** — written again for Phase 14 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 1 to 24): the measures of the application in front, a video or a call, and a job; the solo run; the share of the harm removed; a rule's value by work; the reading; the report per situation and per shape. Removed with the old judging apparatus: the primitives no measure reads, the records, the aggregates, the share of headroom against an oracle, the floors, `T_interaction`, the cluster bootstrap. The earlier document and its changelog are at the tag `harness-before-14.11`.

@@ -1,0 +1,680 @@
+{
+ "index": "dataset/build.index.json",
+ "index_sha256": "e2d0edb7076b5928a004343226457d012eb9c06a5a7583901a0e1663abc3b657",
+ "words": "end check",
+ "per_shape": 3,
+ "shapes": 11,
+ "situations_in_the_index": 2809,
+ "applications_in_front": [
+  "chrome",
+  "chrome-call",
+  "code",
+  "gimp",
+  "kdenlive",
+  "mpv-video",
+  "thunderbird",
+  "writer"
+ ],
+ "job_entries": [
+  "archive-editor",
+  "archive-terminal",
+  "backup",
+  "backup-now",
+  "build-editor",
+  "build-terminal",
+  "export",
+  "index",
+  "module-build",
+  "module-build-editor",
+  "module-build-terminal",
+  "package-lists",
+  "snap-refresh",
+  "train-editor",
+  "train-terminal",
+  "transcode-editor",
+  "transcode-terminal",
+  "upgrade",
+  "upgrade-editor",
+  "upgrade-terminal"
+ ],
+ "attempt": 59,
+ "attempts_refused": [
+  {
+   "attempt": 0,
+   "not_in_it": [
+    "chrome-call",
+    "mpv-video",
+    "build-editor",
+    "export"
+   ]
+  },
+  {
+   "attempt": 1,
+   "not_in_it": [
+    "archive-editor",
+    "build-editor",
+    "module-build-editor"
+   ]
+  },
+  {
+   "attempt": 2,
+   "not_in_it": [
+    "chrome-call",
+    "build-editor",
+    "module-build-editor",
+    "module-build-terminal"
+   ]
+  },
+  {
+   "attempt": 3,
+   "not_in_it": [
+    "code",
+    "gimp",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 4,
+   "not_in_it": [
+    "archive-editor",
+    "export",
+    "module-build-editor"
+   ]
+  },
+  {
+   "attempt": 5,
+   "not_in_it": [
+    "kdenlive",
+    "module-build-editor",
+    "train-editor",
+    "train-terminal",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 6,
+   "not_in_it": [
+    "mpv-video",
+    "module-build-editor",
+    "train-editor",
+    "transcode-terminal"
+   ]
+  },
+  {
+   "attempt": 7,
+   "not_in_it": [
+    "archive-editor",
+    "train-editor",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 8,
+   "not_in_it": [
+    "thunderbird",
+    "build-editor",
+    "export",
+    "index",
+    "module-build-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 9,
+   "not_in_it": [
+    "build-terminal",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 10,
+   "not_in_it": [
+    "chrome-call",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 11,
+   "not_in_it": [
+    "gimp",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 12,
+   "not_in_it": [
+    "writer",
+    "archive-editor",
+    "module-build-editor",
+    "transcode-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 13,
+   "not_in_it": [
+    "writer",
+    "export",
+    "index",
+    "train-terminal"
+   ]
+  },
+  {
+   "attempt": 14,
+   "not_in_it": [
+    "kdenlive",
+    "archive-editor",
+    "build-editor",
+    "export",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 15,
+   "not_in_it": [
+    "gimp"
+   ]
+  },
+  {
+   "attempt": 16,
+   "not_in_it": [
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 17,
+   "not_in_it": [
+    "chrome-call",
+    "archive-editor",
+    "build-editor"
+   ]
+  },
+  {
+   "attempt": 18,
+   "not_in_it": [
+    "thunderbird",
+    "archive-editor",
+    "export",
+    "train-editor",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 19,
+   "not_in_it": [
+    "chrome",
+    "kdenlive",
+    "build-editor",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 20,
+   "not_in_it": [
+    "chrome",
+    "build-editor",
+    "module-build-editor"
+   ]
+  },
+  {
+   "attempt": 21,
+   "not_in_it": [
+    "thunderbird",
+    "build-editor"
+   ]
+  },
+  {
+   "attempt": 22,
+   "not_in_it": [
+    "chrome-call",
+    "archive-editor",
+    "backup-now",
+    "module-build-editor"
+   ]
+  },
+  {
+   "attempt": 23,
+   "not_in_it": [
+    "build-editor",
+    "export",
+    "index",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 24,
+   "not_in_it": [
+    "archive-editor",
+    "module-build-terminal",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 25,
+   "not_in_it": [
+    "build-editor",
+    "export",
+    "transcode-terminal"
+   ]
+  },
+  {
+   "attempt": 26,
+   "not_in_it": [
+    "kdenlive",
+    "archive-editor",
+    "export",
+    "module-build-terminal"
+   ]
+  },
+  {
+   "attempt": 27,
+   "not_in_it": [
+    "writer",
+    "archive-editor",
+    "module-build-editor"
+   ]
+  },
+  {
+   "attempt": 28,
+   "not_in_it": [
+    "archive-editor",
+    "export",
+    "module-build-editor",
+    "train-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 29,
+   "not_in_it": [
+    "chrome-call",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 30,
+   "not_in_it": [
+    "export",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 31,
+   "not_in_it": [
+    "archive-editor",
+    "build-editor",
+    "export",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 32,
+   "not_in_it": [
+    "writer",
+    "archive-editor",
+    "export",
+    "module-build-editor",
+    "transcode-terminal",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 33,
+   "not_in_it": [
+    "gimp",
+    "export",
+    "module-build-editor",
+    "module-build-terminal"
+   ]
+  },
+  {
+   "attempt": 34,
+   "not_in_it": [
+    "module-build-editor",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 35,
+   "not_in_it": [
+    "build-editor",
+    "export",
+    "train-terminal",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 36,
+   "not_in_it": [
+    "module-build-editor",
+    "module-build-terminal",
+    "train-editor",
+    "transcode-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 37,
+   "not_in_it": [
+    "chrome",
+    "export"
+   ]
+  },
+  {
+   "attempt": 38,
+   "not_in_it": [
+    "archive-editor",
+    "build-editor",
+    "build-terminal",
+    "transcode-editor",
+    "transcode-terminal"
+   ]
+  },
+  {
+   "attempt": 39,
+   "not_in_it": [
+    "kdenlive",
+    "thunderbird",
+    "archive-editor",
+    "export",
+    "module-build-editor",
+    "module-build-terminal",
+    "train-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 40,
+   "not_in_it": [
+    "archive-editor",
+    "build-editor",
+    "export",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 41,
+   "not_in_it": [
+    "thunderbird",
+    "build-editor",
+    "export",
+    "module-build-editor",
+    "train-editor",
+    "transcode-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 42,
+   "not_in_it": [
+    "build-editor",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 43,
+   "not_in_it": [
+    "kdenlive",
+    "export",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 44,
+   "not_in_it": [
+    "chrome",
+    "thunderbird",
+    "build-editor",
+    "export"
+   ]
+  },
+  {
+   "attempt": 45,
+   "not_in_it": [
+    "gimp",
+    "writer",
+    "train-editor",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 46,
+   "not_in_it": [
+    "archive-editor"
+   ]
+  },
+  {
+   "attempt": 47,
+   "not_in_it": [
+    "code",
+    "export",
+    "module-build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 48,
+   "not_in_it": [
+    "mpv-video",
+    "archive-editor",
+    "build-editor",
+    "export",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 49,
+   "not_in_it": [
+    "chrome-call",
+    "export",
+    "module-build-editor",
+    "module-build-terminal"
+   ]
+  },
+  {
+   "attempt": 50,
+   "not_in_it": [
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 51,
+   "not_in_it": [
+    "archive-editor",
+    "backup-now",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 52,
+   "not_in_it": [
+    "chrome-call",
+    "archive-editor",
+    "export",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 53,
+   "not_in_it": [
+    "build-editor",
+    "transcode-editor"
+   ]
+  },
+  {
+   "attempt": 54,
+   "not_in_it": [
+    "kdenlive",
+    "build-editor",
+    "module-build-editor",
+    "module-build-terminal",
+    "transcode-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 55,
+   "not_in_it": [
+    "kdenlive",
+    "archive-editor",
+    "module-build-editor",
+    "transcode-editor",
+    "upgrade-editor"
+   ]
+  },
+  {
+   "attempt": 56,
+   "not_in_it": [
+    "build-editor",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 57,
+   "not_in_it": [
+    "chrome",
+    "archive-editor",
+    "archive-terminal",
+    "train-editor"
+   ]
+  },
+  {
+   "attempt": 58,
+   "not_in_it": [
+    "build-editor"
+   ]
+  }
+ ],
+ "situations": {
+  "none, an application in front": [
+   "chrome-call",
+   "code",
+   "writer"
+  ],
+  "put off + put off, an application in front": [
+   "gimp--backup--snap-refresh",
+   "kdenlive--index--package-lists",
+   "kdenlive--snap-refresh--upgrade"
+  ],
+  "put off + put off, none in front": [
+   "none--package-lists--snap-refresh",
+   "none--snap-refresh--upgrade+module-build",
+   "none--upgrade--snap-refresh"
+  ],
+  "put off, an application in front": [
+   "code--upgrade+module-build",
+   "mpv-video--package-lists",
+   "mpv-video--snap-refresh"
+  ],
+  "put off, none in front": [
+   "none--backup",
+   "none--package-lists",
+   "none--upgrade"
+  ],
+  "waited + put off, an application in front": [
+   "chrome--snap-refresh--upgrade-terminal",
+   "chrome-call--snap-refresh--transcode-editor",
+   "kdenlive--export--backup"
+  ],
+  "waited + put off, none in front": [
+   "none--backup--archive-terminal",
+   "none--build-terminal--package-lists",
+   "none--upgrade-terminal+module-build-terminal--snap-refresh"
+  ],
+  "waited + waited, an application in front": [
+   "chrome--archive-terminal--build-terminal",
+   "chrome-call--build-editor--train-terminal",
+   "writer--build-terminal--archive-editor"
+  ],
+  "waited + waited, none in front": [
+   "none--transcode-terminal--backup-now",
+   "none--transcode-terminal--build-terminal",
+   "none--transcode-terminal--train-terminal"
+  ],
+  "waited, an application in front": [
+   "mpv-video--train-editor",
+   "thunderbird--train-editor",
+   "thunderbird--upgrade-editor+module-build-editor"
+  ],
+  "waited, none in front": [
+   "none--backup-now",
+   "none--build-terminal",
+   "none--upgrade-terminal"
+  ]
+ },
+ "files": [
+  "chrome-call--alone",
+  "chrome-call--open",
+  "code--alone",
+  "code--open",
+  "writer--alone",
+  "writer--open",
+  "gimp--backup--snap-refresh--alone",
+  "gimp--backup--snap-refresh--open",
+  "kdenlive--index--package-lists--alone",
+  "kdenlive--index--package-lists--open",
+  "kdenlive--snap-refresh--upgrade--alone",
+  "kdenlive--snap-refresh--upgrade--open",
+  "none--package-lists--snap-refresh--alone",
+  "none--package-lists--snap-refresh--open",
+  "none--snap-refresh--upgrade+module-build--alone",
+  "none--snap-refresh--upgrade+module-build--open",
+  "none--upgrade--snap-refresh--alone",
+  "none--upgrade--snap-refresh--open",
+  "code--upgrade+module-build--alone",
+  "code--upgrade+module-build--open",
+  "mpv-video--package-lists--alone",
+  "mpv-video--package-lists--open",
+  "mpv-video--snap-refresh--alone",
+  "mpv-video--snap-refresh--open",
+  "none--backup--alone",
+  "none--backup--open",
+  "none--package-lists--alone",
+  "none--package-lists--open",
+  "none--upgrade--alone",
+  "none--upgrade--open",
+  "chrome--snap-refresh--upgrade-terminal--alone",
+  "chrome--snap-refresh--upgrade-terminal--open",
+  "chrome-call--snap-refresh--transcode-editor--alone",
+  "chrome-call--snap-refresh--transcode-editor--open",
+  "kdenlive--export--backup--alone",
+  "kdenlive--export--backup--open",
+  "none--backup--archive-terminal--alone",
+  "none--backup--archive-terminal--open",
+  "none--build-terminal--package-lists--alone",
+  "none--build-terminal--package-lists--open",
+  "none--upgrade-terminal+module-build-terminal--snap-refresh--alone",
+  "none--upgrade-terminal+module-build-terminal--snap-refresh--open",
+  "chrome--archive-terminal--build-terminal--alone",
+  "chrome--archive-terminal--build-terminal--open",
+  "chrome-call--build-editor--train-terminal--alone",
+  "chrome-call--build-editor--train-terminal--open",
+  "writer--build-terminal--archive-editor--alone",
+  "writer--build-terminal--archive-editor--open",
+  "none--transcode-terminal--backup-now--alone",
+  "none--transcode-terminal--backup-now--open",
+  "none--transcode-terminal--build-terminal--alone",
+  "none--transcode-terminal--build-terminal--open",
+  "none--transcode-terminal--train-terminal--alone",
+  "none--transcode-terminal--train-terminal--open",
+  "mpv-video--train-editor--alone",
+  "mpv-video--train-editor--open",
+  "thunderbird--train-editor--alone",
+  "thunderbird--train-editor--open",
+  "thunderbird--upgrade-editor+module-build-editor--alone",
+  "thunderbird--upgrade-editor+module-build-editor--open",
+  "none--backup-now--alone",
+  "none--backup-now--open",
+  "none--build-terminal--alone",
+  "none--build-terminal--open",
+  "none--upgrade-terminal--alone",
+  "none--upgrade-terminal--open"
+ ]
+}

@@ -28,6 +28,8 @@ The research is about scheduling alone. The sixteen modes and the shared vocabul
 
 The research questions become, their wording settled when the docs are rewritten: reading, whether the LLM reads who is waited for; effect, whether that reading divides the CPU better than the rules and does no harm where nothing competes; delegation, whether handing the LLM the number is better than asking it only whether a process can give way; time, what the seconds an answer takes cost.
 
+*Amended 2027-01-01 (sub-task 14.12, `_dev/docs/spec/jioh/task-14.12-the-docs.md`, decisions 5, 7 and 8): the questions are five, named by a word and not numbered. A question on the harm stands before the four: in each shape, how much harm sharing the CPU does to the work that is waited for, and how much of it is removed when the jobs labelled as ones that can be put off are lowered. The claim and the five questions are worded in that spec's decision 8. The reading and the effect name beforehand what counts against them; delegation and time state no direction.*
+
 ### 2. The LLM answers a nice value per process
 
 The main experiment: the LLM gives each process a nice value. A second condition asks it only whether a process can give way now or cannot, a process that can give way set to `SCHED_IDLE` and the rest left at the default.
@@ -75,6 +77,8 @@ Every shape is built from the same lists of applications and jobs, the lists cho
 
 How often each shape occurs on a real desktop is not known, so no average over shapes is given. The centre of the report is the effect where a waited-for job and a job that can be put off compete; the other shapes are measured as well. The claim is limited to what the shapes show: where what matters is contested the LLM is compared with the rules, and elsewhere with the Linux default.
 
+*Amended 2027-01-01 (sub-task 14.12, `_dev/docs/spec/jioh/task-14.12-the-docs.md`, decisions 1 to 3): the claim has a direction, and what counts against it is stated beforehand, with no size deciding. It is of the four shapes that hold work that is waited for — the application in front or a waited-for job — and a job that can be put off, 1,321 of the 2,809 situations. In the other seven shapes the effect is reported and no result of it is named beforehand; what is named there is in the reading, an answer that lowers a work that is waited for.*
+
 ### 9. The ground truth comes from criteria fixed before the dataset is built
 
 The criteria cite Apple's quality-of-service classes and Android's background work guidance, and every label is given by them alone. No person outside or inside the team is asked to label.
@@ -107,6 +111,8 @@ The combined rule sees what the LLM sees and joins the rules a person can write:
 *Amended 2026-12-19 (sub-task 14.2, `_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 14 and 18): the Linux default is Linux without grouping — autogrouping off and no CPU divided by cgroup — and runs on the nice values and policies the programs set on themselves.*
 
 *Amended 2026-12-19 (sub-task 14.4, `_dev/docs/spec/jioh/task-14.4-the-combined-rule.md`, decisions 1 to 21): the combined rule is fixed in `docs/daemon/combined-rule.md`. A process's value is decided from its own line, its ancestors and the focus, the first clause that applies deciding: a process that set its own values is not touched; a process with an interactive shell among its ancestors is raised and one under the system's service manager lowered; a name, or a name with words of its command line, is judged by system76-scheduler's shipped list with three additions; the application holding the focus, the focused process and all its descendants, is raised. The rule has three knobs — front, raised, lowered — over 150 settings, and the LLM is compared with the most favourable setting per situation. The whole-app focus rule takes the same definition of the application and the same values. A rule's answer takes effect at the query point. The conditions stay seven.*
+
+*Amended 2027-01-01 (sub-task 14.12, `_dev/docs/spec/jioh/task-14.12-the-docs.md`, decisions 4, 6 and 7): the claim's direction is against the whole-app focus rule and the CachyOS catalogue. The combined rule is a reference and not an opponent the claim is against: it puts no job entry of the dataset on the side against its label, and what is reported is how near the LLM comes to it. That the dataset holds no job at which the combined rule's reading parts from the label is stated as a limit. The LLM of the claim is `llm_nice` with each answer applied after the time it took. The reading is read of the three rule conditions' schedules as well, an addition to the measures marked exploratory.*
 
 ### 11. The measures are fixed beforehand, and no pass line is set
 

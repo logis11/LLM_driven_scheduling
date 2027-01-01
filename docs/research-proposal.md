@@ -167,8 +167,9 @@ The limits are stated in `research-claims.md` §6, each with the document that o
 
 | Step | What |
 |---|---|
-| the end check (sub-task 14.13) | a few situations of each shape run end to end under all seven conditions on 인경민's simulator; how many times the model is asked in the main experiment fixed there; whether all 5,618 files can be run, and if not, the part that is run drawn by seed before any condition is run; whether the combined rule's 150 settings can be run, and if not, the 27 named beforehand (`daemon/combined-rule.md` §7) |
-| the simulator beside real Linux (sub-task 14.14) | the same situations on a real machine set as the simulator assumes; the EEVDF mechanisms the simulator does not model stated; the game and Steam, which are not in the lists |
+| the end check on the mock simulator (sub-task 14.13) | three situations of each shape, drawn once by a seed before any condition is run, both files of each, run end to end under all seven conditions on the harness's mock simulator, no value of which is a result: what of the end check does not rest on the simulator's values |
+| the end check on the EEVDF simulator (sub-task 14.14) | the same files on 인경민's simulator; how many times the model is asked in the main experiment fixed there; whether all 5,618 files can be run, and if not, the part that is run drawn by seed before any condition is run; whether the combined rule's 150 settings can be run, and if not, the 27 named beforehand (`daemon/combined-rule.md` §7) |
+| the simulator beside real Linux (sub-task 14.15) | the same situations on a real machine set as the simulator assumes; the EEVDF mechanisms the simulator does not model stated; the game and Steam, which are not in the lists |
 | the main experiment | the files under every condition; which model or models the result is reported on is not yet chosen |
 | at the paper's completion | a result on several cores, on real Linux |
 

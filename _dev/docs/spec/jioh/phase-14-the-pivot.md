@@ -18,6 +18,8 @@ Out of scope: the main experiment; the choice of the model or models the main re
 
 *Renumbered 2026-12-20 (sub-tasks 14.5 to 14.8, `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 1): the sub-task of the dataset's material, 14.5, is four — 14.5 the desktop record, 14.6 the lists, 14.7 the compiler, 14.8 the new measurements — and the sub-tasks after it move: the eleven shapes 14.9, the daemon 14.10, the harness 14.11, the docs 14.12, the end check 14.13, the simulator compared with real Linux 14.14. Commit messages before that date carry the old numbers, 14.6 to 14.11.*
 
+*Renumbered 2027-01-01 (sub-task 14.13, `_dev/docs/spec/jioh/task-14.13-the-end-check-on-the-mock-simulator.md`, decisions 1 and 2): the end check is two sub-tasks — 14.13 the end check on the mock simulator, what does not rest on the simulator's values, and 14.14 the end check on the EEVDF simulator — and the simulator compared with real Linux is 14.15. Commit messages and the specs of the sub-tasks before that date carry the old numbers, 14.13 and 14.14.*
+
 ## Locked decisions
 
 ### 1. The paper is about dividing the CPU

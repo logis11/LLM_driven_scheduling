@@ -1507,7 +1507,7 @@ entry의 `validation_stats`는 출처를 사람이 읽을 수 있게 펼칩니�
 
 이 조각은 7개의 백그라운드 캠페인, Chrome 탭 캠페인, launch 캠페인, Kdenlive 유휴 캠페인, 숨은 renderer 캠페인, span probe, 세션 옆 업그레이드 탐침을 돌렸습니다(9.2절의 release 표). 결정 수가 많은 이유는 timeline 하나하나가 여러 entry와 크기를 묶고, 각 크기를 측정으로 바꿀 때마다 파일 길이와 짝과 판정이 따라 움직였기 때문입니다.
 
-> **열린 자리.** 9.10의 검색이 동시 출현과 전환 빈도의 Linux 관찰을 찾지 못한 결과, 자연스러운 생성기(naturalistic generator, 실제 사용 분포에서 timeline을 뽑는 것)는 backlog에 남았습니다. TODO의 backlog 줄: "its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find." 이 자리를 채울 출처가 나타나기 전에는 시작되지 않습니다.
+> **열린 자리.** 9.10의 검색이 동시 출현과 전환 빈도의 Linux 관찰을 찾지 못한 결과, 자연스러운 생성기(naturalistic generator, 실제 사용 분포에서 timeline을 뽑는 것)는 backlog에 남았습니다. 당시 TODO의 backlog 줄: "its prerequisite is a source for Linux-desktop co-occurrence and transition frequency, which 9.10's search did not find." 지금 backlog의 그 항목은 shape와 조합이 실제 desktop에서 얼마나 자주 나타나는지를 알려 줄 출처를 기다립니다. 그 출처가 나타나기 전에는 시작되지 않습니다.
 
 ## 12.8 9.11 scheduler 쪽 상수 — 데이터셋에 닿는 부분
 

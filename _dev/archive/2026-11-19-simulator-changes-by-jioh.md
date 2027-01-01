@@ -1,7 +1,7 @@
 # 2026-11-19의 변동 사항 — 인지오가 simulator tree에서 바꾼 것
 
-> Status: memo · Created 2026-11-19 · Updated 2026-11-21
-> 열림 — 다시 build하고(`simulator@841dc81131cb`) 단계 AF를 읽는 일(§1의 1과 2). batch-class 메모 §7의 항목 5(§1의 3)는 그 메모가 열어 둬요. 담당 인경민.
+> Status: memo · Created 2026-11-19 · Updated 2027-01-01
+> 닫힘 — 2027-01-01에 인지오가 부탁을 거둬요. simulator는 EEVDF만 model하고(Phase 14 spec, decision 5), 읽어 달라고 한 단계 AF, 다시 build해 달라고 한 `simulator@841dc81131cb`는 그 전의 것이에요.
 > From 인지오 to 인경민.
 
 ## TL;DR

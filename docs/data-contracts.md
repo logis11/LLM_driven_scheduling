@@ -1,73 +1,77 @@
 # Data Contracts — every format in the project, with examples
-> Status: normative · Created 2026-08-28 · Updated 2026-12-31
+> Status: normative · Created 2026-08-28 · Updated 2027-01-01
 
-Everything the three of us build talks to everything else through data — a file one side writes and another side reads. Each such format is a **contract**: as long as both sides honor it, we can work independently and integration stays boring. This document lists every contract in the project, shows what each one looks like with examples — real where the dataset's files hold them (§2–§4), illustrative elsewhere — and explains every example in plain sentences. Same audience as `background-guide.md`: general CS knowledge is enough, no OS background needed.
+The dataset, the daemon, the simulator and the harness talk to one another through data: a file one of them writes and another reads. Each such format is a **contract**: while both sides hold to it, each can be built and tested alone. This document states every contract, shows each with an example and explains the example in plain sentences. An example of §2 to §4 is taken from the library or from the file it names, unless its text says it is illustrative; those of §5 to §11 are illustrative. General knowledge of computer science is enough to read it; `background-guide.md` gives the background. 인지오 makes the dataset, the daemon and the harness and owns the contracts; 인경민 makes the simulator.
 
-Some contracts are **frozen** — by the dataset tree and the code that enforces it (archetype, timeline, workload: the library, the lists and the rule are committed files; `make` composes and compiles every canonical workload file from them and pins each in the committed manifest, §4), or by ratified decision (the `cpu_scheduler` config schema in `recognition-vocabulary.md`, and the trace). The protocol contracts froze on 2026-09-06 (§14). The proposal and the driver table's format froze on 2026-09-07. Every contract in this document is now frozen. Frozen is not untouchable: changing a frozen contract is always possible, it just takes everyone's sign-off plus a changelog entry — so propose edits rather than deviating quietly.
+Every contract here is **frozen**: §13 states what a change takes, and §14 lists every change by its date. The dataset's are held by code as well: the library, the lists and the rule are committed files, and `make` composes and compiles every workload file from them and pins each in the committed manifest (§4).
 
-**The new direction (2026-12-19, §14).** The project changed direction in Phase 14: the LLM gives each process a nice value, and the simulator models one scheduler. Three parts of this document are written to that direction and frozen on 2026-12-19 by 인지오's decision (§13): the process table (§4), the process list (§5) and the schedule (§7). The daemon's record (§8) and the invocation (§11) were written to it on 2026-12-29 (§14). Every other section describes the project before the change — the modes, the proposal, the driver table — and is rewritten in 인지오's sub-task 14.12. Where the two disagree, the process table, §5 and §7 stand; §1's statement that the daemon finishes before any simulation starts is one such place (§5, rule 7).
+§6, the proposal, and §10, the driver table, were removed on 2027-01-01 and keep their numbers. The document as it stood before that date is at the tag `docs-before-14.12`.
 
 ---
 
 ## 1. How everything connects
 
-The single most important framing fact: **the simulator and the daemon never talk to each other at run time.** Both are offline programs that read files and write files. The daemon does all of its recognition work *before* any simulation happens, and hands the simulator a finished schedule of configurations. The whole experiment is a pipeline of files:
+**The simulator and the daemon never talk to each other at run time.** Each is a program that reads files and writes files. Neither starts the other: the harness's runner starts both, with a command line each (§11), and what one has to know of the other it reads from a file the other wrote.
 
 ```mermaid
 flowchart TB
-    subgraph COMPILE ["compile time — dataset/ (done)"]
-        A["archetypes<br/>(behavior library)"] --> W{{"wlc<br/>workload compiler"}}
-        T["lists + the rule<br/>(scenarios)"] --> W
-        W --> K["workload files<br/>(canonical JSON)"]
+    subgraph DATASET ["the dataset — dataset/"]
+        A["archetypes (§2)<br/>the behaviour library"] --> W{{"wlc<br/>the workload compiler"}}
+        T["timelines (§3)<br/>written by the rule from the lists"] --> W
+        W --> K["workload files (§4)"]
+        IX["index<br/>build.index.json"]
     end
 
-    K --> RF["run file<br/>(events only — no answers)"]
-    K --> VP["visible projection<br/>(names, counts, classes,<br/>pinned times, focus)"]
-    K -. "ground_truth" .-> D
+    K -->|"run file:<br/>events, process table, length"| S
+    K -->|"visible projection:<br/>process table, focus, length"| D
+    K -. "ground_truth,<br/>the ground-truth condition alone" .-> D
     K -. "ground_truth" .-> H
+    K -->|"length, process table,<br/>wakes, WAITs"| H
+    IX --> H
 
-    subgraph DAEMON ["daemon — one pass per workload × condition"]
-        D["telemetry → recognizer →<br/>proposal → validator → mapper"]
+    subgraph DAEMON ["the daemon — one file under one condition at one setting"]
+        D["snapshot (§5) →<br/>the condition's decision →<br/>the values that change"]
     end
-    VP --> D
-    D --> CS["config schedule"]
-    D --> RL["recognition log"]
+    D <--> ST["store of answers (§11)<br/>the two LLM conditions"]
+    D --> SC["schedule (§7)"]
+    D --> DR["the daemon's record (§8)"]
 
-    subgraph SIM ["simulator — one pass per workload × schedule"]
-        S["DES core + scheduler"]
-    end
-    RF --> S
-    CS --> S
-    S --> TR["trace"]
+    SC --> S["the simulator<br/>one file under one schedule"]
+    S --> TR["trace (§9)"]
+    TR -->|"process_end lines,<br/>the two LLM conditions"| D
 
-    TR --> H["harness<br/>metrics + plots"]
-    RL --> H
+    TR --> H["the harness<br/>measures and report"]
+    SC --> H
+    DR --> H
+    ST --> H
 ```
 
-Read it as one piece of data's life story:
+1. **The dataset.** The **archetype** library says how each kind of program uses the CPU. A **timeline** says which processes one file holds, when each starts and where the focus is; the rule writes it from the lists. **wlc**, the workload compiler, joins the two, makes every draw once, and writes the **workload file**: no program after it draws anything from the library.
+2. **The views.** The simulator and the daemon each have a loader of their own, which takes from the workload file what its program may see and drops the rest as it reads. The simulator takes the **run file**: the events, the process table and the file's length. The daemon takes the **visible projection**: the process table, the focus intervals and the file's length. The dataset writes no view.
+3. **The daemon** makes, at each query point, the **snapshot** — the listed processes running and the process holding the focus — and decides by one condition which processes' nice values or policies change. It writes the **schedule** for the simulator and its own **record** for the harness. Under the Linux default, the whole-app focus rule, the CachyOS catalogue, the combined rule and the ground truth it writes the schedule whole before the simulator is started. Under the two LLM conditions it has to know which processes have ended, which is an outcome of scheduling, so the daemon and the simulator take turns (§5, rule 7): the daemon adds an entry, the runner runs the simulator under the longer schedule, and the daemon reads the trace's `process_end` lines.
+4. **The simulator** takes the run file and a schedule and writes the **trace**: what every thread did, and when each listed process ended.
+5. **The harness** reads, after the run, the trace, the schedule, the daemon's record and the store of answers; of the workload file its length, its process table, its labels, the wakes, and the order of the WAITs in the threads it follows; and the dataset's index, for what the file holds. From these it computes every measure (`harness/metrics.md`).
 
-1. **Compile time** (already done, lives in `dataset/`): the **archetype** library says how each kind of program behaves, **timelines** say which processes are on stage when and what each moment truly means, and **wlc** — the workload compiler — combines them, rolls all the dice once, and writes **canonical workload files**. This half is finished and frozen; nobody re-runs it during experiments.
-2. Each consumer's **own loader** extracts its permitted **view** of the workload file — the dataset tree produces no views and knows nothing about its consumers: it provides the library, the timelines, the compiler and the manifests, from which the raw canonical files are built. The simulator's loader keeps the **run file** view (the events, stripped of the answer key) and discards everything else at the parse boundary; the daemon's loader keeps the **visible projection** view (just the process names, counts, pinned lifetimes, each task's declared scheduling class and its focus intervals). The information asymmetry is enforced by each loader discarding what its program may not see — structurally, at the boundary, so nothing downstream could branch on it even by accident.
-3. The **daemon** takes the visible projection and runs the whole recognition pipeline offline: it renders the projection into **telemetry** snapshots, feeds each one to a **recognizer** (the LLM, or one of the two name tables — `shipped_catalogue`, the CachyOS catalogue as ananicy-cpp applies it, and `strongest_name_table`, the strongest name table in that catalogue's design — or random; one per experimental condition; the oracle condition reads `ground_truth` instead of the projection), validates and clamps what comes back, maps it to scheduler settings, and writes two outputs: a **config schedule** (for the simulator) and a **recognition log** (for the grader).
-4. The **simulator** takes the run file plus a config schedule and plays the workload out under it, writing a **trace** of everything that happened.
-5. The **harness** reads traces and recognition logs after the fact and computes every metric and plot in the paper — comparing conditions, and comparing recognition logs against `ground_truth`.
+**Who sees the labels.** `ground_truth` reaches the ground-truth condition and the harness, the dotted lines above. The simulator drops it. The LLM and the three rules are never shown it: the snapshot they decide on is made from the visible projection, which does not hold it.
 
-The dotted lines are the deliberate cheat paths, and they are the experiment's core design: `ground_truth` reaches only the oracle recognizer and the grader. The simulator never sees it (the run file doesn't contain it); the LLM never sees it (the projection doesn't contain it).
-
-| # | Contract | Shape | Producer → Consumer | Status |
+| # | Contract | Shape | Writes → reads | Status |
 |---|---|---|---|---|
-| 1 | Archetype | YAML, `dataset/archetypes.yaml` | measurements/literature → wlc | **frozen** (v0.3) |
-| 2 | Timeline | YAML, written per file by the rule (`dataset/shapes.yaml`, `dataset/lists.yaml`) | the rule → wlc | **frozen**; changed 2026-12-27 (§3, §14) |
-| 3 | Workload (canonical) | JSON, `dataset/build/`, schema `dataset/schema/workload.schema.json` | wlc → the two views, oracle, grader | **frozen**; the process table frozen 2026-12-19 and filled 2026-12-20 (§4, §14) |
-| 3a | Run file (view of 3) | extracted by the simulator's loader | workload file → simulator | **frozen**; changed 2026-12-19 (§4, §14) |
-| 3b | Visible projection (view of 3) | extracted by the daemon's loader | workload file → daemon | **frozen**; changed 2026-12-19 (§4, §14) |
-| 4 | Telemetry | JSON, internal to the daemon | daemon-internal (recorded in 7) | replaced 2026-12-19 by the process list, **frozen** (§5, §14) |
-| 5 | Proposal | JSON, internal to the daemon | daemon-internal (recorded in 7) | **frozen** |
-| 6 | Config schedule | JSON | daemon → simulator | replaced 2026-12-19 by the schedule of nice values, **frozen** (§7, §14) |
-| 7 | Recognition log | JSON | daemon → harness | **frozen** (envelope; the `proposal` slot follows contract 5) |
-| 8 | Trace | JSONL, `*.trace.jsonl(.gz)` | simulator → harness | **frozen** |
-| 9 | Driver table | YAML, `daemon/driver-table/{prior,calibrated}.yaml`, schema `daemon/driver-table/schema/driver-table.schema.json` | 인지오 → daemon (config mapper) | **frozen** (format; the prior table written, it ran the first RQ0 gate; the calibrated table tuned and frozen 2026-11-26, `c99e1f67…`, it ran the second RQ0 gate; tuned again on the rebuilt tuning set, it runs the third RQ0 gate) |
-| 10 | Invocation | a command line — named flags, absolute paths, an exit code | runner → daemon, runner → simulator | **frozen** (2026-09-11) |
+| 1 | Archetype (§2) | YAML, `dataset/archetypes.yaml` | the measurements' fold-ins → wlc | **frozen** (v0.3) |
+| 2 | Timeline (§3) | YAML, written per file by the rule (`dataset/shapes.yaml`, `dataset/lists.yaml`) | the rule → wlc | **frozen**; changed 2026-12-27 |
+| 3 | Workload file (§4) | JSON, `dataset/build/`, schema `dataset/schema/workload.schema.json` | wlc → the simulator and the daemon by the two views, the ground-truth condition, the harness | **frozen**; the process table frozen 2026-12-19 and filled 2026-12-20 |
+| 3a | Run file, a view of 3 (§4) | taken by the simulator's loader | the workload file → the simulator | **frozen**; changed 2026-12-19 and 2026-12-31 |
+| 3b | Visible projection, a view of 3 (§4) | taken by the daemon's loader | the workload file → the daemon | **frozen**; changed 2026-12-19, and the file's length in it since 2026-12-31 |
+| 4 | Process list (§5) | the snapshot, made inside the daemon | the daemon → the LLM and the rules | **frozen** 2026-12-19, in place of the telemetry |
+| 5 | Proposal (§6) | — | — | removed 2027-01-01 |
+| 6 | Schedule (§7) | JSON | the daemon → the simulator, the harness | **frozen** 2026-12-19, in place of the config schedule |
+| 7 | The daemon's record (§8) | JSON | the daemon → the harness | **frozen** 2026-12-29, in place of the recognition log |
+| 8 | Trace (§9) | JSONL, `*.trace.jsonl(.gz)` | the simulator → the harness; its `process_end` lines → the daemon | **frozen**; changed 2026-10-31, 2026-12-19, 2026-12-29 and 2026-12-31 |
+| 9 | Driver table (§10) | — | — | removed 2027-01-01 |
+| 10 | Invocation (§11) | a command line — named options, absolute paths, an exit code | the runner → the daemon, the simulator | **frozen**; written again 2026-12-29 |
+
+The entries of the changelog do not all keep to these numbers, and some number a contract by its section; each names its contract in words as well.
+
+Two more files cross between programs. `dataset/build.index.json` says what each workload file holds — its situation, its level, its shape, the application in front, its jobs and their tasks: `dataset/tools/index.py` writes it and states its fields, and the harness reads it (`harness/metrics.md` §2). The **store of answers** is the daemon's file, and the harness reads the LLM's answers from it: §11 states its key, and `daemon/tools/conditions/llm.py` writes its lines.
 
 ---
 
@@ -79,7 +83,7 @@ An entry carries no scheduling values: a process's nice value and policy are the
 
 An entry that replays its recorded threads carries `params.threads` (§14, 2026-12-07): `entry`, the entry of the stream registry `dataset/thread-streams.yaml` whose per-thread streams it replays; `deliver` and `serve`, the thread the X server's input wakes first and the input-serving thread, each a key `[process kind, rank, comm, rank]`; `cycle`, a periodic entry's reference thread, one cycle of which is its job; `program`, the binding that replays where an entry holds several (`cpu-batch`'s `kdenlive_render`); `blocks: recorded-time`, a job whose blocks end at their recorded time; `sampling` and `source`. The compiler makes one task per recorded thread from the streams (`dataset/tools/wlc/threads.py`); such an entry's pattern and its other params describe the pooled repeats and are not compiled.
 
-An archetype is a reusable behavior template: "things of this kind use the CPU in this pattern." There are 32 (`dataset/archetypes.yaml`): the interactive applications (`office-writer`, `code-editor`, `code-editor-build-output` — the same editor while a build prints in its built-in terminal —, `mail-client`, `web-browser`, `image-editor`, `video-editor`, `video-player`, `audio-player`, `video-call`); the browser's hidden-tab renderers and a client idling beside the foreground (`renderer-hidden`; `chat-client`, Element Desktop); the batch and build jobs (`cpu-batch`, `compiler-child`, `build-orchestrator`, `module-build-orchestrator`, `module-compiler-child`, `file-archiver`, `package-upgrade`, `file-indexer`, `video-transcoder`, `incremental-backup`); the jobs measured in 14.8, whose run starts another way or that a daily timer or snapd starts (`package-upgrade-typed`, `module-build-orchestrator-typed`, `module-compiler-child-typed`, `incremental-backup-button`; `package-lists-update`, `snap-refresh`); and the desktop's session processes (`compositor-shell`, `audio-server`, `service-manager`, `message-bus`). Every value in the library records its source: every entry is measured by us in CI (`category_source: meas`, each measured value tagged with its campaign, `meas-ci:<workflow>:<campaign>`; the four entries that replay keystrokes name their stream's source, SWELL-KW, `swell-icmi14`).
+An archetype is a reusable behavior template: "things of this kind use the CPU in this pattern." There are 32 (`dataset/archetypes.yaml`): the interactive applications (`office-writer`, `code-editor`, `code-editor-build-output` — the same editor while a build prints in its built-in terminal —, `mail-client`, `web-browser`, `image-editor`, `video-editor`, `video-player`, `audio-player`, `video-call`); the browser's hidden-tab renderers and a client idling beside the foreground (`renderer-hidden`; `chat-client`, Element Desktop); the batch and build jobs (`cpu-batch`, `compiler-child`, `build-orchestrator`, `module-build-orchestrator`, `module-compiler-child`, `file-archiver`, `package-upgrade`, `file-indexer`, `video-transcoder`, `incremental-backup`); the jobs measured in 14.8, whose run starts another way or that a daily timer or snapd starts (`package-upgrade-typed`, `module-build-orchestrator-typed`, `module-compiler-child-typed`, `incremental-backup-button`; `package-lists-update`, `snap-refresh`); and the desktop's session processes (`compositor-shell`, `audio-server`, `service-manager`, `message-bus`). Every value in the library records its source: every entry is measured by us in CI (`category_source: meas`, each measured value tagged with its campaign, `meas-ci:<workflow>:<campaign>`; the five entries whose recording was typed into name the keystroke stream's source, SWELL-KW, `swell-icmi14`).
 
 ### Example A — a batch job, `cpu-batch` (abridged)
 
@@ -106,7 +110,7 @@ cpu-batch:
   binding_params: [total_work, program]
 ```
 
-In sentences: this archetype describes a process that computes until its job is done, measured on the programs the dataset binds to it: PyTorch's basic MNIST training example (`program: python3`, its process shown as `python`) and Kdenlive's export of a project (`kdenlive_render`, the tree in which `melt-7` does the work). Its behavior `program` is a loop: a run drawn from the bound program's measured runs between voluntary blocks, then the block that followed such a run, until `total_work` of CPU is spent, then exit; a zero block means the program ran on, so the runs either side of it are one RUN. The `program` binding chooses which tables are drawn, never the task's display name. The entry carries no job size of its own, because how *big* the job is depends on the scenario, not on the kind of program — so `total_work` and `program` are listed under `binding_params`, meaning "the timeline that uses me must supply these values"; a file binding a measured program binds its measured CPU total, the whole job. Its `lifetime: finite` says the process ends by finishing its work (whenever the scheduler lets that happen), rather than by the user closing it. `category_source: meas` records that the behavior class is what our CI measurements show: programs runnable for the whole of their job on one dominant thread. (The real entry carries three more fields this excerpt trims: `scalable`, the fields the lane-scaling compile pass may transform — none here; `validation_stats`, the campaign runs and what each observation covered; and `modeling_notes`, prose recording every modeling judgment.)
+In sentences: this archetype describes a process that computes until its job is done, measured on the programs the dataset binds to it: PyTorch's basic MNIST training example (`program: python3`, its process shown as `python`) and Kdenlive's export of a project (`kdenlive_render`, the tree in which `melt-7` does the work). Its behavior `program` is a loop: a run drawn from the bound program's measured runs between voluntary blocks, then the block that followed such a run, until `total_work` of CPU is spent, then exit; a zero block means the program ran on, so the runs either side of it are one RUN. The tables of `python3` are what the compiler draws from; those of `kdenlive_render`, a binding that replays its recorded threads (`params.threads`, above), are a stated statistic of its repeats and are not drawn from. The `program` binding chooses the program's record, never the task's display name. The entry carries no job size of its own, because how *big* the job is depends on the scenario, not on the kind of program — so `total_work` and `program` are listed under `binding_params`, meaning "the timeline that uses me must supply these values"; a file binding a measured program binds its measured CPU total, the whole job. Its `lifetime: finite` says the process ends by finishing its work (whenever the scheduler lets that happen), rather than by the user closing it. `category_source: meas` records that the behavior class is what our CI measurements show: programs runnable for the whole of their job on one dominant thread. (The real entry carries three more fields this excerpt trims: `scalable`, which is empty in every entry and which no pass of the compiler reads; `validation_stats`, the campaign runs and what each observation covered; and `modeling_notes`, prose recording every modeling judgment.)
 
 ### Example B — a measured application, `code-editor` (abridged)
 
@@ -115,40 +119,38 @@ Before reading it, one convention that governs every number in the library: a pa
 ```yaml
 code-editor:
   category_source: meas
-  pattern:
+  pattern:                     # describes the pooled repeats; not compiled
     program:
-      - loop:                  # one merged event stream, made explicit at compile time
+      - loop:
           - WAIT: input
           - RUN: event
   params:
-    input_run:                 # the CPU one keystroke costs
+    threads:                   # what is compiled: the recorded threads, a stream each
+      {entry: code-editor, deliver: [main, 0, code, 0], serve: [renderer, 0, code, 0],
+       sampling: per-task, source: "meas-ci:interactive:2026-09-25"}
+    input_run:                 # a stated statistic: the CPU one keystroke costs the whole process tree
       {dist: quantiles, p: [12581, 13479, 15293, 55826, 79706, 108730, 179444, 230709, 550568, 1179716],
        min: 4494, max: 3040360, means: […], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
-    stimulus:                  # the keystrokes replayed inside the timeline's input windows
+    stimulus:                  # the keystrokes the recording was typed with
       {stream: swell-word-c1, kinds: [key], sampling: per-task, source: "swell-icmi14:word-c1"}
-    components:                # the program's own wakes, per thread comm and channel
-      - comm: "gpu/VizCompositorTh"   # its wakes whose measured chain starts at a timer
+    components:                # stated statistics: the program's own wakes, per thread comm
+      - comm: "gpu/VizCompositorTh"
         threads: 1
         wakes_per_s: 23.083
         gap: {dist: quantiles, p: [72, 111, 139, 790, 8119, 17124, 174883, 318104, 425059, 458235],
               min: 21, max: 487333, means: […], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
         run: {dist: quantiles, p: [19, 22, 23, 29, 42, 64, 101, 2311, 2412, 2585],
               min: 14, max: 6062, means: […], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
-      # …seven more comms, and `residual` pooling the comms below the coverage cut
-      - comm: "code"                  # the main process's wakes whose chain starts elsewhere
-        channel: event
-        threads: [2, 4]
-        wakes_per_s: 0.15633
-        gap: {dist: quantiles, p: [9, 10, 11, 19, 66, 195, 30428092, 60000816, 60004647, 99985977],
-              min: 5, max: 99987596, means: […], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
-        run: {dist: quantiles, p: [5, 5, 6, 6, 13, 76, 118, 146, 206, 291],
-              min: 5, max: 581, means: […], sampling: per-iteration, source: "meas-ci:interactive:2026-09-25"}
-      # …seven more event parts, and the event channel's own `residual`
+      # …more comms, and `residual` pooling the comms below the coverage cut
   lifetime: segment-bound
   binding_params: []
 ```
 
-In sentences: this archetype describes one application a human is actively using — Visual Studio Code, measured in our CI campaign with a TypeScript project open (`meas-ci:interactive:2026-09-25`). Its program is a loop of "wait, then do a short burst of work", and the waits come from two sources the compiler merges into one explicit event stream per task: the **stimulus**, a recorded keystroke stream (`swell-word-c1`, from the SWELL-KW dataset, `swell-icmi14`) of which a contiguous slice is replayed inside each of the timeline's input windows, each keystroke a wake on the task's input channel and a run drawn from `input_run`; and the **components**, the program's own threads waking — per thread comm, a measured rate (`wakes_per_s`), the gap between wakes and the run after each — each wake a WAIT with no deadline: on the task's timer channel where the measured wake's chain starts at a timer interrupt, and on its event channel (`channel: event`) where it starts elsewhere — the measurement's input, another process, a kernel thread — each channel holding its components and its own `residual` (2026-10-31, §14). Like `cpu-batch`'s tables, these `params` are **distributions, not constants**, and `sampling: per-iteration` means wlc draws a *fresh* value for every wake (that's why a compiled editor program is thousands of concrete numbers, one run per wake, §4). `lifetime: segment-bound` means this process ends when the "user" closes it — at a time pinned in the timeline — rather than by finishing. And note what an archetype *never* fixes: the task's process name. Its components name the program's threads; the timeline names the process — `code` in the core set, `text-editor` in the familiarity ladder's tier-4 files that rename the editor — and both bind this same behavior; that separation of name from behavior is what several experiments are built on.
+In sentences: this archetype describes one application a person is using — Visual Studio Code, measured in our CI campaign with a TypeScript project open (`meas-ci:interactive:2026-09-25`). It replays its recorded threads. `threads` names the entry of the stream registry, and the two threads a keystroke passes through: `deliver`, the main process's main thread, which the X server wakes, and `serve`, the main thread of the renderer process, where the keystroke is served. The compiler makes one task of every recorded thread — 104 in the file of VS Code alone, `code--alone` — and gives each the wakes and the runs of the record: inside the timeline's input windows from the part of a repeat that was typed into, outside them from the part that was not, the repeat and the place in it drawn by the file's seed. No run and no gap is drawn from a table: `input_run` and `components` state what the pooled repeats measured.
+
+What has no recorded threads is compiled from its tables: `cpu-batch`'s `python3` (Example A), the package jobs, Tracker's index, the builds, and the renderers of the browser's hidden tabs, each of whose own timer wakes is a wake on the task's timer channel with a run drawn for it. There `sampling: per-iteration` means a fresh draw for every run and every wait. The processes a build starts are sampled `per-instance`: each draws each of its steps once.
+
+`lifetime: segment-bound` means this process ends when the user closes it, at a time pinned in the timeline, and not by finishing. An archetype fixes no process's name or command line: its streams name the program's threads, and the names, command lines and parents of its processes are the process table's (§4).
 
 ---
 
@@ -199,74 +201,115 @@ A task may carry **`process_names: {recorded: shown}`**, the names its processes
 
 ## 4. Workload (canonical) — the compiled master file, and its two views
 
-**Frozen; the process table filled and the ground truth rewritten 2026-12-20 (§14). Files: the 5,618 the rule gives (`dataset/README.md`), one compile mode, single-lane, since 2026-10-09 (§14). None is committed or kept: `dataset/build.manifest.json` pins each by its hash, and `make -C dataset files ONLY=<id>` writes one into `dataset/build/shapes-single/` and holds it to its hash. The examples are of the set the rule's files replaced on 2026-12-27 (the tag `dataset-before-14.9`); the form is the same. Schema: `dataset/schema/workload.schema.json`. Produced by wlc.**
+**Frozen; the process table filled and the ground truth rewritten 2026-12-20 (§14). Files: the 5,618 the rule gives (`dataset/README.md`), one compile mode, single-lane, since 2026-10-09 (§14). None is committed or kept: `dataset/build.manifest.json` pins each by its hash, and `make -C dataset files ONLY=<id>` writes one into `dataset/build/shapes-single/` and holds it to its hash. The examples are taken from the files they name, each as the manifest pins it on 2027-01-01. Schema: `dataset/schema/workload.schema.json`. Produced by wlc.**
 
-This is the file at the center of everything — everything soft in the two contracts above (distributions, archetype references, sugar) resolved to hard numbers. One file has five top-level keys — `meta`, `ground_truth`, `focus`, `processes` and `events`. `processes` is the process table (below): every listed process, each named by its `pid`. Every thread is one task, its `arrive` naming its process by `process`; the `focus` intervals name the process holding the focus by `pid`. *No experiment component reads the whole file*: each consumer gets a derived view containing only its slice.
+This is the file at the center of everything — everything soft in the two contracts above (distributions, archetype references, sugar) resolved to hard numbers. One file has five top-level keys — `meta`, `ground_truth`, `focus`, `processes` and `events`. `processes` is the process table (below): every listed process, each named by its `pid`. Every thread is one task, its `arrive` naming its process by `process`; the `focus` intervals name the process holding the focus by `pid`. The simulator and the daemon each read a view of it that holds only what they may see (below).
 
-### Example A — `meta` and `ground_truth` (real, from the compiled `c2-p1a`)
+### Example A — `meta`, `ground_truth` and `focus` (from `none--snap-refresh--train-terminal--alone`)
 
 ```jsonc
 "meta": {
-  "id": "c2-p1a",
-  "derived_from": "dataset/timelines/coreset/c2-p1a.timeline.yaml@9707f13…",
-  "sampled": { "seed": 201, "archetypes": "archetypes.yaml@e3f6025…" },
-  "duration_us": 99435000
+  "id": "none--snap-refresh--train-terminal--alone",
+  "derived_from": "dataset/build/shapes-single/none--snap-refresh--train-terminal--alone.timeline.yaml@7c143e4…",
+  "sampled": { "seed": 4025031966, "archetypes": "archetypes.yaml@ee7d9ed…" },
+  "duration_us": 1477000000
 },
 "ground_truth": [
-  { "pid": 2485, "entry": "train-editor", "label": "waited for" }
-]
+  { "pid": 644,  "entry": "snap-refresh",   "label": "can be put off" },
+  { "pid": 2470, "entry": "train-terminal", "label": "waited for" }
+],
+"focus": [ { "t_start": 0, "t_end": 1477000000, "pid": 2468 } ]
 ```
 
-In sentences: `meta` is pure provenance — which timeline produced this file, sampled from which library with which seed, each file named by the git blob hash of its content (`git hash-object`; the two above as built at this writing — each moves whenever its file's bytes do) — so any number anywhere in the file can be traced to its origin, and the file's length, the timeline's `meta.duration`, in integer **microseconds** (99435000 µs = 99.435 s — all times in this format are integer microseconds, everywhere). `ground_truth` holds one record per job: the `pid` of the job's first process, the job's entry of the lists (`dataset/lists.yaml`), and its label, which the compiler writes from the entry's start by the ground-truth criteria (`workload/ground-truth-criteria.md` §3) — `waited for` where the start is the user's action, a command typed or a button pressed, and `can be put off` where it is a mechanism, a service, a timer or a program's automatic feature. The training run of `c2-p1a` is typed in the editor's built-in terminal, so it is waited for; Tracker's index, which takes its place in `c2-p1b`, is started by its user unit, so it can be put off. An application has no record: what is in front is read from `focus`. No timeline writes a label by hand, and a file carries no segment of mode or attributes. This is the answer key: only the ground-truth condition and the harness read it; the simulator does not. `focus` (2026-10-11, §14) is the timeline's focus track carried through compilation — `[{"t_start": 0, "t_end": 99435000, "pid": 2468}]` for this file, VS Code's main process — the pinned intervals over which one process holds the window focus, in time order, never overlapping, empty when no window holds it; for a replayed application the process the X server delivers input to. It is not part of the answer key: the LLM and the rules are shown it (§5).
+In sentences: this file has no application in front; snapd refreshes a snap, and a training run is typed in a terminal. `meta` is provenance — which timeline produced the file, sampled from which library with which seed, each file named by the git blob hash of its content (`git hash-object`), so that any number of the file can be traced to its origin — and the file's length, the timeline's `meta.duration`, in integer **microseconds** (1,477,000,000 µs = 1,477 s; every time in this format is an integer of microseconds).
+
+`ground_truth` holds one record per job: the `pid` of the job's first process, the job's entry of the lists (`dataset/lists.yaml`), and its label. The compiler writes the label from the entry's start by the ground-truth criteria (`workload/ground-truth-criteria.md` §3): `waited for` where the start is the user's action, a command typed or a button pressed, and `can be put off` where it is a mechanism, a service, a timer or a program's automatic feature. Here the training run is typed, and snapd starts the refresh of itself. No timeline writes a label by hand. An application has no record; what is in front is read from `focus`. Only the ground-truth condition and the harness read `ground_truth`.
+
+`focus` is the timeline's focus track carried through compilation: the pinned intervals over which one process holds the window focus, in time order, never overlapping, empty when no window holds it — here the terminal, for the whole file. For an application that replays its threads it names the process the X server delivers input to. It is not part of the answer key: the LLM and the rules are shown it (§5).
 
 ### Example B — two `arrive` events showing two kinds of task
 
 ```jsonc
-// (1) An interactive, segment-bound task — the editor (from c2-p1a). Its program is a
-//     long flat list of concrete numbers; every value was drawn at compile time.
-{ "op": "arrive", "t": 0, "id": "editor", "name": "code", "process": 2000, "depart": 99435000,
+// (1) A thread of an application: the main process's main thread of VS Code, the one a keystroke
+//     wakes first (from code--alone). Every number was fixed at compile time.
+{ "op": "arrive", "t": 0, "id": "code.t018", "name": "code", "process": 2468, "depart": 600000000,
   "program": [
-    { "op": "WAIT", "channel": "timer:editor" },
-    { "op": "RUN",  "us": 22 },
-    { "op": "WAIT", "channel": "timer:editor" },
-    { "op": "RUN",  "us": 250 },
-    // …11,342 more WAIT/RUN pairs — 10,817 more on timer:editor, 525 on input:editor —
-    //   each RUN a fresh draw
-    { "op": "WAIT", "channel": "timer:editor" }
+    { "op": "WAIT_UNTIL", "t": 476647 }, { "op": "RUN", "us": 256 },
+    { "op": "WAIT_UNTIL", "t": 476944 }, { "op": "RUN", "us": 72 },
+    // …21 more such pairs, then the first keystroke:
+    { "op": "WAIT", "channel": "input:code.t018" },
+    { "op": "RUN",  "us": 240 },
+    { "op": "WAKE", "target": "code.t045", "channel": "input:code.t045@code.t018" },
+    { "op": "RUN",  "us": 63 },
+    // …8,173 more WAIT_UNTILs and 671 more keystrokes…
+    { "op": "WAIT", "channel": "event:code.t018" }
   ] }
 
-// (2) An orchestrator — `make` driving 2,908 object jobs of six processes each (from c1-compile).
-{ "op": "arrive", "t": 2000000, "id": "build", "name": "make", "process": 3100, "fork_cap": 48,
-  "program": [ { "op": "RUN", "us": 229 },  { "op": "FORK" } /* ×6 */,
-               { "op": "RUN", "us": 1564 }, { "op": "FORK" } /* ×6 */,
+// (2) An orchestrator: `make` and the 2,908 object jobs it starts, six processes each
+//     (from mpv-video--build-terminal--train-terminal--open).
+{ "op": "arrive", "t": 60000000, "id": "build-terminal", "name": "make", "process": 2520, "fork_cap": 48,
+  "program": [ { "op": "RUN", "us": 608 }, { "op": "FORK" } /* ×6 */,
+               { "op": "RUN", "us": 764 }, { "op": "FORK" } /* ×6 */,
                /* …2,906 more jobs… */
-               { "op": "WAIT", "channel": "children:build" }, { "op": "EXIT" } ],
+               { "op": "WAIT", "channel": "children:build-terminal" }, { "op": "EXIT" } ],
   "spawn_table": [
-    { "id": "build.j1.sh", "name": "sh",
-      "program": [ { "op": "RUN", "us": 848 }, { "op": "WAKE", "target": "build.j1.gcc" },
-                   { "op": "WAIT", "channel": "job:build.j1.sh" } /* …three more runs, the last followed
-                   by a WAKE to each member… */, { "op": "EXIT" } ] },
-    { "id": "build.j1.gcc", "name": "gcc", /* … */ },
-    { "id": "build.j1.cc1", "name": "cc1",
-      "program": [ { "op": "WAIT", "channel": "job:build.j1.cc1" }, { "op": "RUN", "us": 476877 },
-                   { "op": "WAKE", "target": "build.j1.gcc" }, { "op": "WAIT", "channel": "job:build.j1.cc1" },
-                   { "op": "EXIT" } ] }
-    // …then build.j1.as, build.j1.fixdep, build.j1.rm, and the same six for every further job:
-    //   17,448 fully-written entries in all
+    { "id": "build-terminal.j1.sh", "name": "sh",
+      "program": [ { "op": "RUN", "us": 649 }, { "op": "WAKE", "target": "build-terminal.j1.gcc" },
+                   { "op": "WAIT", "channel": "job:build-terminal.j1.sh" } /* …three more runs, the last
+                   followed by a WAKE to each other member… */, { "op": "EXIT" } ] },
+    { "id": "build-terminal.j1.gcc", "name": "gcc", /* … */ },
+    { "id": "build-terminal.j1.cc1", "name": "cc1",
+      "program": [ { "op": "WAIT", "channel": "job:build-terminal.j1.cc1" }, { "op": "RUN", "us": 485828 },
+                   { "op": "WAKE", "target": "build-terminal.j1.gcc" },
+                   { "op": "WAIT", "channel": "job:build-terminal.j1.cc1" }, { "op": "EXIT" } ] }
+    // …then build-terminal.j1.as, .j1.fixdep and .j1.rm, and the same six for every further job:
+    //   17,448 fully written entries in all
   ] }
 ```
 
-Every `arrive` names the listed process its thread belongs to by `process`, a `pid` of the process table; the example's numbers are illustrative. A spawn-table entry names none: it is a child started mid-run, which follows the listed process of the task that spawns it (§7). No task record carries a scheduling value: a process's nice value and policy are the process table's.
+Every `arrive` names the listed process its thread belongs to by `process`, a `pid` of the process table. A spawn-table entry names none: it is a child started mid-run, which follows the listed process of the task that spawns it (§7). No task record carries a scheduling value: a process's nice value and policy are the process table's.
 
-In sentences, one per task: **(1)** the editor arrives at time zero and will be forcibly removed at exactly t = 99.435 s (`depart` present = segment-bound — the "user" closes it). Its program alternates "wait for a wake on one of my channels" with "compute for exactly this many microseconds" — 22 µs, then 250 µs, and so on; the variety that was a distribution in the archetype is now literal numbers. Most of its wakes are its measured components' (§2, Example B), 10,740 on `timer:editor` and 28 on `event:editor`; 525 are keystrokes on `input:editor`. The program ends with one WAIT more than it has wakes: after its last wake it waits again on that wake's channel — for a measured entry usually its timer channel: in the core set 95 of the 103 measured tasks end so, 5 on their event channel and 3 on their input channel — and it is the depart that removes it, not the program's end. Every segment-bound program ends so, blocked — on a trailing WAIT, a trailing TIMER whose tick falls at or past the depart, or an unbounded LOOP — and every task without a pinned depart, top-level or spawned, ends with `EXIT`; the canonical lint holds both (2026-10-15, §14). **(2)** `make` arrives at t = 2 s carrying a `spawn_table` of 17,448 entries, each a complete program already sampled: 2,908 object jobs — the Linux kernel's defconfig built whole — of six member processes each (`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`, ids `build.j<n>.<member>`). Within a job the members wake one another in the job's parent-child order — `sh` runs first, every other member waits on its own `job:` channel until woken, and a member that has done its work waits until `sh` ends the job — and each member's CPU is drawn from its (role, step) table measured on that build (`meas-ci:build:2026-09-18`). For each job make runs one dispatch step and FORKs the job's six members from the table, but never more than `fork_cap` — 48, the build's parallelism cap of 8 times six — are alive at once: eight object jobs in flight, `make -j8`. Which children exist is fixed in the file; *when* each one gets to start depends on how the scheduler treats the family. After its last FORK make waits on `children:build`, and then EXITs. In force since 인경민 agreed to it verbally (proposed 2026-10-16, recorded 2026-10-31, §14): the executor completes that WAIT when every child make spawned has ended — and without blocking, with a zero-wait `ready` line, if none is live when make reaches it. Note also (2) has no `depart` and its children end in `EXIT`: those are the other two lifetime classes, finite and spawned.
+**(1)** The thread is there from the file's start and is removed at exactly t = 600 s: a task with a `depart` is segment-bound, closed by the user. It is one of the 104 threads VS Code is compiled to, and its program is that thread's record: wait until the recorded time, run for the recorded CPU time. At a keystroke it waits on its `input:` channel instead, since when a keystroke is served is an outcome of scheduling. The keystroke then goes on by `WAKE` through the threads the record shows it pass: from `code.t018` to `code.t045`, the renderer process's compositor thread, and from there to `code.t057`, the renderer's main thread, which serves it.
+
+The program's last step is a WAIT nothing ends, and it is the `depart` that removes the thread. Every task with a `depart` ends so, blocked, and every task without one, top-level or spawned, ends with `EXIT`; the canonical lint holds both (`dataset/tools/wlc/linter.py`, `lint_canonical`).
+
+**(2)** `make` arrives at 60 s carrying a `spawn_table` of 17,448 entries, each a complete program already sampled: 2,908 object jobs — the Linux kernel's defconfig built whole — of six member processes each (`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`). Within a job the members wake one another in the job's parent-child order: `sh` runs first, every other member waits on its own `job:` channel until woken, and a member that has done its work waits until `sh` ends the job. Each member's CPU is drawn from its table measured on that build (`meas-ci:build:2026-09-18`). For each job `make` runs one dispatch step and FORKs the job's six members, but never more than `fork_cap` are alive at once — 48, the build's parallelism cap of 8 times six: eight object jobs in flight, `make -j8`. Which children exist is fixed in the file; *when* each starts depends on how the scheduler treats the family. After its last FORK `make` waits on `children:build-terminal`, which ends when every child it spawned has ended, and at once, with a zero-wait `ready` line, if none is live when `make` reaches it. `make` has no `depart` and its children end in `EXIT`: those are the other two lifetime classes, finite and spawned.
 
 ### Example C — a `wake` event (the other, and only other, event kind)
 
 ```jsonc
-{ "op": "wake", "t": 2090485, "channel": "input:editor", "target": "editor" }
+{ "op": "wake", "t": 883764, "channel": "input:code.t018", "target": "code.t018" }
 ```
 
-In sentences: at exactly t = 2.090485 s, a keystroke arrives for the editor — its first in `c2-p1a`. If the editor is currently blocked in a `WAIT` on channel `input:editor`, it becomes runnable and its next `RUN` burst begins competing for CPU. Every wake is pinned to an absolute time: `c2-p1a` holds 11,293 — 525 keystrokes on `input:editor`, the pre-sampled trace of the simulated human's hands replayed from a SWELL-KW recording, and the editor's own measured wakes, 10,740 on `timer:editor` and 28 on `event:editor` — so that every experimental condition faces the identical user and the identical program. Across the core set a file holds from none (seven files) to 1,370,845 (`c6-dual`).
+In sentences: at exactly t = 0.883764 s a keystroke arrives for VS Code, its first in `code--alone`. If `code.t018` is blocked in a `WAIT` on that channel it becomes runnable, and its next `RUN` competes for the CPU. Every wake is pinned to an absolute time. `code--alone` holds 28,917 of them: 672 keystrokes, replayed from a SWELL-KW recording, and 28,245 on `app:code.t057`, the runs of the thread that serves input whose recorded chain starts at a timer. Every condition therefore meets the same user and the same program.
+
+### The ops and the channels
+
+| Op | What the thread does | Where the compiler writes it |
+|---|---|---|
+| `RUN us` | takes `us` of CPU | every program |
+| `WAIT channel` | blocks until a wake on the channel | below |
+| `WAIT_UNTIL t` | blocks until the time `t`, or goes on at once if `t` has passed | a replayed application's run woken from outside the chains followed; the blocks of a replayed job whose entry says `blocks: recorded-time` |
+| `SLEEP us` | blocks for `us` | the other blocks of a job, recorded or drawn |
+| `WAKE target`, with or without `channel` | wakes the target | a hop of a keystroke's or another outside event's chain; a hand-off between two threads of a job, or between the two parts of one start; the members of a build's object job |
+| `FORK` | starts the next entry of its spawn table, waiting for a slot at `fork_cap` | the builds |
+| `EXIT` | ends | every task with no `depart` |
+
+The schema admits two ops more. `TIMER period_us`, an absolute periodic wake, is what the compiler writes for a periodic entry with no recorded threads; the library's three periodic entries, `video-player`, `audio-player` and `video-call`, carry theirs, so no file of the rule holds a TIMER. `LOOP` the compiler writes nowhere.
+
+| Channel | What a wake on it is |
+|---|---|
+| `input:<thread>` | a keystroke, on the thread the X server wakes; or the last hop of its chain, on the thread that serves it |
+| `app:<thread>` | another outside event of the application — a pointer event, a driver's request — or the last hop of such an event's chain, on the thread that serves it; or a run of the input-serving thread whose recorded chain starts at a timer. `app:<thread>@in` where the outside event falls on another thread than the one that serves it |
+| `cycle:<thread>` | the start of one cycle of an application that plays: a video frame, an audio cycle |
+| `timer:<task>` | a wake of its own of a task compiled from its tables: in the files of the rule, the renderers of Chrome's hidden tabs |
+| `event:<thread>@<waker>` | a hand-off from the thread `<waker>`, in a job or between the two parts of one start. `event:<thread>` alone is the channel a replayed application's thread waits on at its program's end |
+| `children:<task>` | the end of the last child the task spawned |
+| `job:<child>` | another member of the same object job |
+
+`input:<thread>@<waker>` and `app:<thread>@<waker>` are the hops between the first thread of a chain and the last.
+
+A wake that finds its thread busy is held. On `input:`, `app:`, `cycle:` and `event:` every one is held, and each completes one later WAIT in the order they came; on `timer:` one is held, the first, and a later one is dropped with a `wake_drop` line (§9). A `WAKE` that names a channel ends a WAIT on that channel alone. A wake to a child not yet started is held for it. What each op and channel does, in full, is `simulator/interpretation-contract.md` §3.
 
 ### The process table
 
@@ -301,54 +344,55 @@ A **child started mid-run** is a process whose start is an outcome of scheduling
 
 **Where the values come from** (2026-12-20, §14; `_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decisions 3, 5, 8, 18 and 19). The compiler makes the table from three sources: the record of the depicted desktop, Ubuntu 24.04 installed from Canonical's arm64 image, folded into `dataset/desktop.yaml` (`dataset/tools/desktop_fold_in.py`, from `dataset/desktop-map.yaml` and the records); the lists, `dataset/lists.yaml`; and the processes each replayed entry's draws list.
 
-- **The session.** Every user-space process of the session with nothing opened, 103, under the `pid` the desktop record shows, from the file's start. A process with no command line, a kernel thread, is not listed. A session entry's task (`compositor-shell`, `audio-server`, `service-manager`, `message-bus`) is the session process whose wakes it carries.
+- **The session.** Every user-space process of the session with nothing opened, 103, under the `pid` the desktop record shows. Each is there from the file's start but one that is a job's first process, which starts with the job: Tracker's miner in a file with the index, `snapd` in a file with the snap refresh. A process with no command line, a kernel thread, is not listed. A session entry's task (`compositor-shell`, `audio-server`, `service-manager`, `message-bus`) would be the session process whose wakes it carries; the rule puts none in a file.
 - **An application.** Each process its draws list as an entry is a listed process, and each one they list as a child is a child started mid-run. A process carries its counterpart's name, command line and values from the desktop record, its parent by the measurement's tree; a process with no counterpart carries the measurement record's command line, cut at 200 characters. The application's first process starts under the process the dock's click starts it under, `gnome-shell`.
-- **A job.** Its first process carries the desktop record of its entry's start: its name, command line and values, and its ancestors up to the session — or, typed in an editor's built-in terminal, up to the editor — each a listed process with no thread. A terminal and its shell are open from the file's start, an editor's built-in terminal closing with the editor; every other process of a start — the two `sudo` of a typed upgrade, a mechanism's processes — starts with the job (2026-12-30, §14).
+- **A job.** Its first process carries the desktop record of its entry's start: its name, command line and values, and its ancestors up to the session — or, typed in an editor's built-in terminal, up to the editor — each a listed process with no thread. A terminal and its shell are open from the file's start, an editor's built-in terminal closing with the editor; every other process of a start — the two `sudo` of a typed upgrade, a mechanism's processes — starts with the job (2026-12-30, §14). A job started from its own program's window, Déjà Dup's "Back Up Now", has its first process from the file's start, its threads starting at the press. Where one start holds two entries, an upgrade and the module build it starts, the second's first process hangs under the first's, and the processes between the two start with the second and have no `t_depart`.
 - **`pid`.** The session's processes keep the record's. Every process that starts after them is given a number greater than the session's greatest, in the order of start within the file, a parent before its child; processes that start at one instant in the timeline's order of tasks.
+
+**What the table does not hold true of a real desktop.** These are its limits.
+
+- **It joins two records.** The names, the command lines, the values and the ancestors are of a desktop recorded on arm64; an application's tree and every thread, its wakes and its CPU, are of measurements on an x86-64 machine, an AMD EPYC 7763. No process tree of an x86-64 desktop was recorded. What is known to differ by the architecture is the kernel build, which compiles device trees on arm64 and not on x86-64, and the name of the compiler DKMS runs.
+- **The two hold different versions.** Recorded on the desktop and as measured: VS Code 1.151.1 and 1.138.0; Thunderbird 161.0, and 156.0 and 156.0.1; Google Chrome 159.0.8154.112, and 152.0.7977.82 and 153.0.8010.52, its hidden tabs 154.0.8037.57; Element Desktop 1.12.38 and 1.12.28; and the module a kernel's upgrade builds, NVIDIA's, 595.112.07 and 595.91.07. LibreOffice, GIMP, Kdenlive, mpv, 7-Zip, HandBrake and Déjà Dup are of one version in both. The processes the desktop record alone holds are left out: VS Code's `copilot-runtime` and `dconf`, and Thunderbird's two `Isolated Web Content`.
+- **Some command lines are the measurement's.** A process with no counterpart in the desktop record shows the line it was measured under, with the measurement's options and paths and cut at 200 characters, and has nice 0 and the normal policy. The thirteen processes of the video call are all such: the call was not started on the desktop.
+- **A command line carries numbers of the boot it was recorded in.** Chromium's `--crashpad-handler-pid`, in VS Code and Chrome, `--clientProcessId` of a VS Code language server, `-parentPid` and `-crashHelperPid` of Thunderbird's child processes, the first argument of its `crashhelper`, and `--pid` of Kdenlive's render each give a `pid` of that boot. In the files read no process has that `pid`.
+- **Counterparts are matched by rank.** Where a program has several processes of one kind — renderers, utilities, zygotes — the first measured takes the line and the values of the first recorded, and so on in order of `pid`; where fewer were recorded the rest share the last one's. GIMP's three `script-fu` carry one line. Which of several alike has which threads is therefore not known to be right.
+- **GIMP has two names.** Its first process is `gimp-2.10`, the name the dock's start gives it, and its main thread is `gimp`, as measured; on a real machine the two are one.
+- **The session does no work.** None of the session's 103 processes has a thread in any file, but one that is a job's first process. The reason is that the session in use was not measured, and could not be on the machine the measurements ran on. The library has four entries of it — GNOME Shell, the PipeWire stack, systemd and the D-Bus daemons — and each was observed in one state alone: a session with nobody present, locked, its screen blanked. In use these programs do other work: the compositor draws frames, the sound server runs while sound plays, the buses carry the applications' traffic. The machine measured, a hosted runner, has no display refresh and no sound device, so that work cannot be observed on it. The rule therefore gives no file the four entries' wakes, and the CPU a real session would take beside an application or a job is in no run.
+- **A thread has no value of its own.** Some threads were recorded under another value than their process's main thread, and carry the process's. In the files compiled on 2026-12-20 these were Mesa's disk-cache thread in `mpv` and Kdenlive, recorded in `SCHED_BATCH` at nice 19, at most 0.015 % of its process's CPU, and Kdenlive's `SDLHotplugALSA`, at nice 19, at most 0.27 %. No process of the desktop record that the table takes its values from has its main thread under another policy than `normal` or `idle`.
 
 ### The two derived views
 
-**Frozen 2026-09-06. These views are not files the dataset builds — each consumer's own loader extracts its view from `*.workload.json` and discards the rest at the parse boundary. The dataset tree stays consumer-agnostic: it builds the raw canonical files and no view.**
+**Frozen 2026-09-06; changed 2026-12-19 and 2026-12-31 (§14). These views are not files the dataset builds — each consumer's own loader extracts its view from `*.workload.json` and discards the rest at the parse boundary. The dataset tree stays consumer-agnostic: it builds the raw canonical files and no view.**
 
-**Run file** (`simulator` input): the workload minus everything the simulator must not see — `ground_truth` gone, `focus` gone (the scheduler does nothing with it), `meta` reduced to the id and the file's length. Structurally it is the `events` list and the process table (below):
+**Run file** (the simulator's input): the workload without what the simulator must not see — `ground_truth` and `focus` gone, `meta` reduced to the id and the file's length.
 
 ```jsonc
-{ "workload_id": "c2-p1a",
-  "duration_us": 99435000,             // the file's end (2026-12-31, below)
+{ "workload_id": "code--alone",
+  "duration_us": 600000000,            // the file's end (below)
   "processes": [ /* the process table */ ],
-  "events": [ /* exactly the arrive and wake events of Example B and C */ ] }
+  "events": [ /* the arrive and wake events */ ] }
 ```
 
-**Visible projection** (`daemon` input): what a recognizer is entitled to know — names, counts, *pinned* lifetime times, each task's `declared_class`, a fact as public on a real machine as the process name (`/proc`, `sched_getattr`), and each task's pinned focus intervals (2026-10-11, §14), as public as the focused window. No programs, no burst durations, no labels, and no archetype — the canonical file carries no archetype id at all. From `c1-compile`:
+Of each record of the table the simulator reads `pid`, `ppid`, `nice`, `policy` and the times, and of each thread its `process`.
+
+**Visible projection** (the daemon's input): the process table whole, the `focus` intervals and the file's length.
 
 ```jsonc
-{ "workload_id": "c1-compile",
-  "tasks": [
-    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000 },
-    { "name": "code", "declared_class": "normal", "t_arrive": 0, "t_depart": 1717000000,
-      "focus": [ { "t_start": 0, "t_end": 1717000000 } ] },
-    /* 13 more `code` entries as the first: VS Code's processes, 15 in this file */
-    { "name": "make", "declared_class": "normal", "t_arrive": 2000000,
-      "children": [ { "name": "as",     "declared_class": "normal", "count": 2908 },
-                    { "name": "cc1",    "declared_class": "normal", "count": 2908 },
-                    { "name": "fixdep", "declared_class": "normal", "count": 2908 },
-                    { "name": "gcc",    "declared_class": "normal", "count": 2908 },
-                    { "name": "rm",     "declared_class": "normal", "count": 2908 },
-                    { "name": "sh",     "declared_class": "normal", "count": 2908 } ] }
-  ] }
+{ "workload_id": "code--alone",
+  "duration_us": 600000000,
+  "processes": [ /* the process table */ ],
+  "focus": [ { "t_start": 0, "t_end": 600000000, "pid": 2468 } ] }
 ```
 
-In sentences: the projection says fifteen processes named `code` exist from 0 to 1,717 s (their depart is pinned, so the projection may know it), VS Code's main process holding the window focus throughout, and a process named `make` appears at 2 s with no known end (it's finite — when it ends is a scheduling outcome, so the projection *cannot* contain it). The `children` entry handles spawn tables: *which* children `make` will create is compile-time knowledge — six names, 2,908 processes each, 17,448 in all — so they are visible, grouped by name and class with their counts and attributed to their parent's lifetime; *when* each individually starts and stops is emergent and therefore absent. This is what lets a recognizer see the `{code, make, sh×2908, gcc×2908, cc1×2908, as×2908, fixdep×2908, rm×2908}` swarm that reads as "compile," without leaking any behavioral ground truth. Top-level tasks are **one entry per canonical task instance, never folded**: `c1-browsing`'s `chrome` entries — eleven of the browser's processes and its four hidden-tab renderers, each renderer a task of its own — are fifteen entries with their own pinned times, and it is the telemetry builder that aggregates them into `chrome × 15`. Only `children` carry a `count`, because a spawn table's children have no pinned times of their own. A replayed application (2026-11-29, §14) is **one entry per process** of its `processes` list, under the process's recorded name, with its class, its pinned times and the focus intervals that name it, and its thread tasks give no entry: VS Code's tree shows as its processes, sixteen in a repeat, fifteen of them named `code`, and none of its hundred-odd threads. A child process (2026-12-05, §14) is folded by name and class into the `children` of the entry it names, as a spawn table's children are: Writer launched mid-file shows `soffice.bin` and `oosplash` with its launch's `sh`, `sed`, `grep` and the rest counted under `soffice.bin`; Déjà Dup shows `deja-dup` with `gpg × 18`, `duplicity × 8` and the rest of its job under it; a Kdenlive render's `kdenlive_render` is an entry of its own from the render's start.
+In sentences: the projection holds what is public on a real machine — each process's id, parent, name, command line and the values its program set on itself, and the focused window — with the times the file pins. It holds nothing of the threads, the programs or the children started mid-run, and no library entry's name. When a process ends on its own is an outcome of scheduling and is not in it: the daemon reads that from the trace (§5, rule 7). The snapshots of §5 are made from it, and a snapshot shows less: neither a start nor a close still to come. One condition, the ground truth, also reads `ground_truth`, each job's `pid` and label; no other condition does.
 
-**The file's end (2026-12-31, §14).** The run file carries `duration_us`, the workload's `meta.duration_us`, and that is where the file ends for the daemon, the simulator and the harness alike. A run covers `[0, duration_us]`: a segment-bound task departs at its `depart`, nothing is written after the end, and a schedule entry stamped at or after it is ignored, with no line (§7). Until this date the simulator and the harness took the end as the file's largest pinned time — the latest arrival, depart or wake. In the files of the rule a file with no application in front pins nothing after its job's start: `none--train-terminal--alone` is 1,454 s long and its largest pinned time is 60 s, the instant the job starts, so the run was over before any answer of an LLM could arrive.
-
-**Frozen 2026-12-19 (§14).** The run file also carries `processes`: the simulator reads each record's `pid`, `ppid`, `nice`, `policy` and times, and each thread's `process`. The daemon's view is the process table whole with the `focus` intervals, and nothing of the threads, the programs or the children started mid-run; §5's list is built from it and from the simulator's record. One condition, the ground truth, also reads `ground_truth`, each job's `pid` and label; no other condition reads it (2026-12-29, §14).
+**The file's end.** The file ends at `duration_us`, the workload's `meta.duration_us`, for the daemon, the simulator and the harness alike. A run covers `[0, duration_us]`: a segment-bound task departs at its `depart`, nothing is written after the end, and a schedule entry stamped at or after it is ignored, with no line (§7). The latest arrival, depart or wake of a file is not its end: where no application is open nothing is pinned after the last job's start, and `none--train-terminal--alone` is 1,454 s long with its latest pinned time at 60 s, the instant the job starts.
 
 ---
 
 ## 5. The process list — what the LLM and the rules are shown
 
-**Frozen 2026-12-19 by 인지오's decision (§13, §14). It replaces the telemetry frozen 2026-09-06. The list never crosses a tree boundary as a file of its own: the daemon builds it from the process table (§4) and the simulator's record. The wording the LLM is sent and the form of its answer are the daemon's (인지오's sub-task 14.10). The example is illustrative, as §4's process table is.**
+**Frozen 2026-12-19 by 인지오's decision (§13, §14). It replaces the telemetry frozen 2026-09-06. The list never crosses a tree boundary as a file of its own: the daemon builds it from the process table (§4) and the simulator's record. The wording the LLM is sent and the form of its answer are in `daemon/llm-conditions.md`. The example is illustrative, as §4's process table is.**
 
 ```jsonc
 // 2 s into the file: `make` has just started under the shell — a listed process started, so a question is asked
@@ -372,43 +416,17 @@ In sentences: at a **query point** the daemon makes one **snapshot** — the pro
 
 **(3) The focus.** `focus` is the `pid` of the process holding the window focus, `null` when no window holds it.
 
-**(4) What is left out.** A child started mid-run (§4) — `make`'s compilers appear in no snapshot; the threads of a process; CPU usage and run time; `ground_truth`.
+**(4) What is left out.** A child started mid-run (§4) — `make`'s compilers appear in no snapshot; the threads of a process; CPU usage and run time; `ground_truth`. Nor does a line carry the process's controlling terminal, its cgroup or the path of its executable: the process table has none of them.
 
 **(5) When a process has ended.** A listed process has ended when its last thread and the last child it started mid-run have ended. It is closed by the user, at its `t_depart`, or ends on its own, when its work is done; either way it is in no later snapshot. While a child it started mid-run still runs, a process stays listed. A listed process has not ended while a listed process below it has not (2026-12-29, §14): the processes a job is started under that have no thread of their own — `/bin/sh /usr/lib/apt/apt.systemd.daily install` above `unattended-upgrade`, the two `sudo` above `apt upgrade` — end with the job. This is design; it stands for a parent that waits for what it started. Every process's ancestors are therefore in every snapshot the process is in. In the dataset the rule moves the end of such processes alone: a job's process that has a thread and a listed process below it — the upgrade's, above the module build — waits for that process in its own program and ends after it. A listed process with no thread that is there from the file's start — a terminal, its shell, a session process the file gives no work — has not ended before its `t_depart`, or before the file's end where it has none.
 
 **(6) The query points.** A snapshot is made, and a question asked, whenever the list or the focus changes: a listed process starts, a listed process ends — closed by the user or ended on its own, alike — or the focus moves. Everything that happens at one instant makes one snapshot. Nothing else makes one: no timer, no periodic question. Under a condition where a process's value rests on nothing that another process's end changes — the Linux default, the whole-app focus rule, the CachyOS catalogue, the combined rule and the ground truth — a question at a process's own end changes no value, and the query points are those the file fixes: a start, a close by the user, a move of the focus (2026-12-29, §14).
 
-**(7) How the daemon knows who has ended.** When a process ends on its own is an outcome of scheduling, so the daemon cannot read it from the workload file. It reads it from the simulator: the simulator is run under the schedule written so far, and its record says which processes have ended, and when, before the next query point — one `process_end` line for each (§9; 2026-12-29, §14). The daemon and the simulator therefore take turns — ask, run, read, ask again — and §1's statement that the daemon finishes before any simulation starts no longer holds. Neither the simulator nor the schedule's form is changed by this: the simulator is run again from the start each time, which is sound because a run's record up to an instant depends only on the schedule's entries up to that instant (§7, **Causality**). Two things follow. The snapshots of one file can differ from condition to condition, since a job ends sooner under one schedule than under another; and so can the query points, in their times and in their number. The daemon and the simulator take turns under the two LLM conditions alone: the five conditions of rule 6 need no record, and the daemon writes each one's schedule whole before the simulator is run once.
+**(7) How the daemon knows who has ended.** When a process ends on its own is an outcome of scheduling, so the daemon cannot read it from the workload file. It reads it from the simulator: the simulator is run under the schedule written so far, and its record says which processes have ended, and when, before the next query point — one `process_end` line for each (§9; 2026-12-29, §14). The daemon and the simulator therefore take turns: ask, run, read, ask again (§11). Neither the simulator nor the schedule's form is changed by this: the simulator is run again from the start each time, which is sound because a run's record up to an instant depends only on the schedule's entries up to that instant (§7, **Causality**). Two things follow. The snapshots of one file can differ from condition to condition, since a job ends sooner under one schedule than under another; and so can the query points, in their times and in their number. The daemon and the simulator take turns under the two LLM conditions alone: the five conditions of rule 6 need no record, and the daemon writes each one's schedule whole before the simulator is run once.
 
 ## 6. Proposal — what the recognizer answers
 
-**Frozen 2026-09-07, together with the driver table (§10). Like telemetry, the proposal is internal to the daemon — the recognizer's raw answer before validation, preserved verbatim inside the recognition log.**
-
-```jsonc
-{
-  "reasoning": "code is a programmer's editor and holds the focus. python arriving
-                beside it is most plausibly a training or data job the developer
-                started deliberately, so it is wanted background work —
-                it should be throttled below the editor, not deferred outright.",
-
-  "situation": "Development with a user-initiated training run",
-
-  "system": {
-    "mode": "ml-train",
-    "background_wanted": true
-  },
-
-  "subsystems": {
-    "cpu_scheduler": {
-      "algorithm": "MLFQ",
-      "params": { "num_queues": 3, "timeslice_us": 10000, "timeslice_growth": 2, "boost_interval_us": 100000 },
-      "batch_bandwidth_cap": 0.15
-    }
-  }
-}
-```
-
-In sentences: the proposal has four parts with sharply different fates. `reasoning` is mandatory prose — the model must explain its reading *before* concluding; it flows to the recognition log only. `situation` is a one-line human summary, same destination. `system` is the heart of the contract: the machine-readable claim about the world, in the closed shared vocabulary fixed by `recognition-vocabulary.md` — exactly one `mode` from the 16-entry menu plus the boolean `background_wanted`. It is subsystem-neutral: a power-management driver could act on this very same block. `subsystems` is a namespace of per-consumer suggestions — this project only ever fills `cpu_scheduler` — and it is the *least* trusted part: depending on the condition it is ignored entirely (`llm_vocab` and every non-LLM condition: only `system` is used, and the driver table picks the configuration), consulted for the algorithm choice only (`llm_algo`), or taken in full (`llm_full`). **The read scope is applied before validation, and the validator's five rules run on the composed configuration — the thing the simulator will receive — not on the raw block.** Under `llm_algo` the block is `{ "algorithm": … }`; any other field in it is unread and stays in the log. Only under `llm_full` is the raw block itself what gets validated. Without this rule an `llm_algo` answer carrying only `algorithm` would fail rule 2 (exact `params`) whenever it disagreed with the row — the one case in which the condition differs from `llm_vocab` at all. The model may never invent vocabulary: an unknown mode, attribute, or subsystem key is rejected by the validator, full stop.
+Removed on 2027-01-01: no program writes or reads a proposal, and the earlier text is at the tag `docs-before-14.12`.
 
 ---
 
@@ -455,6 +473,8 @@ In sentences: a schedule is a finished list of "at time T, these processes' valu
 
 **Time.** `t_us` is the instant the values take effect. The daemon stamps it — the query point, plus the time the answer took — and the simulator knows nothing of questions or answers. Where a newer question went out before an older answer arrived, every answer is applied at the time it arrives, except one that arrives after the answer to a later question has been applied: that one is not applied. An answer changes only the processes of the snapshot it was asked on (2026-12-29, §14). This is design: no shipped tool read answers with a delay. Whatever is applied is written as entries of this form.
 
+**What an inference costs.** An answer enters a run as a delay alone, the time it took. The simulated machine holds the workload's threads and nothing of the daemon, so the CPU an inference would take on the user's own machine is in no run and is not measured; of what an answer consumes the store keeps the count of its tokens alone. The reason is that every condition is compared on the same demand for the CPU. With the inference in the file an LLM condition would carry work the others do not, and a difference between two conditions would be part the values given and part that work, with nothing to tell the two apart. This is a limit: a run of an LLM condition shows what its values and its delay do, and not what they cost.
+
 **Weights.** A `normal` thread's weight is the kernel's for its nice value, `sched_prio_to_weight` (`linux-sched-core`, read at v7.0), and the simulator uses the table as written; the daemon converts nothing:
 
 ```
@@ -468,7 +488,7 @@ In sentences: a schedule is a finished list of "at time T, these processes' valu
  nice  15 …  19        36      29      23      18      15
 ```
 
-One step of nice is a factor of about 1.25 in weight: "each unit of difference in the nice values of two processes results in a factor of 1.25 in the degree to which the scheduler favors the higher priority process" (`man-sched`). An `idle` thread has the weight 3 (`WEIGHT_IDLEPRIO`; `linux-sched-sched-h`, `linux-sched-core`) and stands in the same queue as the others. It is preempted when a `normal` thread wakes, and does not preempt one when it wakes itself: "Preempt an idle entity in favor of a non-idle entity (and don't preempt in the inverse case)", "BATCH and IDLE tasks do not preempt others" (`linux-sched-fair`, v7.0). This replaces the strict band of `declared_class: idle` (§4), under which an idle task ran only while no task of another class was runnable.
+One step of nice is a factor of about 1.25 in weight: "each unit of difference in the nice values of two processes results in a factor of 1.25 in the degree to which the scheduler favors the higher priority process" (`man-sched`). An `idle` thread has the weight 3 (`WEIGHT_IDLEPRIO`; `linux-sched-sched-h`, `linux-sched-core`) and stands in the same queue as the others. It is preempted when a `normal` thread wakes, and does not preempt one when it wakes itself: "Preempt an idle entity in favor of a non-idle entity (and don't preempt in the inverse case)", "BATCH and IDLE tasks do not preempt others" (`linux-sched-fair`, v7.0).
 
 **Refusal.** The simulator refuses the whole file, repairing nothing and skipping nothing, where an element names a `pid` the process table does not have; names a process that has not started at the entry's time; carries a `nice` that is not an integer from -20 to 19, or a `policy` that is neither `normal` nor `idle`; or where an entry or an element is wrong in form, or `base_slice_us` or `context_switch_us` is missing. The one case ignored is an element naming a process that has ended (**An entry**), which a late answer produces of itself. Bringing an answer's value into range, and recording that it was done, is the daemon's: Linux clamps such a value silently — "Attempts to set a priority outside this range are silently clamped to the range" (`man-getpriority`) — and here it is done where it is counted.
 
@@ -492,7 +512,7 @@ One step of nice is a factor of about 1.25 in weight: "each unit of difference i
   "queries": [
     { "t_us": 0, "processes": 127, "focus": 2468,
       "entry": 0,                                        // its place in the schedule; null where nothing changed
-      "set": [ { "pid": 262,  "clause": "origin:system-service" },
+      "set": [ { "pid": 635,  "clause": "origin:system-service" },
                { "pid": 1706, "clause": "name:desktop-environment" },
                { "pid": 2468, "clause": "focus" } ] },
     { "t_us": 60000000, "processes": 128, "focus": 2472, "entry": null, "set": [] } ] }
@@ -515,29 +535,29 @@ One step of nice is a factor of about 1.25 in weight: "each unit of difference i
       "entry": null, "why": "the answer changed no value", "faults": [] } ] }
 ```
 
-In sentences: the record holds what happened at each query point and nothing that can be made again. `setting` is the condition's setting — a rule's knobs; an LLM condition's model, effort, the number of the asking, and the delay its answers were given, `measured` or a number of microseconds. `complete` says whether the schedule beside it is whole: always true under the five conditions written in one step, and under an LLM condition true only at the last step of the loop (§11). Each entry of `queries` carries the query point's time, the number of listed processes and the focus of its snapshot, and `entry`, the place in `schedule` of the entry it made, or `null`.
+In sentences: the record holds what happened at each query point and nothing that can be made again. `setting` is the condition's setting — a rule's knobs; for the catalogue nothing, its directory being left out; an LLM condition's model, effort, the number of the asking, and the delay its answers were given, `measured` or a number of microseconds. `complete` says whether the schedule beside it is whole: always true under the five conditions written in one step, and under an LLM condition true only at the last step of the loop (§11). Each entry of `queries` carries the query point's time, the number of listed processes and the focus of its snapshot, and `entry`, the place in `schedule` of the entry it made, or `null`.
 
 **No snapshot, no prompt, no answer.** A snapshot is made again from the workload file and the trace by §5's rules. What an LLM was sent, the answer as it came and its one-line reading are in the store of answers, one JSON line per answer under `key`; the record names the line and repeats none of it. The schedule carries no provenance (§7): the record is where a value's history is.
 
-**A rule condition** — `focus_rule`, `catalogue`, `combined_rule`, `ground_truth` — lists in `set`, for each element of the entry it wrote, the process and what decided it: the clause of `daemon/combined-rule.md` (`origin:interactive-shell`, `origin:system-service`, `name:<entry>`, `focus`, `none`), the catalogue's rule and its type, or the label. `linux_default` asks nothing and has no query.
+**A rule condition** — `focus_rule`, `catalogue`, `combined_rule`, `ground_truth` — lists in `set`, for each element of the entry it wrote, the process and what decided it: the clause of `daemon/combined-rule.md`, the catalogue's rule and its type (`<rule>:<type>`), or the label. The clauses are `origin:interactive-shell`, `origin:system-service`, `focus`, `none`, and `name:` with what of the name list matched: a profile, as in `name:desktop-environment`, with `:parent` or `:ancestor` after it where the match is on one of those, or an addition, `name:added:<name>`, with the words it asks for. `linux_default` asks nothing and has no query.
 
 **An LLM condition** — `llm_nice`, `llm_two_answers` — carries the store's `key`, the call's `stop_reason`, the three times, and `faults`: one element for each thing the check did to the answer — a nice value brought into range, with `from` and `to`; an element left out because its value is not an integer or its `pid` is not in the snapshot the question was asked on; a `pid` named twice, the later standing. Where the query made no entry, `why` says so: the answer could not be read, in which case `faults` holds why; the answer changed no value; the answer to a later question had been applied (§7, **Time**); the answer arrived after the file's end; or, in the record of a step before the last, the step ended before the answer arrived. An answer that names no process is no fault.
 
-**What the harness reads from it:** how many questions a condition asked and when; how long the answers took; how many answers could not be read, and how many values were brought into range or left out. The count of elements that fell on an ended process is in the trace's `config_applied` lines (§7); under the five conditions written in one step it has no meaning, an element for an ended process being the ordinary case there (§5, rule 6).
+**What the harness reads from it:** how many questions a condition asked and when; how long the answers took; how many answers could not be read, and how many values were brought into range or left out. By the `key` of each query it finds the answer in the store and reads it against the labels (`harness/metrics.md` §8). The count of elements that fell on an ended process is in the trace's `config_applied` lines (§7); under the five conditions written in one step it has no meaning, an element for an ended process being the ordinary case there (§5, rule 6).
 
 ---
 
 ## 9. Trace — what happened, written down
 
-**Frozen 2026-08-28. Flows simulator → harness — the simulator's only real product: an append-only log of everything that happened, from which the harness computes every metric after the fact; the simulator itself computes no statistics.** (As with every frozen contract: not untouchable — if implementing it surfaces something awkward, propose the change rather than deviating quietly.)
+**Frozen 2026-08-28; changed 2026-10-31, 2026-12-19, 2026-12-29 and 2026-12-31 (§14). Flows simulator → harness: a log of everything that happened, from which the harness computes every measure after the run; the simulator itself computes no statistics. The daemon reads its `process_end` lines under the two LLM conditions.**
 
-The format is **JSONL** — one JSON object per line, lines ordered by `t`, ties resolved by the simulator's deterministic tie-break rule. All times integer microseconds. Traces may be gzipped on disk (`*.trace.jsonl.gz`); the harness streams either. Same workload events + same config schedule ⇒ byte-identical trace — this doubles as the reproducibility test and the golden-trace regression net.
+The format is **JSONL** — one JSON object per line, lines ordered by `t`, ties resolved by the simulator's deterministic tie-break rule. All times integer microseconds. Traces may be gzipped on disk (`*.trace.jsonl.gz`); the harness streams either. Same workload file + same schedule ⇒ byte-identical trace — this doubles as the reproducibility test and the golden-trace regression net.
 
 The first line is a header identifying the run:
 
 ```jsonc
-{"event":"meta", "workload_id":"c1-office", "condition":"fixed",
- "sim":"simulator@<version-or-commit>", "schedule_entries":1,
+{"event":"meta", "workload_id":"code--train-editor--alone", "condition":"combined_rule",
+ "sim":"simulator@<version-or-commit>", "schedule_entries":2,
  "base_slice_us":700, "context_switch_us":2}          // the run's settings (§7, The record)
 ```
 
@@ -546,11 +566,11 @@ Then **nine runtime event types**, and nothing else the harness and the daemon r
 ```jsonc
 // task lifecycle — arrivals included even though file tasks' arrivals are in the
 // input, because spawned children's start times are EMERGENT and belong here:
-{"event":"task_arrive", "t":2000000, "task":"build",       "source":"file"}
-{"event":"task_arrive", "t":2000229, "task":"build.j1.sh", "source":"spawn", "parent":"build"}
-{"event":"task_end",    "t":2489483, "task":"build.j1.sh", "reason":"exit"}      // or "depart"
-//   (c1-compile, §4: make's first FORK follows its 229 µs RUN; job 1's six members run one
-//    after another, 489,254 µs of CPU, so its sh ends no earlier than 2,489,483)
+{"event":"task_arrive", "t":60000000, "task":"build-terminal",       "source":"file"}
+{"event":"task_arrive", "t":60000608, "task":"build-terminal.j1.sh", "source":"spawn", "parent":"build-terminal"}
+{"event":"task_end",    "t":60500512, "task":"build-terminal.j1.sh", "reason":"exit"}      // or "depart"
+//   (§4, Example B: make's first FORK follows its 608 µs RUN; job 1's six members run one after
+//    another, 499,904 µs of CPU, so its sh ends no earlier than 60,500,512)
 
 // a listed process (§4) that has ended, whatever ended it (2026-12-29, §14) — the one line the daemon reads:
 {"event":"process_end", "t":93412700, "pid":3100}
@@ -564,19 +584,18 @@ Then **nine runtime event types**, and nothing else the harness and the daemon r
 {"event":"run_end",   "t":23000, "task":"editor", "reason":"block", "blocked_on":"wait"}
 //   reason ∈ block | preempt | exit | depart;  blocked_on ∈ wait | sleep | timer | fork_slot
 
-// one line per periodic job:
-{"event":"deadline", "t":15625, "task":"game.chain.1", "due":16667, "met":true, "slack_us":1042}
+// one line per job of a TIMER task:
+{"event":"deadline", "t":15625, "task":"player", "due":16667, "met":true, "slack_us":1042}
 
-// each config-schedule entry taking effect — from 2026-12-19 the line is
-// {"event":"config_applied", "t":…, "index":…, "ignored":[…]} (§7, The record; §14):
-{"event":"config_applied", "t":60450000, "index":1, "algorithm":"MLFQ", "provenance":"unmodified"}
+// each entry of the schedule taking effect (§7, The record):
+{"event":"config_applied", "t":61300000, "index":1, "ignored":[]}
 
 // a timer wake dropped, at its own time: it came while its task already held one on that timer channel
 // (2026-10-31, §14); the WAIT and RUN compiled for it pass later with no line
-{"event":"wake_drop", "t":1250000, "task":"editor", "channel":"timer:editor"}
+{"event":"wake_drop", "t":1250000, "task":"chrome-tabs.1", "channel":"timer:chrome-tabs.1"}
 ```
 
-Why `ready` is its own event — the one non-obvious call: for interactive work, the number that matters is *per-stimulus* latency, keystroke → service: from the keystroke's wake event in the input file to the start of the service of the WAIT it completes, the `run_start` after that WAIT's `ready` line, or the line itself when it falls inside the task's occupancy. The harness cannot reconstruct that service from the input file, because it is emergent: a keystroke queued while the task is mid-burst completes its WAIT at a different moment than the wake event's timestamp, and the scheduling delay after it, `run_start − ready`, is a second number the line gives, and `sleep_end`/`timer_tick`/`fork_slot` readiness times all depend on scheduling. Emitting readiness explicitly means the harness never re-implements simulator semantics — the class of bug that produces silently wrong papers. The same logic puts spawned children's `task_arrive` in the trace: fork times are emergent, and "how fast did the build fan out" reads straight off it.
+Why `ready` is its own event. For interactive work what is measured is the response to each stimulus, from its wake in the workload file to the start of its service, and the harness cannot work that start out from the workload file. A keystroke that comes while its thread is busy completes its WAIT later than the wake's own time. In an application whose keystrokes pass through several threads the service is another thread's than the one the wake names, after the hops between them. Each of these is an outcome of scheduling. The `ready` line gives the instant a thread became runnable and why, so the harness never works out again what the simulator decided. For the same reason the `task_arrive` of a spawned child is in the trace: when it is forked is an outcome.
 
 How every measure maps (2026-12-31, §14; the definitions are `harness/metrics.md` §4's):
 
@@ -590,40 +609,17 @@ How every measure maps (2026-12-31, §14; the definitions are `harness/metrics.m
 
 **A process's end** (2026-12-29, §14). The simulator writes one `process_end` line for each listed process that ends, at the instant it has ended by §5's rule 5: the latest of the end of its last thread, of the last child it started mid-run and of the last listed process below it; or its `t_depart`, where the user closes it. A process with no thread that is there from the file's start has no line before its `t_depart`. A process that lasts to the file's end has no line. The line follows the `task_end` that brought it about, and where several processes end at one instant a process's line comes before its parent's. A `task_end` names a thread or a child by its string id; whether a process has ended is an outcome only the simulator holds — it has the process table and each thread's `process` for the values — so it is written here, and the daemon works out nothing from `task_end` lines. The daemon reads no other line of the trace.
 
-Two rules complete the contract; the second describes the project before the change of direction, and its definitions of a periodic job and of starvation are no measure of `harness/metrics.md` since 2026-12-31. **The harness set is closed**: the ten event types above, the header with them, are what the harness reads — but anything the simulator wants to emit for its own debugging is welcome under an `x_`-prefixed event name (`{"event":"x_mlfq_boost", …}`); the harness ignores the prefix wholesale, so diagnostics need no schema negotiation. And **two definitions live with the metric definitions**, not with this format — fixed 2026-09-08 in `harness/metrics.md`: what "a periodic job completes" means (§6.2 there: job k starts when tick k is consumed and is due at tick k + period; a single-stage task's job completes when the task next reaches its TIMER; for a WAKE chain the frame completes when the tail stage ends the iteration that tick's consumption started, which the harness reconstructs from the run file, so a chain head's `deadline` line measures the head stage alone; a TIMER reached after ticks have passed consumes the latest and skips the others, each a job that missed — the skip rule of §4, which the reference simulator runs since its stage Y, 2026-10-23), and that starvation is measured from `ready`, never from arrival (§6.1 there: a task sleeping voluntarily is not starving). The `deadline` line is emitted per TIMER task — in the game chain that is the head, `game.chain.1`, as the example above shows.
+Two rules complete the contract.
+
+**The set of events is closed.** The ten event types above, the header with them, are what is read. Anything the simulator writes for its own debugging goes under an event name that begins with `x_` (`{"event":"x_…", …}`), and the harness passes over every such line.
+
+**The `deadline` line is a TIMER task's, one per job.** Job k starts when tick k is consumed, is due at tick k + period, and completes when the task next reaches its TIMER. A TIMER reached after ticks have passed consumes the latest and skips the others, each a job that missed, with a line of its own whose `met` is false. No measure of `harness/metrics.md` reads the line, and no file of the rule holds a TIMER (§4).
 
 ---
 
 ## 10. Driver table — what the mapper looks up
 
-**Frozen 2026-09-07 (the format). Files: `daemon/driver-table/prior.yaml` (written in Phase 6) and, once tuned, `calibrated.yaml`; schema `daemon/driver-table/schema/driver-table.schema.json`; lint `daemon/tools/lint.py` (CI: `daemon` workflow). Authored by 인지오; read by the daemon's config mapper.**
-
-The table turns an accepted situation reading into a scheduler configuration. It is keyed by `(mode, background_wanted)` — 32 rows, every combination present. One row, from a prior table (values illustrative):
-
-```yaml
-role: prior                       # prior | calibrated
-rows:
-  - mode: ml-train
-    background_wanted: true
-    batch_bandwidth_cap: 0.30     # per row — the attribute's decision, shared by every entry
-    default: MLFQ                 # what every system-only condition receives
-    justification: "A training run the user started should progress but never take the editor's slice."
-    sources: [ostep]              # references.md ids the row's judgement rests on
-    entries:                      # one to four, one per algorithm
-      MLFQ:
-        params: { num_queues: 3, timeslice_us: 10000, timeslice_growth: 2, boost_interval_us: 100000 }
-        basis: theory             # theory | schema-default | tuned
-        justification: "Interactive editor plus one CPU-bound job is MLFQ's home case."
-        sources: [ostep]
-```
-
-In sentences: a row says what the situation *wants* (the cap) and what the driver *does on its own* (the default), and then lists what each algorithm would be configured as in that situation. Which entry a condition receives depends only on how much of the recognizer's answer the condition reads: `random`, `shipped_catalogue`, `strongest_name_table`, `llm_vocab`, `oracle` and `oracle_attribute_flipped` read `system` only and receive the row's **default** entry — the invariant that makes the executor byte-identical across those conditions at the table as well as in the simulator. `llm_algo` additionally reads the algorithm the model named and receives **that algorithm's entry** from the same row; if the row has no such entry, the mapper composes one from the config schema's defaults for that algorithm with the row's cap, bounding as it composes — LOTTERY's `batch_share` becomes `min(schema default, cap)` — so the composed configuration is legal as built and the schedule entry is `unmodified` (the model proposed nothing about the share, so `clamped` would misattribute mapper arithmetic to the recognizer). Nothing is rejected on this path, and on the calibrated table, which the lint requires to be full, it is never taken; it exists for the deferred vocabulary-gap arm. The composed configuration — `{algorithm, params, batch_bandwidth_cap}` — is what the validator checks and the simulator receives.
-
-The two tables are instances of one schema and differ by `role`. The **prior table** is written from theory before any measurement: exactly one entry per row, `basis: theory`, one sentence of justification on the row and on the entry. It ran the first RQ0 gate and serves as the baseline of RQ5's fragility check; `llm_algo` does not run on it. The **calibrated table** is tuned per row on the disjoint driver table tuning set (workload building plan §4): all four entries present (lint-required), `basis: tuned` where the search moved a value, and its `default` is the algorithm whose tuned entry scored best. A point whose run fails a guard or holds a wait over 30 s on any scored file of the tuning set is out of every row's pick, so "scored best" is read over the points that pass on every scored tuning file. It ran the second RQ0 gate and, tuned again on the rebuilt tuning set, runs the third RQ0 gate and every reported result. Because the calibrated default is by construction the best-scoring algorithm on the driver table tuning set, `llm_algo` cannot beat `llm_vocab` there when the situation reading is correct; the delegation rung is therefore scored as algorithm-choice accuracy against the default plus the cost of delegation (research-proposal §4.6).
-
-A table derived from another beside it for a reporting line of an experiment spec carries `variant_of: <the base's file name>` — the RQ0 gate spec's cap band reads three, `prior-floor-0.2.yaml`, `prior-floor-0.333.yaml` and `prior-floor-0.5.yaml`, `prior.yaml` with every unwanted row's cap moved to a wanted value and nothing else changed (sub-task 10.1). The lint checks the base is beside it and skips the byte-identical pair check on it, the pair's collapse being what the line measures.
-
-What the lint enforces, beyond the schema's shape: all 32 rows present, none duplicated; the default names a present entry; each entry's `params` are exactly its algorithm's fields, in range (the machine-readable field lists live in `daemon/tools/drivertable/config_schema.py`, the first importable copy of `recognition-vocabulary.md` §2 — the daemon's validator should import it, not re-type it); the cap is `null` or within 0.05–0.95; LOTTERY `batch_share ≤ cap`; a justification on every row and on every entry whose `basis` is not `schema-default`; the prior table carries exactly one entry per row and the calibrated table four; every id in a `sources` list is a heading in `docs/references.md`, and on the prior table every row and every `basis: theory` entry carries a non-empty `sources` list (added 2026-09-09: a judgement in the table rests on a reference, as the dataset's `source` tags do); and, per mode, the `wanted=true` and `wanted=false` rows must not compose to byte-identical default configurations — identical is a bug, and it is the case that would make a C2 pair's gap zero for reasons unrelated to recognition. On the calibrated table a mode's two rows may compose identical when both carry the optional row field `identical_pair` with the same case, the statement that the attribute showed no effect on that mode on the driver table tuning set: `no-scored-term` (neither row's tuning files carry a term), `no-gain-past-the-floor` (on neither row does the best point beat the boot default by the floor) or `the-same-tuned-point` (both rows moved, to the same configuration); the row's `justification` carries the sentence the tuning tool writes from it. The field is allowed on the calibrated table alone, fails on a row whose pair is not identical, and changes nothing the mapper composes — in force since 2026-11-22, 인경민 and 박이안 having agreed (§14). How far apart is far enough is a research judgement and stays with the pair review.
+Removed on 2027-01-01: no program writes or reads a driver table, and the earlier text is at the tag `docs-before-14.12`.
 
 ---
 
@@ -682,41 +678,48 @@ In sentences: a **run** is one workload file under one condition at one setting.
 | Term | Meaning here |
 |---|---|
 | **contract** | a data format two components agree on, so each side can be built and tested alone |
-| **frozen** | the format is fixed by ratified decision and changing it is a team decision with a changelog entry; where a consumer exists, real files conform and a schema or CI enforces it — enforcement follows the first consumer, it is not a precondition of the freeze |
-| **draft** | the intended shape is agreed at the level shown here, but the exact schema awaits a named decision (no contract is in this state today) |
-| **schema** | a machine-checkable description of a format (like `workload.schema.json`) — validation, not documentation |
-| **view** | the slice of the workload one consumer may see, which its own loader extracts from the canonical file (run file, visible projection) |
-| **binding** | a timeline attaching a concrete process name and scenario-specific values (like `total_work`) to an archetype |
-| **query point** | an instant at which the list or the focus changes — a listed process starts, a listed process ends, or the focus moves — and a question is asked (§5, rule 6; frozen 2026-12-19). Before that: a pinned set change in the visible projection, the set the name→count multiset with the focus holder |
-| **snapshot** | what the LLM and the rules are shown at one query point: the listed processes running then, one line each, and the process holding the focus (§5; frozen 2026-12-19). Before that: one telemetry message, the live process names with counts |
-| **focus holder** | the process holding the window focus, by `pid`; `null` when no window does (§5, rule 3; frozen 2026-12-19). Before that it was given by name. From the timeline's `focus` track, through the canonical file's `focus` list (§3–§5) |
-| **listed process** | a process whose start is fixed in the workload file, with a record in the process table and a `pid`: an application's processes, a job's first process, and every ancestor of either up to the root (§4; frozen 2026-12-19) |
-| **child started mid-run** | a process whose start is an outcome of scheduling — a spawn table's entry, a process the program's progress starts. It has no `pid`, is in no snapshot and in no schedule, and follows its nearest listed ancestor (§4, §7; frozen 2026-12-19) |
-| **telemetry shape** | what the daemon shows of the set: `focus` (the multiset with the holder) or `names` (the multiset alone); a flag of the invocation (§11), a field of the log (§8), an axis of every experiment |
-| **pinned / emergent** | times fixed in the workload file (arrivals, wakes, user-closes) vs. times that depend on scheduling (finite-task exits, spawn starts) |
-| **closed vocabulary** | a fixed menu of allowed values (modes, attributes, ops); anything outside the menu is rejected, never improvised |
-| **provenance** | the recorded origin story of a piece of data — a config entry's `unmodified/clamped/held/fallback` stamp, or a workload's `meta` block |
-| **condition** | one rung of the experiment ladder (`fixed`, `random`, `shipped_catalogue`, `strongest_name_table`, `llm_*`, `oracle`), or `oracle_attribute_flipped`, the third RQ0 gate's compared arm — the ground truth's mode with `background_wanted` negated — realized as one daemon recognizer |
-| **JSONL** | "JSON Lines": a log where each line is one standalone JSON object; trivially appendable and streamable |
-| **prior table / calibrated table** | the driver table written from theory before measurement (one entry per row; ran the first RQ0 gate) / the one tuned on the driver table tuning set (four entries per row; ran the second RQ0 gate and, tuned again on the rebuilt tuning set, runs the third RQ0 gate and every reported result) — one schema, two `role`s |
-| **protocol freeze** | the deliberate moment the draft contracts harden; afterwards, changes require all three of us plus a changelog entry |
-| **run** | one workload file × one condition × one telemetry shape, × one seed where the condition draws — the unit of one invocation of the daemon and of the simulator (§11), and of every identity column downstream |
-| **boot default** | the configuration in force at t = 0 before any recognition, and the one `fallback` retreats to; a committed file the runner hands the daemon (§11, `harness/boot-defaults/`) |
+| **frozen** | fixed by decision; a change takes what §13 states. Where a program reads the format, real files conform and a schema, a lint or the reader holds them to it |
+| **schema** | a machine-checkable description of a format, such as `workload.schema.json` |
+| **view** | the part of the workload file one program may see, which its own loader takes from the canonical file: the run file, the simulator's, and the visible projection, the daemon's (§4) |
+| **binding** | a timeline naming the archetype a task behaves by and giving the values its `binding_params` ask for, such as `total_work` |
+| **session** | the processes of the desktop with nothing opened, 103 of them, listed in every file (§4) |
+| **listed process** | a process whose start is fixed in the workload file, with a record in the process table and a `pid`: the session's processes, an application's processes, a job's first process, and every ancestor of any of these up to the root (§4) |
+| **child started mid-run** | a process whose start is an outcome of scheduling: a spawn table's entry, or a process the program's progress starts. It has no `pid`, is in no snapshot and no schedule, and follows its nearest listed ancestor (§4, §7) |
+| **label** | what a job's record in `ground_truth` says of it: `waited for` or `can be put off` (§4) |
+| **focus holder** | the process holding the window focus, by `pid`; `null` when no window does (§5, rule 3) |
+| **query point** | an instant at which the list or the focus changes — a listed process starts, a listed process ends, or the focus moves — and a question is asked (§5, rule 6) |
+| **snapshot** | what the LLM and the rules are shown at one query point: the listed processes running then, one line each, and the focus holder (§5) |
+| **pinned / emergent** | times fixed in the workload file (arrivals, wakes, closes by the user) against times that are an outcome of scheduling (the end of a job, the start of a spawned child) |
+| **the file's end** | `duration_us`, the file's length, where a run ends (§4) |
+| **condition** | what decides the values of a run, one of seven: the Linux default (`linux_default`), the whole-app focus rule (`focus_rule`), the CachyOS catalogue (`catalogue`), the combined rule (`combined_rule`), the ground truth (`ground_truth`), and the two LLM conditions, in which the LLM gives nice values (`llm_nice`) or names the processes that can give way (`llm_two_answers`) |
+| **setting** | the options of a condition (§11): a rule's knobs, or an LLM condition's model, effort, number of the asking and delay |
+| **run** | one workload file under one condition at one setting (§11) |
+| **schedule, entry, element** | the daemon's output for the simulator (§7): a list of entries, each a time and a `set`, whose elements each give one process a nice value, a policy or both |
+| **step** | one invocation of the daemon under an LLM condition, which adds at most one entry to the schedule (§11) |
+| **the daemon's record** | what the daemon did at each query point of a run (§8) |
+| **store of answers** | the daemon's file of every answer an LLM gave, under the hash of what was asked (§11) |
+| **closed set** | a fixed list of allowed values — ops, event types, policies, labels; anything outside it is refused |
+| **provenance** | the recorded origin of a file: a workload file's `meta` block (§4) |
+| **JSONL** | "JSON Lines": a file in which each line is one JSON object |
 
 ## 13. The freeze rule
 
-The dataset contracts (archetype, timeline, workload) are frozen and enforced by schema and CI today; the `cpu_scheduler` config schema and the trace are frozen by ratified decision (2026-08-28). The protocol contracts — the two views, telemetry, the config schedule, and the recognition log's envelope — froze on 2026-09-06, the **protocol freeze**, because they are exactly the seams where the three of us could silently build against three slightly different assumptions and discover it at integration time. The proposal (contract 5) and the driver table's format (contract 9) followed on 2026-09-07, once the table's row structure settled what the proposal's `subsystems` slot means under `llm_algo`. Frozen or draft, the operating rule is the same: any change to a frozen contract needs all three of us and a changelog entry, and until a draft freezes it is the shared starting point — build to it, and bring friction to the freeze discussion rather than working around it quietly. The pivot's three contracts — the process table (§4), the process list (§5) and the schedule (§7) — were frozen on 2026-12-19 by 인지오's decision, 인경민 told by `memos/2026-12-19-the-pivots-contracts.md` (§14). They and the trace were amended on 2026-12-29 by 인지오's decision, 인경민 told by `memos/2026-12-29-the-line-for-an-ended-process.md` (§14).
+A change to a frozen contract is decided by 인지오, entered in the changelog (§14) with its date and its spec, and 인경민 is told by a memo. What the simulator models inside is 인경민's to state.
+
+Every contract of this document is frozen. A sentence that turns out wrong, or that reads two ways, is put to 인지오 and corrected by the same rule; no program departs from a contract quietly.
 
 ---
 
 ## 14. Changelog
-- **2026-12-31 — the file's end, the index of the files, and the trace's measures (jioh 14.11).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 8, 18 and 21), the trace's and the run file's contracts being 인지오's to decide (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decision 19 as amended); 인경민 told by `memos/2026-12-31-the-files-end.md`. Contract 3a (run file): it carries `duration_us`, the workload's `meta.duration_us`, and the file ends there for the daemon, the simulator and the harness — a run covers `[0, duration_us]`, and the largest pinned time, which the simulator and the harness took until now, is no longer the end (§4). Contract 6 (schedule): an entry at or after the file's end is ignored and writes no line (§7). Contract 8 (trace): the table of what is computed from it is the measures of `harness/metrics.md`, written again the same day — the response to a keystroke and to an application's other outside events, a late cycle, a job's time by its `process_end` line; the header's example carries the run's two settings (§9). The dataset: `dataset/build.index.json` says what each file holds — its situation, level and shape, the application in front, its jobs and their tasks — written from the composer by `dataset/tools/index.py` and held to it by `make check`; no workload file changes for it. The same day, contract 4 (process table), a fault corrected: in the 432 files that hold an upgrade typed in an editor's built-in terminal and the module build it starts, the processes between the two carried the editor's close as their `t_depart`, so the upgrade's process ended at the file's end; they carry none now, as the same job's typed in a terminal application did (`dataset/tools/wlc/process_table.py`), and the manifest is made again.
 
 Every change to a frozen contract lands here, dated, with the sub-task that made it.
 
-- **2026-12-30 — the `sudo` of a typed upgrade starts with the upgrade (jioh 14.10).** Decided by 인지오. Contract 4 (process table): of a start typed in a terminal or an editor's built-in terminal, the terminal's host and its shell are open from the file's start, and the processes past the shell — the two `sudo` of `sudo apt upgrade` — start with the job and have no close of their own, as a mechanism's processes do. Before, the compiler listed them from the file's start, 68 to 141 seconds before `apt upgrade` in the files built and read, and to the file's end. What showed it: the snapshots written for the LLM conditions. The 932 files with an upgrade typed in a terminal and the 864 with one typed in an editor's terminal change, by the start of two processes and the `pid`s after them; the manifest is made again.
+- **2027-01-01 — the document after the change of direction (jioh 14.12).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.12-the-docs.md`, decisions 14, 17 and 18). The freeze rule (§13) is the one practised since 2026-12-19: a change is decided by 인지오, entered here with its date and its spec, and 인경민 told by a memo, where the earlier rule asked every owner's agreement; what the simulator models inside is 인경민's to state. The proposal (§6) and the driver table (§10) are removed, their numbers and titles kept, and no section's number moves; the earlier text is at the tag `docs-before-14.12`. §1 and §12 are written again. No other contract changes in form or in meaning. Written to what the code does: the visible projection (§4), the process table with the `focus` intervals, in force since 2026-12-19, and the file's length, which the daemon reads since 2026-12-31 (`c1ff45d6`) and no entry named for this view; the ops and the channels the compiler writes, entered here on 2026-10-31, 2026-11-29 and 2026-11-30 and not stated in §4; the two cases of a job's first processes entered on 2026-12-27 and 2026-12-31; Tracker's miner and `snapd` starting with the job they are the first process of; the names of the clauses in the daemon's record (§8); what the `deadline` line means, kept in §9 since `harness/metrics.md` no longer defines it. Stated as limits: what the process table does not hold true of a real desktop (§4), and that the CPU an inference would take is in no run and not measured (§7). The examples of §2, §4 and §9 are of the dataset as it stands. Of the entry of 2026-12-19 on the pivot's contracts, the three things not known when it was written were closed on 2026-12-20 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 20).
+- **2026-12-31 — the file's end, the index of the files, and the trace's measures (jioh 14.11).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.11-the-harness.md`, decisions 8, 18 and 21), the trace's and the run file's contracts being 인지오's to decide (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decision 19 as amended); 인경민 told by `memos/2026-12-31-the-files-end.md`. Contract 3a (run file): it carries `duration_us`, the workload's `meta.duration_us`, and the file ends there for the daemon, the simulator and the harness — a run covers `[0, duration_us]`, and the largest pinned time, which the simulator and the harness took until now, is no longer the end (§4). Contract 6 (schedule): an entry at or after the file's end is ignored and writes no line (§7). Contract 8 (trace): the table of what is computed from it is the measures of `harness/metrics.md`, written again the same day — the response to a keystroke and to an application's other outside events, a late cycle, a job's time by its `process_end` line; the header's example carries the run's two settings (§9). The dataset: `dataset/build.index.json` says what each file holds — its situation, level and shape, the application in front, its jobs and their tasks — written from the composer by `dataset/tools/index.py` and held to it by `make check`; no workload file changes for it. The same day, contract 4 (process table), a fault corrected: in the 432 files that hold an upgrade typed in an editor's built-in terminal and the module build it starts, the processes between the two carried the editor's close as their `t_depart`, so the upgrade's process ended at the file's end; they carry none now, as the same job's typed in a terminal application did (`dataset/tools/wlc/process_table.py`), and the manifest is made again.
+- **2026-12-30 — the `sudo` of a typed upgrade starts with the upgrade (jioh 14.10).** Decided by 인지오. Contract 4 (process table): of a start typed in a terminal or an editor's built-in terminal, the terminal's host and its shell are open from the file's start, and the processes past the shell — the two `sudo` of `sudo apt upgrade` — start with the job and have no close of their own, as a mechanism's processes do. Before, the compiler listed them from the file's start, 68 to 141 seconds before `apt upgrade` in the files built and read, and to the file's end. What showed it: the snapshots written for the LLM conditions. The 932 files with an upgrade typed in a terminal and the 864 with one typed in an editor's terminal change, by the start of two processes and the `pid`s after them; the manifest is made again. *(Noted 2027-01-01: the change is commit `9634a793`, of 2026-12-31; sub-task 14.10's spec does not record the decision.)*
 - **2026-12-29 — a listed process's end in the trace, a wrapper's end, and what the daemon's sub-task settled of the schedule (jioh 14.10).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.10-the-daemon.md`, decisions 4, 6, 7 as amended, 12, 14 and 16), the record's form 인지오's to decide (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decision 19 as amended); 인경민 told by the memo `memos/2026-12-29-the-line-for-an-ended-process.md`. The trace (§9): a ninth runtime event, `{"event":"process_end", "t":…, "pid":…}`, one line for each listed process that ends, at the instant it has ended, after the `task_end` that brought it about and a process before its parent; the daemon reads this line and no other. The process list (§5): rule 5 gains that a listed process has not ended while a listed process below it has not — a parent waits for what it started, a wrapping shell with no thread of its own among them — design, by which a process's ancestors are in every snapshot it is in; rule 6 states that under the Linux default, the whole-app focus rule, the CachyOS catalogue, the combined rule and the ground truth the query points are those the file fixes; rule 7 names the line, and states that the daemon and the simulator take turns under the two LLM conditions alone. The schedule (§7): where a newer question went out before an older answer arrived, every answer is applied as it arrives but one that arrives after a later question's answer was applied, and an answer changes only the processes of its own snapshot — design; an entry carries no provenance; a process that starts at an entry's `t_us` has started, with its starting values, when the entry applies. The workload (§4): the ground-truth condition, and no other, reads `ground_truth`. The schedule's form, the process table and every existing line of the trace are unchanged. The daemon's record (§8) replaces the recognition log: per query point what happened and nothing that can be made again — no snapshot, no prompt, no answer, the store of answers named by key — with the clause that decided each element under a rule condition, and the times and the faults of each answer under an LLM condition (decision 12). The invocation (§11) is written anew: a run is one file under one condition at one setting; the five conditions that need no trace in one invocation, an LLM condition as a loop of steps the runner drives, a step given the schedule before it and the trace of the run under it and adding one entry (decisions 1 and 16); the six rules of mechanics of 2026-09-11 stand.
 - **2026-12-27 — the files composed by one rule, and three timeline fields (jioh 14.9).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.9-the-eleven-shapes.md`). Contract 3 (timeline): the rule of `dataset/shapes.yaml` and `dataset/lists.yaml` writes every timeline, none is committed, and the variant recipes and an input window's `slice_of` are gone; new are a job's `after`, an editor's `prints` and a focus interval's `window_of` (§3). Contract 4 (workload): no field, no op and no channel is new. A file's name and place are new — `shapes-single/<situation>--<level>.workload.json` — and no file is kept: the manifest pins 5,618, together 1.86 TB, and one is written when it is asked for. Two typed jobs in one terminal application have a shell each under its one process, as the desktop record of two shows; a job started from its program's own window (Déjà Dup's "Back Up Now") has that process from the file's start; the two parts of one start hand off by `WAKE` and `WAIT` on `event:` channels of theirs.
+- **2026-12-27 — the library from 25 entries to 32 (jioh 14.8).** Entered 2027-01-01, the change having been left out at its time. Decided by 인지오 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 21 and the closing of its open item on which candidates are measured, for the jobs; `_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/README.md`, "The typed jobs", 2026-12-20, for VS Code while a build prints). The archetype (§2): no field is new. Seven entries are — the jobs whose run starts another way, `package-upgrade-typed`, `module-build-orchestrator-typed`, `module-compiler-child-typed` and `incremental-backup-button`; the jobs a timer or snapd starts, `package-lists-update` and `snap-refresh`; and `code-editor-build-output`, VS Code while a build prints in its built-in terminal. `incremental-backup-button`, `snap-refresh` and `code-editor-build-output` replay their recorded threads, the first two with `blocks: recorded-time`. The process table (§4): where the editor's entry replays the host of its built-in terminal, a job typed there hangs under that process, and the table holds no second host (`dataset/desktop-map.yaml`, `terminal`; `dataset/tools/wlc/process_table.py`).
 - **2026-12-20 — the process table filled, a listed process's definition amended, and each job's label written by the compiler (jioh 14.7).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decisions 2, 3, 5, 8 and 15–19; the start of each typed job in the files that stay chosen with 인지오, 2026-12-20: the editor's built-in terminal where VS Code is open, a terminal application elsewhere); 인경민 told by the memo `memos/2026-12-20-the-process-table-filled.md`. Contract 4 (workload): every file carries five keys; `processes` is the process table, filled from the record of the depicted desktop (`dataset/desktop.yaml`), the lists (`dataset/lists.yaml`) and the measured processes, by the rules of §4's "Where the values come from"; a listed process is now also each process of the desktop's session with nothing opened, 103 under the record's own `pid`; every `arrive` names its process by `pid`; the `focus` intervals name a `pid`; `declared_class` is gone from every task record and every spawn-table entry, and the old `processes` entries with it; `ground_truth` is one record per job — its first process's `pid`, its entry, its label `waited for` or `can be put off` — the segments of `mode` and attributes gone; `meta.duration_us` the file's length. Contract 3 (timeline): `meta.duration` the file's length; `entry` on every task but a session process's, its entry of the lists; no `segments` track, and the recipes' `patch-segment` and `set-segments` ops gone. Contract 2 (archetype): `declared_class` gone; `game-task-chain`, `game-client`, `game-download`, `game-download-idle` and `cpu-batch`'s `chrome` spoof binding removed with the chain constructor (spec decisions 12, 13; 14.6). The core set is 39 files: those with the game or Steam, `c6-spoof`, and `c5-t4`, `c5-t5` and `c6-alias`, which bind mpv under another name, removed. The sensitivity variants, the generated layer, the tuning set and the coverage grid removed (spec decision 16); the dataset the RQ0 runs name is built again from the tag `dataset-before-14.7`. The simulator, the daemon and the harness read the old form until 인경민's EEVDF, sub-task 14.10 and sub-task 14.11 read this one.
 - **2026-12-19 — the run's settings, the line for an applied entry, and the kernel followed (jioh 14.2).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 21–23), frozen with the three contracts of this date; 인경민 told by the memo `memos/2026-12-19-the-pivots-contracts.md`. The schedule (§7): `base_slice_us` and `context_switch_us` at the top of the file, both required, a file without either refused — 700, v7.0's base slice at one CPU (`linux-sched-fair`), and 2, the 2.41 µs measured on the dataset's machine rounded to a whole microsecond (`meas-ci:costs:2026-10-08`), in place of the 5 µs assumed on branch `exp/cfs-weights`. The trace (§9): the `config_applied` line carries `t`, `index` and `ignored`, the `pid` of each element left out because its process had ended, and no `algorithm` or `provenance`; the first line carries the two settings. The kernel: the simulator follows mainline Linux v7.0; Ubuntu's changes to the wake-up pick are read when the simulator is compared with real Linux (jioh 14.14). 인경민's to state is which of v7.0's EEVDF mechanisms the simulator models, an unmodelled one a stated limit.
 - **2026-12-19 — the pivot's contracts: the process table, the process list and the schedule of nice values (jioh 14.2).** Decided by 인지오 (`_dev/docs/spec/jioh/task-14.2-the-contracts.md`, decisions 1–20), the machine the simulator models with 인경민 (decision 14; 2026-12-19, verbally). Frozen on 2026-12-19 by 인지오's decision (§13); 인경민 told by the memo `memos/2026-12-19-the-pivots-contracts.md`. The workload (§4): every file carries `processes`, one record per listed process — `pid`, an integer unique within the file and the one id the snapshots, the schedule, the `focus` intervals and a thread's `process` use; `ppid`, every listed process's parent in the table up to the root, the shell, the terminal and the service manager present as processes of their own; `name` and `cmdline`; `nice` and `policy` where the program sets them on itself, in place of `declared_class`; `t_arrive`, and `t_depart` where the user closes it. A listed process may have no thread. A child started mid-run — a spawn table's entry, a process the program's progress starts — has no `pid` and no line anywhere. The run file carries the table; the daemon's view is the table with the `focus` intervals. Telemetry (§5) gives way to the process list: one line per listed process that has started and not ended, with its `pid`, `ppid`, `name`, `cmdline` and the `nice` and `policy` its program sets on itself, never the values the schedule set (a design choice); `focus` a `pid`; no fold by name, no count, no second shape without the focus. A process has ended when its last thread and the last child it started mid-run have ended, and is in no later snapshot whether the user closed it or it ended on its own. A query point is any change of the list or of the focus. The daemon reads who has ended from the simulator's record of a run under the schedule written so far, so the daemon and the simulator take turns; the simulator and the schedule's form are as they would be without it. The config schedule (§7) gives way to the schedule: entries of `t_us` and `set`, each element a `pid` with a `nice`, a `policy` or both; an entry changes only what it names, an element naming an ended process is ignored, `t_us` is the instant the values take effect; no algorithm, no parameters per entry, no boot entry, no drain. What the simulator does with it: Linux without grouping — autogrouping off, no CPU divided by cgroup (`man-sched`); a process's values on every thread of it (`ananicy`); a listed process starting with its own values or its parent's (`man-getpriority`, `man-sched`); a child started mid-run following its nearest listed ancestor at its start and after (design); the kernel's `sched_prio_to_weight` for a nice value (`linux-sched-core`); `idle` as Linux's `SCHED_IDLE`, the weight 3, preempted by a waking `normal` thread and preempting none (`linux-sched-sched-h`, `linux-sched-fair`), in place of the strict band; the whole file refused on anything else a correct daemon cannot write; a run's record up to an instant depending only on the entries up to it. Not written here: the process table's values (jioh 14.5 to 14.7); the wording the LLM is sent, the form of its answer, which answer is applied when a newer question went out first, the daemon's record and whether an entry carries a provenance (jioh 14.10); the runner that drives the turns (jioh 14.11). Not known when written: whether any program's threads carry different values, the recorded tables (`classes.tsv`) not read — if one does, the value per process is decided again; whether any child started mid-run sets a value on itself; whether any file has a process that ends while children it started mid-run still run. §1, §6, §8, §10 and §11 are not changed and are no longer in step with these three; they are rewritten in jioh 14.12.
@@ -748,12 +751,10 @@ Every change to a frozen contract lands here, dated, with the sub-task that made
 - **2026-10-11 — the generated layer beside the core set (jioh 9.19).** Decided by 인지오 alone in the 2026-10-11 grill (spec `_dev/docs/spec/jioh/task-9.19-generator-and-the-c3-grids.md`; Phase 9 spec decision 9). Contract 3 (timeline) is unchanged in shape: a generated timeline is an ordinary timeline, written by `dataset/tools/generate.py` from `dataset/grids.yaml` and the sixteen C1 timelines into `dataset/generated/<set>/` (not committed) and compiled by the same compiler under the same schema and lints. New beside the build manifest: one manifest per generated set, `dataset/build.<set>.manifest.json`, with the build manifest's sections (`inputs`, `artifacts`, `reports`, `demand`) — its `inputs` also the definition, the generator and the C1 timelines — and a `grid` section, per artifact its coordinates (`a`, `b`, and `form`, `middle` or `interval` with `interval_source`) and, where the set is split, `split: tuning | measurement`. The canonical workload (contract 4) is unchanged. `make check` verifies `build/` against every manifest the definition names. The three sets: the transition grid (480), the return grid (720), the flap-stress set (24); every file design, no realism claim.
 - **2026-10-11 — the bound values' sources and the slice rule (jioh 9.18).** Decided by 인지오 alone in the 2026-10-11 grill, on the 2026-10-10 audit's findings A1 and A2 (`_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md`; spec `_dev/docs/spec/jioh/task-9.18-compiler-schema-and-build-gate.md`). Contract 3 (timeline): a task carrying `bind` or `count` carries a `source` map with the same keys — a registry tag, a list of tags, or a label (`design`, `convention`, `arithmetic`), checked by the linter (`dataset/tools/wlc/linter.py`, `lint_bound_sources`); an input window may carry `slice_of: {from, to, index}`, the stream window it is a slice of, which the deriver writes for a window inside a base window of its task and the compiler draws the stimulus offset for, so a derived file's keystrokes are its base's over the slice. The canonical workload (contract 4) is unchanged in shape; every artifact's bytes change through `meta.derived_from`, and the ten interactive counterparts' input wakes become subsets of their bases'. The build manifest pins its inputs by content (the library, the schema, the compiler's sources, the stimulus and replay streams) and each artifact's compile report beside it; `make check` verifies `build/` against both manifests.
 - **2026-10-11 — the focus in the telemetry (jioh 9.17).** Decided by 인지오 alone, on the 2026-10-11 review recorded in `_dev/docs/audit/jioh/2026-10-10-dataset-audit-before-9.15.md` and the sub-task's spec; the phase's final memo carries the change to 인경민 and 박이안. Contract 3 (timeline): the keystroke-window track is renamed `input`; a `focus` track, required on every timeline, states which top-level task of count one holds the window focus over which intervals — within its lifetime, never overlapping, every `input` window inside a `focus` interval of its own task (`dataset/tools/wlc/timeline.py`; the deriver's `set-input` and `set-focus`). Contract 4 (workload): a fourth top-level key, `focus`, the track carried through compilation as `[{t_start, t_end, task}]`, the task a top-level `arrive` id — for a constructor task the member carrying its display name (`dataset/schema/workload.schema.json`; compiler, canonical lints, tests); every artifact's hash changes, the set re-blessed and re-pinned. Contract 4a (run file): unchanged — the events alone. Contract 4b (visible projection): each task the track names carries its intervals, `focus: [{t_start, t_end}]`. Contract 5 (telemetry): rule 6 — the set is the multiset with the focus holder's name, `null` when none; a focus change emits a snapshot, a move between two instances of one name does not; the two shapes, `focus` and `names`, with the query points defined on the full set under both. Contract 8 (recognition log): a top-level `telemetry` field naming the shape shown. Contract 10 (invocation): the daemon's required flag `--telemetry focus|names`; a run is one workload × one condition × one shape, × one seed where the condition draws. The harness: the shape is an identity column, `telemetry`, of records, aggregates, scores, guards and grades (and `partner_telemetry` on a paired grades row), an axis `telemetry` of the per-experiment spec — every condition under every shape listed, the criterion judged on the first — and of the runner's matrix and cache key; the mock daemon implements the rule and the flag. The core set's focus tracks follow one rule — the mode's foreground program holds the focus over its lifetime, the C3 arcs move it at the segment boundaries, the C4 injections leave it, `c6-dual` alternates it between the editor and the game every 688 s (`gonzalez-chi04`'s mean continuous working-sphere segment, 11 min 28 s; 9.10 C-gonzalez-1) with the typing following the editor's turns; `c1-idle` and `c7-idle` have none. Grounds: spec `_dev/docs/spec/jioh/task-9.17-focus-in-the-telemetry.md`; changelog `_dev/research/jioh/task-9.17-focus-in-the-telemetry/changelog.md`.
-
 - **2026-10-09 — the declared scheduling class; the single-lane set alone (jioh 9.13).** Contract 2 (archetype, now v0.2): every entry carries `declared_class`, required, from the closed set `normal` and `idle` — `idle` on `file-indexer` and `incremental-backup`, and on the new `game-download-idle`, which shares `game-download`'s tables by reference for the `c2-p2a` bounding check (its file `c2-p2a-idle` is outside the judging set). Contract 3 (workload): every `arrive` event and every spawn-table entry carries `declared_class`, required, the bound entry's (`dataset/schema/workload.schema.json`; compiler, lints, tests); the native compile mode is gone and `dataset/build/coreset-single/` is the only set. Contract 3a (run file): the field reaches the simulator with the events; the executor runs an `idle` task only when no task of another class is runnable and preempts it at once when one wakes, under every algorithm. Contract 3b (visible projection): the class is shown per task. Decided by 인지오 on the 2026-10-08 declared-scheduling-class memo, which 인경민 and 박이안 agreed; the phase's final memo carries the actual change. Grounds: 9.11 D4–D6, D16, D18, D21; spec `_dev/docs/spec/jioh/task-9.13-rebuild.md`.
 - **2026-09-11 — invocation contract (jioh 8.5).** New §11: the command line the runner starts the daemon and the simulator with becomes contract 10, frozen — one run per invocation; named required flags (the daemon: workload, condition, driver table, boot default, seed exactly when the condition draws; the simulator: workload, schedule); absolute paths, declared outputs only, gzip by `.gz`; exit 0 or failure, stdout ignored, stderr captured; byte-identical outputs from the same argument line as the one behavioural clause; no version channel; a configured command prefix. The boot default becomes a committed file under `harness/boot-defaults/` with its schema. The mock daemon and mock simulator (`harness/tools/tests/mocks/`) are the first implementations. No frozen contract changed; Terms, the freeze rule, and this changelog renumber to §12–§14; the glossary gains *run* and *boot default*.
 - **2026-09-11 — boot default example values (jioh 8.1).** No contract changed. The example schedules in §6 and §7 and the EDF example sentence carry the re-sourced boot default (`recognition-vocabulary.md` §2, changelog): MLFQ `timeslice_us` 10000, EDF `residual_timeslice_us` 10000. Field lists, ranges, and provenance rules are as frozen.
 - **2026-09-09 — `sources` on driver-table rows and entries (jioh 6.3).** Contract 9 gains an optional `sources` list of `docs/references.md` ids on the row and on each entry (schema), checked by the lint; the prior table requires it on every row and every `basis: theory` entry. Nothing else in the format changes; the calibrated table's `tuned` entries carry no sources.
-- **2026-09-06 — protocol freeze (jioh 3.3).** Run file (3a), visible projection (3b), telemetry (4), config schedule (6), and the recognition log's envelope (7) move from draft to frozen by ratified decision; the proposal (5) stays draft until the driver-table contract lands (Phase 4). Fixed in the same step, so that two builders read one file the same way: 3b — one entry per canonical task instance, never folded; 4 — the five snapshot rules (name→count multiset; one snapshot per timestamp; `processes` sorted by name; the terminal snapshot is emitted; nothing else emits) and the example's first snapshot corrected from 59 s to t = 0; 6 — one entry per query point including `held` (from 3.2), ordering with tie-break, post-validation payload, validity on load, entries at or after the end ignored, stale-answer policy deferred to the daemon; 7 — non-LLM entry shape (`proposal.system` for every condition, optional `source`, top-level `seed`), `proposal: null` + `raw` for unparseable answers, `validation` mirrors schedule `provenance`, grading scope, latency for non-LLM and replay. Glossary: `frozen` no longer requires enforcing code as a precondition. Recorded choice for 3a: the run file keeps only `workload_id` of `meta`; a trace is tied to a build through the manifest and the simulator version in its header, not through the run file.
 - **2026-09-08 — familiarity tier in `ground_truth` (jioh 5.2).** Contract 3's `ground_truth` segments may carry an optional `familiarity` integer (1–5), carried through compilation from the timeline's authored annotation only (`dataset/schema/workload.schema.json`; compiler + test). The three C5 artifacts' hashes change in `dataset/build.manifest.json`; every other artifact is byte-identical. Consumer: the harness's grader, which reports recognition accuracy split by tier (metrics doc, `harness/metrics.md`). Same date, §9: the two definitions deferred to the metric-definitions freeze now point at `harness/metrics.md` §6.1–6.2, and the `deadline` example names the chain head (`game.chain.1`), which is the task the rule emits for; the format is unchanged.
 - **2026-09-07 — driver table and proposal (jioh 4.2).** New §10: the driver table becomes contract 9, format frozen — rows keyed by `(mode, background_wanted)`, per-row cap and default, one to four per-algorithm entries with `basis` and justification; two `role`s, prior and calibrated, one schema; the missing-entry rule for `llm_algo`; schema and lint in `daemon/driver-table/` and `daemon/tools/`. §6 proposal frozen: the read scope is applied before validation and the validator checks the composed configuration; under `llm_algo` the block is `{algorithm}`. Every protocol contract is now frozen.
-
+- **2026-09-06 — protocol freeze (jioh 3.3).** Run file (3a), visible projection (3b), telemetry (4), config schedule (6), and the recognition log's envelope (7) move from draft to frozen by ratified decision; the proposal (5) stays draft until the driver-table contract lands (Phase 4). Fixed in the same step, so that two builders read one file the same way: 3b — one entry per canonical task instance, never folded; 4 — the five snapshot rules (name→count multiset; one snapshot per timestamp; `processes` sorted by name; the terminal snapshot is emitted; nothing else emits) and the example's first snapshot corrected from 59 s to t = 0; 6 — one entry per query point including `held` (from 3.2), ordering with tie-break, post-validation payload, validity on load, entries at or after the end ignored, stale-answer policy deferred to the daemon; 7 — non-LLM entry shape (`proposal.system` for every condition, optional `source`, top-level `seed`), `proposal: null` + `raw` for unparseable answers, `validation` mirrors schedule `provenance`, grading scope, latency for non-LLM and replay. Glossary: `frozen` no longer requires enforcing code as a precondition. Recorded choice for 3a: the run file keeps only `workload_id` of `meta`; a trace is tied to a build through the manifest and the simulator version in its header, not through the run file.

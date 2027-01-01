@@ -107,6 +107,7 @@ Each limit below bounds the claim or one of the five questions. It is stated in 
 
 - **One recorded desktop, joined to measurements of another machine.** The names, command lines and parents are those of a desktop recorded on arm64, and the threads those of measurements on x86-64 (`data-contracts.md` §4).
 - **What the snapshot does not carry.** Neither the LLM nor a rule is shown a process's controlling terminal, its cgroup, the path of its executable, its CPU usage or the values the daemon set earlier (`data-contracts.md` §5).
+- **A start the snapshot shows and the desktop does not have.** On the recorded desktop `snapd` runs with nothing opened; in a file with a snap's refresh it is not listed until the refresh starts, and its start makes a question. 328 situations hold this job, 318 of them among the 1,321 (`workload/building-plan.md`).
 - **A start the snapshot does not show.** A backup the user starts from Déjà Dup's window already open starts with no listed process: the list before the button is pressed and after it is the same, and the focus alone differs. 310 situations hold this job, 81 of them among the 1,321 (`workload/building-plan.md`).
 
 ### The labels

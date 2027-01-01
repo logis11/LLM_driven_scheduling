@@ -68,10 +68,9 @@ Reading order: background-guide → daemon-guide → data-contracts.
 
 How the dataset was designed and grounded. Reading order: building-plan → archetype-plan → interpretation-contract → the citation recipe in references.md. Developer README: `dataset/README.md`; machine registry: `dataset/sources.yaml`; release map (each measurement campaign's releases and their assets' hashes): `dataset/meas-releases.yaml`; the measurement tooling's map: `dataset/tools/meas/README.md`; licences: `LICENSE` (the code, MIT) and `dataset/LICENSE` (the dataset's data, CC-BY-NC-SA-4.0).
 
-- [workload/building-plan.md](workload/building-plan.md) — how the dataset is built: the core set, compiled in one lane-scaled mode (`single`), the naturalistic set in the backlog; build order
+- [workload/building-plan.md](workload/building-plan.md) — how a file of the dataset is composed: the lists and what an entry holds, the rule that gives the files, the timing, the desktop record and how it is joined to the measurements, how an application and a job are replayed, the seed and a draw by key, the bytes and the names, and the limits of files made this way
 - [workload/archetype-plan.md](workload/archetype-plan.md) — how one kind of program is specified and grounded, and the library's 29-entry inventory
 - [workload/measurement-overview.md](workload/measurement-overview.md) — how the measured archetypes' values are obtained: what each job runs and why, the stability rule and its exceptions, the checks, the literature, what the values claim
-- [workload/scenario-catalog.md](workload/scenario-catalog.md) — the scenarios (S1–S18) and the process names the dataset's files bind, each grounded for its existence only
 - [workload/grounding-sources.md](workload/grounding-sources.md) — which source may justify which kind of claim (roles A–D)
 - [workload/ground-truth-criteria.md](workload/ground-truth-criteria.md) — the rule that labels a heavy job as waited for or as one that can be put off: what a label states, the division's one source (`systemd.special(7)`), the rule applied to how a run was started, what establishes a label, what the parts the source does not state rest on and which are design, and the sources that agree
 - [workload/coreset-guide.md](workload/coreset-guide.md) — 공부용 (Korean): the three layers, the 29 archetypes, how compile works, and all 51 core-set files with their compiled numbers
@@ -115,10 +114,9 @@ None here: the closed memos are in `_dev/archive/`.
 | [daemon/daemon-guide.md](daemon/daemon-guide.md) | what the daemon must do; what's the builder's to decide | normative |
 | [daemon/combined-rule.md](daemon/combined-rule.md) | what the combined rule and the whole-app focus rule give each process, from what clause and on what ground | normative |
 | [daemon/llm-conditions.md](daemon/llm-conditions.md) | what the LLM is sent, the form of its answer, what an answer may change, which answer is applied, and what is done with a faulty one | normative |
-| [workload/building-plan.md](workload/building-plan.md) | how the dataset is built | normative |
+| [workload/building-plan.md](workload/building-plan.md) | how a file of the dataset is composed, and the limits of files made this way | normative |
 | [workload/archetype-plan.md](workload/archetype-plan.md) | how one kind of program is specified and grounded, and the library's 29-entry inventory | normative |
 | [workload/measurement-overview.md](workload/measurement-overview.md) | how the measured archetypes' values are obtained, when their repeats stop, and what they claim | draft |
-| [workload/scenario-catalog.md](workload/scenario-catalog.md) | which scenarios and process names the dataset uses, each grounded for its existence | normative |
 | [workload/grounding-sources.md](workload/grounding-sources.md) | which source may justify which claim | normative |
 | [workload/ground-truth-criteria.md](workload/ground-truth-criteria.md) | which heavy job is waited for and which can be put off, by what rule and from what source | normative |
 | [guidebook/README.md](guidebook/README.md) | 공부용: the research guidebook's volume list with each volume's state, and its in-text devices | — |

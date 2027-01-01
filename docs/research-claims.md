@@ -126,7 +126,7 @@ Each limit below bounds the claim or one of the five questions. It is stated in 
 
 ### The conditions the LLM is set beside
 
-- **The catalogue's nice value and policy alone.** Of a rule of the CachyOS catalogue the schedule carries those two; its I/O class, its latency nice and its cgroup fields have no part in a run. The condition applies a rule at once, where ananicy-cpp takes up to about half a second (`daemon/catalogue-and-ground-truth-conditions.md`).
+- **The catalogue's nice value and policy alone.** Of a rule of the CachyOS catalogue the schedule carries those two; its I/O class, its I/O priority and its score for the out-of-memory killer have no part in a run. The condition applies a rule at once, where ananicy-cpp applies it some time after the process starts; how long is not established (`daemon/catalogue-and-ground-truth-conditions.md`).
 - **A rule answers with no delay, and is taken at its best.** A rule's value takes effect at the instant of the question, where the LLM of the claim is applied after the time its answer took; and the whole-app focus rule's value is, work by work, that of the best of its four settings, an upper bound no one setting need reach (`daemon/combined-rule.md` §1; `harness/metrics.md` §7.2).
 - **The combined rule is a reference.** It reads one process, its ancestors and the focus; no clause pairs two programs, and which run of a daemon the user asked for is not read. The dataset holds no job at which its reading parts from the label, so that a language model reads what a rule a person wrote does not is not tested here (`daemon/combined-rule.md` §11).
 - **The ground-truth condition is no upper bound.** It lowers and raises nothing (`daemon/catalogue-and-ground-truth-conditions.md`).

@@ -1,46 +1,44 @@
 # 가이드북 시리즈
 
-이 연구를 처음부터 끝까지 이해하기 위한 교과서 시리즈입니다.
+이 연구를 이해하는 데 필요한 배경을 가르치는 교과서 시리즈입니다.
 
-운영체제를 전혀 모르는 상태에서 시작해서, 이 연구가 무엇을 주장하고 어떻게 검증하며 그 결과가 논문의 어느 부분이 되는지까지 갑니다.
+연구는 언어 모델에게 데스크톱의 process tree와 명령줄, focus를 보여주면 사용자가 어떤 일을 기다리고 있는지 알아낼 수 있는지, 그리고 그 앎으로 Linux가 CPU를 더 잘 나누게 되는지를 묻습니다. 이 시리즈는 운영체제를 전혀 모르는 상태에서 시작해서, 그 질문이 왜 생기는지와 다른 연구자들이 비슷한 문제를 어떻게 다뤄왔는지까지 갑니다. 연구 자체가 무엇을 주장하고 어떻게 재는지는 아래의 "연구 자체를 다루는 문서"에 있습니다.
 
-workload 데이터셋만 따로 처음부터 끝까지 다루는 [데이터셋 가이드북](dataset/README.md) 일곱 권이 함께 있습니다.
+workload 데이터셋의 재료와 그 근거는 [데이터셋 가이드북](dataset/README.md) 두 권이 따로 다룹니다.
 
 ## 권 목록
 
 | 권 | 제목 | 답하는 질문 | 상태 |
 |---|---|---|---|
-| 1 | [시스템과 scheduling](vol-01-systems-and-scheduling.md) | scheduler는 왜 어려운 문제이고, MLFQ는 무엇을 보고 판단하나 | 완성 |
-| 2 | [관련 연구 지형도](vol-02-related-work.md) | 이 분야에서 무엇이 시도됐고 어디서 멈췄나 | 완성 |
-| 3 | [이 연구의 큰 그림](vol-03-the-research.md) | 무엇이 gap이고, recognition layer는 어떤 architecture이며, 무엇이 이 주장을 무너뜨리나 | 완성 |
-| 4 | [실험의 뼈대](vol-04-experiment-design.md) | 이 주장을 어떻게 측정 가능한 형태로 바꾸나 | 초고 |
-| 5 | [공유 어휘](vol-05-shared-vocabulary.md) | mode와 attribute는 왜 이 목록인가 | 완성 |
-| 6 | [Workload 1: 재료와 근거](vol-06-archetypes-and-grounding.md) | archetype의 숫자들은 어디서 왔나. 2026-09-13의 library를 다룸. 지금의 library는 [데이터셋 가이드북 2권](dataset/02-the-archetype-library.md) | 완성 |
-| 7 | Workload 2: 조립과 compile | timeline이 어떻게 실행 가능한 workload가 되나 | [데이터셋 가이드북 3권](dataset/03-timeline-to-canonical-workload.md)이 답함 |
-| 8 | Workload 3: 51개 coreset | 각 파일이 어떤 질문에 답하나 | [데이터셋 가이드북 4권](dataset/04-the-coreset.md)이 답함 |
-| 9 | Simulator와 interpretation contract | workload가 어떻게 실행되는 task가 되나 | 예정 |
-| 10 | Config schema와 driver table | 어휘가 어떻게 scheduler 설정이 되나 | 예정 |
-| 11 | Daemon과 recognition | LLM에게 무엇을 보여주고 그 답을 왜 검증하나 | 예정 |
-| 12 | Harness | trace가 어떻게 논문의 숫자가 되나 | 예정 |
-| 13 | RQ0 gate와 그 너머 | 왜 gate를 먼저 통과해야 하고, 그 다음은 무엇인가 | 예정 |
+| 1 | [시스템과 scheduling](vol-01-systems-and-scheduling.md) | core 하나가 어떻게 여러 일을 동시에 하는 척하고, 다음에 실행할 일은 무엇을 보고 고르며, 지금 쓰는 OS들은 무엇을 하고 어디서 막혀 있나 | 완성 |
+| 2 | [관련 연구 지형도](vol-02-related-work.md) | 이 연구와 나란히 놓이는 연구와 제품은 무엇을 시도했고 어디서 멈췄나 | 완성 |
+
+1권을 먼저 읽습니다. 2권은 1권에서 배운 알고리즘과 용어를 이어서 씁니다. 각 장은 정리로 끝나고, 권의 마지막 장은 그 권에 나온 용어를 모은 것입니다.
+
+2026년에 쓴 3권부터 6권은 tag `docs-before-14.12`에 있습니다.
 
 ## 본문 안의 표시
 
-개념을 설명한 직후에 인용 블록으로 붙습니다. 앞의 셋은 내용을 잇는 표시이고, 뒤의 넷은 아직 굳지 않은 자리를 그 성격대로 구분해 두는 표시입니다.
+개념을 설명한 직후에 인용 블록으로 붙습니다. 1권은 첫째만 쓰고, 2권은 셋을 다 씁니다.
 
-- **이 연구에서는.** 방금 배운 일반론이 이 연구에서 어떤 결정으로 나타났는지, 왜 그렇게 정했는지.
-- **코드로.** 그 개념이 어디에 어떻게 구현되어 있는지.
-- **논문으로.** 그 내용이 논문의 어느 부분이 되는지.
+- **이 연구에서는.** 1권에서는 방금 배운 일반론이 이 연구에서 어떤 결정으로 나타났는지, 2권에서는 앞의 연구와 이 연구가 무엇이 같고 무엇이 다른지.
+- **논문으로.** 그 내용이 논문의 어느 절에서 어떤 역할을 하는지.
+- **확인한 방식.** 인용문을 어느 판본에서 언제 어디서 읽었는지. 1차 자료를 읽지 못한 자리는 **확인 필요**로 표시하기로 되어 있고, 2권에 그렇게 남은 자리는 없습니다.
 
-굳지 않은 자리는 네 가지로 나눕니다. 독자가 **찾아보면 답이 나오는 것**과 **사람이 정해야 답이 나오는 것**을 구분할 수 있어야 하기 때문입니다.
+## 연구 자체를 다루는 문서
 
-- **확인 필요.** 누군가 1차 자료를 열어보면 답이 나오는 자리. 무엇을 열어야 하는지와 왜 아직 못 열었는지를 함께 적습니다. 해소되면 **확인함**으로 바뀌고 확인한 날짜와 결과가 들어갑니다. 2권에서는 해소된 자리가 **확인한 방식**으로 나타납니다.
-- **제안.** 값이나 방법이 제안되어 있는 자리. 제안된 내용을 그대로 본문에 적고, 바뀔 수 있다는 것을 짧은 메모로 남깁니다.
-- **미정.** 사람이 정해야 답이 나오는 자리. 찾아봐야 소용없습니다. 지금 재료로 가능한 선택지를 적고, 각각의 장단점과 누가 정해야 하는지를 밝힙니다.
-- **미실행.** 결정은 됐지만 아직 돌리지 않은 자리. 언제 돌리기로 되어 있는지와 전제 조건을 적습니다.
+아래 문서는 모두 영어입니다.
 
-RQ0 너머의 계획은 대개 **제안** 또는 **미실행**으로 표시됩니다.
+| 알고 싶은 것 | 문서 |
+|---|---|
+| 문제부터 실험과 주장까지 한 번에 | [`docs/background-guide.md`](../background-guide.md) |
+| 무엇을 주장하고, 무엇이 나오면 주장에 불리하며, 무엇은 주장하지 않나 | [`docs/research-claims.md`](../research-claims.md) |
+| 실험을 왜 이렇게 지었나. 왜 CPU가 하나이고, 왜 모델의 추론을 지연으로만 치며, 왜 모델과 규칙에 같은 목록을 보여주나 | [`docs/research-proposal.md`](../research-proposal.md) |
+| 이 연구가 쓰는 말의 뜻 | [`docs/terminology.md`](../terminology.md) |
+| 무엇을 재고, 잰 것을 어떻게 비교하고 보고하나 | [`docs/harness/metrics.md`](../harness/metrics.md) |
+| 비교하는 조건들은 각각 무엇을 하나 | Linux의 기본값, CachyOS의 목록, 정답을 아는 조건은 [`docs/daemon/catalogue-and-ground-truth-conditions.md`](../daemon/catalogue-and-ground-truth-conditions.md), 직접 쓴 두 규칙은 [`docs/daemon/combined-rule.md`](../daemon/combined-rule.md), 언어 모델의 두 조건은 [`docs/daemon/llm-conditions.md`](../daemon/llm-conditions.md) |
+| workload 파일이 어떻게 지어지나 | [`docs/workload/building-plan.md`](../workload/building-plan.md) |
+| 시뮬레이터가 무엇을 해야 하나 | [`docs/simulator/simulator-guide.md`](../simulator/simulator-guide.md) |
+| 프로그램들이 주고받는 파일의 형식 | [`docs/data-contracts.md`](../data-contracts.md) |
 
-6권에는 표시가 하나 더 있습니다.
-
-- **재구축 이후.** 2026-09-13의 archetype library를 지금의 것처럼 적은 대목 뒤에 붙습니다. 데이터셋을 다시 지은 작업(2026년 9–10월)이 그 자리를 무엇으로 바꿨는지를, 표시를 붙인 날짜와 함께 적습니다.
+나머지는 [`docs/README.md`](../README.md)의 목록에서 찾습니다.

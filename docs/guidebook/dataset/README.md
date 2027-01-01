@@ -1,35 +1,42 @@
 # 데이터셋 가이드북
 
-> Status: draft · Created 2026-10-14 · Updated 2026-12-20
+> Status: draft · Created 2026-10-14 · Updated 2027-01-01
 
-이 저장소의 workload dataset을 처음부터 끝까지 이해하기 위한 일곱 권입니다. 데이터셋이 연구에서 맡는 일, 재료가 되는 archetype library, timeline이 canonical workload로 compile되는 규칙, core set의 51개 파일, 숫자 하나하나의 근거와 측정과 검증, 같은 바이트를 보장하는 build gate와 CI, 그리고 그 모든 모양을 정한 결정들의 연대기를 다룹니다.
+이 저장소의 workload dataset이 무엇으로 만들어졌고 그 재료를 왜 믿을 수 있는지를 다루는 두 권입니다. 한 권은 재료인 archetype library, 곧 프로그램 한 종류가 CPU를 어떻게 쓰는지를 규칙과 숫자로 적은 항목들을 설명합니다. 다른 한 권은 그 숫자들이 어떻게 근거를 얻고, 측정되고, 검증됐는지를 설명합니다. 권 번호는 2와 6입니다.
 
-독자는 운영체제와 scheduling을 처음 접하는, 경험 있는 full-stack software engineer입니다. 설명은 한국어로 쓰고 기술 용어는 영어 그대로 둡니다. 이 저장소가 만든 용어와 OS·scheduling 용어는 쓰기 전에 한 줄로 풀고, 참조하는 문서·결정·memo는 그 내용을 본문에 적어 다른 파일을 열지 않아도 읽히게 합니다. 모든 결정은 기록된 이유와 함께 적고, 기록된 이유가 없으면 그렇다고 적습니다. 모든 수는 처음 쓸 때(2026-10-14) 트리와 대조했습니다. 문서 정정 작업(9.15)에서는 각 권에서 고친 대목을 2026-10-17의 트리와 대조했습니다. exit audit(9.16)과 Phase 9가 2026-10-18에 끝난 뒤, 각 권에서 그것을 아직 진행 중으로 적던 대목을 9.16의 기록과 2026-10-20의 트리에 대조해 고쳤습니다. 2026-10-31에는 그날 다시 build된 dataset(측정된 program 자신의 wake를 출처에 따라 `timer:`와 `event:` channel로 나누고, 측정된 operation마다 가장 큰 run을 창마다 한 번 실은 것)에 맞춰 각 권을 고치고, 파일별 수, 크기, utilization을 그 build에서 다시 읽었습니다(날짜를 붙여 적은 수는 그대로). 2026-11-21에는 Phase 10과 Phase 11이 정한 것(RQ0 run과 그 판정, `cpu-batch` `python3`의 재측정과 그 뒤의 rebuild 등)이 낡게 만든 대목을 그 기록들과 2026-11-21의 트리에 대조해 고쳤습니다.
+독자는 운영체제와 scheduling을 처음 접하는, 경험 있는 full-stack software engineer입니다. 설명은 한국어로 쓰고 기술 용어는 영어 그대로 둡니다. 이 저장소가 만든 용어와 OS·scheduling 용어는 처음 쓸 때 풀고, 참조하는 문서와 결정은 그 내용을 본문에 적습니다. 결정은 기록된 이유와 함께 적고, 기록된 이유가 없으면 그렇다고 적습니다. 두 권 모두 2027-01-01의 트리에 맞춰 고쳤습니다. 날짜를 붙여 적은 일과 수는 그날의 것입니다.
 
 ## 권 목록
 
 | 권 | 제목 | 답하는 질문 |
 |---|---|---|
-| 1 | [데이터셋의 큰 그림](01-the-big-picture.md) | 이 데이터셋은 무엇이고, 연구에서 어떤 일을 맡으며, 왜 이런 모양인가 |
-| 2 | [Archetype library: 프로그램 한 종류를 scheduler의 눈으로 적기](02-the-archetype-library.md) | `archetypes.yaml`의 29개 항목은 각각 무엇을 어떻게 흉내 내고, 그 숫자들은 어디서 왔나 |
-| 3 | [Timeline에서 canonical workload로: 포맷과 compiler](03-timeline-to-canonical-workload.md) | 사람이 쓴 timeline 파일 하나가 어떤 규칙으로 simulator가 읽는 workload JSON이 되나 |
-| 4 | [51개의 coreset: 파일마다 어떤 질문에 답하나](04-the-coreset.md) | core set의 파일 하나하나는 무슨 상황을 적고, 어떤 label을 달고, 어떤 질문에 답하나 |
+| 2 | [Archetype library: 프로그램 한 종류를 scheduler의 눈으로 적기](02-the-archetype-library.md) | `archetypes.yaml`의 항목들은 각각 무엇을 어떻게 흉내 내고, 그 숫자들은 어디서 왔나. library의 32개 항목 가운데 25개를 다루고, 다루지 않는 일곱은 권의 머리에 이름을 적어 둠 |
 | 6 | [근거, 측정, 검증: 숫자 하나가 믿을 수 있게 되는 길](06-grounding-measurement-verification.md) | 데이터셋의 숫자와 구조는 어떤 기준으로 근거를 얻고, 직접 잰 것은 어떻게 재고 확인했으며, 틀린 것은 어떻게 찾아내 고쳤나 |
-| 7 | [Build gate, manifest, CI, tests: 같은 바이트를 보장하는 장치](07-build-gate-manifests-ci-tests.md) | 아무도 commit하지 않는 `build/`가 어떻게 모두에게 같은 파일임이 보장되고, 무엇이 그것을 지키나 |
-| 8 | [의사결정 연대기: 2026-08-23부터 지금까지](08-decision-chronicle.md) | 이 데이터셋의 모양을 정한 결정들은 언제, 왜, 무엇을 대신해서 내려졌고, 무엇이 아직 열려 있나 |
 
-## 읽는 순서
+2권을 먼저 읽습니다. 2권은 측정 방법을 숫자의 출처 표시를 읽을 수 있을 만큼만 설명하고, 자세한 것은 6권에 넘깁니다. 두 권 모두 기록이 스스로 밝힌 한계를 한 장에 모으고, 용어 정리로 끝납니다.
 
-1권이 틀을 잡고 2권부터 7권이 층마다 안으로 들어갑니다. 8권은 같은 내용을 시간 순서로 다시 봅니다. 처음이면 1 → 3 → 4 → 2 → 7 → 6 → 8을 권합니다. 어떤 파일이 왜 그렇게 생겼는지가 급하면 4권(core set)에서 그 파일 항목을 바로 찾아도 됩니다. 각 권은 다른 권을 절 번호가 아니라 이름과 내용으로 가리키며, 마지막 장에 그 권에서 푼 용어를 모아 둡니다.
+1권과 3권, 4권, 7권, 8권은 tag `docs-before-14.12`에 있습니다.
 
 ## 본문 안의 표시
 
 개념을 설명한 직후에 인용 블록으로 붙습니다.
 
-- **왜 이렇게 정했나.** 그 결정의 기록된 이유, 날짜, 기록된 곳.
+- **왜 이렇게 정했나.** 그 결정의 기록된 이유와 기록된 곳. 2권에서는 표시 뒤에 무엇에 대한 결정인지가 붙기도 합니다.
 - **코드로.** 어디에 어떻게 구현되어 있고 그 코드가 무엇을 하는지.
-- **열린 자리.** 기록이 아직 정하지 않았거나(미정), 확인하지 않았거나(확인 필요), 아직 돌리지 않은(미실행) 자리 — 무엇이 열려 있고 누가 정하는지.
+- **열린 자리.** 아직 정해지지 않은 것과, 누가 정하는지 또는 무엇을 기다리는지. 6권에만 있습니다.
 
-1권에는 **용어.** 표시도 있습니다. 처음 나온 용어 하나의 뜻을 그 자리에서 풉니다.
+## 데이터셋의 다른 부분을 다루는 문서
 
-문서와 트리가 어긋나는 곳은 현재의 트리(data file, manifest, code, Phase 9의 기록)를 기준으로 적고, 어긋남 자체를 그 자리에 밝힙니다.
+아래 문서는 모두 영어입니다.
+
+| 알고 싶은 것 | 문서 |
+|---|---|
+| 데이터셋이 실험에서 맡는 일 | [`docs/background-guide.md`](../../background-guide.md) |
+| 어떤 파일들이 있고, 규칙 하나가 목록 둘에서 파일을 어떻게 지으며, 기록된 thread를 어떻게 재생하고, 무작위 값을 어떻게 뽑나. 이렇게 지은 파일의 한계 | [`docs/workload/building-plan.md`](../../workload/building-plan.md) |
+| 항목 하나가 파일의 task가 되는 방법과 32개 항목 전부의 목록 | [`docs/workload/archetype-plan.md`](../../workload/archetype-plan.md) |
+| 32개 항목을 각각 어떻게 쟀나 | [`docs/workload/measurement-overview.md`](../../workload/measurement-overview.md) |
+| job을 기다리는 작업과 미뤄도 되는 작업으로 나누는 기준 | [`docs/workload/ground-truth-criteria.md`](../../workload/ground-truth-criteria.md) |
+| timeline과 workload 파일의 field 하나하나 | [`docs/data-contracts.md`](../../data-contracts.md) |
+| 파일을 짓고 확인하는 명령, manifest, CI, 트리의 규칙 | [`dataset/README.md`](../../../dataset/README.md) |
+
+두 권은 library와 측정을 정한 결정들을 날짜와 함께 적습니다. 얼린 형식이 언제 어떻게 바뀌었는지는 [`docs/data-contracts.md`](../../data-contracts.md) §14, 변경 기록에 있습니다. 결정의 원래 기록은 `_dev/`에 있습니다. phase와 sub-task의 spec은 `_dev/docs/spec/jioh/`, 조사 기록과 changelog는 `_dev/research/jioh/`, 보관한 기록은 `_dev/archive/`입니다.

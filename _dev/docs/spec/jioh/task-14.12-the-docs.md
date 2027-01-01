@@ -96,6 +96,8 @@ The five questions:
 
 `docs/research-claims.md` carries one section on what was seen before the measures, the rules and the claim were fixed, each item in a line with where its record is: the earlier direction's two RQ0 verdicts; the check of 2026-12-15 on the branch `exp/cfs-weights`, on 44 of the earlier core files; the decision-model tests of 2026-12-17; the two rounds on nine situations by which the LLM conditions' wording was fixed on 2026-12-29; and the run of the three rule conditions on 54 files of the dataset, read against the labels before the claim against the combined rule was worded (decision 4). The documents tell no story of the pivot.
 
+*Amended 2027-01-01 (인지오, on the work list's D-1 and D-2, `_dev/research/jioh/task-14.12-the-docs/work-list.md`): the run of the three rule conditions on 54 files has its record in the repository, `_dev/research/jioh/task-14.12-the-docs/rule-vs-labels/` (`f91b084f`). Three more enter the section, each in a line: the probe of 2026-12-15 on real Linux with no LLM (`_dev/research/jioh/linux-headroom-probe/`); the tests of 2026-12-16 on whether an LLM tells which job is waited for (`_dev/research/jioh/llm-priority-tests/`); and the measurement of 2026-12-17 on real Linux of the LLM's weights against the whole-app focus rule and the CachyOS catalogue (`_dev/research/jioh/llm-priority-speed/`).*
+
 ### 10. The earlier direction's documents leave `docs/`
 
 - A normative or draft document is written again whole, none of the earlier text kept beside the new. The documents as they were are at the tag `docs-before-14.12`, placed before any edit.
@@ -110,9 +112,13 @@ The four memos of the earlier direction that carry an open ask of 인경민 — 
 
 A volume whose subject is gone leaves `docs/`, and is at the tag. A volume whose subject stands stays, and the passages of the earlier direction in it are corrected. No new volume is written in 14.12: the volumes of the new direction are handed to the Backlog. Which volume is which is decided from a survey that reads each volume, and 인지오 reads the survey's judgement before any edit.
 
+*Amended 2027-01-01 (인지오, on the work list's D-5, `_dev/research/jioh/task-14.12-the-docs/work-list.md`): a volume whose subject stands but whose correction writes most of the volume again leaves as well, and its subject is named in the Backlog's item on new volumes. By the survey the dataset guidebook's volume 3, from timeline to canonical workload, and volume 7, build, gate, manifests, CI and tests, are such: a correction touches up to 86 % and 70 % of their lines. What a volume that leaves alone holds, and the code still bears out, is carried into a document that stays before the volume leaves.*
+
 ### 13. Who the documents name
 
 The documents state the work as it is done: 인지오 the dataset, the daemon, the harness and the contracts, 인경민 the simulator. `docs/daemon/daemon-guide.md` is removed; the daemon is described by `daemon/README.md`, `docs/daemon/llm-conditions.md`, `docs/daemon/combined-rule.md` and `docs/data-contracts.md`. `docs/simulator/simulator-guide.md` stays a brief for 인경민. `docs/background-guide.md` is written again as the onboarding of any reader.
+
+*Amended 2027-01-01 (인지오, on the work list's D-8, `_dev/research/jioh/task-14.12-the-docs/work-list.md`): the daemon is described by a fifth document as well, made in 14.12: a normative document under `docs/daemon/` of the three conditions that are neither an LLM nor a rule of ours — the Linux default, the CachyOS catalogue and the ground truth — what each does, what it follows, and its limits. No document under `docs/` described the CachyOS catalogue condition, which the claim is against, or the ground-truth condition, by which the harm question is answered.*
 
 ### 14. The limits
 

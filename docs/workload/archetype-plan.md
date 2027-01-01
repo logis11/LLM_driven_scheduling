@@ -1,127 +1,160 @@
-# Archetype Library — Writing Plan
-> Status: normative · Created 2026-08-25 · Updated 2026-12-20
+# The archetype library
 
-> Expands §2 of docs/workload/building-plan.md, the archetype library, into a buildable specification for `dataset/archetypes.yaml`. Normative for the archetype library. Source ids reference `dataset/sources.yaml`; citations live in docs/references.md; execution semantics live in docs/simulator/interpretation-contract.md. Every value, scope and modeling note is the library's own; §4 names its entries.
+> Status: normative · Created 2026-08-25 · Updated 2027-01-01
+
+How one kind of program is specified and grounded in `dataset/archetypes.yaml`, how each entry becomes tasks of a workload file, and what the library holds. It was written again whole on 2027-01-01; the earlier document is at the tag `docs-before-14.12`.
+
+What is elsewhere: how the files are composed from the entries, `building-plan.md`; how the values were measured, `measurement-overview.md`; what each instruction does when it is run, `../simulator/interpretation-contract.md`; the form of a workload file, `../data-contracts.md` §4, the process table and the events. An id in code type is an entry of `../references.md`.
 
 ## 1. What an archetype is
 
-An archetype is a **generative model of one kind of program as the scheduler sees it**. To the scheduler a process has no name and no meaning — only an event stream: when it becomes runnable, how long it runs, what it blocks on, whom it wakes, when it forks and exits. An archetype is the rule-plus-parameters bundle that emits that stream: for most entries one task, a measured application's whole process tree merged into it; for `compiler-child` the six tasks of one object job; for `module-compiler-child` the members of one job's tree (an object job, a kbuild probe or a conftest test); for `game-task-chain` the members of the frame chain.
+An archetype is the behaviour of one kind of program as the scheduler sees it: when its threads become runnable, how long each runs, what it blocks on, whom it wakes, when it forks and when it ends. An entry of the library is one archetype.
 
-**Event grammar** (six primitives — semantics normative in interpretation-contract §3; rt-app cited as the schema precedent, including `timer{ref,period}` for TIMER):
+Where two runs of one program were measured apart because they start differently, each is an entry: the upgrade a timer starts (`package-upgrade`) and the one a user types (`package-upgrade-typed`).
 
-```
-RUN(duration)      burn CPU
-SLEEP(duration)    voluntary relative wait
-TIMER(period)      absolute periodic wake at t0+k·period — drift-free; periodic
-                   tasks use TIMER, never SLEEP loops
-WAIT(channel)      event wait (a component's wake on the timer or event
-                   channel, input, an upstream chain member, a job member,
-                   an orchestrator's children)
-WAKE(target)       make another task runnable
-FORK / EXIT        consume next spawn-table entry / terminate
-```
+**What an entry does not hold.** Each of these belongs to another file, and the library never states it:
 
-TIMER is the periodic entries' alone — the playback and call entries' medium cycles and the game chain's head. A measured application's own thread wakes are not periodic: each is a WAIT, woken at a time sampled from its measured gaps, with no deadline (9.5 D74) — on the task's timer channel where the measured wake's chain starts at a timer interrupt, on its event channel where it starts elsewhere: the measurement's input, another process, a kernel thread (2026-10-31, `docs/data-contracts.md` §14).
+| What | Where it is |
+|---|---|
+| a process's name, command line, parent, nice value and policy | the process table, filled from the desktop record (`dataset/desktop.yaml`; `../data-contracts.md` §4, the process table) |
+| how many of an entry a file holds, and the size of a job | the rule and the lists (§3) |
+| whether the work is waited for or can be put off | the label, which the compiler writes from how the run starts (`ground-truth-criteria.md`) |
+| which programs are together, and when each starts | the rule, `dataset/shapes.yaml` |
 
-**Defining an archetype is three steps:**
-1. **Pattern selection** — transcribe the measured program's observed behaviour into the grammar: `audio-player`, mpv playing a track, becomes a TIMER/RUN loop at its measured 49,635 µs cycle; a measured application, one stream of its threads' own wakes on its timer and event channels, its replayed keystrokes and its operations, merged at compile time; a batch job, a loop of its measured runs between voluntary blocks and the blocks after them.
-2. **Parameter filling** — numbers enter as *distributions*, not point values: a measured table carried as observed (`dist: quantiles`, the ten pooled quantiles with the sample's extremes and each interval's mean, 9.5 D17), a lognormal between two anchors where a source gives only a span (`game-task-chain`'s per-schedule run), a constant where the quantity is one value (a cycle's period). Every numeric carries `source: <id>` or `<id>:<locator>`.
-3. **Validation criterion** — an archetype's identity is not its code but the **statistics it must reproduce**, declared per entry in `validation_stats`: the referee, the campaign's run and repeats, the measured statistics, and the observation's scope. A measured entry's referee is its own campaign (`referee: meas-ci`); the compiled library keeps each measured table's quantiles and mean, and every measured entry compiles at the wake rate it carries (`dataset/tools/tests/test_measured_fidelity.py`). `game-task-chain` has no referee (`referee: none`): validation against LAVD would be circular — LAVD is also the parameter source — and the runner cannot observe a Proton game, as the entry states.
+**An entry is made in three steps.**
 
-**Boundary rules (two sentences):** what the scheduler cannot observe cannot live in an archetype — process *names* (bound in the timelines), *counts* (§3), and *meaning* (segment-label concerns) are excluded by construction. And a `source:` tag justifies the *values and described structure*, never the *field names* — field names are our schema's invention, and every entry whose shape leans on a source records that derivation in `modeling_notes` (§5).
+1. A named program is measured in one state, and its behaviour is written in the instructions a workload file may carry: `RUN`, `SLEEP`, `WAIT`, `WAKE`, `FORK` with `EXIT`, `TIMER`, and a wait until a given time, `WAIT_UNTIL`. No entry a file binds compiles to a `TIMER`: the two players and the call replay their threads, and each of their cycles starts at its recorded time.
+2. Its numbers enter as distributions, each with the campaign it was measured in, and, for an entry that replays its recorded threads, as the recording itself (§4).
+3. `validation_stats` states what the entry was held to: the campaign, its repeats and runs, the measured statistics, and the scope of the observation with every limit it has.
 
-## 2. Two-tier grounding of the inventory
+## 2. What grounds an entry
 
-**Tier 1 — existence of each archetype: grounded by measurement.** Each entry's `category_source:` names what grounds its existence. 28 of the library's 29 entries carry `meas`: a behaviour class observed in our measurement of a named program, its campaign named in the entry's `validation_stats` (`game-download-idle` shares `game-download`'s measured tables). One entry keeps a published characterization: `game-task-chain`, from the LAVD talk's figures (`lavd-ossna24`), a Proton game the runner cannot observe (no GPU; Proton is documented only as a tool for use with the Steam client). The linter requires the field on every entry.
+Every entry rests on our own measurement of the program it names. `category_source` is `meas` in all 32, and so is every entry's referee, `meas-ci`: the campaign that measured it. One kind of value is not the campaign's own: the keystrokes a typed application was measured under, SWELL-KW's recorded times (`swell-icmi14`), named by the entry's `stimulus`. What a value claims is this software on this machine — one CPU of an AMD EPYC 7763 on a GitHub-hosted runner — and not a desktop's (`measurement-overview.md` §11, what the values claim).
 
-**Tier 2 — sufficiency of the set: closed by verification, not citation.** No universal taxonomy of process behavior exists, so completeness cannot be cited — and must not be claimed. The claim is weaker and falsifiable: **this inventory spans S1–S18** (§4, spanning check). The referee is the `meas-ci` campaign: if a CI-runnable scenario's measured statistics cannot be reproduced by any composition of the inventory, the inventory is insufficient and an entry is added. Each scenario the core set instances binds entries measured for its own programs, with two exceptions: the gaming scenario's frame chain (S9, `game-task-chain`), grounded in the LAVD talk's figures (Tier 1), and the download's `steam` (S10, `game-download`), which carries SteamCMD's numbers by stated approximation (§5).
+A source tag justifies a value and the structure the source describes. It does not justify a field's name: the fields are this project's, and where an entry's form is more than the source shows, `modeling_notes` says so.
 
-**Observation venues.** The library's archetypes come from more than one observation venue, and their relative scales are not calibrated to each other; a timeline composing a runner-measured task with a literature-grounded one carries that limitation. The venues are two: the 28 measured entries, every value one AMD EPYC 7763 core of a GitHub-hosted runner (`category_source: meas`), and `game-task-chain`, from the `lavd-ossna24` talk's slides, lane-scaled. A scale bridge — one benchmark figure both machines report — may be written into scope as the ratio, never applied to a value.
+The library claims no completeness. It holds what the lists and the rule bind, the children those entries fork, and four processes of the idle session that no file gives a thread (§4).
 
-## 3. Multiplicity (counts are numbers too — they obey the reference-only rule)
+## 3. Counts
 
-Counts never appear in the scenario catalog. A count is bound in the timeline with a source — a task's `count` (how many tasks of one entry the file starts: `c1-browsing`'s `count: 4` hidden renderers) or a knob the entry's `binding_params` names (`build-orchestrator`'s `spawn_count` and `parallelism_cap`) — except the frame chain's `chain_length`, part of the topology the entry carries (`lavd-ossna24` s12). Two kinds, handled differently:
+A count is a number and carries a source, as any other. The library holds none: `binding_params` names what has to be given, and the value stands where it is bound, with its source beside it — a job's in `dataset/lists.yaml` (`bind`, `bind_source`), an application's in `dataset/shapes.yaml` (`count_source`).
 
-- **Emergent (dynamic) multiplicity** — cc1 is the exemplar. Its count emerges from the orchestrator's behavior: `build-orchestrator` consumes a pre-sampled spawn table of `spawn_count` object jobs, six spawn-table entries a job (`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`), at most `fork_cap` = `parallelism_cap` × 6 entries in flight (9.6 D19), and the count time-series falls out of simulation. This keeps the build's churn — jobs starting and ending as slots free — which the executor schedules; the recognizer sees the spawn table's names and counts attributed to the parent's lifetime (data-contracts §4), never the churn. `spawn_count` binds the measured build's object jobs (2,908 for the kernel's defconfig build, `meas-ci:build:2026-09-18`); `parallelism_cap` binds 8, a convention — the `nproc` rule applied to an eight-thread desktop (9.6 D4, the compile slice's `-j` and cap decision), labelled `convention` in each binding — overridable at binding time (OQ-4).
-- **Static multiplicity** — the hidden tabs' renderers are the exemplar: a binding-time `count` with a source tag, as every value a timeline binds carries a `source:` entry — a registry tag, a list of tags, or one of the labels `design`, `convention`, `arithmetic` — linted against `dataset/sources.yaml` (9.10 D32; 9.18 D2). `c1-browsing`'s four hidden renderers cite `glam` (Firefox's Linux tab telemetry) and `meas-ci:desktop:2026-10-04` (the Chrome tab-set campaign); `renderer-hidden` is one renderer, one site under Chromium's site-per-process model.
+There are two kinds.
 
-Observation: counts matter to both consumers. The executor needs actual task counts to schedule; the recognizer sees each name with its count in the snapshot (data-contracts §5), and a change in a count alone is a set change that fires a query (rule 1).
+- **A count the program's progress makes.** `build-orchestrator` is given the number of object jobs, 2,908, the measured build's (`meas-ci:build:2026-09-18`), and a cap. How many compilers run at one instant follows from the schedule. The module builds' jobs are not given: the entry carries the measured order of them, 1,557 in all.
+- **A count fixed for the file.** Chrome's hidden tabs are four `renderer-hidden` tasks: five tabs, one of them in use, and one renderer a tab, observed in Chrome (`meas-ci:desktop:2026-10-04`). The five is this project's rounding of 4.67, the median over Firefox clients on Linux of the most tabs each had open at once (`glam`).
 
-## 4. The inventory (29 entries)
+**The cap of 8.** Every build binds `parallelism_cap` 8, as `make -j8` was measured and is typed, and the compiler lets cap × 6 children be alive at once, six being the processes of one object job. The value is labelled `convention`: as many jobs as the machine has hardware threads, on a desktop of eight. One published evaluation shows the same pairing: `ocallahan-atc17` builds DynamoRio 6.1.0 "with make -j8" (§4.1) on "a Dell XPS15 laptop with a quad-core Intel Skylake CPU (8 SMT threads)" (§4.1). The paper gives no reason for the 8 and does not say how many jobs users run: it is one instance of the convention and not the value's source.
 
-The library as it stands (`dataset/archetypes.yaml`, v0.2), grouped by how an entry compiles (`dataset/tools/wlc/compiler.py`). Each measured entry is one program observed on one pinned CPU of a GitHub-hosted runner, its campaign the `meas-ci` tag below; "shown as" is the name the core files bind it under.
+## 4. The inventory
 
-### Measured applications and session processes — one merged event stream (16)
+`dataset/archetypes.yaml`, version 0.3, holds 32 entries: twelve of applications, ten of batch jobs, six of builds and four of session processes. By how long they live, 16 last until the file closes them (`segment-bound`), 13 end when their work is done (`finite`) and 3 are forked by another entry (`spawned`).
 
-One task carries the program's whole process tree: its threads' own wakes (`components`, in every entry but `image-editor` and the playback and call entries: one per process role, or instance, and thread comm (9.5 D67), split into its timer part and its event part (`channel: event`) by the origin of each measured wake's chain, each channel's comms below its own coverage cut pooled into its own `residual`; each from its measured gap and run tables), and where the observation holds them the driven cadence inside focus windows (`focus_components`, split the same way), a replayed keystroke stream (`stimulus`), named operations (each with its duration, the table of each measured operation's largest run, which every operation window takes once at its start on the channel its wake takes, and its components without those runs; 2026-10-31, decision 17) and rare heavy runs, merged into one explicit stream at compile time; where the entry carries an observed launch phase (`launch`, ten of these sixteen: not `code-editor`, `image-editor` or the four session entries), a task arriving after 0 s first replays it (9.10 D136). The playback and call entries carry instead one periodic job per medium cycle — a constant `period` and a measured per-cycle `cycle_run` — a TIMER/RUN loop.
+**An entry compiles by one of two ways** (`dataset/tools/wlc/compiler.py`).
 
-| Entry | The program measured | Campaign (`meas-ci:`) | Shown as |
+- **From its recorded threads.** An entry whose parameters hold `threads` becomes one task for each recorded thread, and each task replays what that thread did in recorded repeats drawn by the file's seed (`dataset/tools/wlc/threads.py`; the streams are registered in `dataset/thread-streams.yaml`). 18 entries have it. In `cpu-batch` it holds for the binding `kdenlive_render` alone. The pattern and the other parameters of such an entry describe the pooled repeats and are not compiled.
+- **From its tables.** The other entries become one task each, whose runs and waits are drawn from the measured tables. An orchestrator's children are tasks too, one for each process of a job.
+
+What decides is whether a single stream drawn from the tables does what the program does. In two cases it does not, and the entry replays its threads.
+
+- **Several threads have work side by side.** A single stream puts the work of all of them in one line. The thread that serves the user's input then waits behind work it does not wait for, or a job asks for the CPU one run at a time where its threads ask together. This is the case of every replayed entry but one.
+- **The keystrokes of `office-writer`.** One thread does 99.97 % of the CPU of each keystroke, so one stream would stand for its threads. But the table draws a keystroke's run apart from the gap that follows it, and joins into one run the bursts the thread makes for it. It replays its threads for these two (`_dev/docs/spec/jioh/task-13.3-the-correction-and-the-bless.md`, decision 7, which entries move to replay). The tables of the other typed applications have the same two faults.
+
+A program that is one chain of work is compiled from its tables. Of the jobs measured in December 2026, read off two repeats each, two or more threads are runnable in 3.4 % of the typed upgrade's runnable time and in 3.8 to 4.1 % of the package lists' refresh, both compiled from tables, against 8.0 to 8.9 % of snapd's refresh and 77 to 78 % of the backup from Déjà Dup's window, which replay (`_dev/research/jioh/task-14.5-to-14.8-the-datasets-material/campaign/method.md` §8). The entries measured before these were judged one by one in `_dev/docs/audit/jioh/2026-11-29-the-foreground-model-audit.md`.
+
+In the tables below, a campaign is given without its prefix `meas-ci:`, and "in the files as" is the id in `dataset/lists.yaml`.
+
+### Applications
+
+| Entry | The program measured | Campaign | Compiled from | In the files as |
+|---|---|---|---|---|
+| `office-writer` | LibreOffice Writer, typed into at the end of a long document | `interactive:2026-09-18` | recorded threads | `writer` |
+| `code-editor` | Visual Studio Code on a TypeScript project, typed into | `interactive:2026-09-25` | recorded threads | `code` |
+| `code-editor-build-output` | the same editor while `make -j8` prints in its built-in terminal, typed into and not | `interactive:2026-12-27`, `interactive:2026-12-27b` | recorded threads | `code`, in a file that holds `build-editor` |
+| `mail-client` | Thunderbird, typed into, with the sending of a mail | `interactive:2026-09-27`, its idle phase `interactive:2026-09-19` | recorded threads | `thunderbird` |
+| `web-browser` | Google Chrome with the page in use, typed into, with the loading of a page | `interactive:2026-09-20` | recorded threads | `chrome` |
+| `renderer-hidden` | the renderer of one hidden tab of Chrome | `desktop:2026-10-05b` | tables | `chrome`, four tasks |
+| `image-editor` | GIMP driven by a pointer loop, with an unsharp mask | `interactive:2026-09-18` | recorded threads | `gimp` |
+| `video-editor` | Kdenlive driven by a pointer loop | `interactive:2026-09-18`, its idle phase `interactive:2026-10-05` | recorded threads | `kdenlive` |
+| `video-player` | mpv playing a video of 30 frames a second | `playback:2026-09-18` | recorded threads | `mpv-video` |
+| `audio-player` | mpv playing the same file's sound | `playback:2026-09-18` | recorded threads | `mpv-audio` |
+| `video-call` | a WebRTC call in one page of Chrome, looped back | `playback:2026-09-20` | recorded threads | `chrome-call` |
+| `chat-client` | Element Desktop, idle in one room | `desktop:2026-09-20` | recorded threads | `element` |
+
+`video-editor` also carries a measured operation no file uses, Kdenlive's preview render.
+
+### Batch jobs
+
+Each has the constructor `batch-loop`. Compiled from its tables, such a job is a loop: a run drawn from the measured runs between two blocks, then a block drawn from the blocks that followed them, until `total_work` of CPU is spent. The order of the job's stages is not kept. Compiled from its recorded threads, it is one recorded repeat, whole.
+
+| Entry | The program measured | Campaign | Compiled from | In the files as |
+|---|---|---|---|---|
+| `cpu-batch`, `python3` | PyTorch's basic MNIST example, trained on the CPU | `background:2026-10-03`, two values from `background:2026-11-20` | tables | `train-terminal`, `train-editor` |
+| `cpu-batch`, `kdenlive_render` | Kdenlive's export, with the `melt-7` it starts | `background:2026-10-03c` | recorded threads | `export` |
+| `file-archiver` | 7-Zip archiving a 10 GB set with eight threads | `background:2026-09-19` | recorded threads | `archive-terminal`, `archive-editor` |
+| `video-transcoder` | HandBrakeCLI transcoding a 4K film at its default preset | `background:2026-10-03b` | recorded threads | `transcode-terminal`, `transcode-editor` |
+| `package-upgrade-typed` | `apt upgrade` as a user types it | `background:2026-12-27` | tables | `upgrade-terminal`, `upgrade-editor` |
+| `package-upgrade` | the install stage of Ubuntu 24.04's unattended upgrade | `background:2026-10-01` | tables | `upgrade` |
+| `package-lists-update` | the daily refresh of the package lists, `apt.systemd.daily update` | `background:2026-12-27` | tables | `package-lists` |
+| `file-indexer` | Tracker's first index of a home | `background:2026-10-02b` | tables | `index` |
+| `incremental-backup` | Déjà Dup's scheduled weekly backup | `background:2026-10-04` | recorded threads | `backup` |
+| `incremental-backup-button` | the same backup after "Back Up Now" is pressed in Déjà Dup's window | `background:2026-12-27` | recorded threads | `backup-now` |
+| `snap-refresh` | snapd refreshing one snap, Firefox | `background:2026-12-27` | recorded threads | `snap-refresh` |
+
+Which table set `cpu-batch` uses is chosen by the binding `program`, never by the task's name.
+
+A replayed job's blocks follow one of two rules. In the Kdenlive export, 7-Zip, HandBrakeCLI and the scheduled backup, a block that no thread of the job ends keeps its recorded length. In `incremental-backup-button` and `snap-refresh` it ends at its recorded time from the job's start (`blocks: recorded-time`): the network paces snapd's refresh, and with blocks of recorded length two of the backup's twelve repeats, run alone, end 60 s late.
+
+### Builds
+
+An orchestrator forks the processes of each job and is woken when they have ended. All six entries compile from tables.
+
+| Entry | What it is | Campaign | In the files as |
 |---|---|---|---|
-| `office-writer` | LibreOffice Writer typing at the end of a long document, SWELL-KW's Word stream | `interactive:2026-09-18` | `soffice.bin` |
-| `code-editor` | Visual Studio Code on a TypeScript project, SWELL-KW's Word stream | `interactive:2026-09-25` | `code` |
-| `mail-client` | Thunderbird, SWELL-KW's Outlook stream, a `send` operation | `interactive:2026-09-27` (the idle phase `2026-09-19`) | `thunderbird-bin` |
-| `web-browser` | Google Chrome's tree with the page in use, SWELL-KW's Internet Explorer stream, a `page-load` operation | `interactive:2026-09-20` | `chrome` |
-| `image-editor` | GIMP driven by a pointer loop, an `unsharp-mask` operation | `interactive:2026-09-18` | `gimp` |
-| `video-editor` | Kdenlive scrubbing a clip, a `preview-render` operation | `interactive:2026-09-18` (the idle phase `2026-10-05`) | `kdenlive` |
-| `video-player` | mpv playing a 30 fps video, a 33,348 µs cycle | `playback:2026-09-18` | `mpv` |
-| `audio-player` | mpv playing the same file's audio, a 49,635 µs cycle | `playback:2026-09-18` | `mpv` |
-| `video-call` | a loopback WebRTC call in Chrome, a 10,001 µs cycle | `playback:2026-09-20` | `chrome` |
-| `renderer-hidden` | a hidden tab's renderer, one per site | `desktop:2026-10-05b` | `chrome` |
-| `chat-client` | Element Desktop, idle in one room | `desktop:2026-09-20` | `element-desktop` |
-| `game-client` | the Steam client, logged out, its window shown | `desktop:2026-09-20` | `steam` |
-| `compositor-shell` | GNOME Shell with Mutter, the session in its terminal idle state | `session:2026-09-24` | `gnome-shell` |
-| `audio-server` | the PipeWire stack (pipewire, wireplumber, pipewire-pulse) | `session:2026-09-24` | `pipewire` |
-| `service-manager` | systemd, pid 1 and the user manager | `session:2026-09-24` | `systemd` |
-| `message-bus` | dbus-daemon, the system and session buses | `session:2026-09-24` | `dbus-daemon` |
+| `build-orchestrator` | GNU make building linux-6.6's default configuration at `-j8`: one dispatch run before the six processes of each object job | `build:2026-09-18` | `build-terminal`, `build-editor` |
+| `compiler-child` | an object job of that build: `sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`, each waiting for and waking the others in the measured order | `build:2026-09-18` | its children |
+| `module-build-orchestrator` | DKMS building NVIDIA's open kernel module for a new kernel the unattended upgrade brings: the jobs in the order they ran, then the serial tail | `background:2026-10-02` | `module-build` |
+| `module-compiler-child` | the jobs of that build, of four kinds: object, kbuild probe, and the configuration test without and with an assembler | `background:2026-10-02` | its children |
+| `module-build-orchestrator-typed` | the same build after an `apt upgrade` the user types | `background:2026-12-27` | `module-build-terminal`, `module-build-editor` |
+| `module-compiler-child-typed` | the jobs of that build | `background:2026-12-27` | its children |
 
-### Batch jobs — a loop of measured runs and blocks (8)
+### Session processes
 
-`constructor: batch-loop`: a run drawn from the bound program's measured runs between voluntary blocks, pooled over its threads or its processes, then the block that followed such a run, until `total_work` of CPU is spent; a file binds the job's measured CPU total, the whole job (9.10 D17).
+`compositor-shell` (GNOME Shell with Mutter), `audio-server` (the PipeWire stack), `service-manager` (systemd) and `message-bus` (dbus-daemon) were measured in an idle session, campaign `session:2026-09-24`. `compositor-shell` holds recorded threads and the other three tables. The rule binds none of them: every file lists the session's processes and gives them no thread, because what they do in a session in use was not observed (`../data-contracts.md` §4, the process table).
 
-| Entry | The program measured | Campaign (`meas-ci:`) | Shown as |
-|---|---|---|---|
-| `cpu-batch` | one dominant thread runnable for its whole job; the `program` binding chooses its tables — `python3`, PyTorch's basic MNIST example training on the CPU; `kdenlive_render`, Kdenlive's export with its `melt-7`; `spoof`, one uninterrupted RUN by construction (design) | `background:2026-10-03` (the run between voluntary blocks and block per run `2026-11-20`), `background:2026-10-03c` | `python`, `kdenlive_render`; `chrome` in `c6-spoof` |
-| `file-archiver` | 7-Zip archiving a 10 GB file set, eight threads | `background:2026-09-19` | `7z` |
-| `game-download` | SteamCMD's fresh install of a dedicated-server depot, Team Fortress 2's | `background:2026-09-19` | `steam` |
-| `game-download-idle` | `game-download`'s tables under the declared class `idle`, for `c2-p2a-idle` alone | `background:2026-09-19` | `steam` |
-| `package-upgrade` | Ubuntu 24.04's stock unattended upgrade's install stage, 916 processes | `background:2026-10-01` | `unattended-upgr` |
-| `file-indexer` | Tracker's first index of a home, declared `idle` | `background:2026-10-02b` | `tracker-miner-f` |
-| `video-transcoder` | HandBrakeCLI's default preset on the 4K edition of Big Buck Bunny, whole, no dominant thread | `background:2026-10-03b` | `HandBrakeCLI` |
-| `incremental-backup` | Déjà Dup's scheduled incremental with duplicity, declared `idle` | `background:2026-10-04` | `deja-dup` |
+## 5. The fields, and what the lint holds
 
-### Builds — an orchestrator and its spawned jobs (4)
+An entry's key is its id. Eight fields are required.
 
-| Entry | What it is | Campaign (`meas-ci:`) | Shown as |
-|---|---|---|---|
-| `build-orchestrator` | GNU make building linux-6.6 defconfig at `-j8`: one measured dispatch run (`dispatch_overhead`) before each object job's six FORKs, `fork_cap` = `parallelism_cap` × 6, then `WAIT children` and EXIT | `build:2026-09-18` | `make` |
-| `compiler-child` | the six-member object job (`sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`), wired by WAIT/WAKE in its order, one quantile table per (role, structural step) | `build:2026-09-18` | the members' names |
-| `module-build-orchestrator` | DKMS's autoinstall of NVIDIA's open kernel module, run by the unattended upgrade: the build's jobs in the order it ran them, then its serial tail as a batch loop | `background:2026-10-02` | `dkms` |
-| `module-compiler-child` | the module build's jobs — object, kbuild probe and conftest trees — one table per (kind, role, step) | `background:2026-10-02` | the members' names |
+| Field | What it holds |
+|---|---|
+| `category_source` | what grounds the entry (§2) |
+| `pattern` | the program in the instructions of §1, and a `constructor` where the compiler expands the entry: `batch-loop` or `module-build`. A forked entry holds the tree of its job and its members' names |
+| `params` | the measured values, below |
+| `lifetime` | `segment-bound`, `finite` or `spawned` |
+| `binding_params` | the names of what has to be bound: `total_work`, `program`, `spawn_count`, `parallelism_cap`, `child_name`. Names only |
+| `scalable` | the fields a compile may scale. Empty in every entry, and nothing in the compiler reads it |
+| `validation_stats` | the referee, the campaign's repeats and runs, the statistics and the scope |
+| `modeling_notes` | what the encoding adds to the source: the form chosen, what is left out, what is not carried |
 
-### The frame chain — a constructed topology (1)
+`spawns` and `spawned_by` join an orchestrator and its child.
 
-`game-task-chain` (`constructor: chain`, `category_source: lavd-ossna24`) — the only entry whose *topology* is a parameter, expanded by the compiler (interpretation-contract §6). A chain of `chain_length` 16 members, a point inside the source's 15–20 game-specific tasks (s12): the head, named by the task and driven by a TIMER at the 16,667 µs frame period — a design value, the Steam Deck's 60 Hz refresh (`steamos-refresh`) — and the 15 members named by the timeline's `member_names` (`lavd-ossna24` s16, whose graph has one `Troy.exe` node: six members carry the process name `Troy.exe` by our `comm` rule, a Wine thread that sets no name keeping its process's, 9.10 D26, the scenarios slice's naming decision). A `wineserver` member, its RUN `wineserver_run` 260 µs (s13), is woken right after the head and is outside that count, as the entry states. Every member after the head is a WAIT/RUN/WAKE loop woken by the one before it, and the last wakes none (WAIT/RUN). `per_schedule_run` is a lognormal anchored on the slide's two named examples, 260 µs and 1.65 ms (s13), one draw for each of the 16 members. **Lane scaling:** the chain's aggregate demand per frame is scaled to `lane_share` of the lane, defended by the source's concentration statistics (the top 30–40 tasks hold 95 % of scheduling; the 15–20 game-specific tasks 60–70 %, s12), scheduling-frequency shares — the calibration is ours. No task-count parameter: the source's ~300 tasks are scheduled system-wide (s12; 9.4 D3); the game's threads beyond the chain and `wineserver` are omitted, in the entry and in every timeline that binds it (9.10 D19). The source's long-lived share and its wake mix are notes, not parameters (9.4 D6, D7). Its `declared_class` `normal` is design, the 9.13 rebuild spec's default ("`normal` on every other entry"): `lavd-ossna24` records no class, and the 9.11 class census records the entry as no measurement.
+**The distributions.** A number is an object with its distribution, its `sampling` and its `source`. 515 are quantile tables and 5 are constants, three cycle periods and the two module builds' tail work. A table carries the ten quantiles from p1 to p99.9, the sample's least and greatest value, and the mean of each of the eleven intervals between them, so that what is drawn keeps the sample's mean. `sampling` says how often a value is drawn: `per-iteration`, `per-instance` or `per-task`. An application may also carry `components`, one for each thread name of each kind of process, `focus_components` for the state it is driven in, `stimulus`, `operations`, `heavy_events`, `launch` and `threads`.
 
-### Spanning check
+**What a tag covers.** A tag names one source of one value. A value no source states is not given one: in the values a file binds it carries a label instead, `design`, `convention` or `arithmetic`, the last for a value computed from others. Of the three the lists use `convention` alone, for the cap of 8.
 
-S1–S18 all compose from these 29: office S1 `office-writer`; browsing S2 `web-browser` with `renderer-hidden`; the call S3 `video-call`; mail S4 `mail-client`; the chat companion S5 `chat-client`; photo S6 `image-editor`; video editing and its export S7 `video-editor` with `cpu-batch`'s `kdenlive_render`; transcode S8 `video-transcoder`; gaming S9 `game-task-chain` with `game-client`; the download S10 `game-download`; edit and compile S11 `code-editor` with `build-orchestrator` and `compiler-child`, or DKMS's rebuild, `module-build-orchestrator` and `module-compiler-child`; training S12 `cpu-batch`'s `python3`; playback S13 `video-player` and `audio-player`; indexing S14 `file-indexer`; backup S15 `incremental-backup`; the archive burst S16 `file-archiver`; S17, redefined from the malware scan to the unattended upgrade (9.10 D3), `package-upgrade`; the session baseline S18 the four session entries. Each scenario the core set instances binds entries measured for its own programs except the gaming scenario's frame chain, grounded in the LAVD talk's figures, and the download's `steam`, SteamCMD's numbers by stated approximation (§5). The spanning claim is provisional under the Tier-2 protocol: `meas-ci` failures add entries.
+**The lint** (`make lint`; `dataset/tools/wlc/linter.py`) refuses:
 
-## 5. Schema fields (for `archetypes.yaml` + linter)
+- an entry that lacks a required field, whose lifetime is not one of the three, or that is `spawned` and names no `spawned_by`;
+- an entry with a `declared_class`: a process's values are the process table's;
+- a number without a source, with a source that is not in `dataset/sources.yaml` or a locator its pattern does not allow, or with an unknown `sampling`;
+- a table without ten quantiles in order, or whose extremes or interval means do not fit them;
+- a component without its name, gaps and runs, or on a channel other than `timer` or `event`; an operation without its duration, its largest run and that run's channel; a heavy event that states a gap;
+- a stimulus or launch stream with no file;
+- `meas-pending`, the tag of a value still to be measured;
+- a bound value in the lists or a count in the rule with no source or label;
+- a campaign that `dataset/meas-releases.yaml` maps to no release.
 
-Per entry (the top-level key is its id): `category_source` (Tier-1 provenance), `declared_class` (the scheduling class the program declares for itself, `normal` or `idle`; 9.13), `pattern` (grammar program, with a `constructor` where the compiler expands the entry — `chain`, `batch-loop`, `module-build`), numeric params (each a distribution object with `source:` and `sampling` — per-instance, per-task or per-iteration, interpretation-contract §5; a measured entry's stream params — `components`, `focus_components`, `stimulus`, `operations`, `heavy_events`, `launch`), `lifetime` (segment-bound | finite | spawned), `spawns`/`spawned_by` (orchestration edges), `binding_params` (the knobs a timeline must bind, names only), `scalable` (fields the lane-scaling pass may transform, with rule), `validation_stats` (the referee, the campaign's run and repeats, the statistics and the scope, or the stated reason no referee exists), and **`modeling_notes`** — prose recording what our encoding invented on top of the sources: field names, structure linearizations, scaling defenses, binding choices. The registry's `notes` records what a source establishes; `modeling_notes` records what we built on it — together they are the paper-writing guardrail against over-claiming.
+`category_source` is checked for being there, not for what it says.
 
-**Binding notes recorded in `modeling_notes` (decided):**
-- *`wineserver` is a member of the constructed chain* (9.4 D4), named `wineserver`, right after the head, its RUN `wineserver_run`; the source draws it as the hub of the game's dispatcher threads (s11, s16), and the chain's relay stands in for its request/reply round trip.
-- *A batch entry's tables are chosen by its binding, never by the task's name.* `cpu-batch`'s `program` binding selects `python3` or `kdenlive_render`; Tracker's index is its own entry, `file-indexer`, bound as `tracker-miner-f` in `c1-indexing`, `c2-p1b` and `c7-indexing`.
-- *The `steam` download carries SteamCMD's numbers by stated approximation* (9.7 D4): the desktop client's download needs a logged-in account, and no Steam account is used.
-
-Linter rules for the library (`dataset/tools/wlc/linter.py`, `make lint`): reject an entry missing `category_source`, `declared_class`, `pattern`, `params`, `lifetime`, `binding_params`, `scalable`, `validation_stats` or `modeling_notes`; reject a `lifetime` or `declared_class` outside its set and a spawned entry without `spawned_by`; reject a numeric param without a `source:`, with an id absent from the registry or a locator violating the id's `locator_pattern`, or with a bad `sampling`; reject a quantile table without ten non-decreasing values, or whose extremes and interval means do not fit them; reject a component whose `channel` is other than `timer`, the default, or `event`; reject an operation without `duration` or `largest_run`, or whose `largest_run_channel` is other than `timer` or `event`; reject a `stimulus` or `launch` stream with no file beside the library; reject `meas-pending` under the freeze, which `make lint` runs; and fail a `meas-ci` campaign tag that `dataset/meas-releases.yaml` does not map to a release.
-
-## 6. Open questions — resolutions
-
-- **OQ-1 (GPU axis): resolved — no flag.** The simulator is CPU-only and single-lane; no `gpu_bound` field enters the schema, and every measured entry ran on the GitHub-hosted runner (§2, observation venues), which has no GPU, as the interactive entries' scopes state. CpsMark+ Table 4's hardware sensitivity per workload remains a citation about resource mixes, recorded in the `cpsmark-tbench23` registry note.
-- **OQ-2 (video-conference split): resolved — measured.** Meetings bind `video-call`, a WebRTC call in Chrome measured as one periodic job per audio-frame cycle (`meas-ci:playback:2026-09-20`): a loopback call in one page with a synthetic camera and microphone, as its scope states.
-- **OQ-3 (renderer reuse): resolved — split per program.** The browser's tree, the page in use included, is `web-browser`; each hidden tab's site is one `renderer-hidden` task, one renderer per site under Chromium's site-per-process model; the chat and game clients are their own entries, `chat-client` and `game-client`, with no heartbeat TIMER (9.8 D1, D25).
-- **OQ-4 (parallelism default): resolved — 8, a convention** (the `nproc` rule applied to an eight-thread desktop, 9.6 D4), overridable at binding time; each file's demand is recorded in the manifest.
-- **OQ-5 (distribution families): resolved — as observed.** Measured distributions are carried as their quantile tables (9.5 D17); lognormal remains the convention where a source gives only a span (`game-task-chain`'s `per_schedule_run`, its anchors read as p05/p95).
-- **OQ-6 (grammar completeness): resolved — TIMER.** The gap was absolute time, not IO bandwidth: TIMER closes it (drift-free periodic demand). IO bandwidth contention remains out of scope while the executor models CPU only.
+**The tests** hold the tables to what was measured (`dataset/tools/tests/test_measured_fidelity.py`): for the 13 entries that carry components, each component's gaps give its measured wake rate within 2 %, and each set of components compiles at its measured rate and CPU; for the two players and the call, the run table gives a CPU share inside the range of the repeats; for the builds and the batch jobs, the tables are written again from the committed pooled records and come out the same. They read the tables of an entry whether or not a file replays its threads. What holds a replayed entry to its recording is in `measurement-overview.md` §8, checks and controls.

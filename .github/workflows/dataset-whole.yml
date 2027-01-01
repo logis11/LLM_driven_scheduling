@@ -1,0 +1,58 @@
+name: dataset-whole
+
+# Every file of the dataset compiled again on Linux and held against the committed manifest
+# (_dev/docs/spec/jioh/task-14.13-the-end-check-on-the-mock-simulator.md, decision 19). Started by hand.
+# The whole is some 1.9 TB of files, none kept; it is divided into parts so that a job ends inside its six hours.
+
+on:
+  workflow_dispatch:
+    inputs:
+      python:
+        description: the Python the files are compiled under
+        default: "3.12"
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python }}
+      - run: pip install -r dataset/tools/requirements.txt
+      - uses: actions/cache@v4         # the per-thread streams, 2.6 GB, fetched from their releases once a registry
+        with:
+          path: dataset/threads
+          key: threads-${{ hashFiles('dataset/thread-streams.yaml') }}
+      - run: python dataset/tools/fetch_streams.py
+      - run: python dataset/tools/check_whole.py --shard ${{ matrix.shard }}/16 --jobs 3 --out part-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.shard }}
+          path: part-${{ matrix.shard }}.json
+
+  whole:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python }}
+      - run: pip install -r dataset/tools/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: python dataset/tools/check_whole.py --gather parts --out whole.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: whole
+          path: whole.json

@@ -120,7 +120,7 @@ Each limit below bounds the claim or one of the five questions. It is stated in 
 - **No game.** The game and Steam are not in the lists; they are work for real Linux (`workload/building-plan.md`).
 - **Work that is not in the files.** The session's processes do no work, and the drawing of a terminal and of VS Code's built-in terminal, for a job other than the build, is left out (`workload/building-plan.md`; `data-contracts.md` §4).
 - **Two jobs that give way already.** The index and the scheduled backup run in `SCHED_IDLE` of their own under the Linux default. In 363 of the 1,321 situations every job that can be put off is one of the two — 320 of the 1,056 with an application, one waited-for job and one that can be put off; 19 of the 65 with no application; 16 of the 48 with an application and one job that can be put off; 8 of the 152 with an application and two — and in those no condition can lower the job further (`workload/building-plan.md`).
-- **One file, one seed.** A situation is drawn once, where the repeats of a job's measurement differ in CPU total by ±0.28 % to ±4.04 %: "equal or better" is read of one draw (`workload/building-plan.md`).
+- **One file, one seed.** A situation is drawn once, and the repeats of a job's measurement lie apart from one another: "equal or better" is read of one draw, and how far the repeats lie apart is stated with the dataset (`workload/building-plan.md`).
 - **The 9.1 s of focus.** How long the focus stays on the window a job is started in, which the whole-app focus rule follows, is a median observed of office work on Windows in a laboratory (`workload/building-plan.md`).
 
 ### The conditions the LLM is set beside

@@ -1,6 +1,6 @@
 # LLM-driven scheduling
 
-A desktop runs an application the user is using and, behind it, heavy jobs: some the user is waiting for, some that can be put off. Linux cannot tell which is which and divides the CPU among them alike. This project asks whether a language model can tell — shown the desktop's process tree, its command lines and the window in use — and whether Linux, given a nice value per process from that reading, then divides the CPU better than the rules shipped today.
+A desktop runs an application the user is using and, behind it, heavy jobs: some the user is waiting for, some that can be put off. Linux cannot tell which is which and divides the CPU among them alike. This project asks whether a language model can tell — shown the desktop's process tree, its command lines and the window in use — and whether Linux, given nice values for its processes from that reading, then divides the CPU better than the rules shipped today.
 
 The claim, what counts against it and the five questions the experiment answers are in [`docs/research-claims.md`](docs/research-claims.md); the whole account is [`docs/research-proposal.md`](docs/research-proposal.md).
 

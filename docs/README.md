@@ -53,8 +53,8 @@ The formats everything communicates through — the seams between the trees.
 
 Reading order: background-guide → simulator-guide → data-contracts → interpretation-contract (the binding fine print).
 
-- [simulator/simulator-guide.md](simulator/simulator-guide.md) — what the simulator must do, what's decided, what's the builder's to decide
-- [simulator/interpretation-contract.md](simulator/interpretation-contract.md) — how a canonical workload becomes scheduled tasks — the spec the simulator is built to
+- [simulator/simulator-guide.md](simulator/simulator-guide.md) — the brief for 인경민 of what the EEVDF simulator must do: the invocation, the workload file, the machine and the kernel followed, the schedule, the trace line by line, each fact with the place that fixes it; what is his to decide and what no contract decides, marked open
+- [simulator/interpretation-contract.md](simulator/interpretation-contract.md) — what each instruction and each channel of a workload file means, and how the simulator turns the file into scheduled threads — the spec the simulator is built to
 
 ## Daemon (`daemon/`)
 
@@ -109,8 +109,8 @@ None here: the closed memos are in `_dev/archive/`.
 | [background-guide.md](background-guide.md) | the onboarding of any reader, self-contained | normative |
 | [data-contracts.md](data-contracts.md) | every data format in the project, with explained examples | normative |
 | [recognition-vocabulary.md](recognition-vocabulary.md) | the shared vocabulary and the frozen config schema | normative |
-| [simulator/simulator-guide.md](simulator/simulator-guide.md) | what the simulator must do; what's the builder's to decide | normative |
-| [simulator/interpretation-contract.md](simulator/interpretation-contract.md) | how a canonical workload becomes scheduled tasks | normative |
+| [simulator/simulator-guide.md](simulator/simulator-guide.md) | what the EEVDF simulator must do, where each fact is fixed, and what is open | normative |
+| [simulator/interpretation-contract.md](simulator/interpretation-contract.md) | what each instruction and channel of a workload file means to the simulator | normative |
 | [daemon/catalogue-and-ground-truth-conditions.md](daemon/catalogue-and-ground-truth-conditions.md) | what the Linux default, the CachyOS catalogue and the ground-truth conditions give each process, and their limits | normative |
 | [daemon/combined-rule.md](daemon/combined-rule.md) | what the combined rule and the whole-app focus rule give each process, from what clause and on what ground | normative |
 | [daemon/llm-conditions.md](daemon/llm-conditions.md) | what the LLM is sent, the form of its answer, what an answer may change, which answer is applied, and what is done with a faulty one | normative |

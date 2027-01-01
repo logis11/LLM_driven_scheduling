@@ -1,339 +1,216 @@
-# Simulator Guide — what to build, what's fixed, what's yours
-> Status: normative · Created 2026-08-28 · Updated 2026-12-20
+# Simulator Guide — what the EEVDF simulator must do
+> Status: normative · Created 2026-08-28 · Updated 2027-01-01
 
-The second half of the simulator builder's onboarding (read `../background-guide.md` first — this one assumes it). It's a spec, but a deliberately breathing one: the **contract surface** (input format, execution semantics, determinism, output obligations) is fixed and stated here in full; the **inside of the machine** (language details, data structures, code layout, testing) is yours. Fixed things say "must." Everything else is a suggestion you may overrule in your own tree.
+The brief for 인경민, who makes the simulator. What is fixed for it is gathered here from the contracts and from four memos, each fact with the place that fixes it. The brief restates and never decides: where it and its source differ, the source stands, and the difference is a fault of the brief to be told to 인지오. What is 인경민's to decide, and what no contract decides, is in §8 and is marked open. The document was written again on 2027-01-01; the earlier one is at the tag `docs-before-14.12`.
 
----
+The sources:
 
-## 1. The machine at a glance
-
-```text
-   run file (workload events,          config schedule (from the daemon:
-   answer key stripped)                [{t, config, provenance}, …])
-            │                                   │
-            └────────────┬──────────────────────┘
-                         ▼
-                 ┌──────────────┐
-                 │   loader     │  parse + validate both inputs
-                 └──────┬───────┘
-                        ▼
-   ┌───────────────────────────────┐
-   │   discrete-event core         │   virtual clock (integer µs)
-   │                               │   event queue (arrivals, wakes,
-   │   live tasks, each advancing  │    timers, slice expiries, departs,
-   │   through its program         │    config applications)
-   │            ▲                  │
-   │            │ "who runs now?"  │
-   │      ┌─────┴─────┐            │
-   │      │ scheduler │  ◀── swappable policy (MLFQ first),
-   │      └───────────┘      configured by the schedule entries
-   └──────────────┬────────────────┘
-                  ▼
-              trace file      →  the harness reads this and computes metrics
-```
-
-Four responsibilities: a **loader**, a **DES core** that advances each live task through its program, a **scheduler** behind a narrow interface, and a **trace writer**. How you structure any of that internally — how task state is represented, how programs are stepped, what the main loop looks like — is entirely your design; the diagram names responsibilities, not modules.
-
-Note what is *not* in the picture: no daemon, no LLM, no network — the simulator is a pure function `(run file, config schedule) → trace`, and it neither knows nor cares whether a schedule came from the oracle, a name table (`shipped_catalogue`, `strongest_name_table`), or a model. That ignorance is a design requirement, not an accident: it's what makes experimental conditions comparable. A related question that came up and is worth answering here: *in a real deployment the LLM runs on the same machine — shouldn't its inference occupy the lane, like a kernel operation?* No, and deliberately: the simulated machine contains only the workload's tasks, and recognition cost is modeled purely as **latency** (config entries take effect late by the measured inference time), never as lane occupancy. If inference consumed simulated CPU, each condition would face a *different* workload (the LLM conditions would carry extra load the oracle doesn't), which would destroy the controlled comparison — the whole experiment rests on every condition facing byte-identical demand. The CPU cost of local inference is real, but it's a deployment concern reported in the paper's cost accounting, not something the lane models.
-
-## 2. The non-negotiables
-
-Everything in this section is contract, not preference.
-
-1. **Two inputs, nothing else.** A workload file and a **config schedule** from the daemon. The simulator never reads timelines, never reads `archetypes.yaml`, never sees an archetype name, and never talks to a daemon or a model. Parsing the workload file is the simulator's own job, by design: the dataset tree ships raw canonical files (`dataset/build/…/*.workload.json`) and knows nothing about its consumers — your loader extracts what the simulator is entitled to (`events` and `meta.id`; this extracted slice is what we call the **run file**) and discards the rest. Validation reference for event shapes: `dataset/schema/workload.schema.json`.
-2. **One lane.** Exactly one simulated CPU. The scheduler answers one question: *who holds the lane until the next event*.
-3. **Integer microseconds.** All times and durations are integer µs. No floats in time arithmetic, ever — floats drift, and drift breaks reproducibility.
-4. **Zero runtime randomness.** The simulator contains no RNG. Same run file + same config schedule ⇒ **byte-identical trace**. (Lottery scheduling's draws come from a PRNG the simulator seeds once per run from the workload id — not a config field — so it stays deterministic; `../recognition-vocabulary.md`, LOTTERY.) This property should be a test you run constantly, not a hope.
-5. **The answer key never enters the building.** The workload file's `ground_truth` block (and `meta` beyond the id) must die at your loader's parse boundary — no simulator data structure holds it, so no scheduler code could ever branch on it. Enforce with structure, not discipline.
-6. **Names are labels, ids are identity.** All internal bookkeeping keys on `id` (unique per file, linter-enforced). `name` is what the recognizer sees on the daemon side; names can repeat and can lie. Nothing in scheduling may branch on `name`.
-7. **The timing principle.** Times pinned in the file (arrivals, wakes, departs) happen at exactly those times no matter what the scheduler does. Times *not* in the file (when a finite task finishes, when a forked child starts) emerge from scheduling. Never "helpfully" pin an emergent time or delay a pinned one.
-
-## 3. The two inputs, explained properly
-
-One run of the simulator plays **one workload** under **one sequence of scheduler settings**. Those are the two inputs, and they answer two different questions: the workload answers *"what happens on this machine?"* — every task that will exist, every keystroke that will arrive, all pre-scripted; the config schedule answers *"how should the scheduler behave, and from when?"* — the settings some recognizer decided on, finished ahead of time. The simulator's job is to combine them: play the scripted workload out while obeying whichever settings are in force at each moment, and write down what happened.
-
-### Input 1 — the workload's events
-
-Open any file in `dataset/build/coreset-single/` and look at its `events` key. It is one flat list, sorted by time, and every entry in it is one of exactly **two kinds of happening**:
-
-**"A task comes into existence."** At its stated time, a new task appears, carrying everything the simulator will ever need to know about it — there is no second lookup anywhere:
-
-```jsonc
-{ "op": "arrive", "t": 0, "id": "editor", "name": "code",
-  "declared_class": "normal",   // the class the program declares: "normal" or "idle"
-  "depart": 180000000,          // present IFF the task is segment-bound
-  "program": [ /* the task's full script — instructions, §4 */ ],
-  "spawn_table": [ /* children, present iff program contains FORK */ ],
-  "fork_cap": 8                 // parallelism cap, only with spawn_table
-}
-```
-
-Reading it in words: at time 0, a task exists; call it `editor` internally (`id`), it wears the process name `code` (`name` — bookkeeping label only, never scheduling input), the user will close it at exactly t = 180 s (`depart`), and here is its complete pre-written script (`program`) — the alternating waits and CPU bursts it will perform. The last two fields appear only on orchestrator tasks like `make`: the pre-written list of children it will launch, and how many may be alive at once. `declared_class` is the scheduling class the program declares for itself — `normal`, or `idle` for a program that sets SCHED_IDLE on itself (e.g. the file indexer and the backup): an `idle` task runs only when no task of another class is runnable and is preempted at once when one wakes, under every algorithm, below whatever the configured policy decides (`../data-contracts.md` §4). Every task record carries it, each spawn-table entry included.
-
-The illustration simplifies what the compiled files show: `c1-compile`'s `make` carries `fork_cap` 48 (§4, FORK), and a measured editor waits for its own wakes (`timer:<id>` where the measured wake's chain starts at a timer, `event:<id>` where it starts elsewhere) as well as for keystrokes — `c1-dev`'s editor gets 6,443 timer and 19 event wakes against 186 keystrokes.
-
-**"An external stimulus arrives."** At its stated time, the outside world pokes a task — a keystroke lands, a network reply comes back:
-
-```jsonc
-{ "op": "wake", "t": 2098333, "channel": "input:editor", "target": "editor" }
-```
-
-In words: at t ≈ 2.098 s, something arrives on the mailbox named `input:editor`, and the task `editor` — if it's currently waiting on that mailbox — becomes runnable. Wakes on `input:<id>` are the simulated human's hands; most wake events, though, are a measured program's own wakes — on `timer:<id>` where the measured wake's chain starts at a timer, on `event:<id>` where it starts elsewhere (the measurement's input, another process, a kernel thread; 2026-10-31). All are pinned to absolute times, so every experimental condition faces the identical user and the identical program.
-
-That's the entire input format: arrivals and wakes, nothing else. Which leaves one question — how does a task *end*? Three ways, and you can tell which applies from the arrive event alone:
-
-| class | how you spot it | how it ends |
-|---|---|---|
-| segment-bound | has `depart` | at `depart`, sharp — the "user" closed the app. Remove it whatever it was doing |
-| finite | top-level arrive, no `depart` | its program reaches `EXIT`; *when* that happens is a scheduling outcome |
-| spawned | never in `events` — lives inside a parent's `spawn_table` | created at run time by the parent's `FORK`; ends via its own `EXIT` |
-
-### Input 2 — the config schedule
-
-The daemon's finished output for this workload under one experimental condition (full contract and rationale: `../data-contracts.md`). It is a short list of "at virtual time T, the scheduler's settings become C":
-
-```jsonc
-{ "workload_id": "c2-p1a",
-  "condition": "llm_vocab",
-  "schedule": [
-    { "t_us": 0,
-      "config": { "algorithm": "MLFQ",
-                  "params": { "num_queues": 3, "timeslice_us": 10000,
-                              "timeslice_growth": 2, "boost_interval_us": 100000 },
-                  "batch_bandwidth_cap": null },
-      "provenance": "fallback" },
-    { "t_us": 60450000,
-      "config": { /* same shape, new values */ },
-      "provenance": "unmodified" }
-  ] }
-```
-
-The `config` payload's shape — the four algorithms, their exact `params` fields with ranges and defaults, and the `batch_bandwidth_cap` envelope field — is **frozen** in `../recognition-vocabulary.md` (the "Config schema" section). Build to it as law; if implementing it surfaces something awkward — a field that's hard to honor, a missing knob, a better shape — propose the edit rather than working around it. Frozen means "changed deliberately, together," not "untouchable."
-
-Three mechanics were fixed with the contract's freeze (2026-09-06; `../data-contracts.md` §7): the list is ordered — boot entry first, then by `t_us`, and same-time entries apply in list order with the last one in force (this happens at t = 0 for zero-latency conditions, whose first answer lands alongside the boot entry); every `config` must be valid under the schema, and a violation rejects the **whole file** — never repair or skip an entry, a malformed one is a daemon bug and silent repair would hide it from the provenance counts; entries at or after the workload's end are ignored (every file has one — the terminal telemetry snapshot). Where a schedule entry and a task event share a microsecond, the entry is processed first — your §9.3 tie-break rule.
-
-How the simulator treats a schedule: each entry takes effect at its `t_us` — the natural implementation is one more event in the event queue, however you structure it — unless it is a switch that drains, or is stamped while one drains (next paragraph). When it fires, the scheduler's settings are replaced; the running task is not disturbed beyond whatever the new policy implies at the next decision point; and a `config_applied` line (echoing `provenance`) goes to the trace at the instant the entry applied. Requirements: the first entry is always at `t_us: 0` (reject a schedule without one); entries apply in order; the simulator never edits, reorders, or reinterprets a config — validation happened on the daemon side, and what arrives here is law. `condition` and `provenance` are opaque strings to you: log them, never branch on them.
-
-A change of algorithm follows the algorithm-switch memo (`../../_dev/archive/2026-09-08-algorithm-switch-semantics-for-the-simulator.md`), its rules confirmed with you on 2026-09-09 and in your simulator since 2026-10-10 (U1–U3, `simulator/memo/memo_261010.md` Part B). When a switch applies, the incoming algorithm takes the waiting tasks at once. A switch out of FIFO applies at its `t_us`, the running task freshly dispatched by the incoming algorithm; a switch out of MLFQ, EDF or LOTTERY applies the next time the lane is free — the running task's slice end, block, preemption, exit or depart, or at once when no task holds the lane — and entries stamped meanwhile wait behind it, so every index applies in order. A switch into MLFQ is a cold start: every task in the top queue, the boost timer restarting at the applied instant. An entry with the same algorithm is not a switch: queue levels are kept, and the running task finishes the slice it was granted, the new params governing from its next dispatch; under MLFQ the boost timer restarts at the applied instant, as on a switch into it (`simulator/src/sim.cpp:210`, `:597`). The harness's side of these rules is `../harness/metrics.md` §11 items 7–9.
-
-## 4. The instruction set
-
-Each task's `program` is a list of instructions the simulator steps through in order, advancing whenever the task holds the lane or a wait completes. Seven opcodes: six primitives plus one control-flow form. How you represent a task's position in its program is your design — the contract below fixes only what each instruction *means*.
-
-### `{ "op": "RUN", "us": N }`
-Consume N microseconds of *lane time*. This is CPU demand, not wall time: if the task gets preempted after 300 µs of a 1000 µs RUN, the remaining 700 µs demand survives and continues whenever the task next holds the lane. A RUN's wall-clock extent is exactly what the experiment measures — never treat it as a fixed interval.
-
-A concrete arithmetic check for your implementation: task A executes `RUN 1000` starting at t=5000. At t=5300 the scheduler preempts it for 2000 µs of other work, then lets it back on. A's remaining demand at re-entry is 700 µs, so the RUN completes at t=8000. Total demand delivered: exactly 1000 µs. Wall-time extent: 3000 µs. If your simulator ever "loses" or "duplicates" demand across a preemption, every downstream metric silently corrupts — worth a dedicated unit test.
-
-### `{ "op": "SLEEP", "us": N }`
-Leave the lane voluntarily; become runnable again at `now + N`. Relative to whenever the sleep starts.
-
-### `{ "op": "TIMER", "period_us": P }`
-The metronome. Block until the next tick of this task's period grid — ticks at t₀, t₀+P, t₀+2P, … regardless of how late previous iterations ran (that's the difference from SLEEP: a SLEEP-loop drifts later and later under load; a TIMER doesn't, as a display-paced frame loop doesn't: a frame presented in Vulkan's FIFO mode waits for the next vertical blank, `vulkan`). A task late to its TIMER **skips** the ticks it missed: reached after one or more ticks have passed, the task consumes the last passed tick at once and skips the earlier ones, each a missed job with no work (9.11 D3; `../../_dev/archive/2026-10-07-timer-skip-rule-for-the-simulator.md`). The consumed tick's `ready(cause = timer_tick)` line is written at that instant; each skipped tick gets a `deadline` line with `met: false`, `due` its tick + P and `t` the instant of the skip, after the late job's own. A chain skips at its head only: a frame the head has started runs through every stage.
-
-Worked example of the skip rule, using the 60 fps grid (P = 16,667 µs, ticks at 0, 16667, 33334, 50001, 66668, …): the task consumes tick 0 at t=0 and runs frame 0, but a heavy stretch keeps it off the CPU, so it reaches its next TIMER only at t=55000. Ticks 16667, 33334 and 50001 have all passed unconsumed. The rule: the TIMER at 55000 consumes the last of them, 50001, at once — frame 3 starts now and is due at 66668 — and skips 16667 and 33334: no work runs for them, and they are two missed jobs. Frame 0 completes at 55000, past its due time of 16667, so it missed too. The next TIMER blocks until 66668 if frame 3 is done by then. The task resumes on the grid with the current tick's frame; offered load is unchanged, and every tick not served on time is counted as a missed job.
-
-By default the sources read for the rule skip a missed activation. interbench's audio and video emulations count a missed period as missed deadlines and move the deadline past the current time by whole periods (`interbench`); ROS 2's executor may skip timer jobs (`teper-arxiv24`); Lipari and Palopoli's reference periodic thread for Linux skips late instances (`lipari-arxiv15`); rt-app's default "relative" mode re-anchors the next activation to the current time on an overrun (`rt-app`); mpv drops late video frames by default (`mpv`); Chromium's fake audio output runs a late callback once and moves to the next on-time interval (`chromium`); a FIFO-presented frame takes the next vertical blank (`vulkan`). rt-app's "absolute" mode replays missed activations, and so does a fixed-timestep game loop's simulation, capped (`fiedler-gaffer04`). Which tick the late job stands for differs among the sources: the latest passed tick, run at once, is a GStreamer video sink's choice (`gstreamer`), and design for the audio and game TIMER tasks. (Reference ids: `../references.md`.)
-
-In the compiled coreset, TIMER appears in shapes like the frame producer of the gaming files (`c1-gaming`'s chain head):
-
-```jsonc
-{ "op": "LOOP", "count": "unbounded", "body": [
-    { "op": "TIMER", "period_us": 16667 },          // 60 fps grid
-    { "op": "RUN",   "us": 631 },                   // the head's work this frame
-    { "op": "WAKE",  "target": "game.wineserver" }  // hand the frame to the next stage
-] }
-```
-
-### `{ "op": "WAIT", "channel": "…" }`
-Block until a wake addressed to that channel arrives — either an exogenous `wake` event from the file, or a `WAKE` instruction executed by another task. This is how "editor waits for a keystroke" and "pipeline stage waits for its upstream" both work. A wake that comes first is held for the task, by the channel's kind — §9.1. No `wake` event or `WAKE` in a file targets an orchestrator, so nothing completes its `WAIT children:<id>` this way; its proposed rule is under FORK below.
-
-### `{ "op": "WAKE", "target": "<task-id>" }`
-Make the target task runnable (it's the sending half of task-to-task WAIT/WAKE edges). The gaming files use chains of these: a frame source ticks on a TIMER, RUNs, WAKEs the next stage, which RUNs and WAKEs the next — a 17-task bucket brigade (the head, `wineserver` and fifteen further members), once per frame. The target may be any task of the file, a spawn-table child included: a build's object job wires its six members to one another this way, each waking the next in the job's parent-child order, and `sh`, ending the job, wakes the other five to their EXITs.
-
-### `{ "op": "FORK" }` and `{ "op": "EXIT" }`
-`EXIT` terminates the executing task. `FORK` is for orchestrators like `make`: the arrive event carries a `spawn_table` — an ordered, fully pre-written list of children (their ids, names, and complete programs — in `c1-compile`, 17,448 entries: 2,908 object jobs of six processes each, `sh`, `gcc`, `cc1`, `as`, `fixdep`, `rm`) — and a `fork_cap` (48 there: the build's parallelism cap of 8, as in `make -j8`, times the six members of a job). Each `FORK` instruction creates the *next* unconsumed table entry as a live task. The cap is a wait-for-slot rule: at most `fork_cap` of this parent's children alive at once; a `FORK` while the cap is full blocks until a child exits. So *which* children exist and *what they do* is fixed in the file; *when* each one starts is an emergent, scheduler-dependent time — under a generous scheduler the build fans out fast, under a starved one it crawls. That divergence is signal, not a bug.
-
-After its last FORK an orchestrator waits on `children:<id>`, its own id — `make` in `c1-compile` ends `WAIT children:build`, then `EXIT` — and no `WAKE` or `wake` event in the file targets it. In force since you agreed to it verbally (proposed 2026-10-16, recorded 2026-10-31; `../data-contracts.md` §14; `interpretation-contract.md` §3 and §5): the executor completes an orchestrator's `WAIT children:<id>` when every child it spawned has ended, and without blocking, with a zero-wait `ready` line, when none is live at the WAIT.
-
-Worked example of the cap, on an illustrative table of single-process children: `make` has `fork_cap: 8` and rattles off eight FORKs — children c1…c8 now exist and compete for the lane alongside everyone else. Make reaches its ninth FORK while all eight are still alive: the FORK **blocks**. At some later, scheduler-dependent moment c3 happens to finish and EXITs; a slot opens; make's blocked FORK completes and c9 is born. Note what this implies: c9's start time depends on how the scheduler treated c1–c8 — starve the compile family and the whole table drains slowly; favor it and the pipeline stays full. The total *work* is identical either way; the *shape in time* is not.
-
-### `{ "op": "LOOP", "count": N | "unbounded", "body": [ … ] }`
-Pure control flow — it generates no event of its own; the task simply cycles through the body's instructions. `count: N` repeats N times. `count: "unbounded"` repeats forever and is legal only for segment-bound tasks: the loop's true terminator is the task's pinned `depart`. (Bounded repetition with per-iteration variety is instead unrolled flat by the compiler — that's why editor programs are thousands of literal WAIT/RUN pairs — 6,648 in `c1-dev`'s editor — while a game frame loop is one compact unbounded LOOP.)
-
-## 4½. A complete worked run, event by event
-
-Nothing builds intuition for a discrete-event core like tracing one tiny run by hand. Here's a miniature workload — two tasks, two keystrokes, all times in µs:
-
-```jsonc
-"events": [
-  { "op": "arrive", "t": 0, "id": "editor", "name": "code", "declared_class": "normal", "depart": 50000,
-    "program": [ { "op": "WAIT", "channel": "input:editor" }, { "op": "RUN", "us": 3000 },
-                 { "op": "WAIT", "channel": "input:editor" }, { "op": "RUN", "us": 2000 },
-                 { "op": "WAIT", "channel": "input:editor" } ] },
-  { "op": "arrive", "t": 0, "id": "hog", "name": "python3", "declared_class": "normal",
-    "program": [ { "op": "RUN", "us": 20000 }, { "op": "EXIT" } ] },
-  { "op": "wake", "t": 10000, "channel": "input:editor", "target": "editor" },
-  { "op": "wake", "t": 30000, "channel": "input:editor", "target": "editor" }
-]
-```
-
-The editor's two wakes meet three WAITs: no program runs out of instructions. A segment-bound program always ends blocked — on a WAIT, a TIMER or an unbounded LOOP — and its depart removes it; a wake-driven program's last WAIT is on its last wake's channel (in the compiled files, for the measured interactive entries usually their timer channel — in the core set always). The hog, finite, ends with EXIT.
-
-Run it under the dumbest legal scheduler — non-preemptive run-until-block ("whoever has the lane keeps it until they block or exit"):
-
-| clock | event popped | what happens | lane |
-|---|---|---|---|
-| 0 | arrive `editor` | its program starts, first instruction is WAIT → blocks instantly, consuming nothing | — |
-| 0 | arrive `hog` | its program starts on RUN 20000 → runnable; lane is free, scheduler hands it over | hog |
-| 10000 | wake `input:editor` | editor's WAIT completes → editor runnable. Our scheduler doesn't preempt, so it merely joins the ready set | hog |
-| 20000 | hog's RUN completes | next instruction EXIT → hog is gone. Scheduler picks the only runnable task | editor |
-| 23000 | editor's RUN 3000 completes | next instruction WAIT → blocks. Nobody runnable | idle |
-| 30000 | wake `input:editor` | editor runnable again, takes the free lane | editor |
-| 32000 | editor's RUN 2000 completes | next instruction WAIT → blocks (no more wakes will come) | idle |
-| 50000 | editor's `depart` | segment-bound task removed while blocked. Event queue empty → run over | — |
-
-Now read the metrics off it, exactly as the harness will: the hog's turnaround is 20000 − 0 = 20 ms, and its response time is 0 (it ran immediately). The editor's response to keystroke #1 is 20000 − 10000 = **10 ms** — the keystroke sat unserved while the hog finished — versus effectively 0 for keystroke #2, which arrived to an idle lane. Total lane utilization: 25 ms of work in 50 ms of virtual time, 50%.
-
-The punchline: replace the scheduler with one that preempts on wake, rerun the *identical file*, and keystroke #1's response drops from 10 ms to ~0 while the hog's turnaround stretches from 20 ms to 23 ms. Same input, different timetable, different numbers — that difference is the entire experiment, in miniature. (Also notice everything the walkthrough needed: a clock, an ordered future-event queue, each task's position in its program, a ready set, and a policy consulted at decision points. Those are the concepts the contract requires — how they become code is yours.)
-
-## 5. The scheduler seat
-
-The scheduler sits behind a narrow interface, because *swapping it is the entire experiment*. Shape it however feels right in your language; the obligations are:
-
-- The core consults it only at decision points: a task arrives/wakes, the running task blocks/exits/departs, its time slice expires. Between events, nothing to decide.
-- It picks who holds the lane next (or idle), and may set a preemption horizon (e.g. "slice of 4 ms").
-- It never sees ground truth, names, or archetypes — only scheduling-relevant task state.
-- Adding a second policy must not require touching the core.
-
-Of the four policies, **MLFQ is the one the project needs soonest** — it's the default configuration and every experiment's floor — so it's the natural first pick, though the order you build things in is yours. Its concrete rules (the standard textbook construction; parameters are configuration, not constants in code):
-
-1. K priority queues. A new task enters the top queue; a woken one returns to the level it blocked at (rule 4).
-2. Always run from the highest non-empty queue; round-robin within a queue.
-3. A task that uses up its allotment at level i — that level's slice, counted across all its bursts there — is demoted to i+1 (it's acting like batch work). Its allotment starts afresh at the new level; in the bottom queue it starts afresh and the task goes to the back of the queue.
-4. A task that blocks (WAIT/SLEEP/TIMER) or is preempted before using up its allotment stays at its level and keeps what it has used: one long burst or many short ones count alike (`ostep` §8.4, Rule 4: "Once a job uses up its time allotment at a given level (regardless of how many times it has given up the CPU), its priority is reduced (i.e., it moves down one queue)").
-5. Every `boost_interval`, everything returns to the top queue with its allotment afresh — the anti-starvation reset.
-
-To see the rules bite, replay the §4½ miniature under a 3-level MLFQ with a 2000 µs slice (an illustration chosen to fit the miniature's 20 ms hog, not the boot default, whose slice is 10 ms): both tasks start in Q0. The hog burns its full 2000 µs slice → demoted to Q1; burns another → Q2, the bottom, where it grinds on. At t=10000 the keystroke makes the editor runnable *in Q0*, which outranks Q2 — the editor preempts and runs its 3000 µs burst: its 2000 µs Q0 allotment is used up at t=12000 and it drops to Q1, still above the hog, so it runs on with no switch and WAITs again at t=13000. Keystroke response: ~0 ms instead of the 10 ms the naive scheduler produced. The hog resumes in Q2 and finishes around t=23000 instead of 20000. MLFQ *learned* which task was interactive from behavior alone, in two observations — that's the self-tuning quality every experimental condition stands on.
-
-Its configuration is exactly the frozen MLFQ `params` from `../recognition-vocabulary.md` — `num_queues`, `timeslice_us`, `timeslice_growth` (level *i*'s slice = `timeslice_us · growth^i`), `boost_interval_us` — plus the envelope's `batch_bandwidth_cap`. That schema is frozen for all four algorithms; if implementing a field turns out awkward, propose the edit there rather than deviating quietly.
-
-**Needed eventually, in whatever order suits you** — worth keeping in mind while shaping the interface, but nothing requires building them early: EDF, lottery, and FIFO policies; *mid-run config applications* from multi-entry schedules — in particular cross-algorithm switches, whose policy state handoff (what happens to MLFQ's queue positions when EDF takes over at t=60.45 s?) the algorithm-switch memo settles (§3, after the schedule example) — all of these in your simulator, the switch rules since 2026-10-10; and the one cap the configuration sets, the batch class's `batch_bandwidth_cap` — the driver table row's under every condition but `llm_full` (unset, or 0.05–0.95, there) — which the executor enforces as a work-conserving ceiling on the batch class (`../../_dev/archive/2026-09-09-batch-class-rule-for-the-simulator.md`; your simulator since its stage V, 2026-10-20). The executor keeps no starvation window of its own: a run in which any task waits more than 30 s fails the harness's `starvation_floor` guard (`harness/guards/guard-spec.yaml`). If the scheduler interface is narrow, each of these is an addition, not a rewrite.
-
-## 6. The output: a trace
-
-The simulator's product is a **trace**: a machine-readable record from which every metric is computed *after the fact* by the harness. The simulator times nothing and computes no statistics; it writes down what happened.
-
-The format is **frozen** in `../data-contracts.md` §9 (ratified 2026-08-28): JSONL, one `meta` header line, then eight event types — `task_arrive`, `task_end`, `ready`, `run_start`, `run_end`, `deadline`, `config_applied` and, since 2026-10-31, `wake_drop` (§9.1) — with `x_`-prefixed event names free for your own diagnostics (the harness ignores them). The full field lists, the metric-to-event mapping, and the rationale (notably why `ready` is its own event) live there; the shape of what you must be able to answer:
-
-- when each task arrived (spawned children included — their start times are emergent), first ran, and ended (→ response time, turnaround);
-- when each task *became runnable* and why (→ per-stimulus interaction latency, starvation);
-- every interval of lane occupancy: who, from when, to when, and why it ended (→ throughput, context switches);
-- for TIMER-driven work: each job's due time and outcome (→ deadline miss rate, P99 frame latency);
-- each config-schedule entry taking effect, echoing its provenance (→ the "was the LLM actually driving?" accounting).
-
-To make it concrete, here is the complete trace of the §4½ worked run — the two-task miniature under the non-preemptive run-until-block scheduler:
-
-```jsonl
-{"event":"meta", "workload_id":"mini", "condition":"fixed", "sim":"simulator@dev", "schedule_entries":1}
-{"event":"config_applied", "t":0, "index":0, "algorithm":"MLFQ", "provenance":"fallback"}
-{"event":"task_arrive", "t":0, "task":"editor", "source":"file"}
-{"event":"task_arrive", "t":0, "task":"hog", "source":"file"}
-{"event":"ready", "t":0, "task":"hog", "cause":"arrive"}
-{"event":"run_start", "t":0, "task":"hog"}
-{"event":"ready", "t":10000, "task":"editor", "cause":"wake"}
-{"event":"run_end", "t":20000, "task":"hog", "reason":"exit"}
-{"event":"task_end", "t":20000, "task":"hog", "reason":"exit"}
-{"event":"run_start", "t":20000, "task":"editor"}
-{"event":"run_end", "t":23000, "task":"editor", "reason":"block", "blocked_on":"wait"}
-{"event":"ready", "t":30000, "task":"editor", "cause":"wake"}
-{"event":"run_start", "t":30000, "task":"editor"}
-{"event":"run_end", "t":32000, "task":"editor", "reason":"block", "blocked_on":"wait"}
-{"event":"task_end", "t":50000, "task":"editor", "reason":"depart"}
-```
-
-Read the walkthrough's headline number straight off it: keystroke #1's latency is `run_start(20000) − ready(10000)` = 10 ms, while keystroke #2's is `30000 − 30000` = 0. The hog's turnaround is `task_end(20000) − task_arrive(0)` = 20 ms. Notice too what the editor's arrival leaves out: its first instruction is a WAIT, and it blocks at t = 0 with no `ready` line and no `run_start`, so it has no zero-length occupancy. That is your simulator's behaviour: `on_arrive` and `spawn` run a task's leading instructions in its arrival step, without the lane (`simulator/src/sim.cpp:734–738`, `:740–756`), and `step`'s WAIT blocks there unless a wake is already stored for it (`:686–695`). So a task whose first instruction is a WAIT (a LOOP's body counting, a spawned child included), with no wake stored for it, has its `task_arrive` line and no `ready` line at its arrival (your simulator adds only its own `x_block` diagnostic there), and its first `ready` line, if it is ever woken and the instructions after that WAIT reach a RUN without blocking or ending it, is the wake that completes that WAIT (`on_unblock`, `:800–806`). The harness's mock simulator blocks a WAIT-first task in its arrival step too (`../harness/metrics.md` §11 item 5).
-
-Plus the two properties the freeze bakes in: **deterministic** (same inputs ⇒ byte-identical trace, `x_` lines included — trace stability is your reproducibility test) and **flat/streamable** (these files get big; gzip on disk is fine). Frozen is not final-forever: if emitting some event turns out awkward mid-implementation, or a field you need is missing, propose the change in `data-contracts.md` — the format bends deliberately, together, not silently per-tree.
-
-## 7. The first integration gate, and a suggested path to it
-
-The one fixed goalpost the project needs from the simulator first: **one workload runs end-to-end and produces reproducible results.** That moment matters beyond your tree — it's the first time the dataset, the contract, and the simulator prove they agree, and the RQ0 experiment (the project's first real measurement) becomes possible shortly after it. What "reproducible end-to-end" means concretely:
-
-1. A real coreset workload loads (`dataset/build/coreset-single/c1-office.workload.json`, or any other C1 file but `c1-compile`, a harder target below — they're the simplest: one segment, modest task counts).
-2. It runs under a hand-written one-entry config schedule — the boot default, MLFQ at t = 0. (Multi-entry schedules and cross-algorithm switches only matter once more than one policy exists; nothing about the first gate needs them.)
-3. It emits a trace; run twice, the traces are byte-identical.
-4. The trace passes sanity checks: total delivered CPU ≤ elapsed virtual time; every completed task's RUN demand fully delivered; segment-bound tasks gone at their departs; no event processed out of time order.
-
-**Everything past that goalpost — the working order, the intermediate steps, what to build first — is entirely your call.** For whatever it's worth, one path that would work: clock + event queue first with hand-written fake tasks; the instructions one at a time (RUN/SLEEP → WAIT/WAKE → TIMER → LOOP → FORK/EXIT), each with a tiny fixture; the loader against real coreset files; MLFQ last (a trivial run-until-block stub is enough scheduler while building everything else). Take it, reorder it, or ignore it.
-
-If you want harder targets after the gate: `c1-compile.workload.json` exercises FORK/spawn-table/fork_cap hard (`make` with 17,448 spawn-table entries — 2,908 object jobs of six members, which WAKE one another — at `fork_cap` 48), and `c1-gaming` exercises TIMER and WAKE chains (a TIMER-paced head driving a 17-task WAKE brigade, 18 tasks in all with the Steam client).
-
-## 8. Yours to decide
-
-Entirely your call, inside `simulator/`:
-
-- **Language.** The proposal drafts C++ (reasoning: logic could port to `sched_ext` later). If you have a strong preference otherwise, raise it — it's a draft, not a verdict.
-- Internal architecture and data structures — how the event queue, task state, and program-stepping are represented; file layout; naming.
-- Build system — your tree owns its own Makefile (or CMake, or cargo…); nothing at repo root constrains you.
-- Testing approach and framework. (The dataset tree solved reproducibility-testing with golden-hash manifests; steal the idea if it fits.)
-- A `simulator/README.md` in the spirit of `dataset/README.md` — layout, commands, rules of your tree — once there's something to describe.
-
-## 9. Questions the contract doesn't answer (yet)
-
-These are real ambiguities you will hit while implementing, and this guide deliberately doesn't invent answers to them. Each entry explains the situation, why it matters, and what the candidate answers are — or, where one has been decided (§9.1–§9.3), the answer. When you hit one, decide it together with 인지오 and get the decision recorded, because these tend to become contract lines. Running the whole list to ground early — even before writing code — would make a good first working session.
-
-### 9.1 A wake with no waiter — decided
-
-What if the *wake arrives first* — the editor mid-RUN on its previous burst when the next keystroke's `wake` event fires? Decided: the wake is **remembered, with depth**. A wake that finds no waiter is held for the task, like a letter in a mailbox, so its next WAIT completes at once; three wakes that pile up during one long burst complete the next three WAITs (`../harness/metrics.md` §11 item 2, from the trace clarifications of `../../_dev/archive/2026-09-07-trace-clarifications-for-the-simulator.md`; your simulator's mailbox, step M, does this). A lost or collapsed wake would mean less work for a starved editor, softening exactly the signal the experiment measures.
-
-Decided 2026-10-31 by 인지오, for a measured program's own wakes (`../data-contracts.md` §14; `../../_dev/archive/2026-10-30-harness-changes-for-the-simulator.md`), the mailbox depends on the channel's kind:
-
-- **`input:<id>` and `event:<id>` — with depth, as above.** A keystroke, and a program wake whose measured chain starts at another process, a kernel thread or the measurement's input, is a message that waits in a queue until the program reads it (X input events, `xlib-xnextevent`; events posted from another thread, `qt-postevent`).
-- **`timer:<id>` — one held wake, the first.** A program wake whose measured chain starts at a timer is held if the task's timer mailbox is empty; one that comes while a wake is already held is **dropped**, since the toolkits' timers do not queue missed firings (`qt-qtimer`, `glib-timeout`, `gecko-nsitimer`). At the dropped wake's own time the simulator writes one trace line, `{"event":"wake_drop", "t":<the wake's time>, "task":<id>, "channel":"timer:<id>"}`. The program still carries that wake's `WAIT` and the `RUN` after it, in their place: the timer channel's WAITs pair one to one, in order, with the task's timer wakes in the file, and when the program reaches the WAIT of a dropped wake, that WAIT and its RUN pass at once — no block, no work, and no line: no `ready`, no occupancy. The held wake's own WAIT completes at once when the program reaches it, as a held keystroke's does.
-
-The harness reads the dropped wake's latency from its own time to the service of the held wake that covered it (`../harness/metrics.md` §6.13), and checks that every timer wake has exactly one of a service or a `wake_drop` line (the guard spec, 1.4).
-
-### 9.2 TIMER's t₀ — decided
-
-A TIMER's tick grid is t₀ + k·P, and the contract's TIMER row doesn't define **t₀**. The candidates: the task's arrival time (each periodic task runs its own grid, anchored to when it appeared), the moment the task first *executes* a TIMER instruction (later than arrival if instructions precede it), or global time zero (all periodic tasks share one universal grid). Decided: t₀ is the task's **arrival** — a spawned child's, the FORK that creates it — on a busy lane as on an idle one. Two rules make the first-execution reading and the arrival one instant. Every program that carries a TIMER, spawn-table entries included, begins with it in execution order, a LOOP head's body counting; the dataset's canonical lint holds it (`dataset/tools/wlc/linter.py`, `lint_canonical`'s TIMER-first check). And your simulator executes a task's leading instructions in its arrival step, without waiting for the lane — `on_arrive` and `spawn` call `step()` at the arrival (`simulator/src/sim.cpp:734–737`, `:753`) — so the leading TIMER runs then, and the first TIMER execution, where your simulator anchors the grid (`:674`), is the arrival. Each periodic task runs its own grid: two 60 fps tasks that arrive at different instants tick staggered, not in lockstep.
-
-### 9.3 Simultaneous events — decided
-
-Two events carry the same integer microsecond — a wake and a depart at t = 60000000, say, or two arrivals at t = 0 (every C1 file opens with several). Which is processed first? Any policy is fine — file order, a fixed priority by event kind, id order as a final tie-break — but it must be **deterministic and written down**, because the trace-stability guarantee (non-negotiable 4) dies the moment tie-breaking depends on hash order, pointer values, or anything else that varies between runs. Decided: your simulator's rule D1 — config entries first, then every other event in the order it entered the event queue, so arrivals in file order (`simulator/src/sim.cpp`, the event order under D1; `simulator/steps/README.md`, D1). The harness assumes the same (`../harness/metrics.md` §11 item 3), and the RQ0 gate spec commits it as an executor assumption (its `executor-assumptions` statement, item 2), in place of the boot-default memo's proposal of a wake before a slice boundary (`../../_dev/archive/2026-09-11-boot-default-from-ostep.md` §5, question 2). You confirmed it to 인지오 verbally, the formal reply the declared-class memo (`../../_dev/archive/2026-10-08-declared-scheduling-class.md` §4 item 4) asked (recorded 2026-10-31). This rule quietly underlies 9.5 too.
-
-### 9.4 Depart mid-anything
-
-A segment-bound task's `depart` is sharp: the user closed the app, the task goes away. But the depart can land at an awkward instant — mid-RUN with demand still unconsumed, with grid ticks passed that its TIMER has not yet consumed or skipped, or while it's the one currently holding the lane. The presumable rule is *remove immediately, discard all remainders* — but "presumable" isn't a spec: it needs confirming, and the trace's story for the truncated interval needs defining (does the cut-short RUN appear as a completed occupancy interval with a `departed` reason? does a pending deadline count as missed or as never-due?). The grading side cares, because C3's transition files depart whole casts of tasks at segment boundaries, and the metrics right at those boundaries shouldn't be implementation accidents.
-
-### 9.5 Fork-slot wakeups
-
-The `fork_cap` rule blocks a parent's FORK while `cap` children are alive. The fuzzy edges: two children EXIT at the same microsecond — does the parent's blocked FORK unblock once or is there a defined order with other same-instant events? A child exits at the *exact* instant the parent reaches its next FORK — does that FORK block at all? If several orchestrators are cap-blocked (not in the current coreset, but legal), who unblocks first? All of it interacts with 9.3's tie-break rule, and all of it is observable in `c1-compile`'s trace, so two implementations that disagree here produce different "correct" traces. Decide once, write it next to the tie-break rule.
-
-## 10. Terms for the inside of the machine
-
-The background guide's glossary covers the project vocabulary; these are the extra words this guide uses for simulator internals.
-
-| Term | Meaning here |
+| Source | What it fixes |
 |---|---|
-| **event queue** | the priority queue of future moments the core must handle: arrivals, wakes, timer ticks, slice expiries, departs. The main loop pops the earliest, always |
-| **decision point** | any moment the scheduler is consulted: a task arrived/woke, the running task blocked/exited/departed, or its slice expired. Between decision points, nothing to decide |
-| **runnable / blocked / running** | the three task states: wants the lane / waiting on something (WAIT, SLEEP, TIMER, a fork slot) / currently holding the lane |
-| **ready set** | the runnable tasks the scheduler chooses among (in MLFQ, structured as the queues) |
-| **remaining demand** | the unconsumed portion of a preempted RUN; must be conserved exactly across preemptions |
-| **slice expiry** | the scheduled future event "if this task still holds the lane at t, preempt it"; cancelled if the task blocks first |
-| **config-application event** | the event-queue entry created for each config-schedule row; when it fires — or, for a switch that drains and every entry stamped behind it, once the lane is free (§3) — the scheduler's settings are replaced and `config_applied` is traced |
-| **skipped tick (of a TIMER)** | a grid tick that passed unconsumed before the last passed tick a late TIMER consumes; a missed job with no work, written as a `deadline` line with `met: false` (§4) |
-| **tie-break rule** | your written, deterministic answer to "two events at the same microsecond — who first?" (§9.3): config entries first, then insertion order (your rule D1) |
-| **golden trace** | a committed known-good trace for a fixture workload; tests diff current output against it byte-for-byte — the cheapest strong regression net for a deterministic simulator |
-| **idle** | the lane with no runnable task; virtual time jumps straight to the next event (never "spin") |
+| `../data-contracts.md` — below, *the data contracts* | how the parts are connected (§1), the workload file (§4), when a process has ended (§5, rule 5) and how the daemon learns of it (§5, rule 7), the schedule and the machine (§7), the trace (§9), the command line (§11), how a contract changes (§13), every change by its date (§14) |
+| `interpretation-contract.md` — below, *the interpretation contract* | what each instruction and each channel of a program means (§3), how tasks begin and end (§5) |
+| `../harness/metrics.md` §12 | what the measures take as given of the trace |
+| `../memos/2026-12-19-the-pivots-contracts.md` | the process table and the schedule explained, with worked examples; the run's settings; the kernel |
+| `../memos/2026-12-20-the-process-table-filled.md` | the process table with its values |
+| `../memos/2026-12-29-the-line-for-an-ended-process.md` | the `process_end` line, with two worked examples; a start and an entry at one instant |
+| `../memos/2026-12-31-the-files-end.md` | the file's end; how the harness's mock simulator read the contracts |
 
-## 11. A question worth keeping — "shouldn't LLM inference occupy the lane?"
+A later source stands over an earlier one; §7 lists where a memo has been overtaken.
 
-Asked by 경민, and good enough to record with its answer. In a real deployment the daemon runs on the same machine, so wouldn't calling the LLM be something like a kernel operation — taking over the CPU between tasks while it thinks?
+## 1. What the simulator is
 
-**No — and by design, not by oversight.** The simulated machine contains only the workload's tasks; recognition cost enters the experiment purely as **latency** (each config-schedule entry is stamped late by the measured inference time), never as lane occupancy. The reason is the experiment's foundation: every condition must face **byte-identical demand**. If inference burned simulated CPU, the LLM conditions would carry extra load that the oracle, name-table, and fixed conditions don't — and any measured difference would be part recognition quality, part self-inflicted overhead, inseparably. The real CPU cost of local inference is acknowledged where it belongs: in the paper's deployment cost accounting (and in practice a deployed daemon would run on efficiency cores or an NPU/GPU, off the contended path). So if you ever find yourself tempted to model the daemon as a task — don't; that would be the experiment measuring itself.
+It plays one workload file out on one simulated CPU under one schedule of nice values and policies, and writes down what happened. Its output depends on those two files and on nothing else. It computes no statistics, and it neither knows nor cares whether an LLM, a rule or nothing at all made the schedule: "that ignorance is what makes the conditions comparable" (the data contracts §7). The simulator and the daemon never talk to each other at run time; the harness's runner starts both (the data contracts §1).
 
----
+**Why an inference takes no time on the simulated CPU.** On a user's machine an LLM that runs locally would take CPU of its own. The simulated machine holds the workload's threads and nothing of the daemon, and an answer enters a run as a delay alone: the daemon stamps the entry with the time at which the answer arrived. Every condition is compared on the same demand for the CPU. With the inference in the file, an LLM condition would carry work the others do not, and a difference between two conditions would be part the values given and part that work, with nothing to tell the two apart. The daemon is therefore never a task of the simulator. The limit this leaves is stated in the data contracts §7, **What an inference costs**.
 
-*The binding fine print behind sections 2–4 lives in `docs/simulator/interpretation-contract.md` (semantics) and `dataset/schema/workload.schema.json` (shapes); this guide restates them completely, but if a discrepancy ever slips in, those two win — and tell 인지오, since a discrepancy is a bug in this guide.*
+**Why the simulator draws nothing at run time.** Every draw is made when the file is compiled, and the file holds plain numbers (the interpretation contract §1 and §2). Were a length drawn during the run, the draws would be made in the order the threads happen to run in. Another schedule gives another order, so the same thread would get another length, and two conditions would be given different work under one file's name. With nothing drawn, every condition meets the same work, and the same two inputs give the same trace to the byte (the data contracts §9).
+
+## 2. How it is called
+
+| Fact | Where fixed |
+|---|---|
+| `<simulator command> --workload <path> --schedule <path> --out-trace <path>`, absolute paths, one run each; the runner puts these flags after a configured command, whose own prefix is the simulator's business | the data contracts §11 |
+| the trace is gzipped exactly when its path ends in `.gz` | the data contracts §11, **The mechanics** |
+| exit code 0 means the trace was written; any other code is failure, and whatever is on disk counts as absent | the same |
+| it writes the declared trace and no other file; standard output is ignored; standard error is kept in a log for people and never parsed | the same |
+| the same arguments over the same input files give a byte-identical trace | the data contracts §9 and §11 |
+| under the five conditions written in one step it is run once; under the two LLM conditions it is run again from the start at each step, under a schedule longer by at most one entry | the data contracts §5, rule 7, on how the daemon learns who has ended, and §11, **One step, or a loop** |
+| the trace's first line names the simulator and its version in `sim`, and the harness refuses a trace whose `sim` is not the version its machine configuration names | the data contracts §9; the refusal is in `harness/tools/harness/runner.py`, `measure` |
+
+## 3. The workload file it loads
+
+The canonical file as the dataset writes it, one of 5,618, of the form of `dataset/schema/workload.schema.json`. The simulator has its own loader, which takes the run file's part and drops the rest as it reads.
+
+| Fact | Where fixed |
+|---|---|
+| it takes the id and `duration_us` from `meta`, `processes`, and `events` | the data contracts §4, **Run file** |
+| it drops `ground_truth`, `focus` and the rest of `meta` as it reads; the labels never reach it | the data contracts §1 and §4 |
+| every time and every length is an integer of microseconds | the data contracts §4 |
+| it reads no timeline and no library | the interpretation contract, opening |
+
+### The process table
+
+| Fact | Where fixed |
+|---|---|
+| one record per listed process, sorted by `pid`; the simulator reads `pid`, `ppid`, `nice`, `policy`, `t_arrive` and `t_depart`, and not the name or the command line | the data contracts §4, **The process table** and **Run file**; the order, the schema |
+| `pid` is an integer, unique in the file; `ppid` names a listed process, and is `null` on the root alone | the data contracts §4 |
+| `nice` and `policy` stand only where the process's own value differs from its parent's | the data contracts §4; the memo of 2026-12-20 §2 |
+| `t_depart` stands only where the user closes the process | the data contracts §4 |
+| every file lists the session's 103 processes, and those of its applications and jobs beside them | the data contracts §4, **Where the values come from** |
+| a listed process may have no thread; it is held as a parent, for the values its children start with and for its own end | the data contracts §4 and §7, **Start**; the memo of 2026-12-20, TL;DR |
+| no record of a task carries a scheduling value | the data contracts §4 |
+
+### The events and the programs
+
+| Fact | Where fixed |
+|---|---|
+| two kinds of event: `arrive`, a thread with its whole program, and `wake`, an outside wake at a pinned time | the data contracts §4; the interpretation contract §4 |
+| an `arrive` names its process by `pid`; a thread of a child started mid-run names its nearest listed ancestor; an entry of a spawn table names none and follows the process of the task that spawns it | the data contracts §4 |
+| a pinned time holds whatever the schedule does; every other time is an outcome of scheduling and is never pinned | the interpretation contract §2 |
+| what `RUN`, `SLEEP`, `TIMER`, `WAIT`, `WAIT_UNTIL`, `WAKE`, `FORK`, `EXIT` and `LOOP` do | the interpretation contract §3 |
+| a wake that finds its thread not waiting on the channel is held: on `input:`, `app:`, `cycle:` and `event:` every one, on `timer:` the first alone, a later one dropped with a `wake_drop` line | the interpretation contract §3, **The channels**; the data contracts §4 |
+| a `WAKE` that names a channel ends a WAIT on that channel alone; a wake to a child not yet forked is held for it | the same |
+| a task with a `depart` is removed at exactly that time; one without ends at its `EXIT` | the data contracts §4; the interpretation contract §5 |
+| a spawn table is taken in order, at most `fork_cap` children alive at once; a `WAIT children:<id>` completes when every child has ended, at once where none is live | the same |
+
+No file the rule gives holds a `TIMER` or a `LOOP`; both are in the schema and in the contract (the data contracts §4).
+
+### The file's end
+
+A run covers `[0, duration_us]`. A task with a `depart` leaves at it, nothing is written after the end, and a schedule's entry at or after the end is ignored with no line. The latest arrival, depart or wake of a file is not its end: `none--train-terminal--alone` is 1,454 s long, and its latest pinned time is 60 s, the instant its one job starts (the data contracts §4, **The file's end**; the memo of 2026-12-31 §1). Nor is a job's start always the last pinned time where no application is open: the threads of snapd's refresh and of the backup a button starts wait for recorded times after it, in `WAIT_UNTIL`s.
+
+### Facts of the files that bear on the inside
+
+These are read from the dataset and oblige nothing.
+
+- A file is one line of JSON with its keys sorted, so it reads `events`, `focus`, `ground_truth`, `meta`, `processes`: the process table and the file's length come after all the events (`dataset/tools/wlc/compiler.py`, `canonical_chunks`).
+- The smallest file is 13,161 bytes, `none--train-terminal--alone`; the largest 3,329,591,811, `chrome-call--transcode-terminal--archive-terminal--open`; half are over 166 MB; together they are 1.86 TB. The lengths run from 74 s to 22,840 s (`dataset/build.manifest.json`, `demand`).
+- A file with the kernel build holds a spawn table of 17,448 entries under a `fork_cap` of 48.
+
+## 4. The machine, the kernel and the two settings
+
+| Fact | Where fixed |
+|---|---|
+| one CPU | the data contracts §7, **The machine**; the interpretation contract §1 |
+| no grouping: autogrouping off and no CPU divided by cgroup; every thread competes directly with every other, each with its own weight | the data contracts §7, **The machine** |
+| the scheduler is EEVDF, as mainline Linux v7.0 has it, the tag `v7.0`; Ubuntu's changes to the wake-up pick are not followed | the data contracts §7, **The kernel**; the memo of 2026-12-19 §7, 3) |
+| a `normal` thread's weight is the kernel's `sched_prio_to_weight` for its nice value, the table as written there; nothing is converted by the daemon | the data contracts §7, **Weights**, which holds the forty values |
+| an `idle` thread has the weight 3, stands in the same queue as the others, is preempted when a `normal` thread wakes and preempts none when it wakes itself | the same; the memo of 2026-12-19 §4, 6) |
+| `base_slice_us`, 700, is EEVDF's base slice; `context_switch_us`, 2, is the lane time one context switch costs, the switch itself and not the cache it disturbs; both are read from the schedule, required, with no default | the data contracts §7, **The run's settings** |
+
+## 5. The schedule, and what is done with each entry
+
+```jsonc
+{ "workload_id": "…", "condition": "…",
+  "base_slice_us": 700, "context_switch_us": 2,
+  "schedule": [ { "t_us": 2450000, "set": [ { "pid": 3100, "nice": 10 }, { "pid": 2000, "nice": -5 } ] },
+                { "t_us": 61300000, "set": [ { "pid": 3100, "policy": "idle" } ] } ] }
+```
+
+Every rule of this table is fixed in the data contracts §7, under the words in bold.
+
+| Fact | Where in §7 |
+|---|---|
+| a listed process has one nice value, -20 to 19, and one policy, `normal` or `idle`, and every thread of it carries both | **Values** |
+| a process starts with the values of its record; a field the record lacks it takes from its parent as the parent stands at that instant; the root, where its record has none, is nice 0 and `normal`. The simulator does this, for processes with no thread as well, and the schedule never carries a starting value | **Start** |
+| a child started mid-run has the values of its nearest listed ancestor at its start and at every instant after, so an entry on the ancestor changes the children already running | **A child started mid-run** |
+| at `t_us` each element changes the fields it gives; a field it does not give, and a process it does not name, stay. Under `idle` the nice value is kept and has no effect. An entry may return a process from `idle` to `normal` | **An entry** |
+| an element naming a process that has ended is ignored, and its `pid` goes in `ignored`. Under the conditions written in one step this is an ordinary case | **An entry**; the memo of 2026-12-29 §4 |
+| entries apply in list order; where two of one time name one process, the later stands | **Order** |
+| a process that starts at an entry's `t_us` has started, with its starting values, when the entry applies, and the entry is not refused for naming it | **Order**; the memo of 2026-12-29 §5 |
+| an entry at or after `duration_us` is ignored with no line, and no other entry is | **The file's end** |
+| a schedule with no entry is a whole schedule: the Linux default's | **Order** |
+| `t_us` is when the values take effect; of questions and answers the simulator knows nothing | **Time** |
+| the whole file is refused, nothing repaired and nothing skipped, where an element names a `pid` not in the process table or a process not started at the entry's time, or carries a value out of range; where an entry or an element is wrong in form; or where either setting is missing | **Refusal** |
+| the trace up to an instant depends only on the entries at or before that instant | **Causality** |
+
+Causality is what the turns of the daemon and the simulator rest on: each step runs the file again from its start, and what was read of the earlier part must come out again (the data contracts §5, rule 7, on how the daemon learns who has ended; the memo of 2026-12-19 §5).
+
+## 6. The trace, line by line
+
+JSON lines, ordered by `t`, ties by a rule of the simulator's own that is deterministic (the data contracts §9). The first line is the header; then nine event types and nothing else that is read. An event whose name begins with `x_` is the simulator's own, passed over by every reader.
+
+| Line | Its fields | When | Where fixed |
+|---|---|---|---|
+| `meta` | `workload_id`, `condition`, `sim`, `schedule_entries`, `base_slice_us`, `context_switch_us` | the first line | the data contracts §9; §7, **The record** |
+| `task_arrive` | `t`, `task`; `source`: `file` or `spawn`; `parent` with `spawn` | a thread arrives or a child is forked | §9 |
+| `task_end` | `t`, `task`; `reason`: `exit` or `depart` | a thread or a child ends | §9 |
+| `process_end` | `t`, `pid` | a listed process has ended (below) | §9, **A process's end** |
+| `ready` | `t`, `task`; `cause`: `arrive`, `wake`, `sleep_end`, `timer_tick` or `fork_slot` | a task becomes runnable | §9 |
+| `run_start` | `t`, `task` | a task takes the lane | §9 |
+| `run_end` | `t`, `task`; `reason`: `block`, `preempt`, `exit` or `depart`; `blocked_on` with `block`: `wait`, `sleep`, `timer` or `fork_slot` | it gives the lane up | §9 |
+| `deadline` | `t`, `task`, `due`, `met`, `slack_us` | one per job of a `TIMER` task, a skipped tick's with `met` false; no measure reads it | §9, its second closing rule |
+| `config_applied` | `t`, `index`, the entry's place in `schedule`; `ignored`, a list of `pid`, empty where none | an entry has taken effect | §7, **The record** |
+| `wake_drop` | `t`, `task`, `channel` | a timer wake is dropped, at its own time | §9; the interpretation contract §3 |
+
+`task` is the string id of the thread or the child; `pid` is the process table's.
+
+**When a listed process has ended** (the data contracts §5, rule 5, and §9, **A process's end**; the memo of 2026-12-29 §3):
+
+| The process | Its line |
+|---|---|
+| ends on its own | at the latest of three: the end of its last thread, of the last child it started mid-run, and of the last listed process below it |
+| is closed by the user | at its `t_depart` |
+| has no thread and is there from the file's start | none before its `t_depart` |
+| lasts to the file's end | none |
+
+The line comes after the `task_end` that brought it about. Where several processes end at one instant, a process's line comes before its parent's. The daemon reads these lines alone, and the harness takes a job's time to finish from that of its first process.
+
+**What the measures take as given** is `../harness/metrics.md` §12, six items: a wait on a wake already held writes its `ready(wake)` line at once; wakes on a channel queue with depth, the `timer:` channel's second dropped; a thread's `ready(wake)` lines come in the order of its program's waits; a thread whose first instruction is a WAIT has no `ready(arrive)` line; the end of a process is its `process_end` line; a thread still running at the file's end has a `run_start` with no `run_end`. The memo of 2026-12-31 §3 gives the last as the mock simulator's reading and asks to be told where the simulator reads it otherwise; the measures rest on it. The third item there calls the channel of a `WAIT_UNTIL` the thread's event channel, where the interpretation contract §3 gives it one that nothing else names; the lines are the same either way.
+
+## 7. Where a memo has been overtaken
+
+The memos stay as they were sent. These of their sentences are replaced by a later source.
+
+| The memo | It says | What stands |
+|---|---|---|
+| 2026-12-19 §2 | `nice` and `policy` are written only where the program set them on itself | they are written where they differ from the parent's (the memo of 2026-12-20 §2; the data contracts §4) |
+| 2026-12-19 §8 | a process has ended when it and its children started mid-run have | the listed processes below it as well (the memo of 2026-12-29 §3; the data contracts §5, rule 5) |
+| 2026-12-19 §8 | three things are not known, on which the contract could change | all three were closed on 2026-12-20 and the contract stands (`_dev/docs/spec/jioh/task-14.5-to-14.8-the-datasets-material.md`, decision 20) |
+| 2026-12-20, TL;DR | every process of the session is there from the file's start | one that is a job's first process starts with the job: Tracker's miner in a file with the index, `snapd` in a file with the snap refresh (the data contracts §4, **The session**). It takes its starting values then, and an entry that names it earlier is refused |
+| 2026-12-31 §1 | where no application is in front, the job starts at 60 s and no time is pinned after it | true of `none--train-terminal--alone`, the memo's example, and not of every such file (§3, **The file's end**) |
+| 2026-12-20 §2 | the core set is 39 files | the dataset is 5,618 files since 2026-12-27 (the data contracts §4, and its changelog, §14) |
+
+## 8. What is open
+
+### 8.1 인경민's to decide
+
+- **The inside of the simulator.** Its structure, its data structures, its build, its tests. The contracts fix what goes in and what comes out.
+- **Which of Linux v7.0's EEVDF mechanisms it models.** "Which of v7.0's EEVDF mechanisms the simulator models is 인경민's to state, and one it does not model is stated as a limit" (the data contracts §7, **The kernel**). With it goes where a thread that arrives, wakes or is forked is placed in virtual time.
+
+### 8.2 The asks of the four memos, still open
+
+| Memo | What is asked |
+|---|---|
+| 2026-12-19 §7 | say which mechanisms of v7.0's EEVDF are not modelled; `sched_delayed` and `PREEMPT_SHORT` are named as examples of ones v6.8 did not have |
+| 2026-12-19 §4, 6) | the test of the `idle` policy, `simulator/tests/test_idle_class.py`, changed with the policy |
+| 2026-12-20, TL;DR | say when the simulator reads the process table's form |
+| 2026-12-29 §7 | write the `process_end` line; apply a start before an entry of the same instant; say where the rule of an ended process is awkward to judge |
+| 2026-12-31 §1 | take the file's end from `duration_us` |
+| 2026-12-31 §2 | bring in, with EEVDF, what was told before: the process table, the schedule of nice values, the `process_end` and `config_applied` lines, the two settings in the trace's first line |
+| 2026-12-31 §5 | `harness/boot-defaults/`, kept for the simulator's tests, cleared away when the simulator takes the new schedule |
+| 2026-12-31 §3 | say where the simulator reads the contracts otherwise than the mock did |
+
+### 8.3 What the contracts do not decide
+
+The harness's tests run on a mock simulator, `harness/tools/tests/mocks/`, which had to read each of these one way. Its reading is given so that a difference can be seen and told. **It is a reading and not a rule**, and its scheduling is not EEVDF: it shares the lane by weight, and no value of it is a result. Where the simulator reads a point otherwise, 인지오 is told and the contract's sentence is corrected (the memo of 2026-12-31 §3).
+
+| Open point | The mock's reading |
+|---|---|
+| **A process whose `t_depart` is the file's end.** The memo of 2026-12-31 §3: §9 of the data contracts says both that a process the user closes has a line at its `t_depart`, and that a process that lasts to the file's end has none. Every application of the files built is such a process. The daemon reads no time at or after the end | it writes the line, at `duration_us` |
+| **The order within one instant**, beyond what is fixed: a start before an entry, a `process_end` after its `task_end` and before its parent's | the processes that start, the departs, the end of a RUN or a slice, the sleeps and timed waits that are over, the arrivals and wakes in file order, the `process_end` lines; then the entries; then the lane. So a process that ends at an entry's time is in its `ignored`, and the `config_applied` line follows the instant's other lines but those by which the lane is then given |
+| **What a change of values does to a thread that is running or waiting.** §7 of the data contracts says that the values become those given | in force at once, the time already run counted at the old weight. An entry that makes the holder `idle`, or a waiting thread `normal`, is treated as a `normal` thread's wake is |
+| **Who pays for a context switch, and when.** §7 of the data contracts has it "charged as the simulator charges it today", and that sentence is of 2026-12-19, when the simulator did not model EEVDF | the thread that takes the lane pays, before its work, when it is not the last that held it; the time counts in its virtual runtime and not in its RUN or its slice |
+| **A process with no thread that starts partway through the file, with nothing below it that ends** | no line: no `task_end` brings its end about. The harness's solo run makes such processes, since its view of a file keeps one work's threads and the whole process table (`../harness/metrics.md` §5) |
+| **A schedule for another `workload_id`; entries out of time order.** Neither is in §7's list of refusals, which has "wrong in form" | both refused |
+| **One process named twice in one entry's `set`** | the elements apply in order, so the later stands |
+| **A depart in the middle of a RUN** | what is left of the RUN is dropped; a thread that holds the lane writes `run_end` with `depart`, and every one `task_end` with `depart` |
+| **Instructions that take no CPU**: those before a program's first RUN, and a wake whose wait is followed by another wait with no RUN between, which the files hold | worked at the instant, without the lane: a `ready` line for the wait, and no `run_start` |
+| **A wait met inside an occupancy, its wake already held** | the `ready` line stands inside the occupancy, which goes on into the next RUN. The measures admit this and the row above (`../harness/metrics.md` §4.1) |
+| **The end of a slice where the same thread is to go on** | it keeps the lane, with no line |
+| **The fork slot**: two children that end at one instant, or a child that ends as its parent reaches the FORK; and whether a FORK that finds a slot writes a `ready` line | each end is worked in turn and frees its slot as it is worked, the waiting FORK being taken again there; every FORK that starts a child writes `ready` with `fork_slot`, one that did not wait as well |
+| **The words for a wait on `children:<id>`** | `blocked_on` is `wait` and the `cause` is `wake` |
+
+## 9. What comes after it runs
+
+The end check, sub-task 14.13, runs a few situations of each of the eleven shapes under all seven conditions on the simulator. Sub-task 14.14 sets the simulator beside real Linux on the same situations, the real machine with autogrouping off and no CPU divided by cgroup, and there Ubuntu's changes to v7.0 are read (`_dev/TODO.md`, 인지오's Phase 14). A contract that turns out wrong or reads two ways on the way is put to 인지오 and corrected by the freeze rule (the data contracts §13).
